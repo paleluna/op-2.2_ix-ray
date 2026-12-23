@@ -1,0 +1,139 @@
+﻿file,line,text
+graphify-op22/ixray-source/src/Editors/LevelEditor/AI/game_graph_builder.cpp,284,tCrossTableHeader.dwVersion = XRAI_CURRENT_VERSION;
+graphify-op22/ixray-source/src/Editors/LevelEditor/AI/game_graph_builder.cpp,621,GameGraphHeader.m_version = XRAI_CURRENT_VERSION;
+graphify-op22/ixray-source/src/Editors/LevelEditor/AI/game_spawn_constructor.cpp,159,m_spawn_header.m_version = XRAI_CURRENT_VERSION;
+graphify-op22/ixray-source/src/Editors/LevelEditor/AI/game_spawn_constructor.cpp,194,m_spawn_header.m_version = XRAI_CURRENT_VERSION;
+graphify-op22/ixray-source/src/Editors/LevelEditor/AI/level_graph_editor.cpp,133,RealHeader->version = XRAI_CURRENT_VERSION;
+graphify-op22/ixray-source/src/Editors/LevelEditor/Editor/Builder/BuilderRemote.cpp,338,F->w_u32 (XRCL_CURRENT_VERSION);
+graphify-op22/ixray-source/src/Editors/LevelEditor/Editor/Tools/Details/ESceneDOTools.cpp,783,dtH.version = DETAIL_VERSION;
+graphify-op22/ixray-source/src/Editors/LevelEditor/Editor/Utils/GeometryPartExtractor.cpp,263,ogf_header H;
+graphify-op22/ixray-source/src/Editors/LevelEditor/Editor/Utils/GeometryPartExtractor.cpp,270,"F.w_chunk (OGF_HEADER,&H,sizeof(H));"
+graphify-op22/ixray-source/src/Editors/xrECore/Editor/ExportObjectOGF.cpp,127,F.open_chunk (OGF_HEADER);
+graphify-op22/ixray-source/src/Editors/xrECore/Editor/ExportObjectOGF.cpp,128,ogf_header H;
+graphify-op22/ixray-source/src/Editors/xrECore/Editor/ExportObjectOGF.cpp,437,ogf_header H;
+graphify-op22/ixray-source/src/Editors/xrECore/Editor/ExportObjectOGF.cpp,444,"F.w_chunk (OGF_HEADER,&H,sizeof(H));"
+graphify-op22/ixray-source/src/Editors/xrECore/Editor/ExportSkeleton.cpp,262,F.open_chunk (OGF_HEADER);
+graphify-op22/ixray-source/src/Editors/xrECore/Editor/ExportSkeleton.cpp,263,ogf_header H;
+graphify-op22/ixray-source/src/Editors/xrECore/Editor/ExportSkeleton.cpp,948,ogf_header H;
+graphify-op22/ixray-source/src/Editors/xrECore/Editor/ExportSkeleton.cpp,955,"F.w_chunk (OGF_HEADER,&H,sizeof(H));"
+graphify-op22/ixray-source/src/Layers/xrRender/DetailFormat.h,7,#define DETAIL_VERSION 3
+graphify-op22/ixray-source/src/Layers/xrRender/DetailManager.cpp,395,R_ASSERT(dtH.version == DETAIL_VERSION);
+graphify-op22/ixray-source/src/Layers/xrRender/FBasicVisual.cpp,48,ogf_header hdr;
+graphify-op22/ixray-source/src/Layers/xrRender/FBasicVisual.cpp,49,"if (data->r_chunk_safe(OGF_HEADER,&hdr,sizeof(hdr)))"
+graphify-op22/ixray-source/src/Layers/xrRender/ModelPool.cpp,133,ogf_header H;
+graphify-op22/ixray-source/src/Layers/xrRender/ModelPool.cpp,134,"data->r_chunk_safe(OGF_HEADER,&H,sizeof(H));"
+graphify-op22/ixray-source/src/Layers/xrRender/ModelPool.cpp,154,ogf_header H;
+graphify-op22/ixray-source/src/Layers/xrRender/ModelPool.cpp,155,"data->r_chunk_safe (OGF_HEADER,&H,sizeof(H));"
+graphify-op22/ixray-source/src/Layers/xrRenderDS_R0/Visual/XRayModelPool.cpp,109,ogf_header H;
+graphify-op22/ixray-source/src/Layers/xrRenderDS_R0/Visual/XRayModelPool.cpp,110,"data->r_chunk_safe(OGF_HEADER, &H, sizeof(H));"
+graphify-op22/ixray-source/src/Layers/xrRenderDS_R0/Visual/XRayModelPool.cpp,127,ogf_header H;
+graphify-op22/ixray-source/src/Layers/xrRenderDS_R0/Visual/XRayModelPool.cpp,128,"data->r_chunk_safe(OGF_HEADER, &H, sizeof(H));"
+graphify-op22/ixray-source/src/Layers/xrRenderDS_R0/Visual/XRayRenderVisual.cpp,20,ogf_header hdr;
+graphify-op22/ixray-source/src/Layers/xrRenderDS_R0/Visual/XRayRenderVisual.cpp,21,"if (data->r_chunk_safe(OGF_HEADER, &hdr, sizeof(hdr)))"
+graphify-op22/ixray-source/src/Layers/xrRenderDX9/DDSTextureLoader9.h,60,"#define DDS_MAGIC 0x20534444u // ""DDS """
+graphify-op22/ixray-source/src/Layers/xrRenderDX9/DDSTextureLoader9.h,180,if (dwMagicNumber != DDS_MAGIC)
+graphify-op22/ixray-source/src/Layers/xrRenderDX9/DDSTextureLoader9.h,268,if (dwMagicNumber != DDS_MAGIC)
+graphify-op22/ixray-source/src/Layers/xrRenderPC_R1/FStaticRender_Loader.cpp,234,ogf_header H;
+graphify-op22/ixray-source/src/Layers/xrRenderPC_R1/FStaticRender_Loader.cpp,238,"chunk->r_chunk_safe (OGF_HEADER,&H,sizeof(H));"
+graphify-op22/ixray-source/src/Layers/xrRenderPC_R2/r2_loader.cpp,279,ogf_header H;
+graphify-op22/ixray-source/src/Layers/xrRenderPC_R2/r2_loader.cpp,283,"chunk->r_chunk_safe (OGF_HEADER,&H,sizeof(H));"
+graphify-op22/ixray-source/src/Layers/xrRenderPC_R4/r4_loader.cpp,327,ogf_header H;
+graphify-op22/ixray-source/src/Layers/xrRenderPC_R4/r4_loader.cpp,331,"chunk->r_chunk_safe (OGF_HEADER,&H,sizeof(H));"
+graphify-op22/ixray-source/src/plugins/PCore/xr_level_visuals.cxx,52,if (!s->find_chunk(OGF_HEADER))
+graphify-op22/ixray-source/src/plugins/PCore/xr_level_visuals.cxx,54,ogf_version version = static_cast<ogf_version>(s->r_u8());
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf.cxx,35,"xr_ogf::xr_ogf(ogf_version version): m_loaded(0), m_version(version) {}"
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf.cxx,67,if (!r->find_chunk(OGF_HEADER))
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf.h,19,xr_ogf(ogf_version version);
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf.h,39,ogf_version version() const;
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf.h,72,ogf_version m_version; // OGF_HEADER
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf.h,74,ogf_bbox m_bbox; // OGF_HEADER or OGF_BBOX (v3)
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf.h,75,ogf_bsphere m_bsphere; // OGF_HEADER or OGF_BSPHERE (v3)
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf.h,97,inline ogf_version xr_ogf::version() const { return m_version; }
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf_format.h,26,"OGF_HEADER = 0x1,"
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf_format.h,95,enum ogf_version {
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf_v3.cxx,120,m_version = static_cast<ogf_version>(r.r_u8());
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf_v3.cxx,125,set_chunk_loaded(OGF_HEADER);
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf_v3.cxx,1058,if (!r.find_chunk(OGF_HEADER))
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf_v4.cxx,119,m_version = static_cast<ogf_version>(r.r_u8());
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf_v4.cxx,124,set_chunk_loaded(OGF_HEADER);
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf_v4.cxx,688,if (!r.find_chunk(OGF_HEADER))
+graphify-op22/ixray-source/src/plugins/PCore/xr_ogf_v4.h,100,uint32_t m_shader_id; // OGF_HEADER
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/Startup/StartupLC.cpp,48,R_ASSERT(XRCL_CURRENT_VERSION == version);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Compiler/compiler_data.cpp,44,R_ASSERT(XRCL_CURRENT_VERSION >= 17);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Compiler/compiler_data.cpp,45,R_ASSERT(XRCL_CURRENT_VERSION <= 18);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Compiler/compiler_data.cpp,76,R_ASSERT(XRCL_CURRENT_VERSION >= 17);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Compiler/compiler_data.cpp,77,R_ASSERT(XRCL_CURRENT_VERSION <= 18);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Compiler/compiler_load.cpp,66,H.version = XRAI_CURRENT_VERSION - (E_AIMAP_VERSION - version);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Compiler/compiler_save.cpp,154,H.version = XRAI_CURRENT_VERSION - (E_AIMAP_VERSION - BuildAIMapVersion);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Graph/game_graph.h,20,"IC CGameGraph (const char* file_name, u32 current_version = XRAI_CURRENT_VERSION);"
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Graph/game_graph_builder.cpp,335,tCrossTableHeader.dwVersion = XRAI_CURRENT_VERSION;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Graph/game_graph_builder.cpp,765,header.m_version = XRAI_CURRENT_VERSION;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Graph/game_graph_inline.h,16,"R_ASSERT2 (header().version() == XRAI_CURRENT_VERSION,""Graph version mismatch!"");"
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Graph/game_graph_inline.h,30,"R_ASSERT2 (header().version() == XRAI_CURRENT_VERSION,""Graph version mismatch!"");"
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Graph/level_graph.cpp,22,R_ASSERT(header().version() > XRAI_MINIMAL_VERSION || header().version() < XRAI_CURRENT_VERSION);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Graph/level_graph.cpp,50,case XRAI_CURRENT_VERSION: // ver 11 - 25-bit format
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Graph/xr_graph_merge.cpp,194,tCrossTableHeader.dwVersion = XRAI_CURRENT_VERSION;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Graph/xr_graph_merge.cpp,511,if (header.version() < XRAI_MINIMAL_VERSION || header.version() > XRAI_CURRENT_VERSION) {
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Graph/xr_graph_merge.cpp,681,tGraphHeader.m_version = XRAI_CURRENT_VERSION;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Graph/xrCrossTable.cpp,152,tCrossTableHeader.dwVersion = XRAI_CURRENT_VERSION;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrAI/Spawn/game_spawn_constructor.cpp,178,m_spawn_header.m_version = XRAI_CURRENT_VERSION;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/DetailLight/DetailFormat.h,4,#define DETAIL_VERSION 3
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/DetailLight/global_calculation_data.cpp,76,R_ASSERT(XRCL_CURRENT_VERSION==version);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/DetailLight/global_slots_data.cpp,25,R_ASSERT ( dtH.version()==DETAIL_VERSION );
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,217,fs.open_chunk (OGF_HEADER);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,218,ogf_header H;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,244,ogf_header H;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,251,fs.open_chunk (OGF_HEADER);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,279,fs.open_chunk(OGF_HEADER);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,280,ogf_header H;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,303,fs.open_chunk(OGF_HEADER);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,304,ogf_header H;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,328,fs.open_chunk(OGF_HEADER);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,329,ogf_header H;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,353,fs.open_chunk(OGF_HEADER);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,354,ogf_header H;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,378,fs.open_chunk(OGF_HEADER);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,379,ogf_header H;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,403,fs.open_chunk(OGF_HEADER);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.cpp,404,ogf_header H;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face.h,176,"void Save_Normal_PM (IWriter &fs, ogf_header& H, bool bColors);"
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face_Save.cpp,151,ogf_header H;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face_Save.cpp,173,fs.open_chunk (OGF_HEADER);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face_Save.cpp,202,ogf_header H;
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face_Save.cpp,230,fs.open_chunk (OGF_HEADER);
+graphify-op22/ixray-source/src/utils/xrLevelBuilder/xrLC/OGF/OGF_Face_Save.cpp,333,"void OGF::Save_Normal_PM (IWriter &fs, ogf_header& H, bool bVertexColored)"
+graphify-op22/ixray-source/src/xrEngine/Fmesh.h,33,"OGF_HEADER = 1,"
+graphify-op22/ixray-source/src/xrEngine/Fmesh.h,98,// OGF_HEADER
+graphify-op22/ixray-source/src/xrEngine/Fmesh.h,100,struct ogf_header {
+graphify-op22/ixray-source/src/xrEngine/xrLevel.h,370,constexpr u32 XRCL_CURRENT_VERSION = 18; //17; // input
+graphify-op22/ixray-source/src/xrEngine/xrLevel.h,376,constexpr u32 XRAI_CURRENT_VERSION = 11;
+graphify-op22/ixray-source/src/xrEngine/xrLevel.h,384,(m_version >= XRAI_SOC_VERSION && m_version <= XRAI_CURRENT_VERSION) || \
+graphify-op22/ixray-source/src/xrGame/EditorLevel.cpp,77,level_ver = Server->level_version(server_options).c_str(); //1.0
+graphify-op22/ixray-source/src/xrGame/EditorLevel.cpp,85,"Msg(""--- net_start_client3: level_id [%d], level_name[%s], level_version[%s]"", 0, level_name, level_ver);"
+graphify-op22/ixray-source/src/xrGame/ImUtils/OMFEditor.cpp,64,int16_t ogf_version;
+graphify-op22/ixray-source/src/xrGame/ImUtils/OMFEditor.cpp,260,bool SupportsMotionMarks() const override { return m_data && m_data->data_bone.ogf_version == 4; }
+graphify-op22/ixray-source/src/xrGame/ImUtils/OMFEditor.cpp,849,"file.read(reinterpret_cast<char*>(&data.ogf_version), sizeof(data.ogf_version));"
+graphify-op22/ixray-source/src/xrGame/ImUtils/OMFEditor.cpp,906,section_size += sizeof(data.ogf_version);
+graphify-op22/ixray-source/src/xrGame/ImUtils/OMFEditor.cpp,920,if (data.ogf_version >= 4)
+graphify-op22/ixray-source/src/xrGame/ImUtils/OMFEditor.cpp,939,"file.write(reinterpret_cast<const char*>(&data.ogf_version), sizeof(data.ogf_version));"
+graphify-op22/ixray-source/src/xrGame/ImUtils/OMFEditor.cpp,979,"bool OMFEditor_LoadOMF_AnimParamsData(int16_t ogf_version, int32_t animation_count, OMFData::AnimParamsData& data, std::ifstream& file)"
+graphify-op22/ixray-source/src/xrGame/ImUtils/OMFEditor.cpp,1003,if (ogf_version == 4)
+graphify-op22/ixray-source/src/xrGame/ImUtils/OMFEditor.cpp,1031,"int16_t ogf_version,"
+graphify-op22/ixray-source/src/xrGame/ImUtils/OMFEditor.cpp,1058,if (ogf_version != 4)
+graphify-op22/ixray-source/src/xrGame/ImUtils/OMFEditor.cpp,1460,"status = OMFEditor_LoadOMF_AnimParamsData(data.data_bone.ogf_version, data.data_anim.animations_count, data.data_animparams, file);"
+graphify-op22/ixray-source/src/xrGame/ImUtils/OMFEditor.cpp,1605,"pState->omf->data_bone.ogf_version,"
+graphify-op22/ixray-source/src/xrGame/level_graph.cpp,159,case XRAI_CURRENT_VERSION: // ver 11 - 25-bit format
+graphify-op22/ixray-source/src/xrGame/level_graph.cpp,203,if (m_header->version() < XRAI_CURRENT_VERSION)
+graphify-op22/ixray-source/src/xrGame/Level_network_start_client.cpp,91,level_ver = Server->level_version (server_options).c_str(); //1.0
+graphify-op22/ixray-source/src/xrGame/Level_network_start_client.cpp,115,"Msg(""--- net_start_client3: level_id [%d], level_name[%s], level_version[%s]"", level_id, level_name, level_ver);"
+graphify-op22/ixray-source/src/xrGame/Level_start.cpp,118,shared_str level_version(const shared_str &server_options);
+graphify-op22/ixray-source/src/xrGame/xrServer.cpp,1347,shared_str xrServer::level_version(const shared_str& server_options) const
+graphify-op22/ixray-source/src/xrGame/xrServer.cpp,2214,"const char* xrServer::get_map_download_url(const char* level_name, const char* level_version)"
+graphify-op22/ixray-source/src/xrGame/xrServer.cpp,2216,R_ASSERT(level_name && level_version);
+graphify-op22/ixray-source/src/xrGame/xrServer.cpp,2218,"CInifile* level_ini = pApp->GetArchiveHeader(level_name, level_version);"
+graphify-op22/ixray-source/src/xrGame/xrServer.cpp,2223,"Msg(""! Warning: level [%s][%s] has not header ltx"", level_name, level_version);"
+graphify-op22/ixray-source/src/xrGame/xrServer.h,266,shared_str level_version (const shared_str &server_options) const;
+graphify-op22/ixray-source/src/xrGame/xrServer.h,267,"static const char* get_map_download_url(const char* level_name, const char* level_version);"
+graphify-op22/ixray-source/src/xrServerEntities/xrServer_Object_Base.cpp,189,m_wVersion = SPAWN_VERSION;
+graphify-op22/ixray-source/src/xrServerEntities/xrServer_Object_Base.cpp,218,tNetPacket.w_u16 (SPAWN_VERSION);
+graphify-op22/ixray-source/src/xrServerEntities/xrServer_Objects.h,176,#define SPAWN_VERSION u16(135)

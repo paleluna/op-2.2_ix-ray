@@ -1,0 +1,158 @@
+{
+  "pinned_expected": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "source_build_files": {
+    "CMakeLists.txt": true,
+    "CMakePresets.json": true,
+    "cmake/msvc.cmake": false,
+    "cmake/packages/nuget/nuget.cmake": false,
+    "src/CMakeLists.txt": true,
+    ".vsconfig": true
+  },
+  "source_inside_repo_local": false,
+  "source_complete_for_configure": false,
+  "tools": {
+    "cmake": false,
+    "ninja": false,
+    "cl": false,
+    "msbuild": false,
+    "cdb": false,
+    "windbg": false,
+    "git": true,
+    "cmake_version": null,
+    "vswhere": false,
+    "vs_msvc_x64": false,
+    "vs_cmake": false,
+    "windows_sdk_cdb": false
+  },
+  "current_symbols": [],
+  "current_binaries": [
+    {
+      "module": "xrEngine.exe",
+      "sha256": "ee241d97b94be800df3e83c2fdccd2565ed2a2bba0b526df7221053846229ff3",
+      "bytes": 9019904
+    },
+    {
+      "module": "xrGame.dll",
+      "sha256": "66ca66e9de5ac2907b6da9583654928307893aa5d36bb08929dad200b8a5309c",
+      "bytes": 27897856
+    },
+    {
+      "module": "xrScripts.dll",
+      "sha256": "d7a60e7e514847fa05c64d4843231b568e978497a4ac4a3ff58389b62126f1df",
+      "bytes": 2122752
+    },
+    {
+      "module": "xrCore.dll",
+      "sha256": "b397feb2740b768c09290c9e7d4e52c4058f6fffb453ed84db39abe80d4bdac0",
+      "bytes": 3060736
+    },
+    {
+      "module": "xrEngineCore.dll",
+      "sha256": "b320e75e900230716b28a84efe775c254909345a35486c107b85cd58653393c2",
+      "bytes": 2903552
+    }
+  ],
+  "blocking_issues": [
+    "source checkout is sparse/incomplete for configure",
+    "source tree outside repo; do not run build until copied/checked out under .local",
+    "Visual Studio 2022/MSVC x64 toolchain not detected",
+    "CMake not detected; required >=3.26",
+    "Debugger not detected",
+    "No matching PDB files beside current IX-Ray binaries; need symbolized build"
+  ],
+  "latest_log": {
+    "status": "observed_log",
+    "file": "ixray-2026.12.22-16.16.51-local.log",
+    "sha256": "864f1bc7d39778bb8bdcdb5906b72578a46abc76c1dcb9a8175914231fb02ada",
+    "build_markers": [
+      "'xrCore' build 10179, Dec 21 2026"
+    ],
+    "runtime_errors": [
+      "[LUA] Error: obj_breakable_s",
+      "[LUA] Error: obj_breakable_s",
+      "[LUA] Error: C++ exception"
+    ],
+    "fatal_fields": [
+      "[error]Expression    : !ErrorCode",
+      "[error]Function      : CScriptStorage::print_output",
+      "[error]Line          : 584",
+      "[error]Description   : see call_stack for details!"
+    ],
+    "stack": [
+      "Frame 1: xrCore!xrCore::_destroy+0x1F57",
+      "Frame 2: xrScripts!CScriptEngine::lua_error+0xB1",
+      "Frame 3: xrGame!xrFactory_Destroy+0x731AF",
+      "Frame 4: xrGame!xrFactory_Destroy+0x361810",
+      "Frame 5: xrGame!xrFactory_Destroy+0x360352",
+      "Frame 6: xrGame!xrFactory_Destroy+0xE0EEE9",
+      "Frame 7: xrGame!xrFactory_Destroy+0xBFE0C1",
+      "Frame 8: xrGame!xrFactory_Destroy+0xE824E5",
+      "Frame 9: xrGame!xrFactory_Destroy+0x755767",
+      "Frame 10: xrGame!xrFactory_Destroy+0xF6B622",
+      "Frame 11: xrGame!xrFactory_Destroy+0xC64825",
+      "Frame 12: xrGame!xrFactory_Destroy+0xC645EA",
+      "Frame 13: xrGame!xrFactory_Destroy+0xCA407B",
+      "Frame 14: xrGame!xrFactory_Destroy+0xCA4AA1",
+      "Frame 15: xrEngineCore!CEffect_Rain::__autoclassinit2+0x5EE",
+      "Frame 16: xrEngineCore!CRenderDevice::FrameMove+0x29F",
+      "Frame 17: xrEngineCore!CRenderDevice::on_idle+0x4AB",
+      "Frame 18: xrEngineCore!CRenderDevice::message_loop+0x161",
+      "Frame 19: xrEngineCore!CRenderDevice::Run+0x122",
+      "Frame 20: xrEngineCore!EngineLoopAndDestroy+0x69",
+      "Frame 21: xrEngine+0x2B30",
+      "Frame 22: xrEngine+0x4DF38",
+      "Frame 23: xrEngine+0x50CFA",
+      "Frame 24: KERNEL32!BaseThreadInitThunk+0x17",
+      "Frame 25: ntdll!RtlUserThreadStart+0x2C"
+    ],
+    "missing_dltx_sections": {
+      "outfit_base": 1,
+      "mutant_krovosos_jaw": 1,
+      "af_base": 1,
+      "mutant_flesh_eye": 1,
+      "military_commander_outfit": 1,
+      "mutant_boar_leg": 1,
+      "mutant_zombie_hand": 1,
+      "mutant_dog_tail": 1,
+      "mutant_psevdodog_tail": 1,
+      "ammo_base": 1,
+      "mutant_burer_hand": 1,
+      "mutant_snork_leg": 1,
+      "outfit_exo_m1": 1,
+      "wpn_addon_scope_susat": 1,
+      "military_stalker_outfit": 1
+    },
+    "missing_callbacks": [
+      "infoportion_disable",
+      "on_keyboard_press",
+      "on_keyboard_release",
+      "on_object_hit"
+    ],
+    "last_scripts": [
+      "xr_hit.script",
+      "xr_meet.script",
+      "xr_heli_hunter.script",
+      "xr_combat_ignore.script",
+      "horrortime_scheme.script",
+      "xr_danger.script",
+      "xr_wounded.script",
+      "xr_abuse.script",
+      "xr_death.script",
+      "watcher_act.script",
+      "blowout_scheme.script",
+      "rx_sound.script",
+      "horrortime.script",
+      "trade.script",
+      "stalker_generic.script",
+      "news_main.script",
+      "news_data.script",
+      "bind_physic_object.script",
+      "level_weathers.script",
+      "xr_detector.script"
+    ],
+    "interpretation": "CScriptStorage::print_output is the reporting site, not a confirmed source of the C++ exception. Nearest-export offsets are not function identities. Last script loaded is not necessarily the failing script."
+  },
+  "build_plan": "CMake >=3.26, VS 17 2022 x64, Engine-x64-Windows preset, RelWithDebInfo first, Debug for additional assertions; only configure a complete pinned source inside .local. Do not mix PDBs from different builds.",
+  "actions": "No installation, no compile, no game launch, no writes outside repo."
+}

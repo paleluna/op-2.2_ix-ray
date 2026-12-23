@@ -1,0 +1,282 @@
+--- a/gamedata/scripts/op22_compat.script
++++ b/gamedata/scripts/op22_compat.script
+@@ -80,7 +80,8 @@
+ function param_set(key,value)
+     ensure_params()
+     params:w_string("params",key,tostring(value),"")
+-    return params:save_as(nil)
++    -- Empty string retains the already resolved file name; it is non-null for IX-Ray.
++    return params:save_as("")
+ end
+ function op22_anom_data(sobj)
+     local changes = keyvals("op22_anoms"):get("status", {})
+@@ -100,6 +101,52 @@
+ function is_16_9_mode() return device().width/device().height >= 1.5 and not is_21_9_mode() end
+ 
+ local op22_cb_cache = {}
++-- OP callback names differ from IX-Ray. IX sends only DIK; dik_to_bind(dik)
++-- resolves the same agAny action used by Level_input.cpp. Keep native OP path.
++local function op22_keyboard_callback(native_name, ix_name)
++    local ok, id = pcall(function() return callback[native_name] end)
++    if ok and id ~= nil then return id, false end
++    ok, id = pcall(function() return callback[ix_name] end)
++    if ok and id ~= nil then
++        assert(type(dik_to_bind) == "function", "OP22 keyboard bridge: dik_to_bind absent")
++        return id, true
++    end
++    SemiLog("OP22 missing keyboard callback: "..native_name.." / "..ix_name)
++    return nil, false
++end
++
++local function op22_ix_key_press(binder, key)
++    return binder:on_keyboard_press(key, dik_to_bind(key))
++end
++
++local function op22_ix_key_release(binder, key)
++    return binder:on_keyboard_release(key, dik_to_bind(key))
++end
++
++function bind_keyboard_events(binder)
++    local press, ix_press = op22_keyboard_callback("on_keyboard_press", "key_press")
++    local release, ix_release = op22_keyboard_callback("on_keyboard_release", "key_release")
++    binder._op22_key_press = press
++    binder._op22_key_release = release
++    if press ~= nil then
++        binder.object:set_callback(press, ix_press and op22_ix_key_press or binder.on_keyboard_press, binder)
++    end
++    if release ~= nil then
++        binder.object:set_callback(release, ix_release and op22_ix_key_release or binder.on_keyboard_release, binder)
++    end
++end
++
++function unbind_keyboard_events(binder)
++    if binder._op22_key_press ~= nil then
++        binder.object:set_callback(binder._op22_key_press, nil)
++        binder._op22_key_press = nil
++    end
++    if binder._op22_key_release ~= nil then
++        binder.object:set_callback(binder._op22_key_release, nil)
++        binder._op22_key_release = nil
++    end
++end
++
+ function op22_has_callback(key)
+     if op22_cb_cache[key] == nil then
+         local ok, value = pcall(function() return callback[key] end)
+--- a/gamedata/scripts/binders/bind_actor.script
++++ b/gamedata/scripts/binders/bind_actor.script
+@@ -42,8 +42,7 @@
+ 	self.object:set_callback(callback.take_item_from_box, self.take_item_from_box, self)
+ 	self.object:set_callback(callback.use_object, self.on_use_object, self)
+ 	self.object:set_callback(callback.death, self.death_callback, self)
+-	if op22_has_callback("on_keyboard_press") then self.object:set_callback(callback.on_keyboard_press, self.on_keyboard_press, self) end
+-	if op22_has_callback("on_keyboard_release") then self.object:set_callback(callback.on_keyboard_release, self.on_keyboard_release, self) end
++	op22_compat.bind_keyboard_events(self)
+ 	if op22_has_callback("on_object_hit") then self.object:set_callback(callback.on_object_hit, self.on_object_hit, self) end
+ 	self.object:set_callback(callback.on_zoom_in, self.on_zoom_in, self)
+ 	self.object:set_callback(callback.on_zoom_out, self.on_zoom_out, self)
+@@ -563,7 +562,7 @@
+ 	self.object:set_callback(callback.take_item_from_box, nil)
+ 	self.object:set_callback(callback.use_object, nil)
+ 	self.object:set_callback(callback.death, nil)
+-	if op22_has_callback("on_keyboard_press") then self.object:set_callback(callback.on_keyboard_press, nil) end
++	op22_compat.unbind_keyboard_events(self)
+ 	if op22_has_callback("on_object_hit") then self.object:set_callback(callback.on_object_hit, nil) end
+ 	self.object:set_callback(callback.on_zoom_in, nil)
+ 	self.object:set_callback(callback.on_zoom_out, nil)
+--- a/gamedata/scripts/binders/bind_ggun.script
++++ b/gamedata/scripts/binders/bind_ggun.script
+@@ -684,7 +684,8 @@
+ 			local center = pac:r_vec3(vector())
+ 			local plosh = pac:r_float()
+ 		else
+-			local box = pac:r_matrix()
++			local box = matrix()
++			pac:r_matrix(box)
+ 		end
+ 	end
+ 	local restrikror_type = pac:r_u8()
+--- a/gamedata/configs/mod_system_ixray.ltx
++++ b/gamedata/configs/mod_system_ixray.ltx
+@@ -135,10 +135,11 @@
+ sound_deactivate        = device\torch_click_off
+ 
+ ;outfit.ltx
+-![outfit_base]
+-default_to_ruck = false
+-3d_static_rotate			= 90,0,0
+-3d_static_scale				= 1.0
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![outfit_base]
++; default_to_ruck = false
++; 3d_static_rotate			= 90,0,0
++; 3d_static_scale				= 1.0
+ 
+ ![killer_outfit]
+ 3d_static_rotate			= -90,180,0
+@@ -170,41 +171,50 @@
+ 3d_static_scale = 0.92
+ 
+ ; monster_items.ltx
+-![mutant_flesh_eye]
+-3d_static_rotate = 60,-20,-0
+-3d_static_scale = 0.92
+-
+-![mutant_boar_leg]
+-3d_static_rotate = 60,-20,-0
+-3d_static_scale = 0.92
+-
+-![mutant_flesh_eye]
+-3d_static_rotate = 60,-20,-0
+-3d_static_scale = 0.92
+-
+-![mutant_dog_tail]
+-3d_static_rotate = 60,-20,-0
+-3d_static_scale = 0.92
+-
+-![mutant_psevdodog_tail]
+-3d_static_rotate = 60,-20,-0
+-3d_static_scale = 0.92
+-
+-![mutant_krovosos_jaw]
+-3d_static_rotate = 60,-20,-0
+-3d_static_scale = 0.92
+-
+-![mutant_burer_hand]
+-3d_static_rotate = 60,-20,-0
+-3d_static_scale = 0.92
+-
+-![mutant_zombie_hand]
+-3d_static_rotate = 60,-20,-0
+-3d_static_scale = 0.92
+-
+-![mutant_snork_leg]
+-3d_static_rotate = 60,-20,-0
+-3d_static_scale = 0.92
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![mutant_flesh_eye]
++; 3d_static_rotate = 60,-20,-0
++; 3d_static_scale = 0.92
++
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![mutant_boar_leg]
++; 3d_static_rotate = 60,-20,-0
++; 3d_static_scale = 0.92
++
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![mutant_flesh_eye]
++; 3d_static_rotate = 60,-20,-0
++; 3d_static_scale = 0.92
++
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![mutant_dog_tail]
++; 3d_static_rotate = 60,-20,-0
++; 3d_static_scale = 0.92
++
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![mutant_psevdodog_tail]
++; 3d_static_rotate = 60,-20,-0
++; 3d_static_scale = 0.92
++
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![mutant_krovosos_jaw]
++; 3d_static_rotate = 60,-20,-0
++; 3d_static_scale = 0.92
++
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![mutant_burer_hand]
++; 3d_static_rotate = 60,-20,-0
++; 3d_static_scale = 0.92
++
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![mutant_zombie_hand]
++; 3d_static_rotate = 60,-20,-0
++; 3d_static_scale = 0.92
++
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![mutant_snork_leg]
++; 3d_static_rotate = 60,-20,-0
++; 3d_static_scale = 0.92
+ 
+ ; quest_items.ltx
+ ![detector_simple]
+@@ -272,8 +282,9 @@
+ 3d_static_scale = 0.92
+ 
+ ; unique_items.ltx
+-![outfit_exo_m1]
+-nightvision_color = 1.0, 0.5, 1.0
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![outfit_exo_m1]
++; nightvision_color = 1.0, 0.5, 1.0
+ 
+ ;w_f1.ltx
+ ![grenade_f1]:default_weapon_params
+@@ -566,8 +577,9 @@
+ hud_collision_offset_rot_16x9					= -0.8,0,0
+ 
+ ; artefacts.ltx
+-![af_base]
+-default_to_ruck = true
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![af_base]
++; default_to_ruck = true
+ 
+ ![af_drops]
+ 3d_static_rotate			= -50,80,180
+@@ -626,9 +638,10 @@
+ affect_hud = false
+ 
+ ;weapons.ltx
+-![ammo_base]
+-3d_static_rotate = 11,-12,1
+-3d_static_scale = 0.75
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![ammo_base]
++; 3d_static_rotate = 11,-12,1
++; 3d_static_scale = 0.75
+ 
+ ![ammo_9x18_fmj]
+ 3d_static_scale	= 0.85
+@@ -660,8 +673,9 @@
+ ![wpn_addon_scope]
+ 3d_static_rotate = 0,-90,-90
+ 
+-![wpn_addon_scope_susat]
+-3d_static_rotate = 0,-90,0
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![wpn_addon_scope_susat]
++; 3d_static_rotate = 0,-90,0
+ 
+ ![wpn_addon_silencer]
+ 3d_static_rotate = 0,-90,0
+@@ -1239,16 +1253,19 @@
+ ![killer_outfit]
+ glass_present = true
+ 
+-![military_commander_outfit]
+-glass_present = true
+-3d_static_scale = 0.85
+-
+-![military_stalker_outfit]
+-glass_present = true
+-3d_static_scale = 0.85
+-
+-![outfit_exo_m1]
+-glass_present = true
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![military_commander_outfit]
++; glass_present = true
++; 3d_static_scale = 0.85
++
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![military_stalker_outfit]
++; glass_present = true
++; 3d_static_scale = 0.85
++
++; OP22 inactive: base absent in effective system.ltx (last IX-Ray log).
++; ![outfit_exo_m1]
++; glass_present = true
+ 
+ ![outfit_killer_m1]
+ glass_present = true

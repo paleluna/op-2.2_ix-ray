@@ -1,0 +1,78 @@
+{
+  "files": 78620,
+  "extensions": 75,
+  "checked_headers": 31234,
+  "statuses": {
+    "header_accepted": 31233,
+    "header_mismatch": 1
+  },
+  "format_matrix": [
+    {
+      "format": "AI map",
+      "value": "8",
+      "status": "header_accepted",
+      "files": 65
+    },
+    {
+      "format": "ALife spawn",
+      "value": "8",
+      "status": "header_accepted",
+      "files": 1
+    },
+    {
+      "format": "DDS magic",
+      "value": "44445320",
+      "status": "header_accepted",
+      "files": 24370
+    },
+    {
+      "format": "DDS magic",
+      "value": "ffd8ffe0",
+      "status": "header_mismatch",
+      "files": 1
+    },
+    {
+      "format": "OGF mesh",
+      "value": "4",
+      "status": "header_accepted",
+      "files": 6601
+    },
+    {
+      "format": "collision mesh",
+      "value": "4",
+      "status": "header_accepted",
+      "files": 65
+    },
+    {
+      "format": "game graph",
+      "value": "8",
+      "status": "header_accepted",
+      "files": 1
+    },
+    {
+      "format": "level geometry",
+      "value": "14",
+      "status": "header_accepted",
+      "files": 65
+    },
+    {
+      "format": "level.spawn first packet tag",
+      "value": "1",
+      "status": "header_accepted",
+      "files": 65
+    }
+  ],
+  "note": "Accepted header does not prove complete resource compatibility; OMF, level.geom, GCT, particle, shader, audio, XML and DLTX/config schema require further parser-specific or runtime validation. Files in packed archives and outside active gamedata not tested.",
+  "manual_review": "65 level.spawn files contain chunks of M_SPAWN packets, not global ALife header. All first packet tags are 1.",
+  "mismatches": [
+    {
+      "path": "gamedata/textures/ui/aem_ui_npc.dds",
+      "format": "DDS magic",
+      "header_value": "ffd8ffe0",
+      "accepted_values": "44445320",
+      "status": "header_mismatch",
+      "evidence": "direct header",
+      "ixray_loader": "Layers/xrRenderDX9/DDSTextureLoader9.h:60"
+    }
+  ]
+}

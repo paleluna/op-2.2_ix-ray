@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "scope": "proposed patch only; never deployed",
+  "files": [
+    {
+      "file": "gamedata/scripts/op22_compat.script",
+      "before_sha256": "8f6b044e5a71877db62c48464b8c497855d91e33b11ab14a6f0f71aba0321a6a",
+      "after_sha256": "163f2cad4004fb9e94933e390f2e91ad7ea4a7efd8a5c56118fb7df2a269a37e",
+      "changes": [
+        "INI_SAVE_AS",
+        "KEYBOARD_HELPER"
+      ],
+      "before_size": 5012,
+      "after_size": 6920
+    },
+    {
+      "file": "gamedata/scripts/binders/bind_actor.script",
+      "before_sha256": "eb48a43d6fd13cf512e381eced02cea4e33ecca54b4a25cd726e2954b12dbb5a",
+      "after_sha256": "40af794ea61704eee8cd60b63f1cfa8a97325c61494d0e7ed95db845d6ca1ed4",
+      "changes": [
+        "KEYBOARD_BIND",
+        "KEYBOARD_UNBIND_BOTH"
+      ],
+      "before_size": 29456,
+      "after_size": 29151
+    },
+    {
+      "file": "gamedata/scripts/binders/bind_ggun.script",
+      "before_sha256": "54150cad8b3b345e9496ffb78ab9a8845e6f45e72a701d0477b1250a0723459d",
+      "after_sha256": "5deba02258084d3fad1b55eb5de66f5ef6f6a0284ac98dc9611b875fd523cbc9",
+      "changes": [
+        "PACKET_MATRIX"
+      ],
+      "before_size": 26019,
+      "after_size": 26035
+    },
+    {
+      "file": "gamedata/configs/mod_system_ixray.ltx",
+      "before_sha256": "83aaaaf54ceb25b0789c01778b50fcbebf18cccbe23cd84655ab5d0181117bfb",
+      "after_sha256": "e173b3a71e173058635f943759a3bbbb245760bf17836f473f81a6f77be2c163",
+      "changes": [
+        "DLTX_MISSING_BASE_17_BLOCKS"
+      ],
+      "before_size": 36749,
+      "after_size": 38086
+    }
+  ],
+  "patch_sha256": "f51ae0330578ed07d0942e2827ed6b676e3a43e1d80a03d5e1944c67560a0d21"
+}

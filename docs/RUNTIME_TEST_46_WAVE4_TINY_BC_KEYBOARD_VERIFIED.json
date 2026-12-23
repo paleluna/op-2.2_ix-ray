@@ -1,0 +1,30 @@
+{
+  "test": "wave4-keyboard-textures",
+  "bin": "bin_ixray_wave4",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "termination_reason": "timeout",
+  "elapsed_seconds": 161.7,
+  "exit_code": 0,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-15.16.35-paleluna.log",
+  "log_sha256": "29B2ADF48C6205FBC1E7C85373D30E45EB6684EA487474D465A953F8FC024AD2",
+  "dltx_errors": 0,
+  "callbacks": [],
+  "class_registration": [],
+  "fatal_fields": [],
+  "stack": [],
+  "reached_new_game": true,
+  "probe": [
+    "REGISTRATION_PASS",
+    "OBSERVATION false presses=0 releases=0 lookups=0"
+  ],
+  "probe_sha256": "ff84bf29fdf2cea31de35c2f852925c33c7e5284ee2dd44f8d02006ba1edb48e",
+  "renderer_markers": [
+    "* DX9 tiny BC fallback [1\\1_123_bump#] 1x1 DXT5 -> A8R8G8B8, RGBA[0]=(129,127,129,255)",
+    "* DX9 tiny BC fallback [1\\1_123_bump] 1x1 DXT5 -> A8R8G8B8, RGBA[0]=(129,127,129,255)"
+  ],
+  "result": "PASS native keyboard registration and actual original DXT5 GPU fallback; real physical keyboard callback pending"
+}

@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Map confirmed OP detector slot 8 to IX slot 9, only the observed callsites."""
+from pathlib import Path
+import argparse,difflib,hashlib,json
+from nsafe_alias_patch import atomic
+ROOT=Path(__file__).resolve().parents[1];LOCAL=ROOT/'.local/detector-slot';PATCH=ROOT/'patches/op22-detector-slot.patch';META=ROOT/'patches/DETECTOR_SLOT.json'
+OLD=b'slots={NO_ACT_SLOT=0,KNIFE=1,PISTOL=2,RIFLE=3,BOLT=6,OUTFIT=7,PDA=8}'
+NEW=OLD[:-1]+b',DETECTOR_ARTS=9}'
+FILES={'gamedata/scripts/op22_compat.script':(OLD,NEW,1),'gamedata/scripts/bind_det_arts.script':(b'inventory_slots.DETECTOR_ARTS',b'op22_compat.slots.DETECTOR_ARTS',3)}
+def sha(b):return hashlib.sha256(b).hexdigest()
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--game-root',required=True,type=Path);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--prepare',action='store_true');g.add_argument('--apply',action='store_true');g.add_argument('--restore',action='store_true');a=p.parse_args();dev=a.game_root.resolve(strict=True)
+ if not dev.name.casefold().endswith(' dev') or not (dev/'bin_ixray_storyassign').is_dir():raise ValueError('dev only')
+ diffs=[];records=[];changes=[]
+ for rel,(old,new,count) in FILES.items():
+  path=(dev/rel).resolve(strict=True);assert path.is_relative_to(dev/'gamedata');cur=path.read_bytes();before=LOCAL/'before'/rel;after=LOCAL/'after'/rel
+  if a.prepare:
+   assert cur.count(old)==count;result=cur.replace(old,new);atomic(before,cur);atomic(after,result);diffs.append(b''.join(difflib.diff_bytes(difflib.unified_diff,cur.splitlines(keepends=True),result.splitlines(keepends=True),fromfile=('a/'+rel).encode(),tofile=('b/'+rel).encode())));records.append({'file':rel,'before_sha256':sha(cur),'after_sha256':sha(result),'replacements':count})
+  else:
+   m=json.loads(META.read_text(encoding='utf-8'));record=next(x for x in m['files'] if x['file']==rel);b=before.read_bytes();n=after.read_bytes();assert sha(b)==record['before_sha256'] and sha(n)==record['after_sha256'] and sha(PATCH.read_bytes())==m['patch_sha256'];assert cur in (b,n);changes.append((path,n if a.apply else b))
+ if a.prepare:
+  diff=b''.join(diffs);PATCH.write_bytes(diff);META.write_text(json.dumps({'files':records,'patch_sha256':sha(diff),'source_evidence':'OP original inventory_slots.DETECTOR_ARTS=8; defines.ltx D_SIMDET inherits slot=8. IX inventory_item.cpp loads slot+1; inventory_space.h DEVICE_SLOT=9. No unsupported slot aliases or RUCK sentinel.'},indent=2)+'\n',encoding='utf-8',newline='\n');print('Prepared patch; dev unchanged');return
+ for path,target in changes:
+  if path.read_bytes()!=target:atomic(path,target)
+  assert path.read_bytes()==target
+ print('Verified two files', 'applied' if a.apply else 'restored')
+if __name__=='__main__':main()

@@ -1,0 +1,73 @@
+--- a/gamedata/scripts/op22_compat.script
++++ b/gamedata/scripts/op22_compat.script
+@@ -147,6 +147,48 @@
+     end
+ end
+ 
++-- OP handlers receive only the active item. IX receives owner, weapon.
++local function op22_zoom_callback(native_name, ix_name)
++    local ok, id = pcall(function() return callback[native_name] end)
++    if ok and id ~= nil then return id, false end
++    ok, id = pcall(function() return callback[ix_name] end)
++    if ok and id ~= nil then return id, true end
++    SemiLog("OP22 missing zoom callback: "..native_name.." / "..ix_name)
++    return nil, false
++end
++
++local function op22_ix_zoom_in(binder, owner, active_item)
++    return binder:on_zoom_in(active_item)
++end
++
++local function op22_ix_zoom_out(binder, owner, active_item)
++    return binder:on_zoom_out(active_item)
++end
++
++function bind_zoom_events(binder)
++    local zoom_in, ix_in = op22_zoom_callback("on_zoom_in", "weapon_zoom_in")
++    local zoom_out, ix_out = op22_zoom_callback("on_zoom_out", "weapon_zoom_out")
++    binder._op22_zoom_in = zoom_in
++    binder._op22_zoom_out = zoom_out
++    if zoom_in ~= nil then
++        binder.object:set_callback(zoom_in, ix_in and op22_ix_zoom_in or binder.on_zoom_in, binder)
++    end
++    if zoom_out ~= nil then
++        binder.object:set_callback(zoom_out, ix_out and op22_ix_zoom_out or binder.on_zoom_out, binder)
++    end
++end
++
++function unbind_zoom_events(binder)
++    if binder._op22_zoom_in ~= nil then
++        binder.object:set_callback(binder._op22_zoom_in, nil)
++        binder._op22_zoom_in = nil
++    end
++    if binder._op22_zoom_out ~= nil then
++        binder.object:set_callback(binder._op22_zoom_out, nil)
++        binder._op22_zoom_out = nil
++    end
++end
++
+ function op22_has_callback(key)
+     if op22_cb_cache[key] == nil then
+         local ok, value = pcall(function() return callback[key] end)
+--- a/gamedata/scripts/binders/bind_actor.script
++++ b/gamedata/scripts/binders/bind_actor.script
+@@ -44,8 +44,7 @@
+ 	self.object:set_callback(callback.death, self.death_callback, self)
+ 	op22_compat.bind_keyboard_events(self)
+ 	if op22_has_callback("on_object_hit") then self.object:set_callback(callback.on_object_hit, self.on_object_hit, self) end
+-	self.object:set_callback(callback.on_zoom_in, self.on_zoom_in, self)
+-	self.object:set_callback(callback.on_zoom_out, self.on_zoom_out, self)
++	op22_compat.bind_zoom_events(self)
+ 	if op22_has_callback("on_before_actor_change_level") then self.object:set_callback_ex(callback.on_before_actor_change_level, self.on_before_actor_change_level,self) end
+ 	if op22_has_callback("on_after_fail_actor_change_level") then self.object:set_callback(callback.on_after_fail_actor_change_level, self.on_after_fail_actor_change_level,self) end
+ 	
+@@ -564,8 +563,7 @@
+ 	self.object:set_callback(callback.death, nil)
+ 	op22_compat.unbind_keyboard_events(self)
+ 	if op22_has_callback("on_object_hit") then self.object:set_callback(callback.on_object_hit, nil) end
+-	self.object:set_callback(callback.on_zoom_in, nil)
+-	self.object:set_callback(callback.on_zoom_out, nil)
++	op22_compat.unbind_zoom_events(self)
+ 	if op22_has_callback("on_before_actor_change_level") then self.object:set_callback_ex(callback.on_before_actor_change_level, nil) end
+ 	if op22_has_callback("on_after_fail_actor_change_level") then self.object:set_callback(callback.on_after_fail_actor_change_level, nil) end
+ 

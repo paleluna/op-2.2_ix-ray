@@ -1,0 +1,140 @@
+--- a/gamedata/scripts/op22_compat.script
++++ b/gamedata/scripts/op22_compat.script
+@@ -204,7 +204,7 @@
+ end
+ 
+ -- IX inventory slots from EInventorySlots. Zero denotes no active slot.
+-slots={NO_ACT_SLOT=0,KNIFE=1,PISTOL=2,RIFLE=3,BOLT=6,OUTFIT=7,PDA=8,DETECTOR_ARTS=9}
++slots={NO_ACT_SLOT=0,KNIFE=1,PISTOL=2,RIFLE=3,BOLT=6,OUTFIT=7,PDA=8,DETECTOR_ARTS=9,SHOTGUN=14}
+ function slot_count() return 27 end
+ function matches_slot(owner,wanted,slot)
+     assert(slot~=nil,"OP22 slot mapping missing")
+--- a/gamedata/scripts/repair_check.script
++++ b/gamedata/scripts/repair_check.script
+@@ -57,7 +57,7 @@
+ 	["repair_item_weapon"] = {
+ 		repair_func=function(repobj)
+ 			local item_slot=repobj:get_slot()
+-			if item_slot==op22_compat.slots.PISTOL or item_slot==op22_compat.slots.RIFLE or item_slot==inventory_slots.SHOTGUN then
++			if item_slot==op22_compat.slots.PISTOL or item_slot==op22_compat.slots.RIFLE or item_slot==op22_compat.slots.SHOTGUN then
+ 				local condition=repobj:condition()
+ 				if condition > cond_ok then
+ 					sms("repair_repkit_2", nil, "nano")
+@@ -240,7 +240,7 @@
+ 
+ 	local item_in_slot_1 = db.actor:item_in_slot(op22_compat.slots.PISTOL)
+ 	local item_in_slot_2 = db.actor:item_in_slot(op22_compat.slots.RIFLE)
+-	local item_in_slot_13 = db.actor:item_in_slot(inventory_slots.SHOTGUN)
++	local item_in_slot_13 = db.actor:item_in_slot(op22_compat.slots.SHOTGUN)
+ 	if (item_in_slot_1 ~= nil) then 
+ 		return true
+ 	elseif (item_in_slot_2 ~= nil) then 
+@@ -366,15 +366,15 @@
+ end
+ 
+ function is_upgrade_13st_stvol_kalibr(actor, trader)
+-	return is_upgrade_stvol(inventory_slots.SHOTGUN,is_upgrade_kalibr)
++	return is_upgrade_stvol(op22_compat.slots.SHOTGUN,is_upgrade_kalibr)
+ end
+ 
+ function is_upgrade_13st_stvol_otdaca(actor, trader)
+-	return is_upgrade_stvol(inventory_slots.SHOTGUN,is_upgrade_otdaca)
++	return is_upgrade_stvol(op22_compat.slots.SHOTGUN,is_upgrade_otdaca)
+ end
+ 
+ function is_upgrade_13st_stvol_ves(actor, trader)
+-	return is_upgrade_stvol(inventory_slots.SHOTGUN,is_upgrade_ves)
++	return is_upgrade_stvol(op22_compat.slots.SHOTGUN,is_upgrade_ves)
+ end
+ 
+ function is_upgrade_13st_stvol_all_precond(actor, trader)
+@@ -456,7 +456,7 @@
+ 	if db.actor ~= nil then 
+ 		is_upgrade_any_slot(op22_compat.slots.PISTOL)
+ 		is_upgrade_any_slot(op22_compat.slots.RIFLE)
+-		is_upgrade_any_slot(inventory_slots.SHOTGUN)
++		is_upgrade_any_slot(op22_compat.slots.SHOTGUN)
+ 	end
+ end
+ 
+@@ -481,7 +481,7 @@
+ end
+ 
+ function trader_check_money_upgr_s13(actor, trader)
+-	return trader_check_money_upgr(inventory_slots.SHOTGUN)
++	return trader_check_money_upgr(op22_compat.slots.SHOTGUN)
+ end
+ 
+ -- забираем бабло, стартуем таймер апгрейда
+@@ -528,15 +528,15 @@
+ end
+ 
+ function trader_upgrade_weapon_s13_kalibr(actor, trader)
+-	trader_upgrade_weapon(inventory_slots.SHOTGUN,trader,is_upgrade_kalibr)
++	trader_upgrade_weapon(op22_compat.slots.SHOTGUN,trader,is_upgrade_kalibr)
+ end
+ 
+ function trader_upgrade_weapon_s13_otdaca(actor, trader)
+-	trader_upgrade_weapon(inventory_slots.SHOTGUN,trader,is_upgrade_otdaca)
++	trader_upgrade_weapon(op22_compat.slots.SHOTGUN,trader,is_upgrade_otdaca)
+ end
+ 
+ function trader_upgrade_weapon_s13_ves(actor, trader)
+-	trader_upgrade_weapon(inventory_slots.SHOTGUN,trader,is_upgrade_ves)
++	trader_upgrade_weapon(op22_compat.slots.SHOTGUN,trader,is_upgrade_ves)
+ end
+ 
+ -- забираем ствол на апгрейд
+@@ -898,7 +898,7 @@
+ 	add_slot_phrase(dlg,op22_compat.slots.OUTFIT)
+ 	add_slot_phrase(dlg,op22_compat.slots.PISTOL)
+ 	add_slot_phrase(dlg,op22_compat.slots.RIFLE)
+-	add_slot_phrase(dlg,inventory_slots.SHOTGUN)
++	add_slot_phrase(dlg,op22_compat.slots.SHOTGUN)
+ 	dlg:AddPhrase("need_more","999", "1", -10000) --на начало диалогов
+ 	dlg
+ 		:AddPhrase("need_anything_"..tostring(reject_phrase_id), "1000", "1", -10000)
+--- a/gamedata/scripts/xr_effects.script
++++ b/gamedata/scripts/xr_effects.script
+@@ -1101,7 +1101,7 @@
+ 	if has_info("bar_arena_fight_1") then  
+ 		db.actor:activate_slot(op22_compat.slots.PISTOL)
+ 	elseif has_info("bar_arena_fight_2") then 
+-		db.actor:activate_slot(inventory_slots.SHOTGUN)
++		db.actor:activate_slot(op22_compat.slots.SHOTGUN)
+ 	elseif has_info("bar_arena_fight_3") then
+ 		db.actor:activate_slot(op22_compat.slots.PISTOL)
+ 	elseif has_info("bar_arena_fight_7") then
+--- a/gamedata/scripts/inventory.script
++++ b/gamedata/scripts/inventory.script
+@@ -145,7 +145,7 @@
+ 			db.actor:item_in_slot(op22_compat.slots.KNIFE),
+ 			db.actor:item_in_slot(op22_compat.slots.PISTOL),
+ 			db.actor:item_in_slot(op22_compat.slots.RIFLE),
+-			db.actor:item_in_slot(inventory_slots.SHOTGUN)
++			db.actor:item_in_slot(op22_compat.slots.SHOTGUN)
+ 		}
+ 		-- Перебираем слоты
+ 		for _, slot in pairs(slots) do
+--- a/gamedata/scripts/binders/bind_monster.script
++++ b/gamedata/scripts/binders/bind_monster.script
+@@ -474,7 +474,7 @@
+ 	[op22_compat.slots.KNIFE]=false,
+ 	[op22_compat.slots.PISTOL]=true,
+ 	[op22_compat.slots.RIFLE]=true,
+-	[inventory_slots.SHOTGUN]=true
++	[op22_compat.slots.SHOTGUN]=true
+ }
+ function monster_binder:drop(prob)
+ 	if math.random() < prob and not _G.Inventory:on_belt("af_idol_monolita") then 
+--- a/gamedata/scripts/ui/ui_storage_viewer.script
++++ b/gamedata/scripts/ui/ui_storage_viewer.script
+@@ -1305,7 +1305,7 @@
+ 		[op22_compat.slots.KNIFE]=true,
+ 		[op22_compat.slots.PISTOL]=true,
+ 		[op22_compat.slots.RIFLE]=true,
+-		[inventory_slots.SHOTGUN]=true,
++		[op22_compat.slots.SHOTGUN]=true,
+ 		[op22_compat.slots.OUTFIT]=true
+ 	}
+ 	for slot=0,op22_compat.slot_count()-1 do

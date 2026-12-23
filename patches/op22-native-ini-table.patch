@@ -1,0 +1,129 @@
+diff --git a/src/xrServerEntities/xrServer_Objects_script.cpp b/src/xrServerEntities/xrServer_Objects_script.cpp
+--- a/src/xrServerEntities/xrServer_Objects_script.cpp
++++ b/src/xrServerEntities/xrServer_Objects_script.cpp
+@@ -13,6 +13,11 @@
+ #include "xrServer_script_macroses.h"
+ #include "../xrScripts/exports/script_ini_file.h"
+ #include <cstring>
++#include <cstdio>
++#include <cmath>
++#include <climits>
++#include <string>
++#include <luabind/raw_policy.hpp>
+ 
+ using namespace luabind;
+ 
+@@ -38,6 +43,104 @@
+     const shared_str replacement = text;
+     xr_delete(abstract->m_ini_file);
+     abstract->m_ini_string = replacement;
++}
++
++// OP-2.2 stores two-level INI tables in the same serialized custom_data.
++// Read parsed sections as fresh tables of strings (null INI values are nil).
++static luabind::object op22_get_ini_lua_table(CSE_Abstract* abstract, lua_State* L)
++{
++    auto result = luabind::newtable(L);
++    for (const auto& section : abstract->spawn_ini().sections())
++    {
++        auto values = luabind::newtable(L);
++        for (const auto& line : section.Data)
++            if (*line.first && *line.second)
++                values[*line.first] = *line.second;
++        if (*section.Name)
++            result[*section.Name] = values;
++    }
++    return result;
++}
++
++static void op22_set_ini_lua_table(CSE_Abstract* abstract, const luabind::object& table)
++{
++    if (!table.is_valid() || table.type() != LUA_TTABLE)
++    {
++        Msg("! ERROR input for set_lua_table() not valid or not table");
++        return;
++    }
++    std::string text;
++    for (auto section = table.begin(); section != table.end(); ++section)
++    {
++        const luabind::object key = section.key();
++        const luabind::object values = *section;
++        if (values.type() != LUA_TTABLE || key.type() != LUA_TSTRING)
++        {
++            Msg("! ERROR set_ini_lua_table() - invalid section");
++            continue;
++        }
++        const char* section_name = luabind::object_cast<const char*>(key);
++        if (!section_name || std::strlen(section_name) > 508)
++        {
++            Msg("! ERROR set_ini_lua_table() - invalid section name length");
++            return;
++        }
++        text += '['; text += section_name; text += "]\n";
++        for (auto field = values.begin(); field != values.end(); ++field)
++        {
++            const luabind::object field_key = field.key();
++            const luabind::object field_value = *field;
++            std::string name, value;
++            char number[128];
++            if (field_key.type() == LUA_TNUMBER)
++            {
++                const double n = luabind::object_cast<double>(field_key);
++                if (!std::isfinite(n) || n < INT_MIN || n > INT_MAX)
++                {
++                    Msg("! ERROR set_ini_lua_table() - numeric key out of range");
++                    continue;
++                }
++                std::snprintf(number, sizeof(number), "%i", static_cast<int>(n));
++                name = number;
++            }
++            else if (field_key.type() == LUA_TSTRING)
++                name = luabind::object_cast<const char*>(field_key);
++            else
++            {
++                Msg("! ERROR set_ini_lua_table() - invalid key type");
++                continue;
++            }
++            switch (field_value.type())
++            {
++            case LUA_TBOOLEAN:
++                value = luabind::object_cast<bool>(field_value) ? "true" : "false";
++                break;
++            case LUA_TNUMBER:
++                std::snprintf(number, sizeof(number), "%f", static_cast<double>(luabind::object_cast<float>(field_value)));
++                value = number;
++                break;
++            case LUA_TSTRING:
++                value = luabind::object_cast<const char*>(field_value);
++                if (value.size() >= 512)
++                {
++                    Msg("~ WARNING value param more great at size[512] for key[%s]. truncate.", name.c_str());
++                    value.resize(511);
++                }
++                break;
++            default:
++                Msg("! ERROR set_ini_lua_table() - invalid value type");
++                continue;
++            }
++            // Avoid original fixed-buffer overflow on oversized names/lines.
++            if (name.size() >= 128 || name.size() + value.size() + 4 >= 520)
++            {
++                Msg("! ERROR set_ini_lua_table() - oversized INI line");
++                return;
++            }
++            text += name; text += " = "; text += value; text += '\n';
++        }
++    }
++    op22_set_ini_lua_string(abstract, text.c_str());
+ }
+ 
+ namespace xrServerObjectsScript
+@@ -133,6 +236,8 @@
+ 			.def			("clsid",			&BaseType::script_clsid)
+ 			.def			("spawn_ini",		&get_spawn_ini)
+ 			.def			("set_ini_lua_string", &op22_set_ini_lua_string)
++			.def			("get_ini_lua_table", &op22_get_ini_lua_table, raw<2>())
++			.def			("set_ini_lua_table", &op22_set_ini_lua_table)
+ 			.def			("STATE_Read",		&BaseType::STATE_Read, &WrapType::STATE_Read_static)
+ 			.def			("STATE_Write",		&BaseType::STATE_Write, &WrapType::STATE_Write_static)
+ 			.def			("UPDATE_Read",		&BaseType::UPDATE_Read, &WrapType::UPDATE_Read_static)

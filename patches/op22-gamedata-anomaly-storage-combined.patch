@@ -1,0 +1,139 @@
+diff --git a/gamedata/scripts/op22_compat.script b/gamedata/scripts/op22_compat.script
+--- a/gamedata/scripts/op22_compat.script
++++ b/gamedata/scripts/op22_compat.script
+@@ -48,22 +48,7 @@
+ function queues() return manager end
+ 
+ function read_spawn_ini(obj)
+-    local ini = obj:spawn_ini()
+-    local t = {}
+-    if ini then
+-        ini:section_for_each(function(section)
+-            local values={}
+-            for i=0,ini:line_count(section)-1 do
+-                local ok,k,v=ini:r_line(section,i,"","")
+-                if ok then values[k]=v end
+-            end
+-            t[section]=values
+-            return false
+-        end)
+-    end
+-    local status=keyvals("op22_anoms"):get("status",{})[obj:name()]
+-    if status then t.dyn_anom={status=status} end
+-    return t
++    return obj:get_ini_lua_table()
+ end
+ 
+ local params
+@@ -84,18 +69,87 @@
+     return params:save_as("")
+ end
+ function op22_anom_data(sobj)
+-    local changes = keyvals("op22_anoms"):get("status", {})
+-    local status = changes[sobj:name()]
+-    if not status then
+-        local ini=sobj:spawn_ini()
+-        if ini and ini:section_exist("dyn_anom") and ini:line_exist("dyn_anom","status") then
+-            status=ini:r_string("dyn_anom","status")
++    return sobj:get_ini_lua_table()
++end
++local function anomaly_ini_update(raw, data, status)
++    local nl = raw:find("\r\n", 1, true) and "\r\n" or "\n"
++    local lines, pos = {}, 1
++    while pos <= #raw do
++        local e = raw:find("\n", pos, true)
++        local body, ending
++        if e then
++            body, ending = raw:sub(pos,e-1), "\n"
++            if body:sub(-1) == "\r" then body, ending = body:sub(1,-2), "\r\n" end
++            pos = e+1
++        else
++            body, ending = raw:sub(pos), ""
++            pos = #raw+1
+         end
+-    end
+-    return {dyn_anom={status=status}}
++        lines[#lines+1] = {body=body, ending=ending}
++    end
++    local found, active, key_at, insert_at = false, false, nil, nil
++    for i,line in ipairs(lines) do
++        local name, tail = line.body:match("^%s*%[([^%]]+)%](.*)$")
++        if name then
++            if active then insert_at = i; active = false end
++            if name:lower() == "dyn_anom" then
++                if found then return nil, "repeated dyn_anom section" end
++                tail = tail:match("^%s*(.-)%s*$")
++                if tail ~= "" and tail:sub(1,1) ~= ";" and tail:sub(1,2) ~= "//" then
++                    return nil, "non-plain dyn_anom section"
++                end
++                found, active = true, true
++            end
++        elseif active then
++            local rest = line.body:match("^%s*status%s*=(.*)$")
++            if rest == nil then rest = line.body:match("^%s*status%s*(;.*)$") end
++            if rest == nil and line.body:match("^%s*status%s*$") then rest = "" end
++            if rest ~= nil then
++                if key_at then return nil, "repeated dyn_anom status" end
++                key_at = i
++            end
++        end
++    end
++    if not found then
++        if data.dyn_anom ~= nil then return nil, "dyn_anom has no plain local section" end
++        local sep = #raw > 0 and raw:sub(-1) ~= "\n" and nl or ""
++        return raw..sep.."[dyn_anom]"..nl.."status = "..status..nl
++    end
++    if key_at then
++        local body = lines[key_at].body
++        local comment = body:match("(%s*;.*)$") or body:match("(%s*//.*)$") or ""
++        lines[key_at].body = (body:match("^(%s*)") or "").."status = "..status..comment
++    else
++        local at = insert_at or (#lines+1)
++        if at > 1 and lines[at-1].ending == "" then lines[at-1].ending = nl end
++        table.insert(lines,at,{body="status = "..status,ending=nl})
++    end
++    local out = {}
++    for _,line in ipairs(lines) do out[#out+1] = line.body..line.ending end
++    return table.concat(out)
+ end
+ function op22_anom_save(sobj,data)
+-    keyvals("op22_anoms"):get("status", {})[sobj:name()]=data.dyn_anom.status
++    local function fail(reason)
++        SemiLog("OP22 anomaly INI unchanged: "..reason.." / "..sobj:name())
++        return false
++    end
++    local status = data.dyn_anom and data.dyn_anom.status
++    if status ~= "on" and status ~= "off" and status ~= "del" then return fail("invalid status") end
++    local actual = sobj:get_ini_lua_table()
++    if actual.dyn_anom and actual.dyn_anom.status == status then return true end
++    if type(sobj.get_ini_lua_string) ~= "function" then return fail("raw INI getter unavailable") end
++    local raw = sobj:get_ini_lua_string() or ""
++    if #raw > 4096 then return fail("existing raw INI exceeds safe limit") end
++    local updated, reason = anomaly_ini_update(raw, actual, status)
++    if not updated then return fail(reason) end
++    if #updated > 4096 then return fail("updated raw INI exceeds safe limit") end
++    sobj:set_ini_lua_string(updated)
++    local checked = sobj:get_ini_lua_table()
++    if sobj:get_ini_lua_string() ~= updated or not checked.dyn_anom or checked.dyn_anom.status ~= status then
++        sobj:set_ini_lua_string(raw)
++        return fail("native roundtrip did not commit status")
++    end
++    return true
+ end
+ function is_21_9_mode() return device().width/device().height >= 2.0 end
+ function is_16_9_mode() return device().width/device().height >= 1.5 and not is_21_9_mode() end
+diff --git a/gamedata/scripts/amk/amk_anoms.script b/gamedata/scripts/amk/amk_anoms.script
+--- a/gamedata/scripts/amk/amk_anoms.script
++++ b/gamedata/scripts/amk/amk_anoms.script
+@@ -591,8 +591,9 @@
+ 		--local anom_id = sobj.id
+ 		local customData=op22_compat.op22_anom_data(sobj)
+ 		customData.dyn_anom = { status = status }
+-		op22_compat.op22_anom_save(sobj,customData)
+-		set_online_anomaly_status(sobj.id, status)
++		if op22_compat.op22_anom_save(sobj,customData) then
++			set_online_anomaly_status(sobj.id, status)
++		end
+ 	end
+ end
+ 

@@ -1,0 +1,9 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrCore/net_utils.h",
+  "before_sha256": "fb71fa86c00dbe76964386bf13065148d3f59dd29e678ebec1ff3aba03c7016b",
+  "after_sha256": "424c7b44acd5039ae926c2081edf4171a1293847fd36f32937016afc7f54d2dc",
+  "patch_sha256": "555f0780f38d155db54b6d2a7a7ba8b730bb9ab124da4fcd006dd2849deb0109",
+  "evidence": "Actual fresh net_packet():w_tell() returned 55, binder payload 266 bytes instead of 18, garbage string and floats. Default constructor omitted B.count initialization.",
+  "ix_contract": "Initialize B.count=0 in constructor; no change to packet payload format, capacity, allocation, or cursor layout. Existing write_start already resets count."
+}

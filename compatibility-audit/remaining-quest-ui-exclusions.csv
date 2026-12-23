@@ -1,0 +1,10 @@
+﻿api,classification,proof,action
+get_table,already implemented,"Callsites CTime game.get_game_time():get_table; current level_script.cpp:2332 .def(""get_table"",&op22_time_get_table)",do not repatch
+get_next,Lua compat-backed,cycle_task:1179 pr_queues(); _g.script:788 returns op22_compat.queues(); op22_compat.script:33-48 table getter; treasure likewise,do not repatch; test persistence if runtime issue
+custom_data,Lua-defined,m_netpk.script:235 class custom_data; :236-270 methods; original xref 1809a2fb0 config literal not method registration,false positive; no duplicate
+GetOPEngineVersionShort,guarded optional old name,UI main menu:46-49 checks nil and shows IX-Ray SoC / OP-2.2 dev fallback,no blocker; do not falsely identify modern engine
+iterate_alife_objects / valid_spawn_id,current native restoration,"alife_simulator_script.cpp:615,624 bindings present",do not repatch
+get_it / get_it_2_id,SP scope defer,game_last_sv.script:1 derives game_sv_mp_script for LastStanding multiplayer; original MP registration 18099b280,defer until multiplayer support requested
+"Lua globals tostring, ipairs, format, lower, class etc",name-only scan noise,"Lua standard/global libraries and class framework definitions, binary literals alone not missing native API",exclude unless concrete runtime missing behavior
+get_user_data / set_user_data,current GBOX family restored elsewhere,script_game_object_script.cpp:51 and xrServer_Objects_ALife_Items_script.cpp:44 bindings; GBOX handled independently,avoid overlap
+PNV / is_pnv / get_current_pnv,delegated resource agent,modern CNVG dedicated legacy adaptation pending validation,avoid overlap

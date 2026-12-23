@@ -1,0 +1,52 @@
+-- Direct transient packet probe. Caller supplies a synchronous, flushed mark(string) sink.
+-- No pcall across compound operations, no actor/game state/save/spawn, no result mutation.
+local function xyz(mark, prefix, v)
+    mark(prefix .. " X_BEGIN"); local x=v.x; mark(prefix .. " X=" .. tostring(x))
+    mark(prefix .. " Y_BEGIN"); local y=v.y; mark(prefix .. " Y=" .. tostring(y))
+    mark(prefix .. " Z_BEGIN"); local z=v.z; mark(prefix .. " Z=" .. tostring(z))
+    return x,y,z
+end
+local function eq(x,y,z, a,b,c)
+    return type(x)=="number" and type(y)=="number" and type(z)=="number"
+        and math.abs(x-a)<0.00001 and math.abs(y-b)<0.00001 and math.abs(z-c)<0.00001
+end
+function run(mark)
+    mark("NET_STEP CONSTRUCT_BEGIN"); local p=net_packet(); mark("NET_STEP CONSTRUCT_OK")
+    mark("NET_STEP W_BEGIN_BEGIN"); p:w_begin(0); mark("NET_STEP W_BEGIN_OK")
+    mark("NET_STEP VECTOR1_BEGIN"); local v1=vector():set(1.25,-2.5,31.75); mark("NET_STEP VECTOR1_OK")
+    mark("NET_STEP W_VEC3_1_BEGIN"); p:w_vec3(v1); mark("NET_STEP W_VEC3_1_OK")
+    mark("NET_STEP VECTOR2_BEGIN"); local v2=vector():set(-7.0,0.125,2.0); mark("NET_STEP VECTOR2_OK")
+    mark("NET_STEP W_VEC3_2_BEGIN"); p:w_vec3(v2); mark("NET_STEP W_VEC3_2_OK")
+    mark("NET_STEP W_U8_BEGIN"); p:w_u8(90); mark("NET_STEP W_U8_OK")
+    mark("NET_STEP W_TELL_BEGIN"); local wt=p:w_tell(); mark("NET_STEP W_TELL="..tostring(wt)); assert(wt==27,"w_tell mismatch")
+    mark("NET_STEP R_SEEK_BEGIN"); p:r_seek(2); mark("NET_STEP R_SEEK_OK")
+    mark("NET_STEP R_TELL0_BEGIN"); local t0=p:r_tell(); mark("NET_STEP R_TELL0="..tostring(t0)); assert(t0==2,"r_tell0 mismatch")
+    mark("NET_STEP TARGET_BEGIN"); local target=vector():set(999,998,997); mark("NET_STEP TARGET_OK")
+    local tx0,ty0,tz0=xyz(mark,"NET_STEP TARGET_PRE",target); assert(eq(tx0,ty0,tz0,999,998,997),"target constructor mismatch")
+    mark("NET_STEP EXPLICIT_BEGIN"); local result=p:r_vec3(target); mark("NET_STEP EXPLICIT_RETURN type="..type(result))
+    local x,y,z=xyz(mark,"NET_STEP RESULT",result); assert(eq(x,y,z,1.25,-2.5,31.75),"explicit result mismatch")
+    local tx,ty,tz=xyz(mark,"NET_STEP TARGET_POST",target); assert(eq(tx,ty,tz,999,998,997),"original placeholder changed")
+    mark("NET_STEP R_TELL1_BEGIN"); local t1=p:r_tell(); mark("NET_STEP R_TELL1="..tostring(t1)); assert(t1-t0==12,"explicit read length")
+    -- Do not write result.x during main test: keep mutation experiment separate.
+    mark("NET_STEP ZEROARG_BEGIN"); local ix=p:r_vec3(); mark("NET_STEP ZEROARG_RETURN type="..type(ix))
+    local zx,zy,zz=xyz(mark,"NET_STEP ZEROARG",ix); assert(eq(zx,zy,zz,-7,0.125,2),"zeroarg result mismatch")
+    mark("NET_STEP R_TELL2_BEGIN"); local t2=p:r_tell(); mark("NET_STEP R_TELL2="..tostring(t2)); assert(t2-t1==12,"zeroarg read length")
+    mark("NET_STEP R_U8_BEGIN"); local sentinel=p:r_u8(); mark("NET_STEP R_U8="..tostring(sentinel)); assert(sentinel==90,"sentinel mismatch")
+    mark("NET_STEP R_EOF_BEGIN"); local eof=p:r_eof(); mark("NET_STEP R_EOF="..tostring(eof)); assert(eof==true,"expected eof")
+    mark("NET_STEP R_TELL3_BEGIN"); local t3=p:r_tell(); mark("NET_STEP R_TELL3="..tostring(t3)); assert(t3==27,"final cursor mismatch")
+    mark("NET_STEP PASS explicit_return placeholder_unchanged read12 zeroarg_read12 sentinel eof")
+    return "OP22_NETPACKET_VEC3_PASS exact_explicit_read_and_zeroarg"
+end
+-- Optional, distinct second experiment; never run it until the main probe passes.
+-- It records each property mutation separately, so a failed assignment cannot obscure read evidence.
+function run_independence(mark)
+    mark("NET_COPY CONSTRUCT_BEGIN"); local p=net_packet(); p:w_begin(0); mark("NET_COPY CONSTRUCT_OK")
+    p:w_vec3(vector():set(1.25,-2.5,31.75)); p:r_seek(2)
+    local target=vector():set(999,998,997)
+    mark("NET_COPY EXPLICIT_BEGIN"); local result=p:r_vec3(target); mark("NET_COPY EXPLICIT_OK")
+    local x,y,z=xyz(mark,"NET_COPY RESULT_PRE",result); assert(eq(x,y,z,1.25,-2.5,31.75),"copy precheck")
+    mark("NET_COPY MUTATE_X_BEGIN"); result.x=777; mark("NET_COPY MUTATE_X_OK")
+    local rx,ry,rz=xyz(mark,"NET_COPY RESULT_POST",result); assert(eq(rx,ry,rz,777,-2.5,31.75),"result mutation failed")
+    local tx,ty,tz=xyz(mark,"NET_COPY TARGET_POST",target); assert(eq(tx,ty,tz,999,998,997),"result aliases placeholder")
+    mark("NET_COPY PASS independent_result")
+end

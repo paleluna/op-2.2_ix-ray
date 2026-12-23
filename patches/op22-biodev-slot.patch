@@ -1,0 +1,42 @@
+--- a/gamedata/scripts/op22_compat.script
++++ b/gamedata/scripts/op22_compat.script
+@@ -204,7 +204,7 @@
+ end
+ 
+ -- IX inventory slots from EInventorySlots. Zero denotes no active slot.
+-slots={NO_ACT_SLOT=0,KNIFE=1,PISTOL=2,RIFLE=3,BOLT=6,OUTFIT=7,PDA=8,DETECTOR_ARTS=9,SHOTGUN=14}
++slots={NO_ACT_SLOT=0,KNIFE=1,PISTOL=2,RIFLE=3,BOLT=6,OUTFIT=7,PDA=8,DETECTOR_ARTS=9,SHOTGUN=14,BIODEV=15}
+ function slot_count() return 27 end
+ function matches_slot(owner,wanted,slot)
+     assert(slot~=nil,"OP22 slot mapping missing")
+--- a/gamedata/scripts/biodetector.script
++++ b/gamedata/scripts/biodetector.script
+@@ -232,7 +232,7 @@
+ 			local sect = sectFound(obj:section())
+ 			if sect then
+ 				local sectData = colors["npcs"][sect]
+-				local partOnBelt = op22_compat.matches_slot(db.actor,"bioradar2",inventory_slots.BIODEV)
++				local partOnBelt = op22_compat.matches_slot(db.actor,"bioradar2",op22_compat.slots.BIODEV)
+ 				if not partOnBelt then
+ 					for i = 1, #sectData["parts"] do
+ 						if _G.Inventory:on_belt(sectData["parts"][i]) then
+@@ -310,7 +310,7 @@
+ 	end
+ --    local t = profile_timer()
+ --    t:start()
+-	local item=db.actor:item_in_slot(inventory_slots.BIODEV) 
++	local item=db.actor:item_in_slot(op22_compat.slots.BIODEV) 
+ 	if item and bioradars[item:section()] and not bind_actor.scopeUsed then
+ 		detectorShowed = true
+ 		new_x = screen.width
+--- a/gamedata/scripts/akill/test_caps.script
++++ b/gamedata/scripts/akill/test_caps.script
+@@ -25,7 +25,7 @@
+ 
+ function test_caps_death(victim,wpn)
+ 	if not isMonster(victim) then return end
+-	local camera = op22_compat.matches_slot(db.actor,"action_camera",inventory_slots.BIODEV)
++	local camera = op22_compat.matches_slot(db.actor,"action_camera",op22_compat.slots.BIODEV)
+ 	if not has_info("akim_test_start") or has_info("akim_test_done") or not camera or not wpn then
+ 		return
+ 	end

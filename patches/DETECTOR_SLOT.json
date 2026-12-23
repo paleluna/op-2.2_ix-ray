@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "file": "gamedata/scripts/op22_compat.script",
+      "before_sha256": "1dfb8fca9ab388b9229530b566c23c11aad079f1d57e766635d344300fb9f7b3",
+      "after_sha256": "78475f75fc2945b68ca8551cfddaef33e22c6f85647f1440c047b8b77f4b72c3",
+      "replacements": 1
+    },
+    {
+      "file": "gamedata/scripts/bind_det_arts.script",
+      "before_sha256": "6640f3a664dd28d71597e3fe6a85814f851d9e609712a0d7e04fdc0fd66cc95d",
+      "after_sha256": "a24aac5797bc71b1319ef72437d9b687807822dfba88c1cd61651ea2d18b155f",
+      "replacements": 3
+    }
+  ],
+  "patch_sha256": "dd046b764b1ae3b547144e92d5b414869ed863527bf646292dbebade5a224047",
+  "source_evidence": "OP original inventory_slots.DETECTOR_ARTS=8; defines.ltx D_SIMDET inherits slot=8. IX inventory_item.cpp loads slot+1; inventory_space.h DEVICE_SLOT=9. No unsupported slot aliases or RUCK sentinel."
+}

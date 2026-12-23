@@ -18,10 +18,17 @@ def check_tools():
  vs=capture([str(p),'-latest','-products','*','-requires','Microsoft.VisualStudio.Component.VC.Tools.x86.x64','-property','installationPath']) if p.is_file() else None
  tools['vs_msvc_x64']=bool(vs)
  if vs:
-  install=Path(vs);tools['vs_cmake']=bool(list(install.glob('Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe')))
+  install=Path(vs); bundled=install/'Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe'
+  tools['vs_cmake']=bundled.is_file()
+  version=capture([str(bundled),'--version']) if bundled.is_file() else None
+  tools['vs_cmake_version']=version.splitlines()[0] if version else None
+  tools['installed_msvc_x64']=[k.parent.parent.parent.parent.name for k in sorted(install.glob('VC/Tools/MSVC/*/bin/Hostx64/x64/cl.exe'))]
+  tools['vs_remote_debug_monitor']=(install/'Common7/IDE/Remote Debugger/x64/msvsmon.exe').is_file()
+  tools['vs_ide_debugger']=(install/'Common7/IDE/devenv.exe').is_file()
  else:tools['vs_cmake']=False
  kit=Path(os.environ.get('ProgramFiles(x86)','C:/Program Files (x86)'))/'Windows Kits'/'10'/'Debuggers'/'x64'
  tools['windows_sdk_cdb']= (kit/'cdb.exe').is_file()
+ tools['windows_sdk_versions']=[p.name for p in sorted((kit.parents[1]/'Include').glob('*')) if (p/'um/Windows.h').is_file()]
  return tools
 def log_info(dev):
  logs=dev/'_appdata_ixray_'/'logs'
@@ -61,11 +68,11 @@ def main():
  if not source_in_repo:blocked.append('source tree outside repo; do not run build until copied/checked out under .local')
  if not tools['vs_msvc_x64']:blocked.append('Visual Studio 2022/MSVC x64 toolchain not detected')
  if not (tools['cmake'] or tools['vs_cmake']):blocked.append('CMake not detected; required >=3.26')
- if not (tools['cdb'] or tools['windbg'] or tools['windows_sdk_cdb'] or tools['vs_msvc_x64']):blocked.append('Debugger not detected')
- if not pdbs:blocked.append('No matching PDB files beside current IX-Ray binaries; need symbolized build')
+ if not (tools['cdb'] or tools['windbg'] or tools['windows_sdk_cdb'] or tools.get('vs_ide_debugger')):blocked.append('Standalone debugger client not detected (VS remote monitor is not a debugger client)')
+ if not pdbs:blocked.append('No PDB files beside current IX-Ray binaries; verify original CI symbols or use matching newly built binary/PDB pairs')
  result={'pinned_expected':PINNED,'source_commit':commit,'source_build_files':files,'source_inside_repo_local':source_in_repo,'source_complete_for_configure':source_complete,'tools':tools,'current_symbols':pdbs,'current_binaries':bins,'blocking_issues':blocked,'latest_log':log_info(game),
  'build_plan':'CMake >=3.26, VS 17 2022 x64, Engine-x64-Windows preset, RelWithDebInfo first, Debug for additional assertions; only configure a complete pinned source inside .local. Do not mix PDBs from different builds.',
- 'actions':'No installation, no compile, no game launch, no writes outside repo.'}
+ 'actions':'This preflight only reads source and dev game; writes report under repo .local.'}
  OUT.mkdir(parents=True,exist_ok=True);(OUT/'build-preflight.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
  print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

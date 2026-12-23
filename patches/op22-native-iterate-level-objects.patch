@@ -1,0 +1,33 @@
+diff --git a/src/xrGame/level_script.cpp b/src/xrGame/level_script.cpp
+--- a/src/xrGame/level_script.cpp
++++ b/src/xrGame/level_script.cpp
+@@ -250,6 +250,21 @@
+ 	}
+ 
+ 	return pGameObject->lua_game_object();
++}
++
++// OP-2.2: iterate registered client game objects, not offline A-Life entities.
++void iterate_level_objects(const luabind::functor<void>& callback)
++{
++    if (!callback.is_valid())
++    {
++        Msg("! ERROR functor not valid for iterate_level_objects!");
++        return;
++    }
++    // The IX-Ray net registry is a dense ID array rather than the original map.
++    // Resolve each ID immediately before the callback; callbacks may remove objects.
++    for (u32 id = 0; id < 0xffff; ++id)
++        if (CScriptGameObject* object = get_object_by_id(static_cast<u16>(id)))
++            callback(object);
+ }
+ 
+ const char* get_past_wdesc()
+@@ -1987,6 +2002,7 @@
+ 
+ 		// obsolete\deprecated
+ 		def("object_by_id",						get_object_by_id),
++		def("iterate_level_objects", &iterate_level_objects),
+ #ifdef DEBUG
+ 		def("debug_object",						get_object_by_name),
+ 		def("debug_actor",						tpfGetActor),

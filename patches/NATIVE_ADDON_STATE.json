@@ -1,0 +1,14 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/script_game_object_script3.cpp",
+  "depends_on": "op22-native-npc-loot-unload.patch",
+  "before_sha256": "98d7ee4172d8f636e0f6b10d9474d9717a515c9f4443ced542794f86d7226f2f",
+  "after_sha256": "1ab989b124fea2b14d869ad7eca0b0c457a4fa186b1b2cd8c332879470c984bc",
+  "patch_sha256": "262ff362c5bba16540d376447605e4cf9a7d98f809ea972e40f332f4a041445c",
+  "original": {
+    "registration": "1805d9830",
+    "implementation": "1805dc4f0",
+    "contract": "Read actual byte at original object +0x5d0, nonowner log and zero. Caller explicitly adds permanent flags."
+  },
+  "ix_contract": "Use existing CWeapon::GetAddonsState(). IX entity enum matches OP caller masks 1/2/4. No change to gameplay mechanics or flags."
+}

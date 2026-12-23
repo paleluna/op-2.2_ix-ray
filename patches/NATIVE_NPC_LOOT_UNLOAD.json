@@ -1,0 +1,16 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/script_game_object_script3.cpp",
+  "depends_on": "op22-native-addon-query.patch",
+  "before_sha256": "59a261a23255c3b9d1651cb38ea897e8da521eaa29b5b17cdd8d8836b7943b11",
+  "after_sha256": "98d7ee4172d8f636e0f6b10d9474d9717a515c9f4443ced542794f86d7226f2f",
+  "patch_sha256": "b9ab7d44a58e789809fb174ee9fdcdd7963084237cc14d98bbaa0f189a08862b",
+  "original": {
+    "registration": "1805d9830",
+    "wrapper": "1805dc5c0",
+    "implementation": "1805d3dd0",
+    "switch": "1808c4c00",
+    "contract": "Original option valid, boolean override else true. Existing game inventory virtual unload, alternate bank then restore original state. Only simulated game inventory."
+  },
+  "ix_contract": "Use existing CWeaponMagazined and CWeaponMagazinedWGrenade::PerformSwitchGL and UnloadMagazine. No virtual weapon gameplay mechanics modified. Preserve option in each bank."
+}

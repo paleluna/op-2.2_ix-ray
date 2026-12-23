@@ -1,0 +1,43 @@
+{
+  "test": "wave2-full-info-events",
+  "bin": "bin_ixray_wave2_full",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "termination_reason": "timeout",
+  "elapsed_seconds": 202.0,
+  "exit_code": 0,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-15.02.24-paleluna.log",
+  "log_sha256": "4F5D5062273D992511AB7951DBAB125379F7327B13C5D841CF1BF75E712E1BC2",
+  "dltx_errors": 0,
+  "callbacks": [],
+  "class_registration": [],
+  "fatal_fields": [],
+  "stack": [],
+  "reached_new_game": true,
+  "probe": [
+    "OP22_ACTOR_EVENTS_SESSION=92b632c359550d18f230f4b8",
+    "[OP22-ACTOR-EVENTS] MODULE_LOADED tag=wave2_full_info01",
+    "[OP22-ACTOR-EVENTS] MODULE_LOADED tag=wave2_full_info01",
+    "[OP22-ACTOR-EVENTS] STARTUP_BEGIN actor=0",
+    "[OP22-ACTOR-EVENTS] REG infoportion_disable id=58 setter_returned=true binder_callable=true valid=true",
+    "[OP22-ACTOR-EVENTS] REG on_object_hit id=61 setter_returned=true binder_callable=true valid=true",
+    "[OP22-ACTOR-EVENTS] REG on_before_actor_change_level id=59 setter_returned=true binder_callable=true valid=true",
+    "[OP22-ACTOR-EVENTS] REG on_after_fail_actor_change_level id=60 setter_returned=true binder_callable=true valid=true",
+    "[OP22-ACTOR-EVENTS] STARTUP=PASS exported=4/4 setter_returned=4/4 unique=4/4",
+    "[OP22-ACTOR-EVENTS] FIRST_TICK actor=0",
+    "[OP22-ACTOR-EVENTS] OBSERVING window_ms=45000 mode=passive",
+    "[OP22-INFO-DISABLE-PROBE] START op22_ixray_probe_info_disable_20261223",
+    "[OP22-INFO-DISABLE-PROBE] PASS enable=1 disable=1 absent_after_remove=true repeat_suppressed=true",
+    "[OP22-ACTOR-EVENTS] EVENT=PARTIAL COVERAGE=PARTIAL reason=window_elapsed calls=0 valid=0 invalid=0 named=0 empty=0 actor=0 other=0 null_who=0 null_source=0 no_event=true"
+  ],
+  "probe_sha256": "1d808fad29970a8906a93641070351f1db340caa210c81a593a8cd819f06c254",
+  "result": {
+    "callback_registration": "PASS_4_OF_4",
+    "infoportion_disable": "PASS_EXACT_ONCE_AND_ABSENT",
+    "passive_on_object_hit": "PARTIAL_NO_NATURAL_EVENT",
+    "level_transition_behavior": "PENDING_REAL_QUEST_GATE"
+  }
+}

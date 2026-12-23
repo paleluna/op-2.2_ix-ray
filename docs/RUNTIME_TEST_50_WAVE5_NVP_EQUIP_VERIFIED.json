@@ -1,0 +1,32 @@
+{
+  "test": "wave5-nvp-equip",
+  "bin": "bin_ixray_wave5",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "termination_reason": "timeout",
+  "elapsed_seconds": 201.9,
+  "exit_code": 0,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-15.26.09-paleluna.log",
+  "log_sha256": "BCFC5710F1F9E6F2BBA3AE71B5F06BF4F0A5D5459CB700426B0937DAE40C7113",
+  "dltx_errors": 0,
+  "callbacks": [],
+  "class_registration": [],
+  "fatal_fields": [],
+  "stack": [],
+  "reached_new_game": true,
+  "probe": [
+    "baseline actor=0 slot13=-1 slot14=-1 slot15=-1 active_slot=0 current=none native_active=false",
+    "spawn requested section=nv_bad id=39200 server_clsid=66 lua_class_view=cse_abstract",
+    "LIVE section=nv_bad id=39200 server_clsid=device_nvp client_clsid=device_nvp is_pnv=true placement=slot13 server_lua_class_view=cse_alife_dynamic_object",
+    "CHECK disabled gate blocks turn_on; native_status=false",
+    "CHECK portable active; native_status=true after 40 actor updates",
+    "CHECK enabled=false stops active effect; native_status=false",
+    "CHECK re-enabled portable active; native_status=true",
+    "PASS equip actual nv_bad slot13; enabled gates, activate/disable/restart/off; all unrelated slots unchanged; native logical state verified (not pixels)"
+  ],
+  "probe_sha256": "5cfe054156b6ecba06c77e13d5001b8f7f250d37132c97e4b59a971c2973f298",
+  "result": "PASS_REAL_LEGACY_PNV_EQUIP_AND_LOGICAL_EFFECT; pixel comparison not performed"
+}

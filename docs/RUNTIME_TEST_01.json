@@ -1,0 +1,79 @@
+{
+  "test": "dev patched new game on existing IX-Ray binaries",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "EE241D97B94BE800DF3E83C2FDCCD2565ED2A2BBA0B526DF7221053846229FF3",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "exit_code": -1,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-10.36.53-local.log",
+  "log_sha256": "B9C2E46051871AEA4616E3AB5C5C08B076E64DBD1F8D5DC0F3B0C79542BEA251",
+  "dltx_errors": 0,
+  "callbacks": [
+    "OP22 missing callback: on_object_hit",
+    "OP22 missing callback: infoportion_disable"
+  ],
+  "class_registration": [
+    "! [LUA] Cannot register class CBreakableObject",
+    "[LUA] Error: obj_breakable_s",
+    "! [LUA] Cannot register class CBreakableObject",
+    "[LUA] Error: obj_breakable_s",
+    "[LUA] Error: C++ exception"
+  ],
+  "before": {
+    "log_file": "ixray-2026.12.22-16.16.51-local.log",
+    "sha256": "864f1bc7d39778bb8bdcdb5906b72578a46abc76c1dcb9a8175914231fb02ada",
+    "dltx_errors": 15,
+    "callbacks": [
+      "infoportion_disable",
+      "on_keyboard_press",
+      "on_keyboard_release",
+      "on_object_hit"
+    ],
+    "runtime_errors": [
+      "[LUA] Error: obj_breakable_s",
+      "[LUA] Error: obj_breakable_s",
+      "[LUA] Error: C++ exception"
+    ]
+  },
+  "stack_identical_to_baseline": true,
+  "runtime_errors": [
+    "[LUA] Error: obj_breakable_s",
+    "[LUA] Error: obj_breakable_s",
+    "[LUA] Error: C++ exception"
+  ],
+  "fatal_fields": [
+    "[error]Expression    : !ErrorCode",
+    "[error]Function      : CScriptStorage::print_output",
+    "[error]Line          : 584",
+    "[error]Description   : see call_stack for details!"
+  ],
+  "stack": [
+    "Frame 1: xrCore!xrCore::_destroy+0x1F57",
+    "Frame 2: xrScripts!CScriptEngine::lua_error+0xB1",
+    "Frame 3: xrGame!xrFactory_Destroy+0x731AF",
+    "Frame 4: xrGame!xrFactory_Destroy+0x361810",
+    "Frame 5: xrGame!xrFactory_Destroy+0x360352",
+    "Frame 6: xrGame!xrFactory_Destroy+0xE0EEE9",
+    "Frame 7: xrGame!xrFactory_Destroy+0xBFE0C1",
+    "Frame 8: xrGame!xrFactory_Destroy+0xE824E5",
+    "Frame 9: xrGame!xrFactory_Destroy+0x755767",
+    "Frame 10: xrGame!xrFactory_Destroy+0xF6B622",
+    "Frame 11: xrGame!xrFactory_Destroy+0xC64825",
+    "Frame 12: xrGame!xrFactory_Destroy+0xC645EA",
+    "Frame 13: xrGame!xrFactory_Destroy+0xCA407B",
+    "Frame 14: xrGame!xrFactory_Destroy+0xCA4AA1",
+    "Frame 15: xrEngineCore!CEffect_Rain::__autoclassinit2+0x5EE",
+    "Frame 16: xrEngineCore!CRenderDevice::FrameMove+0x29F",
+    "Frame 17: xrEngineCore!CRenderDevice::on_idle+0x4AB",
+    "Frame 18: xrEngineCore!CRenderDevice::message_loop+0x161",
+    "Frame 19: xrEngineCore!CRenderDevice::Run+0x122",
+    "Frame 20: xrEngineCore!EngineLoopAndDestroy+0x69",
+    "Frame 21: xrEngine+0x2B30",
+    "Frame 22: xrEngine+0x4DF38",
+    "Frame 23: xrEngine+0x50CFA",
+    "Frame 24: KERNEL32!BaseThreadInitThunk+0x17",
+    "Frame 25: ntdll!RtlUserThreadStart+0x2C"
+  ],
+  "assessment": "Patch removed logged DLTX and keyboard callback gaps; new game remains blocked by the same C++ exception. Runtime semantics/save-load were not reached. Test harness ended only its own process after timeout; fatal log is explicit."
+}

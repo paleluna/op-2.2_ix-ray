@@ -1,0 +1,11 @@
+--- a/src/xrGame/nvg.h
++++ b/src/xrGame/nvg.h
+@@ -51,7 +51,7 @@
+ 	virtual void UpdateCL() override;
+ 	virtual void OnFrame() override;
+ 
+-	bool IsNvgEnabled() { return m_is_enabled; }
++	bool IsNvgEnabled() const { return m_is_enabled; }
+ 	void SetNvgEnabled(bool state) { m_is_enabled = state; }
+ 
+ 	bool IsNvgEquiped() { return m_equiped; }

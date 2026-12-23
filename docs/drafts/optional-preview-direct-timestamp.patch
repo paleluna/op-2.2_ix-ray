@@ -1,0 +1,55 @@
+--- a/src/xrGame/saved_game_wrapper.cpp
++++ b/src/xrGame/saved_game_wrapper.cpp
+@@ -8,7 +8,7 @@
+ 
+ #include "StdAfx.h"
+ #include "saved_game_wrapper.h"
+-#include "alife_time_manager.h"
++#include "../xrEngine/date_time.h"
+ #include "alife_object_registry.h"
+ #include "xrServer_Objects_ALife_Monsters.h"
+ #include "ai_space.h"
+@@ -21,6 +21,18 @@
+ extern const char* alife_section;
+ extern bool valid_saved_game_name(const char* file_name);
+ 
++// Exact start-date/start-time fallback used by CALifeTimeManager::init, without
++// constructing a temporary time manager. This is a narrower preview reader,
++// not a fix for a global PDA offset leak (the offset is per-instance).
++static u64 op22_save_preview_initial_time()
++{
++	u32 y = 0, m = 0, d = 0, h = 0, min = 0, s = 0;
++	if (sscanf(pSettings->r_string(alife_section, "start_time"), "%u:%u:%u", &h, &min, &s) != 3 ||
++		sscanf(pSettings->r_string(alife_section, "start_date"), "%u.%u.%u", &d, &m, &y) != 3)
++		return 0;
++	return generate_time(y, m, d, h, min, s);
++}
++
+ const char* CSavedGameWrapper::saved_game_full_name	(const char* saved_game_name, string_path& result, const char* extension)
+ {
+ 	string_path					temp;
+@@ -106,8 +118,7 @@
+ 	IReader						*stream = FS.r_open(file_name);
+ 	if (!valid_saved_game(*stream)) {
+ 		FS.r_close				(stream);
+-		CALifeTimeManager		time_manager(alife_section);
+-		m_game_time				= time_manager.game_time();
++		m_game_time = op22_save_preview_initial_time();
+ 		m_actor_health			= 1.f;
+ 		m_level_id				= _LEVEL_ID(-1);
+ 		m_level_name			= "";
+@@ -122,9 +133,11 @@
+ 	IReader						reader(source_data,source_count);
+ 
+ 	{
+-		CALifeTimeManager		time_manager(alife_section);
+-		time_manager.load		(reader);
+-		m_game_time				= time_manager.game_time();
++		// CALifeTimeManager::save stores the exact game timestamp first (u64),
++		// followed by two floats. Do not initialize a time manager to preview it.
++		R_ASSERT2(reader.find_chunk(GAME_TIME_CHUNK_DATA) >=
++			static_cast<intptr_t>(sizeof(u64) + 2 * sizeof(float)), "Invalid GAME_TIME_CHUNK_DATA");
++		m_game_time = reader.r_u64();
+ 	}
+ 
+ 	{

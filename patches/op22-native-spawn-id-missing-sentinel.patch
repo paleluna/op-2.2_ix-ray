@@ -1,0 +1,16 @@
+--- a/src/xrGame/alife_spawn_registry_inline.h
++++ b/src/xrGame/alife_spawn_registry_inline.h
+@@ -48,6 +48,12 @@
+ IC	ALife::_SPAWN_ID CALifeSpawnRegistry::spawn_id	(const ALife::_SPAWN_STORY_ID &spawn_story_id) const
+ {
+ 	SPAWN_STORY_IDS::const_iterator	I = m_spawn_story_ids.find(spawn_story_id);
+-	VERIFY2							(I != m_spawn_story_ids.end(),"Spawn story id cannot be found");
++	// OP-2.2 warns and returns u16(-1) for an unregistered spawn story ID.
++	// The caller may intentionally validate the result before creating a spawn.
++	if (I == m_spawn_story_ids.end())
++	{
++		Msg("~ WARNING Spawn story id[%d] cannot be found in registry", static_cast<s32>(spawn_story_id));
++		return ALife::_SPAWN_ID(-1);
++	}
+ 	return							static_cast<ALife::_SPAWN_ID>((*I).second);
+ }

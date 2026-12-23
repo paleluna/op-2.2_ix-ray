@@ -1,0 +1,63 @@
+{
+  "test": "biodev-addon-new-game",
+  "bin": "bin_ixray_addonquery",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "exit_code": -1,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-13.06.06-local.log",
+  "log_sha256": "EC63ED6A044DBDE092B1C9852952B1CABEF0EA4BE2028BEE3A324D0C55B9711A",
+  "dltx_errors": 0,
+  "callbacks": [
+    "OP22 missing callback: on_object_hit",
+    "OP22 missing callback: infoportion_disable",
+    "OP22 missing callback: on_before_actor_change_level",
+    "OP22 missing callback: on_after_fail_actor_change_level"
+  ],
+  "class_registration": [],
+  "fatal_fields": [
+    "[error]Expression    : pm->m_animations.size()",
+    "[error]Function      : player_hud_motion_container::load_default_motions",
+    "[error]Line          : 309",
+    "[error]Description   : motion not found [ak74_stick_noz]"
+  ],
+  "stack": [
+    "Frame 1: xrGame!player_hud_motion_container::load_default_motions+0x535 - IXRAY_SOURCE/src/xrGame/player_hud.cpp:310",
+    "Frame 2: xrGame!player_hud_motion_container::load+0x1D6 - IXRAY_SOURCE/src/xrGame/player_hud.cpp:142",
+    "Frame 3: xrGame!attachable_hud_item::load+0x1AB - IXRAY_SOURCE/src/xrGame/player_hud.cpp:889",
+    "Frame 4: xrGame!player_hud::create_hud_item+0x78 - IXRAY_SOURCE/src/xrGame/player_hud.cpp:2411",
+    "Frame 5: xrGame!player_hud::motion_length+0x55 - IXRAY_SOURCE/src/xrGame/player_hud.cpp:1984",
+    "Frame 6: xrGame!CHudItem::HudAnimationExist+0x93 - IXRAY_SOURCE/src/xrGame/HudItem.cpp:687",
+    "Frame 7: xrGame!CHudItem::PlayHUDMotion+0x50 - IXRAY_SOURCE/src/xrGame/HudItem.cpp:693",
+    "Frame 8: xrGame!CWeaponMagazined::PlayAnimShow+0x89 - IXRAY_SOURCE/src/xrGame/WeaponMagazined.cpp:3164",
+    "Frame 9: xrGame!CWeaponMagazined::OnStateSwitch+0x379 - IXRAY_SOURCE/src/xrGame/WeaponMagazined.cpp:1155",
+    "Frame 10: xrGame!CWeaponMagazinedWGrenade::OnStateSwitch+0xA6 - IXRAY_SOURCE/src/xrGame/WeaponMagazinedWGrenade.cpp:798",
+    "Frame 11: xrGame!CHudItem::OnEvent+0x3C - IXRAY_SOURCE/src/xrGame/HudItem.cpp:248",
+    "Frame 12: xrGame!CWeaponMagazined::OnEvent+0x37 - IXRAY_SOURCE/src/xrGame/WeaponMagazined.cpp:3799",
+    "Frame 13: xrGame!CWeaponMagazinedWGrenade::OnEvent+0x47 - IXRAY_SOURCE/src/xrGame/WeaponMagazinedWGrenade.cpp:753",
+    "Frame 14: xrGame!CLevel::cl_Process_Event+0x154 - IXRAY_SOURCE/src/xrGame/Level.cpp:476",
+    "Frame 15: xrGame!CLevel::ProcessGameEvents+0x281 - IXRAY_SOURCE/src/xrGame/Level.cpp:519",
+    "Frame 16: xrGame!CLevel::OnFrame+0x3B5 - IXRAY_SOURCE/src/xrGame/Level.cpp:681",
+    "Frame 17: xrEngineCore!CRegistrator<pureFrame>::Process<&pureFrame::`vcall'{0}'>+0x5E - IXRAY_SOURCE/src/xrEngine/pure.h:129",
+    "Frame 18: xrEngineCore!CRenderDevice::FrameMove+0x29F - IXRAY_SOURCE/src/xrEngine/device.cpp:633",
+    "Frame 19: xrEngineCore!CRenderDevice::on_idle+0x4AB - IXRAY_SOURCE/src/xrEngine/device.cpp:249",
+    "Frame 20: xrEngineCore!CRenderDevice::message_loop+0x161 - IXRAY_SOURCE/src/xrEngine/device.cpp:428",
+    "Frame 21: xrEngineCore!CRenderDevice::Run+0x122 - IXRAY_SOURCE/src/xrEngine/device.cpp:463",
+    "Frame 22: xrEngineCore!EngineLoopAndDestroy+0x69 - IXRAY_SOURCE/src/xrEngine/x_ray.cpp:265",
+    "Frame 23: xrEngine!CApplication::Run+0x8E9 - IXRAY_SOURCE/src/xrPlay/Application.cpp:50",
+    "Frame 24: xrEngine!WinMain+0x48 - IXRAY_SOURCE/src/xrPlay/xrPlay.cpp:6",
+    "Frame 25: KERNEL32!BaseThreadInitThunk+0x17",
+    "Frame 26: ntdll!RtlUserThreadStart+0x2C"
+  ],
+  "reached_new_game": true,
+  "probe": [
+    "actor first_update completed",
+    "BIODEV 3 actual configs slot 14 -> IX 15; live slot=empty",
+    "NPC live item wpn_vintorez has_scope/silencer/gl=true/true/false exact IX match",
+    "NPC live item wpn_m4_a3 has_scope/silencer/gl=false/false/false exact IX match",
+    "NPC live item wpn_g36e has_scope/silencer/gl=true/false/false exact IX match"
+  ],
+  "assessment": "Actual first_update completed; BIODEV 3 loaded configs map 14 to 15, empty live slot; NPC addon queries true/true/false, false/false/false, true/false/false all matched existing IX methods. No Lua errors and no DLTX errors for the entire recorded run. Native fatal player_hud_motion_container::load_default_motions on missing ak74_stick_noz in wpn_aks74m_hud. Temporary probes restored SHA256."
+}

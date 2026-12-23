@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Verify native patch chain against pinned IX-Ray and deployed source, without changing files."""
+from pathlib import Path
+import hashlib,json,re,subprocess
+ROOT=Path(__file__).resolve().parents[1]; SRC=ROOT/'.local/ixray-source'; BASE='ebfe2458295a73b4e3e1c011576a5f621f629ce4'
+ORDER=[('story-id','STORY_ID'),('time-table','TIME_TABLE'),('item-in-belt','ITEM_IN_BELT'),('time-diffmsec','TIME_DIFFMSEC'),('add-shape','ADD_SHAPE'),('valid-spawn-id','VALID_SPAWN_ID'),('iterate-alife-objects','ITERATE_ALIFE_OBJECTS'),('breakable-object','BREAKABLE_OBJECT'),('iterate-level-objects','ITERATE_LEVEL_OBJECTS'),('assign-story-id','ASSIGN_STORY_ID'),('belt-immunities','BELT_IMMUNITIES'),('movement-restriction','MOVEMENT_RESTRICTION'),('hud-icons','HUD_ICONS'),('addon-query','ADDON_QUERY'),('set-ini-lua-string','SET_INI_LUA_STRING'),('visual-name','VISUAL_NAME'),('ini-table','INI_TABLE'),('npc-loot-unload','NPC_LOOT_UNLOAD'),('addon-state','ADDON_STATE'),('empty-ruck','EMPTY_RUCK'),('gbox','GBOX'),('net-packet-init','NET_PACKET_INIT'),('alife-object-client','ALIFE_OBJECT_CLIENT'),('gbox-offline-registry','GBOX_OFFLINE_REGISTRY'),('dik-alt','DIK_ALT'),('is-artefact','IS_ARTEFACT'),('infoportion-disable','INFOPORTION_DISABLE'),('visibility','ACTOR_VISIBILITY'),('level-callbacks','LEVEL_CALLBACKS'),('current-ammo-section','CURRENT_AMMO_SECTION'),('legacy-nvp','LEGACY_NVP'),('on-object-hit','ON_OBJECT_HIT'),('nvp-const-getter','NVP_CONST_GETTER'),('id-to-action-name','ID_TO_ACTION_NAME'),('api-wave3','API_WAVE3'),('nvp-lua','NVP_LUA'),('save-ui-metadata','SAVE_UI_METADATA'),('generate-uuid','GENERATE_UUID'),('custom-spin-text','CUSTOM_SPIN_TEXT'),('enemy-see-actor','ENEMY_SEE_ACTOR'),('tiny-bc-dx9','TINY_BC_DX9'),('nvp-mask','NVP_MASK'),('netpacket-r-vec3','NETPACKET_R_VEC3'),('inventory-narrow','INVENTORY_NARROW'),('safe-autosave-archive','SAFE_AUTOSAVE_ARCHIVE'),('article-family','ARTICLE_FAMILY'),('inventory-snapshot','INVENTORY_SNAPSHOT'),('uuid-lua-string','UUID_LUA_STRING'),('after-objects-loaded','AFTER_OBJECTS_LOADED'),('netpacket-r-vec3-exact-arity','NETPACKET_R_VEC3_EXACT_ARITY'),('spawn-id-missing-sentinel','SPAWN_ID_MISSING_SENTINEL'),('personal-relation-server-id','PERSONAL_RELATION_SERVER_ID'),('fake-death-distance','FAKE_DEATH_DISTANCE')]
+def sha(b):return hashlib.sha256(b).hexdigest()
+def apply_delta(old,section):
+    lines=old.splitlines(keepends=True);out=[];pos=0
+    hunks=re.split(rb'(?m)^@@ ',section)[1:];assert hunks
+    for h in hunks:
+        hh,body=h.split(b'\n',1);m=re.match(rb'-(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@',hh);assert m,hh
+        oldn=int(m[2] or 1);newn=int(m[4] or 1);start=int(m[1])-(1 if oldn else 0);assert start>=pos;out+=lines[pos:start];pos=start;ops=[]
+        for l in body.splitlines(keepends=True):
+            if l.startswith(b'\\ No newline at end of file'):
+                code,data=ops[-1];ops[-1]=(code,data.rstrip(b'\n').rstrip(b'\r'));continue
+            if l[:1] not in (b' ',b'+',b'-'):raise ValueError(l)
+            ops.append((l[:1],l[1:]))
+        assert sum(c!=b'+' for c,_ in ops)==oldn and sum(c!=b'-' for c,_ in ops)==newn
+        for c,d in ops:
+            if c!=b'+':assert lines[pos]==d,(pos,lines[pos],d);pos+=1
+            if c!=b'-':out.append(d)
+    return b''.join(out+lines[pos:])
+def main():
+    assert subprocess.check_output(['git','-C',str(SRC),'rev-parse','HEAD']).decode().strip()==BASE
+    state={};results=[]
+    for key,ident in ORDER:
+        p=ROOT/f'patches/op22-native-{key}.patch';m=json.loads((ROOT/f'patches/NATIVE_{ident}.json').read_text(encoding='utf-8-sig'));diff=p.read_bytes();assert sha(diff)==m['patch_sha256'];assert m['source_commit']==BASE
+        sections={}
+        # Normalize only patch headers for newly added files; raw diff hash is checked above.
+        parsed=re.sub(rb'(?m)^--- /dev/null\r?\n\+\+\+ b/([^\r\n]+)\r?\n',lambda m:b'--- a/'+m[1]+b'\n+++ b/'+m[1]+b'\n',diff)
+        for sec in re.split(rb'(?m)^--- a/',parsed)[1:]:
+            rel=sec.splitlines()[0].decode();sections[rel]=re.split(rb'(?m)^diff --git ',sec,1)[0]
+        for rec in m.get('files',[m]):
+            rel=rec['file']
+            if rel not in state:
+                if rec['before_sha256'] is None:
+                    assert subprocess.run(['git','-C',str(SRC),'cat-file','-e',BASE+':'+rel],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode!=0,rel
+                    state[rel]=b''
+                else:
+                    b=subprocess.check_output(['git','-C',str(SRC),'show',BASE+':'+rel]);candidate=[b,b.replace(b'\r\n',b'\n'),b.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')];state[rel]=next(v for v in candidate if sha(v)==rec['before_sha256'])
+            assert (state[rel]==b'' if rec['before_sha256'] is None else sha(state[rel])==rec['before_sha256']),rel;state[rel]=apply_delta(state[rel],sections[rel]);assert sha(state[rel])==rec['after_sha256'],rel
+            results.append({'patch':p.name,'file':rel,'before_sha256':rec['before_sha256'],'after_sha256':rec['after_sha256']})
+    for rel,b in state.items():assert (SRC/rel).read_bytes()==b,rel
+    print(json.dumps({'status':'verified','source_commit':BASE,'patch_count':len(ORDER),'source_file_count':len(state),'steps':results},indent=2))
+if __name__=='__main__':main()

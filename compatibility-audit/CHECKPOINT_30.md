@@ -1,0 +1,5 @@
+# Checkpoint 30 — intermittent inventory C++ exception localized
+
+- [Runtime 30](../docs/RUNTIME_TEST_30_ALIFE_OBJECT_CLIENT_GAP.json): exact visitor trace on actual NPC reached `ammo_410_buck` and `before ammo release` but no after marker, at death_manager:384 `release(server_object(rel_item))`. `_g.script:255 server_object` directly passes its argument to `ai:object(o)`. Earlier `server_object(rel_item:id())` on same item succeeded. IX exports only ID/name/ID+bool overloads.
+- Original `alife_simulator` registration 180644e90 has four `object` overloads; 180647d60 accepts client game_object, nil fatal, looks up ID with no_assert=true. Other three 180647e50/180647b50/180647ae0 correspond to ID/name/ID+bool. Native exact fourth overload added in `patches/op22-native-alife-object-client.patch`, compiling. Keep original `release`, no global bypass. Explicit bool visitor correction is independently valid but not causal. Test actual actor ID comparison and actual NPC release callback return.
+- GBOX packet round-trip verified in checkpoint 29; save/load and `is_empty_ruck` runtime remain. Local repo/dev only; no Git history changes.

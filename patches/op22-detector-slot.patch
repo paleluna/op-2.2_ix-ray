@@ -1,0 +1,30 @@
+--- a/gamedata/scripts/op22_compat.script
++++ b/gamedata/scripts/op22_compat.script
+@@ -204,7 +204,7 @@
+ end
+ 
+ -- IX inventory slots from EInventorySlots. Zero denotes no active slot.
+-slots={NO_ACT_SLOT=0,KNIFE=1,PISTOL=2,RIFLE=3,BOLT=6,OUTFIT=7,PDA=8}
++slots={NO_ACT_SLOT=0,KNIFE=1,PISTOL=2,RIFLE=3,BOLT=6,OUTFIT=7,PDA=8,DETECTOR_ARTS=9}
+ function slot_count() return 27 end
+ function matches_slot(owner,wanted,slot)
+     assert(slot~=nil,"OP22 slot mapping missing")
+--- a/gamedata/scripts/bind_det_arts.script
++++ b/gamedata/scripts/bind_det_arts.script
+@@ -46,13 +46,13 @@
+ end
+ 
+ function update()
+-	if op22_compat.matches_slot(db.actor,"det_artefact_super",inventory_slots.DETECTOR_ARTS) and has_info("tel_dcity_kanaliy") then
++	if op22_compat.matches_slot(db.actor,"det_artefact_super",op22_compat.slots.DETECTOR_ARTS) and has_info("tel_dcity_kanaliy") then
+ 		this.det_super()
+ 		need_del_spot = true
+-	elseif op22_compat.matches_slot(db.actor,"detektor_amorf",inventory_slots.DETECTOR_ARTS) then
++	elseif op22_compat.matches_slot(db.actor,"detektor_amorf",op22_compat.slots.DETECTOR_ARTS) then
+ 		this.det_izomorf()
+ 		need_del_spot = true
+-	elseif op22_compat.matches_slot(db.actor,"det_artefact_indy",inventory_slots.DETECTOR_ARTS) then
++	elseif op22_compat.matches_slot(db.actor,"det_artefact_indy",op22_compat.slots.DETECTOR_ARTS) then
+ 		this.det_indy()
+ 		need_del_spot = true
+ 	elseif need_del_spot then

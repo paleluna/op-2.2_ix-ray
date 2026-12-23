@@ -1,0 +1,37 @@
+diff --git a/src/xrGame/alife_simulator_script.cpp b/src/xrGame/alife_simulator_script.cpp
+--- a/src/xrGame/alife_simulator_script.cpp
++++ b/src/xrGame/alife_simulator_script.cpp
+@@ -49,6 +49,25 @@
+ {
+ 	VERIFY(self);
+ 	return self->objects().objects();
++}
++
++// OP-2.2 invokes a void callback for every server object. Callbacks can release objects.
++void CALifeSimulator__iterate_alife_objects(const CALifeSimulator* self_, const luabind::functor<void>& callback)
++{
++    if (!callback.is_valid())
++    {
++        Msg("! ERROR functor not valid for iterate_alife_objects!");
++        return;
++    }
++    const auto& objects = self_->objects().objects();
++    auto it = objects.begin();
++    while (it != objects.end())
++    {
++        const ALife::_OBJECT_ID id = it->first;
++        callback(it->second);
++        // Reacquire by key after callback: release() may erase current or later entries.
++        it = objects.upper_bound(id);
++    }
+ }
+ 
+ bool valid_object_id						(const CALifeSimulator *self_, ALife::_OBJECT_ID object_id)
+@@ -562,6 +581,7 @@
+ 			.def("switch_distance",			&CALifeSimulator::switch_distance)
+ 			.def("set_switch_distance",		&CALifeSimulator::set_switch_distance)
+ 			.def("objects",					&alife_objects, return_stl_pair_iterator)
++			.def("iterate_alife_objects", &CALifeSimulator__iterate_alife_objects)
+ 			.def("jump_to_level",			(void (CALifeSimulator::*) (const char*))(&CALifeSimulator::jump_to_level))
+ 
+ 			.def("teleport_object", &::teleport_object)

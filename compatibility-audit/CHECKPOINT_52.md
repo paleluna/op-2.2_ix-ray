@@ -1,0 +1,7 @@
+# Checkpoint 51–52 — real article save; diagnostic packet arity
+
+Wave6 runtime fresh article fixture: actual native add/read `story_06`, base text priority0 and two additional texts priority1/2, actual save `op22_article_dev01.scop`; independent LZO reader shows exact new optional 0x32324152 article sidecar 93 bytes, IX format6. Graceful exit0, binder restored. [Test 51](../docs/RUNTIME_TEST_51_ARTICLE_CREATE_VERIFIED.json). Real reload now testing Wave7 with original ALife callback.
+
+Wave6 clean timed run exit0 without errors; separate read-only diagnostic got NET_PACKET BEGIN then no outcome and no later checks. [Test 52](../docs/RUNTIME_TEST_52_READONLY_SUITE_PARTIAL.json). Root/agent isolated original r_vec3 placeholder unchanged (valid), actual IX pure_out member overload arity collision; small free-function 1/2-arity fix staged for Wave8, step probe required. UUID old std::string conversion known incompatibility with custom luabind internal_string; Wave7 fixes it, standalone verify pending.
+
+Wave7 49 groups/84 files compiled full LTCG 233818 functions; after_objs_load_callback exact fresh/load hook, actual armor_manager single merged DLTX parse Lua applied in DEV before launch. New article load test running. Exact original 17 UI icon declarations restored; previous runtime log 17 warnings, Wave6 no matches. AEM and pioner texture native old-renderer output lossless archived/guarded deployment. User scope remains new IX campaign only; C storage unchanged.

@@ -15,13 +15,13 @@ s,n=re.subn(r'<script src="https://unpkg\.com/vis-network@9\.1\.6/standalone/umd
 assert n==1
 s=re.sub(r'<title>.*?</title>','<title>ОП-2.2 → IX-Ray — карта адаптации</title>',s,count=1)
 s=s.replace('</body>','<div style="position:fixed;left:15px;bottom:15px;z-index:10000;background:#17212e;color:#eef6ff;padding:11px 15px;border:1px solid #456078;border-radius:9px;font:13px system-ui"><b>ОП-2.2 → IX-Ray · обзор совместимости</b><br>Реальные методы, регистрации и приоритеты · полный граф: отдельный поиск<br><a style="color:#75d2ef" href="graph-detail.html">Открыть все точные связи →</a></div></body>',1)
-dest.write_text(s,encoding='utf-8')
+dest.write_text(s,encoding='utf-8',newline='\n')
 data=json.loads(re.search(r'const RAW_NODES = (\[.*?\]);',s,re.S)[1]);edges=json.loads(re.search(r'const RAW_EDGES = (\[.*?\]);',s,re.S)[1])
 expected=json.loads((ROOT/'.local'/'audit-overview'/'graph.json').read_text(encoding='utf-8'));assert len(data)==len(expected['nodes']) and len(edges)==len(expected['links'])
 for name in ('assign_story_id','set_ini_lua_string','add_shape','r_matrix','save_as'):
  assert any(name in n['label'] for n in data)
 for p in (dest,ROOT/'compatibility-audit'/'graphify-out'/'graph-detail.html'):
  text=p.read_text(encoding='utf-8')
- (ROOT/'.local'/'audit-overview'/('check-'+p.stem+'.js')).write_text('\n'.join(re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>',text)),encoding='utf-8')
+ (ROOT/'.local'/'audit-overview'/('check-'+p.stem+'.js')).write_text('\n'.join(re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>',text)),encoding='utf-8',newline='\n')
 print("Interactive overview verified:",len(data),len(edges))
 

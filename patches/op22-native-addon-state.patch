@@ -1,0 +1,30 @@
+diff --git a/src/xrGame/script_game_object_script3.cpp b/src/xrGame/script_game_object_script3.cpp
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -44,6 +44,18 @@
+ 
+ using namespace luabind;
+ 
++// OP-2.2 raw simulated inventory addon byte; do not synthesize permanent flags.
++static u8 op22_get_addon_state(const CScriptGameObject* item)
++{
++    const auto* inventory_item = item ? item->object().cast_weapon() : nullptr;
++    if (!inventory_item)
++    {
++        ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "call [weapon_addon_state] for non-CWeapon object!");
++        return 0;
++    }
++    return inventory_item->GetAddonsState();
++}
++
+ // OP-2.2 NPC loot API: use existing game inventory operations for both banks.
+ // This restores the original script contract without altering weapon mechanics.
+ static void op22_full_unload_weapon(CScriptGameObject* item, const luabind::object& option)
+@@ -349,6 +361,7 @@
+ 		.def("has_grenadelauncher",	&CScriptGameObject::Weapon_IsGrenadeLauncherAttached)
+ 		.def("weapon_is_scope",				&CScriptGameObject::Weapon_IsScopeAttached)
+ 		.def("has_scope",				&CScriptGameObject::Weapon_IsScopeAttached)
++		.def("get_addon_state", &op22_get_addon_state)
+ 		.def("weapon_is_silencer",			&CScriptGameObject::Weapon_IsSilencerAttached)
+ 		.def("has_silencer",			&CScriptGameObject::Weapon_IsSilencerAttached)
+ 

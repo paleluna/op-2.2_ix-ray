@@ -1,0 +1,92 @@
+{
+  "build": {
+    "commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+    "end_utc": "2026-12-23T08:37:51.8632738Z",
+    "parallel": 1,
+    "preset": "Engine-x64-Windows",
+    "start_utc": "2026-12-23T08:34:55.2562850Z",
+    "configuration": "RelWithDebInfo",
+    "status": "success",
+    "compiler_jobs": 2,
+    "patch": "op22-native-time-diffmsec.patch"
+  },
+  "directory": ".local/build/Engine-x64-Windows/bin/RelWithDebInfo",
+  "verified_module_pdb_pairs": [
+    {
+      "binary": "xrEngine.exe",
+      "sha256": "516752a973b014592747b2d4c52c1ff53f0946299289821f37c06e3fb7620067",
+      "bytes": 9019904,
+      "matching_pdbs": [
+        {
+          "name": "xrEngine.pdb",
+          "guid": "d07a1d8f-36b5-43ec-8f68-bb97daa96ec3",
+          "age": 1,
+          "sha256": "38fdb10f14d1eb47188c3d420d3c9079de699eec48a8d02b669fb55d00afce10",
+          "bytes": 10784768
+        }
+      ]
+    },
+    {
+      "binary": "xrGame.dll",
+      "sha256": "4bbaab39cbb2f130daa3938244878dd201c7f00acbec18ff91ba383c3398c8c6",
+      "bytes": 27939840,
+      "matching_pdbs": [
+        {
+          "name": "xrGame.pdb",
+          "guid": "781c1312-7e96-4885-b187-afbb7ab0288d",
+          "age": 5,
+          "sha256": "a3c70de370b8eaae9b30a316cd09c6f81f32d72ce9f8d8eab628304ccb631684",
+          "bytes": 302837760
+        }
+      ]
+    },
+    {
+      "binary": "xrScripts.dll",
+      "sha256": "a734c9f7e6a7ae5bdae6ed16decd61a0b9e4a6408962c7c0e63e32146b77ff8e",
+      "bytes": 2122752,
+      "matching_pdbs": [
+        {
+          "name": "xrScripts.pdb",
+          "guid": "9ee5c1be-cccc-4cd8-9d79-f9229d2d95cf",
+          "age": 1,
+          "sha256": "3c483449677d2ac1f8f37469fdd09dca8ecec54eb2fdff6d6a0b750270ad73d4",
+          "bytes": 27742208
+        }
+      ]
+    },
+    {
+      "binary": "xrCore.dll",
+      "sha256": "36289417ab3c43070f56537c1e038226cdd6acd69ec97c7508d1ab9d491dceb2",
+      "bytes": 3061248,
+      "matching_pdbs": [
+        {
+          "name": "xrCore.pdb",
+          "guid": "b3cbb119-5d07-4921-8a53-69a02aab8d55",
+          "age": 1,
+          "sha256": "c597e48b165156234ce4551b7bff73f392443b6aa2518eea72ec2960cad8ef38",
+          "bytes": 28913664
+        }
+      ]
+    },
+    {
+      "binary": "xrEngineCore.dll",
+      "sha256": "4c45f3e4544de381b974e9910f7f58fcc78579420d8164c66c1d830a11526dbf",
+      "bytes": 2904064,
+      "matching_pdbs": [
+        {
+          "name": "xrEngineCore.pdb",
+          "guid": "22015da6-c523-4758-b8bc-b6a1093be760",
+          "age": 1,
+          "sha256": "faf58a7b353d85b1ea2cfb8469460afe5e6f2608036a97f748a137452bc6687c",
+          "bytes": 28504064
+        }
+      ]
+    }
+  ],
+  "file_counts": {
+    "exe": 3,
+    "dll": 35,
+    "pdb": 18
+  },
+  "scope": "Compiled binary/PDB pairs only. No game files copied and no runtime test on these binaries yet."
+}

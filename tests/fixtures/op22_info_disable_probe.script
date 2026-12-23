@@ -1,0 +1,115 @@
+-- Temporary OP-2.2 callback regression probe; install only in a disposable game.
+local INFO_ID = "op22_ixray_probe_info_disable_20261223"
+local WAIT_MS = 1000
+local st = {phase = "start", enables = 0, disables = 0}
+
+local function mark_failure(reason)
+    if not st.error then st.error = reason end
+end
+
+local function log_result(message)
+    log("[OP22-INFO-DISABLE-PROBE] " .. message)
+end
+
+local function cleanup(actor)
+    -- Restore only our own hooks, avoiding overwriting any replacement.
+    if callback_info.info_enable_callback == st.enable_hook then
+        callback_info.info_enable_callback = st.original_enable
+    end
+    if callback_info.info_disable_callback == st.disable_hook then
+        callback_info.info_disable_callback = st.original_disable
+    end
+    if st.owns_fixture and actor and actor:has_info(INFO_ID) then
+        actor:disable_info_portion(INFO_ID)
+    end
+end
+
+local function finish(actor, reason)
+    if reason then mark_failure(reason) end
+    st.phase = "done"
+    local ok, err = pcall(cleanup, actor)
+    if not ok then mark_failure("cleanup: " .. tostring(err)) end
+    local counts = " enable=" .. st.enables .. " disable=" .. st.disables
+    if st.error then
+        log_result("FAIL " .. st.error .. counts)
+    else
+        log_result("PASS" .. counts .. " absent_after_remove=true repeat_suppressed=true")
+    end
+end
+
+local function verify_event(npc, enabled)
+    if not npc or npc:id() ~= st.actor_id then
+        mark_failure("wrong actor argument")
+    elseif (npc:has_info(INFO_ID) and true or false) ~= enabled then
+        mark_failure("callback observed wrong registry state")
+    end
+end
+
+local function start(actor)
+    if not callback or callback.infoportion_disable == nil then
+        finish(actor, "callback.infoportion_disable missing")
+        return
+    end
+    if actor:has_info(INFO_ID) then
+        finish(actor, "fixture already present; use fresh disposable game")
+        return
+    end
+    st.actor_id = actor:id()
+    st.owns_fixture = true
+    st.original_enable = callback_info.info_enable_callback
+    st.original_disable = callback_info.info_disable_callback
+    assert(type(st.original_enable) == "function" and type(st.original_disable) == "function", "binder dispatchers missing")
+    st.enable_hook = function(npc, id)
+        if id == INFO_ID then
+            st.enables = st.enables + 1
+            verify_event(npc, true)
+        end
+        return st.original_enable(npc, id)
+    end
+    st.disable_hook = function(npc, id)
+        if id == INFO_ID then
+            st.disables = st.disables + 1
+            verify_event(npc, false)
+        end
+        return st.original_disable(npc, id)
+    end
+    callback_info.info_enable_callback = st.enable_hook
+    callback_info.info_disable_callback = st.disable_hook
+    st.phase = "added"
+    actor:give_info_portion(INFO_ID)
+    st.due = time_global() + WAIT_MS
+    log_result("START " .. INFO_ID)
+end
+
+local function advance(actor)
+    if st.phase == "start" then start(actor); return end
+    if st.actor_id ~= actor:id() then finish(actor, "actor changed during probe"); return end
+    if time_global() < st.due then return end
+    if st.error then finish(actor, st.error); return end
+    if st.phase == "added" then
+        if st.enables ~= 1 or st.disables ~= 0 or not actor:has_info(INFO_ID) then
+            finish(actor, "add/enable mismatch"); return
+        end
+        st.phase = "removed"
+        actor:disable_info_portion(INFO_ID)
+    elseif st.phase == "removed" then
+        if st.enables ~= 1 or st.disables ~= 1 or actor:has_info(INFO_ID) then
+            finish(actor, "remove/disable mismatch"); return
+        end
+        st.phase = "repeated"
+        actor:disable_info_portion(INFO_ID)
+    elseif st.phase == "repeated" then
+        if st.enables ~= 1 or st.disables ~= 1 or actor:has_info(INFO_ID) then
+            finish(actor, "duplicate removal was not suppressed"); return
+        end
+        finish(actor); return
+    end
+    -- Allow queued GE_INFO_TRANSFER echoes to be processed between phases.
+    st.due = time_global() + WAIT_MS
+end
+
+function tick(actor)
+    if st.phase == "done" or not actor then return end
+    local ok, err = pcall(advance, actor)
+    if not ok then finish(actor, tostring(err)) end
+end

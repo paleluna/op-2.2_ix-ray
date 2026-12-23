@@ -1,0 +1,34 @@
+--- a/gamedata/scripts/cse/se_respawn.script
++++ b/gamedata/scripts/cse/se_respawn.script
+@@ -383,6 +383,7 @@
+ 		--return
+ 		self.respawn_radius=10
+ 	end
++	if not db.actor then return end
+ 	if db.actor:position():distance_to (self.position) >= self.respawn_radius then
+ 		self:execute(true)
+ 	end
+--- a/gamedata/scripts/binders/bind_lc.script
++++ b/gamedata/scripts/binders/bind_lc.script
+@@ -21,6 +21,7 @@
+ function lc_binder:update(delta)
+ 	object_binder.update(self, delta)
+ 	
++	if not db.actor then return end
+ 	if self.object:position():distance_to(db.actor:position()) < 5 then
+ 		-- if not show_log[self.object:id()] then
+ 			-- log("LC STORY_ID [%s]",tostring(self.object:story_id()))
+--- a/gamedata/scripts/xr_logic.script
++++ b/gamedata/scripts/xr_logic.script
+@@ -691,7 +691,10 @@
+     name = string.match(c.name, '^[%a_]+')
+ 
+ 	-- ќтсортировано по попул€рности
+-    if name == "on_info" then
++    if not db.actor and name and string.find(name, "^on_actor_") then
++      -- Actor-dependent conditions cannot be evaluated before actor net_spawn.
++      switched = false
++    elseif name == "on_info" then
+       -- FIXME: не дублировать тут имена, оставить один on_info, но добавл€ть несколько его экземпл€ров в список
+       switched = true
+     elseif name == "on_actor_inside" then

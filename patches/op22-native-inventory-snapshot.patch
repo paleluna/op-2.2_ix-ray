@@ -1,0 +1,109 @@
+diff --git a/src/xrGame/script_game_object.h b/src/xrGame/script_game_object.h
+--- a/src/xrGame/script_game_object.h
++++ b/src/xrGame/script_game_object.h
+@@ -353,6 +353,7 @@
+ 			bool ActorFocusActive() const;
+ 			u32 ActorFocusState() const;
+ 			void				IterateInventory	(luabind::functor<bool> functor, luabind::object object);
++			void				IterateInventoryLegacy(luabind::functor<void> functor);
+ 			void				IterateInventoryBox	(luabind::functor<bool> functor, luabind::object object);
+ 			void				MarkItemDropped		(CScriptGameObject *item);
+ 			bool				MarkedDropped		(CScriptGameObject *item);
+diff --git a/src/xrGame/script_game_object_inventory_owner.cpp b/src/xrGame/script_game_object_inventory_owner.cpp
+--- a/src/xrGame/script_game_object_inventory_owner.cpp
++++ b/src/xrGame/script_game_object_inventory_owner.cpp
+@@ -326,22 +326,69 @@
+ 	}
+ }
+ 
++namespace
++{
++// Inventory visitors can move/release items. Never keep a live-vector iterator
++// across a Lua callback, and never invoke it on reparented or replaced objects.
++template <typename Visitor>
++void Op22VisitOwnedInventory(const CScriptGameObject* self, Visitor&& visitor)
++{
++	if (!self)
++		return;
++	auto* owner = self->object().cast_inventory_owner();
++	if (!owner)
++	{
++		ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "CScriptGameObject::IterateInventory non-CInventoryOwner object !!!");
++		return;
++	}
++
++	CObject* owner_identity = self->object().dcast_CObject();
++	const u16 owner_id = owner_identity->ID();
++	struct SnapshotEntry { u16 id; const CObject* identity; };
++	xr_vector<SnapshotEntry> snapshot;
++	const auto& items = owner->inventory().m_all;
++	snapshot.reserve(items.size());
++	for (auto* item : items)
++		if (item)
++			snapshot.push_back({ item->object_id(), item->object().dcast_CObject() });
++
++	for (const auto& entry : snapshot)
++	{
++		CObject* live_owner = Level().Objects.net_Find(owner_id);
++		if (!live_owner || live_owner != owner_identity || live_owner->getDestroy())
++			return;
++		auto* owner_game = live_owner->cast_game_object();
++		auto* current_owner = owner_game ? owner_game->cast_inventory_owner() : nullptr;
++		if (!current_owner)
++			return;
++		CObject* live_object = Level().Objects.net_Find(entry.id);
++		if (!live_object || live_object != entry.identity || live_object->getDestroy() || live_object->H_Parent() != live_owner)
++			continue;
++		auto* game_item = live_object->cast_game_object();
++		auto* item = game_item ? game_item->cast_inventory_item() : nullptr;
++		auto& inventory = current_owner->inventory();
++		if (!item || item->m_pInventory != &inventory ||
++			std::find(inventory.m_all.begin(), inventory.m_all.end(), item) == inventory.m_all.end())
++			continue;
++		if (visitor(game_item->lua_game_object()))
++			return;
++	}
++}
++}
++
+ void CScriptGameObject::IterateInventory(luabind::functor<bool> functor, luabind::object object)
+ {
+-	if (CInventoryOwner* inventory_owner = this->object().cast_inventory_owner())
+-	{
+-		for (PIItem item : inventory_owner->inventory().m_all)
+-		{
+-			if (functor(object, item->object().lua_game_object()) == true)
+-			{
+-				return;
+-			}
+-		}
+-	}
+-	else
+-	{
+-		ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "CScriptGameObject::IterateInventory non-CInventoryOwner object !!!");
+-	}
++	Op22VisitOwnedInventory(this, [&](CScriptGameObject* item) { return functor(object, item); });
++}
++
++void CScriptGameObject::IterateInventoryLegacy(luabind::functor<void> functor)
++{
++	// Original one-argument registration supplies nil dummy, item, and ignores return.
++	Op22VisitOwnedInventory(this, [&](CScriptGameObject* item)
++	{
++		functor(static_cast<CScriptGameObject*>(nullptr), item);
++		return false;
++	});
+ }
+ 
+ void CScriptGameObject::IterateInventoryBox(luabind::functor<bool> functor, luabind::object object)
+diff --git a/src/xrGame/script_game_object_script3.cpp b/src/xrGame/script_game_object_script3.cpp
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -643,6 +643,7 @@
+ 		.def("wounded",						(void (CScriptGameObject::*)(bool))(&CScriptGameObject::wounded))
+ 
+ 		.def("iterate_inventory",			&CScriptGameObject::IterateInventory)
++		.def("iterate_inventory", &CScriptGameObject::IterateInventoryLegacy)
+ 		.def("iterate_inventory_box",		&CScriptGameObject::IterateInventoryBox)
+ 		.def("iterate_ruck", &CScriptGameObject::IterateRuck)
+ 		.def("iterate_ruck", +[](const CScriptGameObject* self, luabind::functor<void> fn) { op22_iterate_owned_place(self, fn, false); })

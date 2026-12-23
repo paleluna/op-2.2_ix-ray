@@ -1,0 +1,14 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/level_script.cpp",
+  "depends_on": "op22-native-time-table.patch and op22-native-time-diffmsec.patch",
+  "before_sha256": "908c6b7c734090ccc49bbc5aae384cc9a4016774edcfdcf6114f028b75dc0f4d",
+  "after_sha256": "c7ac33bda2ddcb8c297ae649a0d29b2588c8da97166c94f72cae308451614426",
+  "patch_sha256": "0f73d68c239e99eebe1640b65c14b75c6826cb866bedb3f75299eb455529493d",
+  "op_original": {
+    "export": "1807debf0/1807dfa4c",
+    "implementation": "1807dbb20",
+    "contract": "Visits network-registered level objects in key order; skips null and non-CGameObject; passes CScriptGameObject to void Lua callback."
+  },
+  "ix_contract": "Existing get_object_by_id uses CObjectList::net_Find, cast_game_object, and lua_game_object. Dense ID array 0..65534; re-resolve per ID; no stale map iterator after callback."
+}

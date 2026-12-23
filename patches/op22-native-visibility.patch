@@ -1,0 +1,79 @@
+diff --git a/src/xrGame/ui/UIMotionIcon.h b/src/xrGame/ui/UIMotionIcon.h
+--- a/src/xrGame/ui/UIMotionIcon.h
++++ b/src/xrGame/ui/UIMotionIcon.h
+@@ -49,6 +49,7 @@
+ 			}
+ 		};
+ 		friend void SetActorVisibility(u16 who_id, float value);
++		friend xr_vector<u16> Op22ActorVisibilityIds();
+ 		void SetActorVisibility(u16 who_id, float value);
+ 		xr_vector<_npc_visibility>	m_npc_visibility;
+ 		bool						m_bchanged;
+@@ -136,3 +137,6 @@
+ 	virtual CUIWindow* ui_cast_window() { return this; }
+ 	virtual CUIStatic* ui_cast_static() { return this; }
+ };
++
++// Returns a snapshot of the IDs tracked by the current motion icon.
++xr_vector<u16> Op22ActorVisibilityIds();
+diff --git a/src/xrGame/ui/UIMotionIcon.cpp b/src/xrGame/ui/UIMotionIcon.cpp
+--- a/src/xrGame/ui/UIMotionIcon.cpp
++++ b/src/xrGame/ui/UIMotionIcon.cpp
+@@ -1326,6 +1326,20 @@
+ 	}
+ }
+ 
++// OP-2.2 xrGame.dll FUN_180ae26e0 copies every visibility entry ID.
++xr_vector<u16> Op22ActorVisibilityIds()
++{
++	xr_vector<u16> ids;
++	xrSRWLockGuard Guard(g_ActorVisibilityLock, true);
++	if (g_pMotionIcon)
++	{
++		ids.reserve(g_pMotionIcon->m_npc_visibility.size());
++		for (const auto& entry : g_pMotionIcon->m_npc_visibility)
++			ids.push_back(entry.id);
++	}
++	return ids;
++}
++
+ float CUIMotionIcon::GetThreatNormalized() const
+ {
+ 	float maxValue = 0.0f;
+diff --git a/src/xrGame/script_game_object_script3.cpp b/src/xrGame/script_game_object_script3.cpp
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -42,6 +42,7 @@
+ #include "Weapon.h"
+ #include "WeaponMagazined.h"
+ #include "WeaponMagazinedWGrenade.h"
++#include "ui/UIMotionIcon.h"
+ #include <cstring>
+ 
+ using namespace luabind;
+@@ -185,6 +186,17 @@
+         Msg("! ERROR CScriptGameObject::GetImmunitiesTable cannot cast object to CArtefact");
+     op22_add_immunities(artefact, values, present);
+     return op22_immunity_table(values, present);
++}
++
++// Original export enumerates the HUD visibility list and ignores its receiver.
++static luabind::object op22_enemys_see_actor(const CScriptGameObject*)
++{
++	const auto ids = Op22ActorVisibilityIds();
++	luabind::object result = luabind::newtable(ai().script_engine().lua());
++	int index = 1;
++	for (const u16 id : ids)
++		result[index++] = static_cast<u32>(id);
++	return result;
+ }
+ 
+ class_<CScriptGameObject> script_register_game_object2(class_<CScriptGameObject> &&instance)
+@@ -534,6 +546,7 @@
+ 		.def("iterate_inventory_box",		&CScriptGameObject::IterateInventoryBox)
+ 		.def("iterate_ruck", &CScriptGameObject::IterateRuck)
+ 		.def("is_empty_ruck", &op22_is_empty_ruck)
++		.def("enemys_see_actor", &op22_enemys_see_actor)
+ 		.def("iterate_belt", &CScriptGameObject::IterateBelt)
+ 
+ 		.def("mark_item_dropped",			&CScriptGameObject::MarkItemDropped)

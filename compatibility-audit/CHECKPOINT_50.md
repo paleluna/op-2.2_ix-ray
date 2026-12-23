@@ -1,0 +1,5 @@
+# Checkpoint 50 — legacy PNV actual equip/effects verified
+
+Wave5 45 verified patch groups, full LTCG, actual eqip test clean 200s exit0, no Lua/DLTX/fatal errors. Real nv_bad ID39200 in legacy slot13: disabled gate blocked activation; enabled starts native effect, disable stops, enable again starts, off stops. All unrelated slots unchanged. Native logical effect verified; no visual pixel claim. [Proof](../docs/RUNTIME_TEST_50_WAVE5_NVP_EQUIP_VERIFIED.json). Previous Wave3 nv_tunnel fatal resolved.
+
+Wave6: article family (per-instance texts and IX-only save sidecar/UI, no old OP saves), safe full inventory snapshot, integrated and full link building. Actual wave5 readonly packet/UUID/visibility/inventory metadata/spin suite now in progress. Safe Lua inventory and autosave archive patches, AEM exact original-decoded DDS UI atlas deployed only DEV (hash guarded); actual archive and UI portrait verification pending. User wants the full fresh IX gameplay path, old source saves out of scope.

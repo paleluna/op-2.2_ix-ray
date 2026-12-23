@@ -1,0 +1,36 @@
+diff --git a/src/xrGame/level_script.cpp b/src/xrGame/level_script.cpp
+index 0e18b120..04738a23 100644
+--- a/src/xrGame/level_script.cpp
++++ b/src/xrGame/level_script.cpp
+@@ -1876,6 +1876,23 @@ static bool isUsedKeypressOnStart()
+ }
+ 
+ #pragma optimize("s",on)
++// OP-2.2 CTime compatibility: the original get_table returns a fresh table
++// with both 1-based numeric positions and the named date/time components.
++static luabind::object op22_time_get_table(xrTime *time)
++{
++	THROW(time);
++	u32 values[7] = {};
++	time->get(values[0], values[1], values[2], values[3], values[4], values[5], values[6]);
++	static const char *names[] = { "year", "month", "day", "hour", "min", "sec", "msec" };
++	luabind::object result = luabind::newtable(ai().script_engine().lua());
++	for (int i = 0; i < 7; ++i)
++	{
++		result[i + 1] = values[i];
++		result[names[i]] = values[i];
++	}
++	return result;
++}
++
+ void CLevel::script_register(lua_State *L)
+ {
+ 	CTextureProfiles::ScriptRegister(L);
+@@ -2295,6 +2312,7 @@ void CLevel::script_register(lua_State *L)
+ 			.def("setHMSms"				,&xrTime::setHMSms)
+ 			.def("set"					,&xrTime::set)
+ 			.def("get"					,&xrTime::get, out_value<2>() + out_value<3>() + out_value<4>() + out_value<5>() + out_value<6>() + out_value<7>() + out_value<8>())
++			.def("get_table"			,&op22_time_get_table)
+ 			.def("dateToString"			,&xrTime::dateToString)
+ 			.def("timeToString"			,&xrTime::timeToString),
+ 			// declarations

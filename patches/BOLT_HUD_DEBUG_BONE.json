@@ -1,0 +1,191 @@
+{
+  "files": [
+    {
+      "file": "gamedata/configs/weapons/w_bolt.ltx",
+      "before_sha256": "1ef76ddac3a4fc2fc3ea5f79a91c234d264600f156bef2ecd04b5311d6d15d1a",
+      "after_sha256": "a39be7945fa3d03c03534ca9a854dc4227cf60f76f9983113dc69d4e211d1011"
+    }
+  ],
+  "patch_sha256": "f76f662dee34686cd7a057220578a8bd50ff7ac98ac84006f73e571300b34511",
+  "model": "gamedata/meshes/weapons/bolt/wpn_bolt_hud.ogf",
+  "model_sha256": "57fc4f4d2ac1ba98deadbea6787046a582b76847ce16a2ace74e1ded3dcb2959",
+  "bones": [
+    {
+      "name": "bip01",
+      "parent": ""
+    },
+    {
+      "name": "l_clavicle",
+      "parent": "bip01"
+    },
+    {
+      "name": "l_upperarm",
+      "parent": "l_clavicle"
+    },
+    {
+      "name": "l_forearm",
+      "parent": "l_upperarm"
+    },
+    {
+      "name": "l_forearm_twist",
+      "parent": "l_forearm"
+    },
+    {
+      "name": "l_hand",
+      "parent": "l_forearm"
+    },
+    {
+      "name": "bip01_l_finger1",
+      "parent": "l_hand"
+    },
+    {
+      "name": "bip01_l_finger11",
+      "parent": "bip01_l_finger1"
+    },
+    {
+      "name": "bip01_l_finger12",
+      "parent": "bip01_l_finger11"
+    },
+    {
+      "name": "bip01_l_finger2",
+      "parent": "l_hand"
+    },
+    {
+      "name": "bip01_l_finger21",
+      "parent": "bip01_l_finger2"
+    },
+    {
+      "name": "bip01_l_finger22",
+      "parent": "bip01_l_finger21"
+    },
+    {
+      "name": "bip01_l_finger3",
+      "parent": "l_hand"
+    },
+    {
+      "name": "bip01_l_finger31",
+      "parent": "bip01_l_finger3"
+    },
+    {
+      "name": "bip01_l_finger32",
+      "parent": "bip01_l_finger31"
+    },
+    {
+      "name": "bip01_l_finger4",
+      "parent": "l_hand"
+    },
+    {
+      "name": "bip01_l_finger41",
+      "parent": "bip01_l_finger4"
+    },
+    {
+      "name": "bip01_l_finger42",
+      "parent": "bip01_l_finger41"
+    },
+    {
+      "name": "l_finger0",
+      "parent": "l_hand"
+    },
+    {
+      "name": "l_finger01",
+      "parent": "l_finger0"
+    },
+    {
+      "name": "l_finger02",
+      "parent": "l_finger01"
+    },
+    {
+      "name": "lead_gun",
+      "parent": "bip01"
+    },
+    {
+      "name": "wpn_body",
+      "parent": "lead_gun"
+    },
+    {
+      "name": "body",
+      "parent": "wpn_body"
+    },
+    {
+      "name": "r_clavicle",
+      "parent": "bip01"
+    },
+    {
+      "name": "r_upperarm",
+      "parent": "r_clavicle"
+    },
+    {
+      "name": "r_forearm",
+      "parent": "r_upperarm"
+    },
+    {
+      "name": "r_forearm_twist",
+      "parent": "r_forearm"
+    },
+    {
+      "name": "r_hand",
+      "parent": "r_forearm"
+    },
+    {
+      "name": "bip01_r_finger1",
+      "parent": "r_hand"
+    },
+    {
+      "name": "bip01_r_finger11",
+      "parent": "bip01_r_finger1"
+    },
+    {
+      "name": "bip01_r_finger12",
+      "parent": "bip01_r_finger11"
+    },
+    {
+      "name": "bip01_r_finger2",
+      "parent": "r_hand"
+    },
+    {
+      "name": "bip01_r_finger21",
+      "parent": "bip01_r_finger2"
+    },
+    {
+      "name": "bip01_r_finger22",
+      "parent": "bip01_r_finger21"
+    },
+    {
+      "name": "bip01_r_finger3",
+      "parent": "r_hand"
+    },
+    {
+      "name": "bip01_r_finger31",
+      "parent": "bip01_r_finger3"
+    },
+    {
+      "name": "bip01_r_finger32",
+      "parent": "bip01_r_finger31"
+    },
+    {
+      "name": "bip01_r_finger4",
+      "parent": "r_hand"
+    },
+    {
+      "name": "bip01_r_finger41",
+      "parent": "bip01_r_finger4"
+    },
+    {
+      "name": "bip01_r_finger42",
+      "parent": "bip01_r_finger41"
+    },
+    {
+      "name": "r_finger0",
+      "parent": "r_hand"
+    },
+    {
+      "name": "r_finger01",
+      "parent": "r_finger0"
+    },
+    {
+      "name": "r_finger02",
+      "parent": "r_finger01"
+    }
+  ],
+  "evidence": "Actual load retest fatal attachable_hud_item::debug_draw_firedeps -> setup_firedeps, bolt_hud/bolt_0, absent from actual 44 bone names. CMissile path uses independent throw_point/throw_dir and does not call setup_firedeps. Disable only invalid optional debug pair in bolt_hud, no replacement bone or global assertion suppression."
+}

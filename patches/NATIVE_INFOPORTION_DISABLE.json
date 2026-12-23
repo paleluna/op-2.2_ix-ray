@@ -1,0 +1,28 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "files": [
+    {
+      "file": "src/xrGame/game_object_space.h",
+      "before_sha256": "0017b9634ffd10d3d48541f08e2e4d5246b72f9f721f1e0e5d6e7f249481fde0",
+      "after_sha256": "688b910675c1fa8c773fd603e4b87fa12c405ef468bce838154e53197b55db6e"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "1fa40952cf9f32e4d2367737568c60b269eb34132d19c20a9e745526c0571213",
+      "after_sha256": "59280be288bc6f8c0c83b4c29f68d6df7496d0a7b7bacdbc6df7598faf75baab"
+    },
+    {
+      "file": "src/xrGame/actor_communication.cpp",
+      "before_sha256": "9217a60302a478fbf8a438232217975c5d741a89bb827b75a873efbae9c88fc8",
+      "after_sha256": "f54c74e82c0fb6edd787e5b95312249f9ba1b731735fc6f84879a24218776cc8"
+    }
+  ],
+  "patch_sha256": "713f5b0dea377cd75f4aa193ce53d499e1e755a2f0d26064142908f6f0422767",
+  "original": {
+    "registration": "1807837d8",
+    "implementation": "180803f20 -> 18087fb60 -> 1803068d0",
+    "contract": "Callback(actor,info_id) after real registry removal and before UI; no duplicate for already absent info."
+  },
+  "ix_contract": "Append enum before eDummy (do not renumber); CActor::OnDisableInfo precheck HasInfo, base removal, exact callback, guard absent UI.",
+  "evidence": "Independent agent reviewed original event and IX duplicate transfer paths; callback missing warning observed in every test. Candidate verified apply --check and all source hashes before/after."
+}

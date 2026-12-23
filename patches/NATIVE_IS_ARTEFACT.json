@@ -1,0 +1,16 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/script_game_object_script3.cpp",
+  "before_sha256": "468f4abe44880926c58b1dd6d45fcddf854125c1ba442d73f3d21441873eb06f",
+  "after_sha256": "80fe9b4acb0fd2c8a9d3ce399f8a7b93046a3eaf911a89be9d1b1fbfaacc4bd9",
+  "patch_sha256": "a3b86758c361f935fad88bf39afc4de9ff4aab59a0b7271192c0ac7a5313f6c0",
+  "depends_on": "op22-native-empty-ruck.patch",
+  "original": {
+    "registration": "1805d9830",
+    "wrapper": "18077bdb0",
+    "implementation": "1809882c0",
+    "contract": "Native class cast returns pointer non-null."
+  },
+  "ix_contract": "Actual virtual cast_artefact, default null and CArtefact returns this; no section heuristic.",
+  "evidence": "Actual inventory.script:178 missing method, independent agent candidate independently verified by owner before apply."
+}

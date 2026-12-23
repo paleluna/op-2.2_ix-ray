@@ -1,0 +1,146 @@
+diff --git a/gamedata/scripts/buusty_dialog.script b/gamedata/scripts/buusty_dialog.script
+--- a/gamedata/scripts/buusty_dialog.script
++++ b/gamedata/scripts/buusty_dialog.script
+@@ -26,7 +26,7 @@
+ local det_suit_id = nil
+ 
+ function detector_suit()
+-	if db.actor:item_in_slot(6) and db.actor:item_in_slot(6):section() == "exo_doktor_outfit" then
++	if db.actor:item_in_slot(op22_compat.slots.OUTFIT) and db.actor:item_in_slot(op22_compat.slots.OUTFIT):section() == "exo_doktor_outfit" then
+ 		if not det_suit_id then
+ 			if has("detector_suit") then
+ 				det_suit_id = db.actor:object("detector_suit"):id()
+@@ -3321,7 +3321,7 @@
+ 	end
+ end
+ function check_actor_outfit()
+-	local outfit = db.actor:item_in_slot(6)
++	local outfit = db.actor:item_in_slot(op22_compat.slots.OUTFIT)
+ 	if not outfit or outfit:section() ~= "fire_outfit_m1" then
+ 		db.actor.health = -1.01
+ 	end
+@@ -3426,7 +3426,7 @@
+ end
+ function check_actor_armor()
+     	if not has_info("x17_hell_have") then
+-		local outfit = db.actor:item_in_slot(6)
++		local outfit = db.actor:item_in_slot(op22_compat.slots.OUTFIT)
+ 		if not outfit or outfit:section() ~= "fire_outfit_m1" then
+ 			db.actor.health = -1.01
+ 		end
+diff --git a/gamedata/scripts/drrr.script b/gamedata/scripts/drrr.script
+--- a/gamedata/scripts/drrr.script
++++ b/gamedata/scripts/drrr.script
+@@ -60,7 +60,7 @@
+ 	slot0_id = (db.actor:item_in_slot(0) and db.actor:item_in_slot(0):id()) or -1
+ 	slot1_id = (db.actor:item_in_slot(1) and db.actor:item_in_slot(1):id()) or -1
+ 	slot2_id = (db.actor:item_in_slot(2) and db.actor:item_in_slot(2):id()) or -1
+-	slot6_id = (db.actor:item_in_slot(6) and db.actor:item_in_slot(6):id()) or -1
++	slot6_id = (db.actor:item_in_slot(op22_compat.slots.OUTFIT) and db.actor:item_in_slot(op22_compat.slots.OUTFIT):id()) or -1
+ 
+ 	op22_compat.each_item(db.actor,function(item) -- не будет просматривать скрытые слоты
+ 		if item then 
+@@ -107,7 +107,7 @@
+ end
+ 
+ function add_weight()
+-	local item = db.actor:item_in_slot(6)
++	local item = db.actor:item_in_slot(op22_compat.slots.OUTFIT)
+ 	local outfitinc=0
+ 	if item then
+ 		local section = item:section()
+diff --git a/gamedata/scripts/fly.script b/gamedata/scripts/fly.script
+--- a/gamedata/scripts/fly.script
++++ b/gamedata/scripts/fly.script
+@@ -17,7 +17,7 @@
+ 		return
+ 	end
+ 
+-	if db.actor:item_in_slot(6) or db.actor:active_item() then
++	if db.actor:item_in_slot(op22_compat.slots.OUTFIT) or db.actor:active_item() then
+ 		-- одета брон€ или не убран ствол
+ 		amk.spawn_item_in_inv("anom_egg", db.actor)
+ 		sms("%c[sender]"..translate("name_volazar")..":\\n%c[sms_red]"..translate("sms_volazar_fly_wpn_0"), nil, nil, 10000, nil, [[sms\volazar\fly_wpn]]) 
+@@ -38,7 +38,7 @@
+ 	-- собственно полет
+ 	if not has_info("actor_fly") then return end
+ 
+-	if db.actor:active_slot() == 5 or db.actor:item_in_slot(6) then
++	if db.actor:active_slot() == 5 or db.actor:item_in_slot(op22_compat.slots.OUTFIT) then
+ 		-- достали болт или одели броню
+ 		stop()
+ 	end
+diff --git a/gamedata/scripts/fly_island.script b/gamedata/scripts/fly_island.script
+--- a/gamedata/scripts/fly_island.script
++++ b/gamedata/scripts/fly_island.script
+@@ -847,7 +847,7 @@
+ 	give_info("fli_chaes_start")
+ 	snp.create_restrictor_out(xyz(240.67037963867,76.702629089355,106.01583862305),91285,2575,20,"fly_island.chaes_fail")
+ 
+-	if db.actor:item_in_slot(6) and db.actor:item_in_slot(6):section()=="meceniy_outfit_new" then
++	if db.actor:item_in_slot(op22_compat.slots.OUTFIT) and db.actor:item_in_slot(op22_compat.slots.OUTFIT):section()=="meceniy_outfit_new" then
+ 		chaes_fail()
+ 	end
+ 	
+diff --git a/gamedata/scripts/meceniy_work.script b/gamedata/scripts/meceniy_work.script
+--- a/gamedata/scripts/meceniy_work.script
++++ b/gamedata/scripts/meceniy_work.script
+@@ -98,7 +98,7 @@
+ local gravisak = nil
+ 
+ function set_invisible()
+-	outfit_act = db.actor:item_in_slot(6)
++	outfit_act = db.actor:item_in_slot(op22_compat.slots.OUTFIT)
+ 
+ 	if outfit_act and string.find(outfit_act:section(), "soldier_outfit") then
+ 		if not gravisak then
+diff --git a/gamedata/scripts/akill/new_gravikostum.script b/gamedata/scripts/akill/new_gravikostum.script
+--- a/gamedata/scripts/akill/new_gravikostum.script
++++ b/gamedata/scripts/akill/new_gravikostum.script
+@@ -1,6 +1,6 @@
+ -- јѕ√–≈…ƒ √–ј¬» ќ—“ёћј
+ function new_gravikostum_est()
+-	local outfit = db.actor:item_in_slot(6)
++	local outfit = db.actor:item_in_slot(op22_compat.slots.OUTFIT)
+ 	if outfit and outfit:section() == "soldier_outfit" then
+ 		return true
+ 	else
+diff --git a/gamedata/scripts/amk/amk_mod.script b/gamedata/scripts/amk/amk_mod.script
+--- a/gamedata/scripts/amk/amk_mod.script
++++ b/gamedata/scripts/amk/amk_mod.script
+@@ -2209,7 +2209,7 @@
+ 		["gagarin_outfit"] = true,
+ 		["exo_knight_outfit"] = true
+ 	}
+-	return db.actor:item_in_slot(6) and outfits[db.actor:item_in_slot(6):section()]
++	return db.actor:item_in_slot(op22_compat.slots.OUTFIT) and outfits[db.actor:item_in_slot(op22_compat.slots.OUTFIT):section()]
+ end
+ 
+ function check_npc_in_hideout(npc, hide)
+diff --git a/gamedata/scripts/akill/volna_darkness.script b/gamedata/scripts/akill/volna_darkness.script
+--- a/gamedata/scripts/akill/volna_darkness.script
++++ b/gamedata/scripts/akill/volna_darkness.script
+@@ -57,8 +57,8 @@
+ 	lost("volna_keis",4)
+ end
+ function fonarik_dimak_give()
+-	if db.actor:item_in_slot(9) then
+-		release(server_object(db.actor:item_in_slot(9):id()))
++	if db.actor:item_in_slot(op22_compat.slots.TORCH) then
++		release(server_object(db.actor:item_in_slot(op22_compat.slots.TORCH):id()))
+ 	end
+ 	got("device_torch",1)
+ end
+\ No newline at end of file
+diff --git a/gamedata/scripts/op22_compat.script b/gamedata/scripts/op22_compat.script
+--- a/gamedata/scripts/op22_compat.script
++++ b/gamedata/scripts/op22_compat.script
+@@ -204,7 +204,7 @@
+ end
+ 
+ -- IX inventory slots from EInventorySlots. Zero denotes no active slot.
+-slots={NO_ACT_SLOT=0,KNIFE=1,PISTOL=2,RIFLE=3,BOLT=6,OUTFIT=7,PDA=8,DETECTOR_ARTS=9,SHOTGUN=14,BIODEV=15}
++slots={NO_ACT_SLOT=0,KNIFE=1,PISTOL=2,RIFLE=3,BOLT=6,OUTFIT=7,PDA=8,DETECTOR_ARTS=9,TORCH=10,SHOTGUN=14,BIODEV=15}
+ function slot_count() return 27 end
+ function matches_slot(owner,wanted,slot)
+     assert(slot~=nil,"OP22 slot mapping missing")

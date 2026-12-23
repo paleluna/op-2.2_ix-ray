@@ -1,0 +1,13 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/alife_simulator_script.cpp",
+  "before_sha256": "fc90b9054ab7e727c824271440272a7820cf364cfc970d22e5914b5755b20e79",
+  "after_sha256": "e7632ab1c5689758261bd9f51e063a803aac167b38376d937b18c658f6dc8e2c",
+  "patch_sha256": "bc03a9b2c2cda0e7598f5e1198d9f003335546de74a4348245c67e6daf92cc94",
+  "op_original": {
+    "export": "180644e90",
+    "implementation": "180647710",
+    "contract": "True iff spawn graph vertex exists for u16 spawn ID. If missing and quiet false, print diagnostic and Lua stack. No changes to registry."
+  },
+  "ix_contract": "Use CALifeSimulator::spawns().spawns().vertex(spawn_id); same lookup as existing create(spawn_id). Quiet suppresses only diagnostics."
+}

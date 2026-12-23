@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "file": "gamedata/scripts/cse/se_respawn.script",
+      "before_sha256": "8a0e451c7d6fb048850c7abfc3d937bb2899d06925caa52112a7ad1e02f1af4a",
+      "after_sha256": "1d512714e79aedf21193c30a947a6bd0024c6a020f13188ec00f701f20a32446"
+    },
+    {
+      "file": "gamedata/scripts/binders/bind_lc.script",
+      "before_sha256": "41676a7b9ee798d223433eeee6fbc40e1d43d8bbd011680f4ef8c507ccd5f0ce",
+      "after_sha256": "7b24992779d03b0d49bdee59566df9770b17a0c29039443d285dd74b7084b28d"
+    },
+    {
+      "file": "gamedata/scripts/xr_logic.script",
+      "before_sha256": "e38ac045972fc82672bb99fa4fc432ffe0c53dc410425c47f9925aa8c576a464",
+      "after_sha256": "098fee48bf44ccdeedba41ba7864771affb7926a93b5867a8c6854167edc9a66"
+    }
+  ],
+  "patch_sha256": "9245e95d9c2f007c1ed6dfcd27a1422e7c4fe46e8d8a44d93823b87c8cdaec4a",
+  "scope": "defer only observed actor-dependent conditions until actor exists; no fake coordinates, no suppression of unrelated conditions"
+}

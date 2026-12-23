@@ -1,0 +1,68 @@
+{
+  "status": "staged candidate, native not built or runtime-tested by this agent",
+  "native_head": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "tests": {
+    "exact_in_memory_patch_replay": {
+      "native_targets": 7,
+      "ui_targets": 3,
+      "result": "PASS exact before/after hashes; sources unchanged"
+    },
+    "lua_ui_mock": {
+      "result": "PASS",
+      "external_lua_capabilities_disabled": [
+        "io",
+        "os",
+        "package",
+        "require",
+        "dofile",
+        "loadfile",
+        "debug"
+      ],
+      "operations": "list/current suffix/name extraction, fake deletion path only, overwrite prompt/cancel logic, true/false/nil labels, invalid header path; no game; old wrapper missing dev_mode => nil/unknown; actual native method error propagates"
+    },
+    "xml_localization": "PASS 5 language values per new key",
+    "native_sii_model_cases": 18,
+    "malformed_in_memory_cases": {
+      "rejected": 25,
+      "unverified_resource_limit": 1,
+      "result": "PASS; no malformed save file created or executed"
+    }
+  },
+  "actual_legacy_save": {
+    "name": "op22_checkpoint31.scop",
+    "sha256": "414016d8eb26b50fa33f4feda1bbaea511de740a85cdf25a571593e387b536de",
+    "header_version": 6,
+    "decoded_size": 8243209,
+    "top_level_chunk_ids": [
+      0,
+      10,
+      5,
+      1,
+      2,
+      9
+    ],
+    "sii_chunk_present": false,
+    "developer_mode": "unknown",
+    "objects": 32724,
+    "game_time": {
+      "saved_time_ms": 63471454320345,
+      "iso": "2012-05-01T07:32:00.345000",
+      "time_factor": 5.0,
+      "normal_time_factor": 2.0
+    }
+  },
+  "actual_charger_envelope": {
+    "name": "op22_gboxcharger01.scop",
+    "sha256": "f99cb998de15fee66b881a62c6a4384258abc6015bda0511707ac3ae353765bd",
+    "decoded_size": 8244475,
+    "objects": 32714,
+    "max_spawn_packet": 3684,
+    "max_update_packet": 70,
+    "status": "structural envelope validated, not full nested CSE/Lua integrity"
+  },
+  "notes": [
+    "All package tests read exact preimages and apply patches in RAM only; no full original/candidate game files included.",
+    "Old file read-only inspection proves absent SII; unmodified live wrapper has no dev_mode export, runtime candidate test still pending.",
+    "Optional autosave draft intentionally excluded from active patch chain."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "test": "visual-name-new-game-retest",
+  "bin": "bin_ixray_visualname",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "exit_code": -1,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-13.19.10-local.log",
+  "log_sha256": "9C8F634D5C11F917698DC72457DB7A7A5FBD3BE6FE84D93F8D0569288B558A09",
+  "dltx_errors": 0,
+  "callbacks": [
+    "OP22 missing callback: on_object_hit",
+    "OP22 missing callback: infoportion_disable",
+    "OP22 missing callback: on_before_actor_change_level",
+    "OP22 missing callback: on_after_fail_actor_change_level"
+  ],
+  "class_registration": [
+    "[LUA] Error: [string \"death_manager\"]:757: attempt to call method 'get_ini_lua_table' (a nil value)",
+    "[LUA] Error: [string \"death_manager\"]:757: attempt to call method 'get_ini_lua_table' (a nil value)"
+  ],
+  "fatal_fields": [
+    "[error]Expression    : !ErrorCode",
+    "[error]Function      : CScriptStorage::print_output",
+    "[error]Line          : 584",
+    "[error]Description   : see call_stack for details!",
+    "[error]Expression    : fatal error",
+    "[error]Function      : CScriptEngine::lua_error",
+    "[error]Line          : 75",
+    "[error]Description   : <no expression>"
+  ],
+  "stack": [
+    "Frame 1: xrScripts!CScriptEngine::lua_error+0xB1 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrScripts\\script_engine.cpp:72",
+    "Frame 2: xrGame!luabind::detail::proxy_member_void_caller<unsigned int const *>::~proxy_member_void_caller<unsigned int const *>+0x5F - C:\\2. Git\\op-2.2_ix-ray\\.local\\build\\Engine-x64-Windows\\_deps\\luabind-src\\luabind\\include\\luabind\\detail\\call_member.hpp:286",
+    "Frame 3: xrGame!CScriptBinderObjectWrapper::shedule_Update+0x8E - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\script_binder_object_wrapper.cpp:152",
+    "Frame 4: xrGame!CScriptBinder::shedule_Update+0x7A - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\script_binder.cpp:160",
+    "Frame 5: xrGame!CEntity::shedule_Update+0x2D - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Entity.cpp:344",
+    "Frame 6: xrGame!CEntityAlive::shedule_Update+0x17A - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\entity_alive.cpp:255",
+    "Frame 7: xrGame!CAI_Stalker::shedule_Update+0x2E1 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\ai\\stalker\\ai_stalker.cpp:992",
+    "Frame 8: xrEngineCore!CSheduler::ProcessStep+0x1A3 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\xrSheduler.cpp:317",
+    "Frame 9: xrEngineCore!CSheduler::Update+0x21D - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\xrSheduler.cpp:391",
+    "Frame 10: xrEngineCore!XRay::Engine::GameThread+0x1C0 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\EngineThreading.cpp:62",
+    "Frame 11: CONCRT140!Concurrency::details::_AsyncTaskCollection::_Destroy+0x807",
+    "Frame 12: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x262A",
+    "Frame 13: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x188A",
+    "Frame 14: CONCRT140!Concurrency::details::_TaskCollection::_Schedule+0xBD0",
+    "Frame 15: KERNEL32!BaseThreadInitThunk+0x17",
+    "Frame 16: ntdll!RtlUserThreadStart+0x2C",
+    "Frame 1: xrScripts!CScriptEngine::lua_error+0x11F - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrScripts\\script_engine.cpp:76",
+    "Frame 2: xrGame!luabind::detail::proxy_member_void_caller<unsigned int const *>::~proxy_member_void_caller<unsigned int const *>+0x5F - C:\\2. Git\\op-2.2_ix-ray\\.local\\build\\Engine-x64-Windows\\_deps\\luabind-src\\luabind\\include\\luabind\\detail\\call_member.hpp:286",
+    "Frame 3: xrGame!CScriptBinderObjectWrapper::shedule_Update+0x8E - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\script_binder_object_wrapper.cpp:152",
+    "Frame 4: xrGame!CScriptBinder::shedule_Update+0x7A - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\script_binder.cpp:160",
+    "Frame 5: xrGame!CEntity::shedule_Update+0x2D - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Entity.cpp:344",
+    "Frame 6: xrGame!CEntityAlive::shedule_Update+0x17A - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\entity_alive.cpp:255",
+    "Frame 7: xrGame!CAI_Stalker::shedule_Update+0x2E1 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\ai\\stalker\\ai_stalker.cpp:992",
+    "Frame 8: xrEngineCore!CSheduler::ProcessStep+0x1A3 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\xrSheduler.cpp:317",
+    "Frame 9: xrEngineCore!CSheduler::Update+0x21D - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\xrSheduler.cpp:391",
+    "Frame 10: xrEngineCore!XRay::Engine::GameThread+0x1C0 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\EngineThreading.cpp:62",
+    "Frame 11: CONCRT140!Concurrency::details::_AsyncTaskCollection::_Destroy+0x807",
+    "Frame 12: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x262A",
+    "Frame 13: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x188A",
+    "Frame 14: CONCRT140!Concurrency::details::_TaskCollection::_Schedule+0xBD0",
+    "Frame 15: KERNEL32!BaseThreadInitThunk+0x17",
+    "Frame 16: ntdll!RtlUserThreadStart+0x2C"
+  ],
+  "reached_new_game": true,
+  "visual_probe": [
+    "npc=esc_stalker_corps1_0001 server=actors\\neytral\\stalker_neytral_6 client=actors\\neytral\\stalker_neytral_6 suit=nil"
+  ],
+  "actor_probe": [
+    "completed actor updates=1 time=9014",
+    "completed actor updates=10 time=17696",
+    "completed actor updates=100 time=19035"
+  ],
+  "probe_restored_sha256": true,
+  "discarded_first_run": "Stopped by us before new game due to temporarily misescaped diagnostic probe; not a runtime engine regression."
+}

@@ -1,0 +1,191 @@
+{
+  "test": "storyassign-new-game",
+  "bin": "bin_ixray_storyassign",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "exit_code": -1,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-12.10.27-local.log",
+  "log_sha256": "563DEF71CA2B326EE0BBBAEFD9C69553107B37687E80C526A144EC7A9C7875ED",
+  "dltx_errors": 0,
+  "callbacks": [
+    "OP22 missing callback: on_object_hit",
+    "OP22 missing callback: infoportion_disable",
+    "OP22 missing callback: on_before_actor_change_level",
+    "OP22 missing callback: on_after_fail_actor_change_level"
+  ],
+  "class_registration": [
+    "[LUA] Error: [string \"bind_det_arts\"]:49: attempt to index global 'inventory_slots' (a nil value)",
+    "[LUA] Error: [string \"bind_det_arts\"]:49: attempt to index global 'inventory_slots' (a nil value)"
+  ],
+  "fatal_fields": [
+    "[error]Expression    : !ErrorCode",
+    "[error]Function      : CScriptStorage::print_output",
+    "[error]Line          : 584",
+    "[error]Description   : see call_stack for details!",
+    "[error]Expression    : fatal error",
+    "[error]Function      : CScriptEngine::lua_error",
+    "[error]Line          : 75",
+    "[error]Description   : <no expression>"
+  ],
+  "stack": [
+    "Frame 1: xrScripts!CScriptEngine::lua_error+0xB1 - IXRAY_SOURCE/src/xrScripts/script_engine.cpp:72",
+    "Frame 2: xrGame!luabind::detail::proxy_member_void_caller<unsigned int const *>::~proxy_member_void_caller<unsigned int const *>+0x5F - REPO/.local/build/Engine-x64-Windows/_deps/luabind-src/luabind/include/luabind/detail/call_member.hpp:286",
+    "Frame 3: xrGame!CScriptBinderObjectWrapper::shedule_Update+0x8E - IXRAY_SOURCE/src/xrGame/script_binder_object_wrapper.cpp:152",
+    "Frame 4: xrGame!CScriptBinder::shedule_Update+0x7A - IXRAY_SOURCE/src/xrGame/script_binder.cpp:160",
+    "Frame 5: xrGame!CEntity::shedule_Update+0x2D - IXRAY_SOURCE/src/xrGame/Entity.cpp:344",
+    "Frame 6: xrGame!CEntityAlive::shedule_Update+0x17A - IXRAY_SOURCE/src/xrGame/entity_alive.cpp:255",
+    "Frame 7: xrGame!CActor::shedule_Update+0x119 - IXRAY_SOURCE/src/xrGame/Actor.cpp:2802",
+    "Frame 8: xrEngineCore!CSheduler::Update+0x1F0 - IXRAY_SOURCE/src/xrEngine/xrSheduler.cpp:367",
+    "Frame 9: xrEngineCore!XRay::Engine::GameThread+0x1C0 - IXRAY_SOURCE/src/xrEngine/EngineThreading.cpp:62",
+    "Frame 10: CONCRT140!Concurrency::details::_AsyncTaskCollection::_Destroy+0x807",
+    "Frame 11: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x262A",
+    "Frame 12: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x188A",
+    "Frame 13: CONCRT140!Concurrency::details::_TaskCollection::_Schedule+0xBD0",
+    "Frame 14: KERNEL32!BaseThreadInitThunk+0x17",
+    "Frame 15: ntdll!RtlUserThreadStart+0x2C",
+    "Frame 1: xrScripts!CScriptEngine::lua_error+0x11F - IXRAY_SOURCE/src/xrScripts/script_engine.cpp:76",
+    "Frame 2: xrGame!luabind::detail::proxy_member_void_caller<unsigned int const *>::~proxy_member_void_caller<unsigned int const *>+0x5F - REPO/.local/build/Engine-x64-Windows/_deps/luabind-src/luabind/include/luabind/detail/call_member.hpp:286",
+    "Frame 3: xrGame!CScriptBinderObjectWrapper::shedule_Update+0x8E - IXRAY_SOURCE/src/xrGame/script_binder_object_wrapper.cpp:152",
+    "Frame 4: xrGame!CScriptBinder::shedule_Update+0x7A - IXRAY_SOURCE/src/xrGame/script_binder.cpp:160",
+    "Frame 5: xrGame!CEntity::shedule_Update+0x2D - IXRAY_SOURCE/src/xrGame/Entity.cpp:344",
+    "Frame 6: xrGame!CEntityAlive::shedule_Update+0x17A - IXRAY_SOURCE/src/xrGame/entity_alive.cpp:255",
+    "Frame 7: xrGame!CActor::shedule_Update+0x119 - IXRAY_SOURCE/src/xrGame/Actor.cpp:2802",
+    "Frame 8: xrEngineCore!CSheduler::Update+0x1F0 - IXRAY_SOURCE/src/xrEngine/xrSheduler.cpp:367",
+    "Frame 9: xrEngineCore!XRay::Engine::GameThread+0x1C0 - IXRAY_SOURCE/src/xrEngine/EngineThreading.cpp:62",
+    "Frame 10: CONCRT140!Concurrency::details::_AsyncTaskCollection::_Destroy+0x807",
+    "Frame 11: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x262A",
+    "Frame 12: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x188A",
+    "Frame 13: CONCRT140!Concurrency::details::_TaskCollection::_Schedule+0xBD0",
+    "Frame 14: KERNEL32!BaseThreadInitThunk+0x17",
+    "Frame 15: ntdll!RtlUserThreadStart+0x2C"
+  ],
+  "reached_new_game": true,
+  "xrgame_sha256": "4d1b545473d2c895fa3feacc4ffe85dbc054070699b0603410c23eebd8d76180",
+  "patch_sha256": "b11ac4d519747641ea2bc39b500c741669675d6a1aa6122a1ec564c9461c5b3c",
+  "timeout_seconds": 150,
+  "clean_new_game": true,
+  "primary_blocker": "bind_det_arts.script:49 inventory_slots.DETECTOR_ARTS (inventory_slots is nil), bind_actor:277 -> autopause:65",
+  "actor_update_counts_source": "storyassign-normal",
+  "actor_update_entered": 1,
+  "actor_update_completed": 0,
+  "first_update_completed": 1,
+  "save_file": {
+    "name": "op22_sid12.scop",
+    "sha256": "24e43622eee5e9fc41e20b9c8e18447d4311b5e04c411e1b664c96616c4bd4f1",
+    "size": 2094070
+  },
+  "runs": [
+    {
+      "tag": "storyassign-normal",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "log_sha256": "b99ed90d7eef9de5fb6d16a75893f27f882aa6baed050b77a85dfcbf56e6ea41",
+      "exit_code": -1,
+      "termination": "runner timeout after fatal error",
+      "dltx_errors": 0,
+      "first_lua_error": "[LUA] Error: [string \"bind_det_arts\"]:49: attempt to index global 'inventory_slots' (a nil value)",
+      "unknown_crash_command_lines": 0,
+      "engine_evidence": [],
+      "markers": [
+        "enter 1",
+        "first_update completed",
+        "Arena completed 37492"
+      ],
+      "bind_actor_sha256": {
+        "mode": "normal",
+        "before": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722",
+        "probe": "4b251699ed2f854ad87f695d156378bca452db36b34819b82514988c2749a910",
+        "restored": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722"
+      }
+    },
+    {
+      "tag": "storyassign-online2",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "log_sha256": "f9603c93cad61ec5e9716dc596d1e735f3dcd73cc9644f68287b682772725d07",
+      "exit_code": -1,
+      "termination": "runner timeout after fatal error",
+      "dltx_errors": 0,
+      "first_lua_error": "[LUA] Error: [string \"bind_det_arts\"]:49: attempt to index global 'inventory_slots' (a nil value)",
+      "unknown_crash_command_lines": 0,
+      "engine_evidence": [
+        "! ERROR assign_story_id: specified story id [571] is already using"
+      ],
+      "markers": [
+        "enter 1",
+        "first_update completed",
+        "online loose bread id=5742 story=-1",
+        "online duplicate retained online; free key forced offline; release passed id=5742"
+      ],
+      "bind_actor_sha256": {
+        "mode": "online",
+        "before": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722",
+        "probe": "70136289e329eabe8475f623e5e7803fd573919250c421fc64ec3203dbb72a4c",
+        "restored": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722"
+      }
+    },
+    {
+      "tag": "storyassign-save4",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "log_sha256": "af7a4bdf4bf1e2710f36d40221699f5e49726d22efc07128bfd07888505dc469",
+      "exit_code": -1,
+      "termination": "stopped by test after fatal error",
+      "dltx_errors": 0,
+      "first_lua_error": "[LUA] Error: [string \"rx_wmgr\"]:654: attempt to call method 'has_scope' (a nil value)",
+      "unknown_crash_command_lines": 44,
+      "engine_evidence": [
+        "! ERROR assign_story_id: cannot assign story id [1900000570] entity with id [65535]",
+        "! ERROR assign_story_id: cannot assign story id [-1] entity with id [37476]",
+        "! ERROR assign_story_id: specified story id [571] is already using",
+        "! ERROR assign_story_id: specified story id [1900000570] is already using",
+        "* 32576 objects are successfully saved",
+        "* Game op22_sid12.scop is successfully saved to file '_appdata_ixray_\\savedgames\\op22_sid12.scop'"
+      ],
+      "markers": [
+        "enter 1",
+        "first_update completed",
+        "aem_arny id=37471 story=571 online=false",
+        "missing object, -1, occupied 571 and same key rejected; original owners retained",
+        "offline reassignment and release passed id=37476",
+        "reused both keys; save target bread id=37632 story=1900000571",
+        "request save op22_sid12",
+        "enter 2"
+      ],
+      "bind_actor_sha256": {
+        "mode": "save",
+        "before": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722",
+        "probe": "7b3926c7b536440ffa7b04b6795cffe665776ec20431580f1c38292948065a12",
+        "restored": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722"
+      }
+    },
+    {
+      "tag": "storyassign-load",
+      "command": "-silent_error_mode -start server(op22_sid12/single/alife/load) client(localhost)",
+      "log_sha256": "bb3ce3d2c65662b75c01c942642cf441a986810c68abb56a32afcff7f9337ec7",
+      "exit_code": -1,
+      "termination": "stopped by test after fatal error",
+      "dltx_errors": 0,
+      "first_lua_error": "[LUA] Error: [string \"bind_det_arts\"]:49: attempt to index global 'inventory_slots' (a nil value)",
+      "unknown_crash_command_lines": 1,
+      "engine_evidence": [
+        "* 32576 objects are successfully loaded",
+        "* Game op22_sid12 is successfully loaded from file '_appdata_ixray_\\savedgames\\op22_sid12.scop' (1.708s)"
+      ],
+      "markers": [
+        "loaded aem_arny id=37471 story=571 bread id=37632 story=1900000571 old absent",
+        "post-load release passed",
+        "enter 1",
+        "first_update completed"
+      ],
+      "bind_actor_sha256": {
+        "mode": "load",
+        "before": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722",
+        "probe": "3dc81a04e2ff4dcddc6b88e0da5da60cec58328dabc3b6beb76b6a30fad8ea45",
+        "restored": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722"
+      }
+    }
+  ],
+  "scope": "Clean launch and normal marker run reach the same first Lua error. Online test uses a loose, non-story bread in a separate unsaved game. Save probe returns early after Arena for up to four actor ticks and requests an actual console save on tick 1. NPC has_scope error observed after successful save only on isolated path. Load uses new process, checks keys and releases test item at actor spawn before Arena. No stable gameplay, original save compatibility or arbitrary object types claimed.",
+  "probe_development": "Excluded exploratory runs: save (Lua syntax), save2 (create returns CSE_Abstract, reacquire by object ID), save3 and online (new bread did not go online before unrelated NPC failure). All temporary edits restored."
+}

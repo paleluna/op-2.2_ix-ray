@@ -1,0 +1,14 @@
+# One original NPOT DXT1 visual texture
+
+Exact actual remaining runtime error wave4-save-metadata-reload.log: pfx/pioner_02, D3DERR_INVALIDCALL 0x8876086c, 475×541 DXT1, single mip, payload valid. DEV texture byte-identical to original gamedata.db_textures_4 at offset 822580101, size 129600, CRC b710d950, SHA256 ddd06ad6317d7e8a073a632266edff061b8d70381d089c31dcf68bf8e061c11a. BC1 file length exactly header128 + ceil(475/4)*ceil(541/4)*8=129472, so original DDS data valid. Original D3DX metadata accepts logical width475 height541 mip1 and format DXT1.
+
+Original xrRender_R2.dll FUN_180035270 calls D3DXCreateTextureFromFileInMemoryEx (36539–36553) using DEFAULT_NONPOW2 (0xfffffffe), IMG.MipLevels, IMG.Format, D3DPOOL_SYSTEMMEM and default filters. Final copy FUN_180034ce0 uses actual GetLevelDesc (36116–36145) and D3DXCreateTexture with same dimensions/format/mips (only one mip, no reduction), then D3DXLoadSurfaceFromSurface FILTER_NONE (36165–36175).
+
+Independent standalone original D3DX9_43 hidden NULLREF test:
+- Direct D3D9 CreateTexture(475,541,DXT1) returns exactly 0x8876086c, CreateTexture(476,544,DXT1) returns S_OK.
+- Original D3DX initial call succeeds and yields actual storage 476×544 DXT1, one mip, pitch952, 136 rows. Payload differs from raw source BC1 (not safe to just edit header), because original D3DX adjusts/resamples to native aligned dimensions.
+- Capture those exact original runtime compressed 129472 bytes; SHA256 abd4b402c2ef07107ca49f02de26923aa0acbebaa9db4a7a72dc2005194c1c53. Candidate encapsulates those exact bytes in same DDS header except aligned dimensions. DDS size129600, SHA256 03fa6be4d4530280ebeec4dcddb518d2e74489f31500c14f563ec30e7fcbf983.
+- Independent verify_native_roundtrip.py recreated original initial, final managed-copy path, candidate initial and candidate final; all four compressed outputs equal candidate raw payload byte-for-byte, same exact SHA, format and dimensions. Hence no new arbitrary resampling or approximated pixels; reproduces old renderer actual BC1 output exactly, not a byte-retention claim about old source.
+- No game, drawing, visible window or Present; NULLREF device only. No live changes, no renderer code changes, no impact beyond exact target.
+
+manifest.json and deploy_pioner.py default dry-run PASS verifies original archive bytes, current DEV exact SHA, candidate/captured runtime payload SHA and dimensions, original DDS header otherwise unchanged. Explicit --apply single-file CAS atomic, --rollback only exact candidate hash, original backup retained. Root can deploy on named DEV only. Runtime test same current wave smoke, exact original log's pfx/pioner_02 D3DERR_INVALIDCALL gone, verify no new DDS error. No broad BC conversion or modification of current valid tiny one-block engine compatibility.

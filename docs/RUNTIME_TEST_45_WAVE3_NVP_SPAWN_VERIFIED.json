@@ -1,0 +1,33 @@
+{
+  "test": "wave3-nvp-spawn",
+  "bin": "bin_ixray_wave3",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "termination_reason": "timeout",
+  "elapsed_seconds": 202.3,
+  "exit_code": 0,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-15.05.48-paleluna.log",
+  "log_sha256": "0D222D49F052A8868F28B0C99B3785F358F860E93FC43E43D23CAD5045E9365D",
+  "dltx_errors": 0,
+  "callbacks": [],
+  "class_registration": [],
+  "fatal_fields": [],
+  "stack": [],
+  "reached_new_game": true,
+  "probe": [
+    "baseline actor=0 slot13=-1 slot14=-1 slot15=-1 active_slot=0 current=none native_active=false",
+    "spawn requested section=nv_bad id=38949 server_clsid=66 lua_class_view=cse_abstract",
+    "LIVE section=nv_bad id=38949 server_clsid=device_nvp client_clsid=device_nvp is_pnv=true placement=ruck server_lua_class_view=cse_alife_dynamic_object",
+    "spawn requested section=nv_good id=38950 server_clsid=66 lua_class_view=cse_abstract",
+    "LIVE section=nv_good id=38950 server_clsid=device_nvp client_clsid=device_nvp is_pnv=true placement=ruck server_lua_class_view=cse_alife_dynamic_object",
+    "spawn requested section=nv_bast id=38951 server_clsid=66 lua_class_view=cse_abstract",
+    "LIVE section=nv_bast id=38951 server_clsid=device_nvp client_clsid=device_nvp is_pnv=true placement=ruck server_lua_class_view=cse_alife_dynamic_object",
+    "spawn requested section=device_nvp_kat_eye id=38952 server_clsid=66 lua_class_view=cse_abstract",
+    "LIVE section=device_nvp_kat_eye id=38952 server_clsid=device_nvp client_clsid=device_nvp is_pnv=true placement=ruck server_lua_class_view=cse_alife_dynamic_object",
+    "PASS spawn four actual D_NVP sections; all slot IDs and original PNV/native state unchanged"
+  ],
+  "probe_sha256": "083d72d265b28011206207944da0ac979ac3120b9021e0d3c513403952507de7"
+}

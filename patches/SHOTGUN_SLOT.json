@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "file": "gamedata/scripts/op22_compat.script",
+      "before_sha256": "78475f75fc2945b68ca8551cfddaef33e22c6f85647f1440c047b8b77f4b72c3",
+      "after_sha256": "17a717ca52e71be8310bd72a30442b1d27ebd4ee7c1737bd5b98f453bd8cc445",
+      "replacements": 1
+    },
+    {
+      "file": "gamedata/scripts/repair_check.script",
+      "before_sha256": "eccfac2411144e9d7d04b5bcec58ac07bebc936413953a44821f8832e0f5e340",
+      "after_sha256": "74474937cb88cfdda2231f39a0dd4a0678b7bee6d52c3ab4581c098acc90b866",
+      "replacements": 11
+    },
+    {
+      "file": "gamedata/scripts/xr_effects.script",
+      "before_sha256": "fb1324797bef82aeac11e5bf9f624d83d23ed5591c8e94e5e7f86a7a2ba58b90",
+      "after_sha256": "a4a79340c1548eb3a48031e131a9002bca044ee13e38e62a1bf088d4a7fa39e1",
+      "replacements": 1
+    },
+    {
+      "file": "gamedata/scripts/inventory.script",
+      "before_sha256": "78e9ee234393c0f794b5cfcd55f5ceaa8e2ae44e506bbb1c09e0a2425a1587b8",
+      "after_sha256": "a4b4f2351d075c77ef8924f87e519a82051471fe50b21d9b06a7bbcd40f03c1e",
+      "replacements": 1
+    },
+    {
+      "file": "gamedata/scripts/binders/bind_monster.script",
+      "before_sha256": "7e84476f62f90141c04947303ccbf6cecbe3c8e708b8b2d98d84a0b0c2816767",
+      "after_sha256": "3a792b07cb7fac83f44061ced125fb46374db66539ae509e3e20a77c0e1b9995",
+      "replacements": 1
+    },
+    {
+      "file": "gamedata/scripts/ui/ui_storage_viewer.script",
+      "before_sha256": "c8d3e3f5ac8112055d676908353a1cda30d94ff80129b2e5f7d4ce32c213b94b",
+      "after_sha256": "d7b51fc75e2f05051853c7f4ce9c79cda07ef023de3dd5659e20c109c59d7905",
+      "replacements": 1
+    }
+  ],
+  "patch_sha256": "914f7c1ca8f04ccd25933f5f8d423330a385e1c3d053db055a80718978748607",
+  "source_evidence": "OP original inventory_slots.SHOTGUN=13; system.ltx slot_persistent_14 comment shotgun and 53 weapon configs slot=13. IX inventory_item.cpp loads slot+1. Runtime numeric slot 14; IX names this POWER_BANK_SLOT, so actual equip, UI and activation still require validation. No RUCK sentinel or global alias."
+}

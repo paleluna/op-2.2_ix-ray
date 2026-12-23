@@ -1,0 +1,16 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/script_game_object_script3.cpp",
+  "depends_on": "op22-native-item-in-belt.patch",
+  "before_sha256": "555cb6b0e3b6894e11d6c5e822467628e33df867af516d0ce78a1c17f4d22cb1",
+  "after_sha256": "c01296e9af9a86e4586e7baf4eec99080f44c1074a36f6a448f3fac2739286ca",
+  "patch_sha256": "7990876df9ee3640097fec9eb2705311249aea7a5da74afda0ddabaa0b24db66",
+  "op_original": {
+    "export": "1805d9830",
+    "get_immunities_from_belt": "1805de750 -> 180052d50",
+    "get_immunities": "1805deb20",
+    "load_order": "180838560",
+    "contract": "Sparse numeric table: original 0..10 hit type indices, non-neutral multipliers produce 1 - immunity; sum in belt order; skip non-artefacts, preserve zero sum if touched. Single-item method same contract. No clamping or condition scaling."
+  },
+  "ix_contract": "Map OP enum to IX EHitType explicitly (10 physic strike). Use real CArtefact::m_ArtefactHitImmunities and belt. No modification of actual damage calculation. Both methods needed by same inventory limit logic."
+}

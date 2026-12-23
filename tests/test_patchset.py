@@ -12,10 +12,15 @@ def main():
  a=ap.parse_args();g=a.game_root.resolve()
  if not g.name.endswith("dev"):raise ValueError("Specify dev copy")
  man=json.loads((ROOT/"patches"/"PATCHSET.json").read_text(encoding="utf-8"))
- checks=[]
+ checks=[];originals={}
+ backup=ROOT/".local"/"patch-backup"/man["patch_sha256"]
  for row in man["files"]:
-  before=(g/row["file"]).read_bytes();after=(OVERLAY/row["file"]).read_bytes()
-  assert digest(before)==row["before_sha256"],"game source has changed"
+  current=(g/row["file"]).read_bytes();after=(OVERLAY/row["file"]).read_bytes()
+  if digest(current)==row["before_sha256"]:before=current
+  elif digest(current)==row["after_sha256"]:before=(backup/row["file"]).read_bytes()
+  else:raise ValueError("Unrecognized game file: "+row["file"])
+  assert digest(before)==row["before_sha256"],"game source/backup has changed"
+  originals[row["file"]]=before
   assert digest(after)==row["after_sha256"],"overlay has changed"
   checks.append("source+overlay hash: "+row["file"])
  dll=g/"bin_ixray"/"lua51.dll"
@@ -96,7 +101,7 @@ function pac:r_matrix(m) assert(m.tag=="Fmatrix");cursor=cursor+48 end
    load(unit,"mock_matrix",True);checks.append("mock r_matrix out-object integration (48-byte expectation from IX source)")
   finally:api.lua_close(L)
  # Ensure all 17 exact override headers disabled and unrelated active headers unchanged.
- p="gamedata/configs/mod_system_ixray.ltx";before=(g/p).read_bytes();after=(OVERLAY/p).read_bytes()
+ p="gamedata/configs/mod_system_ixray.ltx";before=originals[p];after=(OVERLAY/p).read_bytes()
  active=lambda b:re.findall(rb"(?m)^\s*!\[([^\]]+)\]",b)
  from collections import Counter
  import importlib.util

@@ -1,0 +1,24 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "depends_on": "op22-native-time-table.patch",
+  "files": [
+    {
+      "file": "src/xrGame/xr_time.h",
+      "before_sha256": "d7859a917b6b6587cb85c3546f7dbed4dd938b472d005a29cb5979abc6f2d7d1",
+      "after_sha256": "ccd84c616b127ccae20dea40ecbb5715213ec2c5b06670c0ca979912e8d67870"
+    },
+    {
+      "file": "src/xrGame/level_script.cpp",
+      "before_sha256": "f1d69abc4829b1a392da58d2e60debecf2179376fe7e4f2ec01b9628bf30ac3b",
+      "after_sha256": "908c6b7c734090ccc49bbc5aae384cc9a4016774edcfdcf6114f028b75dc0f4d"
+    }
+  ],
+  "patch_sha256": "71890105c8ac9110cf64a985bf5ee4f09bf3538c591b82afbcb17f36e01a499e",
+  "op_original": {
+    "registration": "18099b280",
+    "wrapper": "1803ae500",
+    "implementation": "18099d660",
+    "contract": "float signed raw millisecond difference, subtract unsigned u64 magnitudes before converting to float; negative when self earlier. No seconds conversion."
+  },
+  "ix_contract": "Direct xrTime private m_time arithmetic, no layout change, no save format change. Lua method accepts const xrTime reference."
+}

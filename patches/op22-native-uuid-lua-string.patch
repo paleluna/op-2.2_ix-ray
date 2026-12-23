@@ -1,0 +1,17 @@
+--- a/src/xrScripts/script_engine_script.cpp
++++ b/src/xrScripts/script_engine_script.cpp
+@@ -25,12 +25,12 @@
+ 
+ // OP-2.2 storage UUIDs use 28 upper-case base-36 symbols in a 32-character
+ // textual id. Use independent OS entropy, not the game's random sequence.
+-static std::string op22_generate_uuid()
++static luabind::internal_string op22_generate_uuid()
+ {
+ 	static constexpr char alphabet[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+ 	thread_local std::random_device entropy;
+ 	std::uniform_int_distribution<unsigned int> pick(0, sizeof(alphabet) - 2);
+-	std::string value(32, '-');
++	luabind::internal_string value(32, '-');
+ 	for (size_t i = 0; i < value.size(); ++i)
+ 		if (i != 8 && i != 13 && i != 18 && i != 23) value[i] = alphabet[pick(entropy)];
+ 	return value;

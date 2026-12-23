@@ -1,0 +1,65 @@
+{
+  "test": "wave4-save-metadata-reload",
+  "bin": "bin_ixray_wave4",
+  "command": "-silent_error_mode -start server(op22_saveui_dev01/single/alife/load) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "termination_reason": "confirmed_fatal",
+  "elapsed_seconds": 148.7,
+  "exit_code": -1,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-15.23.28-paleluna.log",
+  "log_sha256": "B1065893360D66BF467871904CD5B8F86190C2386A1ED242C60932258F8FA999",
+  "dltx_errors": 0,
+  "callbacks": [],
+  "class_registration": [
+    "[LUA] Error: [string \"hide_wpn\"]:13: attempt to call method 'clear_blocked_slots' (a nil value)"
+  ],
+  "fatal_fields": [
+    "[error]Expression    : !ErrorCode",
+    "[error]Function      : CScriptStorage::print_output",
+    "[error]Line          : 584",
+    "[error]Description   : see call_stack for details!"
+  ],
+  "stack": [
+    "Frame 1: xrScripts!CScriptEngine::lua_error+0xB1",
+    "Frame 2: xrGame!xrFactory_Destroy+0xAE5242",
+    "Frame 3: xrGame!xrFactory_Destroy+0xAD9CFB",
+    "Frame 4: xrGame!xrFactory_Destroy+0xACF1D9",
+    "Frame 5: xrGame!xrFactory_Destroy+0x59551E",
+    "Frame 6: xrGame!xrFactory_Destroy+0x1231EF",
+    "Frame 7: xrGame!xrFactory_Destroy+0x1250BA",
+    "Frame 8: xrUI!CDialogHolder::RemoveDialogToRender+0x9F - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrUI\\Widgets\\UIDialogHolder.cpp:175",
+    "Frame 9: xrUI!CDialogHolder::StopMenu+0x18D - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrUI\\Widgets\\UIDialogHolder.cpp:129",
+    "Frame 10: xrGame!xrFactory_Destroy+0x1EE10A",
+    "Frame 11: xrUI!CDialogHolder::IR_UIOnKeyboardPress+0xE1 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrUI\\Widgets\\UIDialogHolder.cpp:327",
+    "Frame 12: xrGame!xrFactory_Destroy+0xFBE3F",
+    "Frame 13: xrGame!xrFactory_Destroy+0xD1491F",
+    "Frame 14: xrEngineCore!CInput::KeyboardUpdate+0x4F - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\Xr_input.cpp:227",
+    "Frame 15: xrEngineCore!CInput::OnFrame+0xE9 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\Xr_input.cpp:619",
+    "Frame 16: xrEngineCore!CRegistrator<pureFrame>::Process<&pureFrame::`vcall'{0}'>+0x5E - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\pure.h:129",
+    "Frame 17: xrEngineCore!CRenderDevice::FrameMove+0x29F - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:633",
+    "Frame 18: xrEngineCore!CRenderDevice::on_idle+0x4AB - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:249",
+    "Frame 19: xrEngineCore!CRenderDevice::message_loop+0x161 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:428",
+    "Frame 20: xrEngineCore!CRenderDevice::Run+0x122 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:463",
+    "Frame 21: xrEngineCore!EngineLoopAndDestroy+0x69 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\x_ray.cpp:265",
+    "Frame 22: xrEngine!CApplication::Run+0x8E9 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrPlay\\Application.cpp:50",
+    "Frame 23: xrEngine!WinMain+0x48 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrPlay\\xrPlay.cpp:6",
+    "Frame 24: KERNEL32!BaseThreadInitThunk+0x17",
+    "Frame 25: ntdll!RtlUserThreadStart+0x2C"
+  ],
+  "reached_new_game": false,
+  "probe": [
+    "actual reload marker id=39205 verified; old nil and loaded save true",
+    "true persists after real reload and resave (DEV environment remains positive)"
+  ],
+  "probe_sha256": "46d9646d6fd98b71f3e69f8d2d15a9b36490898555ac00601e7f9b1df26fa939",
+  "result": "PASS_REAL_IX_SAVE_RELOAD_RESAVE_METADATA; subsequent independent clear_blocked_slots P0 on old wave4",
+  "resaved_file": {
+    "name": "op22_saveui_dev02.scop",
+    "sha256": "31a4638fcb1f4f478d377d773dbad1408642711c8a1256db7e9d60a2921a987e",
+    "sii_hex": "0101",
+    "header_version": 6
+  }
+}

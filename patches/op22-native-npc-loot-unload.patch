@@ -1,0 +1,50 @@
+diff --git a/src/xrGame/script_game_object_script3.cpp b/src/xrGame/script_game_object_script3.cpp
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -38,9 +38,38 @@
+ #include "../xrScripts/exports/script_ini_file.h"
+ #include "ActorHelmet.h"
+ #include "Weapon.h"
++#include "WeaponMagazined.h"
++#include "WeaponMagazinedWGrenade.h"
+ #include <cstring>
+ 
+ using namespace luabind;
++
++// OP-2.2 NPC loot API: use existing game inventory operations for both banks.
++// This restores the original script contract without altering weapon mechanics.
++static void op22_full_unload_weapon(CScriptGameObject* item, const luabind::object& option)
++{
++    if (!option.is_valid())
++    {
++        ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "invalid input param [full_unload_weapon]!");
++        return;
++    }
++    const bool spawn_items = option.type() == LUA_TBOOLEAN ? luabind::object_cast<bool>(option) : true;
++    auto* inventory_item = item ? item->object().cast_weapon_magazined() : nullptr;
++    if (!inventory_item)
++    {
++        ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "call [full_unload_weapon] for non-CWeaponMagazined object!");
++        return;
++    }
++    inventory_item->UnloadMagazine(spawn_items);
++    if (auto* dual = inventory_item->cast_weapon_magazined_w_grenade())
++    {
++        dual->PerformSwitchGL();
++        dual->UnloadMagazine(spawn_items);
++        dual->PerformSwitchGL();
++    }
++}
++
++
+ 
+ // OP-2.2 item_in_belt overloads: object membership, section substring,
+ // and actual object ID (not the zero-based belt index). All return bool.
+@@ -476,6 +505,7 @@
+ 		.def("mark_item_dropped",			&CScriptGameObject::MarkItemDropped)
+ 		.def("marked_dropped",				&CScriptGameObject::MarkedDropped)
+ 		.def("unload_magazine",				&CScriptGameObject::UnloadMagazine)
++		.def("full_unload_weapon", &op22_full_unload_weapon)
+ 
+ 		.def("sight_params",				&CScriptGameObject::sight_params)
+ 

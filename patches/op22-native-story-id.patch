@@ -1,0 +1,28 @@
+diff --git a/src/xrServerEntities/xrServer_Objects_ALife_script.cpp b/src/xrServerEntities/xrServer_Objects_ALife_script.cpp
+index 02fcb510..f4858764 100644
+--- a/src/xrServerEntities/xrServer_Objects_ALife_script.cpp
++++ b/src/xrServerEntities/xrServer_Objects_ALife_script.cpp
+@@ -13,6 +13,15 @@
+ 
+ using namespace luabind;
+ 
++// OP-2.2 server-side Lua getter: the original binding converts the 32-bit
++// field to a signed Lua number (including the invalid ID sentinel -1).
++static s32 op22_server_story_id(const CSE_ALifeObject *object)
++{
++	THROW(object);
++	return static_cast<s32>(object->m_story_id);
++}
++
++
+ #pragma optimize("s",on)
+ void CSE_ALifeSchedulable::script_register(lua_State *L)
+ {
+@@ -57,6 +66,7 @@ void CSE_ALifeObject::script_register(lua_State *L)
+ 		.def_readwrite	("m_level_vertex_id",	&CSE_ALifeObject::m_tNodeID)
+ 		.def_readwrite	("m_game_vertex_id",	&CSE_ALifeObject::m_tGraphID)
+ 		.def_readwrite	("m_story_id",			&CSE_ALifeObject::m_story_id)
++		.def			("story_id",			&op22_server_story_id)
+ 	];
+ }
+ 

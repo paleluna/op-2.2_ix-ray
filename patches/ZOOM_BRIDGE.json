@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "file": "gamedata/scripts/op22_compat.script",
+      "before_sha256": "163f2cad4004fb9e94933e390f2e91ad7ea4a7efd8a5c56118fb7df2a269a37e",
+      "after_sha256": "1dfb8fca9ab388b9229530b566c23c11aad079f1d57e766635d344300fb9f7b3"
+    },
+    {
+      "file": "gamedata/scripts/binders/bind_actor.script",
+      "before_sha256": "40af794ea61704eee8cd60b63f1cfa8a97325c61494d0e7ed95db845d6ca1ed4",
+      "after_sha256": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722"
+    }
+  ],
+  "patch_sha256": "5753311a7c3d553827c95d3f07c7d5367a84df9632aa08bb8f070ead304eadc0",
+  "evidence": "IX-Ray script_game_object_script.cpp:105-106 exports weapon_zoom_in/out; WeaponMagazined.cpp:3591,3624 sends (owner, weapon); OP bind_actor.script expects only active_item. Preserve native OP callbacks if present; unregister exactly selected IDs."
+}

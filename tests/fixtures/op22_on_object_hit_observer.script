@@ -1,0 +1,34 @@
+-- Temporary passive callback observer; never changes game objects or event payloads.
+local st = { running = false, original = nil, hook = nil, calls = 0, bad = 0, empty = 0, named = 0, nil_who = 0, nil_source = 0 }
+local function write(message) log("[OP22-OBJECT-HIT-OBSERVER] " .. message) end
+
+function start()
+    if st.running then return end
+    assert(callback and callback.on_object_hit ~= nil, "missing callback.on_object_hit")
+    assert(type(callback_hit.process) == "function", "callback_hit.process missing")
+    st = { running = true, original = callback_hit.process, calls = 0, bad = 0, empty = 0, named = 0, nil_who = 0, nil_source = 0 }
+    st.hook = function(...)
+        local n = select("#", ...)
+        local victim, who, source, section, bone_id, bone_name, amount, kind = ...
+        st.calls = st.calls + 1
+        local ok = n == 8 and victim ~= nil and type(section) == "string" and type(bone_id) == "number" and type(bone_name) == "string" and type(amount) == "number" and type(kind) == "number"
+        if not ok then st.bad = st.bad + 1 end
+        if section == "" then st.empty = st.empty + 1 elseif type(section) == "string" then st.named = st.named + 1 end
+        if who == nil then st.nil_who = st.nil_who + 1 end
+        if source == nil then st.nil_source = st.nil_source + 1 end
+        write("event=" .. st.calls .. " args=" .. n .. " valid=" .. tostring(ok) .. " section=" .. tostring(section) .. " bone_id=" .. tostring(bone_id) .. " bone_name=" .. tostring(bone_name) .. " amount=" .. tostring(amount) .. " kind=" .. tostring(kind) .. " source_nil=" .. tostring(source == nil))
+        return st.original(...)
+    end
+    callback_hit.process = st.hook
+    write("START")
+end
+
+function stop()
+    if not st.running then return end
+    if callback_hit.process == st.hook then callback_hit.process = st.original end
+    st.running = false
+    local status = "INCONCLUSIVE"
+    if st.bad > 0 then status = "FAIL"
+    elseif st.named > 0 and st.empty > 0 then status = "SHAPE_PASS" end
+    write(status .. " calls=" .. st.calls .. " invalid=" .. st.bad .. " named=" .. st.named .. " empty=" .. st.empty .. " nil_who=" .. st.nil_who .. " nil_source=" .. st.nil_source)
+end

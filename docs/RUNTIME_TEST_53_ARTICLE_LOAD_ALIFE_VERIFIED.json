@@ -1,0 +1,28 @@
+{
+  "test": "wave7-article-load-alife",
+  "bin": "bin_ixray_wave7",
+  "command": "-silent_error_mode -start server(op22_article_dev01/single/alife/load) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "termination_reason": "confirmed_fatal",
+  "elapsed_seconds": 132.3,
+  "exit_code": -1,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-15.42.46-paleluna.log",
+  "log_sha256": "539DF437F4515E10516FE1ECBC198C6CD192E4ED072CEC8EC456DD7FC12B5395",
+  "dltx_errors": 0,
+  "callbacks": [],
+  "class_registration": [],
+  "fatal_fields": [],
+  "stack": [],
+  "reached_new_game": false,
+  "probe": [
+    "FIRST_ACTOR_UPDATE",
+    "VERIFY actual loaded article",
+    "[OP22_ARTICLE_FIXTURE] READBACK_PASS story_06 base=0 text1=1 text2=2",
+    "ARTICLE_RELOAD_PASS priorities 0,1,2"
+  ],
+  "probe_sha256": "e47c178d1d42efcd493a7cb16a3d4bd4b71df3f99410478810f8254f2859a062",
+  "result": "PASS_REAL_ARTICLE_RELOAD+ORIGINAL_ALIFE_CALLBACK; subsequent independent native renderer UI frame-line access violation"
+}

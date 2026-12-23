@@ -1,0 +1,668 @@
+--- a/src/xrGame/encyclopedia_article_defs.h
++++ b/src/xrGame/encyclopedia_article_defs.h
+@@ -3,6 +3,16 @@
+ #include "alife_space.h"
+ 
+ #include "object_interfaces.h"
++
++// OP-2.2 per-instance translated text sections; kept out of the legacy IX
++// ARTICLE_DATA byte layout and serialized in an optional versioned sidecar.
++struct OP22ArticleText
++{
++	u16 order = 0;
++	shared_str text_id;
++	u32 state = 0; // original Enabled=0, Disabled=1, Closed=2, Opened=3
++};
++using OP22ArticleTexts = xr_vector<OP22ArticleText>;
+ 
+ struct ARTICLE_DATA : public IPureSerializeObject<IReader,IWriter>
+ {
+@@ -30,6 +40,7 @@
+ 	bool					readed;
+ 
+ 	EArticleType			article_type;
++	OP22ArticleTexts op22_texts;
+ };
+ 
+ using ARTICLE_ID_VECTOR = xr_vector<shared_str>;
+--- a/src/xrGame/encyclopedia_article.h
++++ b/src/xrGame/encyclopedia_article.h
+@@ -37,6 +37,9 @@
+ 
+ class CEncyclopediaArticle;
+ 
++// Copy/sort per-instance text entries and supply immutable XML base text at order 0.
++OP22ArticleTexts OP22ArticleTextView(const ARTICLE_DATA* record, const char* base_id);
++
+ class CEncyclopediaArticle : public CSharedClass<SArticleData, shared_str, false>
+ 							,public CXML_IdToIndex<CEncyclopediaArticle>
+ {
+--- a/src/xrGame/encyclopedia_article.cpp
++++ b/src/xrGame/encyclopedia_article.cpp
+@@ -13,8 +13,23 @@
+ 
+ using namespace InventoryUtilities;
+ 
++OP22ArticleTexts OP22ArticleTextView(const ARTICLE_DATA* record, const char* base_id)
++{
++	OP22ArticleTexts texts = record ? record->op22_texts : OP22ArticleTexts{};
++	if (base_id && *base_id)
++	{
++		bool present = false;
++		for (const auto& text : texts)
++			if (*text.text_id && xr_strcmp(*text.text_id, base_id) == 0) { present = true; break; }
++		if (!present) texts.push_back({0, shared_str(base_id), 0});
++	}
++	std::stable_sort(texts.begin(), texts.end(), [](const OP22ArticleText& a, const OP22ArticleText& b) { return a.order < b.order; });
++	return texts;
++}
++
+ void ARTICLE_DATA::load (IReader& stream) 
+ {
++	op22_texts.clear(); // sidecar is optional; legacy IX saves contain only base record
+ 	load_data(receive_time, stream); 
+ 	load_data(article_id, stream); 
+ 	load_data(readed, stream); 
+--- a/src/xrGame/alife_registry_container.cpp
++++ b/src/xrGame/alife_registry_container.cpp
+@@ -10,6 +10,133 @@
+ #include "alife_registry_container.h"
+ #include "object_interfaces.h"
+ #include "alife_space.h"
++#include <cstring>
++
++namespace
++{
++// Namespaced optional IX-only article text chunk; old OP uses 0xD for queues
++// and 0xC for save info. We do not change regular IX registry save ABI.
++constexpr u32 kArticleTextChunk = 0x32324152;
++constexpr u32 kArticleTextMagic = 0x32324154;
++constexpr u32 kArticleTextVersion = 1;
++constexpr u32 kMaxArticleRecords = 65535;
++constexpr u32 kMaxArticleStrings = 65535;
++constexpr u32 kMaxArticleTextIdLength = 4096;
++constexpr size_t kMaxArticleChunkSize = 16 * 1024 * 1024;
++
++bool read_checked_string(IReader& source, shared_str& value)
++{
++	if (source.elapsed() <= 0) return false;
++	const size_t scan = std::min(static_cast<size_t>(source.elapsed()), static_cast<size_t>(kMaxArticleTextIdLength + 1));
++	if (!std::memchr(source.pointer(), 0, scan)) return false;
++	source.r_stringZ(value);
++	return *value && value.size() && value.size() <= kMaxArticleTextIdLength;
++}
++
++bool read_article_sidecar_contents(IReader& source, CEncyclopediaRegistry& registry)
++{
++	if (source.length() < 12 || static_cast<size_t>(source.length()) > kMaxArticleChunkSize) return false;
++	if (source.r_u32() != kArticleTextMagic || source.r_u32() != kArticleTextVersion) return false;
++	const u32 count = source.r_u32();
++	if (count > kMaxArticleRecords || count > static_cast<u32>(source.elapsed() / 11)) return false;
++	struct Pending { ARTICLE_DATA* article; OP22ArticleTexts texts; };
++	xr_vector<Pending> pending;
++	pending.reserve(count);
++	xr_set<ARTICLE_DATA*> seen;
++	for (u32 i = 0; i < count; ++i)
++	{
++		if (source.elapsed() < 6) return false;
++		const u16 owner = source.r_u16();
++		const u32 ordinal = source.r_u32();
++		shared_str id;
++		if (!read_checked_string(source, id) || source.elapsed() < 4) return false;
++		auto* articles = registry.object(owner, true);
++		if (!articles || ordinal >= articles->size()) return false;
++		auto& article = (*articles)[ordinal];
++		if (article.article_id != id || !seen.insert(&article).second) return false;
++		const u32 text_count = source.r_u32();
++		if (!text_count || text_count > kMaxArticleStrings || text_count > static_cast<u32>(source.elapsed() / 7)) return false;
++		Pending entry{&article, {}};
++		entry.texts.reserve(text_count);
++		xr_set<shared_str> text_ids;
++		for (u32 j = 0; j < text_count; ++j)
++		{
++			if (source.elapsed() < 6) return false;
++			OP22ArticleText text;
++			text.order = source.r_u16();
++			text.state = source.r_u32();
++			if (text.state > 3 || !read_checked_string(source, text.text_id) || !text_ids.insert(text.text_id).second) return false;
++			entry.texts.push_back(std::move(text));
++		}
++		pending.push_back(std::move(entry));
++	}
++	if (source.elapsed() != 0) return false;
++	// Commit only after the entire optional chunk is validated.
++	for (auto& entry : pending) entry.article->op22_texts = std::move(entry.texts);
++	return true;
++}
++
++void load_article_sidecar(IReader& stream, CEncyclopediaRegistry& registry)
++{
++	IReader* chunk = stream.open_chunk(kArticleTextChunk);
++	if (!chunk) return; // older IX save: ordinary XML texts remain available
++	if (!read_article_sidecar_contents(*chunk, registry))
++		Msg("! ERROR OP22 article-text metadata invalid; entire optional chunk ignored");
++	chunk->close();
++}
++
++bool op22_article_write_valid(bool valid, const char* error)
++{
++	if (valid) return true;
++	Msg("! ERROR OP22 article metadata writer refused invalid data: %s", error);
++	R_ASSERT2(valid, error);
++	return false;
++}
++
++void save_article_sidecar(IWriter& stream, const CEncyclopediaRegistry& registry)
++{
++	u32 entries = 0;
++	size_t bytes = 12;
++	for (const auto& owner : registry.objects())
++		for (const auto& article : owner.second)
++		{
++			if (article.op22_texts.empty()) continue;
++			++entries;
++			if (!op22_article_write_valid(entries <= kMaxArticleRecords, "too many articles")) return;
++			if (!op22_article_write_valid(*article.article_id && article.article_id.size() && article.article_id.size() <= kMaxArticleTextIdLength, "invalid article ID")) return;
++			if (!op22_article_write_valid(article.op22_texts.size() <= kMaxArticleStrings, "too many texts")) return;
++			bytes += 2 + 4 + article.article_id.size() + 1 + 4;
++			for (const auto& text : article.op22_texts)
++			{
++				if (!op22_article_write_valid(text.state <= 3 && *text.text_id && text.text_id.size() && text.text_id.size() <= kMaxArticleTextIdLength, "invalid text")) return;
++				bytes += 2 + 4 + text.text_id.size() + 1;
++				if (!op22_article_write_valid(bytes <= kMaxArticleChunkSize, "chunk too large")) return;
++			}
++		}
++	if (!entries) return;
++	stream.open_chunk(kArticleTextChunk);
++	stream.w_u32(kArticleTextMagic);
++	stream.w_u32(kArticleTextVersion);
++	stream.w_u32(entries);
++	for (const auto& owner : registry.objects())
++		for (size_t i = 0; i < owner.second.size(); ++i)
++		{
++			const auto& article = owner.second[i];
++			if (article.op22_texts.empty()) continue;
++			stream.w_u16(owner.first);
++			stream.w_u32(static_cast<u32>(i));
++			stream.w_stringZ(article.article_id);
++			stream.w_u32(static_cast<u32>(article.op22_texts.size()));
++			for (const auto& text : article.op22_texts)
++			{
++				stream.w_u16(text.order);
++				stream.w_u32(text.state);
++				stream.w_stringZ(text.text_id);
++			}
++		}
++	stream.close_chunk();
++}
++}
+ 
+ void CALifeRegistryContainer::load(IReader &file_stream)
+ {
+@@ -23,6 +150,7 @@
+ 	m_game_tasks.load(file_stream);
+ 	m_actor_statistics.load(file_stream);
+ 	m_encyclopedia_registry.load(file_stream);
++	load_article_sidecar(file_stream, m_encyclopedia_registry);
+ }
+ 
+ void CALifeRegistryContainer::save(IWriter &memory_stream)
+@@ -39,4 +167,5 @@
+ 	m_encyclopedia_registry.save(memory_stream);
+ 
+ 	memory_stream.close_chunk();
++	save_article_sidecar(memory_stream, m_encyclopedia_registry);
+ }
+--- a/src/xrGame/Actor.h
++++ b/src/xrGame/Actor.h
+@@ -174,6 +174,9 @@
+ 
+ 	virtual void GiveInfoPortion(const char* infoPortion) override;
+ 	virtual void DisableInfoPortion(const char* info_id) override;
++	void OP22AddArticle(const char* article_id);
++	void OP22AddArticleText(const char* article_id, const char* text_id);
++	u16 OP22GetArticleTextPriority(const char* article_id, const char* text_id) const;
+ 	virtual void SetActorPosition(Fvector pos) override;
+ 	virtual void SetActorDirection(float dir) override;
+ 
+--- a/src/xrGame/actor_communication.cpp
++++ b/src/xrGame/actor_communication.cpp
+@@ -13,6 +13,109 @@
+ #include "../xrScripts/script_callback_ex.h"
+ #include "game_cl_single.h"
+ #include "ui/UIPdaAux.h"
++
++namespace
++{
++void op22_refresh_article_ui(ARTICLE_DATA::EArticleType type)
++{
++	if (auto* ui = CurrentGameUI())
++	{
++		if (ui->PdaMenu())
++		{
++			pda_section::part part = pda_section::encyclopedia;
++			switch (type)
++			{
++			case ARTICLE_DATA::eJournalArticle: part = pda_section::journal; break;
++			case ARTICLE_DATA::eInfoArticle: part = pda_section::info; break;
++			case ARTICLE_DATA::eTaskArticle: part = pda_section::quests; break;
++			default: break;
++			}
++			ui->PdaMenu()->PdaContentsChanged(part);
++		}
++		ui->UpdatePda();
++	}
++}
++}
++
++void CActor::OP22AddArticle(const char* id)
++{
++	if (!id || !*id || !encyclopedia_registry) return;
++	if (xr_strlen(id) > 4096) { Msg("! ERROR OP22 article ID too long"); return; }
++	const shared_str article_id(id);
++	if (!CEncyclopediaArticle::GetById(article_id, true))
++	{
++		Msg("! ERROR unknown article [%s]", id);
++		return;
++	}
++	CEncyclopediaArticle source;
++	source.Load(article_id);
++	const auto type = source.data()->articleType;
++	// Original explicit add_article appends; callers may check article_exist first.
++	auto& records = encyclopedia_registry->registry().objects();
++	records.emplace_back(article_id, Level().GetGameTime(), type);
++	records.back().op22_texts = OP22ArticleTextView(nullptr, source.data()->text.c_str());
++	callback(GameObject::eArticleInfo)(lua_game_object(), *source.data()->group, *source.data()->name, static_cast<int>(type));
++	op22_refresh_article_ui(type);
++}
++
++void CActor::OP22AddArticleText(const char* id, const char* text_id)
++{
++	if (!id || !*id || !text_id || !*text_id || !encyclopedia_registry) return;
++	if (xr_strlen(id) > 4096 || xr_strlen(text_id) > 4096) { Msg("! ERROR OP22 article or text ID too long"); return; }
++	const shared_str article_id(id);
++	auto& registry = encyclopedia_registry->registry();
++	if (!registry.objects_ptr()) { Msg("! ERROR unknown article [%s]", id); return; }
++	auto& records = registry.objects();
++	auto it = std::find_if(records.begin(), records.end(), [&article_id](const ARTICLE_DATA& record) { return record.article_id == article_id; });
++	if (it == records.end() || !CEncyclopediaArticle::GetById(article_id, true))
++	{
++		Msg("! ERROR unknown article [%s]", id);
++		return;
++	}
++	CEncyclopediaArticle source;
++	source.Load(article_id);
++	auto texts = OP22ArticleTextView(&*it, source.data()->text.c_str());
++	u16 max_order = 0;
++	for (const auto& text : texts)
++	{
++		if (*text.text_id && xr_strcmp(*text.text_id, text_id) == 0)
++		{
++			Msg("! ERROR article [%s] already has text_id [%s]", id, text_id);
++			return;
++		}
++		max_order = std::max(max_order, text.order);
++	}
++	if (max_order == u16(-1) || texts.size() >= 65535)
++	{
++		Msg("! ERROR article [%s] has invalid/exhausted text record capacity", id);
++		return;
++	}
++	texts.push_back({static_cast<u16>(max_order + 1), shared_str(text_id), 0});
++	it->op22_texts = std::move(texts);
++	it->readed = false;
++	op22_refresh_article_ui(it->article_type);
++}
++
++u16 CActor::OP22GetArticleTextPriority(const char* id, const char* text_id) const
++{
++	if (!id || !text_id || !encyclopedia_registry || !ai().get_alife()) return 100;
++	const shared_str article_id(id);
++	const auto* records = encyclopedia_registry->registry().objects_ptr();
++	if (records)
++		for (const auto& record : *records)
++			if (record.article_id == article_id)
++			{
++				if (!CEncyclopediaArticle::GetById(article_id, true)) break;
++				CEncyclopediaArticle source;
++				source.Load(article_id);
++				for (const auto& text : OP22ArticleTextView(&record, source.data()->text.c_str()))
++					if (*text.text_id && xr_strcmp(*text.text_id, text_id) == 0) return text.order;
++				Msg("! ERROR article [%s] not have text_id [%s]", id, text_id);
++				return 100;
++			}
++	Msg("! ERROR unknown article [%s]", id);
++	return 100;
++}
+ 
+ void CActor::AddEncyclopediaArticle(const CInfoPortion* info_portion) const
+ {
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -37,6 +37,8 @@
+ #include "sight_manager_space.h"
+ #include "../xrScripts/exports/script_ini_file.h"
+ #include "ActorHelmet.h"
++#include "Actor.h"
++#include "alife_registry_wrappers.h"
+ #include "Inventory.h"
+ #include "InventoryOwner.h"
+ #include "Level.h"
+@@ -383,6 +385,29 @@
+ 		.def("give_talk_message2",			(void (CScriptGameObject::*)(const char*,const char*,const char*,const char*))(&CScriptGameObject::AddIconedTalkMessage))
+ 
+ 		.def("has_info",					&CScriptGameObject::HasInfo)
++		.def("article_exist", +[](const CScriptGameObject* self, const char* article_id)
++		{
++			const CActor* actor = self ? self->object().cast_actor() : nullptr;
++			if (!actor || !article_id || !actor->encyclopedia_registry || !ai().get_alife()) return false;
++			const auto* articles = actor->encyclopedia_registry->registry().objects_ptr();
++			if (!articles) return false;
++			for (const auto& article : *articles)
++				if (*article.article_id && std::strcmp(*article.article_id, article_id) == 0) return true;
++			return false;
++		})
++		.def("add_article", +[](const CScriptGameObject* self, const char* id)
++		{
++			if (auto* actor = self ? self->object().cast_actor() : nullptr) actor->OP22AddArticle(id);
++		})
++		.def("add_article_text", +[](const CScriptGameObject* self, const char* id, const char* text_id)
++		{
++			if (auto* actor = self ? self->object().cast_actor() : nullptr) actor->OP22AddArticleText(id, text_id);
++		})
++		.def("get_article_text_priority", +[](const CScriptGameObject* self, const char* id, const char* text_id) -> u16
++		{
++			const CActor* actor = self ? self->object().cast_actor() : nullptr;
++			return actor ? actor->OP22GetArticleTextPriority(id, text_id) : 100;
++		})
+ 		.def("dont_has_info",				&CScriptGameObject::DontHasInfo)
+ 		.def("get_info_time",				&CScriptGameObject::GetInfoTime)
+ 
+--- a/src/xrGame/ui/UIEncyclopediaArticleWnd.h
++++ b/src/xrGame/ui/UIEncyclopediaArticleWnd.h
+@@ -4,6 +4,7 @@
+ 
+ class CUIStatic;
+ class CEncyclopediaArticle;
++struct ARTICLE_DATA;
+ 
+ class CUIEncyclopediaArticleWnd final :public CUIWindow
+ {
+@@ -11,7 +12,10 @@
+ 
+ 	CUIStatic*				m_UIImage;
+ 	CUI3dStatic*			m_UIModel;
+-	CUIStatic*				m_UIText;
++	xr_vector<CUIStatic*> m_UITexts;
++	shared_str m_article_xml_name;
++	shared_str m_article_xml_path;
++	bool m_op22_text_layout = false;
+ 	CEncyclopediaArticle*	m_Article;
+ 	bool					m_bUsedModel;
+ 
+@@ -22,7 +26,7 @@
+ 					CUIEncyclopediaArticleWnd		();
+ 	virtual			~CUIEncyclopediaArticleWnd		();
+ 			void	Init							(const char* xml_name, const char* start_from);
+-			void	SetArticle						(CEncyclopediaArticle*);
++			void SetArticle(CEncyclopediaArticle*, const ARTICLE_DATA* record = nullptr);
+ 			void	SetArticle						(const char*);
+ 	virtual	bool	OnMouseAction					(float x, float y, EUIMessages mouse_action);
+ 	virtual CUIWindow* ui_cast_window				() { return this; }
+--- a/src/xrGame/ui/UIEncyclopediaArticleWnd.cpp
++++ b/src/xrGame/ui/UIEncyclopediaArticleWnd.cpp
+@@ -2,6 +2,8 @@
+ #include "UIEncyclopediaArticleWnd.h"
+ #include "../../xrUI/Widgets/UIStatic.h"
+ #include "../encyclopedia_article.h"
++#include "../Actor.h"
++#include "../alife_registry_wrappers.h"
+ #include "../../xrUI/UIXmlInit.h"
+ #include "../../xrUI/UICursor.h"
+ #include "../../xrEngine/string_table.h"
+@@ -13,7 +15,6 @@
+ 	m_Article		= nullptr;
+ 	m_UIImage		= nullptr;
+ 	m_UIModel		= nullptr;
+-	m_UIText		= nullptr;
+ 	m_bUsedModel	= false;
+ }
+ 
+@@ -47,16 +48,28 @@
+ 		xml_init.InitStatic(uiXml, str, 0, m_UIModel);
+ 		AttachChild(m_UIModel);
+ 	}
+-	xr_strconcat				(str,start_from,":text_cont");
+-	m_UIText					= new CUIStatic();
+-	m_UIText->SetAutoDelete		(true);
+-	xml_init.InitStatic			(uiXml,str,0,m_UIText);
+-	AttachChild					(m_UIText);
++	m_article_xml_name = xml_name;
++	m_article_xml_path = start_from;
+ }
+ 
+-void CUIEncyclopediaArticleWnd::SetArticle(CEncyclopediaArticle* article)
++namespace
+ {
+-	if (article->data()->model.GetVisual())
++const ARTICLE_DATA* op22_find_article_record(CEncyclopediaArticle* source)
++{
++	const CActor* actor = Actor();
++	if (!actor || !actor->encyclopedia_registry || !ai().get_alife()) return nullptr;
++	const auto* records = actor->encyclopedia_registry->registry().objects_ptr();
++	if (!records) return nullptr;
++	for (const auto& record : *records)
++		if (record.article_id == source->Id() && record.article_type == source->data()->articleType) return &record;
++	return nullptr;
++}
++}
++
++void CUIEncyclopediaArticleWnd::SetArticle(CEncyclopediaArticle* article, const ARTICLE_DATA* record)
++{
++	m_bUsedModel = false;
++	if (m_UIModel && article->data()->model.GetVisual())
+ 	{
+ 		// draw only one, model of image
+ 		m_UIModel->SetShader			(article->data()->model.GetShader());
+@@ -85,8 +98,27 @@
+ 			m_bUsedModel				= false;
+ 		}
+ 	}
+-	m_UIText->SetTextST					(article->data()->text.c_str());
+-	m_UIText->AdjustHeightToText		();
++	if (!record) record = op22_find_article_record(article);
++	m_op22_text_layout = record && !record->op22_texts.empty();
++	for (auto* text : m_UITexts) DetachChild(text);
++	m_UITexts.clear();
++	auto texts = OP22ArticleTextView(record, article->data()->text.c_str());
++	if (texts.empty()) texts.push_back({});
++	CUIXml text_xml;
++	text_xml.Load(CONFIG_PATH, UI_PATH, *m_article_xml_name);
++	for (const auto& text : texts)
++	{
++		string512 path;
++		xr_sprintf(path, "%s:article_state_%u:text_cont", *m_article_xml_path, text.state);
++		if (!text_xml.NavigateToNode(path, 0)) xr_strconcat(path, *m_article_xml_path, ":text_cont");
++		auto* child = new CUIStatic();
++		child->SetAutoDelete(true);
++		CUIXmlInit::InitStatic(text_xml, path, 0, child);
++		AttachChild(child);
++		child->SetTextST(*text.text_id ? *text.text_id : "");
++		child->AdjustHeightToText();
++		m_UITexts.push_back(child);
++	}
+ 
+ 	AdjustLauout						();
+ }
+@@ -94,8 +126,13 @@
+ void CUIEncyclopediaArticleWnd::AdjustLauout()
+ {
+ 	CUIStatic* pic_or_model = m_bUsedModel ? m_UIModel : m_UIImage;
+-	m_UIText->SetWndPos					(Fvector2().set(m_UIText->GetWndPos().x, pic_or_model->GetWndPos().y + pic_or_model->GetHeight()));
+-	SetHeight							(pic_or_model->GetWndPos().y + pic_or_model->GetHeight() + m_UIText->GetHeight());
++	float y = pic_or_model->GetWndPos().y + pic_or_model->GetHeight();
++	for (auto* text : m_UITexts)
++	{
++		text->SetWndPos(Fvector2().set(text->GetWndPos().x, y));
++		y += text->GetHeight() + (m_op22_text_layout ? 20.f : 0.f);
++	}
++	SetHeight(y);
+ }
+ 
+ void CUIEncyclopediaArticleWnd::SetArticle(const char* article)
+--- a/src/xrGame/ui/UITaskDescrWnd.h
++++ b/src/xrGame/ui/UITaskDescrWnd.h
+@@ -6,6 +6,7 @@
+ class CUIFrameLineWnd;
+ class CUIXml;
+ class CEncyclopediaArticle;
++struct ARTICLE_DATA;
+ 
+ class CUITaskDescrWnd:public CUIWindow
+ {
+@@ -22,7 +23,7 @@
+ 	void		Init						(CUIXml* doc, const char* start_from);
+ 	void		ClearAll					();
+ 	void		AddArticle					(const char* article);
+-	void		AddArticle					(CEncyclopediaArticle* article);
++	void AddArticle(CEncyclopediaArticle* article, const ARTICLE_DATA* record = nullptr);
+ 	
+ 	void		ScrollUp					();
+ 	void		ScrollDown					();
+--- a/src/xrGame/ui/UITaskDescrWnd.cpp
++++ b/src/xrGame/ui/UITaskDescrWnd.cpp
+@@ -61,11 +61,11 @@
+ 	m_UITaskInfoWnd->AddWindow	(article_info, true);
+ }
+ 
+-void CUITaskDescrWnd::AddArticle					(CEncyclopediaArticle* article)
++void CUITaskDescrWnd::AddArticle(CEncyclopediaArticle* article, const ARTICLE_DATA* record)
+ {
+ 	CUIEncyclopediaArticleWnd*	article_info = new CUIEncyclopediaArticleWnd();
+ 	article_info->Init			("encyclopedia_item.xml","events_wnd:objective_item");
+-	article_info->SetArticle	(article);
++	article_info->SetArticle(article, record);
+ 	m_UITaskInfoWnd->AddWindow	(article_info, true);
+ }
+ 
+--- a/src/xrGame/ui/UIEventsWnd.cpp
++++ b/src/xrGame/ui/UIEventsWnd.cpp
+@@ -339,13 +339,13 @@
+ 					{
+ 						u32 sz			= xr_strlen(need_group);
+ 						if ( group.size()== sz || group.c_str()[sz]=='/' )
+-							m_UITaskInfoWnd->AddArticle(&A);
++							m_UITaskInfoWnd->AddArticle(&A, &*it);
+ 					}else
+ 					if(o.m_article_id.size() && it->article_id ==o.m_article_id)
+ 					{
+ 						CEncyclopediaArticle			A;
+ 						A.Load							(it->article_id);
+-						m_UITaskInfoWnd->AddArticle		(&A);
++						m_UITaskInfoWnd->AddArticle(&A, &*it);
+ 					}
+ 				}
+ 			}
+--- a/src/xrGame/ui/UIDiaryWnd2.cpp
++++ b/src/xrGame/ui/UIDiaryWnd2.cpp
+@@ -253,7 +253,22 @@
+ 	{
+ 		CUIEncyclopediaArticleWnd*	article_info = new CUIEncyclopediaArticleWnd();
+ 		article_info->Init			("encyclopedia_item.xml","encyclopedia_wnd:objective_item");
+-		article_info->SetArticle	(m_ArticlesDB[pSelItem->GetValue()]);
++		auto* source = m_ArticlesDB[pSelItem->GetValue()];
++		const ARTICLE_DATA* record = nullptr;
++		if (const auto* records = Actor()->encyclopedia_registry->registry().objects_ptr())
++		{
++			size_t ordinal = 0;
++			for (const auto& entry : *records)
++			{
++				if (entry.article_type != source->data()->articleType) continue;
++				if (ordinal++ == static_cast<size_t>(pSelItem->GetValue()))
++				{
++					if (entry.article_id == source->Id()) record = &entry;
++					break;
++				}
++			}
++		}
++		article_info->SetArticle(source, record);
+ 		m_DescrView->AddWindow		(article_info, true);
+ 
+ 		// Пометим как прочитанную
+--- a/src/xrGame/EncyclopediaCatalog.h
++++ b/src/xrGame/EncyclopediaCatalog.h
+@@ -4,6 +4,7 @@
+ {
+ 	shared_str Style;
+ 	xr_string Text;
++	u32 OP22ArticleState = u32(-1);
+ };
+ 
+ struct SEncyclopediaEntry
+--- a/src/xrGame/EncyclopediaCatalog.cpp
++++ b/src/xrGame/EncyclopediaCatalog.cpp
+@@ -690,10 +690,8 @@
+ 
+ 		Entry.Lines.push_back({"path", PathLine(Config, Translate(Data->group.c_str()) + "/" + Entry.Title)});
+ 		Entry.Lines.push_back({"heading", Entry.Title});
+-		if (!Data->text.empty())
+-		{
+-			Entry.Lines.push_back({"text", Translate(Data->text.c_str())});
+-		}
++		for (const auto& text : OP22ArticleTextView(&Article, Data->text.c_str()))
++			if (*text.text_id) Entry.Lines.push_back({"text", Translate(*text.text_id), Article.op22_texts.empty() ? u32(-1) : text.state});
+ 		Group.Entries.push_back(std::move(Entry));
+ 	}
+ }
+--- a/src/xrGame/ui/UIEncyclopediaCatalogWnd.h
++++ b/src/xrGame/ui/UIEncyclopediaCatalogWnd.h
+@@ -72,7 +72,7 @@
+ 	void UpdateDetails();
+ 	void UpdateVisuals(const SEncyclopediaEntry* Entry);
+ 	bool Apply3dIcon(const shared_str& Section);
+-	CUIStatic* AddLine(const shared_str& Style, const char* Text);
++	CUIStatic* AddLine(const shared_str& Style, const char* Text, u32 OP22ArticleState = u32(-1));
+ 	CUIWindow* AddSpacer(float Height);
+ 	void AddEntryLines(const SEncyclopediaEntry& Entry);
+ 	void PlaceAnchoredIcon();
+--- a/src/xrGame/ui/UIEncyclopediaCatalogWnd.cpp
++++ b/src/xrGame/ui/UIEncyclopediaCatalogWnd.cpp
+@@ -609,7 +609,7 @@
+ 	DetailsBody->SetHeight(std::max(0.f, Bottom - Top));
+ }
+ 
+-CUIStatic* CUIEncyclopediaCatalogWnd::AddLine(const shared_str& Style, const char* Text)
++CUIStatic* CUIEncyclopediaCatalogWnd::AddLine(const shared_str& Style, const char* Text, u32 OP22ArticleState)
+ {
+ 	if (!DetailsBody)
+ 	{
+@@ -627,6 +627,20 @@
+ 	}
+ 	CUIStatic* Static = new CUIStatic();
+ 	CUIXmlInit::InitStatic(Xml, Path, 0, Static);
++	if (OP22ArticleState <= 3)
++	{
++		// The native IX catalog has its own layout, but use the actual OP article
++		// state text color from the same original state template as the classic UI.
++		CUIXml state_xml;
++		if (state_xml.Load(CONFIG_PATH, UI_PATH, "encyclopedia_item.xml"))
++		{
++			string256 state_path;
++			xr_sprintf(state_path, "encyclopedia_wnd:objective_item:article_state_%u:text_cont:text", OP22ArticleState);
++			if (!state_xml.NavigateToNode(state_path, 0)) xr_strcpy(state_path, "encyclopedia_wnd:objective_item:text_cont:text");
++			if (state_xml.NavigateToNode(state_path, 0))
++				Static->SetTextColor(CUIXmlInit::GetColor(state_xml, state_path, 0, Static->GetTextColor()));
++		}
++	}
+ 	Static->SetText(Text);
+ 	Static->AdjustHeightToText();
+ 	DetailsBody->AddWindow(Static, true);
+@@ -668,7 +682,7 @@
+ 		{
+ 			AddSpacer(IconGap);
+ 		}
+-		CUIStatic* Static = AddLine(Line.Style, Line.Text.c_str());
++		CUIStatic* Static = AddLine(Line.Style, Line.Text.c_str(), Line.OP22ArticleState);
+ 		if (!Static)
+ 		{
+ 			continue;

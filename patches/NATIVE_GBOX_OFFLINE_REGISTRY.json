@@ -1,0 +1,15 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/inventory_item_object.cpp",
+  "depends_on": "op22-native-gbox.patch",
+  "before_sha256": "b98ceeb57758a395b4d97ddf529202f3124491aeaa75308b46600a99a0fda8e7",
+  "after_sha256": "b9a68f9f858a298c76a76dd2729e08ad3f4ee75ea352904d37ac956dae262818",
+  "patch_sha256": "8d3ec00af48bd2776985f1923bbf3de3a7867c98f4757d3aad31510e155b8c2f",
+  "original": {
+    "client_get": "1805cd630",
+    "client_set": "1805cd790",
+    "lookup": "18001fe20 CALifeObjectRegistry::object"
+  },
+  "ix_contract": "Prefer persistent ALife registry object(id,true), fallback online map. remove_online preserves ID (xrServer.h:171, id_generator.h:45-58,77-83); entity_Destroy erases online map before GE_DESTROY. No shadow data or changes to packet state.",
+  "evidence": "Independent GBOX persistence review confirmed exact original registry lookup and IX offline order."
+}

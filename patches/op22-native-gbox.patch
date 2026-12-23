@@ -1,0 +1,237 @@
+diff --git a/src/xrServerEntities/clsid_game.h b/src/xrServerEntities/clsid_game.h
+--- a/src/xrServerEntities/clsid_game.h
++++ b/src/xrServerEntities/clsid_game.h
+@@ -194,6 +194,7 @@
+ #define CLSID_IITEM_DOCUMENT		MK_CLSID('I','I','_','D','O','C',' ',' ')
+ 
+ #define CLSID_IITEM_ATTACH			MK_CLSID('I','I','_','A','T','T','C','H')
++#define CLSID_OBJECT_GBOX			MK_CLSID('C','L','_','G','B','O','X',' ')
+ #define CLSID_INTERACTIVE_OBJ		MK_CLSID('I','N','T','E','R','A','C','T')
+ 
+ #define CLSID_IITEM_POWER_CELL		MK_CLSID('P','W','R','_','C','E','L','L')
+diff --git a/src/xrServerEntities/xrServer_Objects_ALife_Items.h b/src/xrServerEntities/xrServer_Objects_ALife_Items.h
+--- a/src/xrServerEntities/xrServer_Objects_ALife_Items.h
++++ b/src/xrServerEntities/xrServer_Objects_ALife_Items.h
+@@ -101,6 +101,16 @@
+ 	virtual void					OnEvent					(NET_Packet &tNetPacket, u16 type, u32 time, ClientID sender );
+ SERVER_ENTITY_DECLARE_END
+ 
++// OP-2.2 generic persistent inventory object. Its payload is opaque Lua data.
++SERVER_ENTITY_DECLARE_BEGIN(CSE_ALifeItemGameBox,CSE_ALifeItem)
++    xr_vector<u8> m_user_data;
++public:
++    CSE_ALifeItemGameBox(const char* section);
++    virtual ~CSE_ALifeItemGameBox() = default;
++    void set_user_data(NET_Packet& packet);
++    void get_user_data(NET_Packet& packet) const;
++SERVER_ENTITY_DECLARE_END
++
+ SERVER_ENTITY_DECLARE_BEGIN(CSE_ALifeItemTorch,CSE_ALifeItem)
+ //флаги
+ 	enum EStats{
+diff --git a/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp b/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp
+--- a/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp
++++ b/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp
+@@ -460,6 +460,56 @@
+ ////////////////////////////////////////////////////////////////////////////
+ // CSE_ALifeItemTorch
+ ////////////////////////////////////////////////////////////////////////////
++// OP-2.2 GBOX: base item state followed by a u32 payload size and bytes.
++CSE_ALifeItemGameBox::CSE_ALifeItemGameBox(const char* section) : CSE_ALifeItem(section) {}
++
++void CSE_ALifeItemGameBox::set_user_data(NET_Packet& packet)
++{
++    const u32 count = packet.B.count;
++    R_ASSERT2(count < NET_PacketSizeLimit, "GBOX payload exceeds packet limit");
++    m_user_data.assign(packet.B.data, packet.B.data + count);
++    packet.r_pos = count; // Original setter reads the entire input from offset zero.
++}
++
++void CSE_ALifeItemGameBox::get_user_data(NET_Packet& packet) const
++{
++    packet.write_start();
++    packet.r_pos = 0;
++    for (u8 value : m_user_data)
++        packet.w_u8(value);
++}
++
++void CSE_ALifeItemGameBox::STATE_Write(NET_Packet& packet)
++{
++    inherited::STATE_Write(packet);
++    R_ASSERT2(packet.B.count + sizeof(u32) + m_user_data.size() < NET_PacketSizeLimit,
++        "GBOX payload exceeds server state packet capacity");
++    packet.w_u32(static_cast<u32>(m_user_data.size()));
++    for (u8 value : m_user_data)
++        packet.w_u8(value);
++}
++
++void CSE_ALifeItemGameBox::STATE_Read(NET_Packet& packet, u16 size)
++{
++    inherited::STATE_Read(packet, size);
++    m_user_data.clear();
++    if (m_wVersion <= 122)
++        return;
++    R_ASSERT2(packet.inistream || packet.r_elapsed() >= sizeof(u32), "GBOX missing payload length");
++    const u32 count = packet.r_u32();
++    R_ASSERT2(count < NET_PacketSizeLimit && (packet.inistream || count <= packet.r_elapsed()),
++        "GBOX truncated or oversized payload");
++    m_user_data.resize(count);
++    for (u8& value : m_user_data)
++        value = packet.r_u8();
++}
++
++void CSE_ALifeItemGameBox::UPDATE_Read(NET_Packet& packet) { inherited::UPDATE_Read(packet); }
++void CSE_ALifeItemGameBox::UPDATE_Write(NET_Packet& packet) { inherited::UPDATE_Write(packet); }
++#ifndef XRGAME_EXPORTS
++void CSE_ALifeItemGameBox::FillProps(const char* pref, PropItemVec& values) { inherited::FillProps(pref, values); }
++#endif
++
+ CSE_ALifeItemTorch::CSE_ALifeItemTorch		(const char* caSection) : CSE_ALifeItem(caSection)
+ {
+ 	m_active					= false;
+diff --git a/src/xrServerEntities/xrServer_Objects_ALife_Items_script.cpp b/src/xrServerEntities/xrServer_Objects_ALife_Items_script.cpp
+--- a/src/xrServerEntities/xrServer_Objects_ALife_Items_script.cpp
++++ b/src/xrServerEntities/xrServer_Objects_ALife_Items_script.cpp
+@@ -34,6 +34,15 @@
+ 			CSE_ALifeInventoryItem
+ 		)
+ 	];
++}
++
++void CSE_ALifeItemGameBox::script_register(lua_State *L)
++{
++    module(L)[
++        luabind_class_item1(CSE_ALifeItemGameBox, "cse_alife_item_game_box", CSE_ALifeItem)
++            .def("set_user_data", &CSE_ALifeItemGameBox::set_user_data)
++            .def("get_user_data", &CSE_ALifeItemGameBox::get_user_data)
++    ];
+ }
+ 
+ void CSE_ALifeItemTorch::script_register(lua_State *L)
+diff --git a/src/xrServerEntities/script_engine_export.cpp b/src/xrServerEntities/script_engine_export.cpp
+--- a/src/xrServerEntities/script_engine_export.cpp
++++ b/src/xrServerEntities/script_engine_export.cpp
+@@ -83,6 +83,7 @@
+ 	CSE_ALifeInventoryBox::script_register(L);
+ 	CSE_ALifeInventoryItem::script_register(L);
+ 	CSE_ALifeItem::script_register(L);
++	CSE_ALifeItemGameBox::script_register(L);
+ 	CSE_ALifeItemTorch::script_register(L);
+ 	CSE_ALifeItemAmmo::script_register(L);
+ 	CSE_ALifeItemWeapon::script_register(L);
+diff --git a/src/xrServerEntities/object_factory_register.cpp b/src/xrServerEntities/object_factory_register.cpp
+--- a/src/xrServerEntities/object_factory_register.cpp
++++ b/src/xrServerEntities/object_factory_register.cpp
+@@ -166,6 +166,7 @@
+ #	include "space_restrictor.h"
+ #	include "smart_zone.h"
+ #	include "InventoryBox.h"
++#	include "inventory_item_object.h"
+ 
+ #	include "actor_mp_server.h"
+ #	include "actor_mp_client.h"
+@@ -357,6 +358,7 @@
+ 	//Info Document
+ 	ADD(CInfoDocument			,CSE_ALifeItemDocument			,CLSID_IITEM_DOCUMENT			,"obj_document");
+ 	ADD(CInventoryItemObject	,CSE_ALifeItem					,CLSID_IITEM_ATTACH				,"obj_attachable");
++	ADD(CGBox, CSE_ALifeItemGameBox, CLSID_OBJECT_GBOX, "game_box");
+ 
+ 	ADD(CInteractiveObject		,CSE_ALifeDynamicObjectVisual   ,CLSID_INTERACTIVE_OBJ			,"obj_interactive_object");
+ 
+diff --git a/src/xrGame/inventory_item_object.h b/src/xrGame/inventory_item_object.h
+--- a/src/xrGame/inventory_item_object.h
++++ b/src/xrGame/inventory_item_object.h
+@@ -123,4 +123,11 @@
+ 		return CAttachableItem::use_parent_ai_locations();
+ 	}
+ 
+-};
+\ No newline at end of file
++};
++// OP-2.2 generic script-owned container; authoritative data lives on server.
++class CGBox : public CInventoryItemObject
++{
++public:
++    void set_user_data(NET_Packet& packet);
++    void get_user_data(NET_Packet& packet) const;
++};
+diff --git a/src/xrGame/inventory_item_object.cpp b/src/xrGame/inventory_item_object.cpp
+--- a/src/xrGame/inventory_item_object.cpp
++++ b/src/xrGame/inventory_item_object.cpp
+@@ -10,8 +10,28 @@
+ #include "StdAfx.h"
+ #include "pch_script.h"
+ #include "inventory_item_object.h"
++#include "Level.h"
++#include "../xrServerEntities/xrServer_Objects_ALife_Items.h"
+ #include "../Include/xrRender/Kinematics.h"
+ #include "../Include/xrRender/KinematicsAnimated.h"
++
++void CGBox::set_user_data(NET_Packet& packet)
++{
++    auto* entry = Level().Server ? Level().Server->ID_to_entity(ID()) : nullptr;
++    if (auto* box = dynamic_cast<CSE_ALifeItemGameBox*>(entry))
++        box->set_user_data(packet);
++    else
++        Msg("! WARNING cannot find CSE_ALifeItemGameBox server entry; data not stored!");
++}
++
++void CGBox::get_user_data(NET_Packet& packet) const
++{
++    auto* entry = Level().Server ? Level().Server->ID_to_entity(ID()) : nullptr;
++    if (const auto* box = dynamic_cast<CSE_ALifeItemGameBox*>(entry))
++        box->get_user_data(packet);
++    else
++        Msg("! WARNING cannot find CSE_ALifeItemGameBox server entry; data not retrieved!");
++}
+ 
+ DLL_Pure* CInventoryItemObject::_construct()
+ {
+diff --git a/src/xrGame/script_game_object_script.cpp b/src/xrGame/script_game_object_script.cpp
+--- a/src/xrGame/script_game_object_script.cpp
++++ b/src/xrGame/script_game_object_script.cpp
+@@ -9,6 +9,7 @@
+ #include "StdAfx.h"
+ #include "pch_script.h"
+ #include "script_game_object.h"
++#include "inventory_item_object.h"
+ #include "Actor.h"
+ #include "ActorCondition.h"
+ #include "game_object_space.h"
+@@ -21,6 +22,14 @@
+ extern class_<CScriptGameObject> script_register_game_object1(class_<CScriptGameObject> &&);
+ extern class_<CScriptGameObject> script_register_game_object2(class_<CScriptGameObject> &&);
+ extern class_<CScriptGameObject> script_register_game_object_trader(class_<CScriptGameObject> &&);
++
++static CGBox* op22_get_gbox(CScriptGameObject* item)
++{
++    auto* box = item ? dynamic_cast<CGBox*>(&item->object()) : nullptr;
++    if (!box)
++        Msg("! Cannot cast game_object to CGBox");
++    return box;
++}
+ 
+ static void SetActorMovementRestriction(CScriptGameObject* self, u32 mask)
+ {
+@@ -37,7 +46,11 @@
+ 
+ 	module(L)
+ 	[
+-		class_<enum_exporter<CActorCondition::EActorMovementRestrictions>>("EActorMovementRestrictions")
++		class_<CGBox>("CGBox")
++            .def("set_user_data", &CGBox::set_user_data)
++            .def("get_user_data", &CGBox::get_user_data),
++
++        class_<enum_exporter<CActorCondition::EActorMovementRestrictions>>("EActorMovementRestrictions")
+ 			.enum_("movement_restrictions")
+ 			[
+ 				value("no_restrict", int(CActorCondition::no_restrict)),
+@@ -71,7 +84,7 @@
+ 		
+ 		script_register_game_object_ee(script_register_game_object2(
+ 			script_register_game_object1(
+-				script_register_game_object_trader(std::move(instance).def("set_actor_movement_restriction", &SetActorMovementRestriction))
++				script_register_game_object_trader(std::move(instance).def("set_actor_movement_restriction", &SetActorMovementRestriction).def("get_gbox", &op22_get_gbox))
+ 			)
+ 		)),
+ 

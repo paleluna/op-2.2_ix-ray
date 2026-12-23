@@ -1,0 +1,5 @@
+# Checkpoint 44 — actor callbacks and infoportion verified
+
+Actual game, wave2 full-link build, 200-second controlled test clean exit0. Separate file proves unique registrations `infoportion_disable=58`, `on_before_actor_change_level=59`, `on_after_fail_actor_change_level=60`, `on_object_hit=61` and each setter returned. Actual one-shot info event: enable=1 disable=1, absent afterward, repeated disable suppressed. Passive on_object_hit window had no natural events; result PARTIAL, not fake pass. Level transition behavior awaits legal quest gate, fresh-world skip expected. [Actual test proof](../docs/RUNTIME_TEST_44_ACTOR_EVENTS_INFO_VERIFIED.json). Temporary binder/XML/module restored exactly.
+
+Wave3 37 native patch groups (56 files), full fresh LTCG 232867 functions, compiled and staged 58 verified files `bin_ixray_wave3`. First PNV spawn test running. Save UI candidate re-verified in memory, older binary missing dev_mode now safely reported unknown; pending game deployment after current probe. Agent's early quest smoke plan and observer use only real game flags and no bypass.

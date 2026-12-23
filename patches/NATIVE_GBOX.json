@@ -1,0 +1,67 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "files": [
+    {
+      "file": "src/xrServerEntities/clsid_game.h",
+      "before_sha256": "d3f4f18a853075aa7b6f1daa028d70dc8ae480d6164dbe372ed7a1497d6558a8",
+      "after_sha256": "88d1c3dc37217657458602bf2ad5f524e33c9d1edd780596be13686f8e15fdad"
+    },
+    {
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items.h",
+      "before_sha256": "3851696ba2d493540d7834448c4489fb07f4a30cd0023e2134e56486fc0e909a",
+      "after_sha256": "4e5bfec18b0e9d2a205e36f8d3a2a436853d131d1483a53c21dbea3d9b23e119"
+    },
+    {
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp",
+      "before_sha256": "133e35f014e8c56561717199aa0aa9623089bf50139e1f6a5e368446569c8fab",
+      "after_sha256": "1c5d47dc651df264638aa290378e6a8bce9a3dab91966f02d534f74268f0c18f"
+    },
+    {
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items_script.cpp",
+      "before_sha256": "2841e011e161e5ec6d74554b1ffd1cb6afed97971bbbba8fa0ddb976e815d6e2",
+      "after_sha256": "0af2d38f2a7f93498ec94f0ec6460e844eac5f60495d6070d08d4afc9b509fda"
+    },
+    {
+      "file": "src/xrServerEntities/script_engine_export.cpp",
+      "before_sha256": "811a8a6ffc71770218fb7958714f3f50fccd2115796ebc13bc4cf33dea035d26",
+      "after_sha256": "187b7ede6f82da5d3c58afbd7cc1b1fd3c3e1da737c690c791dc0f104b221d26"
+    },
+    {
+      "file": "src/xrServerEntities/object_factory_register.cpp",
+      "before_sha256": "66bef49fc909d329725cac28ceb1f58fa88d10ef2e7c7275dbd0969b058dc49c",
+      "after_sha256": "299e6b8ffa8de5d65a316d78d192cf838b4037c8253ef3d44992de36b19f8e5f"
+    },
+    {
+      "file": "src/xrGame/inventory_item_object.h",
+      "before_sha256": "14233383db9123600e9a1d6eb542cca2f5d9d50d1f81d1552343d436338d2db6",
+      "after_sha256": "5393ab39c45e136ea1bc041c3d37b1b20ba2aa8eb74ede0f53a034ae11bed6e9"
+    },
+    {
+      "file": "src/xrGame/inventory_item_object.cpp",
+      "before_sha256": "2bcebb87555a59bf34bedc47afcb4f3d9b9bf3a97e9e3d1d463e3a367202f50f",
+      "after_sha256": "b98ceeb57758a395b4d97ddf529202f3124491aeaa75308b46600a99a0fda8e7"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "43f72fb34e29016003542db2ceb625d591cff0bb625c95bdb0544d5577e01679",
+      "after_sha256": "1fa40952cf9f32e4d2367737568c60b269eb34132d19c20a9e745526c0571213"
+    }
+  ],
+  "patch_sha256": "49c7e9783cfa4e5a65cd58a4e29d7bdfdb9d567c0459d71b37ad5e0d11a2eb2c",
+  "original": {
+    "client_class": "CGBox : CInventoryItemObject",
+    "server_class": "CSE_ALifeItemGameBox : CSE_ALifeItem",
+    "client_registration": "1805cd480",
+    "client_get": "1805cd630",
+    "client_set": "1805cd790",
+    "game_object_get": "1805dc090",
+    "server_registration": "1809c3598",
+    "server_get": "1809c0cc0",
+    "server_set": "1809c0bc0",
+    "state_write": "1809bd390",
+    "state_read": "1809bd4b0",
+    "contract": "Base item state then u32 size and byte payload; read only if version >122; count <0x4000; client methods resolve server entity by ID and delegate.",
+    "factory": "180984a60: 0x434c5f47424f5820, script class id game_box"
+  },
+  "ix_contract": "Dedicated real classes, exact CL_GBOX ID, two Lua class exports, real server payload; reject malformed/oversize state rather than drop bytes. No change to other item classes or binders."
+}

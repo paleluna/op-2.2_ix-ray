@@ -1,0 +1,47 @@
+{
+  "test": "wave3-nvp-equip",
+  "bin": "bin_ixray_wave3",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "termination_reason": "confirmed_fatal",
+  "elapsed_seconds": 154.6,
+  "exit_code": -1,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-15.09.26-paleluna.log",
+  "log_sha256": "ED75F50F2ECC2C26A766F8CC79C775B6F28B975AA1ED550A7D688E2C01277812",
+  "dltx_errors": 0,
+  "callbacks": [],
+  "class_registration": [],
+  "fatal_fields": [
+    "[error]Expression    : !fatal",
+    "[error]Function      : CUIXmlInit::InitWindow",
+    "[error]Line          : 83",
+    "[error]Description   : XML node not found"
+  ],
+  "stack": [
+    "Frame 1: xrUI!CUIXmlInit::InitWindow+0xA1",
+    "Frame 2: xrUI!CUIXmlInit::InitStatic+0x44",
+    "Frame 3: xrGame!xrFactory_Destroy+0x18F7D7",
+    "Frame 4: xrGame!xrFactory_Destroy+0x18F0C2",
+    "Frame 5: xrGame!xrFactory_Destroy+0xE4C2F6",
+    "Frame 6: xrGame!xrFactory_Destroy+0xCCE24A",
+    "Frame 7: xrEngineCore!CRenderDevice::on_idle+0x940 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:289",
+    "Frame 8: xrEngineCore!CRenderDevice::message_loop+0x161 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:428",
+    "Frame 9: xrEngineCore!CRenderDevice::Run+0x122 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:463",
+    "Frame 10: xrEngineCore!EngineLoopAndDestroy+0x69 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\x_ray.cpp:265",
+    "Frame 11: xrEngine!CApplication::Run+0x8E9 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrPlay\\Application.cpp:50",
+    "Frame 12: xrEngine!WinMain+0x48 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrPlay\\xrPlay.cpp:6",
+    "Frame 13: KERNEL32!BaseThreadInitThunk+0x17",
+    "Frame 14: ntdll!RtlUserThreadStart+0x2C"
+  ],
+  "reached_new_game": true,
+  "probe": [
+    "baseline actor=0 slot13=-1 slot14=-1 slot15=-1 active_slot=0 current=none native_active=false",
+    "spawn requested section=nv_bad id=39206 server_clsid=66 lua_class_view=cse_abstract",
+    "LIVE section=nv_bad id=39206 server_clsid=device_nvp client_clsid=device_nvp is_pnv=true placement=slot13 server_lua_class_view=cse_alife_dynamic_object",
+    "CHECK disabled gate blocks turn_on; native_status=false"
+  ],
+  "result": "PARTIAL equipped slot13 + disabled gate verified; actual native fatal missing IX-only nv_tunnel; source mask fix integrated wave5"
+}

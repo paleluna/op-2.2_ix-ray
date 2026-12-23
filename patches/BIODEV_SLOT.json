@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "file": "gamedata/scripts/op22_compat.script",
+      "before_sha256": "96cd05c32dccda49cf81ea0aaeca8c7d17ac8776f457e9e2dc06dd7c8f6d52b5",
+      "after_sha256": "dcd6d6cdeaff9066762f2f948e05515bcee9f6441ae7893f55b77e09ff72c5e5",
+      "replacements": 1
+    },
+    {
+      "file": "gamedata/scripts/biodetector.script",
+      "before_sha256": "237f8dd980a5b59cb7b0e00e3eaa4aa87736f2361a1a50f47cd60a1b4986823c",
+      "after_sha256": "f994495386d4d21e1706a64bd39fc2f9cc50f4ddb206a9bef0497772e59bd3d3",
+      "replacements": 2
+    },
+    {
+      "file": "gamedata/scripts/akill/test_caps.script",
+      "before_sha256": "d3f4deef4120fd7f6dd3378af56da03933b24dc071da2fcf06d21caafd977620",
+      "after_sha256": "a0e00e23fc5e8aa4f30c7b3b2c9e4096ff5664f171cf4cc1079e1dfca85d7342",
+      "replacements": 1
+    }
+  ],
+  "patch_sha256": "f345e17e78c75c28951ba6611cf04029cdd59808ff17234921e2cd4f0371e059",
+  "source_evidence": "OP original inventory_slots.BIODEV=14; system.ltx slot_persistent_15 comment biodev; bioradar and action_camera config slot=14. IX inventory_item.cpp loads slot+1. Runtime numeric slot 15; IX names this NVG_SLOT, so actual equip and UI still require validation. No RUCK sentinel or global alias."
+}

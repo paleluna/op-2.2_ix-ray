@@ -1,0 +1,56 @@
+{
+  "test": "gbox-ini-save",
+  "bin": "bin_ixray_alifeclient",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "termination_reason": "confirmed_fatal",
+  "elapsed_seconds": 127.4,
+  "exit_code": -1,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-14.13.45-local.log",
+  "log_sha256": "838C77F21781FF11A7D3E12D57F0367CB8C1BBE74A5E55B066B3B56D8CBA7845",
+  "dltx_errors": 0,
+  "callbacks": [
+    "OP22 missing callback: on_object_hit",
+    "OP22 missing callback: infoportion_disable",
+    "OP22 missing callback: on_before_actor_change_level",
+    "OP22 missing callback: on_after_fail_actor_change_level"
+  ],
+  "class_registration": [],
+  "fatal_fields": [
+    "[error]Expression    : fatal error",
+    "[error]Function      : CInifile::r_string",
+    "[error]Line          : 622",
+    "[error]Description   : <no expression>"
+  ],
+  "stack": [
+    "Frame 1: xrCore!CInifile::r_string+0x36E - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrCore\\Xr_ini.cpp:623",
+    "Frame 2: xrCore!CInifile::r_float+0x9 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrCore\\Xr_ini.cpp:692",
+    "Frame 3: xrGame!CPda::Load+0x2F - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\PDA.cpp:50",
+    "Frame 4: xrEngineCore!IGame_ObjectPool::create+0x76 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\IGame_ObjectPool.cpp:73",
+    "Frame 5: xrEngineCore!CObjectList::Create+0x20 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\xr_object_list.cpp:493",
+    "Frame 6: xrGame!CLevel::g_sv_Spawn+0x70 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Level_network_spawn.cpp:101",
+    "Frame 7: xrGame!CLevel::cl_Process_Spawn+0x17E - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Level_network_spawn.cpp:49",
+    "Frame 8: xrGame!CLevel::ProcessGameEvents+0x22E - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Level.cpp:514",
+    "Frame 9: xrGame!CLevel::OnFrame+0x3B5 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Level.cpp:681",
+    "Frame 10: xrEngineCore!CRegistrator<pureFrame>::Process<&pureFrame::`vcall'{0}'>+0x5E - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\pure.h:129",
+    "Frame 11: xrEngineCore!CRenderDevice::FrameMove+0x29F - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:633",
+    "Frame 12: xrEngineCore!CRenderDevice::on_idle+0x4AB - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:249",
+    "Frame 13: xrEngineCore!CRenderDevice::message_loop+0x161 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:428",
+    "Frame 14: xrEngineCore!CRenderDevice::Run+0x122 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:463",
+    "Frame 15: xrEngineCore!EngineLoopAndDestroy+0x69 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\x_ray.cpp:265",
+    "Frame 16: xrEngine!CApplication::Run+0x8E9 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrPlay\\Application.cpp:50",
+    "Frame 17: xrEngine!WinMain+0x48 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrPlay\\xrPlay.cpp:6",
+    "Frame 18: KERNEL32!BaseThreadInitThunk+0x17",
+    "Frame 19: ntdll!RtlUserThreadStart+0x2C"
+  ],
+  "reached_new_game": true,
+  "probe_restored_sha256": true,
+  "scope": "Actual control save created, 32724 objects successfully saved to unique op22_checkpoint31.scop, payload test object id 39206. New fatal nv_bad CPda::Load missing radius after successful save.",
+  "save_probe": [
+    "save object id=39206",
+    "save requested"
+  ]
+}

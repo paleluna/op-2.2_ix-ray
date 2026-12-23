@@ -1,0 +1,31 @@
+diff --git a/src/xrGame/alife_simulator_script.cpp b/src/xrGame/alife_simulator_script.cpp
+index 341e2ad2..84175df6 100644
+--- a/src/xrGame/alife_simulator_script.cpp
++++ b/src/xrGame/alife_simulator_script.cpp
+@@ -156,6 +156,18 @@ u32 get_level_id(CALifeSimulator *self_)
+ 	return						(self_->graph().level().level_id());
+ }
+ 
++// OP-2.2: query the real spawn graph; quiet suppresses diagnostic output only.
++bool CALifeSimulator__valid_spawn_id(CALifeSimulator* self_, ALife::_SPAWN_ID spawn_id, bool quiet)
++{
++    const bool valid = self_->spawns().spawns().vertex(spawn_id) != nullptr;
++    if (!valid && !quiet)
++    {
++        Msg("! ERROR Spawn id[%i] not found in spawns list!", spawn_id);
++        g_pScriptEngine->print_stack();
++    }
++    return valid;
++}
++
+ CSE_ALifeDynamicObject *CALifeSimulator__create	(CALifeSimulator *self_, ALife::_SPAWN_ID spawn_id)
+ {
+ 	const CALifeSpawnRegistry::SPAWN_GRAPH::CVertex* vertex = ai().alife().spawns().spawns().vertex(spawn_id);
+@@ -541,6 +553,7 @@ void CALifeSimulator::script_register			(lua_State *L)
+ 			.def("release",					&CALifeSimulator__release)
+ 			.def("release",					&CALifeSimulator__release2)												  
+ 			.def("spawn_id",				&CALifeSimulator__spawn_id)
++			.def("valid_spawn_id", &CALifeSimulator__valid_spawn_id)
+ 			.def("actor",					&get_actor)
+ 			.def("has_info",				&has_info)
+ 			.def("dont_has_info",			&dont_has_info)

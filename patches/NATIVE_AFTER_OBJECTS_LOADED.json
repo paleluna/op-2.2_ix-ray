@@ -1,0 +1,23 @@
+{
+  "patch_sha256": "3eb2e8f38d1ed947bb4aad092be5378a4f585d7cdd95bc70cd88a55bc7becda3",
+  "requires_first": "20-armor-manager-merged-ini.patch or equivalent Lua change; otherwise missing ini functions fire",
+  "files": [
+    {
+      "file": "src/xrGame/alife_storage_manager.h",
+      "before_sha256": "5ad3ae8e0a4e307711d3143a74172c82d5d9d81065dcb01c279ba8d770a73c7a",
+      "after_sha256": "074827e03a068ca3c349051f69fef71e2e749fcb989b0840b1bc35d1425ff8af"
+    },
+    {
+      "file": "src/xrGame/alife_storage_manager.cpp",
+      "before_sha256": "28e90d4d090df0c11c160da1214811dea0aeb57375b87aed1ae625a2e7d9f0e1",
+      "after_sha256": "448626f2efc08b7daac1c33840cc9d9887784b285abf3a11958e62e06e541962"
+    },
+    {
+      "file": "src/xrGame/alife_update_manager.cpp",
+      "before_sha256": "187da969b7f3c6341110e87550be567075dd32af7db3f2a0101e7b0f6eed6c47",
+      "after_sha256": "556f9cae076a2151e4dcd8bf5c6a823892090a4d17457b96b68f9096898cdcef"
+    }
+  ],
+  "scope": "normal fresh and save-load only; editor unchanged; configured missing/empty callback no-op; actual nonempty callback invoked once per path",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4"
+}

@@ -1,0 +1,32 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/level_script.cpp",
+  "before_sha256": "a6bf655c77b7466258708d57f8600a05ab67965738633756138ae616c11e65b3",
+  "after_sha256": "f1d69abc4829b1a392da58d2e60debecf2179376fe7e4f2ec01b9628bf30ac3b",
+  "patch_sha256": "27390cadf739262a3ce827ef07f4b4f08cfe35dfd9b0c1d60e81333f9cf8acd2",
+  "op_original": {
+    "registration": "18099b280",
+    "getter": "18099d940",
+    "split_time": "1809840d0",
+    "numeric_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "named_keys": [
+      "year",
+      "month",
+      "day",
+      "hour",
+      "min",
+      "sec",
+      "msec"
+    ],
+    "evidence": "Names confirmed directly from PE data strings, same component order as original split; fresh Lua table."
+  },
+  "ix_contract": "Reuse xrTime::get/split_time. Native calendar implementation and existing diffSec/save/load remain unchanged. No fake milliseconds."
+}

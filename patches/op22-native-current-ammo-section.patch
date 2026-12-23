@@ -1,0 +1,26 @@
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -722,6 +722,23 @@
+ 
+ 		//For Weapons
+ 		.def("weapon_get_ammo_section",		&CScriptGameObject::Weapon_GetAmmoSection)
++		.def("current_ammo_section", +[](const CScriptGameObject* self) -> const char*
++		{
++			const CWeapon* object = self ? self->object().cast_weapon() : nullptr;
++			if (!object)
++			{
++				ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "call [current_ammo_section] for non-CWeapon object!");
++				return nullptr;
++			}
++			const auto& sections = object->getAmmoTypes(false);
++			const auto index = object->GetAmmoType(false);
++			if (index >= sections.size())
++			{
++				ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "call [current_ammo_section] with invalid current section index!");
++				return nullptr;
++			}
++			return *sections[index];
++		})
+ 		.def("weapon_addon_attach",			&CScriptGameObject::Weapon_AddonAttach)
+ 		.def("weapon_addon_detach",			&CScriptGameObject::Weapon_AddonDetach)
+ 		.def("addons_attach",				&CScriptGameObject::AddonsAttacher)

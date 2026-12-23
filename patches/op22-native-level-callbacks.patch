@@ -1,0 +1,189 @@
+diff --git a/src/xrGame/game_object_space.h b/src/xrGame/game_object_space.h
+--- a/src/xrGame/game_object_space.h
++++ b/src/xrGame/game_object_space.h
+@@ -80,6 +80,10 @@
+ 		eOnBestEnemySelected,
+ 		eInfoPortionDisable,
+ 
++		// OP-2.2 transition callbacks; retain all existing IX-Ray enum values.
++		eOnBeforeActorChangeLevel,
++		eOnAfterFailActorChangeLevel,
++
+ 		eDummy = u32(-1),
+ 	};
+ };
+diff --git a/src/xrGame/GameObject.h b/src/xrGame/GameObject.h
+--- a/src/xrGame/GameObject.h
++++ b/src/xrGame/GameObject.h
+@@ -384,15 +384,19 @@
+ public:
+ 	
+ 	typedef CScriptCallbackEx<void> CScriptCallbackExVoid;
++	typedef CScriptCallbackEx<bool> CScriptCallbackExBool;
+ 
+ private:
+ 	using CALLBACK_MAP = xr_map<GameObject::ECallbackType, CScriptCallbackExVoid>;
+ 	using CALLBACK_MAP_IT = CALLBACK_MAP::iterator;
+ 
+ 	CALLBACK_MAP			*m_callbacks;
++	using CALLBACK_EX_MAP = xr_map<GameObject::ECallbackType, CScriptCallbackExBool>;
++	CALLBACK_EX_MAP* m_callbacks_ex;
+ 
+ public:
+ 	CScriptCallbackExVoid	&callback			(GameObject::ECallbackType type) const;
++	CScriptCallbackExBool& callback_ex(GameObject::ECallbackType type) const;
+ 	virtual	const char*			visual_name			(CSE_Abstract *server_entity);
+ 
+ 	virtual	void			On_B_NotCurrentEntity () {};
+diff --git a/src/xrGame/GameObject.cpp b/src/xrGame/GameObject.cpp
+--- a/src/xrGame/GameObject.cpp
++++ b/src/xrGame/GameObject.cpp
+@@ -59,6 +59,7 @@
+ 	m_server_flags.one			();
+ 
+ 	m_callbacks					= new CALLBACK_MAP();
++	m_callbacks_ex = new CALLBACK_EX_MAP();
+ 	m_anim_mov_ctrl				= 0;
+ 	m_ph_sound_player			= new CPHSoundPlayer(this);
+ }
+@@ -71,6 +72,7 @@
+ 	VERIFY						(!m_spawned);
+ 	xr_delete					(m_ai_location);
+ 	xr_delete					(m_callbacks);
++	xr_delete(m_callbacks_ex);
+ 	xr_delete					(m_ai_obstacle);
+ }
+ 
+@@ -96,6 +98,8 @@
+ 	// clear callbacks	
+ 	for (auto& [Type, Callback] : *m_callbacks)
+ 		Callback.clear();
++	for (auto& [Type, Callback] : *m_callbacks_ex)
++		Callback.clear();
+ }
+ 
+ void CGameObject::reload	(const char* section)
+@@ -152,6 +156,9 @@
+ //.	Parent									= 0;
+ 
+ 	CScriptBinder::net_Destroy				();
++	// The binder has now had a chance to unregister its callbacks.
++	for (auto& [Type, Callback] : *m_callbacks_ex)
++		Callback.clear();
+ 	m_script_clsid							= -1;
+ 
+ 	xr_delete								(m_lua_game_object);
+@@ -1056,6 +1063,11 @@
+ 	return ((*m_callbacks)[type]);
+ }
+ 
++CGameObject::CScriptCallbackExBool& CGameObject::callback_ex(GameObject::ECallbackType type) const
++{
++	return (*m_callbacks_ex)[type];
++}
++
+ const char* CGameObject::visual_name		(CSE_Abstract *server_entity)
+ {
+ 	const CSE_Visual			*visual	= smart_cast<const CSE_Visual*>(server_entity);
+diff --git a/src/xrGame/script_game_object.h b/src/xrGame/script_game_object.h
+--- a/src/xrGame/script_game_object.h
++++ b/src/xrGame/script_game_object.h
+@@ -450,6 +450,9 @@
+ 			void				SetCallback			(GameObject::ECallbackType type, const luabind::functor<void> &functor);
+ 			void				SetCallback			(GameObject::ECallbackType type, const luabind::functor<void> &functor, const luabind::object &object);
+ 			void				SetCallback			(GameObject::ECallbackType type);
++	void SetCallbackEx(GameObject::ECallbackType type, const luabind::functor<bool>& functor);
++	void SetCallbackEx(GameObject::ECallbackType type, const luabind::functor<bool>& functor, const luabind::object& object);
++	void SetCallbackEx(GameObject::ECallbackType type);
+ 
+ 			void				set_patrol_extrapolate_callback(const luabind::functor<bool> &functor);
+ 			void				set_patrol_extrapolate_callback(const luabind::functor<bool> &functor, const luabind::object &object);
+diff --git a/src/xrGame/script_game_object_use.cpp b/src/xrGame/script_game_object_use.cpp
+--- a/src/xrGame/script_game_object_use.cpp
++++ b/src/xrGame/script_game_object_use.cpp
+@@ -239,6 +239,21 @@
+ 	object().callback(type).clear();
+ }
+ 
++void CScriptGameObject::SetCallbackEx(GameObject::ECallbackType type, const luabind::functor<bool>& functor)
++{
++	object().callback_ex(type).set(functor);
++}
++
++void CScriptGameObject::SetCallbackEx(GameObject::ECallbackType type, const luabind::functor<bool>& functor, const luabind::object& object)
++{
++	this->object().callback_ex(type).set(functor, object);
++}
++
++void CScriptGameObject::SetCallbackEx(GameObject::ECallbackType type)
++{
++	object().callback_ex(type).clear();
++}
++
+ void CScriptGameObject::set_fastcall(const luabind::functor<bool> &functor, const luabind::object &object)
+ {
+ 	CPHScriptGameObjectCondition* c = new CPHScriptGameObjectCondition(object,functor,m_game_object);
+diff --git a/src/xrGame/script_game_object_script2.cpp b/src/xrGame/script_game_object_script2.cpp
+--- a/src/xrGame/script_game_object_script2.cpp
++++ b/src/xrGame/script_game_object_script2.cpp
+@@ -137,6 +137,9 @@
+ 		.def("set_callback",				(void (CScriptGameObject::*)(GameObject::ECallbackType, const luabind::functor<void> &))(&CScriptGameObject::SetCallback))
+ 		.def("set_callback",				(void (CScriptGameObject::*)(GameObject::ECallbackType, const luabind::functor<void> &, const luabind::object &))(&CScriptGameObject::SetCallback))
+ 		.def("set_callback",				(void (CScriptGameObject::*)(GameObject::ECallbackType))(&CScriptGameObject::SetCallback))
++		.def("set_callback_ex", (void (CScriptGameObject::*)(GameObject::ECallbackType, const luabind::functor<bool>&))(&CScriptGameObject::SetCallbackEx))
++		.def("set_callback_ex", (void (CScriptGameObject::*)(GameObject::ECallbackType, const luabind::functor<bool>&, const luabind::object&))(&CScriptGameObject::SetCallbackEx))
++		.def("set_callback_ex", (void (CScriptGameObject::*)(GameObject::ECallbackType))(&CScriptGameObject::SetCallbackEx))
+ 
+ 		.def("set_patrol_extrapolate_callback",	(void (CScriptGameObject::*)())(&CScriptGameObject::set_patrol_extrapolate_callback))
+ 		.def("set_patrol_extrapolate_callback",	(void (CScriptGameObject::*)(const luabind::functor<bool> &))(&CScriptGameObject::set_patrol_extrapolate_callback))
+diff --git a/src/xrGame/script_game_object_script.cpp b/src/xrGame/script_game_object_script.cpp
+--- a/src/xrGame/script_game_object_script.cpp
++++ b/src/xrGame/script_game_object_script.cpp
+@@ -157,6 +157,8 @@
+ 				value("mouse_move",                 int(GameObject::eMouseMove)),
+                 value("mouse_wheel",                int(GameObject::eMouseWheel)),
+                 value("on_enemy_selected",          int(GameObject::eOnBestEnemySelected)),
++				value("on_before_actor_change_level", int(GameObject::eOnBeforeActorChangeLevel)),
++				value("on_after_fail_actor_change_level", int(GameObject::eOnAfterFailActorChangeLevel)),
+ 	
+ 
+ 				value("map_location_added",			int(GameObject::eMapLocationAdded))
+diff --git a/src/xrGame/ui/UIGameCustom.cpp b/src/xrGame/ui/UIGameCustom.cpp
+--- a/src/xrGame/ui/UIGameCustom.cpp
++++ b/src/xrGame/ui/UIGameCustom.cpp
+@@ -29,6 +29,7 @@
+ #include "ActorHelmet.h"
+ #include "UIUpgradeWnd.h"
+ #include "../inventory_upgrade_manager.h"
++#include "../../xrScripts/script_callback_ex.h"
+ 
+ EGameIDs ParseStringToGameType(const char* str);
+ 
+@@ -974,6 +975,27 @@
+ 	const shared_str& message_str,
+ 	bool b_allow_change_level)
+ {
++	// OP-2.2 xrGame.dll FUN_180b66490: ask the actor before showing the
++	// dialog. A rejected request triggers a separate notification immediately.
++	// Unregistered callbacks intentionally preserve ordinary IX-Ray behaviour.
++	if (IsGameTypeSingle())
++	{
++		if (CActor* actor = Actor())
++		{
++			auto& before = actor->callback_ex(GameObject::eOnBeforeActorChangeLevel);
++			if (before && !before(game_vert_id, level_vert_id,
++				Fvector(pos), Fvector(ang), Fvector(pos2), Fvector(ang2)))
++			{
++				// Use fresh vector copies so mutations in the first Lua handler
++				// cannot leak into this notification or into the dialog data.
++				if (CActor* failed_actor = Actor())
++					failed_actor->callback(GameObject::eOnAfterFailActorChangeLevel)(game_vert_id,
++						level_vert_id, Fvector(pos), Fvector(ang), Fvector(pos2), Fvector(ang2));
++				return;
++			}
++		}
++	}
++
+ 	if (TopInputReceiver() != UIChangeLevelWnd)
+ 	{
+ 		if (GetActiveInventoryWindow())

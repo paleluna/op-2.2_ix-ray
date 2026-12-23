@@ -1,0 +1,15 @@
+{
+  "depends_on": "op22-native-valid-spawn-id.patch",
+  "op_original": {
+    "export": "180644e90",
+    "implementation": "180647ec0",
+    "callback": "1800dc3e0 luabind pcall 1 argument, 0 returns",
+    "contract": "Visits server object registry in map key order, invoking callback once on object; invalid functor logs message."
+  },
+  "ix_contract": "Use real object registry and void callback. After callback reacquire next key via upper_bound to handle synchronous erase; no stale iterator or pointer. No early stop or artificial objects.",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/alife_simulator_script.cpp",
+  "before_sha256": "e7632ab1c5689758261bd9f51e063a803aac167b38376d937b18c658f6dc8e2c",
+  "after_sha256": "f0c6313822d6003675f5b052d00fc76ee7e308d5b24ec8c0e3f3c6301b9964ca",
+  "patch_sha256": "c859ea1c525203ec1a2571f7924521fe850f9c32297eed972ab5f10460fd9f0d"
+}

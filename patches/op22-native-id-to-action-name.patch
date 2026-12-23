@@ -1,0 +1,36 @@
+--- a/src/xrGame/key_binding_registrator_script.cpp
++++ b/src/xrGame/key_binding_registrator_script.cpp
+@@ -6,6 +6,15 @@
+ #include "../xrEngine/GamepadService.h"
+ 
+ using namespace luabind;
++
++// OP-2.2 Lua lookup returns the matching action name, or nil silently.
++// The incoming action ID is the current IX-Ray ID from the keyboard callback.
++static const char* op22_lua_id_to_action_name(int id)
++{
++	for (const _action* action = actions; action->action_name; ++action)
++		if (static_cast<int>(action->id) == id) return action->action_name;
++	return nullptr;
++}
+ 
+ int dik_to_bind(int dik, int ag)
+ {
+@@ -77,6 +86,7 @@
+ 	module(L)
+ 	[
+         def("dik_to_keyname",   &dik_to_keyname),
++		def("id_to_action_name", &op22_lua_id_to_action_name),
+ 		def("bind_to_dik",      &get_action_dik),
+ 		def("key_state",        &key_state),
+ 		def("dik_to_bind",		&dik_to_bind),
+@@ -221,7 +231,8 @@
+ 				value("kINV_SORT_CYCLE",	        int(kINV_SORT_CYCLE)),
+ 				value("kINV_UNLOAD_RUCK",	        int(kINV_UNLOAD_RUCK)),
+ 
+-				value("kDETECTOR",				    int(kDETECTOR))
++				value("kDETECTOR",				    int(kDETECTOR)),
++				value("kNOTBINDED", int(kNOTBINDED))
+ 			],
+ 		class_<enum_exporter<_action_group> >("action_groups")
+ 			.enum_("actions")

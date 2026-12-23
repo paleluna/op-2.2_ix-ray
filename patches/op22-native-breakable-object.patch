@@ -1,0 +1,23 @@
+diff --git a/src/xrGame/PhysicsShellHolder_script.cpp b/src/xrGame/PhysicsShellHolder_script.cpp
+index 816f704b..9b2deef3 100644
+--- a/src/xrGame/PhysicsShellHolder_script.cpp
++++ b/src/xrGame/PhysicsShellHolder_script.cpp
+@@ -2,6 +2,7 @@
+ 
+ #include "pch_script.h"
+ #include "PhysicsShellHolder.h"
++#include "BreakableObject.h"
+ 
+ using namespace luabind;
+ 
+@@ -11,6 +12,9 @@ void CPhysicsShellHolder::script_register(lua_State *L)
+ 	module(L)
+ 		[
+ 			class_<CPhysicsShellHolder, CGameObject>("CPhysicsShellHolder")
++			.def(constructor<>()),
++
++			class_<CBreakableObject, CGameObject>("CBreakableObject")
+ 			.def(constructor<>())
+ 		];
+ }
+\ No newline at end of file

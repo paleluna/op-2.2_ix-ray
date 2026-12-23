@@ -1,0 +1,40 @@
+diff --git a/src/xrServerEntities/xrServer_Objects_script.cpp b/src/xrServerEntities/xrServer_Objects_script.cpp
+--- a/src/xrServerEntities/xrServer_Objects_script.cpp
++++ b/src/xrServerEntities/xrServer_Objects_script.cpp
+@@ -12,6 +12,7 @@
+ #include "PHNetState.h"
+ #include "xrServer_script_macroses.h"
+ #include "../xrScripts/exports/script_ini_file.h"
++#include <cstring>
+ 
+ using namespace luabind;
+ 
+@@ -23,6 +24,20 @@
+ CScriptIniFile *get_spawn_ini(CSE_Abstract *abstract)
+ {
+ 	return static_cast<CScriptIniFile*>(&abstract->spawn_ini());
++}
++
++// OP-2.2: replace serialized spawn custom data, invalidate the cached INI.
++// A rejected string must leave both the old data and old cache untouched.
++static void op22_set_ini_lua_string(CSE_Abstract* abstract, const char* text)
++{
++    if (!text || std::strlen(text) > 4096)
++    {
++        Msg("! ERROR set_ini_lua_string() maximum length exceed - 4096 bytes");
++        return;
++    }
++    const shared_str replacement = text;
++    xr_delete(abstract->m_ini_file);
++    abstract->m_ini_string = replacement;
+ }
+ 
+ namespace xrServerObjectsScript
+@@ -117,6 +132,7 @@
+ 			.def			("name",			&xrServerObjectsScript::get_name)
+ 			.def			("clsid",			&BaseType::script_clsid)
+ 			.def			("spawn_ini",		&get_spawn_ini)
++			.def			("set_ini_lua_string", &op22_set_ini_lua_string)
+ 			.def			("STATE_Read",		&BaseType::STATE_Read, &WrapType::STATE_Read_static)
+ 			.def			("STATE_Write",		&BaseType::STATE_Write, &WrapType::STATE_Write_static)
+ 			.def			("UPDATE_Read",		&BaseType::UPDATE_Read, &WrapType::UPDATE_Read_static)

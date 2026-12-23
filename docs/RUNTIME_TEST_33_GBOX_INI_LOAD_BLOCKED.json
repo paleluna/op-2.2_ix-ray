@@ -1,0 +1,57 @@
+{
+  "test": "gbox-ini-load",
+  "bin": "bin_ixray_alifeclient",
+  "command": "-silent_error_mode -start server(op22_checkpoint31/single/alife/load) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "termination_reason": "confirmed_fatal",
+  "elapsed_seconds": 93.3,
+  "exit_code": -1,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-14.16.42-local.log",
+  "log_sha256": "F21A426FDD2DF5594C07F62A762B5B10EE5ED21EA347BB54D5A0E713D06BBCFA",
+  "dltx_errors": 0,
+  "callbacks": [
+    "OP22 missing callback: infoportion_disable",
+    "OP22 missing callback: on_object_hit",
+    "OP22 missing callback: on_before_actor_change_level",
+    "OP22 missing callback: on_after_fail_actor_change_level"
+  ],
+  "class_registration": [
+    "[LUA] Error: [string \"key_handlers\"]:88: table index is nil"
+  ],
+  "fatal_fields": [
+    "[error]Expression    : !ErrorCode",
+    "[error]Function      : CScriptStorage::print_output",
+    "[error]Line          : 584",
+    "[error]Description   : see call_stack for details!"
+  ],
+  "stack": [
+    "Frame 1: xrScripts!CScriptStorage::print_output+0xDB - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrScripts\\script_storage.cpp:588",
+    "Frame 2: xrScripts!CScriptStorage::do_file+0xFC - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrScripts\\script_storage.cpp:448",
+    "Frame 3: xrScripts!CScriptEngine::process_file_if_exists+0x180 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrScripts\\script_engine.cpp:369",
+    "Frame 4: xrScripts!auto_load+0xAF - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrScripts\\script_engine.cpp:168",
+    "Frame 5: lua51+0x2C80",
+    "Frame 6: lua51!lua_pcall+0xAA",
+    "Frame 7: luabind!luabind::detail::pcall+0x65 - C:\\2. Git\\op-2.2_ix-ray\\.local\\build\\Engine-x64-Windows\\_deps\\luabind-src\\luabind\\src\\pcall.cpp:40",
+    "Frame 8: xrGame!luabind::detail::proxy_functor_void_caller<luabind::object const *,int const *>::~proxy_functor_void_caller<luabind::object const *,int const *>+0x72 - C:\\2. Git\\op-2.2_ix-ray\\.local\\build\\Engine-x64-Windows\\_deps\\luabind-src\\luabind\\include\\luabind\\functor.hpp:380",
+    "Frame 9: xrGame!CScriptCallbackEx<void>::operator()<int &>+0xAF - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrScripts\\script_callback_ex.h:215",
+    "Frame 10: xrGame!CLevel::IR_OnKeyboardRelease+0x10B - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Level_input.cpp:636",
+    "Frame 11: xrEngineCore!CInput::MouseUpdate+0x5D - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\Xr_input.cpp:449",
+    "Frame 12: xrEngineCore!CInput::OnFrame+0xC9 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\Xr_input.cpp:614",
+    "Frame 13: xrEngineCore!CRegistrator<pureFrame>::Process<&pureFrame::`vcall'{0}'>+0x5E - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\pure.h:129",
+    "Frame 14: xrEngineCore!CRenderDevice::FrameMove+0x29F - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:633",
+    "Frame 15: xrEngineCore!CRenderDevice::on_idle+0x4AB - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:249",
+    "Frame 16: xrEngineCore!CRenderDevice::message_loop+0x161 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:428",
+    "Frame 17: xrEngineCore!CRenderDevice::Run+0x122 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:463",
+    "Frame 18: xrEngineCore!EngineLoopAndDestroy+0x69 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\x_ray.cpp:265",
+    "Frame 19: xrEngine!CApplication::Run+0x8E9 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrPlay\\Application.cpp:50",
+    "Frame 20: xrEngine!WinMain+0x48 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrPlay\\xrPlay.cpp:6",
+    "Frame 21: KERNEL32!BaseThreadInitThunk+0x17",
+    "Frame 22: ntdll!RtlUserThreadStart+0x2C"
+  ],
+  "reached_new_game": false,
+  "probe_restored_sha256": true,
+  "scope": "Actual save read: 32724 objects loaded, same SHA256 414016D8EB26B50FA33F4FEDA1BBAEA511DE740A85CDF25A571593E387B536DE. After synchronization key_handlers table index nil at load; two DIK Alt aliases absent. GBOX/INI readback probe not reached."
+}

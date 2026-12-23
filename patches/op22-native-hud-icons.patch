@@ -1,0 +1,45 @@
+--- a/src/xrGame/ui/UIMainIngameWnd.h
++++ b/src/xrGame/ui/UIMainIngameWnd.h
+@@ -35,6 +35,7 @@
+ 	virtual void Init();
+ 	virtual void Draw();
+ 	virtual void Update();
++	CUIScrollView* GetIconsView() const { return m_UIIcons; }
+ 
+ 	virtual CUIWindow* ui_cast_window() { return this; }
+ 
+@@ -151,7 +152,7 @@
+ 	CUIStatic* 			UISleepinessIcon = nullptr;
+ 	CUIStatic* 			UIIntoxicationIcon = nullptr;
+ 
+-	CUIScrollView* m_UIIcons;
++	CUIScrollView* m_UIIcons = nullptr;
+ 	CUIWindow* m_pMPChatWnd;
+ 	CUIWindow* m_pMPLogWnd;
+ 	bool				useLegacyIndicators;
+--- a/src/xrGame/ui/UIActorMenu_script.cpp
++++ b/src/xrGame/ui/UIActorMenu_script.cpp
+@@ -28,6 +28,7 @@
+ #include "UIInventoryUpgradeWnd.h"
+ #include "../../xrUI/Widgets/UI3tButton.h"
+ #include "UIMainIngameWnd.h"
++#include "../../xrUI/Widgets/UIScrollView.h"
+ #include "UIZoneMap.h"
+ #include "UICompassBar.h"
+ #include "UIMotionIcon.h"
+@@ -388,6 +389,7 @@
+ {
+ 	module(L)
+ 	[
++		def("get_mainwnd", &GetMainGameMenu),
+ 		class_< enum_exporter<EMenuMode> >("EMenuMode")
+ 			.enum_("EMenuMode")
+ 			[
+@@ -452,6 +454,7 @@
+ 
+ 				class_< CUIMainIngameWnd, CUIWindow>("CUIMainIngameWnd")
+ 				.def(constructor<>())
++				.def("GetIconsView", &CUIMainIngameWnd::GetIconsView)
+ 				.def_readonly("UIStaticDiskIO", &CUIMainIngameWnd::UIStaticDiskIO)
+ 				.def_readonly("UIStaticQuickHelp", &CUIMainIngameWnd::UIStaticQuickHelp)
+ 				.def_readonly("UIMotionIcon", &CUIMainIngameWnd::UIMotionIcon)

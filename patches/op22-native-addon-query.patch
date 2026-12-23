@@ -1,0 +1,15 @@
+diff --git a/src/xrGame/script_game_object_script3.cpp b/src/xrGame/script_game_object_script3.cpp
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -317,8 +317,11 @@
+ 		.def("restore_weapon",				&CScriptGameObject::RestoreWeapon)
+ 		
+ 		.def("weapon_is_grenadelauncher",	&CScriptGameObject::Weapon_IsGrenadeLauncherAttached)
++		.def("has_grenadelauncher",	&CScriptGameObject::Weapon_IsGrenadeLauncherAttached)
+ 		.def("weapon_is_scope",				&CScriptGameObject::Weapon_IsScopeAttached)
++		.def("has_scope",				&CScriptGameObject::Weapon_IsScopeAttached)
+ 		.def("weapon_is_silencer",			&CScriptGameObject::Weapon_IsSilencerAttached)
++		.def("has_silencer",			&CScriptGameObject::Weapon_IsSilencerAttached)
+ 
+ 		.def("weapon_grenadelauncher_status",	&CScriptGameObject::Weapon_GrenadeLauncher_Status)
+ 		.def("weapon_scope_status",				&CScriptGameObject::Weapon_Scope_Status)

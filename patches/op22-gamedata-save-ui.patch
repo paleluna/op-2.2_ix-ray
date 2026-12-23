@@ -1,0 +1,145 @@
+--- a/gamedata/scripts/ui/ui_load_dialog.script
++++ b/gamedata/scripts/ui/ui_load_dialog.script
+@@ -5,6 +5,7 @@
+ -- Author:      Serhiy Vynnychenko (narrator@gsc-game.kiev.ua)
+ -- Version:     0.5
+ local f = getFS()
++local save_ext = save_extension()
+ 
+ class "load_item" (CUIListItemEx)
+ 
+@@ -49,7 +50,7 @@
+ end
+ 
+ function load_dialog:FillList()
+-	local flist = f:file_list_open_ex("$game_saves$",bit_or(FS.FS_ListFiles,FS.FS_RootOnly),"*.sav")
++	local flist = f:file_list_open_ex("$game_saves$",bit_or(FS.FS_ListFiles,FS.FS_RootOnly),"*" .. save_ext)
+ 	local f_cnt = flist:Size()
+ 	
+ 	flist:Sort(FS.FS_sort_by_modif_down)
+@@ -57,7 +58,7 @@
+ 	
+ 	for	it=0, f_cnt-1 	do
+ 		local file		=	flist:GetAt(it)	
+-		local file_name = string.sub(file:NameFull(), 1, -5)
++		local file_name = string.sub(file:NameFull(), 1, -#save_ext-1)
+ 		local date_time = "[" .. file:ModifDigitOnly() .. "]"
+ 		self.saved_games_size = self.saved_games_size+file:Size()
+ 		--menu_item =  .. 
+@@ -136,7 +137,7 @@
+ 
+ function delete_save_game(filename)
+ 
+-	local save_file		= filename .. ".sav"
++	local save_file		= filename .. save_ext
+ 	local dds_file		= filename .. ".dds"
+ 	
+ 	f:file_delete("$game_saves$",save_file)
+@@ -156,21 +157,35 @@
+ end
+ 
+ function file_data(fname)
+-	local flist = f:file_list_open_ex("$game_saves$",bit_or(FS.FS_ListFiles,FS.FS_RootOnly) , fname .. ".sav")
++	db.dev_mode = nil
++	local flist = f:file_list_open_ex("$game_saves$",bit_or(FS.FS_ListFiles,FS.FS_RootOnly) , fname .. save_ext)
+ 	local f_cnt = flist:Size()
+ 
+ 	if f_cnt > 0 then
+ 		local file		=	flist:GetAt(0)
++		if not valid_saved_game(fname) then
++			return translate("ui_load_metadata_invalid")
++		end
+ 		local sg = CSavedGameWrapper(fname)
+ 		
+ 		local time_table=sg:game_time():get_table()
+ 		local date_time = string.format("%02d.%02d.%04d %02d:%02d", time_table["day"], time_table["month"], time_table["year"], time_table["hour"], time_table["min"])
+ 		local health = string.format("\\n"..translate("ui_load_health")..": %d%%", sg:actor_health()*100)
+-		db.dev_mode=sg:dev_mode()
++		-- Older staged IX-Ray builds may not export dev_mode yet.
++		-- Absent capability is unknown, not a confirmed non-developer save.
++		if type(sg.dev_mode)=="function" then
++			db.dev_mode=sg:dev_mode()
++		end
++		local mode_text = ""
++		if db.dev_mode == true then
++			mode_text = "\\n".."%c[red]"..translate("ui_save_dev_mode").."%c[default]"
++		elseif db.dev_mode == nil then
++			mode_text = "\\n"..translate("ui_save_dev_mode_unknown")
++		end
+ 		return translate("ui_load_terr")..": " .. translate(sg:level_name()) 
+ 			.."\\n"..translate("ui_load_game_time")..": " .. date_time .. health 
+ 			.."\\n"..translate("ui_load_save_time")..": " .. string.gsub(file:ModifDigitOnly(), ":", ".", 2) 
+-			..(db.dev_mode and "\\n".."%c[red]"..translate("ui_save_dev_mode").."%c[default]" or "")
++			..mode_text
+ 	else
+ 		return "no file data"
+ 	end	
+@@ -202,7 +217,7 @@
+ 	self.file_caption:SetText	(cap_text)
+ 	self.file_data:SetText		(file_data(item_text))
+ 	
+-	if file_exist(item_text .. ".sav") ~= true then
++	if file_exist(item_text .. save_ext) ~= true then
+ 		list_box:RemoveItem(itm_index)
+ 		return
+ 	end
+--- a/gamedata/scripts/ui/ui_save_dialog.script
++++ b/gamedata/scripts/ui/ui_save_dialog.script
+@@ -5,6 +5,7 @@
+ -- Copyright:   2004 GSC Game World
+ -- Version:     0.8
+ local f = getFS()
++local save_ext = save_extension()
+ 
+ class "save_item" (CUIListItemEx)
+ 
+@@ -47,7 +48,7 @@
+ end
+ 
+ function save_dialog:FillList()
+-	local flist = f:file_list_open_ex("$game_saves$",FS.FS_ListFiles,"*.sav")
++	local flist = f:file_list_open_ex("$game_saves$",FS.FS_ListFiles,"*" .. save_ext)
+ 	local f_cnt = flist:Size()
+ 	
+ 	flist:Sort(FS.FS_sort_by_modif_down)
+@@ -55,7 +56,7 @@
+ 	
+ 	for	it=0, f_cnt-1 	do
+ 		local file		=	flist:GetAt(it)			
+-		local file_name = string.sub(file:NameFull(), 1, -5)
++		local file_name = string.sub(file:NameFull(), 1, -#save_ext-1)
+ 		local date_time = "[" .. file:ModifDigitOnly() .. "]"
+ 		self.saved_games_size = self.saved_games_size+file:Size()
+ 		--menu_item =  .. 
+@@ -197,7 +198,7 @@
+ 	
+ 	-- check for match name
+ 	local flist = f:file_list_open("$game_saves$",FS.FS_ListFiles)
+-	local file_struct = f:exist("$game_saves$", self.new_save .. ".sav" )
++	local file_struct = f:exist("$game_saves$", self.new_save .. save_ext )
+ 
+ 	if file_struct ~= nil then
+ 		self.mbox_mode = 1
+--- a/gamedata/configs/text/ui.xml
++++ b/gamedata/configs/text/ui.xml
+@@ -5487,6 +5487,20 @@
+ 		<fra>Marques des ennemis sur la mini-carte</fra>
+ 		<pln>Znaczniki wrogów na minimapie</pln>
+ 	</string>
++	<string id="ui_save_dev_mode_unknown">
++		<rus>Режим разработчика: нет данных.</rus>
++		<eng>Developer mode: unknown.</eng>
++		<ukr>Режим розробника: немає даних.</ukr>
++		<fra>Mode développeur : inconnu.</fra>
++		<pln>Tryb deweloperski: brak danych.</pln>
++	</string>
++	<string id="ui_load_metadata_invalid">
++		<rus>Данные сохранения недоступны: несовместимый или повреждённый файл.</rus>
++		<eng>Save metadata unavailable: incompatible or damaged file.</eng>
++		<ukr>Дані збереження недоступні: несумісний або пошкоджений файл.</ukr>
++		<fra>Métadonnées indisponibles : fichier incompatible ou endommagé.</fra>
++		<pln>Dane zapisu niedostępne: niezgodny lub uszkodzony plik.</pln>
++	</string>
+ 	<string id="ui_save_dev_mode">
+ 		<rus>Сейв сделан в режиме разработчика!</rus>
+ 		<eng>Save made in developer mode!</eng>

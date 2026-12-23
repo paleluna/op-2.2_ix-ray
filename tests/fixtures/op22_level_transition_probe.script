@@ -1,0 +1,109 @@
+-- TEMPORARY dev-only probe. Do not copy into production gamedata.
+-- Call install(self, allow, mutate, plain) AFTER actor_binder registers its
+-- usual callbacks. Restore the original binder callbacks before normal play.
+local state
+
+local function emit(message)
+    if type(log) == "function" then log(message) else print(message) end
+end
+
+local function signature(...)
+    assert(select("#", ...) == 6, "transition callback arity must be 6")
+    local gv, lv, p, a, cp, ca = ...
+    assert(type(gv) == "number" and type(lv) == "number", "invalid vertex IDs")
+    local function vec(v)
+        return string.format("%.9g,%.9g,%.9g", v.x, v.y, v.z)
+    end
+    return string.format("%u/%u/%s/%s/%s/%s", gv, lv, vec(p), vec(a), vec(cp), vec(ca))
+end
+
+local function before(s, ...)
+    assert(s == state, "incorrect bound callback object")
+    s.before_count = s.before_count + 1
+    s.last_signature = signature(...)
+    emit(string.format("OP22_LEVEL_PROBE BEFORE n=%d allow=%s args=%s", s.before_count, tostring(s.allow), s.last_signature))
+    if s.mutate then
+        local gv, lv, p, a, cp, ca = ...
+        -- Fail notification and the dialog must still receive ORIGINAL vectors.
+        p.x = p.x + 123.0
+        a.x = a.x + 123.0
+        cp.x = cp.x + 123.0
+        ca.x = ca.x + 123.0
+    end
+    return s.allow
+end
+
+local function failed(s, ...)
+    assert(s == state, "incorrect bound failure object")
+    s.fail_count = s.fail_count + 1
+    local sig = signature(...)
+    emit(string.format("OP22_LEVEL_PROBE FAIL n=%d args=%s", s.fail_count, sig))
+    assert(not s.allow, "failure callback after allowed request")
+    assert(sig == s.last_signature, "failure callback arguments differ from before")
+end
+
+function install(binder, allow, mutate, plain)
+    assert(not state, "restore existing probe before reinstalling")
+    assert(binder and binder.object, "pass the actual actor_binder instance")
+    assert(callback.on_before_actor_change_level and callback.on_after_fail_actor_change_level)
+    assert(type(allow) == "boolean")
+    state = {binder=binder, allow=allow, mutate=mutate,
+             before_count=0, fail_count=0}
+    local obj = binder.object
+    if plain then
+        obj:set_callback_ex(callback.on_before_actor_change_level, function(...) return before(state, ...) end)
+        obj:set_callback(callback.on_after_fail_actor_change_level, function(...) return failed(state, ...) end)
+    else
+        -- Test the bound-self overload explicitly.
+        obj:set_callback_ex(callback.on_before_actor_change_level, before, state)
+        obj:set_callback(callback.on_after_fail_actor_change_level, failed, state)
+    end
+    emit("OP22_LEVEL_PROBE INSTALLED")
+end
+
+function set_allowed(allow)
+    assert(state and type(allow) == "boolean")
+    state.allow = allow
+end
+
+function clear_before(use_nil)
+    -- Leave the fail callback installed: it must NOT fire when before is absent.
+    assert(state)
+    if use_nil then
+        state.binder.object:set_callback_ex(callback.on_before_actor_change_level, nil)
+    else
+        state.binder.object:set_callback_ex(callback.on_before_actor_change_level)
+    end
+    emit("OP22_LEVEL_PROBE BEFORE_CLEARED")
+end
+
+function counts()
+    assert(state)
+    return state.before_count, state.fail_count
+end
+
+function visibility_ids(obj)
+    local ids = obj:enemys_see_actor()
+    assert(type(ids) == "table")
+    local seen = {}
+    local n = 0
+    for k,id in pairs(ids) do
+        assert(type(k) == "number" and k == math.floor(k) and k >= 1 and k <= #ids)
+        assert(type(id) == "number" and id == math.floor(id) and id >= 0 and id <= 65535)
+        assert(not seen[id], "duplicate visibility ID")
+        seen[id] = true
+        n = n + 1
+    end
+    assert(n == #ids)
+    emit("OP22_LEVEL_PROBE VISIBILITY count=" .. tostring(n) .. " ids=" .. table.concat(ids, ","))
+    return ids
+end
+
+function restore()
+    assert(state)
+    local b = state.binder
+    b.object:set_callback_ex(callback.on_before_actor_change_level, b.on_before_actor_change_level, b)
+    b.object:set_callback(callback.on_after_fail_actor_change_level, b.on_after_fail_actor_change_level, b)
+    state = nil
+    emit("OP22_LEVEL_PROBE RESTORED")
+end

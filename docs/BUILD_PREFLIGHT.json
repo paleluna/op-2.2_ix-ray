@@ -4,26 +4,38 @@
   "source_build_files": {
     "CMakeLists.txt": true,
     "CMakePresets.json": true,
-    "cmake/msvc.cmake": false,
-    "cmake/packages/nuget/nuget.cmake": false,
+    "cmake/msvc.cmake": true,
+    "cmake/packages/nuget/nuget.cmake": true,
     "src/CMakeLists.txt": true,
     ".vsconfig": true
   },
-  "source_inside_repo_local": false,
-  "source_complete_for_configure": false,
+  "source_inside_repo_local": true,
+  "source_complete_for_configure": true,
   "tools": {
-    "cmake": false,
+    "cmake": true,
     "ninja": false,
     "cl": false,
     "msbuild": false,
     "cdb": false,
     "windbg": false,
     "git": true,
-    "cmake_version": null,
-    "vswhere": false,
-    "vs_msvc_x64": false,
-    "vs_cmake": false,
-    "windows_sdk_cdb": false
+    "cmake_version": "cmake version 4.5.2",
+    "vswhere": true,
+    "vs_msvc_x64": true,
+    "vs_cmake": true,
+    "vs_cmake_version": "cmake version 3.31.6-msvc6",
+    "installed_msvc_x64": [
+      "14.29.30133",
+      "14.44.35207"
+    ],
+    "vs_remote_debug_monitor": true,
+    "vs_ide_debugger": false,
+    "windows_sdk_cdb": false,
+    "windows_sdk_versions": [
+      "10.0.19041.0",
+      "10.0.22621.0",
+      "10.0.26100.0"
+    ]
   },
   "current_symbols": [],
   "current_binaries": [
@@ -54,17 +66,13 @@
     }
   ],
   "blocking_issues": [
-    "source checkout is sparse/incomplete for configure",
-    "source tree outside repo; do not run build until copied/checked out under .local",
-    "Visual Studio 2022/MSVC x64 toolchain not detected",
-    "CMake not detected; required >=3.26",
-    "Debugger not detected",
-    "No matching PDB files beside current IX-Ray binaries; need symbolized build"
+    "Standalone debugger client not detected (VS remote monitor is not a debugger client)",
+    "No PDB files beside current IX-Ray binaries; verify original CI symbols or use matching newly built binary/PDB pairs"
   ],
   "latest_log": {
     "status": "observed_log",
-    "file": "ixray-2026.12.22-16.16.51-local.log",
-    "sha256": "864f1bc7d39778bb8bdcdb5906b72578a46abc76c1dcb9a8175914231fb02ada",
+    "file": "ixray-2026.12.23-10.36.53-local.log",
+    "sha256": "b9c2e46051871aea4616e3ab5c5c08b076e64dbd1f8d5dc0f3b0c79542bea251",
     "build_markers": [
       "'xrCore' build 10179, Dec 21 2026"
     ],
@@ -106,32 +114,12 @@
       "Frame 24: KERNEL32!BaseThreadInitThunk+0x17",
       "Frame 25: ntdll!RtlUserThreadStart+0x2C"
     ],
-    "missing_dltx_sections": {
-      "outfit_base": 1,
-      "mutant_krovosos_jaw": 1,
-      "af_base": 1,
-      "mutant_flesh_eye": 1,
-      "military_commander_outfit": 1,
-      "mutant_boar_leg": 1,
-      "mutant_zombie_hand": 1,
-      "mutant_dog_tail": 1,
-      "mutant_psevdodog_tail": 1,
-      "ammo_base": 1,
-      "mutant_burer_hand": 1,
-      "mutant_snork_leg": 1,
-      "outfit_exo_m1": 1,
-      "wpn_addon_scope_susat": 1,
-      "military_stalker_outfit": 1
-    },
+    "missing_dltx_sections": {},
     "missing_callbacks": [
       "infoportion_disable",
-      "on_keyboard_press",
-      "on_keyboard_release",
       "on_object_hit"
     ],
     "last_scripts": [
-      "xr_hit.script",
-      "xr_meet.script",
       "xr_heli_hunter.script",
       "xr_combat_ignore.script",
       "horrortime_scheme.script",
@@ -148,11 +136,13 @@
       "news_main.script",
       "news_data.script",
       "bind_physic_object.script",
+      "xr_box.script",
+      "bind_restrictor.script",
       "level_weathers.script",
       "xr_detector.script"
     ],
     "interpretation": "CScriptStorage::print_output is the reporting site, not a confirmed source of the C++ exception. Nearest-export offsets are not function identities. Last script loaded is not necessarily the failing script."
   },
   "build_plan": "CMake >=3.26, VS 17 2022 x64, Engine-x64-Windows preset, RelWithDebInfo first, Debug for additional assertions; only configure a complete pinned source inside .local. Do not mix PDBs from different builds.",
-  "actions": "No installation, no compile, no game launch, no writes outside repo."
+  "actions": "This preflight only reads source and dev game; writes report under repo .local."
 }

@@ -1,0 +1,115 @@
+--- a/gamedata/scripts/op22_compat.script
++++ b/gamedata/scripts/op22_compat.script
+@@ -214,6 +214,27 @@
+     return item:id()==wanted:id()
+ end
+ 
++-- OP22 HUD icons use the real CUIMainIngameWnd scroll view, owned by the HUD.
++-- Script-created widgets retain their own ownership; never auto-delete on removal.
++local function hud_icon_view()
++    local wnd = get_mainwnd()
++    return wnd and wnd:GetIconsView()
++end
++function show_hud_icon(widget)
++    local view = hud_icon_view()
++    if not view then return false end
++    if not view:HasWindow(widget) then
++        view:AddWindow(widget, false)
++    end
++    return view:HasWindow(widget)
++end
++function hide_hud_icon(widget)
++    local view = hud_icon_view()
++    if not view then return false end
++    if view:HasWindow(widget) then view:RemoveWindow(widget) end
++    return not view:HasWindow(widget)
++end
++
+ function bind_inventory_events(binder)
+     assert(_G.Inventory,"OP22 inventory not initialized")
+     binder.object:set_callback(callback.on_item_take,binder.on_item_take,binder)
+--- a/gamedata/scripts/affects/booster.script
++++ b/gamedata/scripts/affects/booster.script
+@@ -196,15 +196,10 @@
+ end
+ 
+ function cbooster:show()
+-	local icons_view=get_mainwnd():GetIconsView()	
+-	if not icons_view:IsChildWindow(self.ui) then
+-		icons_view:AddWindow(self.ui)
+-	end
+-	self.ui_drawed=true
++	self.ui_drawed=op22_compat.show_hud_icon(self.ui)
+ end
+ 
+ function cbooster:hide()
+-	local icons_view=get_mainwnd():GetIconsView()			
+-	icons_view:RemoveWindow(self.ui) --winsor: remove always safely
++	op22_compat.hide_hud_icon(self.ui) --winsor: remove always safely
+ 	self.ui_drawed=false
+ end
+--- a/gamedata/scripts/affects/sickness.script
++++ b/gamedata/scripts/affects/sickness.script
+@@ -94,12 +94,9 @@
+ 		ui_mw:SetAutoDelete(false)
+ 		ui_mw:SetWindowName("ui_bio_infection")
+ 	end
+-	local icons_view=get_mainwnd():GetIconsView()
+-	if not icons_view:IsChildWindow(ui_mw) then
+-		icons_view:AddWindow(ui_mw)
+-	end
++	op22_compat.show_hud_icon(ui_mw)
+ 	if stage==0 then
+-		icons_view:RemoveWindow(ui_mw)
++		op22_compat.hide_hud_icon(ui_mw)
+ 	else
+ 		ui_mw:InitTexture(stage_icons[stage])
+ 	end
+--- a/gamedata/scripts/affects/sleepless.script
++++ b/gamedata/scripts/affects/sleepless.script
+@@ -54,8 +54,7 @@
+ 	end
+ 	if start_sl<=200 then
+ 		set_value("sleepless",game.minutes()-120)
+-		local icons_view=get_mainwnd():GetIconsView()			
+-		icons_view:RemoveWindow(self.ui_mw)
++		op22_compat.hide_hud_icon(self.ui_mw)
+ 		return
+ 	end
+ 	local timeout,pp_factor
+@@ -91,8 +90,7 @@
+ 			level.add_cam_effector("camera_effects\\radar_stop.anm", 3001, false, "dream.lsleep")
+ 		end
+ 	else
+-		local icons_view=get_mainwnd():GetIconsView()			
+-		icons_view:RemoveWindow(self.ui_mw)
++		op22_compat.hide_hud_icon(self.ui_mw)
+ 	end
+ 	set_value("sleepless_count",count_sl+1)
+ 	if timeout and not _G.Dream:is_sleep_active() then
+@@ -102,13 +100,9 @@
+ 			snd:play(db.actor, 0, sound_object.s2d)
+ 		end
+ 		if sleepless_static_color==-1 then
+-			local icons_view=get_mainwnd():GetIconsView()			
+-			icons_view:RemoveWindow(self.ui_mw)
++			op22_compat.hide_hud_icon(self.ui_mw)
+ 		else
+-			local icons_view=get_mainwnd():GetIconsView()
+-			if not icons_view:IsChildWindow(self.ui_mw) then
+-				icons_view:AddWindow(self.ui_mw)
+-			end
++			op22_compat.show_hud_icon(self.ui_mw)
+ 			self.ui_mw:SetTextureColor(sleepless_static_color)
+ 		end
+ 		level.add_pp_effector("yantar_underground_psi.ppe", 99999, true)
+@@ -138,8 +132,7 @@
+ 		end
+ 
+ 		--disable_info("actor_cant_move")
+-		local icons_view=get_mainwnd():GetIconsView()			
+-		icons_view:RemoveWindow(self.ui_mw)
++		op22_compat.hide_hud_icon(self.ui_mw)
+ 		set_value("sleepless",current_sleepless)
+ 		set_value("sleepless_count",0)
+ end

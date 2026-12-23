@@ -1,0 +1,43 @@
+diff --git a/gamedata/scripts/inventory.script b/gamedata/scripts/inventory.script
+--- a/gamedata/scripts/inventory.script
++++ b/gamedata/scripts/inventory.script
+@@ -229,6 +229,8 @@
+ 
+ 	-- Пока не добьемся соблюдения иммунитетов
+ 	while self.bad_imm do
++		-- No remaining candidate can lower the reported total; preserve items and exit.
++		if #self.belt == 0 then return end
+ 		-- Сортировка по проблемному иммунитету по возрастанию
+ 		table.sort(self.belt, function (art1, art2)
+ 			return (art1[2][self.bad_imm] or 0) < (art2[2][self.bad_imm] or 0)
+@@ -247,12 +249,15 @@
+ 			translate("CInventory_total_check_immunities_0_3"), nil, "nano", 20000)
+ 
+ 			-- Пошлем арт в рюкзак и проверим результат
++			local moved_id = obj:id()
++			local moved_name = obj:name()
+ 			if not db.actor:inventory_move_item(obj, inventory_slots.RUCK, false) then
+-				-- Если по неведомой причине что-то пошло не так (ну, мало ли), принудительно снимем арт
+-				log("<inventory.script>: db.actor:inventory_move_item FAIL (obj_name = '%s'), force move to ruck", obj:name())
+-				self.section = obj:section()
+-				release(obj)
+-				got_item(self.section)
++				-- A failed move never authorizes release/recreation of this real item.
++				if db.actor:item_in_belt(moved_id) then
++					log("<inventory.script>: inventory_move_item FAIL; retained original belt item '%s' (id=%s)", moved_name, tostring(moved_id))
++					return -- no progress: do not loop or destroy the item
++				end
++				-- False can also mean the item was already moved away; recalculate below.
+ 			end
+ 
+ 			-- Если уже нет проблемы с этим иммунитетом, прерываем цикл удаления
+@@ -302,7 +307,8 @@
+ 			and self.section ~= "af_invul"
+ 			and self.section ~= "runner_tele" then
+ 				db.actor:inventory_move_item(obj, inventory_slots.RUCK, false)
+-				self.free_belt_slot = true
++				-- Verify actual capacity; a failed move is not a free slot.
++				self.free_belt_slot = self:count_items_on_belt() < config:r_u32("inventory", "max_belt")
+ 			end
+ 		end)
+ 	end

@@ -1,0 +1,14 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrServerEntities/xrServer_Objects_script.cpp",
+  "depends_on": "op22-native-add-shape.patch",
+  "before_sha256": "36792690e7cf8e5607cd406dc9a72abc6d083200cb97a7457f98ac8de782ef28",
+  "after_sha256": "44206897290f7f99b1a0da5afb94f67790dac98bff88485a3f3b007edcf28e9e",
+  "patch_sha256": "c9a76fb6bd4f2eafd827d99e38ff7ae9da497235b3caa891b8ee01fe8994cb03",
+  "original": {
+    "registration": "1809a5d20",
+    "implementation": "1809a2b60",
+    "contract": "NUL-terminated string length <=4096 bytes replaces actual shared_str; deletes existing cached CInifile first; >4096 logs, old data/cache untouched. Void."
+  },
+  "ix_contract": "CSE_Abstract public m_ini_string and m_ini_file; pre-dock replacement to prevent alias lifetime issue, xr_delete cache then shared_str assignment. Existing STATE_Write/Read serializes same data and invalidates cache, no layout change."
+}

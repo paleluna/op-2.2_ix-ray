@@ -1,0 +1,389 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "source_dirs": [
+    "src",
+    "cmake",
+    "util",
+    "docs",
+    ".github"
+  ],
+  "source_tree": "partial blob clone; full build-related working tree; game resources excluded",
+  "metadata_note": "Detached shallow checkout with 256 additional history commits and upstream tags. No reachable tag found; generated _VER/_BRANCH empty, _HASH=ebfe245. No claim of bit-identical CI binaries. Source commit pinned.",
+  "toolchain_smoke": {
+    "msvc": "19.44.35230.0",
+    "cmake": "3.31.6-msvc6",
+    "standalone_cmake": "4.5.2",
+    "cxx": "C++23 x64",
+    "result": "compiled and executable exited 0",
+    "sdk": "10.0.26100.0"
+  },
+  "configure": {
+    "status": "success",
+    "preset": "Engine-x64-Windows",
+    "configuration": "RelWithDebInfo",
+    "cmake_args": [
+      "--preset",
+      "Engine-x64-Windows",
+      "-B",
+      ".local/build/Engine-x64-Windows",
+      "-DCMAKE_TLS_VERIFY=ON"
+    ],
+    "duration_seconds": 670.8,
+    "solution": "IXRay.sln",
+    "log": ".local/reports/build/20261223-configure.log"
+  },
+  "nuget_packages": [
+    {
+      "id": "directxmath",
+      "version": "2024.2.15.1",
+      "restored": true,
+      "archive_sha256": "7ed65a0e9ba0a990d45d5ae2fed48c5de8a38ed058b492ea8a32c3d842e333ed"
+    },
+    {
+      "id": "directxmesh_desktop_2019",
+      "version": "2024.6.5.1",
+      "restored": true,
+      "archive_sha256": "aa636e209243ff2677689735f29706ad1bc4c56eb738e341e11ebc454128412a"
+    },
+    {
+      "id": "directxtex_desktop_2019",
+      "version": "2024.6.5.1",
+      "restored": true,
+      "archive_sha256": "7c8faa3772abf6c730267215c745ee7b757412f48de3e0562766e7d2562febd5"
+    },
+    {
+      "id": "Microsoft.DXSDK.D3DX",
+      "version": "9.29.952.8",
+      "restored": true,
+      "archive_sha256": "ead0906ae8a26c18a7525da7490127a2110f7c58f18293738283e30e97c6ea4b"
+    },
+    {
+      "id": "ImeSense.Packages.LibOgg",
+      "version": "1.3.5.4",
+      "restored": true,
+      "archive_sha256": "c6678a7160562fd974491a0a6ae29479ef2ba5ad3fa8ade3defa8faec064e1ae"
+    },
+    {
+      "id": "ImeSense.Packages.LibVorbis",
+      "version": "1.3.7.4",
+      "restored": true,
+      "archive_sha256": "c933817893ecfec311361d5be4f3044043724230321eb834702546601a2084c6"
+    },
+    {
+      "id": "ImeSense.Packages.Zlib",
+      "version": "1.2.13.1",
+      "restored": true,
+      "archive_sha256": "ef1797f6cd00714b0fee9b57fe81f06651973e2f87985378eed15643e1be4665"
+    },
+    {
+      "id": "ImeSense.Packages.LibTheora",
+      "version": "1.1.1.3",
+      "restored": true,
+      "archive_sha256": "ad623e7e96a6d5450b151e3151de4aebacdd3d7453684983bc19db09632d5868"
+    },
+    {
+      "id": "ImeSense.Packages.OpenALSoft",
+      "version": "1.23.1.1",
+      "restored": true,
+      "archive_sha256": "29e266ef27cc3ab8ee03683c5ea7f75878ffd92c9e40e48cdd421f37b60112e3"
+    },
+    {
+      "id": "ImeSense.Packages.GameNetworkingSockets.Vcpkg.Runtimes.win-x64",
+      "version": "1.4.1",
+      "restored": true,
+      "archive_sha256": "8967f78b10d54cee9167b1d12668ad50ab746df8c56ae3dabe108ee1db6ce01b"
+    },
+    {
+      "id": "ImeSense.Packages.OneTbb.Runtimes.win7-x64",
+      "version": "2021.11.0",
+      "restored": true,
+      "archive_sha256": "22bfbb854c94fc3df1003d1293bc0508e825a36607a41a9b0968e75bf37844ba"
+    },
+    {
+      "id": "ImeSense.Packages.SpeexDsp.Runtimes.win-x64",
+      "version": "2024.6.4.1-open",
+      "restored": true,
+      "archive_sha256": "6ce44dbccf8a3c99bf5a5a09bd8cb51f1bfdc102836ac8164398ab3e2fb5ba8a"
+    },
+    {
+      "id": "ImeSense.Packages.Opus.Runtimes.win-x64",
+      "version": "2024.5.22-open",
+      "restored": true,
+      "archive_sha256": "f8a114db4cf198ea7dc84c17a0e3f2c17917f30ca44f621609395a87f9ef90a3"
+    },
+    {
+      "id": "ImeSense.Packages.Nvtt.Runtimes.win-x64",
+      "version": "2024.6.1-open",
+      "restored": true,
+      "archive_sha256": "84a45d543f73ef05caf028bebd59989e87d87606b57a2c094a4f85b417ff4f33"
+    },
+    {
+      "id": "ImeSense.Packages.Lzo.Runtimes.win-x64",
+      "version": "2.10.0",
+      "restored": true,
+      "archive_sha256": "4b543b642cfb0c1d4577a7ccf06955d9de7560f69ff7f5530457ba12650c8e99"
+    },
+    {
+      "id": "ImeSense.Packages.Optick.Runtimes.win-x64",
+      "version": "1.4.0.1",
+      "restored": true,
+      "archive_sha256": "b2947607b300c086f3a2a5033112ffc431b964e871d4357320e2e7a18e97d2fa"
+    },
+    {
+      "id": "ImeSense.Packages.YamlCpp.Runtimes.win-x64",
+      "version": "0.8.0",
+      "restored": true,
+      "archive_sha256": "7964279590ea1e15ca15ad7aceac6867bc2e852dfedf58575e4442f25673acbb"
+    },
+    {
+      "id": "ImeSense.Packages.Embree.Runtimes.win-x64",
+      "version": "4.3.3",
+      "restored": true,
+      "archive_sha256": "86d1fa48c2dc7e4c352e6e1bbe78be4dc31d957cdcee324a011105eacf7006ce"
+    },
+    {
+      "id": "IXRay.LuaJIT.Binaries.win10.0.19041.0-x64",
+      "version": "1626960173.0.0-open",
+      "restored": true,
+      "archive_sha256": "7a3b414e3d89ee047f33ef3ce2b3a0d12b816b2e0cbf878cc74e9163df8b9134"
+    },
+    {
+      "id": "IXRay.FSR3-DX11",
+      "version": "3.1.2",
+      "restored": true,
+      "archive_sha256": "0714d949b3a09c030b8de0a62dd35bc8c758881907c2364e72a80c5b54fe3168"
+    },
+    {
+      "id": "IXRay.IntelXESS",
+      "version": "2.0.1.1",
+      "restored": true,
+      "archive_sha256": "a6ecc185015fec288b154a9633635776b73dadb85a30ca9bbea62b4f4622dfae"
+    },
+    {
+      "id": "IXRay.RedImage",
+      "version": "0.1.1",
+      "restored": true,
+      "archive_sha256": "4a07a2f2704a396f755c7b27d52d92baaeeb82c64982c6764a3a154c481d0e51"
+    },
+    {
+      "id": "IXRay.MySQLConnector",
+      "version": "8.0.33",
+      "restored": true,
+      "archive_sha256": "bddceed04685de6ee35dd29ce81e6de2735778d3f0cd371be92c5ae9939cc5e1"
+    },
+    {
+      "id": "IXRay.SteamAudio",
+      "version": "4.6.1",
+      "restored": true,
+      "archive_sha256": "360c12771c33ca1b8c9b78cc2705e9bcd848b43f68fab7006e5fc3725d7f7f18"
+    }
+  ],
+  "downloaded_archives": [
+    {
+      "path": "dep/Amd.Ags.Sdk.5.4.2.zip",
+      "bytes": 20609188,
+      "sha256": "bdbb172180fcad2be7562347670e92ea87032cc10a00d46678af60eb7e71b87a"
+    },
+    {
+      "path": "dep/discord_gamesdk_3.2.1.zip",
+      "bytes": 31452409,
+      "sha256": "6757bb4a1f5b42aa7b6707cbf2158420278760ac5d80d40ca708bb01d20ae6b4"
+    },
+    {
+      "path": "dep/DLSS-310.9.16/doc/RTX Developer Localization Strings.zip",
+      "bytes": 738854,
+      "sha256": "356e91f2936cdbcd98172ebc73db59fa58aec1b76aaec810c5cecacd15dd3530"
+    },
+    {
+      "path": "dep/DLSS-310.9.16.zip",
+      "bytes": 718535894,
+      "sha256": "418d6c685b062855f970d55d1e172eff834658a17b3483aaffddf44d5b0cb026"
+    },
+    {
+      "path": "dep/Microsoft.Windows.SDK.CPP-10.0.28000.2957.zip",
+      "bytes": 160633619,
+      "sha256": "f0a200dae58858f418b30dc9e2f52b4188f97eb7837bd4f73074652a01937ddd"
+    },
+    {
+      "path": "dep/soft_oal_1.23.1.zip",
+      "bytes": 612596,
+      "sha256": "75d26d45cbf28cf596ea8ed9e76447080789a8e38b88f516906eeeddb1ada7d6"
+    },
+    {
+      "path": "dep/steamworks_sdk_164/sdk/tools/ContentPrep.zip",
+      "bytes": 777858,
+      "sha256": "023df5509c3b57ab0884729da2dd20e18d7e64fcfa040a93d8310fb6a6ae4560"
+    },
+    {
+      "path": "dep/steamworks_sdk_164/sdk/tools/SteamPipeGUI.zip",
+      "bytes": 69389,
+      "sha256": "e02d5a7eb52296a98e83c0068410315489df3ff0bbea9f962165b61d42c424aa"
+    },
+    {
+      "path": "dep/steamworks_sdk_164.zip",
+      "bytes": 20800496,
+      "sha256": "55c525b61de0fc820099b84ebd2cbd3890b9378dd3d12909c0f33d74ea05243c"
+    },
+    {
+      "path": "_deps/freetype-subbuild/freetype-populate-prefix/src/freetype-VER-2-14-3.tar.gz",
+      "bytes": 2515533,
+      "sha256": "dc49de6b01a266eef4876a4dd34d9842c475d3e28ff2eff63bd2fb760ab56261"
+    },
+    {
+      "path": "_deps/luabind-subbuild/luabind-populate-prefix/src/master.tar.gz",
+      "bytes": 92600,
+      "sha256": "982ca5fd5e2eba963a72ef69e96f12e2eb1336779dd1129bbfe6554dba79279c"
+    },
+    {
+      "path": "_deps/sdl3-subbuild/sdl3-populate-prefix/src/release-3.2.22.tar.gz",
+      "bytes": 16126781,
+      "sha256": "911c2d5c3d22efc29af9a2cef6cdfacba30d965242c383d997c93078e6474b01"
+    }
+  ],
+  "header_only_files": [
+    {
+      "path": "_deps_header_only/AMD/AntiLag/ffx_antilag2_dx11.h",
+      "sha256": "1248c71ed73b38827e30a89f59a6698a147b7f8bc9c01dcfbc8095ea6e89ab30"
+    },
+    {
+      "path": "_deps_header_only/amd_adl/adl_defines.h",
+      "sha256": "d1c39f8523ecb224160c99ee3b043219bc8e2265c5993ec57548e382c22bd10b"
+    },
+    {
+      "path": "_deps_header_only/amd_adl/adl_sdk.h",
+      "sha256": "1d0141f0ff0d8ce11c40b1e37174827f6e0536620365b20d24b55f19adf97d63"
+    },
+    {
+      "path": "_deps_header_only/amd_adl/adl_structures.h",
+      "sha256": "58843d1fdd39f8003a7ab6dfa424a2a3f12d8ba01568b70a1976db528b9db336"
+    },
+    {
+      "path": "_deps_header_only/dirent/dirent.h",
+      "sha256": "de26601714921e855f45c3318ef01ae19a892db3d77d0c9b769a4f5c5f8478a7"
+    },
+    {
+      "path": "_deps_header_only/fast_dynamic_cast/fast_dynamic_cast.hpp",
+      "sha256": "c1c5d24ad25ec38abee7d315be2b218d21e564071d597af8c643095f791b58d9"
+    },
+    {
+      "path": "_deps_header_only/magic_enum/magic_enum.hpp",
+      "sha256": "57ab12ef27e84f3dce28011118f8804cdcdfcbf19a39609f04bb12ede0aa7db0"
+    },
+    {
+      "path": "_deps_header_only/magic_enum/magic_enum_all.hpp",
+      "sha256": "b088e13f38a255f28f76a025ab5bd562dc9891b98e21d0313e2ddc36d0646fc1"
+    },
+    {
+      "path": "_deps_header_only/magic_enum/magic_enum_containers.hpp",
+      "sha256": "ff607083c003d98c89499704be5e508d0241a279d50b890ad21c0d6c2518d164"
+    },
+    {
+      "path": "_deps_header_only/magic_enum/magic_enum_flags.hpp",
+      "sha256": "583d046bcd1b5ce5094810e62033c803f2ad60cea83c2e74050a34811748df9c"
+    },
+    {
+      "path": "_deps_header_only/magic_enum/magic_enum_format.hpp",
+      "sha256": "5d4f40e5f5af176d9d8c400aa0b4dbe973f224569a1f36bc87ad7b05cfbb769f"
+    },
+    {
+      "path": "_deps_header_only/magic_enum/magic_enum_fuse.hpp",
+      "sha256": "9de71041794a407b8f8de25e06d7017781b0901751fc9a4cb93443c6edc28af8"
+    },
+    {
+      "path": "_deps_header_only/magic_enum/magic_enum_iostream.hpp",
+      "sha256": "f1c1afefc68f368a5e5fe8099422f9e3bd6a0f74499043bd45ff906572705b3d"
+    },
+    {
+      "path": "_deps_header_only/magic_enum/magic_enum_switch.hpp",
+      "sha256": "d68b424b756c3b6a071993489989713bcd83f1f0f26029bd5e5e1c66db135aff"
+    },
+    {
+      "path": "_deps_header_only/magic_enum/magic_enum_utility.hpp",
+      "sha256": "5e3b7616460928e7544dd820d8a222c43098ebcce41f44e457748557de077f84"
+    },
+    {
+      "path": "_deps_header_only/nlohmann/json.hpp",
+      "sha256": "665fa14b8af3837966949e8eb0052d583e2ac105d3438baba9951785512cf921"
+    },
+    {
+      "path": "_deps_header_only/nvapi/nvapi.h",
+      "sha256": "58a6c1a89535828ffc8884c63174e70385b954d25d4963a7f0808658b611027b"
+    },
+    {
+      "path": "_deps_header_only/nvapi/nvapi_interface.h",
+      "sha256": "024631248e7823c1387846c5767f83905abea4f6c3659aa959d6be100b32fd57"
+    },
+    {
+      "path": "_deps_header_only/nvapi/nvapi_lite_common.h",
+      "sha256": "06ad8425f599025043fd8acb9ac35ab41b4f25dd314edd5ededed14f93884dde"
+    },
+    {
+      "path": "_deps_header_only/nvapi/nvapi_lite_d3dext.h",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "_deps_header_only/nvapi/nvapi_lite_salend.h",
+      "sha256": "42828260efe44506816b10b12de41ca7ce9ccc5a58059cd4c6c3b64780c2e5a6"
+    },
+    {
+      "path": "_deps_header_only/nvapi/nvapi_lite_salstart.h",
+      "sha256": "72d77238193a297b514897d3ebe10c675f12661535d46e8b83ab722c1bad6e57"
+    },
+    {
+      "path": "_deps_header_only/nvapi/nvapi_lite_sli.h",
+      "sha256": "2a9c75faecb32bc7a5237a4b83cc28a6a488c75493e44bf28688abf3fec01a34"
+    },
+    {
+      "path": "_deps_header_only/nvapi/nvapi_lite_stereo.h",
+      "sha256": "bd6fe69136cff36c73a9967a7cef37186791d9b7c3eb3ae7ac61b4efa628325b"
+    },
+    {
+      "path": "_deps_header_only/nvapi/nvapi_lite_surround.h",
+      "sha256": "197ad1e4762b2243904b0a13418747436ae70e4824099bf56be4804c4c29956f"
+    },
+    {
+      "path": "_deps_header_only/SDL_Ext/SDL_image.h",
+      "sha256": "5b547b8163dd7da05b4f7268fe5c8c37059f3dc9417c6d8b5e5a2b85822cdbd5"
+    },
+    {
+      "path": "_deps_header_only/sse2neon/sse2neon.hpp",
+      "sha256": "932e41317cc325846256695d2aa83812ff6b6d065c8994b73a461efaf1f10bc3"
+    },
+    {
+      "path": "_deps_header_only/stb/stb_image.h",
+      "sha256": "dfc2aadda6295f67f677587773f25e5bf8c8ad427ed0db7c518525c91e72e020"
+    }
+  ],
+  "dependency_repo_commits": [
+    {
+      "path": "_deps/lunasvg-src",
+      "commit": "7b6970f40e72826749d4b050d11c2a4c3406f10c"
+    }
+  ],
+  "build_status": "success; MSBuild exited 0 and five primary binary/PDB pairs verified",
+  "reproducibility_note": "Hashes record fetched dependencies, including mutable upstream refs; for repeat build reuse verified .local cache or explicitly pin them. Built PDBs must be used only with corresponding binaries.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "parallel_projects": 2,
+      "compiler_jobs": "upstream /MP, unconstrained",
+      "result": "failed / stopped to limit resource pressure",
+      "errors": [
+        "C3859: failed to allocate virtual memory for PCH",
+        "C1076: compiler internal heap limit"
+      ],
+      "partial_outputs_retained": true
+    },
+    {
+      "attempt": 2,
+      "parallel_projects": 1,
+      "compiler_jobs": 2,
+      "result": "success",
+      "method": "process-local _CL_=/MP2 appended to project flags; no system pagefile or C++ source changes"
+    }
+  ],
+  "memory_reference": "https://learn.microsoft.com/en-us/cpp/error-messages/compiler-errors-2/compiler-error-c3859?view=msvc-170",
+  "verified_build_report": "docs/LOCAL_BUILD_VERIFIED.json",
+  "staged_dev_report": "docs/LOCAL_BUILD_STAGE.json",
+  "debugger_install_reference": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/index"
+}

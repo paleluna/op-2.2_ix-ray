@@ -1,0 +1,19 @@
+--- a/gamedata/scripts/u3_utils.script
++++ b/gamedata/scripts/u3_utils.script
+@@ -45,14 +45,14 @@
+ 
+ -- Создание именного автосейва при переходе на другой уровень
+ function copy_autosave(old_lvl, new_lvl)
+-	local save_name = old_user_name().."_autosave.sav"
++	local save_name = old_user_name().."_autosave"..save_extension()
+ 	local fs = getFS()
+ 	if fs:exist("$game_saves$", save_name) then
+ 		local new_svname = translate("ui_autosave_day").." "..game.days()+1 ..". "..translate("ui_autosave").." "..translate(old_lvl).." - "..translate(new_lvl)
+ 		new_svname = new_svname:clear()
+ 		
+ 		local f1 = fs:update_path("$game_saves$", save_name)
+-		local f2 = fs:update_path("$game_saves$", new_svname..".sav")
++		local f2 = fs:update_path("$game_saves$", new_svname..save_extension())
+ 		fs:file_copy(f1, f2)
+ 		fs:file_delete(f1)
+ 	end

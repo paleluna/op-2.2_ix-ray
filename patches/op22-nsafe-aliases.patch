@@ -1,0 +1,37 @@
+--- a/gamedata/scripts/_g.script
++++ b/gamedata/scripts/_g.script
+@@ -40,6 +40,34 @@
+ old_storage_viewer=nil
+ Treasure = nil
+ Sleepless=nil
++-- OP22 nsafe names were mixed-case; IX-Ray lazy script map uses exact filenames.
++-- Preserve old references (including stored timer strings) without eager loading.
++do
++    local aliases = {
++        safe_ArtefactInformer = "safe_artefactinformer",
++        safe_ItemElector = "safe_itemelector",
++        safe_StealManager = "safe_stealmanager",
++        safe_StorageViewer = "safe_storageviewer",
++        safe_StealLogic = "safe_steallogic"
++    }
++    local mt = getmetatable(_G)
++    if type(mt) == "table" and not rawget(mt, "__op22_nsafe_aliases") then
++        local original_index = rawget(mt, "__index")
++        if type(original_index) == "function" then
++            rawset(mt, "__index", function(t, key)
++                local canonical = aliases[key]
++                if canonical ~= nil then
++                    local value = rawget(t, canonical)
++                    if value ~= nil then return value end
++                    return original_index(t, canonical)
++                end
++                return original_index(t, key)
++            end)
++            rawset(mt, "__op22_nsafe_aliases", true)
++        end
++    end
++end
++
+ prefetch("lua_ext")
+ 
+ -- Старт игры

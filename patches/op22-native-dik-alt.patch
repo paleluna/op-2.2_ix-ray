@@ -1,0 +1,16 @@
+diff --git a/src/xrGame/key_binding_registrator_script.cpp b/src/xrGame/key_binding_registrator_script.cpp
+--- a/src/xrGame/key_binding_registrator_script.cpp
++++ b/src/xrGame/key_binding_registrator_script.cpp
+@@ -480,10 +480,12 @@
+                 value("DIK_LCONTROL", int(SDL_SCANCODE_LCTRL)),
+                 value("DIK_LSHIFT", int(SDL_SCANCODE_LSHIFT)),
+                 value("DIK_LMENU", int(SDL_SCANCODE_LALT)),
++                value("DIK_LALT", int(SDL_SCANCODE_LALT)),
+                 value("DIK_LWIN", int(SDL_SCANCODE_LGUI)),
+                 value("DIK_RCONTROL", int(SDL_SCANCODE_RCTRL)),
+                 value("DIK_RSHIFT", int(SDL_SCANCODE_RSHIFT)),
+                 value("DIK_RMENU", int(SDL_SCANCODE_RALT)),
++                value("DIK_RALT", int(SDL_SCANCODE_RALT)),
+                 value("DIK_RWIN", int(SDL_SCANCODE_RGUI)),
+ 
+                 value("DIK_MODE", int(SDL_SCANCODE_MODE)),

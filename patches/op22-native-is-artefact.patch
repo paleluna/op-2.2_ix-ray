@@ -1,0 +1,23 @@
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -45,6 +45,12 @@
+ #include <cstring>
+ 
+ using namespace luabind;
++
++// OP-2.2 game_object:is_artefact is a native class predicate.
++static bool op22_is_artefact(const CScriptGameObject* object)
++{
++    return object && object->object().cast_artefact() != nullptr;
++}
+ 
+ // OP-2.2 corpse cleanup asks only whether the actual ruck vector is empty.
+ static bool op22_is_empty_ruck(const CScriptGameObject* item)
+@@ -626,6 +632,7 @@
+ 		.def("cast_HudItem", &CScriptGameObject::cast_HudItem)
+ 		.def("cast_FoodItem", &CScriptGameObject::cast_FoodItem)
+ 		.def("cast_Artefact", &CScriptGameObject::cast_Artefact)
++		.def("is_artefact", &op22_is_artefact)
+ 		.def("cast_Ammo", &CScriptGameObject::cast_Ammo)
+ 		.def("cast_Weapon", &CScriptGameObject::cast_Weapon)
+ 		//.def("cast_Missile", &CScriptGameObject::cast_Missile)

@@ -1,0 +1,15 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/alife_simulator_script.cpp",
+  "depends_on": "op22-native-assign-story-id.patch",
+  "before_sha256": "96bfff45e1853df0e868ef657fab95e8261f04578a02ca8e5b2e9031922d3521",
+  "after_sha256": "c12c5f2efa7e051655726ef6a8b438208fbcefa5281b9a3e87b352465b07c252",
+  "patch_sha256": "ba126b0b0680c79c3308b256752e3ef0b7c9db1185a4876043adaf7deffc4929",
+  "original": {
+    "registration": "180644e90",
+    "implementation": "180647d60",
+    "contract": "Fourth overload accepts game_object pointer; nil fatal; get object ID and lookup registry with no_assert true."
+  },
+  "ix_contract": "Use actual client object.ID and existing registry object(id,true), leave 3 existing overloads unchanged.",
+  "evidence": "Death inventory exact trace stops at release(server_object(rel_item)), _g passes client userdata to ALife object; IX has only ID/name/ID+bool."
+}

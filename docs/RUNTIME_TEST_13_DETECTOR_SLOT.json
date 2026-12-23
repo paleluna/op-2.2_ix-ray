@@ -1,0 +1,71 @@
+{
+  "test": "detector-slot-new-game",
+  "bin": "bin_ixray_storyassign",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "exit_code": -1,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-12.25.06-local.log",
+  "log_sha256": "183738B094549705F77897AB07B269AF423C9922F3356E23ACBF252029910A6D",
+  "dltx_errors": 0,
+  "callbacks": [
+    "OP22 missing callback: on_object_hit",
+    "OP22 missing callback: infoportion_disable",
+    "OP22 missing callback: on_before_actor_change_level",
+    "OP22 missing callback: on_after_fail_actor_change_level"
+  ],
+  "class_registration": [
+    "[LUA] Error: [string \"inventory\"]:269: attempt to call method 'get_immunities_from_belt' (a nil value)",
+    "[LUA] Error: [string \"inventory\"]:269: attempt to call method 'get_immunities_from_belt' (a nil value)"
+  ],
+  "fatal_fields": [
+    "[error]Expression    : !ErrorCode",
+    "[error]Function      : CScriptStorage::print_output",
+    "[error]Line          : 584",
+    "[error]Description   : see call_stack for details!",
+    "[error]Expression    : fatal error",
+    "[error]Function      : CScriptEngine::lua_error",
+    "[error]Line          : 75",
+    "[error]Description   : <no expression>"
+  ],
+  "stack": [
+    "Frame 1: xrScripts!CScriptEngine::lua_error+0xB1 - IXRAY_SOURCE/src/xrScripts/script_engine.cpp:72",
+    "Frame 2: xrGame!luabind::detail::proxy_member_void_caller<unsigned int const *>::~proxy_member_void_caller<unsigned int const *>+0x5F - C:/2. Git/op-2.2_ix-ray/.local/build/Engine-x64-Windows/_deps/luabind-src/luabind/include/luabind/detail/call_member.hpp:286",
+    "Frame 3: xrGame!CScriptBinderObjectWrapper::shedule_Update+0x8E - IXRAY_SOURCE/src/xrGame/script_binder_object_wrapper.cpp:152",
+    "Frame 4: xrGame!CScriptBinder::shedule_Update+0x7A - IXRAY_SOURCE/src/xrGame/script_binder.cpp:160",
+    "Frame 5: xrGame!CEntity::shedule_Update+0x2D - IXRAY_SOURCE/src/xrGame/Entity.cpp:344",
+    "Frame 6: xrGame!CEntityAlive::shedule_Update+0x17A - IXRAY_SOURCE/src/xrGame/entity_alive.cpp:255",
+    "Frame 7: xrGame!CActor::shedule_Update+0x119 - IXRAY_SOURCE/src/xrGame/Actor.cpp:2802",
+    "Frame 8: xrEngineCore!CSheduler::Update+0x1F0 - IXRAY_SOURCE/src/xrEngine/xrSheduler.cpp:367",
+    "Frame 9: xrEngineCore!XRay::Engine::GameThread+0x1C0 - IXRAY_SOURCE/src/xrEngine/EngineThreading.cpp:62",
+    "Frame 10: CONCRT140!Concurrency::details::_AsyncTaskCollection::_Destroy+0x807",
+    "Frame 11: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x262A",
+    "Frame 12: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x188A",
+    "Frame 13: CONCRT140!Concurrency::details::_TaskCollection::_Schedule+0xBD0",
+    "Frame 14: KERNEL32!BaseThreadInitThunk+0x17",
+    "Frame 15: ntdll!RtlUserThreadStart+0x2C",
+    "Frame 1: xrScripts!CScriptEngine::lua_error+0x11F - IXRAY_SOURCE/src/xrScripts/script_engine.cpp:76",
+    "Frame 2: xrGame!luabind::detail::proxy_member_void_caller<unsigned int const *>::~proxy_member_void_caller<unsigned int const *>+0x5F - C:/2. Git/op-2.2_ix-ray/.local/build/Engine-x64-Windows/_deps/luabind-src/luabind/include/luabind/detail/call_member.hpp:286",
+    "Frame 3: xrGame!CScriptBinderObjectWrapper::shedule_Update+0x8E - IXRAY_SOURCE/src/xrGame/script_binder_object_wrapper.cpp:152",
+    "Frame 4: xrGame!CScriptBinder::shedule_Update+0x7A - IXRAY_SOURCE/src/xrGame/script_binder.cpp:160",
+    "Frame 5: xrGame!CEntity::shedule_Update+0x2D - IXRAY_SOURCE/src/xrGame/Entity.cpp:344",
+    "Frame 6: xrGame!CEntityAlive::shedule_Update+0x17A - IXRAY_SOURCE/src/xrGame/entity_alive.cpp:255",
+    "Frame 7: xrGame!CActor::shedule_Update+0x119 - IXRAY_SOURCE/src/xrGame/Actor.cpp:2802",
+    "Frame 8: xrEngineCore!CSheduler::Update+0x1F0 - IXRAY_SOURCE/src/xrEngine/xrSheduler.cpp:367",
+    "Frame 9: xrEngineCore!XRay::Engine::GameThread+0x1C0 - IXRAY_SOURCE/src/xrEngine/EngineThreading.cpp:62",
+    "Frame 10: CONCRT140!Concurrency::details::_AsyncTaskCollection::_Destroy+0x807",
+    "Frame 11: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x262A",
+    "Frame 12: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x188A",
+    "Frame 13: CONCRT140!Concurrency::details::_TaskCollection::_Schedule+0xBD0",
+    "Frame 14: KERNEL32!BaseThreadInitThunk+0x17",
+    "Frame 15: ntdll!RtlUserThreadStart+0x2C"
+  ],
+  "reached_new_game": true,
+  "probe": [
+    "actor first_update completed",
+    "detector mapping 3 actual configs slot 8 -> IX 9; live slot=empty; positive/negative mock lookup passed"
+  ],
+  "assessment": "Actual three detector configs resolved OP slot 8 -> IX slot 9, live owner slot empty; positive and negative mock lookup passed. Previous inventory_slots index absent. First_update completed, next fatal inventory:269 get_immunities_from_belt during update200. Both temporary files restored; positive equipped detector not yet verified."
+}

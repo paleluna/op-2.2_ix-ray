@@ -1,0 +1,127 @@
+diff --git a/src/xrGame/game_object_space.h b/src/xrGame/game_object_space.h
+--- a/src/xrGame/game_object_space.h
++++ b/src/xrGame/game_object_space.h
+@@ -83,6 +83,7 @@
+ 		// OP-2.2 transition callbacks; retain all existing IX-Ray enum values.
+ 		eOnBeforeActorChangeLevel,
+ 		eOnAfterFailActorChangeLevel,
++		eOnObjectHit,
+ 
+ 		eDummy = u32(-1),
+ 	};
+diff --git a/src/xrGame/script_game_object_script.cpp b/src/xrGame/script_game_object_script.cpp
+--- a/src/xrGame/script_game_object_script.cpp
++++ b/src/xrGame/script_game_object_script.cpp
+@@ -110,6 +110,7 @@
+ 				value("article_info",				int(GameObject::eArticleInfo)),
+ 				value("use_object",					int(GameObject::eUseObject)),
+ 				value("hit",						int(GameObject::eHit)),
++				value("on_object_hit",				int(GameObject::eOnObjectHit)),
+ 				value("sound",						int(GameObject::eSound)),
+ 				value("action_removed",				int(GameObject::eActionTypeRemoved)),
+ 				value("action_movement",			int(GameObject::eActionTypeMovement)),
+diff --git a/src/xrGame/Hit.h b/src/xrGame/Hit.h
+--- a/src/xrGame/Hit.h
++++ b/src/xrGame/Hit.h
+@@ -38,6 +38,7 @@
+ 	float armor_piercing = 0.0f;
+ 	bool add_wound = false;
+ 	bool aim_bullet = false;
++	shared_str op22_ammo_section; // SP event metadata, immutable origin section
+ 	//---------------------------------------------------
+ 	//GE_HIT_STATISTIC
+ 	u32 BulletID = 0;
+diff --git a/src/xrGame/Hit.cpp b/src/xrGame/Hit.cpp
+--- a/src/xrGame/Hit.cpp
++++ b/src/xrGame/Hit.cpp
+@@ -55,6 +55,7 @@
+ 	SenderID = 0;
+ 	aim_bullet = false;
+ 	add_wound = false;
++	op22_ammo_section = nullptr;
+ }
+ 
+ bool SHit::is_valide() const
+@@ -89,8 +90,11 @@
+ 	Packet.r_vec3(p_in_bone_space);
+ 	Packet.r_float(impulse);
+ 
++	op22_ammo_section = nullptr;
+ 	if (IsGameTypeSingle())
+ 	{
++		// OP-2.2 SP wire order: section string immediately precedes aim flag.
++		Packet.r_stringZ(op22_ammo_section);
+ 		aim_bullet = Packet.r_u16() != 0;
+ 	}
+ 	else
+@@ -124,6 +128,8 @@
+ 
+ 	if (IsGameTypeSingle())
+ 	{
++		// Preserve OP-2.2 field order and the statistic SenderID tail. MP unchanged.
++		Packet.w_stringZ(op22_ammo_section.c_str() ? op22_ammo_section.c_str() : "");
+ 		Packet.w_u16(aim_bullet != 0);
+ 	}
+ 
+diff --git a/src/xrGame/Level_Bullet_Manager.h b/src/xrGame/Level_Bullet_Manager.h
+--- a/src/xrGame/Level_Bullet_Manager.h
++++ b/src/xrGame/Level_Bullet_Manager.h
+@@ -36,6 +36,7 @@
+ 	} flags;
+ 
+ 	u16 bullet_material_idx;
++	shared_str op22_ammo_section; // captured once when creating the event origin
+ 
+ 	Fvector bullet_pos; // текущая позиция
+ 	Fvector dir;
+diff --git a/src/xrGame/Level_Bullet_Manager.cpp b/src/xrGame/Level_Bullet_Manager.cpp
+--- a/src/xrGame/Level_Bullet_Manager.cpp
++++ b/src/xrGame/Level_Bullet_Manager.cpp
+@@ -52,6 +52,7 @@
+ 				   bool SendHit)
+ {
+ 	flags._storage = 0;
++	op22_ammo_section = cartridge.m_ammoSect;
+ 
+ 	bullet_pos = position;
+ 	tracer_pos[0] = position;
+diff --git a/src/xrGame/Level_bullet_manager_firetrace.cpp b/src/xrGame/Level_bullet_manager_firetrace.cpp
+--- a/src/xrGame/Level_bullet_manager_firetrace.cpp
++++ b/src/xrGame/Level_bullet_manager_firetrace.cpp
+@@ -343,6 +343,7 @@
+ 		Hit.whoID = E.bullet.parent_id;
+ 		Hit.weaponID = E.bullet.weapon_id;
+ 		Hit.BulletID = E.bullet.m_dwID;
++		Hit.op22_ammo_section = E.bullet.op22_ammo_section;
+ 
+ 		NET_Packet np;
+ 		Hit.Write_Packet(np);
+diff --git a/src/xrGame/GameObject.cpp b/src/xrGame/GameObject.cpp
+--- a/src/xrGame/GameObject.cpp
++++ b/src/xrGame/GameObject.cpp
+@@ -225,6 +225,25 @@
+ 			SetHitInfo(Hitter, Weapon, HDS.bone(), HDS.p_in_bone_space, HDS.dir);
+ 
+ 			Hit				(&HDS);
++
++			// OP-2.2 callback belongs to the victim and observes post-Hit values.
++			if (IsGameTypeSingle())
++			{
++				CGameObject* hitter = Hitter ? smart_cast<CGameObject*>(Hitter) : nullptr;
++				CGameObject* weapon = Weapon ? smart_cast<CGameObject*>(Weapon) : nullptr;
++				shared_str bone_name = "";
++				if (IKinematics* kinematics = Visual() ? Visual()->dcast_PKinematics() : nullptr)
++				{
++					if (HDS.boneID < kinematics->LL_BoneCount())
++						bone_name = kinematics->LL_GetData(HDS.boneID).name;
++				}
++				const char* ammo_section = HDS.op22_ammo_section.c_str();
++				callback(GameObject::eOnObjectHit)(
++					hitter ? hitter->lua_game_object() : nullptr,
++					weapon ? weapon->lua_game_object() : nullptr,
++					ammo_section ? ammo_section : "", HDS.boneID, bone_name.c_str(),
++					HDS.power, int(HDS.hit_type));
++			}
+ 			//---------------------------------------------------------------------------
+ 			if (!IsGameTypeSingle())
+ 			{

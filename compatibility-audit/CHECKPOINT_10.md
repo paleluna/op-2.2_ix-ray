@@ -1,0 +1,6 @@
+# Контрольная точка 10 — реальный обход A-Life и регистрация класса
+
+- Реальный `all_spawn_fix` прошёл обход 32 827 серверных объектов по строго возрастающему ID; вызвал release для 197 воронов; ни пропуска из-за инвалидированного итератора, ни вылета на этом месте. `iterate_alife_objects` подтверждён, [отчёт 10](../docs/RUNTIME_TEST_10_ITERATE.json). Пробы восстановлены по SHA256.
+- `CBreakableObject` зарегистрирован: две прежние ошибки `obj_breakable_s` исчезли. Физика разрушаемых предметов не проверена. Сборка `dev/bin_ixray_iterate` с соответствующими PDB.
+- Следующий P0 `crow_manager.script:15`: `level.iterate_level_objects` отсутствует, actor first_update дошёл сюда (`bind_actor:517`). OP `1807dbb20` (регистрация `1807dfa4c`) обходит client object registry в порядке ID, исключает null и не-CGameObject и передаёт `CScriptGameObject` в callback. В IX-Ray map заменён массивом `map_NETID[0xffff]`, уже есть `get_object_by_id`. [Нативный патч](../patches/op22-native-iterate-level-objects.patch) вызывает проверенный lookup по ID 0..65534, сохраняя порядок и исключая stale iterator. Runtime проверяется.
+- Критерий текущего этапа: первое обновление актёра должно завершиться, после этого несколько секунд/десятков обновлений без фатала. Устойчивый gameplay и save/load отдельно. Оригинальная игра неизменна, все Git операции пользователь выполняет через Fork.

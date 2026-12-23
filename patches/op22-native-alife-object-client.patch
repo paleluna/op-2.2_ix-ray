@@ -1,0 +1,34 @@
+diff --git a/src/xrGame/alife_simulator_script.cpp b/src/xrGame/alife_simulator_script.cpp
+--- a/src/xrGame/alife_simulator_script.cpp
++++ b/src/xrGame/alife_simulator_script.cpp
+@@ -20,6 +20,7 @@
+ #include "alife_registry_container.h"
+ #include "xrServer.h"
+ #include "Level.h"
++#include "script_game_object.h"
+ 
+ #include <luabind/iterator_policy.hpp>
+ #include <luabind/iterator_pair_policy.hpp>
+@@ -43,6 +44,14 @@
+ {
+ 	VERIFY			(self_);
+ 	return			(self_->objects().object(object_id,true));
++}
++
++// OP-2.2 fourth overload accepts a live game_object and resolves its server ID.
++static CSE_ALifeDynamicObject* op22_alife_object_from_client(const CALifeSimulator* self_, const CScriptGameObject* client)
++{
++    VERIFY(self_);
++    R_ASSERT2(client, "Input object is nil!");
++    return self_->objects().object(client->object().ID(), true);
+ }
+ 
+ const CALifeObjectRegistry::OBJECT_REGISTRY& alife_objects(const CALifeSimulator* self)
+@@ -579,6 +588,7 @@
+ 			.def("level_id",				&get_level_id)
+ 			.def("level_name",				&get_level_name)
+ 			.def("object", (CSE_ALifeDynamicObject * (*) (const CALifeSimulator*, ALife::_OBJECT_ID))(alife_object))
++			.def("object", &op22_alife_object_from_client)
+ 			.def("object", (CSE_ALifeDynamicObject * (*) (const CALifeSimulator*, const char*))(alife_object))
+ 			.def("object", (CSE_ALifeDynamicObject * (*) (const CALifeSimulator*, ALife::_OBJECT_ID, bool))(alife_object))
+ 			.def("story_object",			(CSE_ALifeDynamicObject *(*) (const CALifeSimulator *,ALife::_STORY_ID))(alife_story_object))

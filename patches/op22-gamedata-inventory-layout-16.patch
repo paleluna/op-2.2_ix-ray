@@ -1,0 +1,68 @@
+diff --git a/gamedata/configs/ui/inventory_new_16.xml b/gamedata/configs/ui/inventory_new_16.xml
+--- a/gamedata/configs/ui/inventory_new_16.xml
++++ b/gamedata/configs/ui/inventory_new_16.xml
+@@ -47,7 +47,9 @@
+ 
+ 
+   	<inventory_slot_wnd>
+-		<slot> <!-- Knife -->
++		<slot> <!-- Knife (OP22 slot 0) -->
++			<slot_dragdrop x="400" y="16" width="126" height="80"
++            cell_width="30" cell_height="38" rows_num="2" cols_num="3" condition_progress_bar="1"/>
+ 		</slot>
+ 		<slot> <!-- Pistol -->
+ 			<slot_dragdrop x="150" y="118" width="117" height="104"
+@@ -61,7 +63,9 @@
+ 		</slot>
+ 		<slot> <!-- Grenade -->
+ 		</slot>
+-		<slot> <!-- Binoc -->
++		<slot> <!-- Apparatus (OP22 slot 4) -->
++			<slot_dragdrop x="244" y="9" width="36" height="48"
++            cell_width="18" cell_height="24" rows_num="2" cols_num="2"/>
+ 		</slot>
+ 		<slot> <!-- Bolt -->
+ 		</slot>
+@@ -72,15 +76,27 @@
+ 		</slot>
+ 		<slot> <!-- PDA -->
+ 		</slot>
+-		<slot> <!-- Detector -->
++		<slot> <!-- Artefact detector (OP22 slot 8) -->
++			<slot_dragdrop x="123" y="9" width="36" height="48"
++            cell_width="18" cell_height="24" rows_num="2" cols_num="2"/>
+ 		</slot>
+ 		<slot> <!-- Torch -->
+ 		</slot>
+ 		<slot> <!-- Artfake -->
+ 		</slot>
+-		<slot> <!-- Helmet -->
+-		</slot>
+-		<slot> <!-- Backpack -->
++		<slot> <!-- Anomaly detector (OP22 slot 11) -->
++			<slot_dragdrop x="164" y="9" width="36" height="48"
++            cell_width="18" cell_height="24" rows_num="2" cols_num="2"/>
++		</slot>
++		<slot> <!-- PNV (OP22 slot 12) -->
++			<slot_dragdrop x="204" y="9" width="36" height="48"
++            cell_width="18" cell_height="24" rows_num="2" cols_num="2"/>
++		</slot>
++		<slot> <!-- OP22 slot 13 shotgun: pending layout review -->
++		</slot>
++		<slot> <!-- BIODEV (OP22 slot 14) -->
++			<slot_dragdrop x="285" y="9" width="36" height="48"
++            cell_width="18" cell_height="24" rows_num="2" cols_num="2"/>
+ 		</slot>
+ 	</inventory_slot_wnd>
+ 	
+@@ -88,8 +104,8 @@
+             cell_width="32" cell_height="42" rows_num="10" cols_num="7" 
+             unlimited="1" group_similar="1" condition_progress_bar="1"/>
+ 
+-    <dragdrop_belt x="600" y="136" width="225" height="60"
+-            cell_width="45" cell_height="60" rows_num="1" cols_num="5"/>
++    <dragdrop_belt x="600" y="136" width="225" height="100"
++            cell_width="30" cell_height="38" rows_num="2" cols_num="7"/>
+ 
+ 	<bottom_static x="125" y="736" width="784" height="32" stretch="1">
+ 		<texture>ui\ui_bottom_background</texture>

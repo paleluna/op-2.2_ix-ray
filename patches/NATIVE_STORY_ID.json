@@ -1,0 +1,21 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrServerEntities/xrServer_Objects_ALife_script.cpp",
+  "before_sha256": "3ab12d8af91aa7dd648d1877e2c47a6880212cb2e0e3517b68ffc50420f2fd35",
+  "after_sha256": "3f772b0ec3073c10a88c141295eb1a40d124fa4ec932ec9b271d763d63f59cba",
+  "patch_sha256": "e467f215b73092b5ca19df66a6715db6a13a68e4f5e0267ec3bebdba4a582578",
+  "op_original": {
+    "registration": "1809b4efc",
+    "getter": "1809afaf0",
+    "lua_thunk_chain": [
+      "1803d6510",
+      "1803e05b4",
+      "1803e66a4",
+      "1803e81cc",
+      "1803ed9c8"
+    ],
+    "result": "signed int converted to double by lua_pushnumber; invalid 0xffffffff -> -1"
+  },
+  "ix_contract": "Server cse_alife_object::story_id returns signed s32 view of actual m_story_id; existing client game_object::story_id and registry mutations unchanged.",
+  "scope": "one original IX-Ray registration translation unit; no header, class layout, or game script changes"
+}

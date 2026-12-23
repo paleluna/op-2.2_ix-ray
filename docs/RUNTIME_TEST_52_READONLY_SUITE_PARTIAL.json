@@ -1,0 +1,25 @@
+{
+  "test": "wave6-readonly-suite",
+  "bin": "bin_ixray_wave6",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "termination_reason": "timeout",
+  "elapsed_seconds": 163.8,
+  "exit_code": 0,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-15.35.50-paleluna.log",
+  "log_sha256": "90D6651ECCF35C61C8FD48F73210847B7792ACE045F1A550586F0C871967DC56",
+  "dltx_errors": 0,
+  "callbacks": [],
+  "class_registration": [],
+  "fatal_fields": [],
+  "stack": [],
+  "reached_new_game": true,
+  "probe": [
+    "FIRST_ACTOR_UPDATE",
+    "NET_PACKET BEGIN update=100"
+  ],
+  "result": "Clean game exit0, diagnostic partial: packet BEGIN but no completion; later agent found concrete luabind pure_out arity bug, exact fix staged. No claim more APIs passed."
+}

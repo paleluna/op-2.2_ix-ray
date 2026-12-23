@@ -1,0 +1,26 @@
+-- Transient packet-only test for exact OP 2.2 explicit-vector contract + IX zeroarg extension.
+-- No actor access, object IDs, spawn, quest info, or save changes.
+local function equal(v,x,y,z)
+    return math.abs(v.x-x)<0.00001 and math.abs(v.y-y)<0.00001 and math.abs(v.z-z)<0.00001
+end
+function run()
+    local p=net_packet(); p:w_begin(0)
+    p:w_vec3(vector():set(1.25,-2.5,31.75))
+    p:w_vec3(vector():set(-7.0,0.125,2.0))
+    p:w_u8(90)
+    assert(p:w_tell()==27,"unexpected packet size (2 header + 2*12 + 1 sentinel)")
+    p:r_seek(2); local before=p:r_tell()
+    local placeholder=vector():set(999,998,997)
+    local result=p:r_vec3(placeholder)
+    assert(equal(result,1.25,-2.5,31.75),"OP explicit argument must return decoded vector")
+    assert(p:r_tell()-before==12,"OP argument read cursor must advance exactly 12 bytes")
+    -- Original wrapper allocates separate local vector; placeholder is not output.
+    assert(equal(placeholder,999,998,997),"OP placeholder must not be mutated")
+    result.x=777
+    assert(equal(placeholder,999,998,997),"returned value must not alias placeholder")
+    before=p:r_tell(); local ix=p:r_vec3()
+    assert(equal(ix,-7.0,0.125,2.0),"IX no-argument overload must remain functional")
+    assert(p:r_tell()-before==12,"IX read cursor must advance exactly 12 bytes")
+    assert(p:r_u8()==90 and p:r_eof() and p:r_tell()==27,"sentinel/eof mismatch: extra or short read")
+    return "OP22_NETPACKET_VEC3_PASS exact_explicit_return placeholder_unchanged read12 zeroarg_read12 sentinel eof"
+end

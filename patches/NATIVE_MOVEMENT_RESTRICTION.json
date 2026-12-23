@@ -1,0 +1,44 @@
+{
+  "depends_on": "op22-native-belt-immunities.patch",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "files": [
+    {
+      "file": "src/xrGame/ActorCondition.h",
+      "before_sha256": "062279cd69c4af72cf07750678056c586d5be49b14da5e6d2cdc8deb688b72f6",
+      "after_sha256": "8006e3f7bad1bdb055f776192f707f267a4a91a0bbc7f9463aacfc3845959408"
+    },
+    {
+      "file": "src/xrGame/ActorCondition.cpp",
+      "before_sha256": "afbd73193fbc09ebd21a81d5c115fe12e1326142d31c4fcaf6dbf36f4567e37e",
+      "after_sha256": "76d0268f13775279292edd1ea4a98fb32ac19b5f60c0da0f4774b22f15b4a413"
+    },
+    {
+      "file": "src/xrGame/Actor_Movement.cpp",
+      "before_sha256": "96277be16dc648f2222956faa010173595fbede065c32ee5cdbbe16cfb2811dd",
+      "after_sha256": "07983876ff39479a2cc8490eba7620a853689b9abb9f30991f8421bbe82aeb6b"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "5309650488bec0b0b4667f454c3771f1ebb153e894abf3300b4406d2b305b7af",
+      "after_sha256": "43f72fb34e29016003542db2ceb625d591cff0bb625c95bdb0544d5577e01679"
+    }
+  ],
+  "patch_sha256": "798c70c544fc14333b169acd75eaf4e63d2019e0939359de57a08ec5b940c579",
+  "op_original": {
+    "setter": "180772370",
+    "condition": "1807fa530",
+    "jump": "180809470",
+    "sprint": "180809650",
+    "movement": "18080a260",
+    "acceleration": "18080d560",
+    "can_move": "180809240",
+    "enum": {
+      "no_restrict": 0,
+      "no_jump": 1,
+      "no_sprint": 2,
+      "no_walk_normal": 4,
+      "no_walk_any": 8
+    }
+  },
+  "ix_contract": "Replace transient CActorCondition u32; initialize/reset to zero, no packet change. Gate requested jump/sprint, single-instance UI. Force real mcAccel after sprint selection for bit 4. Bit 8 retained without any extra movement effect."
+}

@@ -1,0 +1,118 @@
+-- Passive dev-only observation; no game action, state mutation or event generation.
+local NAMES = {"infoportion_disable", "on_object_hit", "on_before_actor_change_level", "on_after_fail_actor_change_level"}
+local WINDOW_MS = 45000
+local startup = nil
+local obs = { phase = "new" }
+
+local function report(text)
+    -- Evidence only; observer logging must never interrupt the real callback.
+    pcall(log, "[OP22-ACTOR-EVENTS] " .. text)
+end
+
+local function actor_id(obj)
+    local ok, id = pcall(function() return obj:id() end)
+    if ok then return id end
+    return nil
+end
+
+local function callback_id(name)
+    local ok, id = pcall(function() return callback[name] end)
+    if ok and id ~= nil then return id end
+    return nil
+end
+
+function startup_begin(obj)
+    startup = {actor = actor_id(obj), registered = {}, missing = {}}
+    report("STARTUP_BEGIN actor=" .. tostring(startup.actor))
+end
+
+-- Called only AFTER the unmodified normal set_callback/set_callback_ex returns.
+function registered(obj, name, binder_method)
+    if not startup then return end
+    local id = callback_id(name)
+    local valid = actor_id(obj) == startup.actor and startup.actor ~= nil and id ~= nil and type(binder_method) == "function"
+    startup.registered[name] = valid
+    report("REG " .. name .. " id=" .. tostring(id) .. " setter_returned=true binder_callable=" .. tostring(type(binder_method)=="function") .. " valid=" .. tostring(valid))
+end
+
+function missing(obj, name)
+    if not startup then return end
+    startup.missing[name] = true
+    report("REG_MISSING " .. name .. " actor=" .. tostring(actor_id(obj)))
+end
+
+function startup_done(obj)
+    if not startup then report("STARTUP=FAIL no_begin"); return end
+    local exported, set, unique, errors, seen = 0, 0, 0, 0, {}
+    for _, name in ipairs(NAMES) do
+        local id = callback_id(name)
+        if id ~= nil then
+            exported = exported + 1
+            if not seen[id] then seen[id] = true; unique = unique + 1
+            else report("ENUM_COLLISION " .. name .. " id=" .. tostring(id)); errors=errors+1 end
+        else
+            report("ENUM_ABSENT " .. name)
+        end
+        if startup.registered[name] then set = set + 1 end
+        if not startup.registered[name] then errors=errors+1 end
+    end
+    if actor_id(obj) ~= startup.actor then errors = errors+1 end
+    local status = errors==0 and exported==4 and set==4 and unique==4 and "PASS" or "FAIL"
+    report("STARTUP=" .. status .. " exported=" .. exported .. "/4 setter_returned=" .. set .. "/4 unique=" .. unique .. "/4")
+end
+
+local function inspect(...)
+    local n = select("#", ...)
+    local victim, who, source, section, bone_id, bone_name, amount, kind = ...
+    obs.calls = obs.calls + 1
+    local vid = actor_id(victim)
+    local valid = n==8 and vid~=nil and type(section)=="string" and type(bone_id)=="number" and bone_id>=0 and bone_id<=65535 and bone_id%1==0 and type(bone_name)=="string" and type(amount)=="number" and type(kind)=="number" and kind%1==0
+    if valid then obs.valid=obs.valid+1 else obs.invalid=obs.invalid+1 end
+    if type(section)=="string" then
+        if section=="" then obs.empty=obs.empty+1 else obs.named=obs.named+1 end
+    end
+    if who==nil then obs.null_who=obs.null_who+1 end
+    if source==nil then obs.null_source=obs.null_source+1 end
+    if vid==obs.actor then obs.actor_calls=obs.actor_calls+1 else obs.other_calls=obs.other_calls+1 end
+    if obs.calls<=8 or not valid then
+        report("EVENT sample=" .. obs.calls .. " victim=" .. tostring(vid) .. " argc_with_victim=" .. n .. " valid=" .. tostring(valid) .. " section=" .. tostring(section) .. " bone_id=" .. tostring(bone_id) .. " bone_name=" .. tostring(bone_name) .. " kind=" .. tostring(kind) .. " source_nil=" .. tostring(source==nil))
+    end
+end
+
+local function start_observer(obj)
+    if callback_id("on_object_hit")==nil then
+        obs.phase="done"; report("EVENT=FAIL callback_symbol_missing COVERAGE=PARTIAL"); return
+    end
+    local ok, original = pcall(function() return callback_hit.process end)
+    if not ok or type(original)~="function" then
+        obs.phase="done"; report("EVENT=PARTIAL dispatcher_unavailable COVERAGE=PARTIAL"); return
+    end
+    obs={phase="running", actor=actor_id(obj), original=original, due=time_global()+WINDOW_MS, calls=0, valid=0, invalid=0, named=0, empty=0, actor_calls=0, other_calls=0, null_who=0, null_source=0}
+    -- The hook observes and then delegates exactly once. It never generates a hit.
+    obs.hook=function(...)
+        local ok, err=pcall(inspect, ...)
+        if not ok then obs.invalid=obs.invalid+1; report("OBSERVER_ERROR "..tostring(err)) end
+        return original(...)
+    end
+    callback_hit.process=obs.hook
+    report("OBSERVING window_ms=" .. WINDOW_MS .. " mode=passive")
+end
+
+function stop(reason)
+    if obs.phase~="running" then return end
+    local current=callback_hit.process
+    if current==obs.hook then callback_hit.process=obs.original end
+    obs.phase="done"
+    if current~=obs.hook then report("OBSERVER_REPLACED; did not overwrite replacement") end
+    local event="PARTIAL"
+    if obs.invalid>0 then event="FAIL" elseif obs.valid>0 then event="PASS" end
+    local coverage="PARTIAL"
+    if obs.invalid==0 and obs.named>0 and obs.empty>0 and obs.actor_calls>0 and obs.other_calls>0 then coverage="SHAPE_PASS" end
+    local no_event=obs.calls==0 and " no_event=true" or ""
+    report("EVENT="..event.." COVERAGE="..coverage.." reason="..tostring(reason).." calls="..obs.calls.." valid="..obs.valid.." invalid="..obs.invalid.." named="..obs.named.." empty="..obs.empty.." actor="..obs.actor_calls.." other="..obs.other_calls.." null_who="..obs.null_who.." null_source="..obs.null_source..no_event)
+end
+
+function tick(obj)
+    if obs.phase=="new" then start_observer(obj); return end
+    if obs.phase=="running" and time_global()>=obs.due then stop("window_elapsed") end
+end

@@ -1,0 +1,21 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "files": [
+    {
+      "file": "src/xrGame/ui/UIMainIngameWnd.h",
+      "before_sha256": "28e104df85f53726ab09518e31176649fa190d859ecf1d28e7adfb2df9eed4f7",
+      "after_sha256": "bca108b5be7efd9c6a89f0f81f904671a3132690289450cc93ccf9af7f191a00"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenu_script.cpp",
+      "before_sha256": "9ceb10b73ade2bba6b47aaa95a765a10a6d0ba7acefa89e7bade807bc63e57d8",
+      "after_sha256": "08a1f39633576f1ddd82759730792e216687a5bab084f12ff16815312462077b"
+    }
+  ],
+  "patch_sha256": "e6b2acb1fe8e80f295d23b6e6dd647768cdf65787aa2215607930ed336569778",
+  "original": {
+    "get_mainwnd": "180b64780 real CUIMainIngameWnd pointer",
+    "GetIconsView": "180b24987 registration, original scripts use real scroll view"
+  },
+  "ix_contract": "Reuse existing GetMainGameMenu (same live main window); expose existing m_UIIcons initialized by UIMainIngameWnd::Init, getter null when not initialized. No synthetic HUD or widget ownership changes."
+}

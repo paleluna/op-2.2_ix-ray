@@ -1,0 +1,16 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrServerEntities/xrServer_Objects_script.cpp",
+  "before_sha256": "b983561329ae24dc27081964f0be0ee4f3066137c75a7aee0cf2c6e82d22b77e",
+  "after_sha256": "36792690e7cf8e5607cd406dc9a72abc6d083200cb97a7457f98ac8de782ef28",
+  "patch_sha256": "7e500b1ee9a54862d351295ebe1060ad6c7938a1da1cad7ddc32beba2e4de066",
+  "op_original": {
+    "implemention": "1809aea50",
+    "owners": [
+      "cse_alife_space_restrictor",
+      "cse_anomalous_zone"
+    ],
+    "contract": "Append zero-initialized type 0 sphere, center (0,0,0), float radius. Existing shapes preserved."
+  },
+  "ix_contract": "CSE_Shape shared inheritance, push_back CShapeData::shape_def. One-byte packet count protected at max 255; no substitution, no save layout changes. Actual radius unchanged."
+}

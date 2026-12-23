@@ -1,0 +1,54 @@
+-- Explicit disposable test only. Does not select, create, destroy, save or clone items.
+-- Call with a known non-quest item already on actor's belt in a fresh disposable session.
+local function record(tag, text)
+    assert(type(tag)=="string" and #tag>0 and #tag<=48 and tag:match("^[%w_]+$"),"invalid probe tag")
+    local f=assert(io.open("_appdata_ixray_/op22_inventory_ruck_"..tag..".probe","a"));f:write(text.."\n");f:flush();f:close()
+end
+local function membership(actor, method)
+    local ids,objects,count={},{},0
+    actor[method](actor,function(item)
+        local id=item:id();assert(not ids[id],"duplicate item in iterator "..method.." id="..id);ids[id]=true;objects[id]=item;count=count+1
+    end)
+    return ids,objects,count
+end
+
+function run(actor, target_id, tag, confirmation)
+    assert(confirmation=="DISPOSABLE_NO_SAVE","only disposable fresh session; do not save")
+    assert(actor and type(target_id)=="number","explicit actor and target ID required")
+    assert(type(tag)=="string" and #tag>0 and #tag<=48 and tag:match("^[%w_]+$"),"invalid probe tag")
+    local old=io.open("_appdata_ixray_/op22_inventory_ruck_"..tag..".probe","r")
+    if old then old:close();error("choose an unused probe tag") end
+    local ok,err=pcall(function()
+        assert(inventory_slots and inventory_slots.RUCK==16,"legacy RUCK export mismatch")
+        local before_ids,objects,belt_count=membership(actor,"iterate_belt")
+        local ruck_before,_,ruck_count=membership(actor,"iterate_ruck")
+        local target=objects[target_id]
+        assert(target and not ruck_before[target_id],"target must be on belt only")
+        assert(target:parent() and target:parent():id()==actor:id(),"target must be actor-owned")
+        assert(target:is_artefact(),"choose harmless non-quest disposable artefact manually")
+        local condition,section=target:condition(),target:section()
+        record(tag,"START id="..target_id.." belt="..belt_count.." ruck="..ruck_count.." condition="..tostring(condition))
+        -- Unimplemented destinations are rejected without touching item state.
+        assert(not actor:inventory_move_item(target,17,true),"unexpected unrelated destination success")
+        assert(target:parent() and target:parent():id()==actor:id() and target:condition()==condition,"rejected move changed item")
+        local seen,ok_move={},false
+        -- Reproduce actual inventory.script nesting; never use a real save.
+        actor:iterate_belt(function(item)
+            local id=item:id();assert(not seen[id],"snapshot visited duplicate ID");seen[id]=true
+            if id==target_id then ok_move=actor:inventory_move_item(item,inventory_slots.RUCK,false) end
+        end)
+        assert(ok_move,"native move failed; no fabricated success")
+        for id in pairs(before_ids) do assert(seen[id],"snapshot skipped initial item "..id) end
+        local after_belt,_,new_belt_count=membership(actor,"iterate_belt")
+        local after_ruck,after_objects,new_ruck_count=membership(actor,"iterate_ruck")
+        assert(not after_belt[target_id] and after_ruck[target_id],"target not moved to ruck")
+        assert(new_belt_count==belt_count-1 and new_ruck_count==ruck_count+1,"unexpected inventory count change")
+        local same=after_objects[target_id]
+        assert(same:id()==target_id and same:section()==section and math.abs(same:condition()-condition)<1e-6 and same:parent() and same:parent():id()==actor:id(),"identity/state lost")
+        assert(not actor:inventory_move_item(same,inventory_slots.RUCK,true),"original rejects already-in-ruck; force must not fake success")
+        local _,_,final_ruck_count=membership(actor,"iterate_ruck");assert(final_ruck_count==new_ruck_count,"repeat duplicated item")
+        record(tag,"PASS id="..target_id.." same_section=true same_condition=true same_parent=true snapshot_unique=true repeat_false=true")
+    end)
+    if not ok then record(tag,"FAIL "..tostring(err));return false end
+    return true
+end

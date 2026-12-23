@@ -1,0 +1,11 @@
+{
+  "files": [
+    {
+      "file": "gamedata/scripts/op22_compat.script",
+      "before_sha256": "dcd6d6cdeaff9066762f2f948e05515bcee9f6441ae7893f55b77e09ff72c5e5",
+      "after_sha256": "bc09bbc764def20749a5019601fcf864e59aeeedb401e568b433951b23cbabda"
+    }
+  ],
+  "patch_sha256": "b5cfe4142edb27926e7409242c020bfb087f41a90b4a0f852726252defb23470",
+  "contract": "IX IterateInventory requires bool callback. OP simple visitors have no early-stop contract; explicit false always continues. Exceptions from visitor still propagate. Mock fails before, passes after. Runtime causality to be retested."
+}

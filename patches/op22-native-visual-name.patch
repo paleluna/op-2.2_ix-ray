@@ -1,0 +1,25 @@
+diff --git a/src/xrServerEntities/xrServer_Objects_ALife_script.cpp b/src/xrServerEntities/xrServer_Objects_ALife_script.cpp
+--- a/src/xrServerEntities/xrServer_Objects_ALife_script.cpp
++++ b/src/xrServerEntities/xrServer_Objects_ALife_script.cpp
+@@ -90,6 +90,13 @@
+ 	];
+ }
+ 
++// OP-2.2 returns the actual server visual shared string, without path conversion.
++static const char* op22_server_visual_name(const CSE_ALifeDynamicObjectVisual *object)
++{
++	THROW(object);
++	return object->get_visual();
++}
++
+ void CSE_ALifeDynamicObjectVisual::script_register(lua_State *L)
+ {
+ 	module(L)[
+@@ -99,6 +106,7 @@
+ 			CSE_ALifeDynamicObject,
+ 			CSE_Visual
+ 		)
++		.def			("get_visual_name",		&op22_server_visual_name)
+ 	];
+ }
+ 

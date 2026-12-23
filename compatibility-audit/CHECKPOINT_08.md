@@ -1,0 +1,7 @@
+# Контрольная точка 08 — первый update актёра
+
+- Все 3 реально вызванных `safe_ArtefactInformer`, `safe_ItemElector`, `safe_StealManager` успешно инициализировались и совпали с таблицами канонических нижнерегистровых модулей. `net_spawn` завершил инициализацию, `db.actor` ID 0, актёр вошёл в `update`. [Отчёт запуска 08](../docs/RUNTIME_TEST_08_NSAFE.json), [Lua-патч](../patches/op22-nsafe-aliases.patch). Временный probe восстановлен по SHA256.
+- Следующая подтверждённая ошибка: `id_cleaner.script:86` зовёт `ai:valid_spawn_id(spawn_id,true)` внутри `on_level_changing`, из `bind_actor:first_update`. Native stack: `CActor::shedule_Update → CScriptBinder::shedule_Update → CScriptStorage::print_output`. Это не стабильный игровой сеанс: `first_update` упал.
+- OP `xrGame.dll FUN_180647710` возвращает true только при наличии вершины spawn graph по u16 ID; при отсутствующей вершине и `quiet=false` пишет ошибку и стек. IX-Ray уже использует этот же lookup при `CALifeSimulator__create`. [Нативный патч](../patches/op22-native-valid-spawn-id.patch), [контракт](../patches/NATIVE_VALID_SPAWN_ID.json). Проверяется отдельной сборкой. Не подменять условие: false приводит к удалению записи из `id_cleaner`.
+- `CBreakableObject` / `obj_breakable_s` всё ещё 2 сообщения регистрации; 4 отсутствующих callbacks отдельно. Не изменять статические кандидаты без подтверждения. Сохранение и загрузка, стабильная игра ещё не проверены.
+- Оригинал игры не менялся. Все изменения только локальный репозиторий и dev; Git/PR выполняет пользователь через Fork.

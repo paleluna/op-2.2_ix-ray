@@ -1,0 +1,16 @@
+{
+  "status": "staged native+Lua candidate; C++ build and actual index runtime unverified",
+  "actual_IX_Lua_mock": {
+    "result": "PASS",
+    "cases": "Unicode source/base arguments unchanged, native success/failure, old method absent, extension missing/invalid, real error propagated",
+    "real_save_io": false
+  },
+  "native_reference_model_cases": 14,
+  "native_patch_apply_check": "PASS",
+  "wide_synthetic_api": "PASS",
+  "narrow_lua_unicode": "FAILED for UTF8 absolute/relative intended Cyrillic paths; superseded",
+  "source_policy": "retain original always; no automatic deletion",
+  "publish_policy": "exclusive temp CopyFileW TRUE; verify bytes; MoveFileExW no REPLACE; verify final; suffix on collision",
+  "index_policy": "existing FS_file_list_ex rescan pattern; runtime index verification pending",
+  "source_format_policy": "fresh IX current ALIFE_VERSION `.scop` only; current header/magic/nonzero decoded length tested, not deep LZO validity"
+}

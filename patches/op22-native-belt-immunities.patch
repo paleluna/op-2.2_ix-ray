@@ -1,0 +1,80 @@
+diff --git a/src/xrGame/script_game_object_script3.cpp b/src/xrGame/script_game_object_script3.cpp
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -32,6 +32,8 @@
+ #include "ZoneCampfire.h"
+ #include "PhysicObject.h"
+ #include "Artefact.h"
++#include "ai_space.h"
++#include "../xrScripts/script_engine.h"
+ #include "sight_manager_space.h"
+ #include "../xrScripts/exports/script_ini_file.h"
+ #include "ActorHelmet.h"
+@@ -71,6 +73,58 @@
+ 	return false;
+ }
+ 
++
++// OP-2.2 uses a different hit enum ordering from modern IX-Ray.
++// Translate explicitly; do not clamp, condition-scale or use the newer balance formula.
++static constexpr ALife::EHitType op22_hit_types[] = {
++    ALife::eHitTypeBurn, ALife::eHitTypeShock, ALife::eHitTypeStrike,
++    ALife::eHitTypeWound, ALife::eHitTypeRadiation, ALife::eHitTypeTelepatic,
++    ALife::eHitTypeChemicalBurn, ALife::eHitTypeExplosion, ALife::eHitTypeFireWound,
++    ALife::eHitTypeWound_2, ALife::eHitTypePhysicStrike
++};
++static void op22_add_immunities(const CArtefact* artefact, float (&values)[11], bool (&present)[11])
++{
++    if (!artefact) return;
++    for (int i = 0; i < 11; ++i)
++    {
++        const float immunity = artefact->m_ArtefactHitImmunities.GetHitImmunity(op22_hit_types[i]);
++        if (immunity != 1.0f)
++        {
++            values[i] += 1.0f - immunity;
++            present[i] = true;
++        }
++    }
++}
++static luabind::object op22_immunity_table(const float (&values)[11], const bool (&present)[11])
++{
++    luabind::object result = luabind::newtable(ai().script_engine().lua());
++    for (int i = 0; i < 11; ++i)
++        if (present[i]) result[i] = values[i];
++    return result;
++}
++static luabind::object op22_get_immunities_from_belt(const CScriptGameObject* owner)
++{
++    if (!owner || !owner->object().cast_inventory_owner()) return luabind::object();
++    float values[11] = {};
++    bool present[11] = {};
++    const u32 count = owner->BeltSize();
++    for (u32 i = 0; i < count; ++i)
++    {
++        const CScriptGameObject* item = owner->ItemOnBelt(i);
++        if (item) op22_add_immunities(item->object().cast_artefact(), values, present);
++    }
++    return op22_immunity_table(values, present);
++}
++static luabind::object op22_get_immunities(const CScriptGameObject* item)
++{
++    float values[11] = {};
++    bool present[11] = {};
++    const CArtefact* artefact = item ? item->object().cast_artefact() : nullptr;
++    if (!artefact)
++        Msg("! ERROR CScriptGameObject::GetImmunitiesTable cannot cast object to CArtefact");
++    op22_add_immunities(artefact, values, present);
++    return op22_immunity_table(values, present);
++}
+ 
+ class_<CScriptGameObject> script_register_game_object2(class_<CScriptGameObject> &&instance)
+ {
+@@ -533,6 +587,8 @@
+ 		// FFx0001 --
+ 
+ 		.def("is_on_belt",					&CScriptGameObject::IsOnBelt)
++		.def("get_immunities_from_belt", &op22_get_immunities_from_belt)
++		.def("get_immunities", &op22_get_immunities)
+ 		.def("item_in_belt",				&op22_belt_object)
+ 		.def("item_in_belt",				&op22_belt_section)
+ 		.def("item_in_belt",				&op22_belt_id)

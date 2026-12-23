@@ -1,0 +1,84 @@
+{
+  "test": "local-build-new-game",
+  "bin": "bin_ixray_local",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "exit_code": -1,
+  "log_present": true,
+  "log_sha256": "12E9F9965A78628CE0A7C1F630E471257D9BA807E2297248483B93F7EFB29453",
+  "dltx_errors": 0,
+  "reached_new_game": true,
+  "log_file": "ixray-2026.12.23-10.56.46-local.log",
+  "callbacks": [
+    "OP22 missing callback: on_object_hit",
+    "OP22 missing callback: infoportion_disable"
+  ],
+  "unique_lua_errors": [
+    {
+      "message": "[LUA] Error: obj_breakable_s",
+      "occurrences": 2,
+      "first_log_line": 243
+    },
+    {
+      "message": "[LUA] Error: [string \"smart_terrain\"]:318: attempt to call method 'story_id' (a nil value)",
+      "occurrences": 98,
+      "first_log_line": 778
+    },
+    {
+      "message": "[LUA] Error: [string \"xr_gulag\"]:1069: attempt to index field 'ObjectJobPathName' (a nil value)",
+      "occurrences": 46,
+      "first_log_line": 1166
+    },
+    {
+      "message": "[LUA] Error: [string \"se_respawn\"]:386: attempt to index field 'actor' (a nil value)",
+      "occurrences": 14,
+      "first_log_line": 1232
+    },
+    {
+      "message": "[LUA] Error: [string \"bind_lc\"]:24: attempt to index field 'actor' (a nil value)",
+      "occurrences": 10,
+      "first_log_line": 1888
+    },
+    {
+      "message": "[LUA] Error: [string \"_G\"]:460: attempt to index local 'obj1' (a nil value)",
+      "occurrences": 4,
+      "first_log_line": 3282
+    }
+  ],
+  "fatal_error_reports": 172,
+  "first_runtime_error": {
+    "log_line": 778,
+    "message": "[LUA] Error: [string \"smart_terrain\"]:318: attempt to call method 'story_id' (a nil value)",
+    "script": "gamedata/scripts/cse/smart_terrain.script:318",
+    "lua_traceback": [
+      "[string \"smart_terrain\"]:318: in function 'fill_npc_info'",
+      "[string \"smart_terrain\"]:541: in function 'smart_terrain_accepts_obj'",
+      "[string \"smart_terrain\"]:639: in function <[string \"smart_terrain\"]:625>"
+    ],
+    "symbolized_stack": [
+      "Frame 1: xrScripts!CScriptEngine::lua_error+0xB1 - IXRAY_SOURCE/src/xrScripts/script_engine.cpp:72",
+      "Frame 2: xrGame!CWrapperAbstractZone<CSE_ALifeSmartZone>::enabled+0x9A - IXRAY_SOURCE/src/xrServerEntities/xrServer_script_macroses.h:165",
+      "Frame 3: xrGame!CALifeMonsterBrain::select_task+0x113 - IXRAY_SOURCE/src/xrServerEntities/alife_monster_brain.cpp:134",
+      "Frame 4: xrGame!CStalkerPropertyEvaluatorSmartTerrainTask::evaluate+0x6D - IXRAY_SOURCE/src/xrGame/Legacy/StalkerPlanner/stalker_property_evaluators.cpp:357",
+      "Frame 5: xrGame!CProblemSolver<CActionBase<CScriptGameObject>,CPropertyEvaluator<CScriptGameObject>,0,CActionBase<CScriptGameObject> *,CPropertyEvaluator<CScriptGameObject> *>::evaluate_condition+0xA7 - IXRAY_SOURCE/src/xrGame/problem_solver_inline.h:208",
+      "Frame 6: xrGame!CProblemSolver<CActionBase<CScriptGameObject>,CPropertyEvaluator<CScriptGameObject>,0,CActionBase<CScriptGameObject> *,CPropertyEvaluator<CScriptGameObject> *>::value+0x105 - IXRAY_SOURCE/src/xrGame/problem_solver_inline.h:243",
+      "Frame 7: xrGame!CProblemSolver<CActionBase<CScriptGameObject>,CPropertyEvaluator<CScriptGameObject>,0,CActionBase<CScriptGameObject> *,CPropertyEvaluator<CScriptGameObject> *>::Search+0x6E9 - IXRAY_SOURCE/src/xrGame/problem_solver_inline.h:459",
+      "Frame 8: xrGame!CActionPlanner<CScriptGameObject,0,CActionBase<CScriptGameObject>,CPropertyEvaluator<CScriptGameObject>,CActionBase<CScriptGameObject> *,CPropertyEvaluator<CScriptGameObject> *>::update+0x80 - IXRAY_SOURCE/src/xrGame/action_planner_inline.h:69",
+      "Frame 9: xrGame!CActionPlanner<CScriptGameObject,0,CActionBase<CScriptGameObject>,CPropertyEvaluator<CScriptGameObject>,CActionBase<CScriptGameObject> *,CPropertyEvaluator<CScriptGameObject> *>::update+0x139 - IXRAY_SOURCE/src/xrGame/action_planner_inline.h:130",
+      "Frame 10: xrGame!CAI_Stalker::Think+0x86 - IXRAY_SOURCE/src/xrGame/ai/stalker/ai_stalker.cpp:1140",
+      "Frame 11: xrGame!CAI_Stalker::shedule_Update+0x35B - IXRAY_SOURCE/src/xrGame/ai/stalker/ai_stalker.cpp:1005",
+      "Frame 12: xrEngineCore!CSheduler::ProcessStep+0x1A3 - IXRAY_SOURCE/src/xrEngine/xrSheduler.cpp:317",
+      "Frame 13: xrEngineCore!CSheduler::Update+0x21D - IXRAY_SOURCE/src/xrEngine/xrSheduler.cpp:391",
+      "Frame 14: xrEngineCore!XRay::Engine::GameThread+0x1C0 - IXRAY_SOURCE/src/xrEngine/EngineThreading.cpp:62",
+      "Frame 15: CONCRT140!Concurrency::details::_AsyncTaskCollection::_Destroy+0x807",
+      "Frame 16: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x262A",
+      "Frame 17: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x188A",
+      "Frame 18: CONCRT140!Concurrency::details::_TaskCollection::_Schedule+0xBD0",
+      "Frame 19: KERNEL32!BaseThreadInitThunk+0x17",
+      "Frame 20: ntdll!RtlUserThreadStart+0x2C"
+    ]
+  },
+  "runtime_assessment": "New local binary starts a new game; symbolized stack and actual script exceptions are available. Earlier class registration failure persists; first runtime error is missing cse_alife_object.story_id. Later nil errors are observed, cascade causality unproven. Test ended own process after timeout; gameplay/save-load not validated."
+}

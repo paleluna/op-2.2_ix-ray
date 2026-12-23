@@ -1,0 +1,31 @@
+diff --git a/src/xrServerEntities/xrServer_Objects_script.cpp b/src/xrServerEntities/xrServer_Objects_script.cpp
+index b41514f3..77f8fa7b 100644
+--- a/src/xrServerEntities/xrServer_Objects_script.cpp
++++ b/src/xrServerEntities/xrServer_Objects_script.cpp
+@@ -125,11 +125,26 @@ void CSE_Abstract::script_register(lua_State *L)
+ 	];
+ }
+ 
++// OP-2.2 add_shape: append a sphere at local origin, preserving prior shapes.
++// Both anomalous zones and space restrictors inherit the real CSE_Shape.
++static void op22_add_shape(CSE_Shape *shape, float radius)
++{
++	THROW(shape);
++	// CSE_Shape::cform_write stores the count in one byte; never wrap it.
++	R_ASSERT2(shape->shapes.size() < 255, "OP22 add_shape: too many shapes for CSE packet");
++	CShapeData::shape_def sphere = {};
++	sphere.type = CShapeData::cfSphere;
++	sphere.data.sphere.P.set(0.f, 0.f, 0.f);
++	sphere.data.sphere.R = radius;
++	shape->shapes.push_back(sphere);
++}
++
+ void CSE_Shape::script_register(lua_State *L)
+ {
+ 	module(L)[
+ 		class_<CSE_Shape>
+ 			("cse_shape")
++			.def("add_shape", &op22_add_shape)
+ //			.def(		constructor<>())
+ 	];
+ }

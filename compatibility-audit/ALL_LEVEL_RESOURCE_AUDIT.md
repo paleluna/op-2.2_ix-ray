@@ -1,0 +1,21 @@
+# All 65 OP-2.2 level resource integrity audit
+
+Static read-only PASS, 65/65. No missing required level resource, mismatch of original graph identity, or invalid graph/AI cross-table mapping was found. No candidate patch, no rebuild/regeneration, no game run or live edits.
+
+## Deliverables
+
+- levels.csv: one row per actual game.graph ID1–65, name, section, GUID, number/range of global vertices, original archive path count/presence, core coverage, CRC coverage, optional original omissions, AI/GCT counts/versions/sizes/GUIDs/index validation, geometry/CFORM versions/sizes and issues. All issues empty.
+- evidence.json: exact original archive record offsets, sizes, compressed sizes and CRC32 for all 650 core paths and their variants; per-file observed size, selected actual CRC/SHA256, optional absence and mapping evidence. Shared game.graph SHA2565c7a14b0797150e1770767b7a02609acc84ca20babfd7acf94a566eed00fc35d, original db_adata_0 offset585011 size30269902 CRCc0a667c5 (direct-byte verified in previous audit).
+- SHA256 levels.csv 78e6cfab586f6caa81bafce4a0a023543339d4c2069fa05d7dacf9f10ccf69e7; evidence.json 1c5cfccc5ee42d8d30958ab9df56f9bdf2374b4a10135389888bd8ffaabfe530.
+
+## Coverage and exact results
+
+- Original directory indices decoded using existing engine-compatible Russian trivial encryptor + LZHUF directory reader. All 4,381 unique archive paths rooted in the 65 level directories (base db_levels_0..5, HD dbz_hd_1..5, patch, adata) exist in DEV, zero missing (incl nested resources). No archive extraction of full volumes.
+- 650/650 required/support core path records are present in DEV and have sizes matching an original archive record: level, level.ltx, level.geom, level.cform, level.ai, level.gct, level.game, level.geomx, level.spawn, level.graph, ten per level. 390/390 AI/GCT/game/spawn/graph/LTX records additionally have actual computed CRC32 matching original archive record and SHA256 saved. The remaining 260 large level/geom/geomx/cform files are **size+archive-presence checked**, not represented as full byte-verified; header/format checks performed. Earlier early-route and Peshera reports verify many of those specific large files by CRC/direct equality. No reason to rewrite existing base assets for different HD variants.
+- 65/65 active level.ai and level.gct version8 SoC, all AI byte lengths exact 56+21*n, external GCT exact header+6*n, all matching game and level GUIDs, all graph-local IDs in bounds. Verified 30,927,915 GCT cells across all actual levels, 11,868 global graph vertices, zero wrong/out-of-range graph IDs, negative/NaN distances or invalid graph local node indices. Every level's GCT covers exactly its global graph vertex set (counts agree). All local level.graph version/count consistent and game_levels.ltx section/name/ID mappings correct. IX game_graph.cpp v8 external cross table support and level_graph.cpp:101–135 explicit SoC v8 conversion are applicable.
+- All main, geom and geomx headers v14; geometry quality values differ (22 variants, descriptive, not version mismatch). All CFORM headers v4 and size exactly 36 + vertex_count*12 + face_count*16. No header/format/count discrepancy.
+- Optional absence is original, not missing extraction. Among 65, level.snd_env absent in 53, level.som43, level.env_mod30, level_sectors.ai29, level.ps_static25, level.snd_static24, level.wallmarks24, level.details/build_details.dds21 each, level_lods.dds/level_lods_nm.dds14 each, level.hom11. Zero optional paths absent from DEV that existed in original archive tables. IX guards optional level sound environment/geometry, env_mod, details and HOM files with FS.exist. Do not copy optional assets from other levels or reconstruct synthetic data. Original alternate level.ai_old backups such as underground must not replace active AI files.
+
+## Runtime boundary
+
+This static audit establishes resource path and structural format integrity, not completion of 65 real storyline levels, full shader/material rendering, all resource decode paths, save/load, A-Life logic or navigation behavior. Some original visual textures or map references lack their own assets (separate reports) despite intact level directories. Test actual storyline transitions progressively and diagnose any observed new runtime fatal by exact log/API; do not rebuild global graphs because of an unverified hypothesis.

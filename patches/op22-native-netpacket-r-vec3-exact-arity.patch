@@ -1,0 +1,39 @@
+diff --git a/src/xrScripts/exports/script_net_packet_script.cpp b/src/xrScripts/exports/script_net_packet_script.cpp
+--- a/src/xrScripts/exports/script_net_packet_script.cpp
++++ b/src/xrScripts/exports/script_net_packet_script.cpp
+@@ -13,13 +13,19 @@
+ 
+ using namespace luabind;
+ 
+-// OP-2.2 scripts pass a vector argument and may use either the returned value
+-// or the supplied vector afterwards. Read exactly one vector; retain IX-Ray's
+-// independent no-argument pure_out overload below.
+-static Fvector op22_r_vec3(NET_Packet* self, Fvector& destination)
++// OP-2.2 reads one vector into a local and returns it; the explicit Lua
++// placeholder is ignored. Avoid member pure_out overload arity ambiguity in
++// this luabind build by giving both overloads explicit free-function arities.
++static Fvector op22_r_vec3(NET_Packet* self)
+ {
+-	self->r_vec3(destination);
+-	return destination;
++	Fvector value{};
++	self->r_vec3(value);
++	return value;
++}
++
++static Fvector op22_r_vec3_explicit(NET_Packet* self, const Fvector&)
++{
++	return op22_r_vec3(self);
+ }
+ 
+ bool r_eof(NET_Packet *self_)
+@@ -142,8 +148,8 @@
+ //			.def("r",				&NET_Packet::r				)
+ 			.def("r_seek",			&NET_Packet::r_seek			)
+ 			.def("r_tell",			&NET_Packet::r_tell			)
+-			.def("r_vec3",			(void (NET_Packet::*)(Fvector&))(&NET_Packet::r_vec3)			,pure_out_value<2>())
+ 			.def("r_vec3", &op22_r_vec3)
++			.def("r_vec3", &op22_r_vec3_explicit)
+ 			.def("r_vec4",			(void (NET_Packet::*)(Fvector4&))(&NET_Packet::r_vec4)			,pure_out_value<2>())
+ 			.def("r_bool",			&r_bool						)
+ 			.def("r_float",			(float	(NET_Packet::*)()	)(&NET_Packet::r_float		))

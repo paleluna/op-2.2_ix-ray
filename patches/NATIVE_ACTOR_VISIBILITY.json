@@ -1,0 +1,24 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "files": [
+    {
+      "file": "src/xrGame/ui/UIMotionIcon.h",
+      "before_sha256": "c620e15dbc0c9154254b0e8af67dfc99908404166f7039b59c0cc26ee8cdb228",
+      "after_sha256": "dd29443d7b7e702dd21bf4820dbe4a477999c3eb24c2485a5734d0d2007b50a2"
+    },
+    {
+      "file": "src/xrGame/ui/UIMotionIcon.cpp",
+      "before_sha256": "170e40decc8066e0676e94575529d88f2b3af8eae6259d620768c173f3b6102b",
+      "after_sha256": "6b8c48f7e779712b3ddb660ee3e34ade4838c54e0498680d82422d3821be88a7"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "80fe9b4acb0fd2c8a9d3ce399f8a7b93046a3eaf911a89be9d1b1fbfaacc4bd9",
+      "after_sha256": "af45ffa9c1469844909a3fc34dd56d6a214a200b981c85e062ce06fd39eb892c"
+    }
+  ],
+  "patch_sha256": "649c6668a1f38cb99a65ec50dba477b1fde973638cd2bdad4c523d03340d922f",
+  "original_contract": "OP 1805db920 -> 180ae26e0; snapshot actual NPC IDs under existing shared lock, Lua 1-based table",
+  "ix_contract": "Independent agent exact source-verified candidate; original existing enum values maintained; real gameplay tests pending.",
+  "evidence": "Parallel review direction 2; original and IX source addresses in compatibility-audit/PARALLEL_REVIEW_01.md. Agent independent apply --check and LuaJIT smoke for callback registration."
+}

@@ -1,0 +1,45 @@
+diff --git a/src/xrGame/inventory_item_object.cpp b/src/xrGame/inventory_item_object.cpp
+--- a/src/xrGame/inventory_item_object.cpp
++++ b/src/xrGame/inventory_item_object.cpp
+@@ -11,14 +11,29 @@
+ #include "pch_script.h"
+ #include "inventory_item_object.h"
+ #include "Level.h"
++#include "ai_space.h"
++#include "alife_simulator.h"
++#include "alife_object_registry.h"
+ #include "../xrServerEntities/xrServer_Objects_ALife_Items.h"
+ #include "../Include/xrRender/Kinematics.h"
+ #include "../Include/xrRender/KinematicsAnimated.h"
+ 
++// OP-2.2 GBOX uses the persistent ALife registry, including net_destroy
++// after the online server entity has already been removed during switch_offline.
++static CSE_ALifeItemGameBox* op22_resolve_game_box(u16 id)
++{
++    if (const auto* sim = ai().get_alife())
++    {
++        if (auto* box = dynamic_cast<CSE_ALifeItemGameBox*>(sim->objects().object(id, true)))
++            return box;
++    }
++    auto* entry = Level().Server ? Level().Server->ID_to_entity(id) : nullptr;
++    return dynamic_cast<CSE_ALifeItemGameBox*>(entry);
++}
++
+ void CGBox::set_user_data(NET_Packet& packet)
+ {
+-    auto* entry = Level().Server ? Level().Server->ID_to_entity(ID()) : nullptr;
+-    if (auto* box = dynamic_cast<CSE_ALifeItemGameBox*>(entry))
++    if (auto* box = op22_resolve_game_box(ID()))
+         box->set_user_data(packet);
+     else
+         Msg("! WARNING cannot find CSE_ALifeItemGameBox server entry; data not stored!");
+@@ -26,8 +41,7 @@
+ 
+ void CGBox::get_user_data(NET_Packet& packet) const
+ {
+-    auto* entry = Level().Server ? Level().Server->ID_to_entity(ID()) : nullptr;
+-    if (const auto* box = dynamic_cast<CSE_ALifeItemGameBox*>(entry))
++    if (const auto* box = op22_resolve_game_box(ID()))
+         box->get_user_data(packet);
+     else
+         Msg("! WARNING cannot find CSE_ALifeItemGameBox server entry; data not retrieved!");

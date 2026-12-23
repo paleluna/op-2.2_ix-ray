@@ -1,0 +1,34 @@
+--- a/gamedata/scripts/armor_manager.script
++++ b/gamedata/scripts/armor_manager.script
+@@ -366,8 +366,12 @@
+ 		end
+ 	end
+ 	
+-	local outfits_config=ini_file([[defines.ltx]])
+-	outfits_config:include_file([[misc\outfit.ltx]])
++	-- IX-Ray DLTX evaluates inheritance and overrides once for the complete input.
++	-- Reading two separate native INIs cannot resolve the cross-file outfit parents.
++	local outfits_config=create_ini_file([[
++#include "defines.ltx"
++#include "misc\outfit.ltx"
++]])
+ 	local get_mesh=function(section,line_visual)
+ 		if outfits_config:line_exist(section,line_visual) then
+ 			return outfits_config:r_string(section,line_visual)
+@@ -380,7 +384,7 @@
+ 		["EQU_MLTR"]=true,
+ 		["EQU_EXO"]=true
+ 	}
+-	outfits_config:iterate_sections(function(ini_obj,section_name) 
++	outfits_config:section_for_each(function(section_name)
+ 		if outfits_config:line_exist(section_name,"class") then
+ 			local class_value=outfits_config:r_string(section_name,"class")
+ 			if outfits_clsid[class_value] then
+@@ -397,6 +401,7 @@
+ 				end
+ 			end
+ 		end
++		return false -- section_for_each stops only on true; visit every section
+ 	end)
+ 
+ end

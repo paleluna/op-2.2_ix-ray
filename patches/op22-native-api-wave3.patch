@@ -1,0 +1,205 @@
+diff --git a/src/xrGame/game_graph_script.cpp b/src/xrGame/game_graph_script.cpp
+--- a/src/xrGame/game_graph_script.cpp
++++ b/src/xrGame/game_graph_script.cpp
+@@ -52,6 +52,16 @@
+ 	return				graph->header().levels();
+ }
+ 
++// Original OP API is a dot-call (no self), reading the global game graph.
++static const char* op22_level_name_by_gvid(u32 vertex_id)
++{
++	const auto& graph = ai().game_graph();
++	if (!graph.valid_vertex_id(vertex_id)) return "";
++	const auto& levels = graph.header().levels();
++	const auto level = levels.find(graph.vertex(vertex_id)->level_id());
++	return level == levels.end() ? "" : *level->second.name();
++}
++
+ #pragma optimize("s",on)
+ void CGameGraph::script_register		(lua_State *L)
+ {
+@@ -67,6 +77,7 @@
+ 			.def("accessible",		&get_accessible1)
+ 			.def("accessible",		&get_accessible2)
+ 			.def("valid_vertex_id",	&IGameGraph::valid_vertex_id)
++			.def("level_name_by_gvid", &op22_level_name_by_gvid)
+ 			.def("vertex",			&IGameGraph::vertex)
+ 			.def("vertex_id",		&IGameGraph::vertex_id)
+ 			.def("levels",			&get_levels, return_stl_iterator),
+diff --git a/src/xrGame/script_game_object_script3.cpp b/src/xrGame/script_game_object_script3.cpp
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -40,6 +40,7 @@
+ #include "Inventory.h"
+ #include "InventoryOwner.h"
+ #include "Weapon.h"
++#include "WeaponAmmo.h"
+ #include "WeaponMagazined.h"
+ #include "WeaponMagazinedWGrenade.h"
+ #include "ui/UIMotionIcon.h"
+@@ -339,6 +340,14 @@
+ 		.def("get_task",					&CScriptGameObject::GetTask)
+ 
+ 		.def("is_talking",					&CScriptGameObject::IsTalking)
++		.def("get_talk_partner", +[](const CScriptGameObject* self) -> CScriptGameObject*
++		{
++			auto* owner = self ? self->object().cast_inventory_owner() : nullptr;
++			if (!owner || !owner->IsTalking()) return nullptr;
++			auto* partner = owner->GetTalkPartner();
++			auto* object = partner ? partner->cast_game_object() : nullptr;
++			return object ? object->lua_game_object() : nullptr;
++		})
+ 		.def("stop_talk",					&CScriptGameObject::StopTalk)
+ 		.def("enable_talk",					&CScriptGameObject::EnableTalk)
+ 		.def("disable_talk",				&CScriptGameObject::DisableTalk)
+@@ -685,6 +694,19 @@
+ 		.def("set_additional_max_walk_weight",	&CScriptGameObject::SetAdditionalMaxWalkWeight)
+ 		.def("get_total_weight",			&CScriptGameObject::GetTotalWeight)
+ 		.def("weight",						&CScriptGameObject::Weight)
++		.def("item_weight", &CScriptGameObject::Weight)
++		.def("item_weight", &CScriptGameObject::SetWeight)
++		.def("get_slot", +[](const CScriptGameObject* self) -> u32
++		{
++			const auto* item = self ? self->object().cast_inventory_item() : nullptr;
++			if (!item)
++			{
++				ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "CSciptEntity : cannot access class member GetSlot!");
++				return 0;
++			}
++			// OP Lua repair/storage callsites have already migrated to IX slot numbering.
++			return item->BaseSlot();
++		})
+ 		.def("get_inventory_volume",		&CScriptGameObject::GetInventoryVolume)
+ 		.def("get_inventory_volume_capacity", &CScriptGameObject::GetInventoryVolumeCapacity)
+ 		.def("get_inventory_volume_overload", &CScriptGameObject::GetInventoryVolumeOverload)
+@@ -722,6 +744,16 @@
+ 
+ 		//For Weapons
+ 		.def("weapon_get_ammo_section",		&CScriptGameObject::Weapon_GetAmmoSection)
++		.def("current_ammo_type", +[](const CScriptGameObject* self) -> u32
++		{
++			const CWeapon* object = self ? self->object().cast_weapon() : nullptr;
++			if (!object)
++			{
++				ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "call [current_ammo_type] for non-CWeapon object!");
++				return u32(-1);
++			}
++			return object->GetAmmoType(false);
++		})
+ 		.def("current_ammo_section", +[](const CScriptGameObject* self) -> const char*
+ 		{
+ 			const CWeapon* object = self ? self->object().cast_weapon() : nullptr;
+@@ -755,6 +787,16 @@
+ 
+ 		//For Ammo
+ 		.def("ammo_get_count",				&CScriptGameObject::AmmoGetCount)
++		.def("get_ammo_left", +[](const CScriptGameObject* self) -> u16
++		{
++			const CWeaponAmmo* item = self ? self->object().cast_weapon_ammo() : nullptr;
++			if (!item)
++			{
++				ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "call [get_ammo_left] for non-CWeaponAmmo object!");
++				return u16(-1);
++			}
++			return item->m_boxCurr;
++		})
+ 		.def("ammo_set_count",				&CScriptGameObject::AmmoSetCount)
+ 		.def("ammo_box_size",				&CScriptGameObject::AmmoBoxSize)
+ 		.def("is_ammo",						&CScriptGameObject::IsAmmo)
+diff --git a/src/xrScripts/script_engine_script.cpp b/src/xrScripts/script_engine_script.cpp
+--- a/src/xrScripts/script_engine_script.cpp
++++ b/src/xrScripts/script_engine_script.cpp
+@@ -10,8 +10,16 @@
+ #include "pch_script.h"
+ #include "script_engine.h"
+ #include "lua_ext.h"
++#include <cstring>
+ 
+ using namespace luabind;
++
++// The original OP core latches this exact command-line flag at initialization.
++static bool op22_is_dev_mode()
++{
++	static const bool enabled = std::strstr(Core.Params, "-developer") != nullptr;
++	return enabled;
++}
+ 
+ void LuaLog(const char* caMessage)
+ {
+@@ -346,6 +354,7 @@
+ 		def("editor",							&is_editor),
+ 		def("user_name",						&user_name),
+ 		def("time_global",						&script_time_global),
++		def("is_dev_mode", &op22_is_dev_mode),
+ 		def("SemiLog",							&SemiLog),
+ 		def("debug_print",						&lua_debug_print),
+ 		def("time_global_async",				&script_time_global_async),
+diff --git a/src/xrServerEntities/xrServer_Objects_ALife_script.cpp b/src/xrServerEntities/xrServer_Objects_ALife_script.cpp
+--- a/src/xrServerEntities/xrServer_Objects_ALife_script.cpp
++++ b/src/xrServerEntities/xrServer_Objects_ALife_script.cpp
+@@ -97,6 +97,14 @@
+ 	return object->get_visual();
+ }
+ 
++// OP-2.2 sets the serialized server visual and normalizes its path.
++static void op22_set_server_visual_name(CSE_ALifeDynamicObjectVisual* object, const char* name)
++{
++	THROW(object);
++	THROW(name);
++	object->set_visual(name, true);
++}
++
+ void CSE_ALifeDynamicObjectVisual::script_register(lua_State *L)
+ {
+ 	module(L)[
+@@ -107,6 +115,7 @@
+ 			CSE_Visual
+ 		)
+ 		.def			("get_visual_name",		&op22_server_visual_name)
++		.def			("set_visual_name",		&op22_set_server_visual_name)
+ 	];
+ }
+ 
+diff --git a/src/xrServerEntities/xrServer_Objects_script.cpp b/src/xrServerEntities/xrServer_Objects_script.cpp
+--- a/src/xrServerEntities/xrServer_Objects_script.cpp
++++ b/src/xrServerEntities/xrServer_Objects_script.cpp
+@@ -31,6 +31,12 @@
+ 	return static_cast<CScriptIniFile*>(&abstract->spawn_ini());
+ }
+ 
++// OP-2.2 server set_direction stores the three Euler components unchanged.
++static void op22_server_set_direction(CSE_Abstract* abstract, float x, float y, float z)
++{
++    abstract->o_Angle.set(x, y, z);
++}
++
+ // OP-2.2: replace serialized spawn custom data, invalidate the cached INI.
+ // A rejected string must leave both the old data and old cache untouched.
+ static void op22_set_ini_lua_string(CSE_Abstract* abstract, const char* text)
+@@ -43,6 +49,12 @@
+     const shared_str replacement = text;
+     xr_delete(abstract->m_ini_file);
+     abstract->m_ini_string = replacement;
++}
++
++// Return the actual serialized custom_data, not a parsed/rebuilt INI.
++static const char* op22_get_ini_lua_string(const CSE_Abstract* abstract)
++{
++    return *abstract->m_ini_string;
+ }
+ 
+ // OP-2.2 stores two-level INI tables in the same serialized custom_data.
+@@ -231,11 +243,13 @@
+ 			.def_readonly	("script_version",	&BaseType::m_script_version)
+ 			.def_readwrite	("position",		&BaseType::o_Position)
+ 			.def_readwrite	("angle",			&BaseType::o_Angle)
++			.def			("set_direction", &op22_server_set_direction)
+ 			.def			("section_name",	&get_section_name)
+ 			.def			("name",			&xrServerObjectsScript::get_name)
+ 			.def			("clsid",			&BaseType::script_clsid)
+ 			.def			("spawn_ini",		&get_spawn_ini)
+ 			.def			("set_ini_lua_string", &op22_set_ini_lua_string)
++			.def			("get_ini_lua_string", &op22_get_ini_lua_string)
+ 			.def			("get_ini_lua_table", &op22_get_ini_lua_table, raw<2>())
+ 			.def			("set_ini_lua_table", &op22_set_ini_lua_table)
+ 			.def			("STATE_Read",		&BaseType::STATE_Read, &WrapType::STATE_Read_static)

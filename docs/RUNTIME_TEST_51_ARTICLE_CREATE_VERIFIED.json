@@ -1,0 +1,36 @@
+{
+  "test": "wave6-article-create",
+  "bin": "bin_ixray_wave6",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": true,
+  "ended_by_test": false,
+  "termination_reason": "natural_exit",
+  "elapsed_seconds": 151.2,
+  "exit_code": 0,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-15.39.55-paleluna.log",
+  "log_sha256": "FCB9C04B068249A95BB92F47782369D3D321379DF47E0F84749B8F2E27C13AED",
+  "dltx_errors": 0,
+  "callbacks": [],
+  "class_registration": [],
+  "fatal_fields": [],
+  "stack": [],
+  "reached_new_game": true,
+  "probe": [
+    "FIRST_ACTOR_UPDATE",
+    "PREPARE benign article",
+    "[OP22_ARTICLE_FIXTURE] READBACK_PASS story_06 base=0 text1=1 text2=2",
+    "ARTICLE_CREATE_READBACK_PASS priorities 0,1,2",
+    "[OP22_ARTICLE_FIXTURE] READBACK_PASS story_06 base=0 text1=1 text2=2",
+    "ARTICLE_REAL_SAVE_PASS"
+  ],
+  "probe_sha256": "146188cef47c3b9d7370d9f17d2ede267b1be9152fd8b237a147605500abd2ab",
+  "actual_save": {
+    "name": "op22_article_dev01.scop",
+    "sha256": "e9534dddf0795715d3ab107c49dcd318ca60e7d9d34e0a97420d62bbfddb77d6",
+    "article_sidecar_chunk": "0x32324152",
+    "length": 93,
+    "header_version": 6
+  }
+}

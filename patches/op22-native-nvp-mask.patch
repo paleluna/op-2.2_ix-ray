@@ -1,0 +1,12 @@
+--- a/src/xrGame/EffectorNightVision.cpp
++++ b/src/xrGame/EffectorNightVision.cpp
+@@ -293,7 +293,8 @@
+ {
+ 	// Interference suppresses the shader, while the powered device keeps its UI mask.
+ 	const bool MenuActive = g_pGamePersistent && g_pGamePersistent->m_pMainMenu && g_pGamePersistent->m_pMainMenu->IsActive();
+-	if (!MenuActive && m_bNightVisionOn && IsActive() && m_pActor->g_Alive() && m_pActor->HUDview())
++	// The original OP device uses only the PPE; nv_tunnel is an IX-only mask.
++	if (m_op22_nvp_source == u16(-1) && !MenuActive && m_bNightVisionOn && IsActive() && m_pActor->g_Alive() && m_pActor->HUDview())
+ 	{
+ 		GameUI.AddCustomStatic("nv_tunnel", true);
+ 	}

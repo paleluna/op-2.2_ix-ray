@@ -1,0 +1,135 @@
+{
+  "patch": "patches/op22-native-story-id.patch",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "build": "docs/STORY_ID_BUILD_VERIFIED.json",
+  "dev_bin": "bin_ixray_storyid",
+  "changed_binary_files": [
+    "xrGame.dll",
+    "xrGame.pdb"
+  ],
+  "unchanged_files": 56,
+  "probe_values": [
+    "PASS invalid=-1 raw=4294967295",
+    "PASS valid=30190 raw=30190"
+  ],
+  "temporary_probe_restored_sha256": "99bc64e474ad3e797f3b1217c11888e8b1f7ef5cfa90f8b949e43779cd292e4f",
+  "tests": [
+    {
+      "test": "story-id-new-game",
+      "bin": "bin_ixray_storyid",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+      "natural_exit": false,
+      "ended_by_test": true,
+      "exit_code": -1,
+      "log_present": true,
+      "log_sha256": "2443B705CC6EFCFC3C9438FBB364ED06708E4A6F2CCA24D42C414F5B1D0F6FE0",
+      "dltx_errors": 0,
+      "reached_new_game": true,
+      "log_file": "ixray-2026.12.23-11.09.21-local.log",
+      "unique_lua_errors": [
+        {
+          "message": "[LUA] Error: obj_breakable_s",
+          "occurrences": 2,
+          "first_log_line": 243
+        },
+        {
+          "message": "[LUA] Error: [string \"se_respawn\"]:386: attempt to index field 'actor' (a nil value)",
+          "occurrences": 14,
+          "first_log_line": 777
+        },
+        {
+          "message": "[LUA] Error: [string \"bind_lc\"]:24: attempt to index field 'actor' (a nil value)",
+          "occurrences": 10,
+          "first_log_line": 839
+        },
+        {
+          "message": "[LUA] Error: [string \"timers\"]:395: attempt to call method 'get_table' (a nil value)",
+          "occurrences": 50,
+          "first_log_line": 899
+        },
+        {
+          "message": "[LUA] Error: [string \"_G\"]:460: attempt to index local 'obj1' (a nil value)",
+          "occurrences": 4,
+          "first_log_line": 1159
+        }
+      ],
+      "callbacks": [
+        "OP22 missing callback: on_object_hit",
+        "OP22 missing callback: infoportion_disable"
+      ],
+      "story_id_missing_errors": 0,
+      "ObjectJobPathName_errors": 0,
+      "first_get_table_error": {
+        "log_line": 899,
+        "message": "[LUA] Error: [string \"timers\"]:395: attempt to call method 'get_table' (a nil value)",
+        "lua_traceback": [
+          "[string \"timers\"]:395: in function 'milliseconds'",
+          "[string \"xr_gulag\"]:949: in function 'beginJob'",
+          "[string \"xr_gulag\"]:481: in function 'update_beginning_jobs'",
+          "[string \"xr_gulag\"]:427: in function 'update'",
+          "[string \"smart_terrain\"]:724: in function <[string \"smart_terrain\"]:687>"
+        ]
+      }
+    },
+    {
+      "test": "story-id-numeric-probe",
+      "bin": "bin_ixray_storyid",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+      "natural_exit": false,
+      "ended_by_test": true,
+      "exit_code": -1,
+      "log_present": true,
+      "log_sha256": "963359F8B095F69E54C151F321DDA4B7236B0944A52726BF7D7B5CDEBDB26482",
+      "dltx_errors": 0,
+      "reached_new_game": true,
+      "log_file": "ixray-2026.12.23-11.11.42-local.log",
+      "unique_lua_errors": [
+        {
+          "message": "[LUA] Error: obj_breakable_s",
+          "occurrences": 2,
+          "first_log_line": 243
+        },
+        {
+          "message": "[LUA] Error: [string \"timers\"]:395: attempt to call method 'get_table' (a nil value)",
+          "occurrences": 50,
+          "first_log_line": 777
+        },
+        {
+          "message": "[LUA] Error: [string \"se_respawn\"]:386: attempt to index field 'actor' (a nil value)",
+          "occurrences": 14,
+          "first_log_line": 948
+        },
+        {
+          "message": "[LUA] Error: [string \"bind_lc\"]:24: attempt to index field 'actor' (a nil value)",
+          "occurrences": 10,
+          "first_log_line": 1010
+        },
+        {
+          "message": "[LUA] Error: [string \"_G\"]:460: attempt to index local 'obj1' (a nil value)",
+          "occurrences": 4,
+          "first_log_line": 1244
+        }
+      ],
+      "callbacks": [
+        "OP22 missing callback: on_object_hit",
+        "OP22 missing callback: infoportion_disable"
+      ],
+      "story_id_missing_errors": 0,
+      "ObjectJobPathName_errors": 0,
+      "first_get_table_error": {
+        "log_line": 777,
+        "message": "[LUA] Error: [string \"timers\"]:395: attempt to call method 'get_table' (a nil value)",
+        "lua_traceback": [
+          "[string \"timers\"]:395: in function 'milliseconds'",
+          "[string \"xr_gulag\"]:949: in function 'beginJob'",
+          "[string \"xr_gulag\"]:481: in function 'update_beginning_jobs'",
+          "[string \"xr_gulag\"]:427: in function 'update'",
+          "[string \"smart_terrain\"]:728: in function <[string \"smart_terrain\"]:691>"
+        ]
+      }
+    }
+  ],
+  "assessment": "The cse_alife_object::story_id missing method is resolved within observed new-game scope: two tests had zero missing getter errors and zero later ObjectJobPathName nil errors; live probe confirms valid 30190 and signed -1 invalid sentinel. Save/load, other object classes and full gameplay remain unverified. Next errors are separate, including actor nil and CTime get_table."
+}

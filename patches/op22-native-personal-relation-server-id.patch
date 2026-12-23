@@ -1,0 +1,43 @@
+--- a/src/xrGame/level_script.cpp
++++ b/src/xrGame/level_script.cpp
+@@ -949,6 +949,32 @@
+ }
+ 
+ #include "relation_registry.h"
++
++// OP-2.2 sets directional PERSONAL goodwill by server object IDs, including
++// offline NPCs. Do not subtract or overwrite the separate community goodwill.
++static void op22_set_personal_relation(s32 from, s32 to, s32 relation)
++{
++	constexpr s32 InvalidId = ALife::INVALID_OBJECT_ID;
++	if (!ai().get_alife() || from < 0 || from >= InvalidId || to < 0 || to >= InvalidId)
++	{
++		Msg("! ERROR set_personal_relation: invalid object IDs [%d,%d]", from, to);
++		return;
++	}
++	const auto from_id = static_cast<ALife::_OBJECT_ID>(from);
++	const auto to_id = static_cast<ALife::_OBJECT_ID>(to);
++	const auto& objects = ai().alife().objects();
++	if (!objects.object(from_id, true) || !objects.object(to_id, true))
++	{
++		Msg("! ERROR set_personal_relation: no ALife object for IDs [%d,%d]", from, to);
++		return;
++	}
++	static const s32 goodwill_enemy = pSettings->r_s16(GAME_RELATIONS_SECT, "goodwill_enemy");
++	static const s32 goodwill_neutral = pSettings->r_s16(GAME_RELATIONS_SECT, "goodwill_neutal");
++	static const s32 goodwill_friend = pSettings->r_s16(GAME_RELATIONS_SECT, "goodwill_friend");
++	// Original scalar dispatch: friend=0, neutral=1, every other value enemy.
++	const s32 goodwill = relation == 0 ? goodwill_friend : relation == 1 ? goodwill_neutral : goodwill_enemy;
++	RELATION_REGISTRY().SetGoodwill(from_id, to_id, goodwill);
++}
+ 
+ int g_community_goodwill(const char* _community, int _entity_id)
+  {
+@@ -2265,6 +2291,7 @@
+ 
+ 	module(L,"relation_registry")
+ 	[
++		def("set_personal_relation", &op22_set_personal_relation),
+ 		def("community_goodwill",				&g_community_goodwill),
+ 		def("set_community_goodwill",			&g_set_community_goodwill),
+ 		def("change_community_goodwill",		&g_change_community_goodwill),

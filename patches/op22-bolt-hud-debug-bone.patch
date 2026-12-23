@@ -1,0 +1,13 @@
+--- a/gamedata/configs/weapons/w_bolt.ltx
++++ b/gamedata/configs/weapons/w_bolt.ltx
+@@ -38,8 +38,8 @@
+ 
+ 
+ [bolt_hud]
+-fire_point          = 0.05, 0.0, 0.1
+-fire_bone           = bolt_0
++; OP22 IX-Ray: paired optional debug fire point; fire_point          = 0.05, 0.0, 0.1
++; OP22 IX-Ray: absent optional debug fire bone on bolt HUD; fire_bone           = bolt_0
+ 
+ orientation         = -0.500000,1.000000,1.149999
+ position            = -0.021000,-0.160000,0.0935

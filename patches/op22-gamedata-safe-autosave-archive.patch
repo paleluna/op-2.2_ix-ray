@@ -1,0 +1,40 @@
+--- a/gamedata/scripts/u3_utils.script
++++ b/gamedata/scripts/u3_utils.script
+@@ -44,17 +44,27 @@
+ end
+ 
+ -- Создание именного автосейва при переходе на другой уровень
++-- OP2.2/IX-Ray: Unicode-aware no-overwrite archive. Retain the autosave until
++-- the next normal engine save; no Lua narrow-path fopen/delete fallback.
+ function copy_autosave(old_lvl, new_lvl)
+-	local save_name = old_user_name().."_autosave.sav"
+-	local fs = getFS()
+-	if fs:exist("$game_saves$", save_name) then
+-		local new_svname = translate("ui_autosave_day").." "..game.days()+1 ..". "..translate("ui_autosave").." "..translate(old_lvl).." - "..translate(new_lvl)
+-		new_svname = new_svname:clear()
+-		
+-		local f1 = fs:update_path("$game_saves$", save_name)
+-		local f2 = fs:update_path("$game_saves$", new_svname..".sav")
+-		fs:file_copy(f1, f2)
+-		fs:file_delete(f1)
++	local fs=getFS()
++	if type(fs.op22_archive_autosave)~="function" or type(save_extension)~="function" then
++		log("OP22 autosave archive unavailable in this engine; original retained")
++		return false
+ 	end
++	local extension=save_extension()
++	if type(extension)~="string" or #extension==0 then
++		log("OP22 autosave archive: invalid extension; original retained")
++		return false
++	end
++	local source_name=old_user_name().."_autosave"..extension
++	local archive_base=translate("ui_autosave_day").." "..game.days()+1 ..". "..translate("ui_autosave").." "..translate(old_lvl).." - "..translate(new_lvl)
++	archive_base=archive_base:clear()
++	local archived=fs:op22_archive_autosave(source_name,archive_base,extension)
++	if type(archived)=="string" and #archived>0 then
++		log("OP22 autosave archive: verified %s; original retained",archived)
++		return true,archived
++	end
++	return false
+ end
+ 

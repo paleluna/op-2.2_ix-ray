@@ -1,0 +1,30 @@
+diff --git a/src/xrGame/script_game_object_script3.cpp b/src/xrGame/script_game_object_script3.cpp
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -189,6 +189,18 @@
+     return op22_immunity_table(values, present);
+ }
+ 
++// OP-2.2 FUN_1805db880: actor-only predicate over the same visibility list.
++static bool op22_enemy_see_actor(const CScriptGameObject* item)
++{
++	if (!item || !item->object().cast_actor())
++	{
++		ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError,
++			"! enemy_see_actor: Cannot cast pself to CActor! always return false");
++		return false;
++	}
++	return !Op22ActorVisibilityIds().empty();
++}
++
+ // Original export enumerates the HUD visibility list and ignores its receiver.
+ static luabind::object op22_enemys_see_actor(const CScriptGameObject*)
+ {
+@@ -556,6 +568,7 @@
+ 		.def("iterate_ruck", &CScriptGameObject::IterateRuck)
+ 		.def("is_empty_ruck", &op22_is_empty_ruck)
+ 		.def("enemys_see_actor", &op22_enemys_see_actor)
++		.def("enemy_see_actor", &op22_enemy_see_actor)
+ 		.def("iterate_belt", &CScriptGameObject::IterateBelt)
+ 
+ 		.def("mark_item_dropped",			&CScriptGameObject::MarkItemDropped)

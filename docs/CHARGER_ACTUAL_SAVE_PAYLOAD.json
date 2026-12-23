@@ -1,0 +1,51 @@
+{
+  "test": "read-only actual save payload validation",
+  "save_name": "op22_gboxcharger01.scop",
+  "save_sha256": "f99cb998de15fee66b881a62c6a4384258abc6015bda0511707ac3ae353765bd",
+  "decode": "lzo1x_decompress_safe (in-memory, exact decompressed byte count)",
+  "object_registry": {
+    "count": 32714,
+    "chunk_size_bytes": 6913341,
+    "all_records_consumed": 6913341
+  },
+  "entity": {
+    "index_zero_based": 3,
+    "class": "CSE_ALifeItemGameBox",
+    "section": "portable_charger",
+    "id": 39213,
+    "parent_id": 0,
+    "spawn_packet_bytes": 227,
+    "update_packet_bytes": 3,
+    "spawn_flags": "0x221",
+    "user_data_offset_in_spawn": 163,
+    "declared_payload_bytes": 64,
+    "actual_payload_bytes": 64,
+    "payload_hex": "6163756d6d000000803f0261665f656c65637472615f737061726b6c6572000000803e61665f64756d6d795f62617474657279000000403f6303050607088503",
+    "battery": {
+      "section": "acumm",
+      "state": 1.0
+    },
+    "sources": [
+      {
+        "section": "af_electra_sparkler",
+        "state": 0.25
+      },
+      {
+        "section": "af_dummy_battery",
+        "state": 0.75
+      }
+    ],
+    "ctime": {
+      "year_offset": 99,
+      "year": 2099,
+      "month": 3,
+      "day": 5,
+      "hour": 6,
+      "min": 7,
+      "sec": 8,
+      "msec": 901
+    },
+    "trailing_bytes": 0
+  },
+  "conclusion": "Actual server GBOX persisted exact portable_charger contents and timestamp to the test save. Binary payload proof distinct from live Lua binder restoration; the latter still requires observed diagnostic/runtime PASS."
+}

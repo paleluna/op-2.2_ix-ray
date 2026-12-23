@@ -1,0 +1,15 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrServerEntities/xrServer_Objects_ALife_script.cpp",
+  "depends_on": "op22-native-story-id.patch",
+  "before_sha256": "3f772b0ec3073c10a88c141295eb1a40d124fa4ec932ec9b271d763d63f59cba",
+  "after_sha256": "bd9f5fd51d247b1fd8ee22914a099e5113b44a7487f4ffc501e7a9798ade0112",
+  "patch_sha256": "c9b4ddfa71459e20f43812843e70049cdc097d2cb46ea3b10a6e5c288d7ff116",
+  "original": {
+    "registration": "1809b3ee8",
+    "thunk": "1803d9210",
+    "implementation": "1809aee90",
+    "contract": "Return actual server visual shared string or null."
+  },
+  "ix_contract": "CSE_Visual::get_visual returns *visual_name; export on CSE_ALifeDynamicObjectVisual only. No state or packet changes."
+}

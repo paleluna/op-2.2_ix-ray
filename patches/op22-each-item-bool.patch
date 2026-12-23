@@ -1,0 +1,11 @@
+--- a/gamedata/scripts/op22_compat.script
++++ b/gamedata/scripts/op22_compat.script
+@@ -200,7 +200,7 @@
+ 
+ -- IX-Ray passes (owner, item). OP simple visitors expect only item.
+ function each_item(owner,visitor)
+-    return owner:iterate_inventory(function(_,item) visitor(item) end,owner)
++    return owner:iterate_inventory(function(_,item) visitor(item); return false end,owner)
+ end
+ 
+ -- IX inventory slots from EInventorySlots. Zero denotes no active slot.

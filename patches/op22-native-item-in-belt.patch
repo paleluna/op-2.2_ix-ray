@@ -1,0 +1,57 @@
+diff --git a/src/xrGame/script_game_object_script3.cpp b/src/xrGame/script_game_object_script3.cpp
+index 52d6e1dc..fc27c44b 100644
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -36,9 +36,42 @@
+ #include "../xrScripts/exports/script_ini_file.h"
+ #include "ActorHelmet.h"
+ #include "Weapon.h"
++#include <cstring>
+ 
+ using namespace luabind;
+ 
++// OP-2.2 item_in_belt overloads: object membership, section substring,
++// and actual object ID (not the zero-based belt index). All return bool.
++static bool op22_belt_object(const CScriptGameObject *owner, CScriptGameObject *item)
++{
++	return owner && item && owner->IsOnBelt(item);
++}
++
++static bool op22_belt_section(const CScriptGameObject *owner, const char *section)
++{
++	if (!owner || !section) return false;
++	const u32 count = owner->BeltSize();
++	for (u32 i = 0; i < count; ++i)
++	{
++		const CScriptGameObject *item = owner->ItemOnBelt(i);
++		if (item && item->Section() && std::strstr(item->Section(), section)) return true;
++	}
++	return false;
++}
++
++static bool op22_belt_id(const CScriptGameObject *owner, u32 id)
++{
++	if (!owner) return false;
++	const u32 count = owner->BeltSize();
++	for (u32 i = 0; i < count; ++i)
++	{
++		const CScriptGameObject *item = owner->ItemOnBelt(i);
++		if (item && item->ID() == id) return true;
++	}
++	return false;
++}
++
++
+ class_<CScriptGameObject> script_register_game_object2(class_<CScriptGameObject> &&instance)
+ {
+ 	return std::move(instance)
+@@ -500,6 +533,9 @@ class_<CScriptGameObject> script_register_game_object2(class_<CScriptGameObject>
+ 		// FFx0001 --
+ 
+ 		.def("is_on_belt",					&CScriptGameObject::IsOnBelt)
++		.def("item_in_belt",				&op22_belt_object)
++		.def("item_in_belt",				&op22_belt_section)
++		.def("item_in_belt",				&op22_belt_id)
+ 		.def("item_on_belt",				&CScriptGameObject::ItemOnBelt) 
+ 		.def("belt_count",					&CScriptGameObject::BeltSize)  													   
+ 		.def("get_actor_max_weight",		&CScriptGameObject::GetActorMaxWeight)

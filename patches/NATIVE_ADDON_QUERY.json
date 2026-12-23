@@ -1,0 +1,15 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/script_game_object_script3.cpp",
+  "depends_on": "op22-native-belt-immunities.patch",
+  "before_sha256": "c01296e9af9a86e4586e7baf4eec99080f44c1074a36f6a448f3fac2739286ca",
+  "after_sha256": "59a261a23255c3b9d1651cb38ea897e8da521eaa29b5b17cdd8d8836b7943b11",
+  "patch_sha256": "d877ed4097991b7c44b17ff3a54956b41325919a5f748bf75105cd9ed21dd6de",
+  "original": {
+    "has_scope": "1805dda90 -> 18089f300",
+    "has_silencer": "1805dd9c0 -> 18089f240",
+    "has_grenadelauncher": "1805dd8f0 -> 18089f2a0",
+    "contract": "True for permanent or attachable-and-present addon; non-weapon logs and returns false. All three are called consecutively in real rx_wmgr NPC update."
+  },
+  "ix_contract": "Alias existing CScriptGameObject::Weapon_Is*Attached methods, semantic equality verified against CWeapon::Is*Attached. No modification of game weapon behavior."
+}

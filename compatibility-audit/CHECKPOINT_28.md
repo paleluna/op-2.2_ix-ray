@@ -1,0 +1,6 @@
+# Checkpoint 28 — GBOX actual data and uninitialized packet length
+
+- Dedicated GBOX classes built, five PE/PDB pairs verified, actual container created and actual ACBinder `PushItem` called. Original script clsid `game_box` verified. First direct server probe used generic `alife():object` Lua type and failed (probe-only, not original binder path; preserved original class registrations). Client test reached actual save/readback; [first retest](../docs/RUNTIME_TEST_27_GBOX_LIVE_RETEST.json).
+- [Diagnostic test 28](../docs/RUNTIME_TEST_28_NET_PACKET_INIT.json): fresh Lua `net_packet():w_tell()` returned 55, binder payload length 266 instead of 18, server roundtrip returned same 266 bytes containing uninitialized garbage before intended payload. Real cause: IX `NET_Packet` default constructor set cursor/time but never initialized `B.count`. This also threatens other packet users. Patch sets `B.count=0`; no format or packet capacity changes. Broad rebuild underway. Probe restored by SHA-256; no crash masked.
+- Next: verify fresh packet count 0, actual binder packet length 18 (af_medusa NUL + two floats), exact readback and empty clear, then separate save/load. Keep earlier intermittent inventory callback C++ exception open and check `is_empty_ruck` directly. Do not claim stable game yet.
+- Local repo/dev only; no Git history changes.

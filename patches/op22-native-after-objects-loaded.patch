@@ -1,0 +1,55 @@
+--- a/src/xrGame/alife_storage_manager.h
++++ b/src/xrGame/alife_storage_manager.h
+@@ -22,6 +22,7 @@
+ 	const char*			m_section;
+ 	// nullopt means an older save has no recorded developer-mode metadata.
+ 	std::optional<bool> m_op22_saved_dev_mode = false;
++	void OP22AfterObjectsLoaded();
+ private:
+ 			void	prepare_objects_for_save();
+ 			void	load					(void *buffer, const u32 &buffer_size, const char* file_name);
+--- a/src/xrGame/alife_storage_manager.cpp
++++ b/src/xrGame/alife_storage_manager.cpp
+@@ -43,6 +43,24 @@
+ 	return loose;
+ }
+ 
++// OP-2.2 lifecycle hook is a configured no-argument Lua callback. It is
++// optional, and the original reads [alife] rather than a hard-coded function.
++void CALifeStorageManager::OP22AfterObjectsLoaded()
++{
++	constexpr const char* Key = "after_objs_load_callback";
++	if (!pSettings || !pSettings->section_exist("alife") || !pSettings->line_exist("alife", Key)) return;
++	const char* callback_name = pSettings->r_string("alife", Key);
++	if (!callback_name || !*callback_name) return;
++	luabind::functor<void> callback;
++	if (!ai().script_engine().functor(callback_name, callback))
++	{
++		Msg("! ERROR callback [%s] set to non exists functor [%s]", Key, callback_name);
++		return;
++	}
++	callback();
++	Msg("* OP22 after_objs_load_callback completed");
++}
++
+ CALifeStorageManager::~CALifeStorageManager()
+ {
+ }
+@@ -170,6 +188,7 @@
+ 	spawns().load(source, file_name);
+ 	graph().on_load();
+ 	objects().load(source);
++	OP22AfterObjectsLoaded(); // original load path: before register_object/on_register
+ 
+ 	VERIFY(can_register_objects());
+ 	can_register_objects(false);
+--- a/src/xrGame/alife_update_manager.cpp
++++ b/src/xrGame/alife_update_manager.cpp
+@@ -275,6 +275,7 @@
+ 	can_register_objects				(false);
+ 	spawn_new_objects					();
+ 	can_register_objects				(true);
++	OP22AfterObjectsLoaded(); // original fresh game: after object creation, before on_register
+ 
+ 	CALifeObjectRegistry::OBJECT_REGISTRY::iterator	I = objects().objects().begin();
+ 	CALifeObjectRegistry::OBJECT_REGISTRY::iterator	E = objects().objects().end();

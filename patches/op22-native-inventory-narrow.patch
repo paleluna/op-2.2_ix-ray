@@ -1,0 +1,230 @@
+diff --git a/src/xrGame/Inventory.h b/src/xrGame/Inventory.h
+--- a/src/xrGame/Inventory.h
++++ b/src/xrGame/Inventory.h
+@@ -52,6 +52,7 @@
+ 	bool Slot(u16 slot_id, PIItem pIItem, bool bNotActivate = false, bool strict_placement = false);
+ 	bool Belt(PIItem pIItem, bool strict_placement = false);
+ 	bool Ruck(PIItem pIItem, bool strict_placement = false);
++	bool OP22MoveOwnedItemToRuck(PIItem item);
+ 
+ 	bool InSlot(const CInventoryItem* pIItem) const;
+ 	bool InBelt(const CInventoryItem* pIItem) const;
+@@ -129,6 +130,7 @@
+ 	void SetBeltUseful(bool belt_useful) { m_bBeltUseful = belt_useful; }
+ 
+ 	void SetSlotsBlocked(u16 mask, bool bBlock);
++	void OP22ClearBlockedSlots();
+ 
+ 	void BlockSlot(u16 slot_id);
+ 	void UnblockSlot(u16 slot_id);
+diff --git a/src/xrGame/Inventory.cpp b/src/xrGame/Inventory.cpp
+--- a/src/xrGame/Inventory.cpp
++++ b/src/xrGame/Inventory.cpp
+@@ -764,6 +764,57 @@
+ 	return true;
+ }
+ 
++// Observed OP Lua callsites use only move-to-ruck from an owned slot or belt.
++// Do not clone/recreate the item, bypass capacity rules, or fire ownership events.
++bool CInventory::OP22MoveOwnedItemToRuck(PIItem item)
++{
++	if (!item || !m_pOwner || !m_pOwner->cast_actor() || item->m_pInventory != this)
++		return false;
++
++	auto* owner_object = m_pOwner->cast_game_object();
++	if (!owner_object || item->object().H_Parent() != owner_object->dcast_CObject() ||
++		std::find(m_all.begin(), m_all.end(), item) == m_all.end())
++		return false;
++
++	// Original CanPutInRuck rejects an item already present in the ruck vector.
++	if (InRuck(item) || std::find(m_ruck.begin(), m_ruck.end(), item) != m_ruck.end())
++		return false;
++
++	if (InSlot(item))
++	{
++		const u16 slot = item->CurrSlot();
++		if (slot < FirstSlot() || slot > LastSlot() || ItemFromSlot(slot) != item)
++			return false;
++	}
++	else if (!InBelt(item) || std::find(m_belt.begin(), m_belt.end(), item) == m_belt.end())
++		return false;
++
++	const CObject* owner_identity = owner_object->dcast_CObject();
++	const u16 owner_id = owner_identity->ID();
++	const CObject* item_identity = item->object().dcast_CObject();
++	const u16 item_id = item->object_id();
++	if (!Ruck(item))
++		return false;
++
++	// The native move may call Lua. Re-resolve identity after callbacks before
++	// an optional UI-only reconciliation; never use a stale item pointer here.
++	if (auto* ui = CurrentGameUI())
++	{
++		CObject* live_owner = Level().Objects.net_Find(owner_id);
++		CObject* live_item = Level().Objects.net_Find(item_id);
++		if (live_owner && live_owner == owner_identity && !live_owner->getDestroy() &&
++			live_item && live_item == item_identity && !live_item->getDestroy() && live_item->H_Parent() == live_owner &&
++			Level().CurrentViewEntity() == live_owner)
++		{
++			auto* game_item = live_item->cast_game_object();
++			auto* current_item = game_item ? game_item->cast_inventory_item() : nullptr;
++			if (current_item && current_item->m_pInventory == this && current_item->CurrPlace() == eItemPlaceRuck)
++				ui->OnInventoryAction(current_item, GE_OWNERSHIP_TAKE);
++		}
++	}
++	return true;
++}
++
+ void CInventory::Activate(u16 slot, bool bForce, bool ForceHide)
+ {
+ 	if (!OnServer())
+@@ -1990,6 +2041,15 @@
+ 	}
+ }
+ 
++// Original OP indices 0..14 map to IX storage indices 1..15.
++// This is a counter reset only: no activation of previous/current slot.
++void CInventory::OP22ClearBlockedSlots()
++{
++	for (u16 slot = FirstSlot(); slot <= 15 && slot <= LastSlot() && slot < m_blocked_slots.size(); ++slot)
++		if (m_blocked_slots[slot] > 0)
++			m_blocked_slots[slot] = 0;
++}
++
+ void CInventory::BlockSlot(u16 slot_id)
+ {
+ 	++m_blocked_slots[slot_id];
+diff --git a/src/xrGame/script_game_object_script3.cpp b/src/xrGame/script_game_object_script3.cpp
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -39,6 +39,7 @@
+ #include "ActorHelmet.h"
+ #include "Inventory.h"
+ #include "InventoryOwner.h"
++#include "Level.h"
+ #include "Weapon.h"
+ #include "WeaponAmmo.h"
+ #include "WeaponMagazined.h"
+@@ -47,6 +48,59 @@
+ #include <cstring>
+ 
+ using namespace luabind;
++
++// OP-2.2 one-argument iterator: each callback receives only the owned item.
++// Snapshot IDs/identity before invoking Lua: an actual OP caller moves a belt item
++// to the ruck inside this callback, invalidating a live vector iterator.
++static void op22_iterate_owned_place(const CScriptGameObject* self, luabind::functor<void> functor, bool belt)
++{
++	if (!self)
++		return;
++	auto* owner = self->object().cast_inventory_owner();
++	if (!owner)
++	{
++		ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "CScriptGameObject::IterateInventory non-CInventoryOwner object !!!");
++		return;
++	}
++
++	CObject* owner_identity = self->object().dcast_CObject();
++	const u16 owner_id = owner_identity->ID();
++	struct SnapshotEntry { u16 id; const CObject* identity; };
++	xr_vector<SnapshotEntry> snapshot;
++	const auto& items = belt ? owner->inventory().m_belt : owner->inventory().m_ruck;
++	snapshot.reserve(items.size());
++	for (auto* item : items)
++		if (item)
++			snapshot.push_back({ item->object_id(), item->object().dcast_CObject() });
++
++	for (const auto& entry : snapshot)
++	{
++		CObject* live_owner = Level().Objects.net_Find(owner_id);
++		if (live_owner != owner_identity || !live_owner || live_owner->getDestroy())
++			return;
++		auto* owner_game = live_owner->cast_game_object();
++		auto* current_owner = owner_game ? owner_game->cast_inventory_owner() : nullptr;
++		if (!current_owner)
++			return;
++
++		CObject* live_object = Level().Objects.net_Find(entry.id);
++		if (live_object != entry.identity || !live_object || live_object->getDestroy() || live_object->H_Parent() != live_owner)
++			continue;
++		auto* game_item = live_object->cast_game_object();
++		auto* item = game_item ? game_item->cast_inventory_item() : nullptr;
++		auto& inventory = current_owner->inventory();
++		if (!item || item->m_pInventory != &inventory)
++			continue;
++		const auto& live_items = belt ? inventory.m_belt : inventory.m_ruck;
++		if (std::find(live_items.begin(), live_items.end(), item) == live_items.end())
++			continue;
++		if ((belt && !inventory.InBelt(item)) || (!belt && !inventory.InRuck(item)))
++			continue;
++
++		functor(game_item->lua_game_object()); // original one-arg iterator ignores callback return
++	}
++}
++
+ 
+ // OP-2.2 game_object:is_artefact is a native class predicate.
+ static bool op22_is_artefact(const CScriptGameObject* object)
+@@ -566,10 +620,21 @@
+ 		.def("iterate_inventory",			&CScriptGameObject::IterateInventory)
+ 		.def("iterate_inventory_box",		&CScriptGameObject::IterateInventoryBox)
+ 		.def("iterate_ruck", &CScriptGameObject::IterateRuck)
++		.def("iterate_ruck", +[](const CScriptGameObject* self, luabind::functor<void> fn) { op22_iterate_owned_place(self, fn, false); })
+ 		.def("is_empty_ruck", &op22_is_empty_ruck)
+ 		.def("enemys_see_actor", &op22_enemys_see_actor)
+ 		.def("enemy_see_actor", &op22_enemy_see_actor)
+ 		.def("iterate_belt", &CScriptGameObject::IterateBelt)
++		.def("iterate_belt", +[](const CScriptGameObject* self, luabind::functor<void> fn) { op22_iterate_owned_place(self, fn, true); })
++		.def("inventory_move_item", +[](const CScriptGameObject* self, CScriptGameObject* object, u32 destination, bool /*force*/)
++		{
++			// The original force flag is not used for RUCK. Other destinations are not implemented.
++			if (destination != 16 || !self || !object || !self->object().cast_actor())
++				return false;
++			auto* owner = self->object().cast_inventory_owner();
++			auto* item = object->object().cast_inventory_item();
++			return owner && item && owner->inventory().OP22MoveOwnedItemToRuck(item);
++		})
+ 
+ 		.def("mark_item_dropped",			&CScriptGameObject::MarkItemDropped)
+ 		.def("marked_dropped",				&CScriptGameObject::MarkedDropped)
+@@ -683,6 +748,17 @@
+ 		.def("bones_protection_sect", &CScriptGameObject::bones_protection_sect)	
+ 
+ 		// FFx0001 ++
++		.def("clear_blocked_slots", +[](const CScriptGameObject* self)
++		{
++			auto* actor = self ? self->object().cast_actor() : nullptr;
++			auto* owner = self ? self->object().cast_inventory_owner() : nullptr;
++			if (!actor || !owner)
++			{
++				ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "clear_blocked_weapon : cannot access class member CActor!");
++				return;
++			}
++			owner->inventory().OP22ClearBlockedSlots();
++		})
+ 		.def("is_ruck_to_default", &CScriptGameObject::IsDefaultToRuck)
+ 		.def("set_ruck_to_default", &CScriptGameObject::SetDefaultToRuck)
+ 		.def("get_entity_ignored_by_monsters_state", &CScriptGameObject::GetEntityIgnoredByMonstersState)
+diff --git a/src/xrGame/InventoryOwner_script.cpp b/src/xrGame/InventoryOwner_script.cpp
+--- a/src/xrGame/InventoryOwner_script.cpp
++++ b/src/xrGame/InventoryOwner_script.cpp
+@@ -6,11 +6,19 @@
+ #include "inventory_space.h"
+ using namespace luabind;
+ 
++// Only the confirmed legacy RUCK destination is exported here.
++struct op22_inventory_ruck_tag {};
++
+ #pragma optimize("s",on)
+ void CInventoryOwner::script_register(lua_State *L)
+ {
+ 	module(L)
+ 		[
++			class_<op22_inventory_ruck_tag>("inventory_slots")
++			.enum_("slots")
++			[
++				luabind::value("RUCK", 16)
++			],
+ 			class_<CInventory>("CInventory")
+ 			.def("TotalWeight", &CInventory::TotalWeight)
+ 			.def("CalcTotalWeight", &CInventory::CalcTotalWeight)

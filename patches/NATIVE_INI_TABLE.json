@@ -1,0 +1,15 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrServerEntities/xrServer_Objects_script.cpp",
+  "depends_on": "op22-native-set-ini-lua-string.patch",
+  "before_sha256": "44206897290f7f99b1a0da5afb94f67790dac98bff88485a3f3b007edcf28e9e",
+  "after_sha256": "fbdd357feb088dfd2ef8639629b7811bbf5f9b6e974fa054c3f5594a4efefe3c",
+  "patch_sha256": "cab8ef77854bef4d45aa6924df59a9ce7ccd5fda54a459eceb7f6a9f9fdac182",
+  "original": {
+    "registration": "1809a5d20",
+    "get": "1809a2c90 -> 1809a3870 -> 1803bd240 -> 1803bd3c0 -> 1800068a0 lua_pushstring",
+    "set": "1809a2270 -> 1809a2b60",
+    "contract": "Read fresh two-level INI table, all values strings or nil. Set section string -> table, key string or int conversion, bool true/false, float %f, strings up to 511 truncated, invalid entries skipped. Shared string limit 4096."
+  },
+  "ix_contract": "Use CInifile::sections and existing validated setter; no save layout changes. Oversize section/key/line rejected safely instead of original fixed buffer overflow; raw<2> injects calling Lua state."
+}

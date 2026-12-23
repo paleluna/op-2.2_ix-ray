@@ -1,0 +1,258 @@
+{
+  "time_table": {
+    "test": {
+      "test": "time-table-new-game",
+      "bin": "bin_ixray_time",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+      "natural_exit": false,
+      "ended_by_test": true,
+      "exit_code": -1,
+      "log_present": true,
+      "log_sha256": "7B977EC71F51BC8E1A3FEAB20235DA56381A03E503F3A9E6BF95598F7BA89E2C",
+      "dltx_errors": 0,
+      "reached_new_game": true,
+      "log_file": "ixray-2026.12.23-11.20.18-local.log",
+      "unique_lua_errors": [
+        {
+          "message": "[LUA] Error: obj_breakable_s",
+          "occurrences": 2,
+          "first_log_line": 243
+        },
+        {
+          "message": "[LUA] Error: [string \"se_respawn\"]:386: attempt to index field 'actor' (a nil value)",
+          "occurrences": 14,
+          "first_log_line": 779
+        },
+        {
+          "message": "[LUA] Error: [string \"bind_lc\"]:24: attempt to index field 'actor' (a nil value)",
+          "occurrences": 10,
+          "first_log_line": 841
+        },
+        {
+          "message": "[LUA] Error: [string \"_G\"]:460: attempt to index local 'obj1' (a nil value)",
+          "occurrences": 4,
+          "first_log_line": 904
+        }
+      ],
+      "callbacks": [
+        "OP22 missing callback: on_object_hit",
+        "OP22 missing callback: infoportion_disable"
+      ],
+      "first_runtime_error": {
+        "log_line": 779,
+        "message": "[LUA] Error: [string \"se_respawn\"]:386: attempt to index field 'actor' (a nil value)",
+        "symbolized_stack": [
+          "Frame 1: xrScripts!CScriptEngine::lua_error+0xB1 - IXRAY_SOURCE/src/xrScripts/script_engine.cpp:72",
+          "Frame 2: xrGame!luabind::detail::proxy_member_void_caller<unsigned int const *>::~proxy_member_void_caller<unsigned int const *>+0x5F - IXRAY_BUILD/_deps/luabind-src/luabind/include/luabind/detail/call_member.hpp:286",
+          "Frame 3: xrGame!CScriptBinderObjectWrapper::shedule_Update+0x8E - IXRAY_SOURCE/src/xrGame/script_binder_object_wrapper.cpp:152",
+          "Frame 4: xrGame!CScriptBinder::shedule_Update+0x7A - IXRAY_SOURCE/src/xrGame/script_binder.cpp:160",
+          "Frame 5: xrGame!CSpaceRestrictor::shedule_Update+0x67 - IXRAY_SOURCE/src/xrGame/space_restrictor.cpp:256",
+          "Frame 6: xrEngineCore!CSheduler::ProcessStep+0x1A3 - IXRAY_SOURCE/src/xrEngine/xrSheduler.cpp:317",
+          "Frame 7: xrEngineCore!CSheduler::Update+0x21D - IXRAY_SOURCE/src/xrEngine/xrSheduler.cpp:391",
+          "Frame 8: xrEngineCore!XRay::Engine::GameThread+0x1C0 - IXRAY_SOURCE/src/xrEngine/EngineThreading.cpp:62",
+          "Frame 9: CONCRT140!Concurrency::details::_AsyncTaskCollection::_Destroy+0x807",
+          "Frame 10: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x262A",
+          "Frame 11: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x188A",
+          "Frame 12: CONCRT140!Concurrency::details::_TaskCollection::_Schedule+0xBD0",
+          "Frame 13: KERNEL32!BaseThreadInitThunk+0x17",
+          "Frame 14: ntdll!RtlUserThreadStart+0x2C"
+        ]
+      }
+    },
+    "probe": "PASS 14 aliases; leap day 2012-02-29 23:59:59.999; midnight rollover; independent table; live msec=315",
+    "patch": "patches/op22-native-time-table.patch",
+    "temporary_probe_restored_sha256": "21d17ed06ec346a983f9a226593981995764fc9c5afaeea2f1d908d49285e105"
+  },
+  "actor_gates": {
+    "test": {
+      "test": "actor-lifecycle-new-game",
+      "bin": "bin_ixray_time",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+      "natural_exit": false,
+      "ended_by_test": true,
+      "exit_code": -1,
+      "log_present": true,
+      "log_sha256": "789F032ACB80CB19E8B7595F71F5102869FC41B98EBCF467D7532BB7616E1B93",
+      "dltx_errors": 0,
+      "reached_new_game": true,
+      "log_file": "ixray-2026.12.23-11.22.54-local.log",
+      "unique_lua_errors": [
+        {
+          "message": "[LUA] Error: obj_breakable_s",
+          "occurrences": 2,
+          "first_log_line": 243
+        },
+        {
+          "message": "[LUA] Error: C++ exception",
+          "occurrences": 1,
+          "first_log_line": 736
+        }
+      ],
+      "callbacks": [
+        "OP22 missing callback: on_object_hit",
+        "OP22 missing callback: infoportion_disable"
+      ],
+      "first_runtime_error": {
+        "log_line": 736,
+        "message": "[LUA] Error: C++ exception",
+        "symbolized_stack": [
+          "Frame 1: xrScripts!CScriptEngine::lua_error+0xB1 - IXRAY_SOURCE/src/xrScripts/script_engine.cpp:72",
+          "Frame 2: xrGame!luabind::detail::proxy_member_void_caller<>::~proxy_member_void_caller<>+0x47 - IXRAY_BUILD/_deps/luabind-src/luabind/include/luabind/detail/call_member.hpp:286",
+          "Frame 3: xrGame!CScriptBinderObjectWrapper::reinit+0x2C - IXRAY_SOURCE/src/xrGame/script_binder_object_wrapper.cpp:28",
+          "Frame 4: xrGame!CScriptBinder::reinit+0x1A - IXRAY_SOURCE/src/xrGame/script_binder.cpp:50",
+          "Frame 5: xrGame!CGameObject::net_Spawn+0x6D5 - IXRAY_SOURCE/src/xrGame/GameObject.cpp:384",
+          "Frame 6: xrGame!CPhysicsShellHolder::net_Spawn+0x25 - IXRAY_SOURCE/src/xrGame/PhysicsShellHolder.cpp:103",
+          "Frame 7: xrGame!CEntity::net_Spawn+0x67D - IXRAY_SOURCE/src/xrGame/Entity.cpp:209",
+          "Frame 8: xrGame!CEntityAlive::net_Spawn+0x37 - IXRAY_SOURCE/src/xrGame/entity_alive.cpp:296",
+          "Frame 9: xrGame!CActor::net_Spawn+0x37A - IXRAY_SOURCE/src/xrGame/Actor_Network.cpp:575",
+          "Frame 10: xrGame!CLevel::g_sv_Spawn+0x99 - IXRAY_SOURCE/src/xrGame/Level_network_spawn.cpp:103",
+          "Frame 11: xrGame!CLevel::cl_Process_Spawn+0x17E - IXRAY_SOURCE/src/xrGame/Level_network_spawn.cpp:49",
+          "Frame 12: xrGame!CLevel::ProcessGameEvents+0x21F - IXRAY_SOURCE/src/xrGame/Level.cpp:514",
+          "Frame 13: xrGame!CLevel::OnFrame+0x3B5 - IXRAY_SOURCE/src/xrGame/Level.cpp:681",
+          "Frame 14: xrEngineCore!CRegistrator<pureFrame>::Process<&pureFrame::`vcall'{0}'>+0x5E - IXRAY_SOURCE/src/xrEngine/pure.h:129",
+          "Frame 15: xrEngineCore!CRenderDevice::FrameMove+0x29F - IXRAY_SOURCE/src/xrEngine/device.cpp:633",
+          "Frame 16: xrEngineCore!CRenderDevice::on_idle+0x4AB - IXRAY_SOURCE/src/xrEngine/device.cpp:249",
+          "Frame 17: xrEngineCore!CRenderDevice::message_loop+0x161 - IXRAY_SOURCE/src/xrEngine/device.cpp:428",
+          "Frame 18: xrEngineCore!CRenderDevice::Run+0x122 - IXRAY_SOURCE/src/xrEngine/device.cpp:463",
+          "Frame 19: xrEngineCore!EngineLoopAndDestroy+0x69 - IXRAY_SOURCE/src/xrEngine/x_ray.cpp:265",
+          "Frame 20: xrEngine!CApplication::Run+0x8E9 - IXRAY_SOURCE/src/xrPlay/Application.cpp:50",
+          "Frame 21: xrEngine!WinMain+0x48 - IXRAY_SOURCE/src/xrPlay/xrPlay.cpp:6",
+          "Frame 22: KERNEL32!BaseThreadInitThunk+0x17",
+          "Frame 23: ntdll!RtlUserThreadStart+0x2C"
+        ]
+      }
+    },
+    "mock_checks": {
+      "passed": 9,
+      "checks": [
+        "verified source/patch hashes: gamedata/scripts/cse/se_respawn.script",
+        "verified source/patch hashes: gamedata/scripts/binders/bind_lc.script",
+        "verified source/patch hashes: gamedata/scripts/xr_logic.script",
+        "Lua syntax: gamedata/scripts/cse/se_respawn.script",
+        "Lua syntax: gamedata/scripts/binders/bind_lc.script",
+        "Lua syntax: gamedata/scripts/xr_logic.script",
+        "actor absent: respawn and level changers defer, do not access coordinates",
+        "actor absent: actor-specific positive and negative rules false; timer still switches",
+        "actor present: original distance and respawn behavior preserved"
+      ],
+      "scope": "syntax and mocked lifecycle only"
+    },
+    "patch": "patches/op22-actor-lifecycle.patch",
+    "assessment": "Actor reinit C++ exception occurred before actor net_spawn; guards covered only actor-dependent callbacks; no claim gameplay stability."
+  },
+  "zoom_bridge": {
+    "test": {
+      "test": "zoom-bridge-new-game",
+      "bin": "bin_ixray_time",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+      "natural_exit": false,
+      "ended_by_test": true,
+      "exit_code": -1,
+      "log_present": true,
+      "log_sha256": "725F9186A77F61AA1174498D97DC2B121F302EECE98DF4AAAD26BB824ED57B3B",
+      "dltx_errors": 0,
+      "reached_new_game": true,
+      "log_file": "ixray-2026.12.23-11.26.50-local.log",
+      "unique_lua_errors": [
+        {
+          "message": "[LUA] Error: obj_breakable_s",
+          "occurrences": 2,
+          "first_log_line": 243
+        },
+        {
+          "message": "[LUA] Error: [string \"inventory\"]:279: attempt to call method 'item_in_belt' (a nil value)",
+          "occurrences": 1,
+          "first_log_line": 742
+        }
+      ],
+      "callbacks": [
+        "OP22 missing callback: on_object_hit",
+        "OP22 missing callback: infoportion_disable",
+        "OP22 missing callback: on_before_actor_change_level",
+        "OP22 missing callback: on_after_fail_actor_change_level"
+      ],
+      "first_runtime_error": {
+        "log_line": 742,
+        "message": "[LUA] Error: [string \"inventory\"]:279: attempt to call method 'item_in_belt' (a nil value)",
+        "symbolized_stack": [
+          "Frame 1: xrScripts!CScriptEngine::lua_error+0xB1 - IXRAY_SOURCE/src/xrScripts/script_engine.cpp:72",
+          "Frame 2: xrGame!CScriptBinderObjectWrapper::net_Spawn+0xA7 - IXRAY_SOURCE/src/xrGame/script_binder_object_wrapper.cpp:47",
+          "Frame 3: xrGame!CScriptBinder::net_Spawn+0x112 - IXRAY_SOURCE/src/xrGame/script_binder.cpp:112",
+          "Frame 4: xrGame!CGameObject::net_Spawn+0xAB4 - IXRAY_SOURCE/src/xrGame/GameObject.cpp:462",
+          "Frame 5: xrGame!CPhysicsShellHolder::net_Spawn+0x25 - IXRAY_SOURCE/src/xrGame/PhysicsShellHolder.cpp:103",
+          "Frame 6: xrGame!CEntity::net_Spawn+0x67D - IXRAY_SOURCE/src/xrGame/Entity.cpp:209",
+          "Frame 7: xrGame!CEntityAlive::net_Spawn+0x37 - IXRAY_SOURCE/src/xrGame/entity_alive.cpp:296",
+          "Frame 8: xrGame!CActor::net_Spawn+0x37A - IXRAY_SOURCE/src/xrGame/Actor_Network.cpp:575",
+          "Frame 9: xrGame!CLevel::g_sv_Spawn+0x99 - IXRAY_SOURCE/src/xrGame/Level_network_spawn.cpp:103",
+          "Frame 10: xrGame!CLevel::cl_Process_Spawn+0x17E - IXRAY_SOURCE/src/xrGame/Level_network_spawn.cpp:49",
+          "Frame 11: xrGame!CLevel::ProcessGameEvents+0x21F - IXRAY_SOURCE/src/xrGame/Level.cpp:514",
+          "Frame 12: xrGame!CLevel::OnFrame+0x3B5 - IXRAY_SOURCE/src/xrGame/Level.cpp:681",
+          "Frame 13: xrEngineCore!CRegistrator<pureFrame>::Process<&pureFrame::`vcall'{0}'>+0x5E - IXRAY_SOURCE/src/xrEngine/pure.h:129",
+          "Frame 14: xrEngineCore!CRenderDevice::FrameMove+0x29F - IXRAY_SOURCE/src/xrEngine/device.cpp:633",
+          "Frame 15: xrEngineCore!CRenderDevice::on_idle+0x4AB - IXRAY_SOURCE/src/xrEngine/device.cpp:249",
+          "Frame 16: xrEngineCore!CRenderDevice::message_loop+0x161 - IXRAY_SOURCE/src/xrEngine/device.cpp:428",
+          "Frame 17: xrEngineCore!CRenderDevice::Run+0x122 - IXRAY_SOURCE/src/xrEngine/device.cpp:463",
+          "Frame 18: xrEngineCore!EngineLoopAndDestroy+0x69 - IXRAY_SOURCE/src/xrEngine/x_ray.cpp:265",
+          "Frame 19: xrEngine!CApplication::Run+0x8E9 - IXRAY_SOURCE/src/xrPlay/Application.cpp:50",
+          "Frame 20: xrEngine!WinMain+0x48 - IXRAY_SOURCE/src/xrPlay/xrPlay.cpp:6",
+          "Frame 21: KERNEL32!BaseThreadInitThunk+0x17",
+          "Frame 22: ntdll!RtlUserThreadStart+0x2C"
+        ]
+      }
+    },
+    "mock_checks": {
+      "passed": 7,
+      "checks": [
+        "verified hashes: gamedata/scripts/op22_compat.script",
+        "verified hashes: gamedata/scripts/binders/bind_actor.script",
+        "Lua syntax: gamedata/scripts/op22_compat.script",
+        "Lua syntax: gamedata/scripts/binders/bind_actor.script",
+        "IX owner+weapon translated into OP active_item for both events",
+        "native OP callback preserved and unregister uses exact selected IDs",
+        "missing callbacks reported safely, no invalid enum passed"
+      ],
+      "scope": "syntax and mock callback semantics"
+    },
+    "probe": [
+      "before object_binder.reinit",
+      "after object_binder.reinit",
+      "before inventory_info",
+      "after inventory_info",
+      "before infoportion_disable",
+      "after infoportion_disable",
+      "before article_info",
+      "after article_info",
+      "before trade_sell_buy_item",
+      "after trade_sell_buy_item",
+      "before task_state",
+      "after task_state",
+      "before level_border_enter",
+      "after level_border_enter",
+      "before level_border_exit",
+      "after level_border_exit",
+      "before take_item_from_box",
+      "after take_item_from_box",
+      "before use_object",
+      "after use_object",
+      "before death",
+      "after death",
+      "before bind_keyboard_events",
+      "after bind_keyboard_events",
+      "before on_object_hit",
+      "after on_object_hit",
+      "before bind_zoom_events",
+      "after bind_zoom_events",
+      "before on_before_actor_change_level",
+      "after on_before_actor_change_level",
+      "before on_after_fail_actor_change_level",
+      "after on_after_fail_actor_change_level",
+      "net_spawn entered",
+      "db.actor registered id=0"
+    ],
+    "patch": "patches/op22-zoom-bridge.patch",
+    "assessment": "Actor reinit fully completed; actor net_spawn entered and db.actor registered id=0. Prior generic C++ exception not reproduced; first new runtime barrier inventory:279 missing item_in_belt. No first actor update observed yet."
+  }
+}

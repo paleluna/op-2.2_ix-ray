@@ -1,0 +1,42 @@
+diff --git a/src/xrGame/game_object_space.h b/src/xrGame/game_object_space.h
+--- a/src/xrGame/game_object_space.h
++++ b/src/xrGame/game_object_space.h
+@@ -78,6 +78,7 @@
+ 		eActorBeforeDeath,
+ 		eActorHudAnimationEnd,
+ 		eOnBestEnemySelected,
++		eInfoPortionDisable,
+ 
+ 		eDummy = u32(-1),
+ 	};
+diff --git a/src/xrGame/script_game_object_script.cpp b/src/xrGame/script_game_object_script.cpp
+--- a/src/xrGame/script_game_object_script.cpp
++++ b/src/xrGame/script_game_object_script.cpp
+@@ -106,6 +106,7 @@
+ 				value("patrol_path_in_point",		int(GameObject::ePatrolPathInPoint)),
+ 				value("inventory_pda",				int(GameObject::eInventoryPda)),
+ 				value("inventory_info",				int(GameObject::eInventoryInfo)),
++				value("infoportion_disable",		int(GameObject::eInfoPortionDisable)),
+ 				value("article_info",				int(GameObject::eArticleInfo)),
+ 				value("use_object",					int(GameObject::eUseObject)),
+ 				value("hit",						int(GameObject::eHit)),
+diff --git a/src/xrGame/actor_communication.cpp b/src/xrGame/actor_communication.cpp
+--- a/src/xrGame/actor_communication.cpp
++++ b/src/xrGame/actor_communication.cpp
+@@ -142,9 +142,14 @@
+ 
+ void CActor::OnDisableInfo(shared_str info_id) const
+ {
++	const bool had_info = CInventoryOwner::HasInfo(info_id);
+ 	CInventoryOwner::OnDisableInfo(info_id);
+-
+-	if (!CurrentGameUI()->TalkMenu)
++	if (!had_info)
++		return;
++
++	callback(GameObject::eInfoPortionDisable)(lua_game_object(), *info_id);
++
++	if (!CurrentGameUI() || !CurrentGameUI()->TalkMenu)
+ 		return;
+ 
+ 	//только если находимся в режиме single

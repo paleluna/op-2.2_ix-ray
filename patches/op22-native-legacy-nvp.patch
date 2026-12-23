@@ -1,0 +1,470 @@
+--- a/src/xrGame/ActorInput.cpp
++++ b/src/xrGame/ActorInput.cpp
+@@ -1950,8 +1950,7 @@
+ 
+ void CActor::SwitchNightVision()
+ {
+-	PIItem item_from_slot = inventory().ItemFromSlot(NVG_SLOT);
+-	CNVG* oNVG = item_from_slot != nullptr ? smart_cast<CNVG*>(item_from_slot) : nullptr;
++	CNVG* oNVG = CNVG::FindEquipped(inventory());
+ 
+ 	bool has_nvg = GetOutfit() && GetOutfit()->GetNV_Sect().size() > 0 || GetHelmet() && GetHelmet()->GetNV_Sect().size() > 0 || oNVG;
+ 
+--- a/src/xrGame/EffectorNightVision.cpp
++++ b/src/xrGame/EffectorNightVision.cpp
+@@ -29,11 +29,13 @@
+ 
+ void CNightVisionEffector::SwitchNightVision(bool vision_on, bool use_sounds)
+ {
+-	PIItem item_nvg_slot = Actor()->inventory().ItemFromSlot(NVG_SLOT);
+-	CNVG* oCNVG = (item_nvg_slot != nullptr) ? smart_cast<CNVG*>(item_nvg_slot) : nullptr;
++	CNVG* oCNVG = m_pActor ? CNVG::FindEquipped(m_pActor->inventory()) : nullptr;
+ 
+ 	if (!vision_on)
+ 	{
++        // The legacy item may have queued an effect but not yet had its frame.
++        if (oCNVG && oCNVG->IsLegacyNvp() && !IsActive())
++            oCNVG->StopNvg();
+ 		if (IsActive())
+ 		{
+ 			Stop(100000.0f, use_sounds);
+--- a/src/xrGame/nvg.cpp
++++ b/src/xrGame/nvg.cpp
+@@ -3,10 +3,161 @@
+ #include "UICellItem.h"
+ #include "Actor.h"
+ #include "Inventory.h"
++#include "../xrServerEntities/clsid_game.h"
++#include "../xrServerEntities/xrServer_Objects_ALife_Items.h"
++
++namespace
++{
++// Original OP configured slot 12; IX adds one to the configured value.
++// This overlaps the native backpack slot, NOT native NVG_SLOT (OP BIODEV).
++constexpr u16 OP22_NVP_SLOT = 13;
++static_assert(OP22_NVP_SLOT == BACKPACK_SLOT, "OP22 legacy PNV slot changed");
++}
++
++CNVG* CNVG::FindEquipped(const CInventory& inventory)
++{
++    const auto from_slot = [&inventory](u16 slot) -> CNVG*
++    {
++        auto* item = inventory.ItemFromSlot(slot);
++        return item ? smart_cast<CNVG*>(item) : nullptr;
++    };
++    auto* native = from_slot(NVG_SLOT);
++    if (native && !native->IsLegacyNvp())
++        return native;
++    auto* legacy = from_slot(OP22_NVP_SLOT);
++    return legacy && legacy->IsLegacyNvp() ? legacy : nullptr;
++}
++
++u8 CNVG::LegacyFlags()
++{
++    using ServerNvp = CSE_ALifeItemNVDevice;
++    const CActor* owner = H_Parent() ? H_Parent()->cast_actor() : nullptr;
++    return (m_legacy_available ? ServerNvp::eEnabled : 0) |
++        (IsNvgEnabled() ? ServerNvp::eActive : 0) |
++        (owner && owner->attached(this) ? ServerNvp::eAttached : 0);
++}
++
++void CNVG::ApplyLegacyFlags(u8 flags)
++{
++    using ServerNvp = CSE_ALifeItemNVDevice;
++    m_legacy_available = !!(flags & ServerNvp::eEnabled);
++    SetNvgEnabled(m_legacy_available && !!(flags & ServerNvp::eActive));
++    if (!IsNvgEnabled())
++        StopLegacyEffect();
++}
++
++void CNVG::SetLegacyNvpAvailable(bool available)
++{
++    if (!m_legacy_nvp)
++        return;
++    m_legacy_available = available;
++    if (!available)
++        StopNvg();
++}
++
++void CNVG::StopLegacyEffect()
++{
++    // An unequipped item or an NPC's item may not touch the player's effect.
++    if (!m_legacy_effect_started)
++        return;
++    m_legacy_effect_started = false;
++    const u16 owner_id = m_legacy_effect_owner;
++    m_legacy_effect_owner = u16(-1);
++    if (CActor* actor = Actor())
++        if (actor->ID() == owner_id)
++            if (auto* effector = actor->GetNightVisionEffector())
++                if (effector->IsActive() && effector->GetStatus())
++                    effector->Stop(100000.0f, true);
++}
++
++void CNVG::UpdateLegacyEffect()
++{
++    if (!m_legacy_spawned)
++        return;
++    // Client spawn can precede the subsequent server ownership event.
++    if (m_legacy_pending_parent && !H_Parent())
++        return;
++    m_legacy_pending_parent = false;
++    CActor* actor = Actor();
++    const bool equipped = actor && actor->g_Alive() && H_Parent() == actor && FindEquipped(actor->inventory()) == this;
++    SetNvgEquiped(equipped);
++    if (!equipped || !m_legacy_available)
++        SetNvgEnabled(false);
++    if (!IsNvgEnabled())
++    {
++        StopLegacyEffect();
++        return;
++    }
++    auto* effector = actor->GetNightVisionEffector();
++    if (effector && !effector->IsActive())
++    {
++        const Fcolor color = READ_IF_EXISTS(pSettings, r_fcolor, m_night_vision_effector_section,
++            "shader_nvg_color", Fcolor(0.3f, 1.0f, 0.2f));
++        effector->Start(m_night_vision_effector_section, true, color);
++        m_legacy_effect_started = effector->IsActive();
++        m_legacy_effect_owner = m_legacy_effect_started ? actor->ID() : u16(-1);
++    }
++}
++
++bool CNVG::net_Spawn(CSE_Abstract* DC)
++{
++    if (!m_legacy_nvp)
++        return CInventoryItemObject::net_Spawn(DC);
++    const auto* server = dynamic_cast<const CSE_ALifeItemNVDevice*>(DC);
++    R_ASSERT2(server, "D_NVP client/server class mismatch");
++    m_legacy_pending_parent = DC->ID_Parent != u16(-1);
++    m_legacy_effect_started = false;
++    m_legacy_effect_owner = u16(-1);
++    m_legacy_available = server->m_enabled;
++    SetNvgEnabled(server->m_enabled && server->m_active);
++    SetNvgEquiped(false);
++    // net_Spawn may net_Load saved client data; initialize server state first.
++    m_legacy_spawned = CInventoryItemObject::net_Spawn(DC);
++    return m_legacy_spawned;
++}
++
++void CNVG::net_Destroy()
++{
++    if (m_legacy_nvp)
++    {
++        StopNvg();
++        m_legacy_spawned = false;
++        m_legacy_pending_parent = false;
++    }
++    CInventoryItemObject::net_Destroy();
++}
++
++void CNVG::net_Export(NET_Packet& P)
++{
++    CInventoryItemObject::net_Export(P);
++    if (m_legacy_nvp)
++        P.w_u8(LegacyFlags()); // original FUN_1805d00d0, same byte as server update
++}
++
++void CNVG::net_Import(NET_Packet& P)
++{
++    CInventoryItemObject::net_Import(P);
++    if (m_legacy_nvp)
++    {
++        R_ASSERT2(P.inistream || P.r_elapsed() >= sizeof(u8), "D_NVP client update missing flags byte");
++        ApplyLegacyFlags(P.r_u8()); // original FUN_1805d0000
++    }
++}
+ 
+ void CNVG::Load(const char* section)
+ {
+     CInventoryItemObject::Load(section);
++    const CLASS_ID configured_class = pSettings->r_clsid(section, "class");
++    m_legacy_nvp = configured_class == CLSID_DEVICE_NVP_LEGACY;
++    R_ASSERT2(m_legacy_nvp || configured_class == CLSID_IITEM_NIGHT_VISION, "CNVG created for unexpected class ID");
++    if (m_legacy_nvp)
++    {
++        R_ASSERT2(BaseSlot() == OP22_NVP_SLOT, "D_NVP requires original OP slot 12 (IX runtime 13)");
++        m_night_vision_effector_section = pSettings->r_string(section, "night_vision_effector");
++        R_ASSERT2(pSettings->section_exist(m_night_vision_effector_section), "D_NVP effector section missing");
++        // OP did not use IX power cells or a cached actor pointer at item Load.
++        return;
++    }
+     IPowerManager::SetSelfObject(cast_inventory_item(), H_Parent());
+     IPowerManager::Load(section, cast_inventory_item());
+     m_night_vision_effector_section = READ_IF_EXISTS(pSettings, r_string, section, "nightvision_sect", "effector_nightvision_1");
+@@ -16,6 +167,13 @@
+ void CNVG::save(NET_Packet& output_packet)
+ {
+     CInventoryItemObject::save(output_packet);
++    if (m_legacy_nvp)
++    {
++        // New IX client saves: exactly one explicit legacy flags byte.
++        // This is not a claim of compatibility with original OP client_data.
++        output_packet.w_u8(LegacyFlags());
++        return;
++    }
+     IPowerManager::net_save(output_packet);
+ 
+     output_packet.w_u8(IsNvgEnabled() ? 1 : 0);
+@@ -24,6 +182,11 @@
+ void CNVG::load(IReader& input_packet)
+ {
+     CInventoryItemObject::load(input_packet);
++    if (m_legacy_nvp)
++    {
++        ApplyLegacyFlags(input_packet.r_u8());
++        return;
++    }
+     IPowerManager::net_load(input_packet);
+ 
+     SetNvgEnabled(input_packet.r_u8() == 1 ? true : false);
+@@ -31,6 +194,11 @@
+ 
+ void CNVG::OnFrame()
+ {
++    if (m_legacy_nvp)
++    {
++        UpdateLegacyEffect();
++        return;
++    }
+     IPowerManager::OnFrame();
+ 
+     if (!IsNvgEquiped())
+@@ -77,6 +245,13 @@
+ 
+ bool CNVG::StartNvg()
+ {
++    if (m_legacy_nvp)
++    {
++        CActor* actor = Actor();
++        if (!m_legacy_available || !m_legacy_spawned || !actor || !actor->g_Alive() || H_Parent() != actor ||
++            FindEquipped(actor->inventory()) != this)
++            return false;
++    }
+     if (!IsNvgEnabled())
+     {
+         SetNvgEnabled(true);
+@@ -90,6 +265,13 @@
+ 
+ bool CNVG::StopNvg()
+ {
++    if (m_legacy_nvp)
++    {
++        const bool was_active = IsNvgEnabled();
++        SetNvgEnabled(false);
++        StopLegacyEffect();
++        return was_active;
++    }
+     if (IsNvgEnabled())
+     {
+         SetNvgEnabled(false);
+@@ -144,6 +326,11 @@
+ {
+   //  Msg("NVG OnItemRuck");
+     SetNvgEquiped(false);
++    if (m_legacy_nvp)
++    {
++        m_legacy_pending_parent = false;
++        StopNvg();
++    }
+ }
+ 
+ void CNVG::OnItemToSlot()
+@@ -156,6 +343,11 @@
+ {
+    // Msg("NVG OnItemDrop");
+     SetNvgEquiped(false);
++    if (m_legacy_nvp)
++    {
++        m_legacy_pending_parent = false;
++        StopNvg();
++    }
+ }
+ 
+ bool CNVG::OnVNGPropertiesBoxForUsing(CUIPropertiesBox* m_UIPropertiesBox)
+@@ -212,5 +404,7 @@
+         [
+             class_<CNVG, CGameObject>("CNVG")
+                 .def(constructor<>())
++                .property("enabled", &CNVG::LegacyNvpAvailable, &CNVG::SetLegacyNvpAvailable)
++                .property("active", &CNVG::IsNvgEnabled)
+         ];
+ }
+--- a/src/xrGame/nvg.h
++++ b/src/xrGame/nvg.h
+@@ -8,6 +8,7 @@
+ // CLSID_IITEM_NIGHT_VISION D_NVG  NVG_SLOT
+ 
+ class CNightVisionEffector;
++class CInventory;
+ 
+ class CNVG final : 
+ 	public CInventoryItemObject,
+@@ -18,7 +19,19 @@
+ 	bool m_is_enabled = false;
+ 	bool m_last_state = false;
+ 	shared_str m_night_vision_effector_section;
+-	CNightVisionEffector* m_nvg_effector;
++	CNightVisionEffector* m_nvg_effector = nullptr;
++
++    // Only the exact original D_NVP class uses the legacy layout and slot.
++    bool m_legacy_nvp = false;
++    bool m_legacy_available = true; // original enabled bit, distinct from active
++    bool m_legacy_spawned = false;
++    bool m_legacy_pending_parent = false;
++    bool m_legacy_effect_started = false;
++    u16 m_legacy_effect_owner = u16(-1);
++    u8 LegacyFlags();
++    void ApplyLegacyFlags(u8 flags);
++    void StopLegacyEffect();
++    void UpdateLegacyEffect();
+ 
+ public:
+ 	CNVG() = default;
+@@ -26,6 +39,15 @@
+ 	virtual void Load(const char* section) override;
+ 	virtual void save(NET_Packet& output_packet) override;
+ 	virtual void load(IReader& input_packet) override;
++    virtual bool net_Spawn(CSE_Abstract* DC) override;
++    virtual void net_Destroy() override;
++    virtual void net_Export(NET_Packet& P) override;
++    virtual void net_Import(NET_Packet& P) override;
++
++    bool IsLegacyNvp() const { return m_legacy_nvp; }
++    bool LegacyNvpAvailable() const { return m_legacy_available; }
++    void SetLegacyNvpAvailable(bool available);
++    static CNVG* FindEquipped(const CInventory& inventory);
+ 	virtual void UpdateCL() override;
+ 	virtual void OnFrame() override;
+ 
+--- a/src/xrGame/ui/UIRadialMenuWeapon.cpp
++++ b/src/xrGame/ui/UIRadialMenuWeapon.cpp
+@@ -316,8 +316,7 @@
+ 	CUIWindow* nightVision = m_pGamepadLegend->FindChild("rmw_night_vision");
+ 	if (nightVision)
+ 	{
+-		PIItem item_from_slot = owner->inventory().ItemFromSlot(NVG_SLOT);
+-		CNVG* oNVG = item_from_slot != nullptr ? smart_cast<CNVG*>(item_from_slot) : nullptr;
++		CNVG* oNVG = CNVG::FindEquipped(owner->inventory());
+ 
+ 		bool has_nvg = owner->GetOutfit() && owner->GetOutfit()->GetNV_Sect().size() > 0 || owner->GetHelmet() && owner->GetHelmet()->GetNV_Sect().size() > 0 || oNVG;
+ 
+--- a/src/xrServerEntities/clsid_game.h
++++ b/src/xrServerEntities/clsid_game.h
+@@ -201,6 +201,7 @@
+ #define CLSID_IITEM_POWER_BANK		MK_CLSID('P','W','R','_','B','A','N','K')
+ 
+ #define CLSID_IITEM_NIGHT_VISION	MK_CLSID('D','_','N','V','G',' ',' ',' ')
++#define CLSID_DEVICE_NVP_LEGACY	MK_CLSID('D','_','N','V','P',' ',' ',' ')
+ 
+ // Grenades
+ #define CLSID_GRENADE_F1			MK_CLSID('G','_','F','1',' ',' ',' ',' ')
+--- a/src/xrServerEntities/object_factory_register.cpp
++++ b/src/xrServerEntities/object_factory_register.cpp
+@@ -415,6 +415,8 @@
+ 	ADD(CTorch					,CSE_ALifeItemTorch				,CLSID_DEVICE_TORCH				,"device_torch");
+ 	ADD(CCompass				,CSE_ALifeItemDetector			,CLSID_DEVICE_COMPASS			,"device_compass");
+ 	ADD(CPda					,CSE_ALifeItemPDA				,CLSID_DEVICE_PDA				,"device_pda");
++	// OP-2.2 D_NVP: distinct server payload, native virtual item client.
++	ADD(CNVG, CSE_ALifeItemNVDevice, CLSID_DEVICE_NVP_LEGACY, "device_nvp");
+ 	ADD(CFlare					,CSE_ALifeItem					,CLSID_DEVICE_FLARE				,"device_flare");
+ 	ADD(CDosimeter				,CSE_ALifeItemDetector			,CLSID_DEVICE_DOSIMETER			,"device_dosimeter");
+ 	ADD(CCustomDevice			,CSE_ALifeItemDetector			,CLSID_DEVICE_CUSTOM			,"device_custom");
+--- a/src/xrServerEntities/script_engine_export.cpp
++++ b/src/xrServerEntities/script_engine_export.cpp
+@@ -84,6 +84,7 @@
+ 	CSE_ALifeInventoryItem::script_register(L);
+ 	CSE_ALifeItem::script_register(L);
+ 	CSE_ALifeItemGameBox::script_register(L);
++	CSE_ALifeItemNVDevice::script_register(L);
+ 	CSE_ALifeItemTorch::script_register(L);
+ 	CSE_ALifeItemAmmo::script_register(L);
+ 	CSE_ALifeItemWeapon::script_register(L);
+--- a/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp
++++ b/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp
+@@ -510,6 +510,49 @@
+ void CSE_ALifeItemGameBox::FillProps(const char* pref, PropItemVec& values) { inherited::FillProps(pref, values); }
+ #endif
+ 
++// Original OP-2.2 xrGame: FUN_1809bd8e0/910 (state), FUN_1809bd6d0/7b0
++// (update), FUN_1809bd960 (relevance), FUN_1809c0990 (defaults).
++CSE_ALifeItemNVDevice::CSE_ALifeItemNVDevice(const char* section) : CSE_ALifeItem(section) {}
++
++void CSE_ALifeItemNVDevice::STATE_Write(NET_Packet& packet)
++{
++    inherited::STATE_Write(packet);
++}
++void CSE_ALifeItemNVDevice::STATE_Read(NET_Packet& packet, u16 size)
++{
++    if (m_wVersion > 20)
++        inherited::STATE_Read(packet, size);
++}
++void CSE_ALifeItemNVDevice::UPDATE_Write(NET_Packet& packet)
++{
++    inherited::UPDATE_Write(packet);
++    const u8 flags = (m_enabled ? eEnabled : 0) | (m_active ? eActive : 0) | (m_attached ? eAttached : 0);
++    packet.w_u8(flags);
++}
++void CSE_ALifeItemNVDevice::UPDATE_Read(NET_Packet& packet)
++{
++    inherited::UPDATE_Read(packet);
++    // Preserve the original version-119 exception and optional old update tail.
++    if (m_wVersion > 119 || (m_wVersion < 119 && (packet.inistream || packet.r_elapsed() > 0)))
++    {
++        R_ASSERT2(packet.inistream || packet.r_elapsed() >= sizeof(u8), "D_NVP update missing flags byte");
++        const u8 flags = packet.r_u8();
++        m_enabled = !!(flags & eEnabled);
++        m_active = !!(flags & eActive);
++        m_attached = !!(flags & eAttached);
++    }
++}
++bool CSE_ALifeItemNVDevice::Net_Relevant()
++{
++    return m_attached || inherited::Net_Relevant();
++}
++#ifndef XRGAME_EXPORTS
++void CSE_ALifeItemNVDevice::FillProps(const char* pref, PropItemVec& values)
++{
++    inherited::FillProps(pref, values);
++}
++#endif
++
+ CSE_ALifeItemTorch::CSE_ALifeItemTorch		(const char* caSection) : CSE_ALifeItem(caSection)
+ {
+ 	m_active					= false;
+--- a/src/xrServerEntities/xrServer_Objects_ALife_Items.h
++++ b/src/xrServerEntities/xrServer_Objects_ALife_Items.h
+@@ -111,6 +111,17 @@
+     void get_user_data(NET_Packet& packet) const;
+ SERVER_ENTITY_DECLARE_END
+ 
++// Original OP-2.2 D_NVP server entity.  Do not alias to CSE_ALifeItemPDA.
++SERVER_ENTITY_DECLARE_BEGIN(CSE_ALifeItemNVDevice,CSE_ALifeItem)
++    enum EStats : u8 { eEnabled = 1u << 0, eActive = 1u << 1, eAttached = 1u << 2 };
++    bool m_active = false;
++    bool m_enabled = true;
++    bool m_attached = false;
++    explicit CSE_ALifeItemNVDevice(const char* section);
++    virtual ~CSE_ALifeItemNVDevice() = default;
++    virtual bool Net_Relevant();
++SERVER_ENTITY_DECLARE_END
++
+ SERVER_ENTITY_DECLARE_BEGIN(CSE_ALifeItemTorch,CSE_ALifeItem)
+ //флаги
+ 	enum EStats{
+--- a/src/xrServerEntities/xrServer_Objects_ALife_Items_script.cpp
++++ b/src/xrServerEntities/xrServer_Objects_ALife_Items_script.cpp
+@@ -42,6 +42,13 @@
+         luabind_class_item1(CSE_ALifeItemGameBox, "cse_alife_item_game_box", CSE_ALifeItem)
+             .def("set_user_data", &CSE_ALifeItemGameBox::set_user_data)
+             .def("get_user_data", &CSE_ALifeItemGameBox::get_user_data)
++    ];
++}
++
++void CSE_ALifeItemNVDevice::script_register(lua_State *L)
++{
++    module(L)[
++        luabind_class_item1(CSE_ALifeItemNVDevice, "cse_alife_item_nv_device", CSE_ALifeItem)
+     ];
+ }
+ 

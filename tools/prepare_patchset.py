@@ -134,7 +134,7 @@ def main():
         diffs.extend(difflib.diff_bytes(difflib.unified_diff,b.splitlines(keepends=True),new.splitlines(keepends=True),fromfile=("a/"+path).encode(),tofile=("b/"+path).encode(),n=3))
         artifacts.append((path,b,new))
     delta=b"".join(diffs)
-    manifest={"format":1,"scope":"proposed patch only; never deployed","files":entries,"patch_sha256":digest(delta)}
+    manifest={"format":1,"scope":"hash-guarded reversible patch; deployment tracked separately","files":entries,"patch_sha256":digest(delta)}
     if args.verify_only:
         expected=json.loads((OUT/"PATCHSET.json").read_text(encoding="utf-8"))
         assert expected==manifest,"source hash, transform or patch differs"

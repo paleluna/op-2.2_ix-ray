@@ -1,0 +1,33 @@
+{
+  "test": "gbox-charger-offline",
+  "bin": "bin_ixray_isartefact",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "termination_reason": "timeout",
+  "elapsed_seconds": 163.1,
+  "exit_code": 0,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-14.47.02-paleluna.log",
+  "log_sha256": "11BA13E03562C3D6E34D778677AB1114205E189E80E721CE3DED782BBE961F3D",
+  "dltx_errors": 0,
+  "callbacks": [
+    "OP22 missing callback: on_object_hit",
+    "OP22 missing callback: infoportion_disable",
+    "OP22 missing callback: on_before_actor_change_level",
+    "OP22 missing callback: on_after_fail_actor_change_level"
+  ],
+  "class_registration": [],
+  "fatal_fields": [],
+  "stack": [],
+  "reached_new_game": true,
+  "probe": [
+    "loose portable_charger requested id=39168",
+    "dirty charger requested offline without manual save",
+    "charger offline confirmed; requested online",
+    "dirty charger payload restored; cleared state requested offline",
+    "portable_charger offline cycles verified (filled+cleared), exact CTime and same server ID"
+  ],
+  "probe_sha256": "6e3012f584e2633a3f47d8f07ceb7f573eccac1cf2145c43996c6d4b981237f8"
+}

@@ -1,0 +1,17 @@
+{
+  "depends_on": "op22-native-iterate-alife-objects.patch",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/alife_simulator_script.cpp",
+  "before_sha256": "f0c6313822d6003675f5b052d00fc76ee7e308d5b24ec8c0e3f3c6301b9964ca",
+  "after_sha256": "96bfff45e1853df0e868ef657fab95e8261f04578a02ca8e5b2e9031922d3521",
+  "patch_sha256": "b11ac4d519747641ea2bc39b500c741669675d6a1aa6122a1ec564c9461c5b3c",
+  "op_original": {
+    "export": "180644e90",
+    "wrapper": "180646270",
+    "implementation": "180660520",
+    "online": "180663940 -> CSE_ALifeDynamicObject vftable 180c25a18 + 0x1f0 -> 18064a810 switch_offline",
+    "add": "18065cff0",
+    "old_key": "No erase in original assignment. Unregistration removes the current key only."
+  },
+  "ix_contract": "Reject absent object, -1 and occupied IDs before switch_offline. Add numeric key, retire previous key only if owned by this object, store existing u32 m_story_id for normal save/load."
+}

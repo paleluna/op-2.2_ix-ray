@@ -1,0 +1,19 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/script_game_object_script3.cpp",
+  "before_sha256": "51714aa67e8db5ef7097a41d255b4f0a08ca4b662ffd2b40b7dc4f5fd695e4a4",
+  "after_sha256": "555cb6b0e3b6894e11d6c5e822467628e33df867af516d0ce78a1c17f4d22cb1",
+  "patch_sha256": "e69ea3540bf9caff4bca766bf856472b6ccd2c1bbdabc9e0e6f515b897d81152",
+  "original_registration_lines": [
+    1054963,
+    1054965,
+    1054967
+  ],
+  "original_targets": {
+    "object": "18076c540",
+    "section_substring": "18076c720",
+    "numeric_object_id": "18076c9d0"
+  },
+  "original_substring_evidence": "FUN_18002ca10 \u2192 FUN_18002a380 uses memchr/memcmp std::string find and returns npos when not found. Thus substring, not equality.",
+  "ix_contract": "Use actual owner BeltSize, ItemOnBelt (0..count-1), IsOnBelt; return bool for pointer/string substring/actual u32 ID. Not item_on_belt(index)."
+}

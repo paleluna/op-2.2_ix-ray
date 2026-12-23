@@ -1,0 +1,64 @@
+{
+  "test": "gbox-offline-online",
+  "bin": "bin_ixray_savefix",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "termination_reason": "timeout",
+  "elapsed_seconds": 166.6,
+  "exit_code": -1,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-14.26.28-local.log",
+  "log_sha256": "F4F1A4DAA7316AC9EDD25533684C8DDDC5243EE697C0CA5D1D4FA97A9F07C78C",
+  "dltx_errors": 0,
+  "callbacks": [
+    "OP22 missing callback: on_object_hit",
+    "OP22 missing callback: infoportion_disable",
+    "OP22 missing callback: on_before_actor_change_level",
+    "OP22 missing callback: on_after_fail_actor_change_level"
+  ],
+  "class_registration": [
+    "[LUA] Error: [string \"inventory\"]:178: attempt to call method 'is_artefact' (a nil value)"
+  ],
+  "fatal_fields": [
+    "[error]Expression    : !ErrorCode",
+    "[error]Function      : CScriptStorage::print_output",
+    "[error]Line          : 584",
+    "[error]Description   : see call_stack for details!"
+  ],
+  "stack": [
+    "Frame 1: xrScripts!CScriptEngine::lua_error+0xB1 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrScripts\\script_engine.cpp:72",
+    "Frame 2: xrGame!luabind::detail::proxy_functor_void_caller<luabind::object const *,CScriptGameObject * const *>::~proxy_functor_void_caller<luabind::object const *,CScriptGameObject * const *>+0x7E - C:\\2. Git\\op-2.2_ix-ray\\.local\\build\\Engine-x64-Windows\\_deps\\luabind-src\\luabind\\include\\luabind\\functor.hpp:393",
+    "Frame 3: xrGame!CScriptCallbackEx<void>::operator()<CScriptGameObject *>+0xB0 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrScripts\\script_callback_ex.h:215",
+    "Frame 4: xrGame!CInventoryOwner::OnItemDrop+0xE6 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\InventoryOwner.cpp:595",
+    "Frame 5: xrGame!CActor::OnItemDrop+0x27 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Actor.cpp:3355",
+    "Frame 6: xrGame!CInventory::DropItem+0x20D - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Inventory.cpp:514",
+    "Frame 7: xrGame!CActor::OnEvent+0x371 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Actor_Events.cpp:154",
+    "Frame 8: xrGame!CLevel::cl_Process_Event+0x154 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Level.cpp:476",
+    "Frame 9: xrGame!CLevel::ProcessGameEvents+0x290 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Level.cpp:519",
+    "Frame 10: xrGame!CLevel::remove_objects+0x1DA - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Level_network.cpp:68",
+    "Frame 11: xrGame!CLevel::net_Stop+0x2BA - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Level_network.cpp:175",
+    "Frame 12: xrEngineCore!CEngineApp::OnEvent+0x2DB - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\EngineApp.cpp:131",
+    "Frame 13: xrCore!CEventAPI::Signal+0x62 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrCore\\EventAPI.cpp:117",
+    "Frame 14: xrCore!CEventAPI::Signal+0x49 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrCore\\EventAPI.cpp:125",
+    "Frame 15: xrEngineCore!CRenderDevice::on_event+0x5F1 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\Device_wndproc.cpp:243",
+    "Frame 16: xrEngineCore!CRenderDevice::message_loop+0x13D - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:419",
+    "Frame 17: xrEngineCore!CRenderDevice::Run+0x122 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\device.cpp:463",
+    "Frame 18: xrEngineCore!EngineLoopAndDestroy+0x69 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\x_ray.cpp:265",
+    "Frame 19: xrEngine!CApplication::Run+0x8E9 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrPlay\\Application.cpp:50",
+    "Frame 20: xrEngine!WinMain+0x48 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrPlay\\xrPlay.cpp:6",
+    "Frame 21: KERNEL32!BaseThreadInitThunk+0x17",
+    "Frame 22: ntdll!RtlUserThreadStart+0x2C"
+  ],
+  "reached_new_game": true,
+  "probe": [
+    "requested loose GBOX id=39168",
+    "dirty payload; requested offline",
+    "offline same server id; requested online",
+    "dirty content restored and popped; requested empty offline",
+    "empty offline->online verified, same ID and no stale contents"
+  ],
+  "probe_restored_sha256": true,
+  "scope": "Actual loose server object same ID 39168, dirty binder without manual save moved offline then online and payload restored; PopItem and dirty empty state switched offline/online again, no stale bytes. Next confirmed missing is_artefact at inventory:178. Map spot/bolt failures absent in this run but direct marker and debug path not proven."
+}

@@ -1,0 +1,39 @@
+diff --git a/gamedata/scripts/kostya_dialog.script b/gamedata/scripts/kostya_dialog.script
+--- a/gamedata/scripts/kostya_dialog.script
++++ b/gamedata/scripts/kostya_dialog.script
+@@ -81,7 +81,9 @@
+     create("skelet_ded", xyz(a.position.x,a.position.y,a.position.z), a.lv, a.gv)
+ end
+ 
+-local peshera_table = keyvals("OP2"):get("peshera_table", {})
++local function peshera_items()
++	return keyvals("OP2"):get("peshera_table", {})
++end
+ 
+ local ignore_items={
+ 	["device_torch"]=true,
+@@ -91,7 +93,7 @@
+ function peshera_go(obj)
+ 	if has_info("peshera_go") and level.name()=="peshera" then
+ 		if not ignore_items[obj:section()] then
+-			peshera_table[obj:id()] = true
++			peshera_items()[obj:id()] = true
+ 		end
+ 	end
+ end
+@@ -144,14 +146,13 @@
+ 	,db.actor)
+ 
+ 	local obj
+-	for id,v in pairs(peshera_table) do
++	for id,v in pairs(peshera_items()) do
+ 		obj = server_object(id) --and obj.parent_id ~= db.actor:id() 
+ 		if obj and not protected_items.actor_items_keep(obj:section_name()) then
+ 			release(obj)
+ 		end
+ 	end
+ 	disable_info("biznes_remove_special_item")
+-	peshera_table = nil
+ 	container:remove("peshera_table")
+ 
+ 	for id,obj in pairs(db.creatures) do

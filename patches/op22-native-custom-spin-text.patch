@@ -1,0 +1,186 @@
+--- a/src/xrUI/Widgets/UISpinText.h
++++ b/src/xrUI/Widgets/UISpinText.h
+@@ -1,5 +1,6 @@
+ #pragma once
+ #include "UICustomSpin.h"
++#include <functional>
+ 
+ class UI_API CUISpinText : 
+ 	public CUICustomSpin
+@@ -36,4 +37,26 @@
+     Items	m_list;
+ 	int		m_curItem;
+ 	int		m_opt_backup_value;
++};
++
++// OP-2.2 custom spin is the original CUISpinText subclass: explicit item IDs,
++// raw text selection and an optional callback receiving old/new row indices.
++class UI_API CUISpinTextCustom final : public CUISpinText
++{
++public:
++	CUISpinTextCustom();
++	void AddItem(const char* text, int id);
++	int GetSelectedId() const;
++	void SetSelectedId(int id);
++	const char* GetSelectedText() const;
++	void SetSelectedText(const char* text);
++	int GetIdByIndex(int index) const;
++	const char* GetTextByIndex(int index) const;
++	void SetSpinButtonCallback(std::function<void(int, int)> callback);
++	void OnBtnUpClick() override;
++	void OnBtnDownClick() override;
++
++private:
++	void SelectIndex(int index);
++	std::function<void(int, int)> m_spin_button_callback;
+ };
+\ No newline at end of file
+--- a/src/xrUI/Widgets/UISpinText.cpp
++++ b/src/xrUI/Widgets/UISpinText.cpp
+@@ -112,4 +112,76 @@
+ bool CUISpinText::CanPressDown()
+ {
+ 	return m_curItem > 0;
+-}
+\ No newline at end of file
++}
++
++CUISpinTextCustom::CUISpinTextCustom()
++{
++	m_opt_backup_value = -1;
++}
++
++void CUISpinTextCustom::AddItem(const char* text, int id)
++{
++	AddItem_(text, id);
++}
++
++int CUISpinTextCustom::GetIdByIndex(int index) const
++{
++	return index >= 0 && static_cast<size_t>(index) < m_list.size() ? m_list[index]._id : -1;
++}
++
++const char* CUISpinTextCustom::GetTextByIndex(int index) const
++{
++	return index >= 0 && static_cast<size_t>(index) < m_list.size() ? m_list[index]._orig.c_str() : "";
++}
++
++int CUISpinTextCustom::GetSelectedId() const
++{
++	return GetIdByIndex(m_curItem);
++}
++
++const char* CUISpinTextCustom::GetSelectedText() const
++{
++	return GetTextByIndex(m_curItem);
++}
++
++void CUISpinTextCustom::SelectIndex(int index)
++{
++	m_curItem = index;
++	if (index < 0) m_pLines->SetText("");
++	else SetItem(index);
++}
++
++void CUISpinTextCustom::SetSelectedId(int id)
++{
++	for (size_t i = 0; i < m_list.size(); ++i)
++		if (m_list[i]._id == id) { SelectIndex(static_cast<int>(i)); return; }
++	SelectIndex(-1);
++}
++
++void CUISpinTextCustom::SetSelectedText(const char* text)
++{
++	if (text)
++		for (size_t i = 0; i < m_list.size(); ++i)
++			if (*m_list[i]._orig && xr_strcmp(m_list[i]._orig.c_str(), text) == 0)
++			{ SelectIndex(static_cast<int>(i)); return; }
++	SelectIndex(-1);
++}
++
++void CUISpinTextCustom::SetSpinButtonCallback(std::function<void(int, int)> callback)
++{
++	m_spin_button_callback = std::move(callback);
++}
++
++void CUISpinTextCustom::OnBtnUpClick()
++{
++	const int old_index = m_curItem;
++	CUISpinText::OnBtnUpClick();
++	if (m_spin_button_callback) m_spin_button_callback(old_index, m_curItem);
++}
++
++void CUISpinTextCustom::OnBtnDownClick()
++{
++	const int old_index = m_curItem;
++	CUISpinText::OnBtnDownClick();
++	if (m_spin_button_callback) m_spin_button_callback(old_index, m_curItem);
++}
+--- a/src/xrUI/Widgets/UIButton_script.cpp
++++ b/src/xrUI/Widgets/UIButton_script.cpp
+@@ -77,6 +77,21 @@
+ 		class_<CUISpinText, CUICustomSpin>("CUISpinText")
+ 		.def(							constructor<>()),
+ 
++		class_<CUISpinTextCustom, CUISpinText>("CUISpinTextCustom")
++		.def(constructor<>())
++		.def("AddItem", &CUISpinTextCustom::AddItem)
++		.def("GetSelectedId", &CUISpinTextCustom::GetSelectedId)
++		.def("SetSelectedId", &CUISpinTextCustom::SetSelectedId)
++		.def("GetSelectedText", &CUISpinTextCustom::GetSelectedText)
++		.def("SetSelectedText", &CUISpinTextCustom::SetSelectedText)
++		.def("GetIdByIndex", &CUISpinTextCustom::GetIdByIndex)
++		.def("GetTextByIndex", &CUISpinTextCustom::GetTextByIndex)
++		.def("SetSpinButtonCallback", +[](CUISpinTextCustom* self, const luabind::functor<void>& callback)
++		{
++			if (!callback.is_valid()) { self->SetSpinButtonCallback({}); return; }
++			self->SetSpinButtonCallback([callback](int old_index, int new_index) { callback(old_index, new_index); });
++		}),
++
+ 		class_<CUITrackBar, CUIWindow>("CUITrackBar")
+ 		.def(							constructor<>())
+ 		.def("GetCheck",				&CUITrackBar::GetCheck)
+--- a/src/xrGame/ScriptXMLInit.h
++++ b/src/xrGame/ScriptXMLInit.h
+@@ -9,6 +9,7 @@
+ class CUICheckButton;
+ class CUISpinNum;
+ class CUISpinText;
++class CUISpinTextCustom;
+ class CUISpinFlt;
+ class CUIComboBox;
+ class CUIButton;
+@@ -61,6 +62,7 @@
+ 	CUISpinNum*			InitSpinNum(const char* path, CUIWindow* parent);
+ 	CUISpinFlt*			InitSpinFlt(const char* path, CUIWindow* parent);
+ 	CUISpinText*		InitSpinText(const char* path, CUIWindow* parent);
++	CUISpinTextCustom* InitSpinTextCustom(const char* path, CUIWindow* parent);
+ 	CUIComboBox*		InitComboBox(const char* path, CUIWindow* parent);
+ 	CUI3tButton*		Init3tButton(const char* path, CUIWindow* parent);
+ 	CUIListWnd*			InitListWnd(const char* path, CUIWindow* parent);
+--- a/src/xrGame/ScriptXMLInit.cpp
++++ b/src/xrGame/ScriptXMLInit.cpp
+@@ -238,6 +238,15 @@
+ 	return pWnd;
+ }
+ 
++CUISpinTextCustom* CScriptXmlInit::InitSpinTextCustom(const char* path, CUIWindow* parent)
++{
++	CUISpinTextCustom* pWnd = new CUISpinTextCustom();
++	CUIXmlInit::InitSpin(m_xml, path, 0, pWnd);
++	pWnd->SetAutoDelete(true);
++	_attach_child(pWnd, parent);
++	return pWnd;
++}
++
+ CUIComboBox* CScriptXmlInit::InitComboBox(const char* path, CUIWindow* parent)
+ {
+ 	CUIComboBox* pWnd = new CUIComboBox();
+@@ -387,6 +396,7 @@
+ 		.def("InitSpinNum",				&CScriptXmlInit::InitSpinNum)
+ 		.def("InitSpinFlt",				&CScriptXmlInit::InitSpinFlt)
+ 		.def("InitSpinText",			&CScriptXmlInit::InitSpinText)
++		.def("InitSpinTextCustom", &CScriptXmlInit::InitSpinTextCustom)
+ 		.def("InitComboBox",			&CScriptXmlInit::InitComboBox)
+ 		.def("InitTab",					&CScriptXmlInit::InitTab)
+ 		.def("InitServerList",			&CScriptXmlInit::InitServerList)

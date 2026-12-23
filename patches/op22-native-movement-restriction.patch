@@ -1,0 +1,147 @@
+diff --git a/src/xrGame/ActorCondition.h b/src/xrGame/ActorCondition.h
+--- a/src/xrGame/ActorCondition.h
++++ b/src/xrGame/ActorCondition.h
+@@ -26,6 +26,20 @@
+ 			eCantWalkWeightReached			=(1<<9),
+ 			};
+ 	Flags16											m_condition_flags;
++
++	// Transient script mask. Never mix with serialized condition flags or sprint locks.
++	u32 m_movementRestrictions = 0;
++
++public:
++	enum EActorMovementRestrictions : u32
++	{
++		no_restrict = 0, no_jump = 1, no_sprint = 2, no_walk_normal = 4,
++		no_walk_any = 8 // Declared by OP-2.2, not tested by its movement code.
++	};
++
++	void SetMovementRestrictions(u32 mask) { m_movementRestrictions = mask; }
++	bool MovementRestricted(EActorMovementRestrictions flag) const { return (m_movementRestrictions & flag) != 0; }
++
+ private:
+ 	CActor*											m_object;
+ 	CActorDeathEffector*							m_death_effector;
+diff --git a/src/xrGame/ActorCondition.cpp b/src/xrGame/ActorCondition.cpp
+--- a/src/xrGame/ActorCondition.cpp
++++ b/src/xrGame/ActorCondition.cpp
+@@ -906,6 +906,7 @@
+ void CActorCondition::reinit()
+ {
+ 	inherited::reinit();
++	m_movementRestrictions = no_restrict;
+ 	m_bLimping = false;
+ 	Satiety.Current = 1.0f;
+ 	Thirst.Current = 1.0f;
+diff --git a/src/xrGame/Actor_Movement.cpp b/src/xrGame/Actor_Movement.cpp
+--- a/src/xrGame/Actor_Movement.cpp
++++ b/src/xrGame/Actor_Movement.cpp
+@@ -231,7 +231,7 @@
+ 		// jump
+ 		m_fJumpTime				-=	dt;
+ 
+-		if (CanJump() && (mstate_wf & mcJump))
++		if ((mstate_wf & mcJump) && CanJump())
+ 		{
+ 			mstate_real			|=	mcJump;
+ 			m_bJumpKeyPressed	=	true;
+@@ -292,6 +292,11 @@
+ 			mstate_wishful &= ~mcSprint;
+ 		}
+ 				
++		// OP applies the inverted acceleration bit after sprint selection.
++		// Preserve input, collision box selection and independent sprint restrictions.
++		if (conditions().MovementRestricted(CActorCondition::no_walk_normal))
++			mstate_real |= mcAccel;
++
+ 		// check player move state
+ 		if(mstate_real&mcAnyMove)
+ 		{
+@@ -717,8 +722,21 @@
+ 	return can_run;
+ }
+ 
++static void ShowHungerMovementWarning()
++{
++	// Single instance: repeated attempts must not extend the XML lifetime.
++	if (auto* ui = CurrentGameUI())
++		ui->AddCustomStatic("cant_hunger_jump_sprint", true, 3.0f);
++}
++
+ bool CActor::CanSprint()
+ {
++	if (conditions().MovementRestricted(CActorCondition::no_sprint))
++	{
++		ShowHungerMovementWarning();
++		return false;
++	}
++
+ 	bool is_animator = (HudAnimator() != nullptr && (HudAnimator()->IsAnyAnimatorActive() && HudAnimator()->CanSprint() || !HudAnimator()->IsAnyAnimatorActive()) || HudAnimator() == nullptr);
+ 	bool can_Sprint = CanAccelerate() && !conditions().IsCantSprint() && Game().PlayerCanSprint(this) && (abs(leftStickThreshold.x) <= 0.5f) && leftStickThreshold.y >= 0.f && CanRun() && InventoryAllowSprint() && !bBlockSprint && is_animator;
+ 
+@@ -727,6 +745,12 @@
+ 
+ bool CActor::CanJump()
+ {
++	if (conditions().MovementRestricted(CActorCondition::no_jump))
++	{
++		ShowHungerMovementWarning();
++		return false;
++	}
++
+ 	bool can_Jump = !character_physics_support()->movement()->PHCapture() && ((mstate_real & mcJump) == 0) && (m_fJumpTime <= 0.0f) && !m_bJumpKeyPressed && !IsControllerPreparing() && !PlanningSuicide && !SuicideNow;
+ 	return can_Jump;
+ }
+diff --git a/src/xrGame/script_game_object_script.cpp b/src/xrGame/script_game_object_script.cpp
+--- a/src/xrGame/script_game_object_script.cpp
++++ b/src/xrGame/script_game_object_script.cpp
+@@ -9,6 +9,8 @@
+ #include "StdAfx.h"
+ #include "pch_script.h"
+ #include "script_game_object.h"
++#include "Actor.h"
++#include "ActorCondition.h"
+ #include "game_object_space.h"
+ #include "sight_manager_space.h"
+ #include "ScriptsSubsystems/Compability/EnhancementEditionLuaLayer.h"
+@@ -20,6 +22,14 @@
+ extern class_<CScriptGameObject> script_register_game_object2(class_<CScriptGameObject> &&);
+ extern class_<CScriptGameObject> script_register_game_object_trader(class_<CScriptGameObject> &&);
+ 
++static void SetActorMovementRestriction(CScriptGameObject* self, u32 mask)
++{
++	if (auto* actor = self->object().cast_actor())
++		actor->conditions().SetMovementRestrictions(mask);
++	else
++		Msg("! ScriptGameObject : attempt to call SetActorMovementRestriction method for non-actor object");
++}
++
+ #pragma optimize("s",on)
+ void CScriptGameObject::script_register(lua_State *L)
+ {
+@@ -27,6 +37,16 @@
+ 
+ 	module(L)
+ 	[
++		class_<enum_exporter<CActorCondition::EActorMovementRestrictions>>("EActorMovementRestrictions")
++			.enum_("movement_restrictions")
++			[
++				value("no_restrict", int(CActorCondition::no_restrict)),
++				value("no_jump", int(CActorCondition::no_jump)),
++				value("no_sprint", int(CActorCondition::no_sprint)),
++				value("no_walk_normal", int(CActorCondition::no_walk_normal)),
++				value("no_walk_any", int(CActorCondition::no_walk_any))
++			],
++
+ 		class_<CSightParams>("CSightParams")
+ 			.enum_("bla-bla")
+ 			[
+@@ -51,7 +71,7 @@
+ 		
+ 		script_register_game_object_ee(script_register_game_object2(
+ 			script_register_game_object1(
+-				script_register_game_object_trader(std::move(instance))
++				script_register_game_object_trader(std::move(instance).def("set_actor_movement_restriction", &SetActorMovementRestriction))
+ 			)
+ 		)),
+ 

@@ -1,0 +1,38 @@
+diff --git a/src/xrGame/script_game_object_script3.cpp b/src/xrGame/script_game_object_script3.cpp
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -37,12 +37,26 @@
+ #include "sight_manager_space.h"
+ #include "../xrScripts/exports/script_ini_file.h"
+ #include "ActorHelmet.h"
++#include "Inventory.h"
++#include "InventoryOwner.h"
+ #include "Weapon.h"
+ #include "WeaponMagazined.h"
+ #include "WeaponMagazinedWGrenade.h"
+ #include <cstring>
+ 
+ using namespace luabind;
++
++// OP-2.2 corpse cleanup asks only whether the actual ruck vector is empty.
++static bool op22_is_empty_ruck(const CScriptGameObject* item)
++{
++    const auto* owner = item ? item->object().cast_inventory_owner() : nullptr;
++    if (!owner)
++    {
++        ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "Cannot cast to CInventoryOwner!");
++        return true;
++    }
++    return owner->inventory().m_ruck.empty();
++}
+ 
+ // OP-2.2 raw simulated inventory addon byte; do not synthesize permanent flags.
+ static u8 op22_get_addon_state(const CScriptGameObject* item)
+@@ -513,6 +527,7 @@
+ 		.def("iterate_inventory",			&CScriptGameObject::IterateInventory)
+ 		.def("iterate_inventory_box",		&CScriptGameObject::IterateInventoryBox)
+ 		.def("iterate_ruck", &CScriptGameObject::IterateRuck)
++		.def("is_empty_ruck", &op22_is_empty_ruck)
+ 		.def("iterate_belt", &CScriptGameObject::IterateBelt)
+ 
+ 		.def("mark_item_dropped",			&CScriptGameObject::MarkItemDropped)

@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "file": "gamedata/scripts/op22_compat.script",
+      "before_sha256": "17a717ca52e71be8310bd72a30442b1d27ebd4ee7c1737bd5b98f453bd8cc445",
+      "after_sha256": "96cd05c32dccda49cf81ea0aaeca8c7d17ac8776f457e9e2dc06dd7c8f6d52b5",
+      "original_view_calls": 0
+    },
+    {
+      "file": "gamedata/scripts/affects/booster.script",
+      "before_sha256": "489b4b62d88d91a021e5526bf7b04ae07645cb37be6d91966a4461dedaf1ddb6",
+      "after_sha256": "8581f459bc776807ef4bfefe22faabac6f2ae130dc38f210e1dc4b68c791204f",
+      "original_view_calls": 2
+    },
+    {
+      "file": "gamedata/scripts/affects/sickness.script",
+      "before_sha256": "67827633767d6be377dc21db9af44cd35407eed4dbef16ac0f12022f339adb11",
+      "after_sha256": "8a71f1e242d2284778527bea5c25bfd98070ad8f52b201514f844c3154964142",
+      "original_view_calls": 1
+    },
+    {
+      "file": "gamedata/scripts/affects/sleepless.script",
+      "before_sha256": "2ebd1bbd59a24ea25274c38cf6d1c7e2f6f06e49be37f621e9f7710294f99bcc",
+      "after_sha256": "e65369d1430f7dddb5c8064de75e4fcb5381a4feb2a4ceef45f812fa2c7c2160",
+      "original_view_calls": 5
+    }
+  ],
+  "patch_sha256": "0e1816cb441e068145a75d8d419e392951ee8b9d94cd946da96a4931d4a4c331",
+  "depends_on": "op22-native-hud-icons.patch",
+  "scope": "Eight original view accesses; actual native HUD; HasWindow, AddWindow(widget,false), guarded RemoveWindow; no fake view, preserve Lua ownership."
+}

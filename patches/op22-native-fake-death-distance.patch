@@ -1,0 +1,121 @@
+diff --git a/src/xrGame/ai/monsters/zombie/zombie.h b/src/xrGame/ai/monsters/zombie/zombie.h
+--- a/src/xrGame/ai/monsters/zombie/zombie.h
++++ b/src/xrGame/ai/monsters/zombie/zombie.h
+@@ -50,6 +50,10 @@
+ 	u8				fake_death_count;
+ 	float			health_death_threshold;
+ 	u8				fake_death_left;
++	// OP-2.2 scripted initial fake death; separate from timed hit reaction.
++	float fake_death_dist = 0.f;
++	bool hit_fake_death = false;
++	void set_fake_death_dist(float distance);
+ 
+ 	bool			fake_death_fall_down	(); //return true if everything is ok
+ 	void			fake_death_stand_up		();
+diff --git a/src/xrGame/ai/monsters/zombie/zombie.cpp b/src/xrGame/ai/monsters/zombie/zombie.cpp
+--- a/src/xrGame/ai/monsters/zombie/zombie.cpp
++++ b/src/xrGame/ai/monsters/zombie/zombie.cpp
+@@ -3,6 +3,7 @@
+ #include "zombie_state_manager.h"
+ #include "../../../../Include/xrRender/KinematicsAnimated.h"
+ #include "../../../EntityCondition.h"
++#include "../../../Actor.h"
+ #include "../monster_velocity_space.h"
+ 
+ #include "../control_animation_base.h"
+@@ -29,6 +30,7 @@
+ 
+ 	fake_death_count		= 1 + u8(Random.randI(pSettings->r_u8(section,"FakeDeathCount")));
+ 	health_death_threshold	= pSettings->r_float(section,"StartFakeDeathHealthThreshold");
++	fake_death_dist = pSettings->line_exist(section, "FakeDeathDist") ? pSettings->r_float(section, "FakeDeathDist") : 0.f;
+ 
+ 	SVelocityParam &velocity_none		= move().get_velocity(MonsterMovement::eVelocityParameterIdle);	
+ 	SVelocityParam &velocity_turn		= move().get_velocity(MonsterMovement::eVelocityParameterStand);
+@@ -127,6 +129,9 @@
+ 
+ 	vfAssignBones	();
+ 
++	if (fake_death_dist > 0.f)
++		fake_death_fall_down();
++
+ 	return(true);
+ }
+ 
+@@ -151,6 +156,7 @@
+ 				
+ 				if (fake_death_left == 0)	fake_death_left = 1;
+ 				fake_death_left--;
++				hit_fake_death = true;
+ 			}
+ 		} 
+ 	}
+@@ -162,6 +168,16 @@
+ void CZombie::shedule_Update(u32 dt)
+ {
+ 	inherited::shedule_Update(dt);
++
++	// Original OP distance path (constructor flag is not reset by reinit).
++	// Actor() asserts in SP when absent; the original checks the raw actor pointer.
++	if (fake_death_dist > 0.f && !hit_fake_death && g_actor &&
++		MeleeChecker.distance_to_enemy(g_actor) <= fake_death_dist)
++	{
++		com_man().ta_pointbreak();
++		fake_death_dist = 0.f;
++		time_resurrect = Device.dwTimeGlobal;
++	}
+ 
+ 	if (time_dead_start != 0) {
+ 		if (time_dead_start + TIME_FAKE_DEATH < Device.dwTimeGlobal) {
+@@ -174,6 +190,15 @@
+ 	}
+ }
+ 
++
++void CZombie::set_fake_death_dist(float distance)
++{
++	fake_death_dist = distance;
++	if (distance <= 0.f)
++		fake_death_stand_up();
++	else
++		fake_death_fall_down();
++}
+ 
+ bool CZombie::fake_death_fall_down()
+ {
+diff --git a/src/xrGame/script_game_object_use2.cpp b/src/xrGame/script_game_object_use2.cpp
+--- a/src/xrGame/script_game_object_use2.cpp
++++ b/src/xrGame/script_game_object_use2.cpp
+@@ -379,6 +379,14 @@
+ 	}
+ }
+ 
++void op22_set_zombie_fake_death_dist(CScriptGameObject* self, float distance)
++{
++	if (CZombie* monster = smart_cast<CZombie*>(&self->object()))
++		monster->set_fake_death_dist(distance);
++	else
++		ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "CZombie : cannot access class member set_fake_death_dist!");
++}
++
+ void CScriptGameObject::berserk()
+ {
+ 	if (CBaseMonster* monster = object().cast_base_monster())
+diff --git a/src/xrGame/script_game_object_script2.cpp b/src/xrGame/script_game_object_script2.cpp
+--- a/src/xrGame/script_game_object_script2.cpp
++++ b/src/xrGame/script_game_object_script2.cpp
+@@ -35,6 +35,7 @@
+ using namespace luabind;
+ 
+ extern CScriptActionPlanner *script_action_planner(CScriptGameObject *obj);
++extern void op22_set_zombie_fake_death_dist(CScriptGameObject* self, float distance);
+ 
+ class_<CScriptGameObject> script_register_game_object1(class_<CScriptGameObject> &&instance)
+ {
+@@ -255,6 +256,7 @@
+ 		// zombie
+ 		.def("fake_death_fall_down",		&CScriptGameObject::fake_death_fall_down)
+ 		.def("fake_death_stand_up",			&CScriptGameObject::fake_death_stand_up)
++		.def("set_fake_death_dist", &op22_set_zombie_fake_death_dist)
+ 
+ 		// base monster
+ 		.def("skip_transfer_enemy",			&CScriptGameObject::skip_transfer_enemy)

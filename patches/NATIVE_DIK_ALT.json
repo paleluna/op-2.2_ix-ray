@@ -1,0 +1,9 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "file": "src/xrGame/key_binding_registrator_script.cpp",
+  "before_sha256": "e53eac32849d46cb11abf95d2ce1a1c96b485a6ce43bd1539fcd9409e2fd518a",
+  "after_sha256": "ef7dcd9d3338439a54db7418cb53d32fcba8b82050d7ba7fdf80660bc084432a",
+  "patch_sha256": "5f4fa77d6c7fe91c9d8f45de5b6872e3ab7240c12e0413a3e412bfcfd4f5dcd5",
+  "evidence": "Actual save load Lua error key_handlers:88 table index nil; only DIK_LALT, DIK_RALT missing among 40 used DIK names (4 callsites).",
+  "ix_contract": "Alias exact SDL_SCANCODE_LALT/RALT already exported as DIK_LMENU/RMENU; no keycode conversion or gameplay behavior change."
+}

@@ -1,0 +1,47 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "files": [
+    {
+      "file": "src/xrGame/game_object_space.h",
+      "before_sha256": "ff23ea52b96bc1be021c5345cec9044e0ee953c44b8ad9a1d287a500cb0d7647",
+      "after_sha256": "7f051537b9794a5782b530acd8cec6f350e62a567cb9e2fc6968adf58bf1fc02"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "659b452ac6e6154e7789552009198c01aa3cd93420756482f8d5515aec1ec3ec",
+      "after_sha256": "26575c783b786424dd38c99a9d53492fc2d75e1263d905e12391ba9f4571dc39"
+    },
+    {
+      "file": "src/xrGame/Hit.h",
+      "before_sha256": "f5fbfbd81240936cb54a86118efd25d42a6ea3c0404110ef553f03a1c64dc754",
+      "after_sha256": "1e73a1766892e406478ae066fe953c912595881c26dafdd3d8ffb4967c1b9e7a"
+    },
+    {
+      "file": "src/xrGame/Hit.cpp",
+      "before_sha256": "d175951a1162b405fad4120c379f971eed9288fe4dab188e3101c244930e534d",
+      "after_sha256": "6f965f53389cbf6da47145460c7dec2d9fc678d9d95661dbc365bd02137826f6"
+    },
+    {
+      "file": "src/xrGame/Level_Bullet_Manager.h",
+      "before_sha256": "1e4290e394184171d612f62f530edd34beddf74dc02b80f28bdf295124ad9e3b",
+      "after_sha256": "eda39e3bb9bd665b96f0ad6244f662e7d2611d9e206d25de2e4c2b75ca6f2a85"
+    },
+    {
+      "file": "src/xrGame/Level_Bullet_Manager.cpp",
+      "before_sha256": "8bea54f5611fa7cf53fb73385ed2791a78c62246e88c396eabc60efaca46ba49",
+      "after_sha256": "8dec914f71d12dd3e9fb608be4b2b76dc8c17173a7733b2e15b43271b924a4e4"
+    },
+    {
+      "file": "src/xrGame/Level_bullet_manager_firetrace.cpp",
+      "before_sha256": "75d8c1d137a5d88e97a88de6880c5549d5b36d03128265e5f4371a7ac8ec1bdf",
+      "after_sha256": "28d11f3114cb54a14f71deabc2575750f2ed7bb2a11f1ffbcec0f651e2d7dda8"
+    },
+    {
+      "file": "src/xrGame/GameObject.cpp",
+      "before_sha256": "6627b7466da018785bb8e035eb9bcacb7e89b9f5c0a944c04b3cc58d06023a1c",
+      "after_sha256": "a9150386a1bdc51b513831e9c7994606f0bf437e63ee6d30ba93fe50330101a9"
+    }
+  ],
+  "patch_sha256": "03632976a43d4f61fb28d40c9a1d250ad6b408ee4b1ccf4c1964b1b0d5b40df8",
+  "evidence": "OP original game event callback, original SP metadata wire order, MP unchanged; isolated model tests only, runtime pending"
+}

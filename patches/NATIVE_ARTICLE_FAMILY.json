@@ -1,0 +1,102 @@
+{
+  "source_baseline": "wave5 integrated 45 groups/68 files; no live writes",
+  "supersedes": "19-article-family.patch and 15-article-exist.patch; do not apply with either",
+  "files": [
+    {
+      "file": "src/xrGame/encyclopedia_article_defs.h",
+      "before_sha256": "1682bfa699cc867437781fbeb63955813327bb0f484dc71a3333f042c5d9e696",
+      "after_sha256": "49e7abb4aca0b4fad9b50f69b6f2443c0345208c325da47449d96f09643038e0"
+    },
+    {
+      "file": "src/xrGame/encyclopedia_article.h",
+      "before_sha256": "66dbb7869ea76fa4f41a64391332547f1709258a6a3cc25dee45b6f3160d985f",
+      "after_sha256": "95bf393bfe4a13ba23d7662aeea11e5b5e5718c92945723fc5aa777ce14aa4df"
+    },
+    {
+      "file": "src/xrGame/encyclopedia_article.cpp",
+      "before_sha256": "9a2941582924cf94f46fdb944fb0e1c326b6f0b9e200ea0a3a5a79622c976e8f",
+      "after_sha256": "17b52fe4f4cd1c2f83e8e425a3a5c218d73cc05cf0d1520441daa8305b2e3e96"
+    },
+    {
+      "file": "src/xrGame/alife_registry_container.cpp",
+      "before_sha256": "8a9a2f18266ad32ab90d573cea5e150806aeec99e8da5cd377b6b3f9dab43c35",
+      "after_sha256": "80213bc99a9c5d716f3e76fac41f358dd435b0e94c4c67e1936e743767a4c0be"
+    },
+    {
+      "file": "src/xrGame/Actor.h",
+      "before_sha256": "f41be7874e14ad9207670bbeed982a5041125c337829cf8e414a4db4d81419f0",
+      "after_sha256": "ea489f507f971bd7c505f1c3a124bb9fc2fb4703b2d4ea7be394964b5e277f88"
+    },
+    {
+      "file": "src/xrGame/actor_communication.cpp",
+      "before_sha256": "f54c74e82c0fb6edd787e5b95312249f9ba1b731735fc6f84879a24218776cc8",
+      "after_sha256": "4b0255ed9954cc5de0e43e4fcf38baa7134a1c0328b240fd803f38795cf0c250"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "b1b0abf335194a3b964786d5a3ce02554e0b26357440ec33712cd06ee374bd29",
+      "after_sha256": "0e8214107833c977bef1c79111cfbb3551b3bb51070212594c6b456989cd5716"
+    },
+    {
+      "file": "src/xrGame/ui/UIEncyclopediaArticleWnd.h",
+      "before_sha256": "db7d5a7caf08e0f39dc80092a38d34d3991bc241c4fecdd3ed1fe09327a30cc5",
+      "after_sha256": "99ebfac8ebb8f810b96f5353f20511d57a7fd72936010a8772551cf80b77711e"
+    },
+    {
+      "file": "src/xrGame/ui/UIEncyclopediaArticleWnd.cpp",
+      "before_sha256": "7359ffe57056b34d67b97af86400ba2270886f234895296fc852470ccf0ceae5",
+      "after_sha256": "46cf157020bd40408408324a75f1322fa10e938a7fa78e5201341c9547e4f5cf"
+    },
+    {
+      "file": "src/xrGame/ui/UITaskDescrWnd.h",
+      "before_sha256": "696424e704efb449fd535abb39db98ce9af8b865f2c7ad8835226b3e8af75046",
+      "after_sha256": "004cbb7e46e7a74d7e6f0e4d38c2a91eec980f04a29a8bb0864e1c84ebdf59ed"
+    },
+    {
+      "file": "src/xrGame/ui/UITaskDescrWnd.cpp",
+      "before_sha256": "6135b265a075a38e3879b9d8cd73ef4998a8698937fe2309013d2462fe6ad529",
+      "after_sha256": "a297ec8d2d2eba19eb079253ca60a0f63e2c3772e416ccd0948a813575ede725"
+    },
+    {
+      "file": "src/xrGame/ui/UIEventsWnd.cpp",
+      "before_sha256": "a0ca5ffabedff3050daa93df02a5ce597a952c453671be9f168afdc138396248",
+      "after_sha256": "21ae7ebc6134b884dd0b864a9208d020a50165430f523cfe1079ac94ccc0bfb5"
+    },
+    {
+      "file": "src/xrGame/ui/UIDiaryWnd2.cpp",
+      "before_sha256": "3eb4b881206a5d21f9dad8e745976cc56d36177330d55ce93f9289051f83dc61",
+      "after_sha256": "73c0aa6946804b5902e1371ca10d3025870a24a710a93dc4ec3e1e31c98d2ca1"
+    },
+    {
+      "file": "src/xrGame/EncyclopediaCatalog.h",
+      "before_sha256": "6a367426ba077efa6c51432c8fcd57fd38f242c509d2f4bcac1b4ae8eafd5df2",
+      "after_sha256": "67f87085bd912df35f8baa2935b124056a00042b915a7ebebf2636be0146a0ad"
+    },
+    {
+      "file": "src/xrGame/EncyclopediaCatalog.cpp",
+      "before_sha256": "6e6fd91c7cf439e1398952e483872fcdcd94f8e63552ccff2d7b13d0a33853aa",
+      "after_sha256": "a640f9bb47280f5d0f1e9cbbe5f953c7f80b52a8ae6473b3e79f579484b01dab"
+    },
+    {
+      "file": "src/xrGame/ui/UIEncyclopediaCatalogWnd.h",
+      "before_sha256": "3336484eafe9365d1a4ed86a16823f93efce080bb0208a29e9073c8c16fbf0d7",
+      "after_sha256": "27062bbb2194811824d56b164a93e92f146dab6e1bcf54d17d0da0636c151b7f"
+    },
+    {
+      "file": "src/xrGame/ui/UIEncyclopediaCatalogWnd.cpp",
+      "before_sha256": "adf36d6e7d64f86f09d652f4578d8da2ec1576fe516d71263c631d4e9b9cb0e1",
+      "after_sha256": "08e3b8c8e639d326a3efad3f7c3e8b50766a2adb4bd28cbdb5b126024dbb0aa8"
+    }
+  ],
+  "patch_sha256": "5fe1ef8c8ec2529c121b853f8bd0ea2d687b1337cf9e5020607a4dbaf9bdb36c",
+  "script3_invariants": [
+    {
+      "script3_original_registrations": 439,
+      "script3_candidate_registrations": 443,
+      "unchanged_exact_bytes_after_excluding_insertions": true
+    }
+  ],
+  "runtime_fixture": "19-article-runtime-fixture.lua",
+  "runtime_fixture_sha256": "232386abf560acc14e02cb665d07f4a8985a463fa54e4a9fe8d5424d1fd4919c",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4"
+}

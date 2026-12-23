@@ -1,0 +1,5 @@
+# Checkpoint 38 — controlled 160s and GBOX charger save
+
+New game on bin_ixray_isartefact: 163.3s wall elapsed, test timeout, clean exit code 0; no Lua runtime errors, no DLTX errors or fatal stack. Save `op22_gboxcharger01.scop` created, 32714 objects; actual dirty binder flush complete ID 39213. Charger reload ran 160s, clean exit0 without errors; no verification marker, hence actual content not yet verified. Known missing callbacks and texture warnings are not claimed resolved. [Run JSON](../docs/RUNTIME_TEST_38_CHARGER_SAVE_160S.json).
+
+Build wave 2 first compilation reached native property const error only; minimal const patch and `id_to_action_name` integrated, now 34 verified native patches in 43 source files. Second compilation successful, staged bin_ixray_wave2 (58 hash-verified files, five PE/PDB pairs). Runtime pending. Agent-developed probes for level veto, visibility, actor callback startup and passive events copied into tests, isolated tests passed; not yet in real game.

@@ -1,0 +1,47 @@
+diff --git a/src/xrGame/alife_simulator_script.cpp b/src/xrGame/alife_simulator_script.cpp
+--- a/src/xrGame/alife_simulator_script.cpp
++++ b/src/xrGame/alife_simulator_script.cpp
+@@ -100,6 +100,35 @@
+ 	return			(self_->story_objects().object(id,true));
+ }
+ 
++// OP-2.2 uses a signed Lua argument and the numeric ALife story registry.
++static void CALifeSimulator__assign_story_id(CALifeSimulator* self, ALife::_OBJECT_ID id, s32 story_id)
++{
++    auto* object = self->objects().object(id, true);
++    if (!object || story_id == -1)
++    {
++        Msg("! ERROR assign_story_id: cannot assign story id [%d] entity with id [%d]", story_id, id);
++        return;
++    }
++
++    auto& registry = self->story_objects();
++    const auto key = static_cast<ALife::_STORY_ID>(story_id);
++    if (registry.object(key, true))
++    {
++        Msg("! ERROR assign_story_id: specified story id [%d] is already using", story_id);
++        return;
++    }
++
++    if (object->m_bOnline)
++        self->switch_offline(object);
++
++    // Unregister removes only m_story_id. Do not leave an alias or erase another owner.
++    const auto previous = object->m_story_id;
++    registry.add(key, object);
++    if (registry.object(previous, true) == object)
++        registry.remove(previous);
++    object->m_story_id = key;
++}
++
+ template <typename _id_type>
+ void generate_story_ids
+ (
+@@ -553,6 +582,7 @@
+ 			.def("object", (CSE_ALifeDynamicObject * (*) (const CALifeSimulator*, const char*))(alife_object))
+ 			.def("object", (CSE_ALifeDynamicObject * (*) (const CALifeSimulator*, ALife::_OBJECT_ID, bool))(alife_object))
+ 			.def("story_object",			(CSE_ALifeDynamicObject *(*) (const CALifeSimulator *,ALife::_STORY_ID))(alife_story_object))
++			.def("assign_story_id", &CALifeSimulator__assign_story_id)
+ 			.def("set_switch_online",		(void (CALifeSimulator::*) (ALife::_OBJECT_ID,bool))(&CALifeSimulator::set_switch_online))
+ 			.def("set_switch_offline",		(void (CALifeSimulator::*) (ALife::_OBJECT_ID,bool))(&CALifeSimulator::set_switch_offline))
+ 			.def("set_interactive",			(void (CALifeSimulator::*) (ALife::_OBJECT_ID,bool))(&CALifeSimulator::set_interactive))

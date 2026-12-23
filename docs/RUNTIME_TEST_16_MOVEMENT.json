@@ -1,0 +1,401 @@
+{
+  "checkpoint": 16,
+  "clean": {
+    "test": "movement-new-game",
+    "bin": "bin_ixray_movement",
+    "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+    "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+    "natural_exit": false,
+    "ended_by_test": true,
+    "exit_code": -1,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-12.41.29-local.log",
+    "log_sha256": "AC8DBE9ADC081C79B5B4775D6F28D674A8350FD6B99DB1DD87C624417E91EBFB",
+    "dltx_errors": 0,
+    "callbacks": [
+      "OP22 missing callback: on_object_hit",
+      "OP22 missing callback: infoportion_disable",
+      "OP22 missing callback: on_before_actor_change_level",
+      "OP22 missing callback: on_after_fail_actor_change_level"
+    ],
+    "class_registration": [
+      "[LUA] Error: [string \"sleepless\"]:57: attempt to call global 'get_mainwnd' (a nil value)",
+      "[LUA] Error: [string \"sleepless\"]:57: attempt to call global 'get_mainwnd' (a nil value)"
+    ],
+    "fatal_fields": [
+      "[error]Expression    : !ErrorCode",
+      "[error]Function      : CScriptStorage::print_output",
+      "[error]Line          : 584",
+      "[error]Description   : see call_stack for details!",
+      "[error]Expression    : fatal error",
+      "[error]Function      : CScriptEngine::lua_error",
+      "[error]Line          : 75",
+      "[error]Description   : <no expression>"
+    ],
+    "stack": [
+      "Frame 1: xrScripts!CScriptEngine::lua_error+0xB1 - IXRAY_SOURCE\\src\\xrScripts\\script_engine.cpp:72",
+      "Frame 2: xrGame!luabind::detail::proxy_member_void_caller<unsigned int const *>::~proxy_member_void_caller<unsigned int const *>+0x5F - REPO\\.local\\build\\Engine-x64-Windows\\_deps\\luabind-src\\luabind\\include\\luabind\\detail\\call_member.hpp:286",
+      "Frame 3: xrGame!CScriptBinderObjectWrapper::shedule_Update+0x8E - IXRAY_SOURCE\\src\\xrGame\\script_binder_object_wrapper.cpp:152",
+      "Frame 4: xrGame!CScriptBinder::shedule_Update+0x7A - IXRAY_SOURCE\\src\\xrGame\\script_binder.cpp:160",
+      "Frame 5: xrGame!CEntity::shedule_Update+0x2D - IXRAY_SOURCE\\src\\xrGame\\Entity.cpp:344",
+      "Frame 6: xrGame!CEntityAlive::shedule_Update+0x17A - IXRAY_SOURCE\\src\\xrGame\\entity_alive.cpp:255",
+      "Frame 7: xrGame!CActor::shedule_Update+0x119 - IXRAY_SOURCE\\src\\xrGame\\Actor.cpp:2802",
+      "Frame 8: xrEngineCore!CSheduler::Update+0x1F0 - IXRAY_SOURCE\\src\\xrEngine\\xrSheduler.cpp:367",
+      "Frame 9: xrEngineCore!XRay::Engine::GameThread+0x1C0 - IXRAY_SOURCE\\src\\xrEngine\\EngineThreading.cpp:62",
+      "Frame 10: CONCRT140!Concurrency::details::_AsyncTaskCollection::_Destroy+0x807",
+      "Frame 11: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x262A",
+      "Frame 12: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x188A",
+      "Frame 13: CONCRT140!Concurrency::details::_TaskCollection::_Schedule+0xBD0",
+      "Frame 14: KERNEL32!BaseThreadInitThunk+0x17",
+      "Frame 15: ntdll!RtlUserThreadStart+0x2C"
+    ],
+    "reached_new_game": true
+  },
+  "timeout_seconds": 150,
+  "next_failure": "bind_actor:347 -> update2m:447 -> sleepless:57 get_mainwnd() nil (one failure logged twice)",
+  "save": {
+    "name": "op22_movement16.scop",
+    "bytes": 2097472,
+    "sha256": "574fd950013de82002d844ccffc8d96becfbc5f8eb2720223a51202bb401c447",
+    "mask_at_save": 7,
+    "mask_before_first_setter_after_load": 0
+  },
+  "restored_cpp_sha256": {
+    "script_game_object_script.cpp": "43f72fb34e29016003542db2ceb625d591cff0bb625c95bdb0544d5577e01679",
+    "Actor.cpp": "a769223cebeb359773da347ee61d445d843e04a30b1809e400bf1eae5455d629",
+    "script_binder.cpp": "bbc1dbcfdcebb3ef4d2fb371dc6ef4b5015edcf41333ff436cbc8e93a3399e2d"
+  },
+  "builds": {
+    "": {
+      "binary": "xrGame.dll",
+      "sha256": "42e65a6812530888e4452acb377f7b2aabf98a246dfbbd67d02954c63517bb11",
+      "bytes": 27991552,
+      "matching_pdbs": [
+        {
+          "name": "xrGame.pdb",
+          "guid": "781c1312-7e96-4885-b187-afbb7ab0288d",
+          "age": 12,
+          "sha256": "0485649b06b591f1ed40b54e3b3550425cc8e7105cac53fe45625553a8ce2b0a",
+          "bytes": 303435776
+        }
+      ]
+    },
+    "_probe": {
+      "binary": "xrGame.dll",
+      "sha256": "a24a7ed0e03e506051091c3808dbc56f9ce23505db2e3abf35a874d8ff891012",
+      "bytes": 27994624,
+      "matching_pdbs": [
+        {
+          "name": "xrGame.pdb",
+          "guid": "781c1312-7e96-4885-b187-afbb7ab0288d",
+          "age": 13,
+          "sha256": "8c20b3ceb2736c6e6998e666523098e302b60ac8f2165eb6e3dd3a46eb0fbdbb",
+          "bytes": 303435776
+        }
+      ]
+    },
+    "_lab": {
+      "binary": "xrGame.dll",
+      "sha256": "ef4c47c684c4d8313c71d37741b2a08bde8920d24e3d4ca302af4f6db91dc67b",
+      "bytes": 27994624,
+      "matching_pdbs": [
+        {
+          "name": "xrGame.pdb",
+          "guid": "781c1312-7e96-4885-b187-afbb7ab0288d",
+          "age": 14,
+          "sha256": "a62016962fb2fa675b5a949c24dbdaeb5ba0d09284f85e2214842fb27e3500e3",
+          "bytes": 303435776
+        }
+      ]
+    },
+    "-final": {
+      "binary": "xrGame.dll",
+      "sha256": "7d76899ff06622a19872b89a95fadab313657e06400d50207424caa40d7f1860",
+      "bytes": 27991552,
+      "matching_pdbs": [
+        {
+          "name": "xrGame.pdb",
+          "guid": "781c1312-7e96-4885-b187-afbb7ab0288d",
+          "age": 15,
+          "sha256": "a21ac2b0e51fc7c5ac55284b7993769763a6f4fbaa52694f375ed32ee25642b9",
+          "bytes": 303435776
+        }
+      ]
+    }
+  },
+  "diagnostics": {
+    "controls": {
+      "test": "movement-controls",
+      "bin": "bin_ixray_movement_probe",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+      "exit_code": -1,
+      "log_present": true,
+      "log_file": "ixray-2026.12.23-12.45.35-local.log",
+      "log_sha256": "FB8D9425984ACD7E6D6199535C431CD2C135CB46C5FDA4DF9B2A9785D4DE0D43",
+      "dltx_errors": 0,
+      "class_registration": [
+        "[LUA] Error: [string \"sleepless\"]:57: attempt to call global 'get_mainwnd' (a nil value)",
+        "[LUA] Error: [string \"sleepless\"]:57: attempt to call global 'get_mainwnd' (a nil value)"
+      ],
+      "reached_new_game": true,
+      "lua": {
+        "mode": "controls",
+        "before": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722",
+        "probe": "c850e46e4c9746ec43a914fcc1aec038381a666b1de580fb90199aaee8aba615",
+        "restored": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722"
+      },
+      "probe": [
+        "enter 1",
+        "first_update completed",
+        "hunger completed 1",
+        "enum matched 0/1/2/4/8",
+        "satiety=1",
+        "satiety=0.25",
+        "satiety=0.15000000596046",
+        "satiety=0.050000000745058",
+        "satiety=0.050000000745058",
+        "satiety=1",
+        "restored satiety=1"
+      ],
+      "trace": [
+        "OP16 frame=1 env=2 mask=0 jumpDelay=0.0000 block=0 y=-0.07409",
+        "OP16 setter before=0000 request=0",
+        "OP16 setter before=0000 request=0",
+        "OP16 setter before=0000 request=3",
+        "OP16 setter before=0011 request=3",
+        "OP16 setter before=0011 request=7",
+        "OP16 setter before=0111 request=7",
+        "OP16 setter before=0111 request=0",
+        "OP16 setter before=0000 request=0"
+      ]
+    },
+    "ground": {
+      "test": "movement-ground",
+      "bin": "bin_ixray_movement_probe",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+      "exit_code": -1,
+      "log_present": true,
+      "log_file": "ixray-2026.12.23-12.47.24-local.log",
+      "log_sha256": "0D1D55EB2188FDBB4F4E160949B4F602B45E47C65717A7345EE31E09919CD2CB",
+      "dltx_errors": 0,
+      "class_registration": [
+        "[LUA] Error: [string \"sleepless\"]:57: attempt to call global 'get_mainwnd' (a nil value)",
+        "[LUA] Error: [string \"sleepless\"]:57: attempt to call global 'get_mainwnd' (a nil value)"
+      ],
+      "reached_new_game": true,
+      "lua": {
+        "mode": "controls",
+        "before": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722",
+        "probe": "81bae13c9481621ec2e7ca16975b3fb4b44b0d28840c006c566d401b9c813b80",
+        "restored": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722"
+      },
+      "probe": [
+        "enter 1",
+        "first_update completed",
+        "hunger completed 1",
+        "enum matched 0/1/2/4/8",
+        "satiety=1",
+        "satiety=0.25",
+        "satiety=0.15000000596046",
+        "satiety=0.050000000745058",
+        "satiety=0.050000000745058",
+        "satiety=1",
+        "restored satiety=1"
+      ],
+      "trace": [
+        "OP16 frame=1 env=2 mask=0 jumpDelay=0.0000 block=0 y=-0.07409",
+        "OP16 setter before=0000 request=0",
+        "OP16 setter before=0000 request=0",
+        "OP16 setter before=0000 request=3",
+        "OP16 setter before=0011 request=3",
+        "OP16 setter before=0011 request=7",
+        "OP16 setter before=0111 request=7",
+        "OP16 setter before=0111 request=0",
+        "OP16 setter before=0000 request=0"
+      ]
+    },
+    "ground2": {
+      "test": "movement-ground2",
+      "bin": "bin_ixray_movement_probe",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+      "exit_code": -1,
+      "log_present": true,
+      "log_file": "ixray-2026.12.23-12.47.50-local.log",
+      "log_sha256": "17D48186E32A6F2E227817B64A3C969B9EEC57E9DF84183E54C7E45233266290",
+      "dltx_errors": 0,
+      "class_registration": [
+        "[LUA] Error: [string \"biodetector\"]:313: attempt to index global 'inventory_slots' (a nil value)",
+        "[LUA] Error: [string \"biodetector\"]:313: attempt to index global 'inventory_slots' (a nil value)",
+        "[LUA] Error: [string \"rx_wmgr\"]:654: attempt to call method 'has_scope' (a nil value)",
+        "[LUA] Error: [string \"rx_wmgr\"]:654: attempt to call method 'has_scope' (a nil value)"
+      ],
+      "reached_new_game": true,
+      "lua": {
+        "mode": "controls",
+        "before": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722",
+        "probe": "c22a51c37ddde62249c5a58b653938286a8007b9172bf8808538e268771fa94a",
+        "restored": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722"
+      },
+      "probe": [
+        "enter 1",
+        "first_update completed",
+        "hunger completed 1",
+        "enum matched 0/1/2/4/8",
+        "satiety=1",
+        "satiety=0.25",
+        "satiety=0.15000000596046",
+        "satiety=0.050000000745058",
+        "satiety=0.050000000745058",
+        "satiety=1",
+        "restored satiety=1",
+        "completed 1",
+        "enter 2"
+      ],
+      "trace": [
+        "OP16 frame=1 env=2 mask=0 jumpDelay=0.0000 block=0 y=-0.07409",
+        "OP16 setter before=0000 request=0",
+        "OP16 setter before=0000 request=0",
+        "OP16 setter before=0000 request=3",
+        "OP16 setter before=0011 request=3",
+        "OP16 setter before=0011 request=7",
+        "OP16 setter before=0111 request=7",
+        "OP16 setter before=0111 request=0",
+        "OP16 setter before=0000 request=0",
+        "OP16 frame=2 env=2 mask=0 jumpDelay=0.0000 block=0 y=-0.07409"
+      ]
+    },
+    "save": {
+      "test": "movement-save",
+      "bin": "bin_ixray_movement_probe",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+      "exit_code": -1,
+      "log_present": true,
+      "log_file": "ixray-2026.12.23-12.50.40-local.log",
+      "log_sha256": "204E41F50687D8FC939C6F8C75B822DF61BA620A98C39C6E70E0EE505DA37540",
+      "dltx_errors": 0,
+      "class_registration": [
+        "[LUA] Error: [string \"sleepless\"]:57: attempt to call global 'get_mainwnd' (a nil value)",
+        "[LUA] Error: [string \"sleepless\"]:57: attempt to call global 'get_mainwnd' (a nil value)"
+      ],
+      "reached_new_game": true,
+      "lua": {
+        "mode": "save",
+        "before": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722",
+        "probe": "4e5d502dce7946aed224c9e942c362c0f531f5f3f724bc4a32a04080579dd3d5",
+        "restored": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722"
+      },
+      "probe": [
+        "enter 1",
+        "first_update completed",
+        "hunger completed 1",
+        "enum matched 0/1/2/4/8",
+        "satiety=1",
+        "satiety=0.25",
+        "satiety=0.15000000596046",
+        "satiety=0.050000000745058",
+        "satiety=0.050000000745058",
+        "satiety=1",
+        "restored satiety=1"
+      ],
+      "trace": [
+        "OP16 frame=1 env=2 mask=0 jumpDelay=0.0000 block=0 y=-0.07409",
+        "OP16 setter before=0000 request=0",
+        "OP16 setter before=0000 request=0",
+        "OP16 setter before=0000 request=3",
+        "OP16 setter before=0011 request=3",
+        "OP16 setter before=0011 request=7",
+        "OP16 setter before=0111 request=7",
+        "OP16 setter before=0111 request=0",
+        "OP16 setter before=0000 request=0",
+        "OP16 setter before=0000 request=7",
+        "* Game op22_movement16.scop is successfully saved to file '_appdata_ixray_\\savedgames\\op22_movement16.scop'"
+      ]
+    },
+    "load": {
+      "test": "movement-load",
+      "bin": "bin_ixray_movement_probe",
+      "command": "-silent_error_mode -start server(op22_movement16/single/alife/load) client(localhost)",
+      "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+      "exit_code": -1,
+      "log_present": true,
+      "log_file": "ixray-2026.12.23-12.51.14-local.log",
+      "log_sha256": "2AFABE29F278008CD9C6FBED2E3D6B6697156FC97FC1A43ADBA07697ED337CF6",
+      "dltx_errors": 0,
+      "class_registration": [
+        "[LUA] Error: [string \"sleepless\"]:57: attempt to call global 'get_mainwnd' (a nil value)",
+        "[LUA] Error: [string \"sleepless\"]:57: attempt to call global 'get_mainwnd' (a nil value)"
+      ],
+      "reached_new_game": false,
+      "lua": {
+        "mode": "load",
+        "before": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722",
+        "probe": "2e5b88314da307eb726a51e3ffe6382ad9188db69af59f67490872f0f33e1657",
+        "restored": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722"
+      },
+      "probe": [
+        "loaded actor",
+        "enter 1",
+        "first_update completed",
+        "hunger completed 1"
+      ],
+      "trace": [
+        "* Game op22_movement16 is successfully loaded from file '_appdata_ixray_\\savedgames\\op22_movement16.scop' (1.839s)",
+        "OP16 setter before=0000 request=0",
+        "OP16 frame=1 env=2 mask=0 jumpDelay=0.0000 block=0 y=-0.07409",
+        "OP16 setter before=0000 request=0"
+      ]
+    },
+    "lab": {
+      "test": "movement-lab",
+      "bin": "bin_ixray_movement_lab",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+      "exit_code": -1,
+      "log_present": true,
+      "log_file": "ixray-2026.12.23-12.52.34-local.log",
+      "log_sha256": "9112FCB18B33638637C65EA414902461936BB9FFB359D83523EAF1AD309A116A",
+      "dltx_errors": 0,
+      "class_registration": [],
+      "reached_new_game": true,
+      "lua": {
+        "mode": "controls",
+        "before": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722",
+        "probe": "a7ad4611e1c3abf2e9bb748b02efac2710d64555b4923076b5ccbb24ead012bb",
+        "restored": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722"
+      },
+      "probe": [],
+      "trace": []
+    },
+    "physics": {
+      "test": "movement-physics",
+      "bin": "bin_ixray_movement_lab",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "engine_sha256": "516752A973B014592747B2D4C52C1FF53F0946299289821F37C06E3FB7620067",
+      "exit_code": -1,
+      "log_present": true,
+      "log_file": "ixray-2026.12.23-12.53.33-local.log",
+      "log_sha256": "DB1E05E159702DC538B9236C7169DAA6D3ED5AC626EA8B2DC9803F99BA56BABA",
+      "dltx_errors": 0,
+      "class_registration": [],
+      "reached_new_game": true,
+      "lua": {
+        "mode": "controls",
+        "before": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722",
+        "probe": "d2e53d72c293947986677b219fde6f9229a5195da05313647b2114bc1687e837",
+        "restored": "f2d6e858f5118abfcf5c9d65596f3315874c70b65d4699989ef76b1b6418f722"
+      },
+      "probe": [],
+      "trace": []
+    }
+  },
+  "notes": [
+    "Separate dev diagnostics. Processes stopped by the runner or explicitly after fatal. Exit code -1 is not a successful shutdown.",
+    "controls: direct hunger exercise. ground and ground2: deferred update2m, then both update2m and update10m. Other failures in the second variant are not the clean blocker.",
+    "save and load: diagnostic setter logging without binder scheduling delay. lab: 50 s expired before controls. physics: stopped on handoff before probe output. Ground motion, UI, non-actor and independent locks unverified.",
+    "Empty build suffix identifies the staged clean run. -final identifies the local clean relink after removal of all probes."
+  ]
+}

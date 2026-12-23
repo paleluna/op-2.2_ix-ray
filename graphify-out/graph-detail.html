@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ОП-2.2 → IX-Ray | точные узлы Graphify</title>
+<style>
+:root{color-scheme:dark;--bg:#111820;--panel:#1b2633;--line:#36495a;--fg:#e5edf5;--muted:#a9bacb;--acc:#70d1db;--op:#f3be74;--ix:#81afd9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 Segoe UI,system-ui,sans-serif}
+header{padding:20px 26px;background:#172330;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+h1{font-size:22px;margin:0 0 4px}a{color:var(--acc)}header nav a{margin-right:18px}#summary{color:var(--muted);font-size:13px;margin:5px 0}
+.grid{display:grid;grid-template-columns: minmax(280px,32%) 1fr;gap:14px;padding:14px;min-height:80vh}
+aside,main,.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+input,select,button{background:#101923;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:9px;font:inherit}
+input{width:100%;margin-bottom:8px}select{max-width:100%;margin-bottom:8px}button{cursor:pointer}button:hover,.row:hover{border-color:var(--acc);background:#25384b}
+small,.muted{color:var(--muted)}.row{display:block;width:100%;text-align:left;background:#17212d;border:1px solid #293849;border-radius:6px;margin:5px 0;padding:9px;cursor:pointer;overflow-wrap:anywhere}
+.row strong{display:block;color:#edf5ff}.row small{display:block;word-break:break-all}.row.selected{border-color:var(--acc)}
+#results{max-height:75vh;overflow:auto}#title{font-size:22px;overflow-wrap:anywhere;margin:0 0 8px}#meta{overflow-wrap:anywhere;color:var(--muted);font-size:13px}#canvas{height:450px;width:100%;background:#101923;border-radius:7px;margin:12px 0;border:1px solid var(--line)}
+#canvas text{font-size:12px;fill:var(--fg);pointer-events:none}#canvas g{cursor:pointer}#details{max-height:55vh;overflow:auto}.edge{display:grid;grid-template-columns:1fr auto;gap:6px}.edge .badge{text-align:right;font-size:12px;color:#a8c7d6}.EXTRACTED{color:#8fdbac!important}.INFERRED{color:#ffc479!important}.AMBIGUOUS{color:#ff9797!important} .filelink{overflow-wrap:anywhere}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#results{max-height:38vh}header{position:static}#canvas{height:360px}}
+</style></head>
+<body><header><h1>ОП-2.2 → IX-Ray · поиск по точным именам</h1><p id="summary">Загружается локальный индекс…</p><nav><a href="wiki/index.md">Wiki проекта</a><a href="graph.html">Укрупнённая карта</a><a href="OP22_COMMUNITY_INDEX.csv">Подписи групп (CSV)</a><a href="OP22_API_TRIAGE.csv">API кандидаты (CSV)</a><a href="OP22_CONFIG_DIFF.csv">Различия конфигов</a></nav></header>
+<div class="grid"><aside><label for="q">Имя, класс, метод, файл или секция</label><input id="q" placeholder="Например: assign_story_id, CActor::Load, actor.ltx" autocomplete="off">
+<label for="layer">Слой</label><select id="layer"><option value="">Все слои</option><option value="op22-dev">ОП-2.2 (Lua/конфиги)</option><option value="ixray-source">IX-Ray (исходники/доки)</option><option value="ixray-base">IX-Ray (штатные конфиги)</option><option value="wiki">Wiki</option><option value="reports">Исторические отчёты</option></select>
+<p class="muted" id="matches"></p><div id="results"></div></aside>
+<main><h2 id="title">Выбери узел</h2><div id="meta"></div><p><button id="copy">Скопировать точный ID</button> <button id="copyLabel">Скопировать имя</button></p><svg id="canvas" viewBox="0 0 1000 500" aria-label="Связи выбранного узла"></svg>
+<label for="rel">Связь</label> <select id="rel"><option value="">Все</option></select> <label for="conf">Достоверность</label> <select id="conf"><option value="">Все</option><option>EXTRACTED</option><option>INFERRED</option><option>AMBIGUOUS</option></select>
+<p id="edgeStats" class="muted"></p><div id="details"></div><button id="more" style="display:none">Показать ещё</button><p class="muted">EXTRACTED = извлечённая ссылка или структурная связь; INFERRED = вывод; AMBIGUOUS = неоднозначная цель. Имя Lua-метода само по себе не подтверждает вызов C++.</p></main></div>
+<script src="graph-detail-data.js"></script>
+<script>
+(function(){
+"use strict";
+const D=window.OP22_GRAPH, $=id=>document.getElementById(id);
+if(!D){$("summary").textContent="Нет graph-detail-data.js рядом с HTML. Сформируйте индекс из проекта.";return}
+const N=D.nodes,E=D.edges,F=D.files,R=D.relations,C=D.confidence, fmt=n=>n.toLocaleString("ru-RU");
+$("summary").textContent=fmt(N.length)+" реальных узлов • "+fmt(E.length)+" записей связей • локальный индекс; подробный просмотр без полной отрисовки";
+const low=N.map(n=>n[1].toLowerCase()); const flow=F.map(f=>f.toLowerCase()); let chosen=-1,neighbors=[],limit=100,cacheHits=[],timer=null;
+function el(tag,txt,cls){const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x;}
+function linkPath(p){if(!p)return "";return new URL(p.replaceAll(String.fromCharCode(92),"/"),new URL("../",location.href)).href;}
+function sourceLink(p,txt){let a=el("a",txt||p,"filelink");if(p){a.href=linkPath(p);a.target="_blank";}return a;}
+function runSearch(){let q=$("q").value.trim().toLowerCase(), parts=q.split(/\s+/).filter(Boolean), layer=$("layer").value;let all=0,best=[];
+for(let i=0;i<N.length;i++){let n=N[i],l=low[i],f=flow[n[2]]||"";if(layer&&!f.includes("/"+layer+"/"))continue; if(!q){if(!["lua api: assign_story_id","lua api: set_ini_lua_string","lua api: add_shape","index.md (wiki)","op22_compat.script"].includes(l))continue;}else if(!parts.every(p=>l.includes(p)||f.includes(p)||n[0].toLowerCase()===p))continue;
+all++;let rank=(l===q||n[0].toLowerCase()===q)?0:l.startsWith(q)?1:l.includes(q)?2:3;best.push([rank,l.length,i]);}
+best.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);cacheHits=best.slice(0,100).map(v=>v[2]);$("matches").textContent=q?"Найдено "+fmt(all)+" (до 100):":"Быстрые входы в проект";
+const r=$("results");r.replaceChildren();let frag=document.createDocumentFragment();for(let i of cacheHits){let n=N[i],btn=el("button",undefined,"row"+(i===chosen?" selected":""));btn.append(el("strong",n[1]||n[0]),el("small",(F[n[2]]||"без исходного файла")+" "+n[3]),el("small",n[4]));btn.onclick=()=>select(i);frag.append(btn)}r.append(frag);
+if(!r.children.length)r.append(el("p","Не найдено. Попробуйте точное имя или часть пути.","muted"));
+}
+function buildNeighbors(i){const a=[];for(let e of E){if(e[0]===i||e[1]===i){let j=e[0]===i?e[1]:e[0];if(j!==i)a.push({j,e,out:e[0]===i})}}a.sort((x,y)=>{let r=(s)=>s==="EXTRACTED"?0:s==="INFERRED"?1:s==="AMBIGUOUS"?2:3;return r(C[x.e[3]])-r(C[y.e[3]])||N[x.j][1].localeCompare(N[y.j][1])});return a;}
+function select(i){chosen=i;limit=100;neighbors=buildNeighbors(i);const n=N[i];$("title").textContent=n[1]||n[0];let m=$("meta");m.replaceChildren();m.append(el("div","Node ID: "+n[0]),el("div","Тип: "+n[4]+" | Группа: "+(D.labels[n[5]]||n[5])));if(F[n[2]]){let x=el("div");x.append("Источник снимка: ",sourceLink(F[n[2]],F[n[2]]+" "+n[3]));m.append(x);if(D.originals[n[2]]){let y=el("div");y.append("Оригинал: ",sourceLink(D.originals[n[2]]));m.append(y)}}
+const sel=$("rel");sel.replaceChildren(el("option","Все"));sel.firstChild.value="";let rs=[...new Set(neighbors.map(z=>R[z.e[2]]))].sort();rs.forEach(k=>{let o=el("option",k);o.value=k;sel.append(o)});$("conf").value="";runSearch();draw();render();}
+function filtered(){return neighbors.filter(z=>(!$("rel").value||R[z.e[2]]===$("rel").value)&&(!$("conf").value||C[z.e[3]]===$("conf").value))}
+function render(){const a=filtered(),d=$("details");d.replaceChildren();$("edgeStats").textContent=fmt(a.length)+" связей из "+fmt(neighbors.length)+". На схеме до 14 соседей; здесь — полный перечень по фильтру (постранично).";let frag=document.createDocumentFragment();for(let z of a.slice(0,limit)){let n=N[z.j],e=z.e,btn=el("button",undefined,"row edge");let title=el("div");title.append(el("strong",n[1]||n[0]),el("small",(F[n[2]]||"")+" "+n[3]),el("small","Доказательство: "+(F[e[4]]||"")+" "+e[5]));let badge=el("div",(z.out?"→ ":"← ")+R[e[2]]+" · "+C[e[3]],"badge "+C[e[3]]);btn.append(title,badge);btn.onclick=()=>select(z.j);frag.append(btn)}d.append(frag);$("more").style.display=a.length>limit?"inline-block":"none";draw();}
+function svgEl(tag,attrs){const x=document.createElementNS("http://www.w3.org/2000/svg",tag);for(let k in attrs)x.setAttribute(k,attrs[k]);return x;}
+function short(s,n){return s.length>n?s.slice(0,n-1)+"…":s;}
+function draw(){const svg=$("canvas");svg.replaceChildren();if(chosen<0)return;const seen=new Set(),a=[];for(let z of filtered()){if(!seen.has(z.j)){seen.add(z.j);a.push(z)}if(a.length===14)break}const cx=500,cy=250;let pos=[];a.forEach((z,i)=>{const a0=(i/Math.max(a.length,1))*2*Math.PI-Math.PI/2;let x=cx+365*Math.cos(a0),y=cy+175*Math.sin(a0);pos.push([x,y,z]);let color=C[z.e[3]]==="EXTRACTED"?"#65aa97":C[z.e[3]]==="INFERRED"?"#b69c65":"#9d787e";svg.append(svgEl("line",{x1:cx,y1:cy,x2:x,y2:y,stroke:color,"stroke-width":1.8,"stroke-opacity":.65}));});
+function place(x,y,i,center){let n=N[i],g=svgEl("g",{"aria-label":n[1]});let w=center?246:166,h=center?58:45,fill=center?"#28495a":F[n[2]]?.includes("/op22-dev/")?"#4a3524":F[n[2]]?.includes("/ixray-source/")?"#203b53":"#243848";g.append(svgEl("rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:9,fill,stroke:center?"#70d1db":"#536e86","stroke-width":center?2:1}));let t=svgEl("text",{x,y:y-3,"text-anchor":"middle"});t.textContent=short(n[1],center?36:24);g.append(t);let sub=svgEl("text",{x,y:y+14,"text-anchor":"middle","font-size":"10","opacity":.7});sub.textContent=short((F[n[2]]||"").split("/").pop()||n[4],center?35:22);g.append(sub);let ti=svgEl("title",{});ti.textContent=n[1]+"\n"+F[n[2]]+" "+n[3];g.append(ti);g.onclick=()=>select(i);svg.append(g);}
+pos.forEach(([x,y,z])=>place(x,y,z.j,false));place(cx,cy,chosen,true);}
+$("q").addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(runSearch,180)});$("layer").onchange=runSearch;$("rel").onchange=render;$("conf").onchange=render;$("more").onclick=()=>{limit+=100;render()};async function copy(txt){try{await navigator.clipboard.writeText(txt)}catch{prompt("Скопируйте:",txt)}}$("copy").onclick=()=>chosen>=0&&copy(N[chosen][0]);$("copyLabel").onclick=()=>chosen>=0&&copy(N[chosen][1]);runSearch();
+})();
+</script></body></html>

@@ -1,0 +1,47 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "74a2e91ab7a629f220e6b9e9ce75ba0a63995451fb55fbca0657aa27c1d6545f",
+  "files": [
+    {
+      "file": "src/xrUI/Widgets/UIDialogWnd.h",
+      "before_sha256": "369012e366fc3138e140c786a240554bac86fe1336b85df51c2b11ac8fb7d967",
+      "after_sha256": "b478ba4e438a33a0ab1ca24529ebfe66ae23e67c1e812bb1a06e140ffb8d7d2d"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIDialogHolder.cpp",
+      "before_sha256": "d2b0a50a22b4daef2a2603acb1485be69664c0592aad8ee168fca0e17ec79cfd",
+      "after_sha256": "1645f11cca8db44ec3dd4619a9926d751e129eec0cfeb7d9ee24e428f0d7497f"
+    },
+    {
+      "file": "src/xrGame/ui/UIPdaWnd.h",
+      "before_sha256": "7b385a5e8d164e2bace4df6b621c5b5b0c5c3da20e705841a647b94c5d971b0e",
+      "after_sha256": "971c21fc5e5cbc3f5e6361c0ab1387e1dd0678cc2b65bc381d6b1c6be6238bf9"
+    },
+    {
+      "file": "src/xrGame/ui/UIPdaWnd.cpp",
+      "before_sha256": "6e7cd56b80e098c76fbc504f29b500b5c21062173c29da830d32eefe2602921e",
+      "after_sha256": "1cc3b50dd1acdf56c24e60d815b09e9ec64b03179043cbb318a3bde12e111aed"
+    },
+    {
+      "file": "src/xrGame/ui/UIGameCustom.h",
+      "before_sha256": "9957c491df0a48ad80cc7ab04311e086f2e412e926072d77d769278d27174cd9",
+      "after_sha256": "99dcaf29851888e56506e4a36009127b7beafdd795fd56169150d8f81c18b371"
+    },
+    {
+      "file": "src/xrGame/ui/UIGameCustom.cpp",
+      "before_sha256": "eadfa78f97e6751de9b258c7a620e7d9be6730f100a062a781b54bc49a502240",
+      "after_sha256": "0ee8e5e5967f696405ae16c1ba150664ee3c8f13a0bf30e458d7af5fa5eb7ece"
+    },
+    {
+      "file": "src/xrGame/ui/UIGameCustom_script.cpp",
+      "before_sha256": "b25b97ec3ff8c5eba1584da73209979035d2fe08621b0b57d27242b87be77a26",
+      "after_sha256": "b3035d2ac9614d7f0c8739895a7b14d697a42684ffe627a232f9ae49bcb5264d"
+    },
+    {
+      "file": "src/xrGame/key_binding_registrator_script.cpp",
+      "before_sha256": "689e5570df2e02c662edb9d291c6f1e4c32457e19c5e8e9c0f59e57d8a727ead",
+      "after_sha256": "4b13360fa30562fa7603bb2a25948041c11ad2e9c7f57ef02d06dd961eb5497e"
+    }
+  ],
+  "scope": "Scoped post-input receiver PDA event; deferred exact-owned close; actual broken overlay cover with native owner shown. Requires full fresh UI+Game compile and actual runtime."
+}

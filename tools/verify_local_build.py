@@ -43,7 +43,7 @@ def main():
     status=json.loads((LOCAL/'reports/build'/args.status_name).read_text(encoding='utf-8-sig'))
     if status['status']!='success':raise RuntimeError('Baseline did not finish successfully: '+status['status'])
     directory=LOCAL/'build'/status['preset']/'bin'/status['configuration'];records=[]
-    for name in ('xrEngine.exe','xrGame.dll','xrScripts.dll','xrCore.dll','xrEngineCore.dll'):
+    for name in ('xrEngine.exe','xrGame.dll','xrScripts.dll','xrCore.dll','xrEngineCore.dll','xrUI.dll','xrRender_R2.dll'):
         binary=directory/name
         if not binary.is_file():raise FileNotFoundError(name)
         cv=inspect(binary)['codeview'];matches=[]

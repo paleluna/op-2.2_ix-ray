@@ -1,0 +1,180 @@
+{
+  "patch_sha256": "1bbe181a6a712e1cba1ed381336d9a17f7c5188b3bad99cbe37cf567995344f6",
+  "files": [
+    {
+      "file": "gamedata/scripts/ui/ui_mm_opt_main.script",
+      "before_sha256": "9dae57b510de33e5066d81dd43ebe904ad288239accc67776ef7baea75ac0e45",
+      "after_sha256": "5f52ede06bc0b15cfc6d793a804ca9d7f8067c232a0eb8fc023a05fb48f9c922"
+    },
+    {
+      "file": "gamedata/scripts/ui/ui_mm_opt_video.script",
+      "before_sha256": "0668db66d19005b011a5d1ec1d814c914622e82aeba34f7a8f6e4b1be74fec72",
+      "after_sha256": "3d7ce238a84c770c89966dd87a83ecf1450b68ac2d3e3c391def92e1e9ca5b24"
+    },
+    {
+      "file": "gamedata/scripts/ui/ui_mm_opt_video_adv.script",
+      "before_sha256": "28601d42177d0f60f83ba11ddc3b1699815e522c90c811ddfdc4a9fb5a35f989",
+      "after_sha256": "9edcde75b17ca2b69b6f2c028539a70255cb99899caeeabe67cb3860a7cc136b"
+    },
+    {
+      "file": "gamedata/scripts/ui/ui_mm_opt_sound.script",
+      "before_sha256": "527044ff5f718ef31021dbcf6b9ceda44ea4ffd8dc6dff224abba6f5d0c62963",
+      "after_sha256": "ac79eb5f39e8450759b56c97c4f1916ce8541db41a9ed0be5afeefb0378b275b"
+    },
+    {
+      "file": "gamedata/scripts/ui/ui_mm_opt_controls.script",
+      "before_sha256": "75e320c1f14140abd63cbb76a4657e6e55cfe8118b8955df388a2ce6a6104ba5",
+      "after_sha256": "e04004ca2e29bf5308281242a02b53baff5848b5c2c60d36a6a1c8d90951dd05"
+    },
+    {
+      "file": "gamedata/configs/ui/ui_mm_opt.xml",
+      "before_sha256": "a49806579b3bbf8665daee70743093544ff47b0f03d41933ffd7896d9e3d2308",
+      "after_sha256": "f0da6f828b730538fdb0ae8e63602b1453bd7e5ae1713acbeb5d7cd1b3a840ec"
+    },
+    {
+      "file": "gamedata/configs/ui/ui_mm_opt_16.xml",
+      "before_sha256": "a49806579b3bbf8665daee70743093544ff47b0f03d41933ffd7896d9e3d2308",
+      "after_sha256": "f0da6f828b730538fdb0ae8e63602b1453bd7e5ae1713acbeb5d7cd1b3a840ec"
+    }
+  ],
+  "scope": "Stand-alone original options: dynamic real-command availability with noninteractive status label using native embedded-caption font; modern real rs_fps_limit integer slider and native language selection. No fake backend; v2 actual visible check / save/apply testing pending. Wave11 keyboard Default is explicitly disabled, callback cannot unbind, and opening saves native key-binding backup. Full transactional reset pending native follow-up.",
+  "actual_control_bindings": [
+    {
+      "xml_path": "tab_controls/check_mouseinvert",
+      "console_entry": "mouse_invert"
+    },
+    {
+      "xml_path": "tab_controls/track_mousesens",
+      "console_entry": "mouse_sens"
+    },
+    {
+      "xml_path": "tab_sound/check_eax",
+      "console_entry": "snd_efx"
+    },
+    {
+      "xml_path": "tab_sound/check_mm_sound",
+      "console_entry": "mm_music"
+    },
+    {
+      "xml_path": "tab_sound/check_snd_emb_music",
+      "console_entry": "snd_level_emb_music"
+    },
+    {
+      "xml_path": "tab_sound/check_snd_emb_sounds",
+      "console_entry": "snd_level_emb_sounds"
+    },
+    {
+      "xml_path": "tab_sound/track_mastervolume",
+      "console_entry": "snd_volume_eff"
+    },
+    {
+      "xml_path": "tab_sound/track_mm_volume",
+      "console_entry": "snd_mm_volume_music"
+    },
+    {
+      "xml_path": "tab_sound/track_musicvolume",
+      "console_entry": "snd_volume_music"
+    },
+    {
+      "xml_path": "tab_video/check_fullscreen",
+      "console_entry": "rs_fullscreen"
+    },
+    {
+      "xml_path": "tab_video/list_font_profiles",
+      "console_entry": "font_profile"
+    },
+    {
+      "xml_path": "tab_video/list_lang_codes",
+      "console_entry": "g_langc"
+    },
+    {
+      "xml_path": "tab_video/list_lang_fonts",
+      "console_entry": "g_langf"
+    },
+    {
+      "xml_path": "tab_video/list_languages",
+      "console_entry": "language"
+    },
+    {
+      "xml_path": "tab_video/list_resolution",
+      "console_entry": "vid_mode"
+    },
+    {
+      "xml_path": "tab_video/track_brightness",
+      "console_entry": "rs_c_brightness"
+    },
+    {
+      "xml_path": "tab_video/track_contrast",
+      "console_entry": "rs_c_contrast"
+    },
+    {
+      "xml_path": "tab_video/track_dialog_alpha",
+      "console_entry": "g_dialog_wnd_alpha"
+    },
+    {
+      "xml_path": "tab_video/track_fps_limit",
+      "console_entry": "rs_fps_limit"
+    },
+    {
+      "xml_path": "tab_video/track_gamma",
+      "console_entry": "rs_c_gamma"
+    },
+    {
+      "xml_path": "video_adv/check_60hz",
+      "console_entry": "rs_refresh_60hz"
+    },
+    {
+      "xml_path": "video_adv/check_npc_torch",
+      "console_entry": "ai_use_torch_dynamic_lights"
+    },
+    {
+      "xml_path": "video_adv/check_r2_sun",
+      "console_entry": "r2_sun"
+    },
+    {
+      "xml_path": "video_adv/check_r2_sun_details",
+      "console_entry": "r2_sun_details"
+    },
+    {
+      "xml_path": "video_adv/check_vsync",
+      "console_entry": "rs_v_sync"
+    },
+    {
+      "xml_path": "video_adv/track_aniso",
+      "console_entry": "r__tf_aniso"
+    },
+    {
+      "xml_path": "video_adv/track_cam_inert",
+      "console_entry": "cam_inert"
+    },
+    {
+      "xml_path": "video_adv/track_detail_density",
+      "console_entry": "r__detail_density"
+    },
+    {
+      "xml_path": "video_adv/track_geometry_lod",
+      "console_entry": "r__geometry_lod"
+    },
+    {
+      "xml_path": "video_adv/track_light_distance",
+      "console_entry": "r2_slight_fade"
+    },
+    {
+      "xml_path": "video_adv/track_particles_distance",
+      "console_entry": "r2_ls_squality"
+    },
+    {
+      "xml_path": "video_adv/track_ssample",
+      "console_entry": "r__supersample"
+    },
+    {
+      "xml_path": "video_adv/track_texture_lod",
+      "console_entry": "texture_lod"
+    },
+    {
+      "xml_path": "video_adv/track_vis_dist",
+      "console_entry": "rs_vis_distance"
+    }
+  ],
+  "reset_disabled": true
+}

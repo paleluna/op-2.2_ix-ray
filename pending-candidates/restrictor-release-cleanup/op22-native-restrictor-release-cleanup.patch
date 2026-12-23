@@ -1,0 +1,58 @@
+--- a/src/xrGame/alife_simulator_base2.cpp
++++ b/src/xrGame/alife_simulator_base2.cpp
+@@ -11,6 +11,7 @@
+ #include "relation_registry.h"
+ #include "alife_registry_wrappers.h"
+ #include "xrServer_Objects_ALife_Items.h"
++#include "xrServer_Objects_ALife_Monsters.h"
+ #include "alife_graph_registry.h"
+ #include "alife_object_registry.h"
+ #include "alife_story_registry.h"
+@@ -54,6 +55,39 @@
+ 		object->on_register				();
+ }
+ 
++// Permanent release (not online/offline switching): remove only the departing
++// actual restrictor ID before registry removal/ID reuse. Dynamic references are
++// owned by CSE creatures and are serialized independently of restrictor lifetime.
++static void op22_remove_released_restrictor_refs(CALifeObjectRegistry& registry, CSE_ALifeDynamicObject* released)
++{
++	if (!released || !smart_cast<CSE_ALifeSpaceRestrictor*>(released))
++		return; // ordinary items/creatures never scan the world
++
++	const ALife::_OBJECT_ID id = released->ID;
++	u32 owners = 0, out_count = 0, in_count = 0;
++	for (const auto& entry : registry.objects())
++	{
++		auto* object = entry.second;
++		if (!object || object == released)
++			continue;
++		auto* creature = object->cast_creature_abstract();
++		if (!creature)
++			continue;
++
++		const auto out_removed = std::erase(creature->m_dynamic_out_restrictions, id);
++		const auto in_removed = std::erase(creature->m_dynamic_in_restrictions, id);
++		if (out_removed || in_removed)
++		{
++			++owners;
++			out_count += static_cast<u32>(out_removed);
++			in_count += static_cast<u32>(in_removed);
++		}
++	}
++	if (owners)
++		Msg("~ [OP22 RESTRICTOR] release id=%u name=%s removed dynamic refs owners=%u out=%u in=%u",
++			unsigned(id), released->name_replace() ? released->name_replace() : "<unnamed>", owners, out_count, in_count);
++}
++
+ void CALifeSimulatorBase::unregister_object	(CSE_ALifeDynamicObject *object, bool alife_query)
+ {
+ 	object->on_unregister				();
+@@ -62,6 +96,7 @@
+ 	if (item && item->attached())
+ 		graph().detach					(*objects().object(item->base()->ID_Parent),item,objects().object(item->base()->ID_Parent)->m_tGraphID,alife_query);
+ 
++	op22_remove_released_restrictor_refs(objects(), object);
+ 	objects().remove					(object->ID);
+ 	story_objects().remove				(object->m_story_id);
+ 	smart_terrains().remove				(object);

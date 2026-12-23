@@ -1,0 +1,46 @@
+{
+  "actual_log_sha256": "0ef34f025704b8796c88640ec7ee48dc1706349376486c06e4797887c3c0cb49",
+  "actual_runner_report": {
+    "test": "wave12-exos04-reload",
+    "bin": "bin_ixray_wave12",
+    "command": "-fsltx fsgame_exo_exos04.ltx -silent_error_mode -start server(op22_exo_exos04/single/alife/load) client(localhost)",
+    "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "natural_exit": true,
+    "ended_by_test": false,
+    "termination_reason": "natural_exit",
+    "elapsed_seconds": 157.1,
+    "exit_code": 0,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-19.30.26-paleluna.log",
+    "log_sha256": "0EF34F025704B8796C88640EC7EE48DC1706349376486C06E4797887C3C0CB49",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [],
+    "fatal_fields": [],
+    "stack": [],
+    "reached_new_game": false
+  },
+  "previous_v136_fatal": "wave11-exos04-reload.json, construct_string restricted_object.cpp null read 0xe4",
+  "immutable_save_sha256": "b6843c80f6e7a7ecfb85e5d7b88b87631156fc9b215ae95391beb707713eeaa0",
+  "immutable_seed_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "actual_missing_markers": [
+    {
+      "line": 667,
+      "marker": "! [OP22 RESTRICTOR] creature=38148 name=dog_weak38148 direction=in missing_dynamic_id=778; skipped unresolved runtime name, persistent ID retained"
+    },
+    {
+      "line": 680,
+      "marker": "! [OP22 RESTRICTOR] creature=38147 name=dog_weak38147 direction=in missing_dynamic_id=778; skipped unresolved runtime name, persistent ID retained"
+    },
+    {
+      "line": 681,
+      "marker": "! [OP22 RESTRICTOR] creature=38145 name=dog_weak38145 direction=in missing_dynamic_id=778; skipped unresolved runtime name, persistent ID retained"
+    },
+    {
+      "line": 682,
+      "marker": "! [OP22 RESTRICTOR] creature=38150 name=dog_weak38150 direction=in missing_dynamic_id=778; skipped unresolved runtime name, persistent ID retained"
+    }
+  ],
+  "status": "actual Wave12 same-format sealed save reload/ejection PASS; four actual runtime missing dynamic references exactly predicted by serialized save scan and intentional AMK cleanup source",
+  "reference": "docs/RUNTIME_TEST_83_WAVE12_EXO_V136_RELOAD_EJECTION_VERIFIED.json"
+}

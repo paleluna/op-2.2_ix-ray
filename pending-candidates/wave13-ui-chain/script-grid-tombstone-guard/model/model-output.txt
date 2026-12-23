@@ -1,0 +1,2 @@
+PASS native PopChild + exact IsHelper/UpdateItemText/CalculateAmmoCount: root and multiple nonlast tombstones, surviving count and all simultaneous invalidated, ClearAll before prune for generic/ammo stacks. MODEL ONLY.
+PASS exact scripted native list model: synthetic no live pointer, real force condition flag, grid positions/bounds, duplicate live prevention, grouped insertion in full grid, detached ownership/reinsert, callback selection and removal, external item invalidate + grouped root prune, detached pointer cleared before release. MODEL ONLY.

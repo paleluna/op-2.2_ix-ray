@@ -1,0 +1,106 @@
+--- a/gamedata/scripts/ui/ui_mm_opt_main.script
++++ b/gamedata/scripts/ui/ui_mm_opt_main.script
+@@ -16,7 +16,10 @@
+ end
+ 
+ function options_dialog:__finalize()
+-
++    if self.op22_defaults_pending then
++        COptionsManager():CancelDefaultControls()
++        self.op22_defaults_pending=false
++    end
+ end
+ 
+ -- IX native Options bindings: only construct real controls for available console commands.
+@@ -112,6 +115,10 @@
+ 
+ function options_dialog:UpdateControls()
+ 	local opt = COptionsManager()
++	if self.op22_defaults_pending then
++		opt:CancelDefaultControls()
++		self.op22_defaults_pending=false
++	end
+ 
+ 	opt:SetCurrentValues("mm_opt_video_preset")
+ 	opt:SaveBackupValues("mm_opt_video_preset")
+@@ -172,10 +179,17 @@
+ end
+ 
+ function options_dialog:OnBtnDefault()
+-	-- No global reset before Accept: original unbindall erases keyboard, gamepad and console binds.
+-	-- This control is disabled until a transactional native default preview is available.
+-	log("! OP22 keyboard default reset unavailable: global bindings left unchanged")
+-	return false
++    -- Preview only. Real keyboard/gamepad/console/quick-slot reset requires Accept.
++    if not self.dlg_controls.op22_reset_default_available then
++        log("! OP22 keyboard default reset unavailable: global bindings left unchanged")
++        return false
++    end
++    if not COptionsManager():StageDefaultControls() then
++        log("! OP22 cannot preview the current default controls file; bindings left unchanged")
++        return false
++    end
++    self.op22_defaults_pending=true
++    return true
+ end
+ 
+ function options_dialog:OnPresetChanged()	
+@@ -208,6 +222,13 @@
+ 
+ function options_dialog:OnBtnAccept()
+ 	local opt = COptionsManager()
++	if self.op22_defaults_pending then
++		if not opt:CommitDefaultControls() then
++			log("! OP22 default controls changed; reset again before applying")
++			return false
++		end
++		self.op22_defaults_pending=false
++	end
+ 	
+ 	opt:SaveValues("mm_opt_video_preset")
+ 	opt:SaveValues("key_binding")
+@@ -225,6 +246,13 @@
+ 
+ function options_dialog:OnBtnCancel()
+ 	local opt = COptionsManager()
++	if self.op22_defaults_pending then
++		opt:CancelDefaultControls()
++		self.op22_defaults_pending=false
++	end
++	-- Return controls UI to actual live bindings; no native binding command executed.
++	opt:SetCurrentValues("key_binding")
++	opt:SaveBackupValues("key_binding")
+ 	opt:UndoGroup("mm_opt_video_preset")
+ 	opt:UndoGroup("mm_opt_video")
+ 	opt:UndoGroup("mm_opt_video_adv")
+@@ -279,9 +307,7 @@
+ 					self.dlg_video_adv:Show	(false)
+ 					self.dlg_video:Show		(true)
+ 				else
+-					self:GetHolder():start_stop_menu	(self.owner, true) --new(show main window)
+-					self:GetHolder():start_stop_menu	(self,true)
+-					self.owner:Show						(true)
++					self:OnBtnCancel()
+ 				end
+ 			end	
+ 		
+--- a/gamedata/scripts/ui/ui_mm_opt_controls.script
++++ b/gamedata/scripts/ui/ui_mm_opt_controls.script
+@@ -24,8 +24,15 @@
+ 	btn = xml:Init3tButton("tab_controls:btn_default", self)
+ 	handler:Register(btn, "btn_keyb_default")
+ 	self.op22_reset_default_button=btn
+-	btn:SetText("Default: N/A")
+-	btn:Enable(false)
++	local ok,supported=pcall(function()
++		local opt=COptionsManager()
++		return type(opt.StageDefaultControls)=="function" and type(opt.CommitDefaultControls)=="function" and type(opt.CancelDefaultControls)=="function"
++	end)
++	self.op22_reset_default_available=ok and supported
++	if not self.op22_reset_default_available then
++		btn:SetText("Default: N/A")
++		btn:Enable(false)
++	end
+ 
+ 
+ end

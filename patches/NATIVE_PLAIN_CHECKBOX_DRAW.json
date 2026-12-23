@@ -1,0 +1,18 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "ce66d971774995b78504f3cf69c8d3959506472f4615fec898e84acc14f55252",
+  "files": [
+    {
+      "file": "src/xrUI/Widgets/UICheckButton.h",
+      "before_sha256": "2fecaf945e38bca0c4c33f8ac09c58f7ac91d61aa8f11913bcad28ecc21b9b07",
+      "after_sha256": "e467db9ab0264bb3689081dad13a1f0cf1e06ff667d549de5f4e575895674d8b"
+    },
+    {
+      "file": "src/xrUI/Widgets/UICheckButton.cpp",
+      "before_sha256": "99c267407c51ce035b2121daa8c4f23716350eb808f2275563a769a12db0ef3b",
+      "after_sha256": "1973b325bb906a51dccdf5f3f750475f0120cbe37988112055a039a0f35dfd41"
+    }
+  ],
+  "scope": "Native plain checkbox state glyph uses actual atlas dimensions; frame mode and interaction geometry unchanged.",
+  "validation": "Static exact source/replay and git apply --check. Native compile and real UI runtime pending; no runtime claim."
+}

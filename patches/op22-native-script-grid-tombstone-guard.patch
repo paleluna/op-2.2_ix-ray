@@ -1,0 +1,12 @@
+--- a/src/xrGame/ui/UICellCustomItems.cpp
++++ b/src/xrGame/ui/UICellCustomItems.cpp
+@@ -160,6 +160,9 @@
+ 
+ bool CUIInventoryCellItem::IsHelper ()
+ {
++    // Script-grid item teardown may invalidate several siblings before native PopChild's
++    // virtual item text recompute. Tombstones count as hidden helpers until next prune.
++    if(m_op22_script_owned && !object()) return true;
+ 	return object()->is_helper_item();
+ }
+ 

@@ -1,0 +1,49 @@
+{
+  "status": "PASS exact original XML reversible additive trace, Wave11 Lua syntax + helper mock; no actual game run",
+  "schema_mode": "isolated_exact_v136_mode_safe_reconstruction",
+  "native_stage_sha256": "4bb7ab14e42304192603f2159942d344349b4fa1798331fd1583f77314db5148",
+  "xml_before_sha256": "274dca5b9d9313c3c7a24d6fd4dfe80a685466ce01eeb55b26e958e5de210b39",
+  "xml_after_sha256": "9c474fc5c7139ba92d8fd125b9aa0717d503076e0fdc166b874b95e9741ed8ef",
+  "original_movie_sha256": "9132f50b29600b093cfe468d35f70799b105ffdbdf8f844d7b8e64989cccb44f",
+  "deployed_intro_sha256": "a239f83283fe3e16497b92df1274b3597931ee6dd72ec7b54a43a6809e776301",
+  "module_sha256_ztrace01": "c817ab3e01e91a633d9b8a3c98593e667197a49158b8f04491635f88f1961764",
+  "mock_results": [
+    "TRACE_HELPERS_SELFTEST PASS mock scoped aliases, exact native source, physical false/true, actual speaker/phrase IDs, wrong dialog/id/gate, dispatch reset",
+    "INTRO_NATIVE_SKIP_MOCK PASS opt_in=false native call refused",
+    "INTRO_NATIVE_SKIP_MOCK PASS opt_in=true wrong tutorial/gate refused; one native stop only"
+  ],
+  "fixture_files": [
+    {
+      "file": "manage_phrase_trace.py",
+      "sha256": "cb885108fd5522294ddd377a4a2ae729f2e28303bbf74fbe4a28070e9331d93b",
+      "bytes": 7682
+    },
+    {
+      "file": "prepare_phrase_trace.py",
+      "sha256": "c4524899b83a213d487d9fef5d0ee53600773ab0c5cf59f6ea5d2bbe194900b4",
+      "bytes": 12125
+    },
+    {
+      "file": "README.md",
+      "sha256": "b70e9af85b6e1d9c84f300e6b7ba9c13929c233a9485523c91971ba2516afd16",
+      "bytes": 5764
+    },
+    {
+      "file": "run_trace_selftest.py",
+      "sha256": "306e45b8d9209452af6f5814a82c91056769d9eac44e93919a553bc15bd80da7",
+      "bytes": 1460
+    },
+    {
+      "file": "trace_helpers.lua",
+      "sha256": "6321c0e3776befd26c3dea521e7ef034aa7dedad08eb7a07e72b5d91862bc5a4",
+      "bytes": 5474
+    },
+    {
+      "file": "trace-selftest.lua",
+      "sha256": "323259559bc08722983ec1b4336a14a3808972ef9c8574ea27f62ed7790ac17e",
+      "bytes": 4863
+    }
+  ],
+  "runtime": "pending exclusive slot",
+  "writes": "no game writes during dry run/mock"
+}

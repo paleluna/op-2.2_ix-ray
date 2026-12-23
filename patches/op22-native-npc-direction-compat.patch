@@ -1,0 +1,32 @@
+--- a/src/xrGame/script_game_object3.cpp
++++ b/src/xrGame/script_game_object3.cpp
+@@ -890,20 +890,21 @@
+ {
+ 	if (CAI_Stalker* stalker = object().cast_stalker())
+ 	{
+-		if (fsimilar(desired_direction->magnitude(), 0.0f))
++		// OP scripts pass displacement vectors, not only pre-normalized vectors.
++		// Keep IX's required unit-vector conversion, but do not report a
++		// successfully normalized nonzero direction as a Lua error.
++		const bool zero_direction = fsimilar(desired_direction->magnitude(), 0.0f);
++		if (zero_direction)
+ 		{
+ 			ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "CAI_Stalker : [%s] set_desired_direction - you passed zero direction!", stalker->cName().c_str());
+-		}
+-		else
+-		{
+-			if (!fsimilar(desired_direction->magnitude(), 1.0f))
+-			{
+-				ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "CAI_Stalker : [%s] set_desired_direction - you passed non-normalized direction!", stalker->cName().c_str());
+-			}
+ 		}
+ 
+ 		Fvector direction = *desired_direction;
+ 		direction.normalize_safe();
++		if (!zero_direction && !fsimilar(direction.magnitude(), 1.0f))
++		{
++			ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "CAI_Stalker : [%s] set_desired_direction - you passed a direction that could not be normalized!", stalker->cName().c_str());
++		}
+ 		stalker->movement().set_desired_direction(&direction);
+ 	}
+ 	else

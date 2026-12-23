@@ -1,0 +1,18 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "a91feefc0c0f4cc9312594b437a5620b7ecb6fe30663c1d18ab7424565dab08c",
+  "files": [
+    {
+      "file": "src/xrGame/ui/UIKeyBinding.cpp",
+      "before_sha256": "a7b18533603c151d93c9a82d071582d883755e2a6098394fc05bc2b42ac6bd6e",
+      "after_sha256": "9dbc7211b3c0be94fffcd2899bc3a36fd5ce7bc30a7bffe98e3ab872d2f96015"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIEditKeyBind.cpp",
+      "before_sha256": "f78a246aa6daef72f68719a69ca55508d3bc9d529695e8c6e694f3098e9ae9e6",
+      "after_sha256": "449198f986ee43db10b15138eba0958f44edfcb1458ae619ec300bbc6d4fb9eb"
+    }
+  ],
+  "scope": "Prevent actual unsupported action null pointer dereference; retain visible N/A row and native diagnostics; no fake bind.",
+  "validation": "Static exact source/replay and git apply --check. Native compile and real UI runtime pending; no runtime claim."
+}

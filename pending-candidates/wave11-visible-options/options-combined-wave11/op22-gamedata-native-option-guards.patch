@@ -1,0 +1,377 @@
+--- a/gamedata/scripts/ui/ui_mm_opt_main.script
++++ b/gamedata/scripts/ui/ui_mm_opt_main.script
+@@ -17,6 +17,43 @@
+ 
+ function options_dialog:__finalize()
+ 
++end
++
++-- IX native Options bindings: only construct real controls for available console commands.
++-- Missing controls render a noninteractive status label instead, so no false value,
++-- no absent-command options registration, and no zero-denominator float slider.
++function options_dialog:InitAvailableOption(xml,factory,path,parent)
++	local entry=xml:ReadAttribute(path..":options_item",0,"entry")
++	assert(entry and entry~="","OP22 native option entry missing: "..path)
++	if get_console():get_string(entry)~=nil then
++		return xml[factory](xml,path,parent)
++	end
++	log("! OP22 native option unavailable: [%s] not registered",entry)
++	-- Real original embedded checkbox caption uses its XML-selected font. Do
++	-- not convert its Cyrillic bytes through a different font. Separate ASCII
++	-- N/A label owns no settings item and is aligned beside the caption.
++	local embedded=xml:NodeExist(path..":text",0)
++	if embedded then
++		local caption=xml:InitStatic(path,parent)
++		caption:SetTextColor(255,156,156,156)
++		caption:Enable(false)
++	end
++	local status=CUIStatic()
++	xml:InitWindow(path,0,status)
++	local p=status:GetWndPos()
++	if embedded or path=="tab_sound:track_mm_volume" then
++		status:SetWndPos(280,p.y)
++		status:SetWidth(160)
++	else
++		status:SetWidth(math.max(status:GetWidth(),245))
++	end
++	status:SetAutoDelete(true)
++	status:SetFont(GetFontMedium())
++	status:SetTextColor(255,156,156,156)
++	status:SetText("[IX-Ray: N/A]")
++	status:Enable(false)
++	parent:AttachChild(status)
++	return nil
+ end
+ 
+ function options_dialog:InitControls()	
+--- a/gamedata/scripts/ui/ui_mm_opt_video.script
++++ b/gamedata/scripts/ui/ui_mm_opt_video.script
+@@ -18,27 +18,27 @@
+ 	
+ 	local _st = xml:InitStatic		("tab_video:templ_item",			self.scroll_v)
+ 	xml:InitStatic					("tab_video:cap_fullscreen",		_st)
+-	xml:InitCheck					("tab_video:check_fullscreen",		_st)
++	handler:InitAvailableOption(xml,"InitCheck","tab_video:check_fullscreen",_st)
+ 
+ 	_st = xml:InitStatic			("tab_video:templ_item",			self.scroll_v)
+ 	xml:InitStatic					("tab_video:cap_brightness",		_st)
+-	xml:InitTrackBar				("tab_video:track_brightness",		_st)
++	handler:InitAvailableOption(xml,"InitTrackBar","tab_video:track_brightness",_st)
+ 
+ 	_st = xml:InitStatic			("tab_video:templ_item",			self.scroll_v)
+ 	xml:InitStatic					("tab_video:cap_contrast",			_st)
+-	xml:InitTrackBar				("tab_video:track_contrast",		_st)
++	handler:InitAvailableOption(xml,"InitTrackBar","tab_video:track_contrast",_st)
+ 
+ 	_st = xml:InitStatic			("tab_video:templ_item",			self.scroll_v)
+ 	xml:InitStatic					("tab_video:cap_gamma",				_st)
+-	xml:InitTrackBar				("tab_video:track_gamma",			_st)
++	handler:InitAvailableOption(xml,"InitTrackBar","tab_video:track_gamma",_st)
+ 
+ 	_st = xml:InitStatic			("tab_video:templ_item",			self.scroll_v)
+ 	xml:InitStatic					("tab_video:cap_resolution",		_st)
+-	xml:InitComboBox				("tab_video:list_resolution",		_st)
++	handler:InitAvailableOption(xml,"InitComboBox","tab_video:list_resolution",_st)
+ 
+ 	_st = xml:InitStatic			("tab_video:templ_item",			self.scroll_v)
+ 	xml:InitStatic					("tab_video:cap_lock_fps",			_st)
+-	xml:InitComboBox				("tab_video:cb_fps_lock",			_st)
++	handler:InitAvailableOption(xml,"InitTrackBar","tab_video:track_fps_limit",_st)
+ 	
+ 	_st = xml:InitStatic			("tab_video:templ_item",			self.scroll_v)
+ 	xml:InitStatic					("tab_video:cap_preset",			_st)
+@@ -55,32 +55,23 @@
+ 	
+ 	_st = xml:InitStatic			("tab_video:templ_item",			self.scroll_v)
+ 	xml:InitStatic					("tab_video:cap_languages",			_st)
+-	handler.lang_box=xml:InitComboBox("tab_video:list_languages",		_st)
+-	handler:Register				(handler.lang_box, "lang_box")
+-	handler:AddCallback("lang_box",	ui_events.LIST_ITEM_SELECT,	
+-		function() 
+-			if not handler.message_box:IsShown() then
+-				handler.message_box:Init("message_box_restart_game")
+-				handler:GetHolder():start_stop_menu(handler.message_box,true)
+-			end
+-		end
+-	,handler)	
++	handler.lang_box=handler:InitAvailableOption(xml,"InitComboBox","tab_video:list_languages",_st)
+ 
+ 	_st = xml:InitStatic			("tab_video:templ_item",			self.scroll_v)
+ 	xml:InitStatic					("tab_video:cap_font_profile",		_st)
+-	xml:InitComboBox				("tab_video:list_font_profiles",	_st)
++	handler:InitAvailableOption(xml,"InitComboBox","tab_video:list_font_profiles",_st)
+ 
+ 	_st = xml:InitStatic			("tab_video:templ_item",			self.scroll_v)
+ 	xml:InitStatic					("tab_video:cap_lang_codes",		_st)
+-	xml:InitComboBox				("tab_video:list_lang_codes",		_st)
++	handler:InitAvailableOption(xml,"InitComboBox","tab_video:list_lang_codes",_st)
+ 	
+ 	_st = xml:InitStatic			("tab_video:templ_item",			self.scroll_v)
+ 	xml:InitStatic					("tab_video:cap_lang_fonts",		_st)
+-	xml:InitComboBox				("tab_video:list_lang_fonts",		_st)
++	handler:InitAvailableOption(xml,"InitComboBox","tab_video:list_lang_fonts",_st)
+ 	
+ 	_st = xml:InitStatic			("tab_video:templ_item",			self.scroll_v)
+ 	xml:InitStatic					("tab_video:cap_dialog_alpha",		_st)
+-	xml:InitTrackBar				("tab_video:track_dialog_alpha",	_st)
++	handler:InitAvailableOption(xml,"InitTrackBar","tab_video:track_dialog_alpha",_st)
+ 	
+ 	local btn		= xml:Init3tButton			("tab_video:btn_advanced",	self)	
+ 	handler:Register							(btn, "btn_advanced_graphic")		
+--- a/gamedata/scripts/ui/ui_mm_opt_video_adv.script
++++ b/gamedata/scripts/ui/ui_mm_opt_video_adv.script
+@@ -26,64 +26,64 @@
+ 
+ 	local _st		= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_vis_dist",				_st)
+-	xml:InitTrackBar							("video_adv:track_vis_dist",			_st)
++	handler:InitAvailableOption(xml,"InitTrackBar","video_adv:track_vis_dist",_st)
+ 	
+ 	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_geometry_lod",			_st)
+-	xml:InitTrackBar							("video_adv:track_geometry_lod",		_st)
++	handler:InitAvailableOption(xml,"InitTrackBar","video_adv:track_geometry_lod",_st)
+ 
+ 	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_detail_density",		_st)
+-	xml:InitTrackBar							("video_adv:track_detail_density",		_st)
++	handler:InitAvailableOption(xml,"InitTrackBar","video_adv:track_detail_density",_st)
+ 
+ 	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_texture_lod",			_st)
+-	xml:InitTrackBar							("video_adv:track_texture_lod",			_st)
++	handler:InitAvailableOption(xml,"InitTrackBar","video_adv:track_texture_lod",_st)
+ 
+ 	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_aniso",					_st)
+-	xml:InitTrackBar							("video_adv:track_aniso",				_st)
++	handler:InitAvailableOption(xml,"InitTrackBar","video_adv:track_aniso",_st)
+ 
+ 	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_ssample",				_st)
+-	xml:InitTrackBar							("video_adv:track_ssample",				_st)
++	handler:InitAvailableOption(xml,"InitTrackBar","video_adv:track_ssample",_st)
+ 
+ 
+ 	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_r2_sun",				_st)
+-	ctl			= xml:InitCheck					("video_adv:check_r2_sun",				_st)
+-	handler.m_preconditions[ctl]		= only_2_mode
++	ctl			= handler:InitAvailableOption(xml,"InitCheck","video_adv:check_r2_sun",_st)
++	if ctl then handler.m_preconditions[ctl]=only_2_mode end
+ 	
+ 	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_r2_sun_details",		_st)
+-	ctl			= xml:InitCheck		("video_adv:check_r2_sun_details",		_st)
+-	handler.m_preconditions[ctl]		= only_2_mode
++	ctl			= handler:InitAvailableOption(xml,"InitCheck","video_adv:check_r2_sun_details",_st)
++	if ctl then handler.m_preconditions[ctl]=only_2_mode end
+ 
+ 	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_light_distance",		_st)
+-	ctl				= xml:InitTrackBar			("video_adv:track_light_distance",		_st)
+-	handler.m_preconditions[ctl]		= only_12_mode
++	ctl				= handler:InitAvailableOption(xml,"InitTrackBar","video_adv:track_light_distance",_st)
++	if ctl then handler.m_preconditions[ctl]=only_12_mode end
+ 
+ 	_st											= xml:InitStatic						("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_npc_torch",				_st)
+-	xml:InitCheck								("video_adv:check_npc_torch",			_st)
++	handler:InitAvailableOption(xml,"InitCheck","video_adv:check_npc_torch",_st)
+ 
+ 	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_particles_distance",	_st)
+-	ctl				= xml:InitTrackBar			("video_adv:track_particles_distance",	_st)
+-	handler.m_preconditions[ctl]		= only_12_mode
++	ctl				= handler:InitAvailableOption(xml,"InitTrackBar","video_adv:track_particles_distance",_st)
++	if ctl then handler.m_preconditions[ctl]=only_12_mode end
+ 
+ 	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_vsync",					_st)
+-	xml:InitCheck								("video_adv:check_vsync",				_st)
++	handler:InitAvailableOption(xml,"InitCheck","video_adv:check_vsync",_st)
+ 	
+ 	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_60hz",					_st)
+-	xml:InitCheck								("video_adv:check_60hz",				_st)
++	handler:InitAvailableOption(xml,"InitCheck","video_adv:check_60hz",_st)
+ 	
+ 	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+ 	xml:InitStatic								("video_adv:cap_cam_inert",				_st)
+-	xml:InitTrackBar							("video_adv:track_cam_inert",			_st)
++	handler:InitAvailableOption(xml,"InitTrackBar","video_adv:track_cam_inert",_st)
+ 
+ 	local btn		= xml:Init3tButton			("video_adv:btn_to_simply",	self)	
+ 	handler:Register							(btn, "btn_simply_graphic")	
+--- a/gamedata/scripts/ui/ui_mm_opt_sound.script
++++ b/gamedata/scripts/ui/ui_mm_opt_sound.script
+@@ -25,18 +25,18 @@
+ 	
+ --	c = xml:InitCheck("tab_sound:check_reverse",	self)
+ --	c:Enable(false)
+-	xml:InitCheck("tab_sound:check_eax",			self)
+-	xml:InitCheck("tab_sound:check_mm_sound",			self)
+-	xml:InitCheck("tab_sound:check_snd_emb_music",			self)
+-	xml:InitCheck("tab_sound:check_snd_emb_sounds",			self)
++	handler:InitAvailableOption(xml,"InitCheck","tab_sound:check_eax",self)
++	handler:InitAvailableOption(xml,"InitCheck","tab_sound:check_mm_sound",self)
++	handler:InitAvailableOption(xml,"InitCheck","tab_sound:check_snd_emb_music",self)
++	handler:InitAvailableOption(xml,"InitCheck","tab_sound:check_snd_emb_sounds",self)
+ 
+ --	c = xml:InitSpinText("tab_sound:list_speakersetup",	self)
+ --	c:Enable(false)
+ --	xml:InitSpinText("tab_sound:list_soundquality",	self)
+ 	
+-	xml:InitTrackBar("tab_sound:track_musicvolume",	self)
+-	xml:InitTrackBar("tab_sound:track_mm_volume",	self)
+-	xml:InitTrackBar("tab_sound:track_mastervolume",self)
++	handler:InitAvailableOption(xml,"InitTrackBar","tab_sound:track_musicvolume",self)
++	handler:InitAvailableOption(xml,"InitTrackBar","tab_sound:track_mm_volume",self)
++	handler:InitAvailableOption(xml,"InitTrackBar","tab_sound:track_mastervolume",self)
+ --	c = xml:InitTrackBar("tab_sound:track_voice",	self)
+ --	c:Enable(false)
+ 
+--- a/gamedata/scripts/ui/ui_mm_opt_controls.script
++++ b/gamedata/scripts/ui/ui_mm_opt_controls.script
+@@ -16,8 +16,8 @@
+ 	
+ 	xml:InitStatic		("tab_controls:cap_mousesens",		self)
+ 	xml:InitLabel		("tab_controls:cap_keyboardsetup",	self)
+-	xml:InitTrackBar	("tab_controls:track_mousesens",	self)
+-	xml:InitCheck		("tab_controls:check_mouseinvert",	self)	
++	handler:InitAvailableOption(xml,"InitTrackBar","tab_controls:track_mousesens",self)
++	handler:InitAvailableOption(xml,"InitCheck","tab_controls:check_mouseinvert",self)	
+ 	xml:InitKeyBinding	("tab_controls:key_binding",		self)
+ 
+ 	local btn
+--- a/gamedata/configs/ui/ui_mm_opt.xml
++++ b/gamedata/configs/ui/ui_mm_opt.xml
+@@ -108,15 +108,9 @@
+ 		<cap_lock_fps x="40" y="0" width="143" height="21">
+ 			<text font="letterica16" r="215" g="195" b="170">ui_mm_lock_fps</text>
+ 		</cap_lock_fps>
+-		<cb_fps_lock x="194" y="0" width="245" height="120" always_show_scroll="1" list_length="6">
+-			<options_item entry="r_fps_lock" group="mm_opt_video_adv"/>
+-			<text_color>
+-				<e r="216" g="186" b="140"/> 
+-				<d r="227" g="199" b="178"/>
+-			</text_color>
+-			<list_font_s r="240" g="217" b="182"/>
+-			<list_font	 r="216" g="186" b="140" font="letterica16"/>
+-		</cb_fps_lock>
++		<track_fps_limit x="194" y="0" width="245" height="21" is_integer="1" step="1" show_value="1">
++			<options_item entry="rs_fps_limit" group="mm_opt_video_adv"/>
++		</track_fps_limit>
+ 		
+ 		<cap_resolution x="40" y="0" width="143" height="21">
+ 			<text font="letterica16" r="215" g="195" b="170">ui_mm_resolution</text>
+@@ -176,7 +170,7 @@
+ 			<text font="letterica16" r="215" g="195" b="170">ui_mm_language</text>
+ 		</cap_languages>
+ 		<list_languages x="194" y="0" width="245" height="21" list_length="3" always_show_scroll="1">
+-			<options_item entry="g_lang" group="mm_opt_video"/>
++			<options_item entry="language" group="mm_opt_video"/>
+ 			<text_color>
+ 				<e r="216" g="186" b="140"/>
+ 				<d r="227" g="199" b="178"/>
+--- a/gamedata/configs/ui/ui_mm_opt_16.xml
++++ b/gamedata/configs/ui/ui_mm_opt_16.xml
+@@ -108,15 +108,9 @@
+ 		<cap_lock_fps x="40" y="0" width="143" height="21">
+ 			<text font="letterica16" r="215" g="195" b="170">ui_mm_lock_fps</text>
+ 		</cap_lock_fps>
+-		<cb_fps_lock x="194" y="0" width="245" height="120" always_show_scroll="1" list_length="6">
+-			<options_item entry="r_fps_lock" group="mm_opt_video_adv"/>
+-			<text_color>
+-				<e r="216" g="186" b="140"/> 
+-				<d r="227" g="199" b="178"/>
+-			</text_color>
+-			<list_font_s r="240" g="217" b="182"/>
+-			<list_font	 r="216" g="186" b="140" font="letterica16"/>
+-		</cb_fps_lock>
++		<track_fps_limit x="194" y="0" width="245" height="21" is_integer="1" step="1" show_value="1">
++			<options_item entry="rs_fps_limit" group="mm_opt_video_adv"/>
++		</track_fps_limit>
+ 		
+ 		<cap_resolution x="40" y="0" width="143" height="21">
+ 			<text font="letterica16" r="215" g="195" b="170">ui_mm_resolution</text>
+@@ -176,7 +170,7 @@
+ 			<text font="letterica16" r="215" g="195" b="170">ui_mm_language</text>
+ 		</cap_languages>
+ 		<list_languages x="194" y="0" width="245" height="21" list_length="3" always_show_scroll="1">
+-			<options_item entry="g_lang" group="mm_opt_video"/>
++			<options_item entry="language" group="mm_opt_video"/>
+ 			<text_color>
+ 				<e r="216" g="186" b="140"/>
+ 				<d r="227" g="199" b="178"/>
+--- a/gamedata/configs/ui/backend/combobox.xml
++++ b/gamedata/configs/ui/backend/combobox.xml
+@@ -4,6 +4,6 @@
+ 	<frameline_highlighted>ui_cb_linetext_h</frameline_highlighted>
+ 	<list_box>ui_cb_listline</list_box>
+ 	<list_frame>ui_cb_listbox</list_frame>
+-	<arrow>ui_cb_arrow</arrow>
++	<arrow>ui_cb_button</arrow>
+ 	<height>23</height>
+ </w>--- a/gamedata/configs/ui/ui_keybinding.xml
++++ b/gamedata/configs/ui/ui_keybinding.xml
+@@ -20,8 +20,8 @@
+ 		<command id="kb_left_lookout"				exe="llookout"/>
+ 		<command id="kb_right_lookout"				exe="rlookout"/>		
+ 		<command id="kb_turn_engine"				exe="turn_engine"/>		
+-		<command id="kb_runner"						exe="use_user_action0"/>
+-		<command id="kb_super_jump"					exe="use_user_action1"/>
++		<command id="kb_runner"						exe="custom1"/>
++		<command id="kb_super_jump"					exe="custom2"/>
+ 	</group>
+ 	<group name="kb_grp_weapons">
+ 		<command id="kb_weapon1"					exe="wpn_1"/>
+@@ -62,8 +62,8 @@
+ 		<command id="kb_quick_slot_3"						exe="use_quick_slot3"/>	
+ 		<command id="kb_quick_slot_4"						exe="use_quick_slot4"/>	
+ 		<command id="kb_cb_take_all"						exe="car_body_take_all"/>	
+-		<command id="ui_place_turrel"						exe="use_user_action4"/>		
+-		<command id="ui_outfit_funcs"						exe="use_user_action5"/>		
++		<command id="ui_place_turrel"						exe="custom5"/>		
++		<command id="ui_outfit_funcs"						exe="custom6"/>		
+ 	</group>
+ 	<group name="kb_grp_common">
+ 		<command id="kb_cam_1"						exe="cam_1"/>
+@@ -75,9 +75,9 @@
+ 		<command id="kb_quit"						exe="quit"/>
+ 		<command id="kb_console"					exe="console"/>
+ 		<command id="ui_mm_load_game"				exe="quick_load"/>
+-		<command id="ui_mm_load_last_game"			exe="use_user_action3"/>
++		<command id="ui_mm_load_last_game"			exe="custom4"/>
+ 		<command id="ui_mm_save_game"				exe="quick_save"/>		
+-		<command id="kb_save_on_level"				exe="use_user_action2"/>
++		<command id="kb_save_on_level"				exe="custom3"/>
+ 	</group>
+ 	<!--group name="kb_grp_multiplayer">
+ 		<command id="kb_artefact"					exe="artefact"/>
+--- a/gamedata/scripts/callbacks/key_handlers.script
++++ b/gamedata/scripts/callbacks/key_handlers.script
+@@ -211,12 +211,22 @@
+ 	return nil
+ end
+ 
++-- Existing native IX custom actions execute original OP Lua handlers; no new native actions or fake commands.
++local op22_custom_aliases={
++	["custom1"]="use_user_action0",
++	["custom2"]="use_user_action1",
++	["custom3"]="use_user_action2",
++	["custom4"]="use_user_action3",
++	["custom5"]="use_user_action4",
++	["custom6"]="use_user_action5",
++}
++
+ function get_handler_action(action_id)  
+ 	local action_name=id_to_action_name(action_id)
+ 	if action_name==nil or action_name=="" then 
+ 		return nil 
+ 	end
+-	local handler_action=keys_action[action_name]
++	local handler_action=keys_action[op22_custom_aliases[action_name] or action_name]
+ 	if handler_action then
+ 		local handler_func=handler_action["func"]
+ 		if not handler_func then

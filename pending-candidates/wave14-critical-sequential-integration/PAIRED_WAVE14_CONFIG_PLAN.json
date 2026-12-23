@@ -1,0 +1,23 @@
+{
+  "status": "PASS_PLAN_ONLY_EXACT_ISOLATED_CONFIG_PAIR_REPLAY",
+  "final_bytes": 14028,
+  "system_config_before": "02de30042785d535fa720dd453dded3018154ddd99df0e480c65782e2a37ab71",
+  "system_config_after": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+  "pair_steps": [
+    {
+      "key": "legacy-hud-condition",
+      "before": "02de30042785d535fa720dd453dded3018154ddd99df0e480c65782e2a37ab71",
+      "after": "f3890fae8d8c32294e149f1f880b153105998cdff633671af61951dd5baf6de1",
+      "patch": "f099f2dfe4242b508c0d84279f0cd528a7981f949db9a43527cccd1133936b06",
+      "native_patch": "65c8febc8f1c06c8e58c2f6b20f38cbb075fe2fd36b3d0ef99f3fd31cf642892"
+    },
+    {
+      "key": "legacy-food-psy-health",
+      "before": "f3890fae8d8c32294e149f1f880b153105998cdff633671af61951dd5baf6de1",
+      "after": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+      "patch": "40f8b0da678e849116ba2eb804c572e5055d614b1fc5860f1488c516a755d935",
+      "native_patch": "eeb624ba53313f535a7417ca1161f0b53a90ba4d796ea262172755c6379080cb"
+    }
+  ],
+  "scope": "pure bytes replay only; caller must preserve live system.ltx and record exact isolated clone hashes"
+}

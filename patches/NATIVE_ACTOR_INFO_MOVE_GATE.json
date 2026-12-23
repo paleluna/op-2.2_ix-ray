@@ -1,0 +1,17 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "97db604025ddde95a97aaee1050b506d6fea0f1f2781492a243d3162a31d3945",
+  "files": [
+    {
+      "file": "src/xrGame/Actor_Movement.cpp",
+      "before_sha256": "9fe82509bea58cfe0834f06b009546bc15fefa3861af2937d90bbc52c15cdca6",
+      "after_sha256": "d78b4b938e8df19447a1b6d7019362893864d6f35a5d111fbc0c0b430241c514"
+    }
+  ],
+  "scope": "Original OP actor_cant_move SP info check after existing stamina/weight/talk restrictions and original CanMove-false lone jump state clearing in SP only; preserve all MP baseline control/warning behavior. SP weight/stamina warning matches original jump-or-move input. Original Exo drain/gate unchanged.",
+  "validation": {
+    "status": "PASS synthetic exact original SP mask equivalence + unchanged MP control baseline (not engine runtime)",
+    "control_combinations": 3276800,
+    "info_warning_combinations": 64
+  }
+}

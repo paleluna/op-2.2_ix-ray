@@ -1,0 +1,30 @@
+{
+  "status": "PASS mode-safe exact isolated reconstruction / syntax dry run; no actual runtime yet",
+  "source_save_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "live_before_schema_sha256": "a756026e0b99db0284ae1eb53322c980dffe8eb7b77e267225bde72cc83744a5",
+  "candidate_schema_sha256": "a47644b53fd21bd27ad23c2877f0458e63b3e03d82615f1ebf28016efead1409",
+  "manifest_sha256": "8267673c3d016066cbff2618db960c32cd63e3530233375e69d51e07bfdaa12f",
+  "patch_sha256": "4b5d810b162a1862217898f3f2ed2718ee6fbe34ac00b14fe6fc70922ae261ac",
+  "actual_probe_unchanged": "m_netpk.get(o,1)",
+  "probe_sha256_pq02": "068b48979ff96f4e27bc936d3cda1f48b632076c1dab6f0dcc20475a3391dce3",
+  "native_stage_sha256": "4bb7ab14e42304192603f2159942d344349b4fa1798331fd1583f77314db5148",
+  "fixture_files": [
+    {
+      "file": "op22_postquest_probe.script",
+      "sha256": "a1a8ff48bafe4f40b039cb8ce40d40ba9a1a964054a5fa22c1b747690663e3e4",
+      "bytes": 11044
+    },
+    {
+      "file": "prepare_postquest_load.py",
+      "sha256": "12c1ac12ea1b139a9d8ae0db55aad6949311894be25bdb72ea6ed0768b8b19bd",
+      "bytes": 15016
+    },
+    {
+      "file": "README.md",
+      "sha256": "0f21e1611c7a752effb8e6b0ab700bb0bd44d6212368302137791bf5a647b1f7",
+      "bytes": 4150
+    }
+  ],
+  "actual_runtime": "pending exclusive slot",
+  "writes": "none (dry run)"
+}

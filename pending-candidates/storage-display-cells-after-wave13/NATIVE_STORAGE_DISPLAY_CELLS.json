@@ -1,0 +1,14 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "9c97e8146d238129b3e318103f3404c5c3278fdc2e74b2783fb759e6c313d161",
+  "requires_previous_patch_sha256": "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4",
+  "files": [
+    {
+      "file": "src/xrGame/ScriptXMLInit.cpp",
+      "before_sha256": "804dcacc6eabff34692bdaa4b70b75acf9a7120c50f0fd6740b4c8bbc37d26c1",
+      "after_sha256": "e2405ee6c95bf3b725e698dafc04770d5bb29e4e8461dd12cb1341f95f0fc903"
+    }
+  ],
+  "scope": "Display-only synthetic storage icon factories and original overlay/charge marker. No live inventory objects created or altered, no storage transfers or game mechanics changed. Uses original script Lua callback names, configured UI sprite metadata and offsets, native stock 2D icon layout. Original cell_item.xml ci_exo_charge marker for actual battery presence. Separate Wave14+ candidate only; native build/runtime pending.",
+  "validation": "Exact V4 before/replayed after bytes checked, source methods/constructors review, MSVC 19.44 Release asserts extracted storage display class model PASS, original XML and DDS marker SHA verified, no live source writes. Full native compile and actual storage UI acceptance pending."
+}

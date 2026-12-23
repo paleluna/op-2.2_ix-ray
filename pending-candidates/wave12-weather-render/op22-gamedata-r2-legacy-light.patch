@@ -1,0 +1,35 @@
+--- a/gamedata/shaders/r2/combine_1.ps.hlsl
++++ b/gamedata/shaders/r2/combine_1.ps.hlsl
+@@ -4,6 +4,7 @@
+ uniform float3x4 m_v2w;
+ 
+ #include "lmodel.hlsli"
++#define OP22_R2_DEFERRED_LEGACY_ENV
+ #include "hmodel.hlsli"
+ 
+ #include "ssao_blur.ps.hlsl"
+--- a/gamedata/shaders/r2/hmodel.hlsli
++++ b/gamedata/shaders/r2/hmodel.hlsli
+@@ -7,6 +7,10 @@
+ uniform samplerCUBE env_s1;
+ uniform samplerCUBE sky_s0;
+ uniform samplerCUBE sky_s1;
++
++#if defined(OP22_R2_DEFERRED_LEGACY_ENV) && defined(USE_LEGACY_LIGHT) && defined(USE_SOC_LIGHTING) && defined(USE_DIFFUSE_SKY_COLOR) && !defined(USE_BGRA_SKYCOLOR)
++uniform float4 L_soc_legacy_environment; // exact envclr RGB; W = authored legacy layout
++#endif
+ 
+ #ifdef USE_CGIM_SKY_TWEAK
+ #include "d3d11\cgim.h"
+@@ -48,6 +52,11 @@
+ 	float4 weather_color = L_hemi_color;
+ #endif
+ 
++#if defined(OP22_R2_DEFERRED_LEGACY_ENV) && defined(USE_LEGACY_LIGHT) && defined(USE_SOC_LIGHTING) && defined(USE_DIFFUSE_SKY_COLOR) && !defined(USE_BGRA_SKYCOLOR)
++    if (L_soc_legacy_environment.w > 0.5f)
++        weather_color.xyz = L_soc_legacy_environment.xyz;
++#endif
++
+     // diffuse color
+     float3 e0d = texCUBElod(env_s0, float4(nw, 0.0f));
+     float3 e1d = texCUBElod(env_s1, float4(nw, 0.0f));

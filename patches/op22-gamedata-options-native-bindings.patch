@@ -1,0 +1,76 @@
+diff --git a/gamedata/configs/ui/backend/combobox.xml b/gamedata/configs/ui/backend/combobox.xml
+--- a/gamedata/configs/ui/backend/combobox.xml
++++ b/gamedata/configs/ui/backend/combobox.xml
+@@ -4,6 +4,6 @@
+ 	<frameline_highlighted>ui_cb_linetext_h</frameline_highlighted>
+ 	<list_box>ui_cb_listline</list_box>
+ 	<list_frame>ui_cb_listbox</list_frame>
+-	<arrow>ui_cb_arrow</arrow>
++	<arrow>ui_cb_button</arrow>
+ 	<height>23</height>
+ </w>
+\ No newline at end of file
+diff --git a/gamedata/configs/ui/ui_keybinding.xml b/gamedata/configs/ui/ui_keybinding.xml
+--- a/gamedata/configs/ui/ui_keybinding.xml
++++ b/gamedata/configs/ui/ui_keybinding.xml
+@@ -20,8 +20,8 @@
+ 		<command id="kb_left_lookout"				exe="llookout"/>
+ 		<command id="kb_right_lookout"				exe="rlookout"/>		
+ 		<command id="kb_turn_engine"				exe="turn_engine"/>		
+-		<command id="kb_runner"						exe="use_user_action0"/>
+-		<command id="kb_super_jump"					exe="use_user_action1"/>
++		<command id="kb_runner"						exe="custom1"/>
++		<command id="kb_super_jump"					exe="custom2"/>
+ 	</group>
+ 	<group name="kb_grp_weapons">
+ 		<command id="kb_weapon1"					exe="wpn_1"/>
+@@ -62,8 +62,8 @@
+ 		<command id="kb_quick_slot_3"						exe="use_quick_slot3"/>	
+ 		<command id="kb_quick_slot_4"						exe="use_quick_slot4"/>	
+ 		<command id="kb_cb_take_all"						exe="car_body_take_all"/>	
+-		<command id="ui_place_turrel"						exe="use_user_action4"/>		
+-		<command id="ui_outfit_funcs"						exe="use_user_action5"/>		
++		<command id="ui_place_turrel"						exe="custom5"/>		
++		<command id="ui_outfit_funcs"						exe="custom6"/>		
+ 	</group>
+ 	<group name="kb_grp_common">
+ 		<command id="kb_cam_1"						exe="cam_1"/>
+@@ -75,9 +75,9 @@
+ 		<command id="kb_quit"						exe="quit"/>
+ 		<command id="kb_console"					exe="console"/>
+ 		<command id="ui_mm_load_game"				exe="quick_load"/>
+-		<command id="ui_mm_load_last_game"			exe="use_user_action3"/>
++		<command id="ui_mm_load_last_game"			exe="custom4"/>
+ 		<command id="ui_mm_save_game"				exe="quick_save"/>		
+-		<command id="kb_save_on_level"				exe="use_user_action2"/>
++		<command id="kb_save_on_level"				exe="custom3"/>
+ 	</group>
+ 	<!--group name="kb_grp_multiplayer">
+ 		<command id="kb_artefact"					exe="artefact"/>
+diff --git a/gamedata/scripts/callbacks/key_handlers.script b/gamedata/scripts/callbacks/key_handlers.script
+--- a/gamedata/scripts/callbacks/key_handlers.script
++++ b/gamedata/scripts/callbacks/key_handlers.script
+@@ -211,12 +211,22 @@
+ 	return nil
+ end
+ 
++-- Existing native IX custom actions execute original OP Lua handlers; no new native actions or fake commands.
++local op22_custom_aliases={
++	["custom1"]="use_user_action0",
++	["custom2"]="use_user_action1",
++	["custom3"]="use_user_action2",
++	["custom4"]="use_user_action3",
++	["custom5"]="use_user_action4",
++	["custom6"]="use_user_action5",
++}
++
+ function get_handler_action(action_id)  
+ 	local action_name=id_to_action_name(action_id)
+ 	if action_name==nil or action_name=="" then 
+ 		return nil 
+ 	end
+-	local handler_action=keys_action[action_name]
++	local handler_action=keys_action[op22_custom_aliases[action_name] or action_name]
+ 	if handler_action then
+ 		local handler_func=handler_action["func"]
+ 		if not handler_func then

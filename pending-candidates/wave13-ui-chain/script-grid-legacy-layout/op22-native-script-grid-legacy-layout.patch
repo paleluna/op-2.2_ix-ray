@@ -1,0 +1,81 @@
+--- a/src/xrGame/ui/UICellItem.h
++++ b/src/xrGame/ui/UICellItem.h
+@@ -83,6 +83,15 @@
+ 	Ivector2 GetGridSize() const { return {m_grid_size.x + ExtraGridWidth, m_grid_size.y}; }
+ 	const Ivector2& GetBaseGridSize() const { return m_grid_size; }
+ 	void SetGridSize(const Ivector2& Size);
++    // Original scripted adjust_cells stretches the COMPLETE atlas icon into
++    // the configured grid; unlike SetGridSize this never crops/rescales UVs.
++    void Op22AdjustScriptCellGeometry(const Ivector2& size)
++    {
++        if(size.x<1||size.y<1)return;
++        m_grid_size=size;
++        ExtraGridWidth=0;
++        SetStretchTexture(true);
++    }
+ 	IC			void		SetAccelerator			(int dik)				{m_accelerator=dik;};
+ 	IC			int			GetAccelerator			()		const			{return m_accelerator;};
+ 
+--- a/src/xrGame/ScriptXMLInit.cpp
++++ b/src/xrGame/ScriptXMLInit.cpp
+@@ -182,6 +182,15 @@
+     struct Callback {luabind::object fn, context;bool active=false;};
+     Callback focusIn,focusOut,selected,dblClick;
+     CUICellItem* focused=nullptr;
++    bool adjustCells=false;
++    Ivector2 AdjustedCellSize()
++    {
++        // Original raw adjusted grid fills the full physical container. IX
++        // PlaceItemInCells swaps raw dimensions for vertical placement itself.
++        Ivector2 size=CellsCapacity();
++        if(GetVerticalPlacement())std::swap(size.x,size.y);
++        return size;
++    }
+     Callback* Event(int event)
+     {
+         switch(event){
+@@ -240,6 +249,9 @@
+         }
+         cell->SetAutoDelete(false);
+         if(Op22TryGroup(cell))return;
++        // Original FUN_180b532a0 adjusted raw cell geometry to container
++        // capacity and enabled texture stretching, preserving the full icon UV.
++        if(adjustCells)cell->Op22AdjustScriptCellGeometry(AdjustedCellSize());
+         Ivector2 size=cell->GetGridSize();if(GetVerticalPlacement())std::swap(size.x,size.y);
+         if(size.x<1||size.y<1||size.x>CellsCapacity().x||(!IsAutoGrow()&&!Op22HasFreeCell(cell->GetGridSize())))
+         {
+@@ -249,6 +261,12 @@
+         CUIDragDropListEx::SetItem(cell);
+     }
+ public:
++    void InitLegacyLayout(bool adjust,int condition,const char* name)
++    {
++        adjustCells=adjust;
++        if(condition>=0)SetConditionProgBarVisibility(condition!=0);
++        if(name&&*name)SetWindowName(name);
++    }
+     ~CUIOp22ScriptDragDropList()override
+     {
+         focusIn={};focusOut={};selected={};dblClick={};focused=nullptr;
+@@ -296,7 +314,7 @@
+         return out; // Lua receives ownership; scripts inspect or reinsert it.
+     }
+     CUICellItem* ItemAtIndex(unsigned idx){auto* cell=idx<ItemsCount()?GetItemIdx(idx):nullptr;return Usable(cell)?cell:nullptr;}
+-    bool HasRoom(){return Op22HasFreeCell(Ivector2().set(1,1));}
++    bool HasRoom(){return Op22HasFreeCell(adjustCells?AdjustedCellSize():Ivector2().set(1,1));}
+     Fvector2 ItemPos(CUICellItem* cell)
+     {
+         if(!Valid(cell))return Fvector2().set(-1,-1);
+@@ -389,6 +407,12 @@
+     R_ASSERT2(parent,"OP22 script grid requires a real UI owner");
+     auto* list=new CUIOp22ScriptDragDropList();
+     CUIXmlInitGame::InitDragDropListEx(m_xml,path,0,list);
++    // Original OP FUN_180b061b0 XML initializer used these distinct legacy
++    // attributes. Keep normal native behavior if show_condition_bar is absent.
++    const char* name=m_xml.ReadAttrib(path,0,"window_name",nullptr);
++    const bool adjust=m_xml.ReadAttribInt(path,0,"adjust_cells",0)!=0;
++    const int condition=m_xml.ReadAttribInt(path,0,"show_condition_bar",-1);
++    list->InitLegacyLayout(adjust,condition,(name&&*name)?name:path);
+     _attach_child(list,parent);
+     return list;
+ }

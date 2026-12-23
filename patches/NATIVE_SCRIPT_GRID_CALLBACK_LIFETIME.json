@@ -1,0 +1,13 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "2b96cb5caf412b2af0330019c557e1f76c435282c97697be065010df780641a0",
+  "files": [
+    {
+      "file": "src/xrGame/ScriptXMLInit.cpp",
+      "before_sha256": "ffd0f3ffd755c92d4a240a7441d151f1cd865555b2c2986d004330cb492b7f55",
+      "after_sha256": "9642230b88b84d672ee1850e8d298f020c9374e43895d3d2e3581537b4344fc0"
+    }
+  ],
+  "scope": "Script-owned grid callbacks only. Optional lifetime releases valid Lua refs on two-argument nil unregister, nonfunction replacement and destructor, preserving actual callbacks/context and copied refs before invocation. No native Lua API change.",
+  "observed": "grid03 native original focused Quit reaches callback entry, generic Lua runtime error before exit. Exact native ClearCallback assigned invalid default object; luabind object operator= invokes invalid pushvalue(), also destructor and nonfunction replacement. Actual root cause correlated; next Wave14 end-to-end rerun required."
+}

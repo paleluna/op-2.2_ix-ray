@@ -1,0 +1,11 @@
+{
+  "base": "tools/run_dev_newgame_test.ps1",
+  "before_sha256": "56dee8f0ed8f92fb75950802dd4d3bba6caa1850cf67c1391116d4270788c80f",
+  "after_sha256": "4656065a74495c6ac6aa7d8d12cfd8f8d9fda5da4711cc443706f136a6316e50",
+  "patch_sha256": "5db0a50d4935882976382cd8b52c4650999ec28f8d3ead2553415128dd90f89c",
+  "status": "staged_only",
+  "default": "Hidden unchanged",
+  "opt_in": "-VisibleInteractiveTest starts exact controlled DEV xrEngine with Normal window style only",
+  "window_check": "sample_visible_test_window.ps1 verifies exact process path, samples foreground/visible/minimized only; no focus/input/screenshots",
+  "native_rs_device_active_current_user_ltx": "on; hidden device update not inherently blocked"
+}

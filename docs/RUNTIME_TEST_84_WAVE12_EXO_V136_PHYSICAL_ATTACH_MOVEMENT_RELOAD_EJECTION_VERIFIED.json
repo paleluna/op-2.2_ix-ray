@@ -1,0 +1,512 @@
+{
+  "test": "RUNTIME_TEST_84_WAVE12_EXO_V136_PHYSICAL_ATTACH_MOVEMENT_RELOAD_EJECTION_VERIFIED",
+  "status": "PASS actual native OP legacy inventory physical equip+attach, native jump energy, same-callback save, same sealed save reload, native physical battery ejection exactly one. Campaign not tested.",
+  "scope": "Wave12 same native SPAWN_VERSION136 and mode-safe a476 Lua schema. Genuine fresh IX postquest seed only (not original OP old save), exact isolated pause_on_load=off native option. No production menu/source changes, no direct UI handler, no direct story/info writes, no original saves touched. Published script charge decrement -0.2 used only after proven native movement to generate partial charge for persistence, not to simulate physical attachment/ejection.",
+  "bin_sha256": {
+    "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "xrGame.dll": "28c70728a34d265053ac7fc8fb20dc298ffde8022423c69c02ed18667c495a56",
+    "xrRender_R2.dll": "ea546841cd73341fc72a3fdef5bfa769d09100089343724d36bd5aaa25e0e520",
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c"
+  },
+  "attempts": [
+    {
+      "alias": "exop01",
+      "tests": [
+        "wave12-exop01-setup",
+        "wave12-exop01-attach"
+      ],
+      "result": "actual fresh setup/IDs/bread mass/default battery and reload PASS; incorrect CoP ActorMenu pointer gate waited, no input attempted, no physical claim",
+      "create_probe_sha256": "a63bec746a5be3b2c94b4be28106f4a178ff2fb1591ad80873a7c2c7e96c3990",
+      "actual_probe": [
+        "SEED_POSTQUEST_CONFIRMED actual zvez/first_run/global_dialogs flags and absent story91 read-only",
+        "NATIVE_OPTION_PAUSE_OFF actual op22_params.ltx read; cloned config alias only",
+        "INTRO_NORMAL_READY actual flag=true retry_timer=false tutorial=false HUD=true four_stable_ticks=true",
+        "EXO_RAW_Q8 id=4784 section= native_state=0 codec_state=0 native_update=0 codec_update=0",
+        "MAP_PREPLACED_READ_PASS name=jup_outfit_1 id=4784 section=outfit_lethalspeed_exo_m2 mass=18.000000 original_template_v118 read_only=true",
+        "DISPOSABLE_CREATED bread=1227 exo=1189 battery=1127 exact_actor=0 no_story_writes=true",
+        "BREAD_MASS_ROUNDTRIP_PASS id=1227 override_false=0 override_true=1 base=0.300000 changed=0.675000 exact_state_update=true",
+        "EXO_RAW_Q8 id=1189 section= native_state=0 codec_state=0 native_update=0 codec_update=0",
+        "EXO_RAW_Q8 id=1189 section= native_state=0 codec_state=0 native_update=0 codec_update=0",
+        "PHYSICAL_NATIVE_BATTERY_DEFAULT id=1127 client_condition=1.000000 server_condition=1.000000 no_script_condition_mutation=true",
+        "SETUP_READY exo=1189 battery=1127 battery_condition=1.000000 base_exo_mass=16.000000 battery_mass=2.000000",
+        "SETUP_SAVE_PUBLISHED op22_exo_exop01_setup.scop actual_intro_completed=true",
+        "EXO_RAW_Q8 id=1189 section= native_state=0 codec_state=0 native_update=0 codec_update=0",
+        "SETUP_RELOAD_PASS exo=1189 bread=1227 battery=1127",
+        "READY_UI_ATTACH exo=1189 battery=1127 battery_condition=1.000000 base_exo_mass=16.000000 battery_mass=2.000000"
+      ]
+    },
+    {
+      "alias": "exop01diag",
+      "test": "wave12-exop01-diagnostic",
+      "result": "read-only diagnostics prove normal state, actual native kINVENTORY=50/dik12 unblocked, absent CoP ActorMenu. No input attempted. Exact source CUIGameCustom::Load source chooses legacy CUIInventoryWnd because no actor_menu.xml; original DEV inventory_new*.xml present.",
+      "diagnostic_probe_sha256": "b615338cb349cb7cb31be33c114c19745cf21db3848914197d976e8fb16e7ce6",
+      "actual_probe": [
+        "SEED_POSTQUEST_CONFIRMED actual zvez/first_run/global_dialogs flags and absent story91 read-only",
+        "NATIVE_OPTION_PAUSE_OFF actual op22_params.ltx read; cloned config alias only",
+        "INTRO_NORMAL_READY actual flag=true retry_timer=false tutorial=false HUD=true four_stable_ticks=true",
+        "EXO_RAW_Q8 id=4784 section= native_state=0 codec_state=0 native_update=0 codec_update=0",
+        "MAP_PREPLACED_READ_PASS name=jup_outfit_1 id=4784 section=outfit_lethalspeed_exo_m2 mass=18.000000 original_template_v118 read_only=true",
+        "DISPOSABLE_CREATED bread=1227 exo=1189 battery=1127 exact_actor=0 no_story_writes=true",
+        "BREAD_MASS_ROUNDTRIP_PASS id=1227 override_false=0 override_true=1 base=0.300000 changed=0.675000 exact_state_update=true",
+        "EXO_RAW_Q8 id=1189 section= native_state=0 codec_state=0 native_update=0 codec_update=0",
+        "EXO_RAW_Q8 id=1189 section= native_state=0 codec_state=0 native_update=0 codec_update=0",
+        "PHYSICAL_NATIVE_BATTERY_DEFAULT id=1127 client_condition=1.000000 server_condition=1.000000 no_script_condition_mutation=true",
+        "SETUP_READY exo=1189 battery=1127 battery_condition=1.000000 base_exo_mass=16.000000 battery_mass=2.000000",
+        "SETUP_SAVE_PUBLISHED op22_exo_exop01_setup.scop actual_intro_completed=true",
+        "EXO_RAW_Q8 id=1189 section= native_state=0 codec_state=0 native_update=0 codec_update=0",
+        "SETUP_RELOAD_PASS exo=1189 bread=1227 battery=1127",
+        "READY_UI_ATTACH exo=1189 battery=1127 battery_condition=1.000000 base_exo_mass=16.000000 battery_mass=2.000000",
+        "UI_GATE_DIAG tick=16 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=36 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=56 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=76 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=96 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=116 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=136 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=156 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=176 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=196 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=216 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=236 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=256 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=276 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=296 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=316 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=336 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=356 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=376 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil",
+        "UI_GATE_DIAG tick=396 normal=true ui=true paused=false top=nil tut=false ready=true precache=0 intro=true retry=false talking=false running=true action=50 dik0=12 bound=12 held=false blocked=false menu=false shown=nil native_mode=nil"
+      ]
+    },
+    {
+      "alias": "exop01legacy",
+      "tests": [
+        "wave12-exop01-legacy",
+        "wave12-exop01-legacy-reload"
+      ],
+      "result": "FULL scoped physical native equip/attach/jump/save/load/eject PASS on actual legacy UI with reviewed screenshot and exact resulting native IDs.",
+      "setup_save_sha256": "fcd47996727ed4a72ccc6f3f1e3239697c1060c64ce1e57228ac3e2b50e9092a",
+      "save_sha256": "165107c923ee97aedc82ae3341b5b6c64b61a6ef1fd55fb0b79c8a11123640bb",
+      "save_size_bytes": 2181000,
+      "create_probe_sha256": "f3dd154b1540263c056ffe08e94f86f2b9ffbc3c40d37db3646b15a969ccb426",
+      "reload_probe_sha256": "712dc889c824b5ef581922132a132bc8c4737d512ee9b5c25b9e634159f77746",
+      "actual_create_probe": [
+        "SEED_POSTQUEST_CONFIRMED actual zvez/first_run/global_dialogs flags and absent story91 read-only",
+        "NATIVE_OPTION_PAUSE_OFF actual op22_params.ltx read; cloned config alias only",
+        "INTRO_NORMAL_READY actual flag=true retry_timer=false tutorial=false HUD=true four_stable_ticks=true",
+        "EXO_RAW_Q8 id=4784 section= native_state=0 codec_state=0 native_update=0 codec_update=0",
+        "MAP_PREPLACED_READ_PASS name=jup_outfit_1 id=4784 section=outfit_lethalspeed_exo_m2 mass=18.000000 original_template_v118 read_only=true",
+        "DISPOSABLE_CREATED bread=1227 exo=1189 battery=1127 exact_actor=0 no_story_writes=true",
+        "BREAD_MASS_ROUNDTRIP_PASS id=1227 override_false=0 override_true=1 base=0.300000 changed=0.675000 exact_state_update=true",
+        "EXO_RAW_Q8 id=1189 section= native_state=0 codec_state=0 native_update=0 codec_update=0",
+        "EXO_RAW_Q8 id=1189 section= native_state=0 codec_state=0 native_update=0 codec_update=0",
+        "PHYSICAL_NATIVE_BATTERY_DEFAULT id=1127 client_condition=1.000000 server_condition=1.000000 no_script_condition_mutation=true",
+        "SETUP_READY exo=1189 battery=1127 battery_condition=1.000000 base_exo_mass=16.000000 battery_mass=2.000000",
+        "SETUP_SAVE_PUBLISHED op22_exo_exop01_setup.scop actual_intro_completed=true",
+        "EXO_RAW_Q8 id=1189 section= native_state=0 codec_state=0 native_update=0 codec_update=0",
+        "SETUP_RELOAD_PASS exo=1189 bread=1227 battery=1127",
+        "READY_UI_ATTACH exo=1189 battery=1127 battery_condition=1.000000 base_exo_mass=16.000000 battery_mass=2.000000",
+        "NATIVE_LEGACY_OPEN_REQUEST bound_dik=12 top_before=nil legacy_layout=true",
+        "NATIVE_UI_OPEN actual_inventory_receiver=true bound_dik=12 legacy_layout=true original_name=nil selected_id_export_unavailable=true property_rect_export_unavailable=true",
+        "UI_CAPTURE prefix=op22_exo_exop01_create_0_open actual_receiver=op22_exo_exop01_create root_rect=0.000,0.000,1024.000,768.000",
+        "UI_CAPTURE prefix=op22_exo_exop01_create_0_open_render actual_receiver=op22_exo_exop01_create root_rect=0.000,0.000,1024.000,768.000",
+        "NATIVE_UI_VISUAL_SELECT_EXPECTED action=select_exo id=1189 section=exo_military_outfit native_selected_id_unavailable=true unique_fixture=true screenshot_sha=15eaefb0a6b99ed830fda60134cfdb1b20fcbfe4e8dd1fa92bfc0471777c28f1",
+        "UI_CAPTURE prefix=op22_exo_exop01_create_1_select_exo actual_receiver=op22_exo_exop01_create root_rect=0.000,0.000,1024.000,768.000",
+        "NATIVE_UI_ACTION_CLICK action=equip id=1189 expected_unique_fixture=true native_selection_unavailable=true point=128.000,350.000 screenshot_sha=efc37621f9916c241c5a53285ddb0b503b8fa3fb26e891bd7054cae2f2850981",
+        "UI_CAPTURE prefix=op22_exo_exop01_create_2_equip actual_receiver=op22_exo_exop01_create root_rect=0.000,0.000,1024.000,768.000",
+        "NATIVE_UI_VISUAL_SELECT_EXPECTED action=select_battery id=1127 section=akkumulytor native_selected_id_unavailable=true unique_fixture=true screenshot_sha=c197be9e68b96083b5e8453eca20c9207e18412136f4c8e12af7faaecae0eb13",
+        "UI_CAPTURE prefix=op22_exo_exop01_create_3_select_battery actual_receiver=op22_exo_exop01_create root_rect=0.000,0.000,1024.000,768.000",
+        "NATIVE_UI_ACTION_CLICK action=charge id=1127 expected_unique_fixture=true native_selection_unavailable=true point=246.000,309.000 screenshot_sha=d81d2f8df9ea24e95d72f5a0fde973962d7ad6471455de00b90c706dd6ad4413",
+        "UI_CAPTURE prefix=op22_exo_exop01_create_4_charge actual_receiver=op22_exo_exop01_create root_rect=0.000,0.000,1024.000,768.000",
+        "NATIVE_UI_CLOSE key=12",
+        "EXO_RAW_Q8 id=1189 section=akkumulytor native_state=255 codec_state=255 native_update=255 codec_update=255",
+        "EXO_RAW_Q8 id=1189 section=akkumulytor native_state=255 codec_state=255 native_update=255 codec_update=255",
+        "ATTACH_ACTUAL_PASS consumed_id=1127 absent_server=true absent_inventory=true section=akkumulytor charge=1.000000 mass=18.000000",
+        "NATIVE_JUMP_PRESS dik=44 charge=1.000000000 expected_one_control_cost=0.000450000",
+        "NATIVE_JUMP_ACTUAL_PASS charge_delta=0.000450015 expected=0.000450000 released=true",
+        "EXO_RAW_Q8 id=1189 section=akkumulytor native_state=204 codec_state=204 native_update=204 codec_update=204",
+        "SAME_CALLBACK_SAVE_ENTER charge=0.799550 native_state_q8=204 weight=18.000000",
+        "SAVE_PUBLISHED op22_exo_exop01.scop"
+      ],
+      "actual_reload_probe": [
+        "EXO_RAW_Q8 id=1189 section=akkumulytor native_state=204 codec_state=204 native_update=204 codec_update=204",
+        "EXO_RAW_Q8 id=1189 section=akkumulytor native_state=204 codec_state=204 native_update=204 codec_update=204",
+        "RELOAD_ACTUAL_PASS exo=1189 bread=1227 saved_charge=0.799550 client_charge=0.800000 cse_charge=0.800000 cse_raw_q8=204 mass=18.000000",
+        "READY_UI_EJECT exo=1189 installed_charge=0.800000 expected_mass_after=16.000000",
+        "NATIVE_LEGACY_OPEN_REQUEST bound_dik=12 top_before=nil legacy_layout=true",
+        "NATIVE_UI_OPEN actual_inventory_receiver=true bound_dik=12 legacy_layout=true original_name=nil selected_id_export_unavailable=true property_rect_export_unavailable=true",
+        "UI_CAPTURE prefix=op22_exo_exop01_reload_0_open actual_receiver=op22_exo_exop01_reload root_rect=0.000,0.000,1024.000,768.000",
+        "UI_CAPTURE prefix=op22_exo_exop01_reload_0_open_render actual_receiver=op22_exo_exop01_reload root_rect=0.000,0.000,1024.000,768.000",
+        "NATIVE_UI_VISUAL_SELECT_EXPECTED action=select_exo id=1189 section=exo_military_outfit native_selected_id_unavailable=true unique_fixture=true screenshot_sha=8948e0f2cfd04c6318b269903a917944c7dd41fb35d9cdf6f27f24dc4bcb02e5",
+        "UI_CAPTURE prefix=op22_exo_exop01_reload_1_select_exo actual_receiver=op22_exo_exop01_reload root_rect=0.000,0.000,1024.000,768.000",
+        "NATIVE_UI_ACTION_CLICK action=eject id=1189 expected_unique_fixture=true native_selection_unavailable=true point=740.000,370.000 screenshot_sha=ade7011d056f1570218c5fac690c3d570816241434f831eabf3a68bc93e29422",
+        "UI_CAPTURE prefix=op22_exo_exop01_reload_2_eject actual_receiver=op22_exo_exop01_reload root_rect=0.000,0.000,1024.000,768.000",
+        "NATIVE_UI_CLOSE key=12",
+        "EXO_RAW_Q8 id=1189 section= native_state=0 codec_state=0 native_update=0 codec_update=0",
+        "EJECT_ACTUAL_PASS new_battery_id=3791 exact_count=1 id_reused=0 charge=0.800000 exo_mass_restored=16.000000",
+        "PASS actual native disposable mass/physical attach/save/load/eject; campaign not tested"
+      ]
+    }
+  ],
+  "runner_results": {
+    "wave12-exop01-setup": {
+      "controlled_pid": 32732,
+      "runner_json_sha256": "4a77e7ca82af585d48367db448f20ca4b9b30b433dca7c4ea2ce26751493852a",
+      "runner": {
+        "test": "wave12-exop01-setup",
+        "bin": "bin_ixray_wave12",
+        "command": "-fsltx fsgame_exo_exop01.ltx -silent_error_mode -start server(op22_exo_exop01_seed/single/alife/load) client(localhost)",
+        "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+        "natural_exit": true,
+        "ended_by_test": false,
+        "termination_reason": "natural_exit",
+        "elapsed_seconds": 85.9,
+        "exit_code": 0,
+        "log_present": true,
+        "log_file": "ixray-2026.12.23-19.44.22-paleluna.log",
+        "log_sha256": "AEB21A15792D7ED875699B3A855A9C54DEFBCFCF2FFB3836945AFC9C9FFE166C",
+        "dltx_errors": 0,
+        "callbacks": [],
+        "class_registration": [],
+        "fatal_fields": [],
+        "stack": [],
+        "reached_new_game": false
+      },
+      "preserved_log_sha256": "aeb21a15792d7ed875699b3a855a9c54defbcfcf2ffb3836945afc9c9ffe166c"
+    },
+    "wave12-exop01-attach": {
+      "controlled_pid": 27804,
+      "runner_json_sha256": "4b041cabbe2f4c1202b9cc00ea4fb36e3bada3940d72cfe7764dba9fa5862274",
+      "runner": {
+        "test": "wave12-exop01-attach",
+        "bin": "bin_ixray_wave12",
+        "command": "-fsltx fsgame_exo_exop01.ltx -silent_error_mode -start server(op22_exo_exop01_setup/single/alife/load) client(localhost)",
+        "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+        "natural_exit": true,
+        "ended_by_test": false,
+        "termination_reason": "natural_exit",
+        "elapsed_seconds": 111.0,
+        "exit_code": 0,
+        "log_present": true,
+        "log_file": "ixray-2026.12.23-19.45.59-paleluna.log",
+        "log_sha256": "ACB935F419711D357A9ED0B924CF29E086749A213573F7DF737D6CECBFCDE70D",
+        "dltx_errors": 0,
+        "callbacks": [],
+        "class_registration": [],
+        "fatal_fields": [],
+        "stack": [],
+        "reached_new_game": false
+      },
+      "preserved_log_sha256": "acb935f419711d357a9ed0b924cf29e086749a213573f7df737d6cecbfcde70d"
+    },
+    "wave12-exop01-diagnostic": {
+      "controlled_pid": 15104,
+      "runner_json_sha256": "0fe4439438cb3676b3b0c96da88cd52f9c6ac5a1a4f44c4047a25310a730a346",
+      "runner": {
+        "test": "wave12-exop01-diagnostic",
+        "bin": "bin_ixray_wave12",
+        "command": "-fsltx fsgame_exo_exop01diag.ltx -silent_error_mode -start server(op22_exo_exop01_setup/single/alife/load) client(localhost)",
+        "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+        "natural_exit": true,
+        "ended_by_test": false,
+        "termination_reason": "natural_exit",
+        "elapsed_seconds": 141.8,
+        "exit_code": 0,
+        "log_present": true,
+        "log_file": "ixray-2026.12.23-19.49.29-paleluna.log",
+        "log_sha256": "41914C2FC5BE8CE9D00A972C08D07ED53DD3EAB4AEBEBA6FEA9A75340D203B56",
+        "dltx_errors": 0,
+        "callbacks": [],
+        "class_registration": [],
+        "fatal_fields": [],
+        "stack": [],
+        "reached_new_game": false
+      },
+      "preserved_log_sha256": "41914c2fc5be8ce9d00a972c08d07ed53dd3eab4aebeba6fea9a75340d203b56"
+    },
+    "wave12-exop01-legacy": {
+      "controlled_pid": 18200,
+      "runner_json_sha256": "567c1faede2786e391708adae9a0c2d295ef78d77758aee85d3f7f5e55b89f86",
+      "runner": {
+        "test": "wave12-exop01-legacy",
+        "bin": "bin_ixray_wave12",
+        "command": "-fsltx fsgame_exo_exop01legacy.ltx -silent_error_mode -start server(op22_exo_exop01_setup/single/alife/load) client(localhost)",
+        "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+        "natural_exit": true,
+        "ended_by_test": false,
+        "termination_reason": "natural_exit",
+        "elapsed_seconds": 274.3,
+        "exit_code": 0,
+        "log_present": true,
+        "log_file": "ixray-2026.12.23-19.53.19-paleluna.log",
+        "log_sha256": "C85D3A670F3BE79C31F374801C32A3B097A9718896861D5914EB57AF328462FF",
+        "dltx_errors": 0,
+        "callbacks": [],
+        "class_registration": [],
+        "fatal_fields": [],
+        "stack": [],
+        "reached_new_game": false
+      },
+      "preserved_log_sha256": "c85d3a670f3be79c31f374801c32a3b097a9718896861d5914eb57af328462ff"
+    },
+    "wave12-exop01-legacy-reload": {
+      "controlled_pid": 18768,
+      "runner_json_sha256": "e8d1786f15c6e5e3a328e40852f85b9d0418c2dd0f2093a1efaa0f6c5489866e",
+      "runner": {
+        "test": "wave12-exop01-legacy-reload",
+        "bin": "bin_ixray_wave12",
+        "command": "-fsltx fsgame_exo_exop01legacy.ltx -silent_error_mode -start server(op22_exo_exop01/single/alife/load) client(localhost)",
+        "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+        "natural_exit": true,
+        "ended_by_test": false,
+        "termination_reason": "natural_exit",
+        "elapsed_seconds": 166.6,
+        "exit_code": 0,
+        "log_present": true,
+        "log_file": "ixray-2026.12.23-19.58.07-paleluna.log",
+        "log_sha256": "2CDB0E85C934C9F1CB6F05D7DF793919B81FACCEA9614201AAEE0858828C1204",
+        "dltx_errors": 0,
+        "callbacks": [],
+        "class_registration": [],
+        "fatal_fields": [],
+        "stack": [],
+        "reached_new_game": false
+      },
+      "preserved_log_sha256": "2cdb0e85c934c9f1cb6f05d7df793919b81faccea9614201aaee0858828c1204"
+    }
+  },
+  "actual_native_ui": {
+    "mode": "legacy CUIInventoryWnd from real inventory_new XML on native bound key; CoP ActorMenu.get_actor_menu() nil is correct",
+    "input": "actual published level.press_action/release_action, native mouse2/mouse1, actual SetCursorPosition and top CUIDialogWnd identity, Frect root1024x768. Native legacy selected ID and property rectangle are not exposed; no fake claim of those getters. Visually unambiguous original context labels, exact screenshot one-shot gates, unique actual disposable item section/id guard and post-action native server/client item identity/count/state.",
+    "native_png_naming": "SP renderer ignores requested prefix, actual isolated PNGs have monotonic suffix and per-phase count. Exact current SHA tied to request marker and gate, no created fake screenshot. Ten native PNGs with six reviewed physical click coordinates, 2 normal bound closes.",
+    "screenshots": [
+      {
+        "app_relative_path": "screenshots\\ss_paleluna_12-23-26_19-53-57_(\u041a\u043e\u0440\u0434\u043e\u043d)_1.png",
+        "sha256": "cb868bd81c8b5fa0b63c8fbac6f1cccb6f2315d3df05d1f194c0c05d6e839b63",
+        "size_bytes": 2308830,
+        "native_capture_marker": "UI_CAPTURE prefix=op22_exo_exop01_create_0_open actual_receiver=op22_exo_exop01_create root_rect=0.000,0.000,1024.000,768.000",
+        "reviewed_for_click": false
+      },
+      {
+        "app_relative_path": "screenshots\\ss_paleluna_12-23-26_19-53-58_(\u041a\u043e\u0440\u0434\u043e\u043d)_2.png",
+        "sha256": "15eaefb0a6b99ed830fda60134cfdb1b20fcbfe4e8dd1fa92bfc0471777c28f1",
+        "size_bytes": 2282214,
+        "native_capture_marker": "UI_CAPTURE prefix=op22_exo_exop01_create_0_open_render actual_receiver=op22_exo_exop01_create root_rect=0.000,0.000,1024.000,768.000",
+        "reviewed_for_click": true,
+        "visual_review": "Exo visible uniquely in ruck, empty outfit panel",
+        "native_root_point": [
+          184,
+          336
+        ],
+        "phase": "create",
+        "verb": "select_exo",
+        "gate_sha256": "73da359ee268bcb72b718c90841de6c6187eedf5e89dc351f21711c10620802c",
+        "gate_payload": "exop01 create 1 select_exo 184.000 336.000 15eaefb0a6b99ed830fda60134cfdb1b20fcbfe4e8dd1fa92bfc0471777c28f1"
+      },
+      {
+        "app_relative_path": "screenshots\\ss_paleluna_12-23-26_19-55-05_(\u041a\u043e\u0440\u0434\u043e\u043d)_3.png",
+        "sha256": "efc37621f9916c241c5a53285ddb0b503b8fa3fb26e891bd7054cae2f2850981",
+        "size_bytes": 2887489,
+        "native_capture_marker": "UI_CAPTURE prefix=op22_exo_exop01_create_1_select_exo actual_receiver=op22_exo_exop01_create root_rect=0.000,0.000,1024.000,768.000",
+        "reviewed_for_click": true,
+        "visual_review": "Original visible Exo \u00abShturmovik\u00bb 16.00kg; context row \"put on suit\"",
+        "native_root_point": [
+          128,
+          350
+        ],
+        "phase": "create",
+        "verb": "equip",
+        "gate_sha256": "19cfa4596ab64b209008e49eecd5fbb260d4adda1297693c85eea2659fe416d9",
+        "gate_payload": "exop01 create 2 equip 128.000 350.000 efc37621f9916c241c5a53285ddb0b503b8fa3fb26e891bd7054cae2f2850981"
+      },
+      {
+        "app_relative_path": "screenshots\\ss_paleluna_12-23-26_19-55-43_(\u041a\u043e\u0440\u0434\u043e\u043d)_4.png",
+        "sha256": "c197be9e68b96083b5e8453eca20c9207e18412136f4c8e12af7faaecae0eb13",
+        "size_bytes": 2923437,
+        "native_capture_marker": "UI_CAPTURE prefix=op22_exo_exop01_create_2_equip actual_receiver=op22_exo_exop01_create root_rect=0.000,0.000,1024.000,768.000",
+        "reviewed_for_click": true,
+        "visual_review": "Exo now visibly equipped (weight limit 160 vs80), single 2kg battery in ruck",
+        "native_root_point": [
+          312,
+          295
+        ],
+        "phase": "create",
+        "verb": "select_battery",
+        "gate_sha256": "3e7b0d0c6cb37e2a57747126cc13086465c55cbfc433575eafbe5ad99179e689",
+        "gate_payload": "exop01 create 3 select_battery 312.000 295.000 c197be9e68b96083b5e8453eca20c9207e18412136f4c8e12af7faaecae0eb13"
+      },
+      {
+        "app_relative_path": "screenshots\\ss_paleluna_12-23-26_19-56-18_(\u041a\u043e\u0440\u0434\u043e\u043d)_5.png",
+        "sha256": "d81d2f8df9ea24e95d72f5a0fde973962d7ad6471455de00b90c706dd6ad4413",
+        "size_bytes": 3020623,
+        "native_capture_marker": "UI_CAPTURE prefix=op22_exo_exop01_create_3_select_battery actual_receiver=op22_exo_exop01_create root_rect=0.000,0.000,1024.000,768.000",
+        "reviewed_for_click": true,
+        "visual_review": "Actual visible Akkumulyator 2.00kg; Russian context row \"charge exoskeleton\"",
+        "native_root_point": [
+          246,
+          309
+        ],
+        "phase": "create",
+        "verb": "charge",
+        "gate_sha256": "a30c6bdc67c573b06fb849f6205728c78a0f3c1ed674418987e78cd6bf772a36",
+        "gate_payload": "exop01 create 4 charge 246.000 309.000 d81d2f8df9ea24e95d72f5a0fde973962d7ad6471455de00b90c706dd6ad4413"
+      },
+      {
+        "app_relative_path": "screenshots\\ss_paleluna_12-23-26_19-57-07_(\u041a\u043e\u0440\u0434\u043e\u043d)_6.png",
+        "sha256": "2a728478bd9b670431bdbaff4ce807e102b18ef965779813c568829e00b48f92",
+        "size_bytes": 2072565,
+        "native_capture_marker": "UI_CAPTURE prefix=op22_exo_exop01_create_4_charge actual_receiver=op22_exo_exop01_create root_rect=0.000,0.000,1024.000,768.000",
+        "reviewed_for_click": false
+      },
+      {
+        "app_relative_path": "screenshots\\ss_paleluna_12-23-26_19-58-24_(\u041a\u043e\u0440\u0434\u043e\u043d)_1.png",
+        "sha256": "ddf922ad473608f82a267824e0f5cfecc8d60533aca1876fc529e175c5284558",
+        "size_bytes": 2343069,
+        "native_capture_marker": "UI_CAPTURE prefix=op22_exo_exop01_reload_0_open actual_receiver=op22_exo_exop01_reload root_rect=0.000,0.000,1024.000,768.000",
+        "reviewed_for_click": false
+      },
+      {
+        "app_relative_path": "screenshots\\ss_paleluna_12-23-26_19-58-24_(\u041a\u043e\u0440\u0434\u043e\u043d)_2.png",
+        "sha256": "8948e0f2cfd04c6318b269903a917944c7dd41fb35d9cdf6f27f24dc4bcb02e5",
+        "size_bytes": 2316563,
+        "native_capture_marker": "UI_CAPTURE prefix=op22_exo_exop01_reload_0_open_render actual_receiver=op22_exo_exop01_reload root_rect=0.000,0.000,1024.000,768.000",
+        "reviewed_for_click": true,
+        "visual_review": "Same equipped Exo, no loose battery in ruck after exact reload; outfit slot native XML x768-888 y270-550",
+        "native_root_point": [
+          808,
+          339
+        ],
+        "phase": "reload",
+        "verb": "select_exo",
+        "gate_sha256": "d5ea270e6a81e7a418d00b3a0c22fccc115f6b5ca4cbf88f292c6b6287169802",
+        "gate_payload": "exop01 reload 1 select_exo 808.000 339.000 8948e0f2cfd04c6318b269903a917944c7dd41fb35d9cdf6f27f24dc4bcb02e5"
+      },
+      {
+        "app_relative_path": "screenshots\\ss_paleluna_12-23-26_19-59-20_(\u041a\u043e\u0440\u0434\u043e\u043d)_3.png",
+        "sha256": "ade7011d056f1570218c5fac690c3d570816241434f831eabf3a68bc93e29422",
+        "size_bytes": 1919864,
+        "native_capture_marker": "UI_CAPTURE prefix=op22_exo_exop01_reload_1_select_exo actual_receiver=op22_exo_exop01_reload root_rect=0.000,0.000,1024.000,768.000",
+        "reviewed_for_click": true,
+        "visual_review": "Actual equipped Exo Shturmovik 18.00kg; visible Russian row \"discharge exoskeleton\"",
+        "native_root_point": [
+          740,
+          370
+        ],
+        "phase": "reload",
+        "verb": "eject",
+        "gate_sha256": "6cedf9a639684e62022e701ef204aaad9c93981de2d7600a44dc3cafd1299cd7",
+        "gate_payload": "exop01 reload 2 eject 740.000 370.000 ade7011d056f1570218c5fac690c3d570816241434f831eabf3a68bc93e29422"
+      },
+      {
+        "app_relative_path": "screenshots\\ss_paleluna_12-23-26_20-00-00_(\u041a\u043e\u0440\u0434\u043e\u043d)_4.png",
+        "sha256": "7a64946c86984a0d46dd8a64a451ad96279ac54c12e4c4433b26dcffbb4a6b04",
+        "size_bytes": 3038102,
+        "native_capture_marker": "UI_CAPTURE prefix=op22_exo_exop01_reload_2_eject actual_receiver=op22_exo_exop01_reload root_rect=0.000,0.000,1024.000,768.000",
+        "reviewed_for_click": false
+      }
+    ],
+    "all_captures_preserved_only_in_isolated_DEV_appdata": true
+  },
+  "native_proof": {
+    "disposable_ids": {
+      "actor": 0,
+      "bread": 1227,
+      "exo": 1189,
+      "consumed_battery": 1127,
+      "ejected_battery": 3791
+    },
+    "preplaced_original_v118": {
+      "name": "jup_outfit_1",
+      "id": 4784,
+      "mass": 18.0,
+      "read_only": true
+    },
+    "bread_mass_override_false_true_exact": {
+      "base": 0.3,
+      "changed": 0.675
+    },
+    "default_battery_condition_client_server": 1.0,
+    "attach": {
+      "charge": 1.0,
+      "STATE_q8": 255,
+      "UPDATE_q8": 255,
+      "mass_before": 16.0,
+      "battery_mass": 2.0,
+      "mass_after": 18.0,
+      "old_battery_absent_both_registry_and_inventory": true
+    },
+    "native_single_jump": {
+      "bound_dik": 44,
+      "expected": 0.00045,
+      "observed": 0.000450015,
+      "released": true
+    },
+    "same_callback_save": {
+      "charge": 0.79955,
+      "q8": 204,
+      "mass": 18.0
+    },
+    "reload": {
+      "charge": 0.8,
+      "raw_q8": 204,
+      "mass": 18.0,
+      "same_exo_id": 1189
+    },
+    "ejection": {
+      "new_battery_id": 3791,
+      "exact_count": 1,
+      "id_reused": false,
+      "condition": 0.8,
+      "mass": 16.0,
+      "exo_STATE_q8": 0,
+      "exo_UPDATE_q8": 0
+    }
+  },
+  "checker": {
+    "tag": "exop01",
+    "mode": "physical",
+    "save_name": "op22_exo_exop01",
+    "save_sha256": "165107c923ee97aedc82ae3341b5b6c64b61a6ef1fd55fb0b79c8a11123640bb",
+    "create_log_sha256": "f3dd154b1540263c056ffe08e94f86f2b9ffbc3c40d37db3646b15a969ccb426",
+    "schema_sha256": "a47644b53fd21bd27ad23c2877f0458e63b3e03d82615f1ebf28016efead1409",
+    "ids": [
+      1227,
+      1189,
+      1127,
+      0
+    ],
+    "map_read_pass": true,
+    "seed_source_and_copy_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+    "native_pause_on_load": "off (isolated config only)",
+    "config_param_before_sha256": "5eb4276bab0d05bd508cb7851f6cb917e66a0b0a260e1993e8afb730774dc7fe",
+    "config_param_after_sha256": "7d11e48b3538696582ebf122a0d332b726818849d30da803fc36aafc5755b12e",
+    "native_selected_id_export_unavailable": true,
+    "native_property_rect_export_unavailable": true,
+    "actual_unique_item_result_ids_required": true,
+    "preview_sha256": "63e5d288697b56a3263e297bef944f49f201cac8ee62db8e20ec1c34716b4b00",
+    "status": "PASS actual native mass+physical transfer+reload",
+    "new_ejected_id": 3791,
+    "reload_log_sha256": "712dc889c824b5ef581922132a132bc8c4737d512ee9b5c25b9e634159f77746"
+  },
+  "invariants": {
+    "seed_source_and_all_three_alias_copies_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+    "setup_source_and_all_three_alias_copies_sha256": "fcd47996727ed4a72ccc6f3f1e3239697c1060c64ce1e57228ac3e2b50e9092a",
+    "final_sealed_source_unchanged_after_ejection": "165107c923ee97aedc82ae3341b5b6c64b61a6ef1fd55fb0b79c8a11123640bb",
+    "live_pause_config_sha256": "5eb4276bab0d05bd508cb7851f6cb917e66a0b0a260e1993e8afb730774dc7fe",
+    "isolated_pause_config_sha256": "7d11e48b3538696582ebf122a0d332b726818849d30da803fc36aafc5755b12e",
+    "live_config_other_tree_sha256": "4980d0241c722b06f32275fd7e28473eeaea4d6f0c13eb17834faa35cca826f5",
+    "live_config_tree_sha256": "fcb4e8729b42d73ef761506d58fe6eea4c3c2b4913b09fbbcd2e21d035634dab",
+    "all_exact_checks_pass": true,
+    "user_original_game_untouched": true,
+    "final_reload_did_not_write_save": true,
+    "slot_released_after_exact_controlled_PID_close": true
+  },
+  "portable_fixture": {
+    "exo_wave11_runtime_installer_v5.py": "bc1f0f95a0b0cab311a7ded514759a4c6797b9148017bdb512ff9a99de7863b5",
+    "op22_exo_wave11_probe_v5.script": "6681f9be311276277a7da281404b94beaeb746dc34807e1574c51b7a9ad12c7c",
+    "exo_wave11_diagnostic_retry.py": "a5faf9c41097d5df8690fa3d37c1243642bd9fcfe30652b1d133f7a835dda3fd",
+    "exo_wave11_legacy_retry.py": "d51e2205ae5f5a1f9614913268cfa15bc080a4acb9b9fc234492cef37172a3ee"
+  },
+  "runtime_helper_legacy_sha256": "b9ffa55b5adb2d3c64a4264238615e9e13641e859354ce6f5531a0d1923166c6",
+  "remaining": "Scoped real native exoskeleton physical behavior verified on Wave12 v136. Generic ordinary condition persistence/radiation v137 staged separately; full campaign, all exo variants, other gameplay/UI storage, and world lighting not tested here. Dark background independently observed in screenshots and covered by root separate lighting lane."
+}

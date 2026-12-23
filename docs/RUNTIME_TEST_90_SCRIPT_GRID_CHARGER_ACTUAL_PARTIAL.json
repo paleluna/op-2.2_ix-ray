@@ -1,0 +1,155 @@
+{
+  "result": "PARTIAL_ACTUAL_CHARGER_FOUR_PHYSICAL_TRANSFERS_PASS_CONTAINER_UNTESTED",
+  "run": {
+    "tag": "grid02",
+    "bin": "bin_ixray_wave13",
+    "pid": 33144,
+    "command": "-fsltx fsgame_grid_grid02.ltx -silent_error_mode -start server(op22_grid_grid02_seed/single/alife/load) client(localhost)",
+    "reason": "probe_inconclusive",
+    "elapsed_seconds": 60.4,
+    "exit_code": 0,
+    "log": "D:\\2. Games\\2. InstalledGames\\\u041e\u041f-2.2. dev\\_appdata_ixray_grid_grid02\\logs\\ixray-2026.12.23-20.40.32-paleluna.log",
+    "proof": "D:\\2. Games\\2. InstalledGames\\\u041e\u041f-2.2. dev\\_appdata_ixray_grid_grid02\\op22_script_grid_grid02.probe",
+    "engine_sha": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "game_sha": "50B53AE6F62D8F101ED5412D1D06E74F3225D3A6079AE0828801AF3AFBEED4BC"
+  },
+  "proof": [
+    "SEED_POSTQUEST_CONFIRMED actual zvez/first_run/global_dialogs flags and absent story91 read-only",
+    "NATIVE_OPTION_PAUSE_OFF actual op22_params.ltx; isolated config only",
+    "INTRO_NORMAL_READY actual flag=true tutorial=false HUD=true four_stable_ticks=true",
+    "SPAWN_DISPOSABLE_IDS charger=1287 battery=1473 fuel=1369 container=1288 seed_health=0.058154825121164 no_positive_art_spawned",
+    "DISPOSABLE_ACTUAL_READY charger_mass=2 container_mass=4 passive_nonpositive_samples=true",
+    "NATIVE_INVENTORY_KEY_OPEN current_bound_dik=12",
+    "ACTUAL_NATIVE_INVENTORY_RECEIVER tagged actual top from bound kINVENTORY; no CoP-only getter",
+    "NATIVE_USE_EVENT id=1287 section=portable_charger event=72 real_actor_callback_expected",
+    "ACTUAL_VIEWER_CONSTRUCTED kind=charger",
+    "ACTUAL_VIEWER_TOP kind=charger",
+    "CAPTURE_REQUEST phase=CHARGER_BEFORE epoch=1798047677 frame=223 tag=grid02",
+    "NATIVE_CLICK point=415.000,398.000 rect=386.000,378.000,444.000,418.000",
+    "NATIVE_CLICK point=415.000,398.000 rect=386.000,378.000,444.000,418.000",
+    "NATIVE_DOUBLE_CLICK exact_cell=akkumulytor id=1473 elapsed_ms=100",
+    "CHARGER_NATIVE_BATTERY_INSERT_PASS old actual ID gone, section-only cell, binder state/mass",
+    "CAPTURE_REQUEST phase=CHARGER_INSERTED epoch=1798047679 frame=316 tag=grid02",
+    "NATIVE_CLICK point=431.000,312.000 rect=402.000,292.000,460.000,332.000",
+    "NATIVE_CLICK point=431.000,312.000 rect=402.000,292.000,460.000,332.000",
+    "NATIVE_DOUBLE_CLICK exact_cell=akkumulytor id=synthetic_section elapsed_ms=101",
+    "CHARGER_NATIVE_BATTERY_EJECT_PASS new actual ID=1735 exact condition/mass",
+    "NATIVE_CLICK point=536.500,398.000 rect=522.000,378.000,551.000,418.000",
+    "NATIVE_CLICK point=536.500,398.000 rect=522.000,378.000,551.000,418.000",
+    "NATIVE_DOUBLE_CLICK exact_cell=art_acumm id=1369 elapsed_ms=101",
+    "CHARGER_NATIVE_FUEL_INSERT_PASS actual grid position/binder/mass",
+    "NATIVE_CLICK point=575.000,294.500 rect=558.000,272.000,592.000,317.000",
+    "NATIVE_CLICK point=575.000,294.500 rect=558.000,272.000,592.000,317.000",
+    "NATIVE_DOUBLE_CLICK exact_cell=art_acumm id=synthetic_section elapsed_ms=90",
+    "CHARGER_NATIVE_FUEL_EJECT_PASS new actual ID=1763 exact condition/mass",
+    "CAPTURE_REQUEST phase=CHARGER_EJECTED epoch=1798047685 frame=605 tag=grid02",
+    "NATIVE_CLICK point=511.000,530.000 rect=454.000,514.000,568.000,546.000",
+    "INCONCLUSIVE SCRIPT_GRID_PROBE [string \"op22_script_grid_probe\"]:186: native charger did not restore actual actor inventory receiver"
+  ],
+  "immutable_seed_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "immutable_seed_copy_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "config_candidate": {
+    "manifest": "C:\\2. Git\\op-2.2_ix-ray\\pending-candidates\\wave13-ui-chain\\viewer-fonts\\VIEWER_FONTS.json",
+    "manifest_sha256": "d745034ad9971c9f7ee71e9082f3c99310299257fffd2bad72842d40ec48f47f",
+    "patch_sha256": "e11a69b77bef2d8595f343cfee18914ed203475185e87c49f8db7aef0fa4bdcb",
+    "files": [
+      {
+        "file": "gamedata/configs/ui/charger_viewer.xml",
+        "before_sha256": "4d524d67447c31942d068f1a84a4f05ff779e09090d4f990d4e00ed4418a27e9",
+        "after_sha256": "9fe22975980c3bb1f0f8a2caeb7ecbceef74d580719d175a1912ca54089e68cd",
+        "changed_text_nodes": 1
+      },
+      {
+        "file": "gamedata/configs/ui/charger_viewer_16.xml",
+        "before_sha256": "c15269a6428dbad925595cf16fd4a3f1ce823d89b9fb5aaca5a19aa0c7fabd40",
+        "after_sha256": "85d2a684463942fa141061d5cee9900c6214cd60a65056ff9377e3401a23b61a",
+        "changed_text_nodes": 1
+      },
+      {
+        "file": "gamedata/configs/ui/charger_viewer_21.xml",
+        "before_sha256": "18a37be110512104243643ab2a3f4f0400434854cf78e9e38c57036d8a68ace8",
+        "after_sha256": "06ce139fbea59976e85a9a5e86b44e4c62c14777c8aa18ce8afbf1be4a32cc47",
+        "changed_text_nodes": 1
+      },
+      {
+        "file": "gamedata/configs/ui/container_viewer.xml",
+        "before_sha256": "28a6757574eec0ec20b303408d81b7da021074e91a9f2d623036d9598841d58b",
+        "after_sha256": "00617c704f6d9666b432fa11ddce2f266946a8cbb60840816dd62ee648f74821",
+        "changed_text_nodes": 2
+      }
+    ]
+  },
+  "config_clone_tree_sha": "bb23bfc709ea5a4efc81bc645d60b79929f8a7f248358baa6a35b7501a177e7a",
+  "config_live_tree_sha_verified_preimages": "fcb4e8729b42d73ef761506d58fe6eea4c3c2b4913b09fbbcd2e21d035634dab",
+  "script_clone_tree_sha": "27e1b94d17356c8f8b27b0dd93632c41d3edb85ed9e875a6b846d2befe85b495",
+  "script_live_tree_sha_verified": "e05a1815b5ee5359c9eeab5e8c37e737cbe82bd2454cc35ab695d916628fc196",
+  "screenshots": [
+    {
+      "phase": "CHARGER_BEFORE",
+      "file": "ss_paleluna_12-23-26_20-41-17_(\u041a\u043e\u0440\u0434\u043e\u043d)_1.png",
+      "sha256": "d148b1926b20c62140429423334dea49e3361139f1b9948876df1262730e0566",
+      "bytes": 3202467,
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "request_epoch": 1798047677,
+      "frame": 223,
+      "mtime_ns": 1798047678000000000
+    },
+    {
+      "phase": "CHARGER_INSERTED",
+      "file": "ss_paleluna_12-23-26_20-41-19_(\u041a\u043e\u0440\u0434\u043e\u043d)_2.png",
+      "sha256": "cfb97dc72db7ce30535feedd721a686c41b62a2d7f47e3f38503f00d8d155266",
+      "bytes": 3215823,
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "request_epoch": 1798047679,
+      "frame": 316,
+      "mtime_ns": 1798047680000000000
+    },
+    {
+      "phase": "CHARGER_EJECTED",
+      "file": "ss_paleluna_12-23-26_20-41-25_(\u041a\u043e\u0440\u0434\u043e\u043d)_3.png",
+      "sha256": "264ba4e1fb32b765ab547b880d7e1329024cf9cc8609c71e7207fcdbefa94767",
+      "bytes": 3428409,
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "request_epoch": 1798047685,
+      "frame": 605,
+      "mtime_ns": 1798047686000000000
+    }
+  ],
+  "texture_warnings": [
+    "ui_pzu",
+    "ui_inv_exo_power_progress",
+    "ui_inv_pzu"
+  ],
+  "scope": "Actual original charger constructor and real grid transfers battery/fuel insertion/ejection, exact new actual IDs/condition/mass. Quit clicked but expected underlying inventory receiver not observed (fixture assertion; cause under audit). No container work, no new save. No fatal/Lua exception. Original config/source and all candidate pre/post bytes independently verified before any live deployment.",
+  "artifacts": {
+    "_appdata_ixray_grid_grid02/op22_script_grid_grid02.probe": {
+      "sha256": "765025580e59982e57b49cf0c6d3e1b5a9398b6683a93d4609a93279927c92da",
+      "bytes": 2389
+    },
+    "_appdata_ixray_grid_grid02/logs/ixray-2026.12.23-20.40.32-paleluna.log": {
+      "sha256": "c7165be2826529eb2d28172dae0e5cddcfd84051fb436ed9a776a09d2607815a",
+      "bytes": 36316
+    },
+    "_appdata_ixray_grid_grid02/op22_grid_run.json": {
+      "sha256": "cfd30803ca095275ded34132f7a2b6d4f0a68918543524d4016faf9f3f51088a",
+      "bytes": 716
+    },
+    "_appdata_ixray_grid_grid02/op22_grid_manifest.json": {
+      "sha256": "101b789221e9bfd0f41121109c736aaf732b74a9215deaa5febf226e88dcdba9",
+      "bytes": 3947
+    },
+    "_appdata_ixray_grid_grid02/savedgames/op22_grid_grid02_seed.scop": {
+      "sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+      "bytes": 2123606
+    }
+  }
+}

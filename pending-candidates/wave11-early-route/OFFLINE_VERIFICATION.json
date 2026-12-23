@@ -1,0 +1,69 @@
+{
+  "status": "PASS offline v8 map directed links/positions, exact source and mode-safe v136, actual Wave11 Lua DLL syntax and nine passive milestone/capture MOCK states; actual route gameplay not executed",
+  "source_seed_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "native_stage_sha256": "4bb7ab14e42304192603f2159942d344349b4fa1798331fd1583f77314db5148",
+  "mode_safe_live_schema_sha256": "a47644b53fd21bd27ad23c2877f0458e63b3e03d82615f1ebf28016efead1409",
+  "pause_option_live_on_sha256": "5eb4276bab0d05bd508cb7851f6cb917e66a0b0a260e1993e8afb730774dc7fe",
+  "pause_option_isolated_off_sha256": "7d11e48b3538696582ebf122a0d332b726818849d30da803fc36aafc5755b12e",
+  "route01_probe_sha256": "762349f0bc16caab987d247fe04e1d58fa9da483a55dbaa7996629b2526f4643",
+  "route01_binder_clone_sha256": "f83d9f42be718ef60042d16f682adc7ebc618d2b9175411c5b4d49703557fb61",
+  "routes": [
+    {
+      "level": "l01_escape",
+      "vertices": 1307,
+      "path_length_m": 919.251,
+      "map_sha256": "26b13aa78aad4f745187286535301b965f811481ed6c26c019a451afc4b9f234"
+    },
+    {
+      "level": "peshera",
+      "vertices": 523,
+      "path_length_m": 367.165,
+      "map_sha256": "fd6a24d9d8fcb3e0c03769af444b665cf46ff31962e43cc317dca29d2d67fde0"
+    }
+  ],
+  "fixture_files": [
+    {
+      "file": "CORDON_DOCTOR_AI_ROUTE.json",
+      "sha256": "2d5723ba5157300e22055c93b3b7bfc48e7cd69e48ec57460645d0a41f252282",
+      "bytes": 103007
+    },
+    {
+      "file": "observer-selftest.lua",
+      "sha256": "2f0f510bb15c037fb60533de6c4ff9e19539b55e18a5ecefd980769bb272822a",
+      "bytes": 6840
+    },
+    {
+      "file": "op22_early_route_probe.script",
+      "sha256": "e494edcbe1ccf9d4ea7a73c937d537948b3cf1976c2ac70e3568debee036a150",
+      "bytes": 16027
+    },
+    {
+      "file": "PESHERA_MINER_AI_ROUTE.json",
+      "sha256": "8758a6786a23b5b66028434f8ddef8c3087d9359d5ce9f6a78987f3057c785a6",
+      "bytes": 40925
+    },
+    {
+      "file": "prepare_early_route.py",
+      "sha256": "886db6dc7a6ca250c073c5cd1105190cdf903733665a225e7589fe87c0807b0b",
+      "bytes": 11057
+    },
+    {
+      "file": "README.md",
+      "sha256": "3cf3b745b8e2565d743c8309dc36f21d154e6ba7220633f9ecbf082cc4f30461",
+      "bytes": 13299
+    },
+    {
+      "file": "run_observer_selftest.py",
+      "sha256": "bbf8fe093d35a0ab47b2a046d034c6cbb22321b49033321c567b4cd318ec3864",
+      "bytes": 1425
+    },
+    {
+      "file": "soc_ai_route.py",
+      "sha256": "4a7a8f8430b91b3a6c059db5995b03bfb28827315891c92ae8aa67fa8996815c",
+      "bytes": 3973
+    }
+  ],
+  "writes": "no game writes during dry run",
+  "actual_runtime": "pending exclusive slot; observer does not dispatch any input",
+  "mock_result": "EARLY_ROUTE_OBSERVER_MOCK PASS exact session/seed/native route; nine passive milestone/capture states; actual game not executed"
+}

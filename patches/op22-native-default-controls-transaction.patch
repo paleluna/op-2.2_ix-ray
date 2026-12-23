@@ -1,0 +1,277 @@
+--- a/src/xrUI/Widgets/UIOptionsManager.h
++++ b/src/xrUI/Widgets/UIOptionsManager.h
+@@ -13,6 +13,9 @@
+ 	void SaveValues							(const shared_str& group);
+ 	void UndoGroup							(const shared_str& group);
+ 
++	bool StageDefaultControls();
++	bool CommitDefaultControls();
++	void CancelDefaultControls();
+ 	void OptionsPostAccept					();
+ 	void DoVidRestart						();
+ 	void DoSndRestart						();
+--- a/src/xrUI/Widgets/UIOptionsManager.cpp
++++ b/src/xrUI/Widgets/UIOptionsManager.cpp
+@@ -2,6 +2,9 @@
+ #include "UIOptionsManager.h"
+ #include "UIOptionsItem.h"
+ #include "../../xrEngine/XR_IOConsole.h"
++#include "../../xrEngine/xr_level_controller.h"
++#include "../../xrCore/EngineExternal.h"
++#include "UIEditKeyBind.h"
+ 
+ CUIOptionsManager::CUIOptionsManager()
+ :m_restart_flags(0)
+@@ -94,6 +97,160 @@
+ 	}
+ }
+ 
++namespace
++{
++// Only pending UI preview state; never overwrite actual g_key_bindings while browsing Options.
++xr_vector<xr_string> op22_pending_default_rows;
++
++bool op22_read_default_file(const char* rel, xr_vector<xr_string>& rows)
++{
++    IReader* reader = FS.r_open(_game_config_, rel);
++    if (!reader)
++        return false;
++    string1024 line;
++    while (!reader->eof())
++    {
++        reader->r_string(line, sizeof(line));
++        rows.emplace_back(line);
++    }
++    FS.r_close(reader);
++    return true;
++}
++
++bool op22_read_default_controls(xr_vector<xr_string>& rows)
++{
++    // Same exact config selection and ordering as native CCC_DefControls.
++    const char* base = "ixray_settings\\default_controls.ltx";
++    if (!FS.exist(_game_config_, base))
++        base = "default_controls.ltx";
++    if (!op22_read_default_file(base, rows))
++        return false;
++    string_path overlay;
++    xr_strconcat(overlay, "ixray_settings\\default_controls_", EngineExternal().GetCurrentPlatformName(), ".ltx");
++    return !FS.exist(_game_config_, overlay) || op22_read_default_file(overlay, rows);
++}
++
++bool op22_preview_keyboard_defaults(const xr_vector<xr_string>& rows, _binding (&defaults)[bindings_count])
++{
++    unsigned keyboard_commands = 0;
++    for (int i = 0; i < bindings_count; ++i)
++    {
++        defaults[i] = {};
++        defaults[i].m_action = g_key_bindings[i].m_action;
++        if (!defaults[i].m_action)
++            return false;
++    }
++    for (const auto& line : rows)
++    {
++        string256 cmd = {}, action = {}, key = {}, extra = {};
++        const int n = sscanf(line.c_str(), "%255s %255s %255s %255s", cmd, action, key, extra);
++        if (n <= 0 || cmd[0] == ';' || cmd[0] == '#')
++            continue;
++        const bool keyboard = !xr_strcmp(cmd, "bind") || !xr_strcmp(cmd, "bind_sec");
++        const bool pad = !xr_strcmp(cmd, "bind_gamepad") || !xr_strcmp(cmd, "bind_gamepad_sec");
++        const bool unbind = !xr_strcmp(cmd, "unbind") || !xr_strcmp(cmd, "unbind_sec");
++        const bool unbind_pad = !xr_strcmp(cmd, "unbind_gamepad") || !xr_strcmp(cmd, "unbind_gamepad_sec");
++        if (keyboard || pad)
++        {
++            // Native CCC_Bind / CCC_BindGamepad ignore missing or unknown action/key.
++            if (n == 1 || n == 2)
++                continue;
++            if (n != 3)
++                return false;
++            _action* a = action_name_to_ptr(action);
++            _keyboard* k = keyname_to_ptr(key);
++            if (!a || !k)
++                continue;
++            if (static_cast<unsigned>(a->id) >= bindings_count)
++                return false;
++            if (pad)
++                continue; // Real native default_controls applies gamepad only on Accept.
++            ++keyboard_commands;
++            const unsigned slot = !xr_strcmp(cmd, "bind_sec") ? 1u : 0u;
++            auto& target = defaults[a->id];
++            target.m_keyboard[slot] = k;
++            // Mirrors actual CCC_Bind: same action excluded, both group rules respected.
++            for (int i = 0; i < bindings_count; ++i)
++            {
++                auto& other = defaults[i];
++                if (&other == &target || is_group_not_conflicted(other.m_action->key_group, a->key_group) ||
++                    !is_action_group_matching(other.m_action->action_group, a->action_group))
++                    continue;
++                for (auto& existing : other.m_keyboard)
++                    if (existing == k)
++                        existing = nullptr;
++            }
++        }
++        else if (unbind || unbind_pad)
++        {
++            // Stock CCC_UnBind assumes a valid action index. Refuse unsafe config.
++            _action* a = n == 2 ? action_name_to_ptr(action) : nullptr;
++            if (!a || static_cast<unsigned>(a->id) >= bindings_count)
++                return false;
++            if (unbind)
++                defaults[a->id].m_keyboard[!xr_strcmp(cmd, "unbind_sec") ? 1 : 0] = nullptr;
++        }
++        else if (!xr_strcmp(cmd, "unbindall") && n == 1)
++        {
++            for (auto& b : defaults)
++                b.m_keyboard[0] = b.m_keyboard[1] = nullptr;
++        }
++        else if (n == 2 && (!xr_strcmp(cmd, "slot_0") || !xr_strcmp(cmd, "slot_1") ||
++                            !xr_strcmp(cmd, "slot_2") || !xr_strcmp(cmd, "slot_3")))
++        {
++            // Actual stock command's quick slots are applied only upon Accept.
++        }
++        else
++        {
++            // Don't execute arbitrary/recursive cfg commands, nor misrepresent a modified default script.
++            Msg("! OP22 unsupported default controls preview command [%s]", cmd);
++            return false;
++        }
++    }
++    return keyboard_commands > 0;
++}
++} // namespace
++
++bool CUIOptionsManager::StageDefaultControls()
++{
++    xr_vector<xr_string> rows;
++    _binding defaults[bindings_count] = {};
++    if (!op22_read_default_controls(rows) || !op22_preview_keyboard_defaults(rows, defaults))
++        return false;
++    auto group = m_groups.find("key_binding");
++    if (group == m_groups.end() || group->second.empty())
++        return false;
++    for (auto* item : group->second)
++        if (!dynamic_cast<CUIEditKeyBind*>(item))
++            return false;
++    // All validation completed before changing any UI row.
++    for (auto* item : group->second)
++        static_cast<CUIEditKeyBind*>(item)->StageDefaultKeyboard(defaults);
++    op22_pending_default_rows.swap(rows);
++    return true;
++}
++
++bool CUIOptionsManager::CommitDefaultControls()
++{
++    // Verify the exact validated stock source hasn't changed between preview and Apply.
++    xr_vector<xr_string> now;
++    if (op22_pending_default_rows.empty() || !op22_read_default_controls(now) || now != op22_pending_default_rows)
++    {
++        Msg("! OP22 default controls changed since preview; reset again before applying");
++        return false;
++    }
++    // Native implementation loads keyboard, gamepad, console and platform defaults.
++    // Individual key-binding UI changes made after preview are saved by SaveValues.
++    Console->Execute("default_controls");
++    op22_pending_default_rows.clear();
++    return true;
++}
++
++void CUIOptionsManager::CancelDefaultControls()
++{
++    op22_pending_default_rows.clear();
++}
++
+ void CUIOptionsManager::OptionsPostAccept()
+ {
+ 
+--- a/src/xrUI/Widgets/UIEditKeyBind.h
++++ b/src/xrUI/Widgets/UIEditKeyBind.h
+@@ -5,6 +5,7 @@
+ 
+ struct _action;
+ struct _keyboard;
++struct _binding;
+ class CUIColorAnimatorWrapper;
+ 
+ class UI_API CUIEditKeyBind :
+@@ -28,6 +29,7 @@
+ 	virtual void	SaveBackUpOptValue		();	// current->backup
+ 	virtual void	SaveOptValue			();	// current->opt
+ 	virtual void	UndoOptValue			();	// backup->current
++	void StageDefaultKeyboard(const _binding* defaults);
+ 	virtual bool	IsChangedOptValue		() const;	// backup!=current
+ 	
+ 			void	SetValue				();
+--- a/src/xrUI/Widgets/UIEditKeyBind.cpp
++++ b/src/xrUI/Widgets/UIEditKeyBind.cpp
+@@ -217,6 +217,17 @@
+ 	SetValue				();
+ }
+ 
++void CUIEditKeyBind::StageDefaultKeyboard(const _binding* defaults)
++{
++    if (!m_action || !defaults)
++        return;
++    SetEditMode(false);
++    m_keyboard = defaults[m_action->id].m_keyboard[m_bPrimary ? 0 : 1];
++    // SaveValues compares post-preview edits against real defaults, not pre-reset binds.
++    m_opt_backup_value = m_keyboard;
++    SetValue();
++}
++
+ void CUIEditKeyBind::SaveOptValue()
+ {
+ 	CUIOptionsItem::SaveOptValue();
+@@ -278,7 +289,8 @@
+ 
+ 	_action* other_action	= action_name_to_ptr(command);
+ 	if (!other_action) return;
+-	if( is_group_not_conflicted(m_action->key_group,other_action->key_group) )	
++	if (is_group_not_conflicted(m_action->key_group, other_action->key_group) ||
++		!is_action_group_matching(m_action->action_group, other_action->action_group))	
+ 		return;
+ 
+ 	m_keyboard = nullptr;
+--- a/src/xrUI/Widgets/UIOptionsManagerScript.h
++++ b/src/xrUI/Widgets/UIOptionsManagerScript.h
+@@ -9,6 +9,9 @@
+ 	void 		SetCurrentValues		(const char* group);
+ 	void 		SaveValues				(const char* group);
+ 	void 		UndoGroup				(const char* group);
++	bool StageDefaultControls();
++	bool CommitDefaultControls();
++	void CancelDefaultControls();
+ 	void 		OptionsPostAccept		();
+ 	void 		SendMessage2Group		(const char* group, const char* message);
+ 	bool 		NeedSystemRestart		();
+--- a/src/xrUI/Widgets/UIOptionsManagerScript.cpp
++++ b/src/xrUI/Widgets/UIOptionsManagerScript.cpp
+@@ -21,6 +21,19 @@
+ 
+ void CUIOptionsManagerScript::UndoGroup(const char* group){
+ 	CUIOptionsItem::GetOptionsManager()->UndoGroup(group);
++}
++
++bool CUIOptionsManagerScript::StageDefaultControls()
++{
++    return CUIOptionsItem::GetOptionsManager()->StageDefaultControls();
++}
++bool CUIOptionsManagerScript::CommitDefaultControls()
++{
++    return CUIOptionsItem::GetOptionsManager()->CommitDefaultControls();
++}
++void CUIOptionsManagerScript::CancelDefaultControls()
++{
++    CUIOptionsItem::GetOptionsManager()->CancelDefaultControls();
+ }
+ 
+ void CUIOptionsManagerScript::OptionsPostAccept(){
+@@ -51,6 +64,9 @@
+ 			.def("SetCurrentValues",	&CUIOptionsManagerScript::SetCurrentValues )
+ 			.def("SaveValues",			&CUIOptionsManagerScript::SaveValues )
+ 			.def("UndoGroup",			&CUIOptionsManagerScript::UndoGroup )
++			.def("StageDefaultControls", &CUIOptionsManagerScript::StageDefaultControls)
++			.def("CommitDefaultControls", &CUIOptionsManagerScript::CommitDefaultControls)
++			.def("CancelDefaultControls", &CUIOptionsManagerScript::CancelDefaultControls)
+ 			.def("OptionsPostAccept",	&CUIOptionsManagerScript::OptionsPostAccept )
+ 			.def("SendMessage2Group",	&CUIOptionsManagerScript::SendMessage2Group )
+ 			.def("NeedSystemRestart",	&CUIOptionsManagerScript::NeedSystemRestart )

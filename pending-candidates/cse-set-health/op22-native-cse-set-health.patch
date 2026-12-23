@@ -1,0 +1,33 @@
+--- a/src/xrServerEntities/xrServer_Objects_ALife_Monsters_script3.cpp
++++ b/src/xrServerEntities/xrServer_Objects_ALife_Monsters_script3.cpp
+@@ -67,6 +67,22 @@
+ 	return	(&self_->o_torso);
+ }
+ 
++// OP-2.2 server-side health is an absolute normalized value, not an online hit.
++static void op22_set_server_health(CSE_ALifeCreatureAbstract* creature, float value)
++{
++	if (!creature)
++		return;
++
++	// Original OP clamps [0,1] (unordered/negative -> 0); retain IX-Ray's killer invariant.
++	const float health = !(value >= 0.f) ? 0.f : (value > 1.f ? 1.f : value);
++	if (health > 0.f && (!creature->g_Alive() || creature->get_killer_id() != u16(-1)))
++	{
++		Msg("! ERROR OP22 set_health refused dead CSE resurrection");
++		return;
++	}
++	creature->set_health(health);
++}
++
+ void CSE_ALifeCreatureAbstract::script_register(lua_State *L)
+ {
+ 	module(L)[
+@@ -76,6 +92,7 @@
+ 			CSE_ALifeDynamicObjectVisual
+ 		)
+ 		.def("health",&CSE_ALifeCreatureAbstract::get_health)
++		.def("set_health",&op22_set_server_health)
+ 		.def("alive",&CSE_ALifeCreatureAbstract::g_Alive)
+ 		.def_readwrite("team",&CSE_ALifeCreatureAbstract::s_team)
+ 		.def_readwrite("squad",&CSE_ALifeCreatureAbstract::s_squad)

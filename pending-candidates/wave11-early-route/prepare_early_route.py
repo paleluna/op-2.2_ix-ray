@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Prepare/check isolated exact fresh IX seed passive Doctor/Peshera route observer; no engine launch."""
+from pathlib import Path
+import argparse,hashlib,importlib.util,json,math,re,shutil,sys,time
+H=Path(__file__).resolve().parent;R=H.parent.parent
+sys.path.insert(0,str(R/'pending-candidates/wave11-postquest-load'));from prepare_postquest_load import require,put_new,tree_hash,no_engine,require_plain_tree,compile_only,config_bytes,config_alias,pause_off,PARAMS,PAUSE_BEFORE,mode_safe_candidate,ACTOR,SAVE,MODE_SAFE,source_save,SAVE_ASCII
+from soc_ai_route import Graph
+REL='binders/bind_actor.script';MOD='op22_early_route_probe.script'
+ROUTES={'l01_escape':('CORDON_DOCTOR_AI_ROUTE.json','2d5723ba5157300e22055c93b3b7bfc48e7cd69e48ec57460645d0a41f252282','26b13aa78aad4f745187286535301b965f811481ed6c26c019a451afc4b9f234'),'peshera':('PESHERA_MINER_AI_ROUTE.json','8758a6786a23b5b66028434f8ddef8c3087d9359d5ce9f6a78987f3057c785a6','fd6a24d9d8fcb3e0c03769af444b665cf46ff31962e43cc317dca29d2d67fde0')}
+sha=lambda b:hashlib.sha256(b).hexdigest();hf=lambda p:sha(p.read_bytes())
+def paths(dev,tag):
+ out=[dev/('_appdata_ixray_early_'+tag),dev/('_op22_early_scripts_'+tag),dev/('_op22_early_configs_'+tag),dev/('fsgame_early_'+tag+'.ltx')]
+ for p in out:require(p.resolve().parent==dev,'fixture path escape')
+ return out
+def verify_bin(dev,report,binname):
+ b=report.resolve(strict=True).read_bytes();m=json.loads(b);require(re.fullmatch(r'bin_ixray_wave[0-9]+',binname) and m['target']=='dev/'+binname,'wrong exact stage report/target');bd=(dev/binname).resolve(strict=True);require(bd.is_relative_to(dev),'unsafe native bin')
+ files={x['name']:x for x in m['files']};out={}
+ for n in ('xrEngine.exe','xrGame.dll','lua51.dll'):
+  f=bd/n;require(n in files and f.is_file() and f.stat().st_size==files[n]['size'] and hf(f)==files[n]['sha256'],'native binary exact mismatch '+n);out[n]=hf(f)
+ return sha(b),out,bd/'lua51.dll'
+def route_literal(dev):
+ chunks=[];manifest={}
+ for level,(fname,expected,maphash) in ROUTES.items():
+  b=(H/fname).read_bytes();require(sha(b)==expected,'route artifact mismatch');x=json.loads(b);g=Graph(dev/'gamedata/levels'/level/'level.ai');require(g.sha==maphash==x['sha256'],'actual map hash mismatch')
+  ids=x['full_path_node_ids'];pts=x['full_path_points'];require(len(ids)==len(pts)==x['path_vertices'] and len(ids)==len(set(ids)),'bad route cardinality')
+  require(all(b in tuple(g.neighbors(a)) for a,b in zip(ids,ids[1:])),'bad directed path adjacency')
+  require(all(math.dist(g.pos(i),p)<.0002 for i,p in zip(ids,pts)),'route position decode mismatch')
+  rows=['{%d,%.4f,%.4f,%.4f}'%(i,*p) for i,p in zip(ids,pts)];chunks.append(level+'={'+','.join(rows)+'}')
+  manifest[level]={'route_sha256':expected,'map_sha256':maphash,'vertex_count':len(ids),'path_length_m':x['path_length_m']}
+ return ('{'+','.join(chunks)+'}').encode('ascii'),manifest
+
+def edit(raw,body,tag,app,scripts,configs,token,route,drive=False):
+ nl=b'\r\n' if b'\r\n' in raw else b'\n';a=b'\tamk.oau_watchdog = 0'+nl+b'\tamk.oau_reason=""'+nl+b'end'+nl;require(raw.count(a)==1,'binder update anchor')
+ b=raw.replace(a,a[:-len(b'end'+nl)]+b'\top22_early_route_probe.tick(self.object)'+nl+b'end'+nl,1);a=b'function actor_binder:net_destroy()'+nl;require(b.count(a)==1,'binder destroy anchor');b=b.replace(a,a+b'\top22_early_route_probe.stop()'+nl,1)
+ for k,v in (('TAG',tag.encode()),('APP',app.encode()),('SCRIPTS',scripts.encode()),('CONFIGS',configs.encode()),('TOKEN',token.encode()),('ROUTES',route),('DRIVE',b'true' if drive else b'false'),('CONTROLLER',(H/'doctor_nav_controller.lua').read_bytes() if drive else b'')):
+  a=('@@'+k+'@@').encode();require(body.count(a)==1,'bad fixture token');body=body.replace(a,v,1)
+ require(b'@@' not in body,'unexpanded token');return b,body
+
+def session(dev,tag,source_copy):
+ app,scripts,configs,cfg=paths(dev,tag);m=json.loads((app/'early_manifest.json').read_bytes());require(m['tag']==tag and m['game_root']==str(dev),'wrong session')
+ ev=app/('op22_early_'+tag+'.observe');gate=ev.with_suffix('.gate');header='OP22_EARLY_ROUTE_SESSION='+m['token'];require(ev.is_file() and ev.read_bytes().splitlines()[0]==header.encode(),'actual session header mismatch')
+ src=source_save(dev);require(hf(src)==hf(source_copy)==hf(app/'savedgames'/(SAVE_ASCII+'.scop'))==SAVE,'source or isolated input changed')
+ live=(dev/'gamedata/scripts').resolve(strict=True);require(hf(live/REL)==ACTOR and hf(live/'m_netpk.script')==m['live_schema_sha'],'live scripts changed')
+ require(hf(dev/'gamedata/configs'/PARAMS)==PAUSE_BEFORE and hf(configs/PARAMS)==m['pause_after_sha'] and hf(scripts/REL)==m['actor_clone_sha'] and hf(scripts/MOD)==m['probe_sha'] and hf(scripts/'m_netpk.script')==MODE_SAFE and hf(cfg)==m['config_sha'],'live/clone exact hash mismatch')
+ return app,m,ev,gate,header
+
+def release(dev,tag,copy,log):
+ app,m,ev,gate,header=session(dev,tag,copy);require(not gate.exists(),'gate already released');log=log.resolve(strict=True);require(log.is_relative_to((app/'logs').resolve(strict=True)) and log.name.startswith('ixray-') and log.suffix.lower()=='.log' and log.stat().st_ctime_ns>=m['prepared_ns']-1000000000,'wrong actual log')
+ b=log.read_bytes();rows=[i+1 for i,l in enumerate(b.splitlines()) if l.strip()==b'* End of synchronization A[1] R[1]'];require(len(rows)>=2,'waiting for actual second sync');g=(header+':SYNC_OK\n').encode();put_new(gate,g);out={'engine_log':log.relative_to(dev).as_posix(),'observed_log_sha256':sha(b),'sync_marker_lines':rows,'gate_sha256':sha(g),'released_epoch':time.time()};put_new(app/'sync_gate.json',json.dumps(out,indent=2).encode('ascii'));print(json.dumps(out,indent=2))
+
+def check(dev,tag,copy):
+ app,m,ev,gate,header=session(dev,tag,copy);require(gate.read_bytes()==(header+':SYNC_OK\n').encode(),'actual sync gate not accepted');text=ev.read_text(encoding='ascii');points=re.findall(r'^MILESTONE label=(\w+).+$',text,re.M);proof={'status':'Actual native milestones read; inspect screenshots separately, do not claim full campaign','source_and_copy_unchanged':True,'proof_sha256':hf(ev),'actual_milestones':points,'native_map_matches':re.findall(r'^ROUTE_NATIVE_MAP_MATCH .+$',text,re.M),'observer_errors':re.findall(r'^(?:PARTIAL|OBSERVER_ERROR|CAPTURE_PARTIAL|ROUTE_VERIFY_FAIL).+$',text,re.M),'controller_terminal':re.findall(r'^(?:CONTROL_PASS|CONTROL_PARTIAL).+$',text,re.M),'doctor_reviewed_press':re.findall(r'^DOCTOR_NUMBER_PRESS .+$',text,re.M),'capture_requests':re.findall(r'^CAPTURE .+$',text,re.M),'screenshots':[{'file':p.relative_to(dev).as_posix(),'sha256':hf(p),'bytes':p.stat().st_size} for p in (app/'screenshots').iterdir() if p.is_file() and p.suffix.lower() in ('.png','.jpg','.tga')],'visual_inspection_required':True};print(json.dumps(proof,indent=2,ensure_ascii=True))
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--game-root',type=Path,required=True);p.add_argument('--source-copy',type=Path,required=True);p.add_argument('--stage-report',type=Path,required=True);p.add_argument('--bin',required=True);p.add_argument('--tag',required=True);p.add_argument('--engine-log',type=Path);p.add_argument('--seed-settings',action='store_true');p.add_argument('--drive-doctor-route',action='store_true');g=p.add_mutually_exclusive_group(required=True);g.add_argument('--dry-run',action='store_true');g.add_argument('--prepare',action='store_true');g.add_argument('--release',action='store_true');g.add_argument('--check',action='store_true');a=p.parse_args();dev=a.game_root.resolve(strict=True);require(dev.name.casefold().endswith(' dev') and re.fullmatch(r'[a-z0-9_]{1,16}',a.tag),'unsafe DEV/tag');copy=a.source_copy.resolve(strict=True);require(not copy.is_relative_to(dev) and copy.is_file() and hf(copy)==SAVE,'preserved exact IX source required')
+ if a.release:require(a.engine_log is not None,'actual log required');release(dev,a.tag,copy,a.engine_log);return
+ if a.check:check(dev,a.tag,copy);return
+ app,scripts,configs,cfg=paths(dev,a.tag);require(all(not p.exists() for p in (app,scripts,configs,cfg)),'existing targets; choose new tag')
+ src=source_save(dev);b=src.read_bytes();require(len(b)==2123606 and sha(b)==SAVE and copy.read_bytes()==b,'exact actual IX save required')
+ src_s=(dev/'gamedata/scripts').resolve(strict=True);src_c=(dev/'gamedata/configs').resolve(strict=True);require(src_s.is_relative_to(dev) and src_c.is_relative_to(dev),'unsafe sources');actor=(src_s/REL).read_bytes();require(sha(actor)==ACTOR,'clean binder required');raw_schema=(src_s/'m_netpk.script').read_bytes();schema,mode=mode_safe_candidate(raw_schema,False);require(sha(schema)==MODE_SAFE,'exact deployed v136 mode-safe required')
+ params=pause_off((src_c/PARAMS).read_bytes());raw_cfg=(dev/'fsgame.ltx').read_bytes();conf=config_alias(config_bytes(raw_cfg,app.name,scripts.name),configs.name);stage_sha,native,dll=verify_bin(dev,a.stage_report,a.bin);route,route_m=route_literal(dev);token=sha((str(dev)+'|'+a.tag+'|'+SAVE+'|'+MODE_SAFE+'|'+ACTOR+'|'+sha(route)+'|'+str(a.drive_doctor_route)).encode())[:24];binder,body=edit(actor,(H/MOD).read_bytes(),a.tag,app.name,scripts.name,configs.name,token,route,a.drive_doctor_route)
+ for candidate in (binder,body,schema):compile_only(candidate,dll)
+ m={'game_root':str(dev),'tag':a.tag,'token':token,'prepared_ns':time.time_ns(),'source_save_sha':SAVE,'source_save':src.relative_to(dev).as_posix(),'binder_source_sha':ACTOR,'actor_clone_sha':sha(binder),'probe_sha':sha(body),'live_schema_sha':sha(raw_schema),'schema_sha':sha(schema),'schema_mode':mode,'native_stage_sha':stage_sha,'native_bin_name':a.bin,'native_bin':native,'config_sha':sha(conf),'source_cfg_sha':sha(raw_cfg),'pause_before_sha':PAUSE_BEFORE,'pause_after_sha':sha(params),'routes':route_m,'passive_only':not a.drive_doctor_route,'drive_doctor_route':a.drive_doctor_route,'controller_sha':hf(H/'doctor_nav_controller.lua') if a.drive_doctor_route else None};print(json.dumps(m,indent=2,ensure_ascii=True))
+ if a.dry_run:print('DRY_RUN PASS exact seed, mode-safe schema, routes, config and syntax; NO GAME WRITES');return
+ no_engine();require_plain_tree(src_s);require_plain_tree(src_c);hs=tree_hash(src_s);hc=tree_hash(src_c);app.mkdir();[(app/k).mkdir() for k in ('savedgames','logs','screenshots','settings')]
+ if a.seed_settings:
+  base=(dev/'_appdata_ixray_').resolve(strict=True);require(base.is_relative_to(dev),'unsafe settings source')
+  for k in ('user.ltx','ixr_options.ixr','ixr_options.ltx'):
+   f=base/k
+   if f.is_file():require(f.resolve().is_relative_to(base),'settings escape');shutil.copy2(f,app/k)
+  if (base/'settings').is_dir():
+   for f in (base/'settings').glob('*.ltx'):require(f.resolve().is_relative_to(base/'settings'),'settings escape');shutil.copy2(f,app/'settings'/f.name)
+ put_new(app/'savedgames'/(SAVE_ASCII+'.scop'),b);require(not (src_s/MOD).exists(),'live probe collision');shutil.copytree(src_s,scripts);shutil.copytree(src_c,configs);(scripts/REL).write_bytes(binder);put_new(scripts/MOD,body);(configs/PARAMS).write_bytes(params);put_new(cfg,conf)
+ require(tree_hash(scripts,(REL,MOD))==tree_hash(src_s,(REL,)) and tree_hash(configs,(PARAMS,))==tree_hash(src_c,(PARAMS,)) and tree_hash(src_s)==hs and tree_hash(src_c)==hc and hf(src)==hf(copy)==SAVE and hf(dev/'fsgame.ltx')==sha(raw_cfg),'unrelated clone/live source changed');m['source_scripts_tree_sha']=hs;m['source_configs_tree_sha']=hc;put_new(app/'early_manifest.json',json.dumps(m,indent=2,ensure_ascii=True).encode('ascii'));print('PREPARE PASS; no game launch, passive route observer only')
+if __name__=='__main__':main()

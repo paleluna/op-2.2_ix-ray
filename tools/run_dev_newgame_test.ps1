@@ -1,5 +1,5 @@
 [CmdletBinding(SupportsShouldProcess=$true)]
-param([Parameter(Mandatory=$true)][string]$GameRoot,[ValidatePattern('^bin_ixray(?:_[a-zA-Z0-9_]+)?$')][string]$Bin='bin_ixray_local',[ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Tag='local-build-new-game',[ValidateRange(30,300)][int]$TimeoutSeconds=150,[switch]$Execute,[switch]$StopOnFatal,[ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$LoadSave,[ValidatePattern('^fsgame_[a-zA-Z0-9_]+\.ltx$')][string]$FsLtx,[ValidatePattern('^_appdata_ixray_[a-zA-Z0-9_]+$')][string]$AppDataName)
+param([Parameter(Mandatory=$true)][string]$GameRoot,[ValidatePattern('^bin_ixray(?:_[a-zA-Z0-9_]+)?$')][string]$Bin='bin_ixray_local',[ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Tag='local-build-new-game',[ValidateRange(30,1200)][int]$TimeoutSeconds=150,[switch]$Execute,[switch]$StopOnFatal,[ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$LoadSave,[ValidatePattern('^fsgame_[a-zA-Z0-9_]+\.ltx$')][string]$FsLtx,[ValidatePattern('^_appdata_ixray_[a-zA-Z0-9_]+$')][string]$AppDataName)
 $ErrorActionPreference='Stop'
 $Repo=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $Dev=(Resolve-Path -LiteralPath $GameRoot).Path
@@ -7,6 +7,7 @@ if(!(Split-Path -Leaf $Dev).EndsWith(' dev',[StringComparison]::OrdinalIgnoreCas
 $Exe=Join-Path $Dev "$Bin\xrEngine.exe"
 if(!(Test-Path -LiteralPath $Exe)){throw 'Engine executable missing.'}
 if(($FsLtx -and !$AppDataName) -or (!$FsLtx -and $AppDataName)){throw 'Specify both isolated fsgame and appdata name.'}
+if($TimeoutSeconds -gt 600 -and (!$FsLtx -or !$AppDataName -or !$LoadSave)){throw 'Extended timeout requires a bounded isolated saved-game route.'}
 $AppData=if($AppDataName){$AppDataName}else{'_appdata_ixray_'}
 if($FsLtx){
     $Config=Join-Path $Dev $FsLtx

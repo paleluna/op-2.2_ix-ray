@@ -1,0 +1,549 @@
+{
+  "status": "PASS corrected native authored Cordon descriptor ownership on both actual runs; see independent shader A/B gate",
+  "target_game_seconds": 27600,
+  "previous_failure_report": "docs/RUNTIME_TEST_85_R2_VISUAL_AB_PARTIAL.json",
+  "method": "Actual Wave12 binary and exact firstquest_native .scop save, independently seeded settings, isolated pause off, fixed native camera input, same authored weather selection through candidate reset, flashlight physically present but off. Isolated candidate shader clone only; no live writes. Separate fresh shader caches. Native screenshot before/after game readback.",
+  "weather_root_cause": "Name had cloudy_dark_rain but actual NPP_ugrnd descriptor pointer owner 06:30 and 12:00. Corrected reset now actual cloudy_dark_rain owners 07:00 and 08:00, verified native API pointer membership.",
+  "cells": {
+    "wxr01": {
+      "shader": "baseline",
+      "verifier": {
+        "status": "PASS actual native weather reset, fixed camera and torch off with real PNG; visibility still inspect",
+        "tag": "wxr01",
+        "shader": "baseline",
+        "save_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+        "source_weather_sha": "27c0c0496090615e1a9028a94106d7f739c29f1a257fd51b92707f7daef07f44",
+        "isolated_weather_sha": "c71a501f8cb343b2c36f4f7b4fc2b00dde72b1998d64a5ce752f3dd8f481455e",
+        "actual_probe": [
+          "OP22_R2_VISUAL_AB=015a5337b97f483667808e93:a",
+          "WAIT_ACTUAL_SECOND_SYNC_GATE target=27600",
+          "SYNC_GATE_ACCEPTED matching_session_token",
+          "PAUSE_OPTION actual=off exact_config_alias=true",
+          "VIEW_INPUT native_camera_set yaw=0 pitch=0 roll=0",
+          "FLASHLIGHT present=true enabled=false",
+          "SETTINGS renderer=renderer_r2|vid_mode=1920x1200|rs_fullscreen=nil|rs_v_sync=off|rs_c_brightness=1.|rs_c_contrast=1.|rs_c_gamma=1.|r2_sun=on|r2_sun_lumscale=1.1|r2_sun_lumscale_amb=0.6|r2_sun_lumscale_hemi=0.95|r2_sun_lumscale_sky=1.2|r2_tonemap=on|r2_tonemap_adaptation=3.|r2_tonemap_amount=0.7|r2_tonemap_lowlum=0.01|r2_tonemap_middlegray=0.8|r2_ssao_mode=ui_mm_ssao|r2_sun_quality=st_opt_medium|r2_new_autoexposure=false|r2_new_bloom_tonemap=false|r2_cloud_shadows=on|r2_use_bump=on|r2_detail_bump=on",
+          "CAPTURE_BEFORE epoch=1798045367 frame=1576 weather_seconds=27600.03711 weather=cloudy_dark_rain past=07:00:00 next=08:00:00 past_cycle=cloudy_dark_rain next_cycle=cloudy_dark_rain past_sec=25200.00000 next_sec=28800.00000 actor=79.169868,-0.082436,462.611389 camera=79.169868,1.573564,462.611389 direction=-0.000000,0.000000,1.000000 top=0.000000,1.000000,0.000000 fov=67.50000 size=1920x1200",
+          "CAPTURE_AFTER epoch=1798045367 frame=1577 weather_seconds=27600.15039 weather=cloudy_dark_rain past=07:00:00 next=08:00:00 past_cycle=cloudy_dark_rain next_cycle=cloudy_dark_rain past_sec=25200.00000 next_sec=28800.00000 actor=79.169868,-0.082436,462.611389 camera=79.169868,1.573564,462.611389 direction=-0.000000,0.000000,1.000000 top=0.000000,1.000000,0.000000 fov=67.50000 size=1920x1200",
+          "PASS VISUAL_AB native_screenshot_requested_next_frame_observed_verify_actual_file"
+        ],
+        "screenshot": "_appdata_ixray_wxr01/screenshots/ss_paleluna_12-23-26_20-02-47_(\u041a\u043e\u0440\u0434\u043e\u043d)_1.png",
+        "screenshot_sha256": "514a9a1842f524e5ec70aac2c080c21704d47309c2a9aaa925c52c1113cd6a0b",
+        "runner_sha256": "e3d0677ccc5e8fd5491bb9d62c8aafa836cbb7d793ee7e42989d4baffe63e56f",
+        "log_sha256": "889ed0736ba9ec4099514ff1b3909ca2ecf2e37f763cc8572e956d200db9e874",
+        "actual_active_deferred_cache_sha256": "d4c7cfa12a172134d7d49d775bac333bb589a73bb08edac6480549faa8fb2722",
+        "contains_legacy_uniform": false
+      },
+      "manifest": {
+        "tag": "wxr01",
+        "shader": "baseline",
+        "target": 27600,
+        "token": "015a5337b97f483667808e93",
+        "save_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+        "bin": {
+          "bin": "bin_ixray_wave12",
+          "report_sha256": "cdd83b5f78704a5f765740e1689ff7ba9e5bf3edacafaa1ce0e486541550888f",
+          "files": {
+            "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+            "xrEngine.pdb": "7416150a2f964b00cad6fe01e11b1c1b3655b86e48676cab41578648c385c762",
+            "xrEngineCore.dll": "d127428f40b59d15c84f75d34bd65c0a97a8222c9ef7104fec05ffbfa6c9898d",
+            "xrEngineCore.pdb": "a84c4efa0321b879674b2c0da7f736bda00e640a42c24c00e6bca2dfd83b2885",
+            "xrGame.dll": "28c70728a34d265053ac7fc8fb20dc298ffde8022423c69c02ed18667c495a56",
+            "xrGame.pdb": "570db5d0db1ab14a372f39acfccee10ad88656cb024c5a757463e51337776084",
+            "xrRender_R2.dll": "ea546841cd73341fc72a3fdef5bfa769d09100089343724d36bd5aaa25e0e520",
+            "xrRender_R2.pdb": "38fd19b4c400eaf5a69c2406733adea56e73cdd02cd2217d6c7856822717c470",
+            "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c"
+          },
+          "codeview": {
+            "xrEngine.exe": {
+              "pdb": "xrEngine.pdb",
+              "guid": "d07a1d8f-36b5-43ec-8f68-bb97daa96ec3",
+              "age": 3
+            },
+            "xrEngineCore.dll": {
+              "pdb": "xrEngineCore.pdb",
+              "guid": "22015da6-c523-4758-b8bc-b6a1093be760",
+              "age": 5
+            },
+            "xrGame.dll": {
+              "pdb": "xrGame.pdb",
+              "guid": "11d5f4b6-f898-4165-8273-f3cb71b0d1fc",
+              "age": 1
+            },
+            "xrRender_R2.dll": {
+              "pdb": "xrRender_R2.pdb",
+              "guid": "e75c411b-34fe-4086-b51e-6b2382aef11d",
+              "age": 6
+            }
+          }
+        },
+        "pause_before_sha": "5eb4276bab0d05bd508cb7851f6cb917e66a0b0a260e1993e8afb730774dc7fe",
+        "pause_after_sha": "7d11e48b3538696582ebf122a0d332b726818849d30da803fc36aafc5755b12e",
+        "weather_before_sha": "27c0c0496090615e1a9028a94106d7f739c29f1a257fd51b92707f7daef07f44",
+        "weather_after_sha": "c71a501f8cb343b2c36f4f7b4fc2b00dde72b1998d64a5ce752f3dd8f481455e",
+        "binder_sha": "c60fe2139568bedfec63fdbd2410a785637711b624091b140081a574068d0114",
+        "probe_sha": "d46d3fcbeb1917336550c8c92992b982a7ac3cc246218604f265d160ddc2703a",
+        "cfg_sha": "77336cc5b15dbe64e87fc8c6784d9a38caa774c6c6ed655ec2fb0456141229cf",
+        "config_tree": "222272a51301c8b799880dc3e46bd09ec2f60d5710ef183a1b96454f59d71376",
+        "shader_tree": "dda7ef32aaf9eb7f170922fdf46648fa23f7671ea2a006bd43e870eb490d1c6d",
+        "seed_settings": {
+          "user.ltx": "39f0a38038d4b142f1b2350e6c8e886e111faf958463ff61eb3f096c55a68e47",
+          "ixr_options.ixr": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "prepared_ns": 1798045283912905300,
+        "scripts_tree": "f42a983b021a25003d5bfa893427c2dc0f53f85e5912777a7096bc6a6e8442ca"
+      },
+      "files": {
+        "manifest": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr01/manifest.json",
+          "sha256": "c5290ec7bf8d80202c0bf2dd7290a6b45dd7d09ae2ce0f6697a0de84c139ab8b",
+          "bytes": 2846
+        },
+        "probe": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr01/probe.txt",
+          "sha256": "48822f1cf831609c5553b170ecdf0634ab4b36b1ac4e3699962814fc382b8e28",
+          "bytes": 1646
+        },
+        "runner": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr01/runner.json",
+          "sha256": "e3d0677ccc5e8fd5491bb9d62c8aafa836cbb7d793ee7e42989d4baffe63e56f",
+          "bytes": 717
+        },
+        "log": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr01/engine.log",
+          "sha256": "889ed0736ba9ec4099514ff1b3909ca2ecf2e37f763cc8572e956d200db9e874",
+          "bytes": 32468
+        },
+        "sync_gate": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr01/sync_gate.json",
+          "sha256": "e13d76b5ed14b3850cc69b154f30c3c5b02861134ce728a1a6f0d0bcb39d27c8",
+          "bytes": 251
+        },
+        "screenshot": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr01/native.png",
+          "sha256": "514a9a1842f524e5ec70aac2c080c21704d47309c2a9aaa925c52c1113cd6a0b",
+          "bytes": 3294292
+        },
+        "native_deferred_cache": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr01/active_combine_1.dx9.cso",
+          "sha256": "d4c7cfa12a172134d7d49d775bac333bb589a73bb08edac6480549faa8fb2722",
+          "bytes": 14076
+        }
+      },
+      "settings": "SETTINGS renderer=renderer_r2|vid_mode=1920x1200|rs_fullscreen=nil|rs_v_sync=off|rs_c_brightness=1.|rs_c_contrast=1.|rs_c_gamma=1.|r2_sun=on|r2_sun_lumscale=1.1|r2_sun_lumscale_amb=0.6|r2_sun_lumscale_hemi=0.95|r2_sun_lumscale_sky=1.2|r2_tonemap=on|r2_tonemap_adaptation=3.|r2_tonemap_amount=0.7|r2_tonemap_lowlum=0.01|r2_tonemap_middlegray=0.8|r2_ssao_mode=ui_mm_ssao|r2_sun_quality=st_opt_medium|r2_new_autoexposure=false|r2_new_bloom_tonemap=false|r2_cloud_shadows=on|r2_use_bump=on|r2_detail_bump=on",
+      "before": {
+        "epoch": "1798045367",
+        "frame": "1576",
+        "weather_seconds": "27600.03711",
+        "weather": "cloudy_dark_rain",
+        "past": "07:00:00",
+        "next": "08:00:00",
+        "past_cycle": "cloudy_dark_rain",
+        "next_cycle": "cloudy_dark_rain",
+        "past_sec": "25200.00000",
+        "next_sec": "28800.00000",
+        "actor": "79.169868,-0.082436,462.611389",
+        "camera": "79.169868,1.573564,462.611389",
+        "direction": "-0.000000,0.000000,1.000000",
+        "top": "0.000000,1.000000,0.000000",
+        "fov": "67.50000",
+        "size": "1920x1200"
+      },
+      "after": {
+        "epoch": "1798045367",
+        "frame": "1577",
+        "weather_seconds": "27600.15039",
+        "weather": "cloudy_dark_rain",
+        "past": "07:00:00",
+        "next": "08:00:00",
+        "past_cycle": "cloudy_dark_rain",
+        "next_cycle": "cloudy_dark_rain",
+        "past_sec": "25200.00000",
+        "next_sec": "28800.00000",
+        "actor": "79.169868,-0.082436,462.611389",
+        "camera": "79.169868,1.573564,462.611389",
+        "direction": "-0.000000,0.000000,1.000000",
+        "top": "0.000000,1.000000,0.000000",
+        "fov": "67.50000",
+        "size": "1920x1200"
+      },
+      "roi": {
+        "full": {
+          "box": [
+            0,
+            0,
+            1920,
+            1200
+          ],
+          "mean": 40.67,
+          "median": 24,
+          "p90": 129,
+          "black": 0.00046,
+          "below5": 0.02273,
+          "above245": 1e-05
+        },
+        "world_lower_no_hud": {
+          "box": [
+            300,
+            700,
+            1600,
+            1000
+          ],
+          "mean": 21.696,
+          "median": 22,
+          "p90": 30,
+          "black": 0.00012,
+          "below5": 0.02284,
+          "above245": 0.0
+        },
+        "sky_window": {
+          "box": [
+            550,
+            40,
+            890,
+            380
+          ],
+          "mean": 159.692,
+          "median": 173,
+          "p90": 191,
+          "black": 0.0,
+          "below5": 4e-05,
+          "above245": 0.0001
+        },
+        "mid_world": {
+          "box": [
+            560,
+            540,
+            1350,
+            700
+          ],
+          "mean": 27.405,
+          "median": 25,
+          "p90": 48,
+          "black": 0.00083,
+          "below5": 0.02767,
+          "above245": 0.0
+        },
+        "road_only": {
+          "box": [
+            260,
+            800,
+            860,
+            1000
+          ],
+          "mean": 24.934,
+          "median": 26,
+          "p90": 32,
+          "black": 0.0,
+          "below5": 0.00016,
+          "above245": 0.0
+        },
+        "left_landscape": {
+          "box": [
+            280,
+            360,
+            600,
+            700
+          ],
+          "mean": 28.498,
+          "median": 22,
+          "p90": 54,
+          "black": 0.0,
+          "below5": 0.02575,
+          "above245": 0.0
+        }
+      }
+    },
+    "wxr02": {
+      "shader": "candidate",
+      "verifier": {
+        "status": "PASS actual native weather reset, fixed camera and torch off with real PNG; visibility still inspect",
+        "tag": "wxr02",
+        "shader": "candidate",
+        "save_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+        "source_weather_sha": "27c0c0496090615e1a9028a94106d7f739c29f1a257fd51b92707f7daef07f44",
+        "isolated_weather_sha": "c71a501f8cb343b2c36f4f7b4fc2b00dde72b1998d64a5ce752f3dd8f481455e",
+        "actual_probe": [
+          "OP22_R2_VISUAL_AB=40e1b23d3238e3f3065b8504:a",
+          "WAIT_ACTUAL_SECOND_SYNC_GATE target=27600",
+          "SYNC_GATE_ACCEPTED matching_session_token",
+          "PAUSE_OPTION actual=off exact_config_alias=true",
+          "VIEW_INPUT native_camera_set yaw=0 pitch=0 roll=0",
+          "FLASHLIGHT present=true enabled=false",
+          "SETTINGS renderer=renderer_r2|vid_mode=1920x1200|rs_fullscreen=nil|rs_v_sync=off|rs_c_brightness=1.|rs_c_contrast=1.|rs_c_gamma=1.|r2_sun=on|r2_sun_lumscale=1.1|r2_sun_lumscale_amb=0.6|r2_sun_lumscale_hemi=0.95|r2_sun_lumscale_sky=1.2|r2_tonemap=on|r2_tonemap_adaptation=3.|r2_tonemap_amount=0.7|r2_tonemap_lowlum=0.01|r2_tonemap_middlegray=0.8|r2_ssao_mode=ui_mm_ssao|r2_sun_quality=st_opt_medium|r2_new_autoexposure=false|r2_new_bloom_tonemap=false|r2_cloud_shadows=on|r2_use_bump=on|r2_detail_bump=on",
+          "CAPTURE_BEFORE epoch=1798045515 frame=1625 weather_seconds=27600.07227 weather=cloudy_dark_rain past=07:00:00 next=08:00:00 past_cycle=cloudy_dark_rain next_cycle=cloudy_dark_rain past_sec=25200.00000 next_sec=28800.00000 actor=79.170479,-0.082175,462.595123 camera=79.170479,1.573825,462.595123 direction=-0.000000,0.000000,1.000000 top=0.000000,1.000000,0.000000 fov=67.50000 size=1920x1200",
+          "CAPTURE_AFTER epoch=1798045515 frame=1626 weather_seconds=27600.19727 weather=cloudy_dark_rain past=07:00:00 next=08:00:00 past_cycle=cloudy_dark_rain next_cycle=cloudy_dark_rain past_sec=25200.00000 next_sec=28800.00000 actor=79.170479,-0.082175,462.595154 camera=79.170479,1.573825,462.595154 direction=-0.000000,0.000000,1.000000 top=0.000000,1.000000,0.000000 fov=67.50000 size=1920x1200",
+          "PASS VISUAL_AB native_screenshot_requested_next_frame_observed_verify_actual_file"
+        ],
+        "screenshot": "_appdata_ixray_wxr02/screenshots/ss_paleluna_12-23-26_20-05-15_(\u041a\u043e\u0440\u0434\u043e\u043d)_1.png",
+        "screenshot_sha256": "aca3ad032cc93529b7a18a8e900960d2d67b9baaa3f4c26403e2074f8f026fbc",
+        "runner_sha256": "808a3e3a5e21b73d6e3b3760d889c806273ae11656ab19227097e1f4577cec43",
+        "log_sha256": "b12d2c5089f8c80aee5625bab0f3058c5db9072c09afe6458dd50267b5eb6ba5",
+        "actual_active_deferred_cache_sha256": "e4cba2f5d184abb09d24d39c6ed7b320c05f9d2c3a7d01015cb43cbac31518ac",
+        "contains_legacy_uniform": true
+      },
+      "manifest": {
+        "tag": "wxr02",
+        "shader": "candidate",
+        "target": 27600,
+        "token": "40e1b23d3238e3f3065b8504",
+        "save_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+        "bin": {
+          "bin": "bin_ixray_wave12",
+          "report_sha256": "cdd83b5f78704a5f765740e1689ff7ba9e5bf3edacafaa1ce0e486541550888f",
+          "files": {
+            "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+            "xrEngine.pdb": "7416150a2f964b00cad6fe01e11b1c1b3655b86e48676cab41578648c385c762",
+            "xrEngineCore.dll": "d127428f40b59d15c84f75d34bd65c0a97a8222c9ef7104fec05ffbfa6c9898d",
+            "xrEngineCore.pdb": "a84c4efa0321b879674b2c0da7f736bda00e640a42c24c00e6bca2dfd83b2885",
+            "xrGame.dll": "28c70728a34d265053ac7fc8fb20dc298ffde8022423c69c02ed18667c495a56",
+            "xrGame.pdb": "570db5d0db1ab14a372f39acfccee10ad88656cb024c5a757463e51337776084",
+            "xrRender_R2.dll": "ea546841cd73341fc72a3fdef5bfa769d09100089343724d36bd5aaa25e0e520",
+            "xrRender_R2.pdb": "38fd19b4c400eaf5a69c2406733adea56e73cdd02cd2217d6c7856822717c470",
+            "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c"
+          },
+          "codeview": {
+            "xrEngine.exe": {
+              "pdb": "xrEngine.pdb",
+              "guid": "d07a1d8f-36b5-43ec-8f68-bb97daa96ec3",
+              "age": 3
+            },
+            "xrEngineCore.dll": {
+              "pdb": "xrEngineCore.pdb",
+              "guid": "22015da6-c523-4758-b8bc-b6a1093be760",
+              "age": 5
+            },
+            "xrGame.dll": {
+              "pdb": "xrGame.pdb",
+              "guid": "11d5f4b6-f898-4165-8273-f3cb71b0d1fc",
+              "age": 1
+            },
+            "xrRender_R2.dll": {
+              "pdb": "xrRender_R2.pdb",
+              "guid": "e75c411b-34fe-4086-b51e-6b2382aef11d",
+              "age": 6
+            }
+          }
+        },
+        "pause_before_sha": "5eb4276bab0d05bd508cb7851f6cb917e66a0b0a260e1993e8afb730774dc7fe",
+        "pause_after_sha": "7d11e48b3538696582ebf122a0d332b726818849d30da803fc36aafc5755b12e",
+        "weather_before_sha": "27c0c0496090615e1a9028a94106d7f739c29f1a257fd51b92707f7daef07f44",
+        "weather_after_sha": "c71a501f8cb343b2c36f4f7b4fc2b00dde72b1998d64a5ce752f3dd8f481455e",
+        "binder_sha": "c60fe2139568bedfec63fdbd2410a785637711b624091b140081a574068d0114",
+        "probe_sha": "039768eb43c249f1b81373a70d313366a72813339cd271668f215f8725a2deed",
+        "cfg_sha": "c0a41842724ee0a9e3b3e7ba3bd86481b6363631ce0d0d701579c4b9a6f6bb63",
+        "config_tree": "222272a51301c8b799880dc3e46bd09ec2f60d5710ef183a1b96454f59d71376",
+        "shader_tree": "e8cc58651a16fa91b1c5eb80b36fed8539fa4f6388bfa56ebe571809fe7d6c47",
+        "seed_settings": {
+          "user.ltx": "39f0a38038d4b142f1b2350e6c8e886e111faf958463ff61eb3f096c55a68e47",
+          "ixr_options.ixr": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "prepared_ns": 1798045435003839200,
+        "scripts_tree": "d011660bae5a302543229b55b90e731a3ca2a1918320fd01cf35046d743599cd"
+      },
+      "files": {
+        "manifest": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr02/manifest.json",
+          "sha256": "671a66ec3f30aef72e74b4333961356e51ed37cd559e3b0916054d251a7f3618",
+          "bytes": 2847
+        },
+        "probe": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr02/probe.txt",
+          "sha256": "6f26d005837532374ba5864b704e12e857821eca4b44db2581d681ecc33cb56f",
+          "bytes": 1646
+        },
+        "runner": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr02/runner.json",
+          "sha256": "808a3e3a5e21b73d6e3b3760d889c806273ae11656ab19227097e1f4577cec43",
+          "bytes": 717
+        },
+        "log": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr02/engine.log",
+          "sha256": "b12d2c5089f8c80aee5625bab0f3058c5db9072c09afe6458dd50267b5eb6ba5",
+          "bytes": 32468
+        },
+        "sync_gate": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr02/sync_gate.json",
+          "sha256": "261b2839e2a52e1a7ae15463c190f681a0659db65529e027df3a62be7cf75033",
+          "bytes": 251
+        },
+        "screenshot": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr02/native.png",
+          "sha256": "aca3ad032cc93529b7a18a8e900960d2d67b9baaa3f4c26403e2074f8f026fbc",
+          "bytes": 4610539
+        },
+        "native_deferred_cache": {
+          "path": ".local/agent-staging/weather-reset-wxr/wxr02/active_combine_1.dx9.cso",
+          "sha256": "e4cba2f5d184abb09d24d39c6ed7b320c05f9d2c3a7d01015cb43cbac31518ac",
+          "bytes": 14204
+        }
+      },
+      "settings": "SETTINGS renderer=renderer_r2|vid_mode=1920x1200|rs_fullscreen=nil|rs_v_sync=off|rs_c_brightness=1.|rs_c_contrast=1.|rs_c_gamma=1.|r2_sun=on|r2_sun_lumscale=1.1|r2_sun_lumscale_amb=0.6|r2_sun_lumscale_hemi=0.95|r2_sun_lumscale_sky=1.2|r2_tonemap=on|r2_tonemap_adaptation=3.|r2_tonemap_amount=0.7|r2_tonemap_lowlum=0.01|r2_tonemap_middlegray=0.8|r2_ssao_mode=ui_mm_ssao|r2_sun_quality=st_opt_medium|r2_new_autoexposure=false|r2_new_bloom_tonemap=false|r2_cloud_shadows=on|r2_use_bump=on|r2_detail_bump=on",
+      "before": {
+        "epoch": "1798045515",
+        "frame": "1625",
+        "weather_seconds": "27600.07227",
+        "weather": "cloudy_dark_rain",
+        "past": "07:00:00",
+        "next": "08:00:00",
+        "past_cycle": "cloudy_dark_rain",
+        "next_cycle": "cloudy_dark_rain",
+        "past_sec": "25200.00000",
+        "next_sec": "28800.00000",
+        "actor": "79.170479,-0.082175,462.595123",
+        "camera": "79.170479,1.573825,462.595123",
+        "direction": "-0.000000,0.000000,1.000000",
+        "top": "0.000000,1.000000,0.000000",
+        "fov": "67.50000",
+        "size": "1920x1200"
+      },
+      "after": {
+        "epoch": "1798045515",
+        "frame": "1626",
+        "weather_seconds": "27600.19727",
+        "weather": "cloudy_dark_rain",
+        "past": "07:00:00",
+        "next": "08:00:00",
+        "past_cycle": "cloudy_dark_rain",
+        "next_cycle": "cloudy_dark_rain",
+        "past_sec": "25200.00000",
+        "next_sec": "28800.00000",
+        "actor": "79.170479,-0.082175,462.595154",
+        "camera": "79.170479,1.573825,462.595154",
+        "direction": "-0.000000,0.000000,1.000000",
+        "top": "0.000000,1.000000,0.000000",
+        "fov": "67.50000",
+        "size": "1920x1200"
+      },
+      "roi": {
+        "full": {
+          "box": [
+            0,
+            0,
+            1920,
+            1200
+          ],
+          "mean": 80.133,
+          "median": 81,
+          "p90": 121,
+          "black": 0.0003,
+          "below5": 0.0017,
+          "above245": 2e-05
+        },
+        "world_lower_no_hud": {
+          "box": [
+            300,
+            700,
+            1600,
+            1000
+          ],
+          "mean": 89.944,
+          "median": 93,
+          "p90": 119,
+          "black": 0.0,
+          "below5": 0.0023,
+          "above245": 1e-05
+        },
+        "sky_window": {
+          "box": [
+            550,
+            40,
+            890,
+            380
+          ],
+          "mean": 123.701,
+          "median": 130,
+          "p90": 144,
+          "black": 0.0,
+          "below5": 0.0,
+          "above245": 0.0
+        },
+        "mid_world": {
+          "box": [
+            560,
+            540,
+            1350,
+            700
+          ],
+          "mean": 71.494,
+          "median": 75,
+          "p90": 101,
+          "black": 0.0,
+          "below5": 0.00229,
+          "above245": 0.0
+        },
+        "road_only": {
+          "box": [
+            260,
+            800,
+            860,
+            1000
+          ],
+          "mean": 101.722,
+          "median": 105,
+          "p90": 126,
+          "black": 0.0,
+          "below5": 0.0,
+          "above245": 0.0
+        },
+        "left_landscape": {
+          "box": [
+            280,
+            360,
+            600,
+            700
+          ],
+          "mean": 68.531,
+          "median": 70,
+          "p90": 98,
+          "black": 0.0,
+          "below5": 0.00074,
+          "above245": 0.0
+        }
+      }
+    }
+  },
+  "comparison": {
+    "status": "PASS same-view corrected-weather shader A/B",
+    "checks": {
+      "save_sha256": true,
+      "bin": true,
+      "pause_before_sha": true,
+      "pause_after_sha": true,
+      "weather_before_sha": true,
+      "weather_after_sha": true,
+      "binder_sha": true,
+      "config_tree": true,
+      "seed_settings": true,
+      "shader_trees_different": true,
+      "actual_shader_uniform_differs": true,
+      "actual_settings_equal": true,
+      "actual_descriptors_equal": true,
+      "time_delta_le_2": true,
+      "fov_delta_le_0_02": true,
+      "actor_distance_le_0.1": true,
+      "camera_distance_le_0.1": true,
+      "direction_distance_le_0.005": true,
+      "top_distance_le_0.005": true
+    },
+    "time_delta": 0.03515999999945052,
+    "vec_delta": {
+      "actor": 0.016279563814769037,
+      "camera": 0.016279563814769037,
+      "direction": 0.0,
+      "top": 0.0
+    },
+    "mean_luma_delta": {
+      "full": 39.463,
+      "world_lower_no_hud": 68.248,
+      "sky_window": -35.991,
+      "mid_world": 44.089,
+      "road_only": 76.788,
+      "left_landscape": 40.033
+    }
+  },
+  "measurement": "PNG 8-bit encoded RGB round(.299R + .587G + .114B), no gamma modification; pixel histograms only, not physically measured luminance. Dynamic particles/foliage/weapon idle may naturally vary per frame.",
+  "visual_inspection": "Both native images independently inspected. Baseline corrected weather makes the road and terrain readable but retains very dark material shading and nearly black foliage. Candidate same view restores natural terrain, shrub, rock and tree texture detail, strong visibility without flashlight, and retains dark overcast sky without obvious blown-out regions. The only controlled candidate difference is exact two-file R2 shader patch; foliage, rain and particle animation can differ naturally.",
+  "decision": "Recommend applying separately validated exact weather reset first. Candidate exact legacy R2 shader is preferred if configured R2 legacy gate and original native env_color formula fidelity accepted; no global exposure/gamma changes. This pair proves same-view Cordon visual improvement and native active shader, not original cross-engine pixel parity or every weather/renderer/level. Original native comparison remains useful.",
+  "no_live_shader_or_weather_change": true,
+  "exact_original_game_untouched": true
+}

@@ -1,0 +1,81 @@
+--- a/src/xrGame/Actor_Flags.h
++++ b/src/xrGame/Actor_Flags.h
+@@ -19,4 +19,6 @@
+ };
+ 
+ extern Flags32 psActorFlags;
++// Explicit OP opt-in: original HUD visibility did not toggle actor conditions.
++bool Op22LegacyHudCondition();
+ extern ICF bool GodMode();	
+--- a/src/xrGame/Actor.cpp
++++ b/src/xrGame/Actor.cpp
+@@ -120,6 +120,16 @@
+ 
+ Flags32			psActorFlags={AF_DISABLE_CONDITION_TEST|AF_AUTO_PICKUP|AF_RUN_BACKWARD|AF_IMPORTANT_SAVE|AF_DISPLAY_VOICE_ICON| AF_HIT_SLOWMO };
+ 
++// Keep generic IX-Ray and multiplayer behavior unchanged. The OP config is
++// loaded with pSettings, so no change to global initialization or shared ABI.
++bool Op22LegacyHudCondition()
++{
++    return pSettings && g_pGamePersistent && IsGameTypeSingle() &&
++        pSettings->section_exist("op22_compatibility") &&
++        pSettings->line_exist("op22_compatibility", "legacy_hud_condition") &&
++        pSettings->r_bool("op22_compatibility", "legacy_hud_condition");
++}
++
+ ENGINE_API extern float		psHUD_FOV;
+ 
+ void CActor::OnFrame()
+--- a/src/xrGame/Actor_Network.cpp
++++ b/src/xrGame/Actor_Network.cpp
+@@ -738,6 +738,16 @@
+ 	{
+ 		setLocal(false);
+ 	};
++    // Actual successful local SP actor spawn: discard only the current
++    // engine's default HUD condition-freeze bit in OP original mode.
++    // Never touch AF_GOD_MODE, harm/invulnerability, or UI state.
++    if (g_actor == this && Local() && Op22LegacyHudCondition())
++    {
++        const bool disabled = psActorFlags.test(AF_DISABLE_CONDITION_TEST);
++        psActorFlags.set(AF_DISABLE_CONDITION_TEST, false);
++        Msg("~ [OP22 CONDITION] actor=%u legacy HUD independent condition-disable=%u->0 god=%u",
++            unsigned(ID()), unsigned(disabled), unsigned(psActorFlags.test(AF_GOD_MODE)));
++    }
+ 	return					true;
+ }
+ 
+--- a/src/xrGame/level_script.cpp
++++ b/src/xrGame/level_script.cpp
+@@ -611,7 +611,9 @@
+ 		CurrentGameUI()->ShowGameIndicators(false);
+ 		CurrentGameUI()->ShowCrosshair(false);
+ 	}
+-	psActorFlags.set(AF_DISABLE_CONDITION_TEST, true);
++    // OP original level.hide_indicators only changes UI/crosshair.
++    if (!Op22LegacyHudCondition())
++	    psActorFlags.set(AF_DISABLE_CONDITION_TEST, true);
+ }
+ 
+ void hide_indicators_safe()
+@@ -623,7 +625,9 @@
+ 
+ 		CurrentGameUI()->OnExternalHideIndicators();
+ 	}
+-	psActorFlags.set(AF_DISABLE_CONDITION_TEST, true);
++    // OP original level.hide_indicators only changes UI/crosshair.
++    if (!Op22LegacyHudCondition())
++	    psActorFlags.set(AF_DISABLE_CONDITION_TEST, true);
+ }
+ 
+ void show_indicators()
+@@ -633,7 +637,8 @@
+ 		CurrentGameUI()->ShowGameIndicators(true);
+ 		CurrentGameUI()->ShowCrosshair(true);
+ 	}
+-	psActorFlags.set(AF_DISABLE_CONDITION_TEST, false);
++    if (!Op22LegacyHudCondition())
++	    psActorFlags.set(AF_DISABLE_CONDITION_TEST, false);
+ }
+ 
+ void show_weapon(bool b)

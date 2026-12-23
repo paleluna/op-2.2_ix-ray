@@ -1,0 +1,1261 @@
+diff --git a/src/xrGame/Actor_Movement.cpp b/src/xrGame/Actor_Movement.cpp
+--- a/src/xrGame/Actor_Movement.cpp
++++ b/src/xrGame/Actor_Movement.cpp
+@@ -18,6 +18,7 @@
+ #include "player_hud.h"
+ #include "Artefact.h"
+ #include "CustomOutfit.h"
++#include "ExoOutfit.h"
+ #include "ActorBackpack.h"
+ #include "../xrEngine/xr_input.h"
+ #include "../xrScripts/script_callback_ex.h"
+@@ -163,6 +164,37 @@
+ 	}
+ };
+ 
++// Original OP g_cl_CheckControls FUN_18080a260 calls Exo drain before
++// checking powered movement permission. Ordinary outfit and ordinary actor
++// restrictions retain current behavior. No elapsed-time rescaling.
++static bool Op22ExoAllowJump(CActor& actor)
++{
++    auto* exo = dynamic_cast<CExoOutfit*>(actor.GetOutfit());
++    if (!exo)
++        return true;
++    exo->DrainBatteryJump();
++    if (exo->BatteryAllowsPoweredMovement() || GodMode())
++        return true;
++
++    if (auto* ui = CurrentGameUI())
++        ui->AddCustomStatic("cant_exo_jump", true, 3.0f);
++    return false;
++}
++
++static bool Op22ExoAllowSprint(CActor& actor, u32 movement_state)
++{
++    auto* exo = dynamic_cast<CExoOutfit*>(actor.GetOutfit());
++    if (!exo)
++        return true;
++    exo->DrainBatterySprint(movement_state);
++    if (exo->BatteryAllowsPoweredMovement() || GodMode())
++        return true;
++
++    if (auto* ui = CurrentGameUI())
++        ui->AddCustomStatic("cant_exo_sprint", true, 3.0f);
++    return false;
++}
++
+ void CActor::g_cl_CheckControls(u32 mstate_wf, Fvector &vControlAccel, float &Jump, float dt)
+ {
+ 	mstate_old				= mstate_real;
+@@ -187,6 +219,11 @@
+ 			mstate_wf &= ~mcAnyMove;
+ 			mstate_wf &= ~mcJump;
+ 		}
++	}
++	else if (mstate_wf & mcAnyMove)
++	{
++		if (auto* exo = dynamic_cast<CExoOutfit*>(GetOutfit()))
++			exo->DrainBatteryMoving(*this, mstate_real);
+ 	}
+ 	// update player accel
+ 	if (mstate_wf & mcFwd)
+@@ -231,7 +268,7 @@
+ 		// jump
+ 		m_fJumpTime				-=	dt;
+ 
+-		if ((mstate_wf & mcJump) && CanJump())
++		if ((mstate_wf & mcJump) && CanJump() && Op22ExoAllowJump(*this))
+ 		{
+ 			mstate_real			|=	mcJump;
+ 			m_bJumpKeyPressed	=	true;
+@@ -271,7 +308,7 @@
+ 			}
+ 		}
+ 
+-		if ((mstate_wf&mcSprint) && !CanSprint())
++		if ((mstate_wf&mcSprint) && (!CanSprint() || !Op22ExoAllowSprint(*this, mstate_real)))
+ 			mstate_wf				&= ~mcSprint;
+ 
+ 		mstate_real &= (~move);
+diff --git a/src/xrGame/alife_object_registry.cpp b/src/xrGame/alife_object_registry.cpp
+--- a/src/xrGame/alife_object_registry.cpp
++++ b/src/xrGame/alife_object_registry.cpp
+@@ -9,6 +9,7 @@
+ #include "StdAfx.h"
+ #include "alife_object_registry.h"
+ #include "ai_debug.h"
++#include "xrServer_Objects_ALife_Items.h"
+ 
+ CALifeObjectRegistry::CALifeObjectRegistry	(const char* section)
+ {
+@@ -123,8 +124,10 @@
+ 	tNetPacket.r_begin		(u_id);
+ 	R_ASSERT2				(M_UPDATE==u_id,"Invalid packet ID (!= M_UPDATE)");
+ 	tpALifeDynamicObject->UPDATE_Read(tNetPacket);
+-	// Subsequent live updates use the current packet format.
+-	if (tpALifeDynamicObject->cast_item_weapon())
++	// Only after legacy STATE and the separately bounded UPDATE have both
++    // been parsed, normalize actual item entities for current native Lua
++    // STATE_Write/Read and live updates (including Exo and old v135 saves).
++	if (dynamic_cast<CSE_ALifeItem*>(tpALifeDynamicObject))
+ 	{
+ 		tpALifeDynamicObject->UseCurrentSpawnFormat();
+ 	}
+diff --git a/src/xrGame/ExoOutfit.cpp b/src/xrGame/ExoOutfit.cpp
+--- a/src/xrGame/ExoOutfit.cpp
++++ b/src/xrGame/ExoOutfit.cpp
+@@ -4,4 +4,321 @@
+ ///////////////////////////////////////////////////////////////
+ 
+ #include "StdAfx.h"
+-#include "ExoOutfit.h"
+\ No newline at end of file
++#include "ExoOutfit.h"
++#include "Actor.h"
++#include "ActorCondition.h"
++#include "Level.h"
++#include "ai_space.h"
++#include "xrMessages.h"
++#include "../xrSound/ai_sounds.h"
++#include "alife_simulator.h"
++#include "alife_object_registry.h"
++#include "../xrServerEntities/xrServer_Objects_ALife_Items.h"
++#include "../xrServerEntities/object_factory.h"
++
++CExoOutfit::~CExoOutfit()
++{
++    HUD_SOUND_ITEM::DestroySound(m_snd_accum_attach);
++    HUD_SOUND_ITEM::DestroySound(m_snd_accum_detach);
++}
++
++void CExoOutfit::Load(const char* section)
++{
++    inherited::Load(section);
++    // Original FUN_180905710: rates default to zero, optional accepted list.
++    m_discharge_moving = READ_IF_EXISTS(pSettings, r_float, section, "discharge_moving", 0.f);
++    m_discharge_sprint = READ_IF_EXISTS(pSettings, r_float, section, "discharge_sprint", 0.f);
++    m_discharge_jump = READ_IF_EXISTS(pSettings, r_float, section, "discharge_jump", 0.f);
++
++    m_battery_sections.clear();
++    if (pSettings->line_exist(section, "batteries"))
++    {
++        _SequenceToList(m_battery_sections, pSettings->r_string(section, "batteries"));
++        R_ASSERT3(!m_battery_sections.empty(), "Batteries must be specified for", section);
++    }
++    // Original HUD_SOUND::LoadSound type 0x40400000 == SOUND_TYPE_ITEM_USING.
++    if (pSettings->line_exist(section, "snd_accum_attach"))
++    {
++        HUD_SOUND_ITEM::LoadSound(section, "snd_accum_attach", m_snd_accum_attach, SOUND_TYPE_ITEM_USING);
++        R_ASSERT3(!m_snd_accum_attach.sounds.empty(), "Missing battery attach sound for", section);
++    }
++    if (pSettings->line_exist(section, "snd_accum_detach"))
++    {
++        HUD_SOUND_ITEM::LoadSound(section, "snd_accum_detach", m_snd_accum_detach, SOUND_TYPE_ITEM_USING);
++        R_ASSERT3(!m_snd_accum_detach.sounds.empty(), "Missing battery detach sound for", section);
++    }
++}
++
++bool CExoOutfit::AcceptsBatterySection(const shared_str& section) const
++{
++    return std::find(m_battery_sections.begin(), m_battery_sections.end(), section)
++        != m_battery_sections.end();
++}
++
++bool CExoOutfit::net_Spawn(CSE_Abstract* server_object)
++{
++    if (!inherited::net_Spawn(server_object))
++        return false;
++
++    // Original FUN_180904b00 restores section/charge only when this outfit
++    // has configured battery support. Do not retain client state on reuse.
++    m_battery_section = shared_str();
++    m_battery_charge = 0.f;
++    if (HasBatterySections())
++    {
++        const auto* exo = dynamic_cast<const CSE_ALifeItemExoOutfit*>(server_object);
++        R_ASSERT2(exo, "Invalid CSE_ALifeItemExoOutfit for CExoOutfit::net_Spawn");
++        if (!exo)
++            return false;
++        m_battery_section = exo->m_battery_section;
++        m_battery_charge = exo->m_battery_charge;
++    }
++    return true;
++}
++
++void CExoOutfit::net_Export(NET_Packet& packet)
++{
++    inherited::net_Export(packet);
++    // Original FUN_180904ab0: inherited outfit and one q8 charge byte.
++    packet.w_float_q8(m_battery_charge, 0.f, 1.f);
++}
++
++void CExoOutfit::net_Import(NET_Packet& packet)
++{
++    inherited::net_Import(packet);
++    // Original FUN_180904a20: section is restored by Spawn, not UPDATE.
++    R_ASSERT2(packet.r_elapsed() >= sizeof(u8), "EXO client update missing battery charge");
++    packet.r_float_q8(m_battery_charge, 0.f, 1.f);
++}
++
++void CExoOutfit::SyncBatteryStateToServer() const
++{
++    // Original FUN_180904c90 -> FUN_18001fe20 (CALifeObjectRegistry::object).
++    // The persistent A-Life entity, not a transient online entity pointer,
++    // is the authority for section/charge transport into save or offline.
++    const auto* sim = ai().get_alife();
++    if (!sim)
++        return;
++
++    auto* entry = sim->objects().object(ID(), true);
++    if (!entry)
++        return;
++
++    auto* exo = dynamic_cast<CSE_ALifeItemExoOutfit*>(entry);
++    if (!exo)
++    {
++        Msg("! WARNING server_entry is not CSE_ALifeItemExoOutfit for [%s].", Name());
++        return;
++    }
++    exo->m_battery_section = m_battery_section;
++    exo->m_battery_charge = m_battery_charge;
++}
++
++void CExoOutfit::PlayBatterySound(HUD_SOUND_ITEM& sound) const
++{
++    if (auto* actor = Actor())
++    {
++        HUD_SOUND_ITEM::StopSound(sound);
++        HUD_SOUND_ITEM::PlaySound(sound, actor->Position(), actor, true);
++    }
++}
++
++namespace
++{
++// Script setter accepts any existing configuration section, as original.
++// Real ejection is more demanding: only validated, registered native item
++// classes can be materialized. An arbitrary section is not a world battery.
++bool ReadEjectableBatteryWeight(const shared_str& section, float& weight)
++{
++    const char* name = section.c_str();
++    if (!name || !*name || !pSettings->section_exist(name) ||
++        !pSettings->line_exist(name, "class") || !pSettings->line_exist(name, "inv_weight") ||
++        !pSettings->line_exist(name, "cost"))
++        return false;
++    const char* cls = pSettings->r_string(name, "class");
++    if (!cls || !*cls || xr_strlen(cls) > 8 ||
++        !object_factory().IsNativeInventoryClass(pSettings->r_clsid(name, "class")))
++        return false;
++    weight = pSettings->r_float(name, "inv_weight");
++    return std::isfinite(weight) && weight >= 0.f;
++}
++}
++
++bool CExoOutfit::DischargeBattery(bool eject_item)
++{
++    // Original FUN_180905e30: only true creates the physical battery.
++    // False is the script storage path; it returns state through Lua.
++    if (HasInstalledBattery() && eject_item)
++    {
++        auto* actor = Actor();
++        float weight = 0.f;
++        if (!actor || !g_pGameLevel || !ReadEjectableBatteryWeight(m_battery_section, weight) ||
++            !(m_battery_charge >= 0.f && m_battery_charge <= 1.f))
++        {
++            Msg("! ERROR EXO cannot eject non-materializable battery state");
++            return false; // no spawn, no sound, no mass or installed-state change
++        }
++
++        const u16 parent = H_Parent() ? H_Parent()->ID() : actor->ID();
++        if (parent == u16(-1))
++            return false;
++        CSE_Abstract* abstract = Level().spawn_item(m_battery_section.c_str(), actor->Position(),
++            actor->ai_location().level_vertex_id(), parent, true);
++        // The helper has created only a detached CSE; nothing is registered,
++        // sent or owned until after this typed check and packet serialization.
++        auto* item = abstract ? dynamic_cast<CSE_ALifeItem*>(abstract) : nullptr;
++        if (!item)
++        {
++            if (abstract)
++                F_entity_Destroy(abstract);
++            Msg("! ERROR EXO cannot eject battery: section is not an inventory item");
++            return false;
++        }
++        item->m_fCondition = m_battery_charge;
++
++        NET_Packet packet;
++        abstract->Spawn_Write(packet, true);
++        Level().Send(packet, net_flags(true));
++        F_entity_Destroy(abstract);
++
++        setWeight(Weight() - weight); // already read/validated before Send
++    }
++
++    m_battery_charge = 0.f;
++    m_battery_section = shared_str();
++    PlayBatterySound(m_snd_accum_detach);
++    SyncBatteryStateToServer();
++    return true;
++}
++
++bool CExoOutfit::CanAttachBatteryItem(CInventoryItem* item)
++{
++    // Context menu and drag/drop use actual actor inventory ownership.
++    // Never consume an unowned/foreign/helper/stale cell or self.
++    auto* actor = Actor();
++    auto* battery = item ? item->cast_game_object() : nullptr;
++    float configured_weight = 0.f;
++    return IsGameTypeSingle() && actor && g_pGameLevel && battery && battery != this &&
++        Local() && !getDestroy() && !object_removed() && !is_helper_item() &&
++        battery->Local() && !battery->getDestroy() && !battery->object_removed() && !item->is_helper_item() &&
++        m_pInventory && m_pInventory == item->m_pInventory && H_Parent() == actor && battery->H_Parent() == actor &&
++        AcceptsBatterySection(battery->cNameSect()) && ReadEjectableBatteryWeight(battery->cNameSect(), configured_weight) &&
++        item->GetCondition() >= 0.f && item->GetCondition() <= 1.f;
++}
++
++bool CExoOutfit::AttachBatteryItem(CInventoryItem* item)
++{
++    // Supported original path: select a real physical accepted item.
++    // Validate before ejecting an existing battery, including immediately
++    // repeated clicks before the ordinary GE_DESTROY event completes.
++    if (!CanAttachBatteryItem(item))
++    {
++        Msg("! ERROR EXO invalid physical battery item");
++        return false;
++    }
++    auto* battery = item->cast_game_object();
++    const float charge = item->GetCondition();
++    const shared_str section = battery->cNameSect();
++    float weight = 0.f;
++    if (!ReadEjectableBatteryWeight(section, weight) || !DischargeBattery(true))
++        return false;
++
++    m_battery_charge = charge;
++    m_battery_section = section;
++    setWeight(Weight() + weight);
++    PlayBatterySound(m_snd_accum_attach);
++    SyncBatteryStateToServer();
++
++    // CGameObject::DestroyObject marks removal and emits GE_DESTROY for
++    // this actual object's ID, using the existing singleplayer event path.
++    battery->DestroyObject();
++    return true;
++}
++
++bool CExoOutfit::SetBatteryCharge(const char* section, float charge)
++{
++    // Original FUN_1809062a0 checks config section existence, not the
++    // physical outfit allowlist. This is how scripted transfers work.
++    // Valid calls provide a finite [0,1] condition. Reject bad args without
++    // discarding an existing item or inventing a charge.
++    if (!section || !*section || !pSettings->section_exist(section) ||
++        !(charge >= 0.f && charge <= 1.f))
++    {
++        Msg("! ERROR EXO invalid scripted battery state");
++        return false;
++    }
++    if (!DischargeBattery(true))
++        return false;
++
++    m_battery_charge = charge;
++    m_battery_section = section;
++    // Original scripted install does not add physical battery weight.
++    PlayBatterySound(m_snd_accum_attach);
++    SyncBatteryStateToServer();
++    return true;
++}
++
++void CExoOutfit::UpdateBatteryCharge(float delta)
++{
++    // Original FUN_180905d90 updates the float, clamped to [0,1].
++    // Also commit changed charge to the actual SP registry so a save inside
++    // this same Lua/movement callback does not need to wait for net_Export.
++    const float old_charge = m_battery_charge;
++    m_battery_charge += delta;
++    if (!(m_battery_charge >= 0.f))
++        m_battery_charge = 0.f;
++    else if (m_battery_charge > 1.f)
++        m_battery_charge = 1.f;
++    if (m_battery_charge != old_charge && Local() && IsGameTypeSingle())
++        SyncBatteryStateToServer();
++}
++
++namespace
++{
++constexpr float op22_exo_charge_epsilon = 0.00001f; // original PE RVA c52b88
++constexpr float op22_exo_empty_move_power_scale = 400.f; // RVA c52ea0
++
++float ExoChargeCost(float rate, float condition)
++{
++    // Original valid-condition formula is exactly rate / condition, once
++    // per attempted control operation, not dt-scaled. At condition=0 the
++    // positive mathematical limit drains all charge/power; use a finite
++    // saturating cost to avoid injecting NaN from 0/0 or infinities into
++    // the current condition accumulator. Normal finite inputs unchanged.
++    if (condition == 0.f)
++        return rate > 0.f ? 1.f : 0.f;
++    return rate / condition;
++}
++}
++
++void CExoOutfit::DrainBatteryMoving(CActor& actor, u32 movement_state)
++{
++    const float cost = ExoChargeCost(m_discharge_moving, GetCondition());
++    // Original FUN_180904800 mask 0x700 is fall/landing/landing2.
++    if (!(movement_state & (ACTOR_DEFS::mcFall | ACTOR_DEFS::mcLanding | ACTOR_DEFS::mcLanding2)))
++        UpdateBatteryCharge(-cost);
++    // Original depleted/absent battery still permits walking, but drains
++    // actor power. This fallback is outside the airborne charge mask.
++    if (!BatteryAllowsPoweredMovement() || !HasInstalledBattery())
++        actor.conditions().ChangePower(-cost * op22_exo_empty_move_power_scale);
++}
++
++void CExoOutfit::DrainBatterySprint(u32 movement_state)
++{
++    // Original FUN_1809049c0; moving and sprint drain are additive.
++    if (!(movement_state & (ACTOR_DEFS::mcFall | ACTOR_DEFS::mcLanding | ACTOR_DEFS::mcLanding2)))
++        UpdateBatteryCharge(-ExoChargeCost(m_discharge_sprint, GetCondition()));
++}
++
++void CExoOutfit::DrainBatteryJump()
++{
++    // Original FUN_180904970; no airborne mask on a valid jump attempt.
++    UpdateBatteryCharge(-ExoChargeCost(m_discharge_jump, GetCondition()));
++}
++
++bool CExoOutfit::BatteryAllowsPoweredMovement() const
++{
++    // Original FUN_180904700/180904780 check charge magnitude only.
++    // Installed-but-depleted remains distinct from no installed section.
++    return std::abs(m_battery_charge) >= op22_exo_charge_epsilon;
++}
+diff --git a/src/xrGame/ExoOutfit.h b/src/xrGame/ExoOutfit.h
+--- a/src/xrGame/ExoOutfit.h
++++ b/src/xrGame/ExoOutfit.h
+@@ -6,10 +6,54 @@
+ #pragma once
+ 
+ #include "CustomOutfit.h"
++#include "HudSound.h"
+ 
+ class CExoOutfit final : public CCustomOutfit
+ {
++    using inherited = CCustomOutfit;
++
+ public:
+-	CExoOutfit() = default;
+-	virtual ~CExoOutfit() = default;
++    CExoOutfit() = default;
++    virtual ~CExoOutfit();
++
++    void Load(const char* section) override;
++    bool net_Spawn(CSE_Abstract* server_object) override;
++    void net_Export(NET_Packet& packet) override;
++    void net_Import(NET_Packet& packet) override;
++
++    // Native ownership operations; the Lua wrapper returns a pre-clear
++    // snapshot for DischargeBattery, not a second materialized battery.
++    bool CanAttachBatteryItem(CInventoryItem* item);
++    bool AttachBatteryItem(CInventoryItem* item);
++    bool SetBatteryCharge(const char* section, float charge);
++    bool DischargeBattery(bool eject_item);
++    void UpdateBatteryCharge(float delta);
++
++    // Original control-call cadence, not an elapsed-time drain.
++    void DrainBatteryMoving(CActor& actor, u32 movement_state);
++    void DrainBatterySprint(u32 movement_state);
++    void DrainBatteryJump();
++    bool BatteryAllowsPoweredMovement() const;
++
++    bool HasBatterySections() const { return !m_battery_sections.empty(); }
++    bool AcceptsBatterySection(const shared_str& section) const;
++    bool HasInstalledBattery() const { return m_battery_section.size() != 0; }
++    const shared_str& BatterySection() const { return m_battery_section; }
++    float BatteryCharge() const { return m_battery_charge; }
++
++private:
++    // These are actual client equipment state, paired with the distinct CSE
++    // Exo entity. No fabricated battery or script-only cache.
++    RStringVec m_battery_sections;
++    shared_str m_battery_section;
++    float m_battery_charge = 0.f;
++    float m_discharge_moving = 0.f;
++    float m_discharge_sprint = 0.f;
++    float m_discharge_jump = 0.f;
++
++    HUD_SOUND_ITEM m_snd_accum_attach;
++    HUD_SOUND_ITEM m_snd_accum_detach;
++
++    void PlayBatterySound(HUD_SOUND_ITEM& sound) const;
++    void SyncBatteryStateToServer() const;
+ };
+diff --git a/src/xrGame/inventory_item.cpp b/src/xrGame/inventory_item.cpp
+--- a/src/xrGame/inventory_item.cpp
++++ b/src/xrGame/inventory_item.cpp
+@@ -21,6 +21,9 @@
+ #include "ai_object_location.h"
+ #include "object_broker.h"
+ #include "HudAmmoClass.h"
++#include "ai_space.h"
++#include "alife_simulator.h"
++#include "alife_object_registry.h"
+ 
+ #ifdef DEBUG_DRAW
+ #	include "debug_renderer.h"
+@@ -611,10 +614,19 @@
+ 
+ 	//!!!
+ 	m_fCondition = pSE_InventoryItem->m_fCondition;
++    m_has_runtime_mass = false;
+ 
+ 	if (IsGameTypeSingle())
+ 	{
+ 		net_Spawn_install_upgrades(pSE_InventoryItem->m_upgrades);
++        // Restore actual explicit mass *after* rebuilding ordinary IX
++        // upgrades so neither their effects nor a charged Exo's mass drift.
++        if (const auto* item = dynamic_cast<const CSE_ALifeItem*>(DC))
++        {
++            m_has_runtime_mass = item->m_has_runtime_mass;
++            if (m_has_runtime_mass)
++                m_weight = item->m_fMass;
++        }
+ 	}
+ 
+ 	if (!IsGameTypeSingle())
+@@ -1269,7 +1281,40 @@
+ 
+ void CInventoryItem::setWeight(float value)
+ {
+-	m_weight = value;
++    if (!IsGameTypeSingle())
++    {
++        m_weight = value;
++        return;
++    }
++    // Original FUN_18087cc80 clamps actual item weight to [0,10000].
++    // The persistent A-Life entity is the same server object when online
++    // (Process_spawn receives the registered entity pointer); update it
++    // synchronously in SP, including save in the same Lua callback.
++    if (!std::isfinite(value))
++    {
++        Msg("! ERROR OP22 invalid inventory mass for %s", object().Name());
++        return;
++    }
++    m_weight = std::clamp(value, 0.f, 10000.f);
++    m_has_runtime_mass = true;
++    if (const auto* sim = ai().get_alife())
++    {
++        auto* entry = sim->objects().object(object_id(), true);
++        if (auto* item = dynamic_cast<CSE_ALifeItem*>(entry))
++        {
++            item->m_fMass = m_weight;
++            item->m_has_runtime_mass = true;
++        }
++        else if (entry)
++        {
++            Msg("! WARNING OP22 runtime mass has no corresponding CSE_ALifeItem for %s", object().Name());
++        }
++    }
++    if (m_pInventory)
++    {
++        m_pInventory->CalcTotalWeight();
++        m_pInventory->InvalidateState();
++    }
+ }
+ 
+ u16 CInventoryItem::object_id()const
+diff --git a/src/xrGame/inventory_item.h b/src/xrGame/inventory_item.h
+--- a/src/xrGame/inventory_item.h
++++ b/src/xrGame/inventory_item.h
+@@ -194,6 +194,7 @@
+ 
+ 	virtual float Weight() const { return m_weight; }
+ 	void setWeight(float value);
++    bool HasRuntimeMass() const { return m_has_runtime_mass; }
+ 
+ 	Fvector Get3DStaticRotate() const
+ 	{
+@@ -298,6 +299,7 @@
+ 
+ 	u32 m_cost = 0;
+ 	float m_weight = 0.0f;
++    bool m_has_runtime_mass = false;
+ 	float m_fCondition = 1.0f;
+ 
+ 	shared_str m_Description;
+diff --git a/src/xrGame/inventory_item_upgrade.cpp b/src/xrGame/inventory_item_upgrade.cpp
+--- a/src/xrGame/inventory_item_upgrade.cpp
++++ b/src/xrGame/inventory_item_upgrade.cpp
+@@ -152,7 +152,14 @@
+ 
+ bool CInventoryItem::install_upgrade(const char* section)
+ {
+-	return install_upgrade_impl(section, false);
++    const float previous_weight = m_weight;
++    const bool result = install_upgrade_impl(section, false);
++    // Explicit runtime weight is absolute. If a later ordinary IX upgrade
++    // changes it, preserve the new actual value; net_Spawn resets the flag
++    // while reconstructing upgrades, then restores the stored override.
++    if (m_has_runtime_mass && m_weight != previous_weight)
++        setWeight(m_weight);
++    return result;
+ }
+ 
+ bool CInventoryItem::verify_upgrade(const char* section)
+diff --git a/src/xrGame/script_game_object_script.cpp b/src/xrGame/script_game_object_script.cpp
+--- a/src/xrGame/script_game_object_script.cpp
++++ b/src/xrGame/script_game_object_script.cpp
+@@ -12,6 +12,7 @@
+ #include "inventory_item_object.h"
+ #include "Actor.h"
+ #include "CustomOutfit.h"
++#include "ExoOutfit.h"
+ #include "nvg.h"
+ #include "Inventory.h"
+ #include "Level.h"
+@@ -134,6 +135,67 @@
+     return box;
+ }
+ 
++// Original OP getter returns a borrowed native CExoOutfit handle, or nil
++// for ordinary items. No constructor, fake battery, or adopted ownership.
++static CExoOutfit* op22_get_exo_outfit(CScriptGameObject* item)
++{
++    return item ? dynamic_cast<CExoOutfit*>(&item->object()) : nullptr;
++}
++
++static bool op22_exo_is_charged(const CExoOutfit* exo)
++{
++    return exo && exo->HasInstalledBattery();
++}
++
++static bool op22_exo_is_charged_extra(const CExoOutfit* exo, const CExoOutfit*)
++{
++    // Actual historical binder_skat call supplies the same handle twice.
++    return op22_exo_is_charged(exo);
++}
++
++static luabind::object op22_exo_get_charge_info(const CExoOutfit* exo)
++{
++    if (!exo)
++        return luabind::object();
++    luabind::object result = luabind::newtable(ai().script_engine().lua());
++    if (exo->HasInstalledBattery())
++    {
++        result["section"] = exo->BatterySection().c_str();
++        result["charge"] = exo->BatteryCharge();
++    }
++    return result;
++}
++
++static luabind::object op22_exo_discharge_flag(CExoOutfit* exo, bool eject_item)
++{
++    if (!exo)
++        return luabind::object();
++    luabind::object result = luabind::newtable(ai().script_engine().lua());
++    if (const char* section = exo->BatterySection().c_str())
++        result["section"] = section;
++    result["charge"] = exo->BatteryCharge();
++    if (!exo->DischargeBattery(eject_item))
++        return luabind::object();
++    return result;
++}
++
++static luabind::object op22_exo_discharge_default(CExoOutfit* exo)
++{
++    return op22_exo_discharge_flag(exo, false);
++}
++
++static void op22_exo_set_charge(CExoOutfit* exo, const char* section, float charge)
++{
++    if (exo)
++        exo->SetBatteryCharge(section, charge);
++}
++
++static void op22_exo_update_charge(CExoOutfit* exo, float delta)
++{
++    if (exo)
++        exo->UpdateBatteryCharge(delta);
++}
++
+ static void SetActorMovementRestriction(CScriptGameObject* self, u32 mask)
+ {
+ 	if (auto* actor = self->object().cast_actor())
+@@ -160,6 +222,15 @@
+ 		class_<CGBox>("CGBox")
+             .def("set_user_data", &CGBox::set_user_data)
+             .def("get_user_data", &CGBox::get_user_data),
++
++        class_<CExoOutfit>("CExoOutfit")
++            .def("is_charged", &op22_exo_is_charged)
++            .def("is_charged", &op22_exo_is_charged_extra)
++            .def("get_charge_info", &op22_exo_get_charge_info)
++            .def("discharge", &op22_exo_discharge_default)
++            .def("discharge", &op22_exo_discharge_flag)
++            .def("set_charge", &op22_exo_set_charge)
++            .def("update_charge", &op22_exo_update_charge),
+ 
+         class_<enum_exporter<CActorCondition::EActorMovementRestrictions>>("EActorMovementRestrictions")
+ 			.enum_("movement_restrictions")
+@@ -195,7 +266,7 @@
+ 		
+ 		script_register_game_object_ee(script_register_game_object2(
+ 			script_register_game_object1(
+-				script_register_game_object_trader(std::move(instance).def("set_actor_movement_restriction", &SetActorMovementRestriction).def("get_gbox", &op22_get_gbox).def("get_current_pnv", &op22_get_current_pnv).def("is_pnv", &op22_is_pnv))
++				script_register_game_object_trader(std::move(instance).def("set_actor_movement_restriction", &SetActorMovementRestriction).def("get_gbox", &op22_get_gbox).def("get_exo_outfit", &op22_get_exo_outfit).def("get_current_pnv", &op22_get_current_pnv).def("is_pnv", &op22_is_pnv))
+ 			)
+ 		)),
+ 
+diff --git a/src/xrGame/ui/UIActorMenuBase.cpp b/src/xrGame/ui/UIActorMenuBase.cpp
+--- a/src/xrGame/ui/UIActorMenuBase.cpp
++++ b/src/xrGame/ui/UIActorMenuBase.cpp
+@@ -1365,11 +1365,21 @@
+ 
+ void CUIActorMenuBase::FlushSortRefresh()
+ {
+-	if (!SortRefreshPending || CUIDragDropListEx::m_drag_item || m_currMenuMode == mmUndefined)
+-	{
+-		return;
+-	}
+-
++	if ((!SortRefreshPending && !Op22ExoStackRefreshPending) || CUIDragDropListEx::m_drag_item || m_currMenuMode == mmUndefined)
++	{
++		return;
++	}
++
++    // A changed stack representative must be regrouped even in unsorted
++    // manual mode. Wait until drag/input is released; ClearAll's native
++    // invalidation path safely removes obsolete cells, not the game items.
++    if (Op22ExoStackRefreshPending)
++    {
++        Op22ExoStackRefreshPending = false;
++        if ((m_currMenuMode == mmInventory || m_currMenuMode == mmDeadBodySearch) &&
++            !IsSortApplied(eSortTabsInventory))
++            UpdateActorBagList();
++    }
+ 	SortRefreshPending = false;
+ 	for (u8 i = 0; i < eSortTabsLayoutCount; ++i)
+ 	{
+@@ -1437,6 +1447,7 @@
+ 
+ void CUIActorMenuBase::ResetSortState()
+ {
++    Op22ExoStackRefreshPending = false;
+ 	if (!m_pInventorySorter)
+ 	{
+ 		return;
+diff --git a/src/xrGame/ui/UIActorMenuBase.h b/src/xrGame/ui/UIActorMenuBase.h
+--- a/src/xrGame/ui/UIActorMenuBase.h
++++ b/src/xrGame/ui/UIActorMenuBase.h
+@@ -304,6 +304,7 @@
+ 	CInventorySorter*			m_pInventorySorter = nullptr;
+ 	std::array<SSortSlot, eSortTabsLayoutCount> SortSlots;
+ 	bool						SortRefreshPending = false;
++    bool Op22ExoStackRefreshPending = false;
+ 
+ 	u32							m_trade_partner_inventory_state = 0;
+ 	
+diff --git a/src/xrGame/ui/UIActorMenuBase_callbacks.cpp b/src/xrGame/ui/UIActorMenuBase_callbacks.cpp
+--- a/src/xrGame/ui/UIActorMenuBase_callbacks.cpp
++++ b/src/xrGame/ui/UIActorMenuBase_callbacks.cpp
+@@ -11,6 +11,7 @@
+ #include "../../xrEngine/xr_input.h"
+ #include "../../xrUI/UICursor.h"
+ #include "../script_game_object.h"
++#include "../ExoOutfit.h"
+ 
+ bool CUIActorMenuBase::OnItemDrop(CUICellItem* itm)
+ {
+@@ -35,6 +36,33 @@
+ 		return true;
+ 	}
+ 	
++    // OP original FUN_180aac490/180aacf20: a real accepted battery dropped
++    // onto an actual owned exoskeleton is consumed, not moved into its slot.
++    // Check before generic TryUseItem/ToSlot or same-list callbacks.
++    if (IsGameTypeSingle() && (m_currMenuMode == mmInventory || m_currMenuMode == mmDeadBodySearch) &&
++        (t_old == iActorBag || t_old == iActorBelt) && (t_new == iActorBag || t_new == iActorSlot))
++    {
++        CUICellItem* target = t_new == iActorSlot && new_owner->ItemsCount() == 1
++            ? new_owner->GetItemIdx(0)
++            : new_owner->GetItemAtPos(GetUICursor().GetCursorPosition());
++        PIItem target_item = target ? static_cast<PIItem>(target->m_pData) : nullptr;
++        PIItem battery = static_cast<PIItem>(itm->m_pData);
++        auto* exo = target_item ? dynamic_cast<CExoOutfit*>(target_item->cast_game_object()) : nullptr;
++        if (exo && battery && exo->CanAttachBatteryItem(battery))
++        {
++            if (exo->AttachBatteryItem(battery))
++            {
++                Op22ExoStackRefreshPending |= target->ChildsCount() != 0;
++                SetCurrentItem(nullptr);
++                RequestSortRefresh();
++            }
++            // A recognized but failed attach may not fall through to a
++            // second action. Real GE_DESTROY/ownership notifications update
++            // the source cell; never manually delete that game item twice.
++            return true;
++        }
++    }
++
+ 	if (old_owner == new_owner)
+ 	{
+ 		if (!is_on_item_dropped_callback_processed)
+diff --git a/src/xrGame/ui/UIActorMenuBase_props.cpp b/src/xrGame/ui/UIActorMenuBase_props.cpp
+--- a/src/xrGame/ui/UIActorMenuBase_props.cpp
++++ b/src/xrGame/ui/UIActorMenuBase_props.cpp
+@@ -14,6 +14,7 @@
+ #include "../ai_object_location.h"
+ #include "../game_sv_single.h"
+ #include "../InventoryWeaponSlotLayout.h"
++#include "../ExoOutfit.h"
+ 
+ void move_item_from_to(u16 from_id, u16 to_id, u16 what_id);
+ 
+@@ -124,6 +125,25 @@
+ 	CGameObject* GO = smart_cast<CGameObject*>(item);
+ 	shared_str	section_name = GO->cNameSect();
+ 
++    // Original UI FUN_180aaed00: equipped Exo and allowed actual battery
++    // expose st_charge_exo. A charged outfit itself exposes detach/eject.
++    if (IsGameTypeSingle() && GetInventoryOwner() && GetInventoryOwner()->cast_actor() &&
++        item->parent_id() == GetInventoryOwner()->object_id() && !item->is_helper_item())
++    {
++        auto* equipped_exo = dynamic_cast<CExoOutfit*>(GetInventoryOwner()->GetOutfit());
++        if (equipped_exo && equipped_exo->CanAttachBatteryItem(item))
++        {
++            m_UIPropertiesBox->AddItem("st_charge_exo", nullptr, INVENTORY_OP22_EXO_CHARGE);
++            b_show = true;
++        }
++        auto* exo = dynamic_cast<CExoOutfit*>(GO);
++        if (exo && exo->HasInstalledBattery() && exo->Local() && !exo->getDestroy() && !exo->object_removed())
++        {
++            m_UIPropertiesBox->AddItem("st_discharge_exo", nullptr, INVENTORY_OP22_EXO_DISCHARGE);
++            b_show = true;
++        }
++    }
++
+ 	//ability to set eat string from settings
+ 	act_str = READ_IF_EXISTS(pSettings, r_string, section_name, "default_use_text", 0);
+ 	if (act_str)
+@@ -760,6 +780,37 @@
+ 	const u32 Tag = m_UIPropertiesBox->GetClickedItem()->GetTAG();
+ 	switch ( Tag )
+ 	{
++    case INVENTORY_OP22_EXO_CHARGE:
++    {
++        // Re-resolve the current equipped outfit on click, never hold an
++        // unverified raw target pointer from the previous menu frame.
++        if (IsGameTypeSingle() && GetInventoryOwner() && GetInventoryOwner()->cast_actor() &&
++            (m_currMenuMode == mmInventory || m_currMenuMode == mmDeadBodySearch))
++        {
++            auto* exo = dynamic_cast<CExoOutfit*>(GetInventoryOwner()->GetOutfit());
++            if (exo && exo->CanAttachBatteryItem(item) && exo->AttachBatteryItem(item))
++            {
++                SetCurrentItem(nullptr);
++                RequestSortRefresh();
++            }
++        }
++        break;
++    }
++    case INVENTORY_OP22_EXO_DISCHARGE:
++    {
++        // One selected real item, not every child in a displayed stack.
++        auto* exo = dynamic_cast<CExoOutfit*>(item->cast_game_object());
++        if (IsGameTypeSingle() && exo && GetInventoryOwner() && GetInventoryOwner()->cast_actor() &&
++            (m_currMenuMode == mmInventory || m_currMenuMode == mmDeadBodySearch) &&
++            item->parent_id() == GetInventoryOwner()->object_id() && !item->is_helper_item() &&
++            exo->Local() && !exo->getDestroy() && !exo->object_removed() && exo->HasInstalledBattery() && exo->DischargeBattery(true))
++        {
++            Op22ExoStackRefreshPending |= cell_item->ChildsCount() != 0;
++            SetCurrentItem(nullptr);
++            RequestSortRefresh();
++        }
++        break;
++    }
+ 	case INVENTORY_TO_SLOT_ACTION:	ToSlot( cell_item, true, (u16)m_UIPropertiesBox->GetClickedItem()->GetData() );		break;
+ 	case INVENTORY_TO_BELT_ACTION:	
+ 		ToBelt( cell_item, false );		break;
+diff --git a/src/xrGame/ui/UICellCustomItems.cpp b/src/xrGame/ui/UICellCustomItems.cpp
+--- a/src/xrGame/ui/UICellCustomItems.cpp
++++ b/src/xrGame/ui/UICellCustomItems.cpp
+@@ -2,6 +2,7 @@
+ #include "UICellCustomItems.h"
+ #include "UIInventoryUtilities.h"
+ #include "../Weapon.h"
++#include "../ExoOutfit.h"
+ #include "UIDragDropListEx.h"
+ #include "../../xrUI/Widgets/UIProgressBar.h"
+ #include "../../xrUI/Widgets/UI3dStatic.h"
+@@ -100,7 +101,7 @@
+ bool CUIInventoryCellItem::EqualTo(CUICellItem* itm)
+ {
+ 	CUIInventoryCellItem* ci = smart_cast<CUIInventoryCellItem*>(itm);
+-	if (!itm)
++	if (!ci)
+ 	{
+ 		return false;
+ 	}
+@@ -119,6 +120,22 @@
+ 	{
+ 		return false;
+ 	}
++
++    // Original Exo cell equality FUN_180b443a0: section identity (empty
++    // normalized) and absolute charge difference <0.01 (PE c52bc0).
++    const auto* exo = dynamic_cast<const CExoOutfit*>(object()->cast_game_object());
++    const auto* other_exo = dynamic_cast<const CExoOutfit*>(ci->object()->cast_game_object());
++    if (exo && other_exo && exo->HasBatterySections() && other_exo->HasBatterySections())
++    {
++        if (exo->HasInstalledBattery() != other_exo->HasInstalledBattery() ||
++            (exo->HasInstalledBattery() && exo->BatterySection() != other_exo->BatterySection()) ||
++            !(std::abs(exo->BatteryCharge() - other_exo->BatteryCharge()) < 0.01f))
++            return false;
++    }
++    // Explicit changed mass on containers/chargers/equipment is per object;
++    // do not hide different loaded masses under one stack representative.
++    if ((object()->HasRuntimeMass() || ci->object()->HasRuntimeMass()) && object()->Weight() != ci->object()->Weight())
++        return false;
+ 
+ 	CEatableItem* CiEatableItem = ci->object()->cast_eatable_item();
+ 	CEatableItem* EatableItem = object()->cast_eatable_item();
+diff --git a/src/xrGame/xrServer.cpp b/src/xrGame/xrServer.cpp
+--- a/src/xrGame/xrServer.cpp
++++ b/src/xrGame/xrServer.cpp
+@@ -3385,6 +3385,10 @@
+ 	{
+ 		VERIFY(E->m_bALifeControl);
+ 	}
++    // Spawn_Read has already consumed original data. Live inventory packets
++    // and direct native Lua STATE calls use the canonical current format.
++    if (dynamic_cast<CSE_ALifeItem*>(E))
++        E->UseCurrentSpawnFormat();
+ 
+ 	CSE_Abstract* e_parent = 0;
+ 	if (E->ID_Parent != 0xffff)
+@@ -3411,6 +3415,8 @@
+ 		CSE_Abstract* Phantom = entity_Create(*E->s_name);
+ 		R_ASSERT(Phantom);
+ 		Phantom->Spawn_Read(P);
++        if (dynamic_cast<CSE_ALifeItem*>(Phantom))
++            Phantom->UseCurrentSpawnFormat();
+ 		Phantom->ID = PerformIDgen(0xffff);
+ 		Phantom->ID_Phantom = Phantom->ID; // Self-linked to avoid phantom-breeding
+ 		Phantom->owner = nullptr;
+@@ -3533,8 +3539,10 @@
+ 		if (E)
+ 		{
+ 			E->net_Ready = true;
+-			// Live updates always use the current packet format.
+-			if (E->cast_item_weapon())
++			// Live updates use the current format. Do not treat the whole
++            // concatenated packet as an old Exo's optional UPDATE tail.
++			if ((E->m_wVersion != SPAWN_VERSION || !E->s_flags.test(M_SPAWN_FLAG_A) ||
++                E->s_flags.test(M_SPAWN_FLAG_B)) && dynamic_cast<CSE_ALifeItem*>(E))
+ 			{
+ 				E->UseCurrentSpawnFormat();
+ 			}
+diff --git a/src/xrServerEntities/object_factory.h b/src/xrServerEntities/object_factory.h
+--- a/src/xrServerEntities/object_factory.h
++++ b/src/xrServerEntities/object_factory.h
+@@ -54,6 +54,8 @@
+ 
+ protected:
+ 	mutable OBJECT_ITEM_STORAGE			m_clsids;
++    // Native registered server item types, not an Exo battery allowlist.
++    xr_vector<CLASS_ID> m_native_inventory_classes;
+ 	mutable bool						m_actual;
+ 
+ protected:
+@@ -76,6 +78,10 @@
+ 										CObjectFactory					();
+ 	virtual								~CObjectFactory					();
+ 	virtual	void						init							();
++    bool IsNativeInventoryClass(const CLASS_ID& clsid) const
++    {
++        return std::find(m_native_inventory_classes.begin(), m_native_inventory_classes.end(), clsid) != m_native_inventory_classes.end();
++    }
+ #ifndef NO_XR_GAME
+ 	IC		CLIENT_BASE_CLASS			*client_object					(const CLASS_ID &clsid) const;
+ 	IC		SERVER_BASE_CLASS			*server_object					(const CLASS_ID &clsid, const char* section) const;
+diff --git a/src/xrServerEntities/object_factory_register.cpp b/src/xrServerEntities/object_factory_register.cpp
+--- a/src/xrServerEntities/object_factory_register.cpp
++++ b/src/xrServerEntities/object_factory_register.cpp
+@@ -186,11 +186,15 @@
+ 
+ #endif // NO_XR_GAME
+ 
++// Retain actual registered native CSE item type information for safe
++// detached ejection preflight. Unknown/foreign non-inventory and client-only
++// classes must not be constructed by a corrupted script battery section.
++#define OP22_TRACK_NATIVE_INVENTORY(server_type, clsid) if constexpr (std::is_base_of_v<CSE_ALifeItem, server_type>) m_native_inventory_classes.push_back(clsid)
+ #ifndef NO_XR_GAME
+-#	define ADD(a,b,c,d)			add<a,b>(c,d)
+-#	define ADD_MP(a,b,c,d,e,f)	add(new CObjectItemClientServerSingleMp<a,b,c,d>(e,f))
++#	define ADD(a,b,c,d) do { add<a,b>(c,d); OP22_TRACK_NATIVE_INVENTORY(b,c); } while(false)
++#	define ADD_MP(a,b,c,d,e,f) do { add(new CObjectItemClientServerSingleMp<a,b,c,d>(e,f)); OP22_TRACK_NATIVE_INVENTORY(c,e); } while(false)
+ #else
+-#	define ADD(a,b,c,d)			add<b>(c,d)
++#	define ADD(a,b,c,d) do { add<b>(c,d); OP22_TRACK_NATIVE_INVENTORY(b,c); } while(false)
+ #endif
+ 
+ void CObjectFactory::register_classes	()
+@@ -366,7 +370,7 @@
+ 	ADD(CScientificOutfit		,CSE_ALifeItemCustomOutfit		,CLSID_EQUIPMENT_SCIENTIFIC		,"equ_scientific");
+ 	ADD(CStalkerOutfit			,CSE_ALifeItemCustomOutfit		,CLSID_EQUIPMENT_STALKER		,"equ_stalker");
+ 	ADD(CMilitaryOutfit			,CSE_ALifeItemCustomOutfit		,CLSID_EQUIPMENT_MILITARY		,"equ_military");
+-	ADD(CExoOutfit				,CSE_ALifeItemCustomOutfit		,CLSID_EQUIPMENT_EXO			,"equ_exo");
++	ADD(CExoOutfit				,CSE_ALifeItemExoOutfit		,CLSID_EQUIPMENT_EXO			,"equ_exo");
+ 	ADD(CHelmet					,CSE_ALifeItem					,CLSID_EQUIPMENT_HELMET			,"helmet");
+ 
+ 	// Grenades
+diff --git a/src/xrServerEntities/script_engine_export.cpp b/src/xrServerEntities/script_engine_export.cpp
+--- a/src/xrServerEntities/script_engine_export.cpp
++++ b/src/xrServerEntities/script_engine_export.cpp
+@@ -102,6 +102,7 @@
+ 	CSE_ALifeItemsNotSave::script_register(L);
+ 	CSE_ALifeItemHelmet::script_register(L);
+ 	CSE_ALifeItemCustomOutfit::script_register(L);
++	CSE_ALifeItemExoOutfit::script_register(L);
+ 	//CSE_ALifeStationaryMgun::script_register(L);
+ 	CSE_ALifeTraderAbstract::script_register(L);
+ 	CSE_ALifeTrader::script_register(L);
+diff --git a/src/xrServerEntities/xrServer_Object_Base.cpp b/src/xrServerEntities/xrServer_Object_Base.cpp
+--- a/src/xrServerEntities/xrServer_Object_Base.cpp
++++ b/src/xrServerEntities/xrServer_Object_Base.cpp
+@@ -363,7 +363,26 @@
+ 	bool b1						= (m_tClassID == CLSID_SPECTATOR);
+ 	bool b2						= size > sizeof(size)|| (tNetPacket.inistream != nullptr);
+ 	R_ASSERT3					( (b1 || b2),"cannot read object, which is not successfully saved :(",name_replace());
+-	STATE_Read					(tNetPacket,size);
++    // Bound a canonical packet's STATE reader to its encoded entity size:
++    // optional UPDATE bytes must not be used to satisfy missing STATE data.
++    if (m_wVersion >= 136 && s_flags.test(M_SPAWN_FLAG_A) && !tNetPacket.inistream)
++    {
++        R_ASSERT2(tNetPacket.r_tell() <= tNetPacket.B.count && size >= sizeof(u16) &&
++            size - sizeof(u16) <= tNetPacket.r_elapsed(), "OP22 invalid v136 entity STATE size");
++        struct StatePacketBound
++        {
++            NET_Packet& packet;
++            u32 original_count;
++            ~StatePacketBound() { packet.B.count = original_count; }
++        } bound{tNetPacket, tNetPacket.B.count};
++        tNetPacket.B.count = tNetPacket.r_tell() + size - sizeof(u16);
++        STATE_Read(tNetPacket, size);
++        R_ASSERT2(tNetPacket.r_tell() <= tNetPacket.B.count, "OP22 entity STATE read beyond boundary");
++    }
++    else
++    {
++        STATE_Read(tNetPacket, size);
++    }
+ 	return						true;
+ }
+ 
+diff --git a/src/xrServerEntities/xrServer_Objects.h b/src/xrServerEntities/xrServer_Objects.h
+--- a/src/xrServerEntities/xrServer_Objects.h
++++ b/src/xrServerEntities/xrServer_Objects.h
+@@ -170,10 +170,11 @@
+ // 133	 CSE_ALifeItemWeapon			added a_chamber_elapsed
+ // 134	 CSE_ALifeItemWeaponMagazinedWGL	added m_bGrenadeMode
+ // 135	 CSE_ALifeItemWeapon			expanded ammunition counters to u16
++// 136    OP-2.2 CSE_ALifeItem runtime mass override; ExoOutfit battery state.
+ //------------------------------------------------------------------------------
+ // Gate default extensions on both version and M_SPAWN_FLAG_A.
+ // Develop can use the same version number for a different layout.
+-#define SPAWN_VERSION u16(135)
++#define SPAWN_VERSION u16(136)
+ 
+ SERVER_ENTITY_DECLARE_BEGIN2(CSE_Shape,ISE_Shape,CShapeData)
+ public:
+diff --git a/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp b/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp
+--- a/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp
++++ b/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp
+@@ -385,6 +385,10 @@
+ {
+ 	inherited1::STATE_Write		(tNetPacket);
+ 	inherited2::STATE_Write		(tNetPacket);
++    // Canonical v136, after native condition+upgrades and before subclass
++    // fields. Rat also derives CSE_ALifeInventoryItem but is not this class.
++    tNetPacket.w_u8(m_has_runtime_mass ? 1 : 0);
++    tNetPacket.w_float(m_fMass);
+ }
+ 
+ void CSE_ALifeItem::STATE_Read				(NET_Packet &tNetPacket, u16 size)
+@@ -396,6 +400,21 @@
+ 		tNetPacket.r_u8			();
+ 	}
+ 	inherited2::STATE_Read		(tNetPacket, size);
++    m_has_runtime_mass = false;
++    if (m_wVersion >= 136 && s_flags.test(M_SPAWN_FLAG_A))
++    {
++        R_ASSERT2(tNetPacket.inistream || (tNetPacket.r_tell() <= tNetPacket.B.count &&
++            tNetPacket.r_elapsed() >= sizeof(u8) + sizeof(float)), "OP22 inventory mass state truncated");
++        const u8 override_mass = tNetPacket.r_u8();
++        const float mass = tNetPacket.r_float();
++        R_ASSERT2(override_mass <= 1 && std::isfinite(mass) && mass >= 0.f &&
++            (!override_mass || mass <= 10000.f), "OP22 inventory mass state invalid");
++        m_has_runtime_mass = override_mass != 0;
++        if (m_has_runtime_mass)
++            m_fMass = mass;
++        else
++            m_fMass = pSettings->r_float(s_name, "inv_weight");
++    }
+ }
+ 
+ void CSE_ALifeItem::UPDATE_Write			(NET_Packet &tNetPacket)
+@@ -1563,6 +1582,92 @@
+ }
+ 
+ ////////////////////////////////////////////////////////////////////////////
++// CSE_ALifeItemExoOutfit (OP-2.2)
++////////////////////////////////////////////////////////////////////////////
++CSE_ALifeItemExoOutfit::CSE_ALifeItemExoOutfit(const char* section)
++    : inherited(section)
++{
++}
++
++void CSE_ALifeItemExoOutfit::STATE_Write(NET_Packet& packet)
++{
++    inherited::STATE_Write(packet);
++    packet.w_stringZ(m_battery_section);
++    packet.w_float_q8(m_battery_charge, 0.f, 1.f);
++}
++
++void CSE_ALifeItemExoOutfit::STATE_Read(NET_Packet& packet, u16 size)
++{
++    const u32 state_begin = packet.inistream ? 0 : packet.r_tell();
++    inherited::STATE_Read(packet, size);
++    m_battery_section = shared_str();
++    m_battery_charge = 0.f;
++    m_legacy_ix_no_battery = false;
++    // Original FUN_1809ba5e0: version-118 map template has no battery tail.
++    if (m_wVersion <= 123)
++        return;
++
++    // STATE size includes its two-byte length (Spawn_Read, and OP m_netpk
++    // starts its own packet at offset 2). Validate the NUL and q8 before
++    // calling r_stringZ, which otherwise searches outside the entity state.
++    if (!packet.inistream)
++    {
++        const u32 current = packet.r_tell();
++        R_ASSERT2(current >= state_begin && current <= packet.B.count &&
++            size >= sizeof(u16) && current - state_begin <= size - sizeof(u16),
++            "EXO invalid state size");
++        const u32 tail = size - sizeof(u16) - (current - state_begin);
++        // Pre-Exo IX v135 mapped equ_exo to generic outfit. Only an exact
++        // zero-length STATE tail identifies that format, never a partial one.
++        if (m_wVersion == 135 && s_flags.test(M_SPAWN_FLAG_A) && tail == 0)
++        {
++            m_legacy_ix_no_battery = true;
++            return;
++        }
++        R_ASSERT2(tail >= 2 && tail <= packet.r_elapsed(), "EXO missing or truncated battery state");
++        u32 length = 0;
++        while (length + 1 < tail && packet.B.data[current + length] != 0)
++            ++length;
++        R_ASSERT2(length + 2 == tail && packet.B.data[current + length] == 0,
++            "EXO battery state must contain bounded string and exactly one charge byte");
++    }
++
++    packet.r_stringZ(m_battery_section);
++    packet.r_float_q8(m_battery_charge, 0.f, 1.f);
++}
++
++void CSE_ALifeItemExoOutfit::UPDATE_Write(NET_Packet& packet)
++{
++    inherited::UPDATE_Write(packet);
++    packet.w_float_q8(m_battery_charge, 0.f, 1.f);
++}
++
++void CSE_ALifeItemExoOutfit::UPDATE_Read(NET_Packet& packet)
++{
++    inherited::UPDATE_Read(packet);
++    // Original FUN_1809ba410: old separately length-delimited map UPDATE
++    // may omit charge. Live clones and fresh saves use the current version.
++    if (m_wVersion <= 123 && !packet.inistream && packet.r_eof())
++        return;
++    if (m_wVersion == 135 && m_legacy_ix_no_battery)
++    {
++        R_ASSERT2(!packet.inistream && packet.r_eof(), "EXO legacy IX generic UPDATE has unexpected bytes");
++        return;
++    }
++
++    R_ASSERT2(packet.inistream || (packet.r_tell() <= packet.B.count &&
++        packet.r_elapsed() >= sizeof(u8)), "EXO update missing battery charge");
++    packet.r_float_q8(m_battery_charge, 0.f, 1.f);
++}
++
++#ifndef XRGAME_EXPORTS
++void CSE_ALifeItemExoOutfit::FillProps(const char* pref, PropItemVec& values)
++{
++    inherited::FillProps(pref, values);
++}
++#endif // #ifndef XRGAME_EXPORTS
++
++////////////////////////////////////////////////////////////////////////////
+ // CSE_ALifeItemHelmet
+ ////////////////////////////////////////////////////////////////////////////
+ CSE_ALifeItemHelmet::CSE_ALifeItemHelmet	(const char* caSection): CSE_ALifeItem(caSection)
+diff --git a/src/xrServerEntities/xrServer_Objects_ALife_Items.h b/src/xrServerEntities/xrServer_Objects_ALife_Items.h
+--- a/src/xrServerEntities/xrServer_Objects_ALife_Items.h
++++ b/src/xrServerEntities/xrServer_Objects_ALife_Items.h
+@@ -89,6 +89,9 @@
+ 
+ SERVER_ENTITY_DECLARE_BEGIN2(CSE_ALifeItem,CSE_ALifeDynamicObjectVisual,CSE_ALifeInventoryItem)
+ 	bool							m_physics_disabled;
++    // Config/upgrade-derived mass remains the default. Explicit script or
++    // physical battery changes persist as the actual CSE m_fMass value.
++    bool m_has_runtime_mass = false;
+ 
+ 									CSE_ALifeItem	(const char* caSection);
+ 	virtual							~CSE_ALifeItem	();
+@@ -328,6 +331,17 @@
+ 	virtual bool					Net_Relevant				();
+ SERVER_ENTITY_DECLARE_END
+ 
++// OP-2.2 exoskeleton battery state belongs to this server entity, not the
++// generic custom-outfit class. Client state synchronization is a separate task.
++SERVER_ENTITY_DECLARE_BEGIN(CSE_ALifeItemExoOutfit,CSE_ALifeItemCustomOutfit)
++    shared_str m_battery_section;
++    float m_battery_charge = 0.f;
++    bool m_legacy_ix_no_battery = false; // v135 generic outfit save only
++
++    explicit CSE_ALifeItemExoOutfit(const char* section);
++    virtual ~CSE_ALifeItemExoOutfit() = default;
++SERVER_ENTITY_DECLARE_END
++
+ SERVER_ENTITY_DECLARE_BEGIN(CSE_ALifeItemHelmet,CSE_ALifeItem)
+ 									CSE_ALifeItemHelmet	(const char* caSection);
+ 	virtual							~CSE_ALifeItemHelmet	();
+diff --git a/src/xrServerEntities/xrServer_Objects_ALife_Items_script2.cpp b/src/xrServerEntities/xrServer_Objects_ALife_Items_script2.cpp
+--- a/src/xrServerEntities/xrServer_Objects_ALife_Items_script2.cpp
++++ b/src/xrServerEntities/xrServer_Objects_ALife_Items_script2.cpp
+@@ -90,6 +90,17 @@
+ 	];
+ }
+ 
++void CSE_ALifeItemExoOutfit::script_register(lua_State *L)
++{
++    module(L)[
++        luabind_class_item1(
++            CSE_ALifeItemExoOutfit,
++            "cse_alife_item_exo_outfit",
++            CSE_ALifeItemCustomOutfit
++        )
++    ];
++}
++
+ void CSE_ALifeItemHelmet::script_register(lua_State *L)
+ {
+ 	module(L)[
+diff --git a/src/xrUI/Widgets/UIMessages.h b/src/xrUI/Widgets/UIMessages.h
+--- a/src/xrUI/Widgets/UIMessages.h
++++ b/src/xrUI/Widgets/UIMessages.h
+@@ -162,4 +162,8 @@
+ 	INVENTORY_TO_QUICK_SLOT_2,
+ 	INVENTORY_TO_QUICK_SLOT_3,
+ 	INVENTORY_TO_QUICK_SLOT_4,
++
++    // Append, preserving every existing native UI message number.
++    INVENTORY_OP22_EXO_CHARGE,
++    INVENTORY_OP22_EXO_DISCHARGE,
+ };
+\ No newline at end of file

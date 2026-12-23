@@ -1,0 +1,572 @@
+-- Wave11 isolated actual actor-owned object proof. Test-only copy; no story mutation.
+-- Physical install/eject is ordinary visible game UI operated by integration owner.
+local TAG,APP,SCRIPTS,SAVE,MODE="@@TAG@@","@@APP@@","@@SCRIPTS@@","@@SAVE@@","@@MODE@@"
+assert(MODE=="physical" or MODE=="script")
+local SEEDED="@@SEED@@";assert(SEEDED=="yes" or SEEDED=="no")
+local run={ticks=0,phase="new",done=false,ids={},pre={},logmode="create"}
+local function norm(p)
+    if type(p)~="string" then return "" end
+    p=(p:gsub("\\","/")):lower():gsub("/+$","")
+    while p:sub(1,2)=="./" do p=p:sub(3) end
+    return p
+end
+local function guard()
+    local fs=getFS()
+    for _,a in ipairs({"$fs_root$","$app_data_root$","$game_saves$","$game_scripts$"}) do
+        assert(fs:path_exist(a),"EXO fixture missing FS alias "..a)
+    end
+    local root=norm(fs:update_path("$fs_root$",""))
+    local function exact(a,rel)
+        local p=norm(fs:update_path(a,""));return p==rel or (root~="" and p==root.."/"..rel)
+    end
+    assert(exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and
+        exact("$game_scripts$",SCRIPTS) and save_extension()==".scop","EXO fixture alias refused")
+end
+local function log(s)
+    guard()
+    local f=assert(io.open(APP.."/op22_exo_"..TAG.."_"..run.logmode..".probe","a"))
+    f:write(s.."\n");f:close()
+    SemiLog("OP22 EXO FIXTURE "..s)
+end
+local function close(a,b,tol)
+    return type(a)=="number" and type(b)=="number" and math.abs(a-b)<=(tol or 0.0001)
+end
+local function uflag(v) assert(type(v)=="boolean");return v and 1 or 0 end
+local function key() return keyvals("op22_exo_fixture_"..TAG) end
+local function inv(actor)
+    local found={}
+    actor:iterate_inventory(function(dummy,item)
+        if item then
+            local id=item:id()
+            assert(not found[id],"duplicate actual inventory ID")
+            found[id]=item
+        end
+        return false
+    end,actor)
+    return found
+end
+local function actual(actor,items,id,section)
+    local c=items[id]
+    if not c then return nil end
+    local s=assert(alife():object(id),"client without native server")
+    local owner=c:parent()
+    assert(owner and owner:id()==actor:id() and c:section()==section and s:section_name()==section and s.parent_id==actor:id(),"disposable ID/section/owner changed")
+    return c,s
+end
+local function bytes(o,upd)
+    local p=net_packet();p:w_begin(0)
+    if upd then o:UPDATE_Write(p) else o:STATE_Write(p) end
+    p:r_seek(2);local out={}
+    while not p:r_eof() do out[#out+1]=string.char(p:r_u8()) end
+    return table.concat(out)
+end
+local function inspect(o,is_exo)
+    local c=m_netpk.get(o);assert(c:isOk(),"no actual native item codec")
+    local d=c:get();assert(type(d.condition)=="number" and type(d.upgrades)=="table" and
+        type(d.weight_override)=="boolean" and type(d.weight)=="number" and not d.__tail and
+        type(d.upd)=="table" and not d.upd.__tail,"native v136 schema/tail mismatch")
+    local p=net_packet();p:w_begin(0);o:STATE_Write(p)
+    local suffix=is_exo and (#assert(d.battery_section,"missing Exo section")+2) or 0
+    local mass_at=p:w_tell()-suffix-5
+    assert(mass_at>=2)
+    p:r_seek(mass_at);local flag=p:r_u8();local mass=p:r_float()
+    assert(flag==uflag(d.weight_override) and close(mass,d.weight),"native raw mass flag/value mismatch")
+    if is_exo then
+        local sec=p:r_stringZ();local q=p:r_u8()
+        local up=bytes(o,true);local uq=up:byte(-1)
+        -- m_netpk's q8 is a raw u8, NOT a normalized [0,1] float.
+        -- Retain actual byte semantics, separately compare client charge below.
+        log(string.format("EXO_RAW_Q8 id=%d section=%s native_state=%d codec_state=%s native_update=%s codec_update=%s",
+            o.id,sec,q,tostring(d.battery_charge),tostring(uq),tostring(d.upd.battery_charge)))
+        assert(sec==d.battery_section and q==d.battery_charge and uq==d.upd.battery_charge and q==uq,
+            "native raw STATE/UPDATE battery q8 mismatch")
+    end
+    assert(p:r_eof(),"native v136 STATE cursor did not end exactly")
+    return c,d,flag,mass
+end
+local function noop(o,is_exo)
+    local before,up=bytes(o,false),bytes(o,true)
+    local codec,d=inspect(o,is_exo)
+    if is_exo then
+        -- UPDATE_Read quantizes the ordinary outfit condition q8; a STATE
+        -- no-op must not force this unrelated float rounding. Read both,
+        -- write only State for Exo and still verify both raw packets unchanged.
+        codec=m_netpk.get(o,1);assert(codec:isOk());d=codec:get();assert(not d.__tail)
+    end
+    assert(codec:set(d),"native item no-op refused")
+    assert(bytes(o,false)==before and bytes(o,true)==up,"native no-op roundtrip not byte exact")
+end
+local function spawn(actor,section,owned)
+    local cfg=system_ini()
+    assert(cfg:section_exist(section),"missing real test section "..section)
+    assert(not(cfg:line_exist(section,"quest_item") and cfg:r_bool(section,"quest_item")),"fixture refuses quest item "..section)
+    local o=assert(alife():create(section,actor:position(),actor:level_vertex_id(),actor:game_vertex_id(),actor:id()))
+    assert(o:section_name()==section and o.parent_id==actor:id() and not owned[o.id],"new disposable ID invalid")
+    return o.id
+end
+local function map_read()
+    local o=alife():object("jup_outfit_1") or server_object("jup_outfit_1")
+    if not o then return false end
+    assert(o:section_name()=="outfit_lethalspeed_exo_m2","wrong named original map exo")
+    local _,d,flag,mass=inspect(o,true)
+    assert(flag==0 and d.battery_section=="" and close(d.battery_charge,0) and
+        close(mass,system_ini():r_float(o:section_name(),"inv_weight")),"v118 template invented battery/mass")
+    log(string.format("MAP_PREPLACED_READ_PASS name=jup_outfit_1 id=%d section=%s mass=%.6f original_template_v118 read_only=true",o.id,o:section_name(),mass))
+    return true
+end
+local function begin(actor,owned)
+    assert(script_server_object_version()==7,"original script version changed")
+    if not map_read() then log("MAP_PREPLACED_INCONCLUSIVE actual named original offline entity not registered") end
+    -- Do not confuse an existing matching outfitted/battery item with the
+    -- genuine caller-created disposable physical items used by this test.
+    for id,item in pairs(owned) do
+        local s=item:section()
+        assert(s~="exo_military_outfit" and s~="akkumulytor","matching preexisting item makes physical selection ambiguous")
+        run.pre[id]=s
+    end
+    assert(not getFS():exist("$game_saves$",SAVE..".scop"),"test save already exists")
+    run.ids.bread=spawn(actor,"bread",owned)
+    run.ids.exo=spawn(actor,"exo_military_outfit",owned)
+    run.ids.battery=spawn(actor,"akkumulytor",owned)
+    assert(run.ids.bread~=run.ids.exo and run.ids.bread~=run.ids.battery and run.ids.exo~=run.ids.battery)
+    log(string.format("DISPOSABLE_CREATED bread=%d exo=%d battery=%d exact_actor=%d no_story_writes=true",
+        run.ids.bread,run.ids.exo,run.ids.battery,actor:id()))
+    run.phase="waiting_owned"
+    run.phase_tick=run.ticks
+end
+local function owned_ready(actor,owned)
+    local bread,bs=actual(actor,owned,run.ids.bread,"bread")
+    local exo,es=actual(actor,owned,run.ids.exo,"exo_military_outfit")
+    local battery=actual(actor,owned,run.ids.battery,"akkumulytor")
+    if not (bread and exo and battery) then return end
+    assert(not bread:get_exo_outfit(),"ordinary bread did not return nil")
+    local handle=assert(exo:get_exo_outfit(),"missing real borrowed Exo handle")
+    assert(not handle:is_charged() and next(handle:get_charge_info())==nil,"new actual Exo unexpectedly charged")
+    local bc,bd,flag,base=inspect(bs,false)
+    assert(flag==0 and close(bread:item_weight(),base),"fresh native weight override incorrectly true")
+    noop(bs,false)
+    local changed=base+0.375;bread:item_weight(changed)
+    local _,after,af,am=inspect(bs,false)
+    assert(af==1 and after.weight_override and close(am,changed) and close(bread:item_weight(),changed),
+        "actual client weight setter failed immediate typed CSE sync")
+    noop(bs,false)
+    log(string.format("BREAD_MASS_ROUNDTRIP_PASS id=%d override_false=0 override_true=1 base=%.6f changed=%.6f exact_state_update=true",
+        run.ids.bread,base,changed))
+    local _,xd,xf,xm=inspect(es,true);assert(xf==0 and xd.battery_section=="" and close(xd.battery_charge,0))
+    assert(close(exo:item_weight(),xm));noop(es,true)
+    battery:set_condition(0.61)
+    run.state={tag=TAG,mode=MODE,bread=run.ids.bread,exo=run.ids.exo,battery=run.ids.battery,
+        bread_weight=changed,base_exo=exo:item_weight(),battery_charge=battery:condition(),
+        battery_weight=system_ini():r_float("akkumulytor","inv_weight")}
+    assert(close(run.state.battery_charge,0.61,1/255))
+    if MODE=="script" then
+        local s=run.state
+        handle:set_charge("akkumulytor",s.battery_charge)
+        local q=handle:get_charge_info();local _,d,flag,mass=inspect(es,true)
+        assert(handle:is_charged() and q.section=="akkumulytor" and close(q.charge,s.battery_charge) and
+            d.battery_section==q.section and close(d.battery_charge/255,q.charge,1/255) and
+            flag==0 and close(mass,s.base_exo) and close(exo:item_weight(),s.base_exo),"published set_charge state/mass")
+        local snapshot=handle:discharge(false)
+        assert(snapshot.section=="akkumulytor" and close(snapshot.charge,s.battery_charge) and
+            not handle:is_charged() and close(exo:item_weight(),s.base_exo),"published discharge(false) did not transfer state")
+        local items=inv(actor);assert(actual(actor,items,s.battery,"akkumulytor"),"script false touched physical control battery")
+        local count=0;for _,it in pairs(items) do if it:section()=="akkumulytor" then count=count+1 end end
+        local _,clear,cf,cm=inspect(es,true)
+        assert(count==1 and clear.battery_section=="" and close(clear.battery_charge,0) and cf==0 and close(cm,s.base_exo),"script false changed native mass or materialized duplicate")
+        handle:set_charge(snapshot.section,snapshot.charge)
+        -- Published per-item weight setter as independent persistence
+        -- control. Original script set_charge itself changes no mass.
+        exo:item_weight(s.base_exo+0.375);s.expected_exo_mass=s.base_exo+0.375
+        local _,after,af,am=inspect(es,true)
+        assert(af==1 and after.battery_section=="akkumulytor" and close(am,s.expected_exo_mass))
+        noop(es,true)
+        log(string.format("SCRIPT_SET_FALSE_PASS exo=%d retained_physical_control=%d section=%s charge=%.6f independent_mass=%.6f UI_not_tested=true",
+            s.exo,s.battery,snapshot.section,snapshot.charge,am))
+        run.phase="ready_save"
+    else
+        run.state.expected_exo_mass=run.state.base_exo+run.state.battery_weight
+        log(string.format("SETUP_READY exo=%d battery=%d battery_condition=%.6f base_exo_mass=%.6f battery_mass=%.6f",
+            run.state.exo,run.state.battery,run.state.battery_charge,run.state.base_exo,run.state.battery_weight))
+        run.phase="ready_setup_save"
+    end
+end
+local function save_setup(actor,owned)
+    if has_info("save_prohibited") or Timer:has("no_save") then return end
+    local s=run.state
+    assert(actual(actor,owned,s.exo,"exo_military_outfit") and actual(actor,owned,s.battery,"akkumulytor") and actual(actor,owned,s.bread,"bread"))
+    s.phase="prepared";key():set("state",s)
+    local name=SAVE.."_setup"
+    assert(not getFS():exist("$game_saves$",name..".scop"),"setup save name reused")
+    get_console():execute("save "..name)
+    assert(getFS():exist("$game_saves$",name..".scop"),"fresh setup IX save absent")
+    log("SETUP_SAVE_PUBLISHED "..name..".scop actual_intro_completed=true")
+    run.done=true
+end
+local function reload_prepared(actor,owned,s)
+    assert(s.tag==TAG and s.mode=="physical" and s.phase=="prepared")
+    local exo,es=actual(actor,owned,s.exo,"exo_military_outfit")
+    local bread,bs=actual(actor,owned,s.bread,"bread")
+    local bat=actual(actor,owned,s.battery,"akkumulytor")
+    if not(exo and bread and bat) then return end
+    local ex=assert(exo:get_exo_outfit());local _,d,flag,mass=inspect(es,true);local _,bd,bf,bm=inspect(bs,false)
+    assert(not ex:is_charged() and d.battery_section=="" and flag==0 and close(mass,s.base_exo) and
+        close(exo:item_weight(),mass) and bf==1 and bd.weight_override and close(bm,s.bread_weight) and
+        close(bat:condition(),s.battery_charge,1/255),"setup reload object/weight state mismatch")
+    s.battery_charge=bat:condition()
+    log(string.format("SETUP_RELOAD_PASS exo=%d bread=%d battery=%d",s.exo,s.bread,s.battery))
+    log(string.format("READY_UI_ATTACH exo=%d battery=%d battery_condition=%.6f base_exo_mass=%.6f battery_mass=%.6f",
+        s.exo,s.battery,s.battery_charge,s.base_exo,s.battery_weight))
+    run.state=s;run.phase="await_attach";run.phase_tick=run.ticks
+end
+local function observe_attach(actor,owned)
+    local s=run.state
+    local exo,es=actual(actor,owned,s.exo,"exo_military_outfit")
+    local bread=actual(actor,owned,s.bread,"bread")
+    assert(exo and bread,"disposable Exo/bread removed unexpectedly")
+    local ex=assert(exo:get_exo_outfit());local q=ex:get_charge_info()
+    local battery=owned[s.battery]
+    if battery or alife():object(s.battery) or not ex:is_charged() then return end
+    local _,d,flag,mass=inspect(es,true)
+    assert(q.section=="akkumulytor" and close(q.charge,s.battery_charge,1/255) and
+        d.battery_section=="akkumulytor" and close(d.battery_charge/255,q.charge,1/255) and
+        flag==1 and close(exo:item_weight(),s.base_exo+s.battery_weight) and
+        close(mass,exo:item_weight()) and close(bread:item_weight(),s.bread_weight),"actual physical attach state/mass failed")
+    noop(es,true)
+    log(string.format("ATTACH_ACTUAL_PASS consumed_id=%d absent_server=true absent_inventory=true section=%s charge=%.6f mass=%.6f",
+        s.battery,q.section,q.charge,mass))
+    run.phase="native_jump"
+end
+local function save_now(actor,owned)
+    if has_info("save_prohibited") or Timer:has("no_save") then
+        if not run.gate_logged then run.gate_logged=true;log("INCONCLUSIVE normal save gate currently closed; no bypass") end
+        return
+    end
+    local s=run.state;local exo,es=actual(actor,owned,s.exo,"exo_military_outfit")
+    assert(exo)
+    if MODE=="physical" then assert(not owned[s.battery] and not alife():object(s.battery))
+    else assert(actual(actor,owned,s.battery,"akkumulytor"),"physical control unexpectedly removed") end
+    local ex=assert(exo:get_exo_outfit());local old=ex:get_charge_info();assert(old.section=="akkumulytor" and old.charge>0.2)
+    ex:update_charge(-0.2)
+    local q=ex:get_charge_info();assert(close(q.charge,old.charge-0.2))
+    local _,d,flag,mass=inspect(es,true)
+    assert(flag==1 and close(d.battery_charge/255,q.charge,1/255) and close(mass,s.expected_exo_mass))
+    s.saved_charge=q.charge;s.phase="saved";key():set("state",s)
+    assert(not getFS():exist("$game_saves$",SAVE..".scop"),"fixture save name reused")
+    log(string.format("SAME_CALLBACK_SAVE_ENTER charge=%.6f native_state_q8=%d weight=%.6f",q.charge,d.battery_charge,mass))
+    get_console():execute("save "..SAVE)
+    assert(getFS():exist("$game_saves$",SAVE..".scop"),"fresh native IX save absent")
+    log("SAVE_PUBLISHED "..SAVE..".scop")
+    run.done=true
+end
+local function reload(actor,owned,s)
+    assert(s.tag==TAG and s.mode==MODE and s.phase=="saved" and type(s.exo)=="number" and type(s.bread)=="number" and type(s.battery)=="number")
+    local exo,es=actual(actor,owned,s.exo,"exo_military_outfit")
+    local bread,bs=actual(actor,owned,s.bread,"bread")
+    if not (exo and bread) then return end
+    if MODE=="physical" then assert(not owned[s.battery] and not alife():object(s.battery),"consumed battery resurrected")
+    else assert(actual(actor,owned,s.battery,"akkumulytor"),"script control physical battery absent on reload") end
+    local ex=assert(exo:get_exo_outfit());local q=ex:get_charge_info()
+    local _,d,flag,mass=inspect(es,true);local _,bd,bf,bm=inspect(bs,false)
+    assert(ex:is_charged() and q.section=="akkumulytor" and close(q.charge,s.saved_charge,1/255) and
+        d.battery_section=="akkumulytor" and close(d.battery_charge/255,s.saved_charge,1/255) and
+        flag==1 and close(mass,s.expected_exo_mass) and close(exo:item_weight(),mass) and
+        bf==1 and bd.weight_override and close(bm,s.bread_weight) and close(bread:item_weight(),bm),"fresh IX reload persisted state mismatch")
+    noop(bs,false);noop(es,true)
+    log(string.format("RELOAD_ACTUAL_PASS exo=%d bread=%d saved_charge=%.6f client_charge=%.6f cse_charge=%.6f cse_raw_q8=%d mass=%.6f",
+        s.exo,s.bread,s.saved_charge,q.charge,d.battery_charge/255,d.battery_charge,mass))
+    run.state=s;run.pre_eject={}
+    for id,item in pairs(owned) do
+        run.pre_eject[id]=item:section()
+        assert(item:section()~="akkumulytor" or (MODE=="script" and id==s.battery),"unexpected other battery before ejection")
+    end
+    if MODE=="script" then
+        local snap=ex:discharge() -- original omitted flag: false storage path
+        assert(snap.section=="akkumulytor" and close(snap.charge,s.saved_charge,1/255) and
+            not ex:is_charged() and close(exo:item_weight(),s.expected_exo_mass),"published omitted-argument discharge failed")
+        local _,cleared,clear_flag,clear_mass=inspect(es,true)
+        local cnt=0;for _,it in pairs(inv(actor)) do if it:section()=="akkumulytor" then cnt=cnt+1 end end
+        assert(cnt==1 and cleared.battery_section=="" and close(cleared.battery_charge,0) and clear_flag==1 and close(clear_mass,s.expected_exo_mass),"omitted discharge changed native persistent mass or materialized item")
+        ex:set_charge(snap.section,snap.charge)
+        local out=ex:discharge(true)
+        assert(out.section==snap.section and close(out.charge,snap.charge,1/255),"published true ejection snapshot invalid")
+        s.expected_eject_mass=math.max(0,s.expected_exo_mass-s.battery_weight)
+        log(string.format("SCRIPT_TRUE_EJECT_REQUEST exo=%d expected_mass_after=%.6f retained_control=%d UI_not_tested=true",s.exo,s.expected_eject_mass,s.battery))
+    else
+        s.expected_eject_mass=s.base_exo
+        log(string.format("READY_UI_EJECT exo=%d installed_charge=%.6f expected_mass_after=%.6f",s.exo,q.charge,s.base_exo))
+    end
+    run.phase="await_eject";run.phase_tick=run.ticks
+end
+local function observe_eject(actor,owned)
+    local s=run.state
+    local exo,es=actual(actor,owned,s.exo,"exo_military_outfit")
+    local bread=actual(actor,owned,s.bread,"bread")
+    assert(exo and bread)
+    local ex=assert(exo:get_exo_outfit())
+    if ex:is_charged() then return end
+    local count,newid,newobj=0,nil,nil
+    for id,item in pairs(owned) do
+        if item:section()=="akkumulytor" and not run.pre_eject[id] then count=count+1;newid=id;newobj=item end
+    end
+    if count==0 then return end
+    assert(count==1,"duplicate physical ejected battery") -- old numeric ID may legitimately be recycled
+    local _,bs=actual(actor,owned,newid,"akkumulytor");if not bs then return end
+    local _,d,flag,mass=inspect(es,true)
+    assert(next(ex:get_charge_info())==nil and d.battery_section=="" and close(d.battery_charge,0) and
+        close(newobj:condition(),s.saved_charge,1/255) and flag==1 and close(mass,s.expected_eject_mass) and
+        close(exo:item_weight(),s.expected_eject_mass) and close(bread:item_weight(),s.bread_weight),"true physical eject mass/condition rollback failed")
+    if MODE=="script" then assert(actual(actor,owned,s.battery,"akkumulytor"),"script true touched physical control item") end
+    log(string.format("EJECT_ACTUAL_PASS new_battery_id=%d exact_count=1 id_reused=%d charge=%.6f exo_mass_restored=%.6f",newid,newid==s.battery and 1 or 0,newobj:condition(),mass))
+    if MODE=="script" then log("PASS actual native published Lua battery/weight save/load/false+true ejection; PHYSICAL_UI_NOT_TESTED")
+    else log("PASS actual native disposable mass/physical attach/save/load/eject; campaign not tested") end
+    run.done=true
+end
+local function bound_key(name)
+    local action=key_bindings[name]
+    if type(action)~="number" or level.is_block_action(action)~=false or any_binded_key_for_action_pressed_c(action)~=false then return nil end
+    for slot=0,1 do
+        local dik=bind_to_dik(action,slot)
+        if type(dik)=="number" and dik>0 and dik_to_bind(dik)==action and key_state(dik)==false then return dik end
+    end
+    return nil
+end
+local function normal_state(actor)
+    return level.present() and db and db.actor and actor:id()==db.actor:id() and actor:alive() and
+        game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and
+        not game.has_active_tutorial() and level.is_ui_shown() and not level.main_input_receiver() and
+        not actor:is_talking() and has_info("intro_dream_done") and not Timer:has("op22_intro_dream_retry") and
+        (MODE=="script" or bound_key("kINVENTORY")~=nil)
+end
+-- Native engine input, not a menu-handler invocation. The integration owner
+-- reviews actual in-engine screenshot files and supplies one bounded UI
+-- coordinate per one-shot, strict tag/phase/sequence gate. This test never
+-- creates widgets, changes input bindings, bypasses modal guards or claims UI
+-- success from a scripted state setter.
+local function native_press(dik)
+    if type(dik)~="number" or dik<=0 or key_state(dik)~=false then return false end
+    local action=dik_to_bind(dik)
+    if type(action)=="number" and level.is_block_action(action)~=false then return false end
+    local ok=pcall(level.press_action,dik)
+    local release_ok=pcall(level.release_action,dik)
+    return ok and release_ok
+end
+local function rect(w)
+    local r=Frect();w:GetAbsoluteRect(r);return r
+end
+local function contains(r,x,y)
+    return x>=r.x1 and x<r.x2 and y>=r.y1 and y<r.y2
+end
+local function menu_top(u)
+    local m=ActorMenu.get_actor_menu();local top=level.main_input_receiver()
+    if not m or not m:IsShown() or not top or m:WindowName()~=u.name or top:WindowName()~=u.name then return nil end
+    -- Native enum EMenuMode::mmInventory is exactly 1 in UIActorMenuBase.h.
+    local inventory_mode=EMenuMode and EMenuMode.mmInventory or 1
+    if m:GetMenuMode()~=inventory_mode then return nil end
+    return m
+end
+local function ui_capture(u,verb)
+    local m=menu_top(u)
+    if not m then return false end
+    local r=rect(m);local name="op22_exo_"..TAG.."_"..run.logmode.."_"..u.seq.."_"..verb
+    get_console():execute("screenshot "..name)
+    log(string.format("UI_CAPTURE prefix=%s actual_receiver=%s root_rect=%.3f,%.3f,%.3f,%.3f",
+        name,u.name,r.x1,r.y1,r.x2,r.y2))
+    return true
+end
+local function ui_selected(m)
+    local item=m:get_drag_item();return item and item:id() or nil
+end
+local function ui_outfit(actor)
+    return actor:item_in_slot(op22_compat.slots.OUTFIT)
+end
+local function ui_restore(u)
+    local m=ActorMenu.get_actor_menu()
+    if m and m:WindowName()==u.name then m:SetWindowName(u.oldname) end
+end
+local function ui_drive(actor)
+    if MODE~="physical" or (run.phase~="await_attach" and run.phase~="await_eject") then return false end
+    local s=run.state
+    if not run.ui then
+        if not normal_state(actor) then return true end
+        local m=ActorMenu.get_actor_menu();if not m or m:IsShown() then return true end
+        local current=ui_outfit(actor)
+        if run.phase=="await_attach" and current and current:id()~=s.exo then
+            log("PHYSICAL_UI_INCONCLUSIVE equipped original outfit not displaced")
+            run.done=true;return true
+        end
+        local key=bound_key("kINVENTORY");if not key then return true end
+        local old=m:WindowName();local name="op22_exo_"..TAG.."_"..run.logmode
+        m:SetWindowName(name)
+        run.ui={seq=0,name=name,oldname=old,closing=false,selected=nil,action_sent=false}
+        if not native_press(key) then
+            ui_restore(run.ui);log("PHYSICAL_UI_INCONCLUSIVE normal bound inventory input blocked");run.done=true;return true
+        end
+        if not menu_top(run.ui) then
+            ui_restore(run.ui);log("PHYSICAL_UI_INCONCLUSIVE normal bound inventory did not present actual top menu");run.done=true;return true
+        end
+        log("NATIVE_UI_OPEN actual_inventory_receiver=true bound_dik="..key)
+        -- Capture after the actual open, then once on next binder tick. Root
+        -- may review the rendered later image; never treat request as proof.
+        ui_capture(run.ui,"open")
+        run.ui.capture_next="open_render"
+        return true
+    end
+    local u=run.ui
+    if u.closing and not level.main_input_receiver() then
+        ui_restore(u);run.ui_closed=true
+        return false
+    end
+    if run.ui_closed then return false end
+    local m=menu_top(u);if not m then
+        log("PHYSICAL_UI_INCONCLUSIVE actual inventory receiver unavailable");ui_restore(u);run.done=true;return true
+    end
+    if u.capture_next then
+        local v=u.capture_next;u.capture_next=nil;ui_capture(u,v);return true
+    end
+    -- Exact one-shot input gate, generated by root after screenshot review.
+    local path=string.format("%s/op22_exo_%s_%s_step_%03d.txt",APP,TAG,run.logmode,u.seq+1)
+    local f=io.open(path,"r");if not f then return true end
+    local line=f:read("*l");local extra=f:read("*l");f:close()
+    local tag,mode,seq,verb,sx,sy,digest=(line or ""):match("^([a-z0-9_]+) ([a-z]+) (%d+) ([a-z_]+) ([%d.]+) ([%d.]+) ([a-z0-9%-]+)$")
+    assert(not extra and tag==TAG and mode==run.logmode and tonumber(seq)==u.seq+1,"invalid physical UI gate")
+    u.seq=u.seq+1
+    local x,y=tonumber(sx),tonumber(sy)
+    local function reject(reason)
+        log("UI_STEP_REJECT seq="..u.seq.." action="..tostring(verb).." reason="..reason)
+        u.capture_next="reject";return true
+    end
+    if verb=="capture" then u.capture_next="requested";return true end
+    if verb=="close" then
+        if not u.action_sent then return reject("no reviewed native charge/eject input yet") end
+        local key=bound_key("kINVENTORY")
+        if not key or not native_press(key) then return reject("normal inventory close binding unavailable") end
+        u.closing=true;log("NATIVE_UI_CLOSE key="..key)
+        return true
+    end
+    if not digest or #digest~=64 or not digest:match("^[0-9a-f]+$") then return reject("missing reviewed screenshot SHA") end
+    if not x or not y or x~=x or y~=y or not contains(rect(m),x,y) then return reject("point outside native inventory rect") end
+    local expected=nil
+    if verb=="select_exo" then expected=s.exo
+    elseif verb=="select_battery" and run.phase=="await_attach" then
+        local outfit=ui_outfit(actor);if not outfit or outfit:id()~=s.exo then return reject("disposable exo not equipped") end
+        expected=s.battery
+    end
+    if expected then
+        SetCursorPosition(vector2():set(x,y));local p=GetCursorPosition()
+        if not(close(p.x,x,.1) and close(p.y,y,.1)) then return reject("actual cursor did not move to reviewed point") end
+        if not native_press(DIK_keys.MOUSE_2) then return reject("native mouse right input blocked") end
+        local selected=ui_selected(m);local box=m:FindWindow("property_box")
+        if selected~=expected or not box or not box:IsShown() then
+            u.selected=nil;return reject("native selected ID mismatch expected="..expected.." actual="..tostring(selected))
+        end
+        u.selected=expected
+        local br=rect(box);log(string.format("NATIVE_UI_SELECT_PASS action=%s id=%d box=%.3f,%.3f,%.3f,%.3f screenshot_sha=%s",
+            verb,expected,br.x1,br.y1,br.x2,br.y2,digest))
+        u.capture_next=verb;return true
+    end
+    -- Only a reviewed click within the actual native property box, on the
+    -- expected selected real object, may invoke the ordinary menu action.
+    local required=run.phase=="await_attach" and (verb=="equip" and s.exo or verb=="charge" and s.battery) or
+        run.phase=="await_eject" and (verb=="eject" and s.exo)
+    if not required or u.selected~=required or ui_selected(m)~=required then return reject("wrong action/actual selected object") end
+    local box=m:FindWindow("property_box");if not box or not box:IsShown() or not contains(rect(box),x,y) then return reject("point outside actual shown property box") end
+    if verb=="equip" then
+        local old=ui_outfit(actor);if old then return reject("no empty outfit slot; existing outfit not displaced") end
+    elseif verb=="charge" then
+        local eq=ui_outfit(actor);if not eq or eq:id()~=s.exo or u.action_sent then return reject("wrong equipped exo or duplicate charge") end
+    elseif verb=="eject" and u.action_sent then return reject("duplicate eject") end
+    SetCursorPosition(vector2():set(x,y));local p=GetCursorPosition()
+    if not(close(p.x,x,.1) and close(p.y,y,.1) and box:IsCursorOverWindow()) then return reject("cursor not over actual property box") end
+    if not native_press(DIK_keys.MOUSE_1) then return reject("native mouse left input blocked") end
+    if verb=="charge" or verb=="eject" then u.action_sent=true end
+    u.selected=nil
+    log(string.format("NATIVE_UI_ACTION_CLICK action=%s id=%d point=%.3f,%.3f screenshot_sha=%s",verb,required,x,y,digest))
+    u.capture_next=verb;return true
+end
+local function begin_native_jump(actor,owned)
+    local s=run.state;local exo=actual(actor,owned,s.exo,"exo_military_outfit")
+    local eq=ui_outfit(actor);local dik=bound_key("kJUMP")
+    if not(exo and eq and eq:id()==s.exo and dik) then
+        log("NATIVE_JUMP_INCONCLUSIVE ordinary equipped jump binding unavailable")
+        run.phase="ready_save";return
+    end
+    for _,n in ipairs({"kFWD","kBACK","kL_STRAFE","kR_STRAFE","kSPRINT_TOGGLE","kJUMP"}) do
+        local action=key_bindings[n]
+        if type(action)=="number" and any_binded_key_for_action_pressed_c(action)~=false then
+            log("NATIVE_JUMP_INCONCLUSIVE physical movement key held");run.phase="ready_save";return
+        end
+    end
+    local cfg=system_ini();local rate=cfg:r_float("exo_military_outfit","discharge_jump")
+    local cond=exo:condition();local ex=assert(exo:get_exo_outfit());local q=ex:get_charge_info()
+    if not(cond>0 and rate>0 and q.charge>rate/cond) then log("NATIVE_JUMP_INCONCLUSIVE insufficient actual charge or outfit condition");run.phase="ready_save";return end
+    run.jump={dik=dik,before=q.charge,expected=rate/cond,exo=s.exo}
+    local ok=pcall(level.press_action,dik) -- normal actual key press; release on next actor tick
+    if not ok then pcall(level.release_action,dik);run.jump=nil;run.phase="ready_save";log("NATIVE_JUMP_INCONCLUSIVE native press failed");return end
+    log(string.format("NATIVE_JUMP_PRESS dik=%d charge=%.9f expected_one_control_cost=%.9f",dik,q.charge,run.jump.expected))
+end
+local function finish_native_jump(actor)
+    local j=run.jump;if not j then return end
+    run.jump=nil;pcall(level.release_action,j.dik)
+    local exo=actual(actor,inv(actor),j.exo,"exo_military_outfit")
+    local q=exo and exo:get_exo_outfit():get_charge_info()
+    local delta=q and j.before-q.charge or 0
+    if close(delta,j.expected,0.000002) then
+        log(string.format("NATIVE_JUMP_ACTUAL_PASS charge_delta=%.9f expected=%.9f released=true",delta,j.expected))
+    else
+        log(string.format("NATIVE_JUMP_INCONCLUSIVE delta=%.9f expected_one=%.9f released=true ordinary restrictions may block or repeat",delta,j.expected))
+    end
+    run.phase="ready_save"
+end
+function tick(actor)
+    if run.done or not actor then return end
+    run.ticks=run.ticks+1;run.first_wall=run.first_wall or os.time()
+    if run.jump then guard();finish_native_jump(actor);return end
+    if game.has_active_tutorial() and game.active_tutorial_name()=="intro_dream2" then run.saw_tutorial=true end
+    if MODE=="physical" and (run.phase=="await_attach" or run.phase=="await_eject") then
+        guard()
+        if ui_drive(actor) then return end
+    end
+    -- Do not act during original dream, delayed retry, scripted aftermath,
+    -- autopause, hidden HUD, or disabled/occupied input. Fresh creation must
+    -- see actual tutorial complete or wait >=150s wall time, then four stable
+    -- eligible ticks. A loaded fixture save already passed original intro.
+    if run.ticks<12 or not normal_state(actor) then run.normal_ticks=0;return end
+    guard()
+    local saved=run.phase=="new" and key():get("state") or nil
+    -- Native continual device clock includes real time while paused, so a
+    -- binder first invoked after the original movie need not wait another
+    -- 150 seconds. The named retry/tut/HUD/input gates still must all pass.
+    local elapsed=type(device().dwtime_continual)=="number" and device().dwtime_continual>=150000
+    local seed_ready=SEEDED=="yes" and level.name()=="l01_escape" and actor:has_info("zvezdochet_talk_start") and
+        actor:has_info("x_first_run") and actor:has_info("global_dialogs") and not story_object(91)
+    if SEEDED=="yes" and run.phase=="new" and not saved and not seed_ready then
+        -- Refuse accidental fresh-game launch; no direct quest/flag changes.
+        if not run.seed_warning then run.seed_warning=true;log("SEED_POSTQUEST_INCONCLUSIVE actual first quest state not yet present") end
+        run.normal_ticks=0;return
+    end
+    if run.phase=="new" and not saved and not seed_ready and not run.saw_tutorial and not elapsed and os.time()-run.first_wall<150 then
+        run.normal_ticks=0;return
+    end
+    run.normal_ticks=(run.normal_ticks or 0)+1
+    if run.normal_ticks<4 then return end
+    local owned=inv(actor)
+    if run.phase=="new" then
+        if saved then
+            if saved.phase=="prepared" and MODE=="physical" then run.logmode="create";run.phase="reload_prepared"
+            else run.logmode="reload";run.phase="reload" end
+            run.state=saved
+        else
+            if seed_ready then log("SEED_POSTQUEST_CONFIRMED actual zvez/first_run/global_dialogs flags and absent story91 read-only") end
+            log("INTRO_NORMAL_READY actual flag=true retry_timer=false tutorial=false HUD=true four_stable_ticks=true")
+            begin(actor,owned);return
+        end
+    end
+    if run.phase=="waiting_owned" then owned_ready(actor,owned)
+    elseif run.phase=="ready_setup_save" then save_setup(actor,owned)
+    elseif run.phase=="reload_prepared" then reload_prepared(actor,owned,run.state)
+    elseif run.phase=="await_attach" then observe_attach(actor,owned)
+    elseif run.phase=="native_jump" then begin_native_jump(actor,owned)
+    elseif run.phase=="ready_save" then save_now(actor,owned)
+    elseif run.phase=="reload" then reload(actor,owned,run.state)
+    elseif run.phase=="await_eject" then observe_eject(actor,owned) end
+end

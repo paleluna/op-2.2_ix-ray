@@ -1,0 +1,42 @@
+--- a/gamedata/scripts/m_netpk.script
++++ b/gamedata/scripts/m_netpk.script
+@@ -2794,7 +2794,10 @@
+ 	}
+ 	self.st_props = {
+ 		{ name = 'condition', type = 'f32', default = 1.0 },
+-		{ name = 'upgrades', type = 'l32szv', default = {} }
++		{ name = 'upgrades', type = 'l32szv', default = {} },
++		-- IX current native v136 CSE_ALifeItem state (actual persisted mass).
++		{ name = 'weight_override', type = 'b8', default = false },
++		{ name = 'weight', type = 'f32', default = 0 }
+ 	}
+ 	self.up_props = {
+ 		{ name = 'num_items', type = 'h8', default = 0 },
+@@ -2813,6 +2816,18 @@
+ 		{ name = 'condition',      type = 'f32',   default = 1.0                          }, -- состояние предмета (износ)
+ 		{ name = 'ph_shell_enable',type = 'b8',    default = true                         }, -- имеет физ.оболочку (не имеет владельна)
+ 	}
++end
++function net_cse_alife_inventory_item:_write_st_props(data,pk)
++	-- Preserve explicit false on the actual native mass override flag.
++	-- Do not coerce it to numeric zero via the generic truthy fallback.
++	for _,prop in ipairs(self.st_props) do
++		if can_ver(prop.ver) then
++			local value = data[prop.name]
++			if value == nil then value = prop.default end
++			if value == nil then value = 0 end
++			this["_w_"..prop.type](pk, value)
++		end
++	end
+ end
+ function net_cse_alife_inventory_item:_read_up_props(ret,pk)
+ 	-- item packet hooks
+@@ -2955,7 +2970,7 @@
+ 
+ class "net_cse_alife_item_exo_outfit" (net_base)
+ function net_cse_alife_item_exo_outfit:__init(obj,mode)
+-	super(obj, mode, only_up(mode), "cse_alife_item_exo_outfit")
++	super(obj, mode, mode, "cse_alife_item_exo_outfit")
+ 	self.bases = {
+ 		net_cse_alife_item_custom_outfit(nil, mode)
+ 	}

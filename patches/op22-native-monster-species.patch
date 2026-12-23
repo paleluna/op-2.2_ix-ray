@@ -1,0 +1,91 @@
+--- a/src/xrServerEntities/xrServer_Objects_ALife_Monsters_script4.cpp
++++ b/src/xrServerEntities/xrServer_Objects_ALife_Monsters_script4.cpp
+@@ -13,6 +13,7 @@
+ #include "alife_human_brain.h"
+ #ifdef XRGAME_EXPORTS
+ #include "relation_registry.h"
++#include "monster_community.h"
+ #endif // #ifdef XRGAME_EXPORTS
+ 
+ using namespace luabind;
+@@ -54,6 +55,19 @@
+ 	return						(monster->m_smart_terrain_id);
+ }
+ #ifdef XRGAME_EXPORTS
++// Original OP CSE species is a configured MONSTER_COMMUNITY identity, not a class ID.
++static const char* op22_cse_monster_species(CSE_ALifeMonsterAbstract* monster)
++{
++	if (!monster || !pSettings || !pSettings->section_exist(monster->s_name) ||
++		!pSettings->line_exist(monster->s_name, "species"))
++		return nullptr;
++	const char* species = pSettings->r_string(monster->s_name, "species");
++	if (!species || !*species)
++		return nullptr;
++	const auto* community = MONSTER_COMMUNITY::GetById(MONSTER_COMMUNITY_ID(species), true);
++	return community ? *community->id : nullptr;
++}
++
+ float travel_speed					(CSE_ALifeMonsterAbstract *self_)
+ {
+ 	return						(self_->m_fGoingSpeed);
+@@ -101,6 +115,7 @@
+ 		.def("smart_terrain_task_activate",		&smart_terrain_task_activate)
+ 		.def("smart_terrain_task_deactivate",	&smart_terrain_task_deactivate)
+ #ifdef XRGAME_EXPORTS
++		.def("monster_species", &op22_cse_monster_species)
+ 		.def("travel_speed",					&travel_speed)
+ 		.def("travel_speed",					&travel_speed2)
+ 		.def("current_level_travel_speed",		&current_level_travel_speed)
+--- a/src/xrGame/script_game_object.h
++++ b/src/xrGame/script_game_object.h
+@@ -428,6 +428,7 @@
+ 			void					SetHudInfoHidden(bool Hidden);
+ 			const char*				CharacterIcon		();
+ 			const char*				CharacterCommunity	();
++			const char* MonsterSpecies();
+ 			int					CharacterRank		();
+ 			int					CharacterReputation	();
+ 
+--- a/src/xrGame/script_game_object_inventory_owner.cpp
++++ b/src/xrGame/script_game_object_inventory_owner.cpp
+@@ -31,6 +31,7 @@
+ #include "InfoPortion.h"
+ #include "ai/stalker/ai_stalker.h"
+ #include "ai/monsters/basemonster/base_monster.h"
++#include "monster_community.h"
+ #include "WeaponMagazined.h"
+ #include "agent_manager.h"
+ #include "agent_member_manager.h"
+@@ -963,6 +964,22 @@
+ 	return 0;
+ }
+ 
++// OP-2.2 online species follows the live native community, including runtime changes.
++const char* CScriptGameObject::MonsterSpecies()
++{
++	CBaseMonster* monster = object().cast_base_monster();
++	if (!monster || !monster->monster_community)
++	{
++		ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "monster_species available only for monsters");
++		return nullptr;
++	}
++	const auto index = monster->monster_community->index();
++	if (index == NO_MONSTER_COMMUNITY_INDEX)
++		return nullptr;
++	const auto* community = MONSTER_COMMUNITY::GetByIndex(index, true);
++	return community ? *community->id : nullptr;
++}
++
+ void CScriptGameObject::SetCharacterCommunity(const char* comm, int squad, int group)
+ {
+ 	CInventoryOwner* pInventoryOwner = object().cast_inventory_owner();
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -558,6 +558,7 @@
+ 		.def("set_character_reputation",	&CScriptGameObject::SetCharacterReputation)
+ 		.def("change_character_reputation",	&CScriptGameObject::ChangeCharacterReputation)
+ 		.def("character_community",			&CScriptGameObject::CharacterCommunity)
++		.def("monster_species", &CScriptGameObject::MonsterSpecies)
+ 		.def("set_character_community",		&CScriptGameObject::SetCharacterCommunity)
+ 
+ 		.def("get_actor_relation_flags",	&CScriptGameObject::get_actor_relation_flags)

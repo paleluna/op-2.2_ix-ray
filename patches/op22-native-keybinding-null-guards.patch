@@ -1,0 +1,76 @@
+--- a/src/xrGame/ui/UIKeyBinding.cpp
++++ b/src/xrGame/ui/UIKeyBinding.cpp
+@@ -67,13 +67,19 @@
+ 
+ 			shared_str exe					= xml_doc.ReadAttrib("command",j,"exe");
+ 
+-#ifdef DEBUG
+-			if ( kNOTBINDED == action_name_to_id(*exe) )
++			// Old OP actions may not exist in this IX build. Do not construct
++			// two editable CUIEditKeyBind objects with null m_action in Release.
++			// Keep the actual original translated action visible, explicitly N/A.
++			if (kNOTBINDED == action_name_to_id(*exe))
+ 			{
+-				Msg("action [%s] not exist. update data",exe.c_str());
++				const char* caption = pItem->TextItemControl()->GetText();
++				xr_string unavailable = caption ? caption : command_id.c_str();
++				unavailable += " [IX-Ray: N/A]";
++				pItem->TextItemControl()->SetText(unavailable.c_str());
++				pItem->Enable(false);
++				Msg("! OP22 legacy key binding unavailable: [%s]", exe.c_str());
+ 				continue;
+ 			}
+-#endif
+ 			
+ 			float item_width				= m_header[1].GetWidth() - 3.0f - 2.0f * ColumnPadding;
+ 			float item_pos					= m_header[1].GetWndPos().x + ColumnPadding;
+--- a/src/xrUI/Widgets/UIEditKeyBind.cpp
++++ b/src/xrUI/Widgets/UIEditKeyBind.cpp
+@@ -96,6 +96,11 @@
+ 
+ bool CUIEditKeyBind::OnMouseDown(int mouse_btn)
+ {
++	if (!m_action)
++	{
++		SetEditMode(false);
++		return false;
++	}
+ 	if (m_bIsEditMode)
+ 	{		
+ 		string64 message;
+@@ -128,6 +133,11 @@
+ 
+ bool CUIEditKeyBind::OnKeyboardAction(int dik, EUIMessages keyboard_action)
+ {
++	if (!m_action)
++	{
++		SetEditMode(false);
++		return false;
++	}
+ 	
+ 	if (dik == MOUSE_1 || dik == MOUSE_2 || dik == MOUSE_3)
+ 		return false;
+@@ -232,6 +242,7 @@
+ 
+ void CUIEditKeyBind::BindAction2Key()
+ {
++	if (!m_action) return;
+ 	xr_string comm_unbind	= (m_bPrimary)?"unbind ":"unbind_sec ";
+ 	comm_unbind				+= m_action->action_name;
+ 	Console->Execute		(comm_unbind.c_str());
+@@ -248,6 +259,7 @@
+ 
+ void CUIEditKeyBind::OnMessage(const char* message)
+ {
++	if (!m_action || !message) return;
+ 	// message = "command=key"
+ 	int eq	= (int)strcspn(message,"=");
+ 	
+@@ -265,6 +277,7 @@
+ 		return;// fuck
+ 
+ 	_action* other_action	= action_name_to_ptr(command);
++	if (!other_action) return;
+ 	if( is_group_not_conflicted(m_action->key_group,other_action->key_group) )	
+ 		return;
+ 

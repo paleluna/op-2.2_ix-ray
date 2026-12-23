@@ -1,0 +1,16 @@
+--- a/gamedata/scripts/m_netpk.script
++++ b/gamedata/scripts/m_netpk.script
+@@ -1234,8 +1234,11 @@
+ 			if self.dbg then log("net_base:get:obj=[%s]:(%s):mode=[%s]:tail(up)=[%s]:<%s>", self.obj:name(), self.name, self._mode, t.upd.__tail_size, "Info!") end
+ 		end
+ 	end
+-if stpk:r_elapsed()~=0 or uppk:r_elapsed()~=0 then
+-		log("%s elapsed std: %i upd:%i",self.obj:name(),stpk:r_elapsed(),uppk:r_elapsed())
++	-- STATE-only and UPDATE-only intentionally omit the other packet.
++	local st_left = stpk and stpk:r_elapsed() or 0
++	local up_left = uppk and uppk:r_elapsed() or 0
++	if st_left~=0 or up_left~=0 then
++		log("%s elapsed std: %i upd:%i",self.obj:name(),st_left,up_left)
+ 	end
+ 	return t
+ end

@@ -1,0 +1,314 @@
+{
+  "method": "actual clone system.ltx include/inherit class resolution + native CSE_MonsterBase and Lua se_monster registrations, signed health, exact creature prefix and static restrictions/task fields",
+  "monster_classes": [
+    "AI_BLOOD",
+    "AI_BOAR",
+    "AI_BURER",
+    "AI_CAT",
+    "AI_CONTR",
+    "AI_DOG_B",
+    "AI_DOG_F",
+    "AI_DOG_P",
+    "AI_DOG_R",
+    "AI_FLESH",
+    "AI_FRACT",
+    "AI_GIANT",
+    "AI_HIMER",
+    "AI_POLTR",
+    "AI_SNORK",
+    "AI_TUSH",
+    "AI_ZOM",
+    "SM_BLOOD",
+    "SM_BOARW",
+    "SM_BURER",
+    "SM_CAT_S",
+    "SM_CHIMS",
+    "SM_CONTR",
+    "SM_DOG_F",
+    "SM_DOG_P",
+    "SM_DOG_S",
+    "SM_FLESH",
+    "SM_GIANT",
+    "SM_IZLOM",
+    "SM_POLTR",
+    "SM_P_DOG",
+    "SM_SNORK",
+    "SM_TUSHK",
+    "SM_ZOMBI"
+  ],
+  "parse_unresolved_includes": [],
+  "parse_duplicate_headers": [],
+  "final": {
+    "sha": "b6843c80f6e7a7ecfb85e5d7b88b87631156fc9b215ae95391beb707713eeaa0",
+    "objects": 32852,
+    "parsed_monsters": 532,
+    "classes": {
+      "SM_DOG_P": 8,
+      "SM_FLESH": 35,
+      "SM_DOG_S": 120,
+      "SM_CHIMS": 16,
+      "SM_BURER": 20,
+      "SM_CONTR": 14,
+      "SM_BLOOD": 37,
+      "SM_SNORK": 102,
+      "SM_POLTR": 22,
+      "SM_BOARW": 51,
+      "SM_IZLOM": 4,
+      "SM_GIANT": 13,
+      "SM_TUSHK": 61,
+      "SM_P_DOG": 29
+    },
+    "dead_or_zero": 5,
+    "nonstandard_visual_monsters": [],
+    "bad_parse": [],
+    "unclassified_sections": {},
+    "missing_refs": [],
+    "ref_counts": {
+      "out": 0,
+      "in": 7
+    },
+    "ref_rows": [
+      {
+        "owner_id": 38145,
+        "owner_name": "dog_weak38145",
+        "owner_section": "dog_weak",
+        "owner_graph": 224,
+        "direction": "in",
+        "target_id": 778,
+        "target_name": "amk_zone_smallrain_average0778",
+        "target_section": "amk_zone_smallrain_average",
+        "target_class": [
+          "ZS_MBALD"
+        ],
+        "target_graph": 10,
+        "target_node": 446517,
+        "target_flags": "0xffffff3e",
+        "target_story": 4294967295,
+        "target_spawn_story": 4294967295,
+        "target_ini": "[dyn_anom]\nstatus = on\n"
+      },
+      {
+        "owner_id": 38147,
+        "owner_name": "dog_weak38147",
+        "owner_section": "dog_weak",
+        "owner_graph": 224,
+        "direction": "in",
+        "target_id": 778,
+        "target_name": "amk_zone_smallrain_average0778",
+        "target_section": "amk_zone_smallrain_average",
+        "target_class": [
+          "ZS_MBALD"
+        ],
+        "target_graph": 10,
+        "target_node": 446517,
+        "target_flags": "0xffffff3e",
+        "target_story": 4294967295,
+        "target_spawn_story": 4294967295,
+        "target_ini": "[dyn_anom]\nstatus = on\n"
+      },
+      {
+        "owner_id": 38148,
+        "owner_name": "dog_weak38148",
+        "owner_section": "dog_weak",
+        "owner_graph": 224,
+        "direction": "in",
+        "target_id": 778,
+        "target_name": "amk_zone_smallrain_average0778",
+        "target_section": "amk_zone_smallrain_average",
+        "target_class": [
+          "ZS_MBALD"
+        ],
+        "target_graph": 10,
+        "target_node": 446517,
+        "target_flags": "0xffffff3e",
+        "target_story": 4294967295,
+        "target_spawn_story": 4294967295,
+        "target_ini": "[dyn_anom]\nstatus = on\n"
+      },
+      {
+        "owner_id": 38150,
+        "owner_name": "dog_weak38150",
+        "owner_section": "dog_weak",
+        "owner_graph": 224,
+        "direction": "in",
+        "target_id": 778,
+        "target_name": "amk_zone_smallrain_average0778",
+        "target_section": "amk_zone_smallrain_average",
+        "target_class": [
+          "ZS_MBALD"
+        ],
+        "target_graph": 10,
+        "target_node": 446517,
+        "target_flags": "0xffffff3e",
+        "target_story": 4294967295,
+        "target_spawn_story": 4294967295,
+        "target_ini": "[dyn_anom]\nstatus = on\n"
+      },
+      {
+        "owner_id": 38943,
+        "owner_name": "rat_strong38943",
+        "owner_section": "rat_strong",
+        "owner_graph": 222,
+        "direction": "in",
+        "target_id": 6090,
+        "target_name": "esc_zone_radioactive_weak",
+        "target_section": "zone_radioactive_average",
+        "target_class": [
+          "ZS_RADIO"
+        ],
+        "target_graph": 223,
+        "target_node": 410297,
+        "target_flags": "0xffffff3e",
+        "target_story": 4294967295,
+        "target_spawn_story": 4294967295,
+        "target_ini": ""
+      },
+      {
+        "owner_id": 38944,
+        "owner_name": "rat_normal38944",
+        "owner_section": "rat_normal",
+        "owner_graph": 221,
+        "direction": "in",
+        "target_id": 6090,
+        "target_name": "esc_zone_radioactive_weak",
+        "target_section": "zone_radioactive_average",
+        "target_class": [
+          "ZS_RADIO"
+        ],
+        "target_graph": 223,
+        "target_node": 410297,
+        "target_flags": "0xffffff3e",
+        "target_story": 4294967295,
+        "target_spawn_story": 4294967295,
+        "target_ini": ""
+      },
+      {
+        "owner_id": 38945,
+        "owner_name": "rat_weak38945",
+        "owner_section": "rat_weak",
+        "owner_graph": 222,
+        "direction": "in",
+        "target_id": 6090,
+        "target_name": "esc_zone_radioactive_weak",
+        "target_section": "zone_radioactive_average",
+        "target_class": [
+          "ZS_RADIO"
+        ],
+        "target_graph": 223,
+        "target_node": 410297,
+        "target_flags": "0xffffff3e",
+        "target_story": 4294967295,
+        "target_spawn_story": 4294967295,
+        "target_ini": ""
+      }
+    ],
+    "referenced_target_classes": [
+      {
+        "section": "amk_zone_smallrain_average",
+        "class": "ZS_MBALD",
+        "count": 4
+      },
+      {
+        "section": "zone_radioactive_average",
+        "class": "ZS_RADIO",
+        "count": 3
+      }
+    ]
+  },
+  "seed": {
+    "sha": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+    "objects": 32822,
+    "parsed_monsters": 532,
+    "classes": {
+      "SM_DOG_P": 8,
+      "SM_FLESH": 35,
+      "SM_DOG_S": 120,
+      "SM_CHIMS": 16,
+      "SM_BURER": 20,
+      "SM_CONTR": 14,
+      "SM_BLOOD": 37,
+      "SM_SNORK": 102,
+      "SM_POLTR": 22,
+      "SM_BOARW": 51,
+      "SM_IZLOM": 4,
+      "SM_GIANT": 13,
+      "SM_TUSHK": 61,
+      "SM_P_DOG": 29
+    },
+    "dead_or_zero": 4,
+    "nonstandard_visual_monsters": [],
+    "bad_parse": [],
+    "unclassified_sections": {},
+    "missing_refs": [],
+    "ref_counts": {
+      "out": 0,
+      "in": 3
+    },
+    "ref_rows": [
+      {
+        "owner_id": 38943,
+        "owner_name": "rat_strong38943",
+        "owner_section": "rat_strong",
+        "owner_graph": 222,
+        "direction": "in",
+        "target_id": 6090,
+        "target_name": "esc_zone_radioactive_weak",
+        "target_section": "zone_radioactive_average",
+        "target_class": [
+          "ZS_RADIO"
+        ],
+        "target_graph": 223,
+        "target_node": 410297,
+        "target_flags": "0xffffff3e",
+        "target_story": 4294967295,
+        "target_spawn_story": 4294967295,
+        "target_ini": ""
+      },
+      {
+        "owner_id": 38944,
+        "owner_name": "rat_normal38944",
+        "owner_section": "rat_normal",
+        "owner_graph": 221,
+        "direction": "in",
+        "target_id": 6090,
+        "target_name": "esc_zone_radioactive_weak",
+        "target_section": "zone_radioactive_average",
+        "target_class": [
+          "ZS_RADIO"
+        ],
+        "target_graph": 223,
+        "target_node": 410297,
+        "target_flags": "0xffffff3e",
+        "target_story": 4294967295,
+        "target_spawn_story": 4294967295,
+        "target_ini": ""
+      },
+      {
+        "owner_id": 38945,
+        "owner_name": "rat_weak38945",
+        "owner_section": "rat_weak",
+        "owner_graph": 222,
+        "direction": "in",
+        "target_id": 6090,
+        "target_name": "esc_zone_radioactive_weak",
+        "target_section": "zone_radioactive_average",
+        "target_class": [
+          "ZS_RADIO"
+        ],
+        "target_graph": 223,
+        "target_node": 410297,
+        "target_flags": "0xffffff3e",
+        "target_story": 4294967295,
+        "target_spawn_story": 4294967295,
+        "target_ini": ""
+      }
+    ],
+    "referenced_target_classes": [
+      {
+        "section": "zone_radioactive_average",
+        "class": "ZS_RADIO",
+        "count": 3
+      }
+    ]
+  }
+}

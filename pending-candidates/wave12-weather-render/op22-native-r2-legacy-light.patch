@@ -1,0 +1,12 @@
+--- a/src/Layers/xrRenderPC_R2/r2_rendertarget_phase_combine.cpp
++++ b/src/Layers/xrRenderPC_R2/r2_rendertarget_phase_combine.cpp
+@@ -164,6 +164,9 @@
+ 		RCache.set_c				("Ldynamic_dir",	sundir	);
+ 
+ 		RCache.set_c				("env_color",		envclr	);
++		// The legacy OP deferred shader used the existing sky-based envclr RGB.
++		// Pass its exact units and loaded weather format independently of skybox brightness.
++		RCache.set_c("L_soc_legacy_environment", envclr.x, envclr.y, envclr.z, envdesc.old_style ? 1.f : 0.f);
+ 		RCache.set_c				("fog_color",		fogclr	);
+ 		RCache.set_c				("ssao_params",		fSSAONoise, fSSAOKernelSize, 0.0f, 0.0f);
+ 		RCache.Render				(ERHI_PRIMITIVE_TOPOLOGY::TRIANGLE_LIST,Offset,0,4,0,2);

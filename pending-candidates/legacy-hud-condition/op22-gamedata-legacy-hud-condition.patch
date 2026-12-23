@@ -1,0 +1,9 @@
+--- a/gamedata/configs/system.ltx
++++ b/gamedata/configs/system.ltx
+@@ -418,3 +418,6 @@
+ #include "mp\deathmatch_game.ltx"
+ #include "mp\teamdeathmatch_game.ltx"
+ #include "mp\artefacthunt_game.ltx"
++
++[op22_compatibility]
++legacy_hud_condition = true ; Original OP HUD visibility and condition rules are independent.

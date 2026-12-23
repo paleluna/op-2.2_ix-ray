@@ -1,0 +1,32 @@
+--- a/gamedata/scripts/level_weathers.script
++++ b/gamedata/scripts/level_weathers.script
+@@ -167,7 +167,7 @@
+ -- update weather selection
+ -- used on game load / level change with force = 0 to resume last weather
+ -- and on timed update with force = 1 to do dynamic weather updates
+-function WeatherManager:select_weather(force)
++function WeatherManager:select_weather(force, initialize_native_weather)
+     local tmp_dyn_weather = self.dyn_weather
+     if force then
+         -- load list of transitions that complete / initiate at this time of day
+@@ -284,7 +284,10 @@
+ 		if _G.Inventory:on_belt("af_idol_monolita") then -- убираем условие, при котором, одетый на пояс Идол Монолита, улучшает погоду and has_info("snp_almaz3") then
+ 			level.set_weather("default",true)
+ 		else
+-			level.set_weather(self.cur_weather,false)
++			-- On level/actor reset, discard the preloaded unrelated native cycle.
++			-- Timed dynamic changes retain their original interpolation; active WFX is not cancelled.
++			local initialize = initialize_native_weather == true and not level.is_wfx_playing()
++			level.set_weather(self.cur_weather,initialize)
+ 		end
+ 	end
+ end
+@@ -315,7 +318,7 @@
+         self:convert_savedgame()
+     end
+ 
+-    self:select_weather(false)
++    self:select_weather(false,true)
+ end
+ 
+ -- save states by encoding the necessary state variables

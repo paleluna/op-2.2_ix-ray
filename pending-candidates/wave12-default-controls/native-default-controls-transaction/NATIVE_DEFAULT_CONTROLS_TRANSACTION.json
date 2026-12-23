@@ -1,0 +1,38 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "f22f89ded3e1aaa3e70e1c301f4e3e528c049c316755565993432baab9bafc29",
+  "files": [
+    {
+      "file": "src/xrUI/Widgets/UIOptionsManager.h",
+      "before_sha256": "99c753cc7bf8d561cdd5dbc1869b5dbf0e8cb59708b171e31b7160931555f774",
+      "after_sha256": "7bc17325180a62233a375f4e05a6782b683fd56eb967b1452d05c85056280c54"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIOptionsManager.cpp",
+      "before_sha256": "d6ebfb324d51ae1dabf8c41cba44fe036dfa05c8753d5d56ea9e90dc13b329e1",
+      "after_sha256": "315fe4bb369109590109129ef830af01ea2a539e38504e1323bc56e777ea99e3"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIEditKeyBind.h",
+      "before_sha256": "bd881bf12fc4543a6119b1b02a07b9d687289af0d18f6eecaee22448dbc609fb",
+      "after_sha256": "e2fe81afd21d8315be2258d5c03e68f6088f1d5ebfb32e865644b8994a492263"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIEditKeyBind.cpp",
+      "before_sha256": "449198f986ee43db10b15138eba0958f44edfcb1458ae619ec300bbc6d4fb9eb",
+      "after_sha256": "e4800543df0d58bef64ab1ed2e721138a74894a7a49fcfc454edfc5216dc7d83"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIOptionsManagerScript.h",
+      "before_sha256": "a00e374fe652ad7aa0bb6c2a4c63672f5359db6ab43050f7397a98a015833048",
+      "after_sha256": "8d3dc2c6f3e8ee69d82c9cd6869e2958e1b1462a76a782b01aa1a9a62b976acc"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIOptionsManagerScript.cpp",
+      "before_sha256": "de3bca1e429585305a59cddbb308b52fb7cbd3cd6ccc44528f81ce9999b0eb2a",
+      "after_sha256": "55ab6860f37b41dde29800153fb8709f09b1e1206cd21e7b9b58ac8158e782e3"
+    }
+  ],
+  "scope": "Read exact native stock base+platform defaults into UI-only keyboard preview, no binding mutation until Accept. Actual native default_controls after source revalidation, Cancel clears pending and leaves keyboard/gamepad/console/quick slots unchanged. Native row conflicts mirror both action and key groups. No arbitrary/recursive default config commands.",
+  "validation": "Exact source replay and git apply --check; full native build/runtime pending."
+}

@@ -1,0 +1,150 @@
+{
+  "test": "RUNTIME_TEST_82_POSTQUEST_STATE_ONLY_MODE_SAFE_VERIFIED",
+  "status": "PASS actual fresh IX first quest reload, all 7 native raw CSE and all 7 STATE-only m_netpk shape reads, quest items/task, normal HUD and exact isolated load option",
+  "scope": "Fresh IX-generated Wave10 quest autosave loaded by Wave11 v136 deployed mode-safe Lua; no original OP save migration, full campaign, or rendering parity claim",
+  "baseline": "RUNTIME_TEST_78_POSTQUEST_NATIVE_LOAD_VERIFIED strict partial due valid mode1 m_netpk diagnostic nil uppk. Identical read-only STATE-only native observer mode preserved.",
+  "input_origin": "Actual original native first quest autosave from RUNTIME_TEST_74; no synthetic fixture save or quest action",
+  "runner": {
+    "test": "wave11-postquest-load-pq02",
+    "bin": "bin_ixray_wave11",
+    "command": "-fsltx fsgame_postquest_pq02.ltx -silent_error_mode -start server(firstquest_native/single/alife/load) client(localhost)",
+    "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "natural_exit": true,
+    "ended_by_test": false,
+    "termination_reason": "natural_exit",
+    "elapsed_seconds": 64.1,
+    "exit_code": 0,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-19.21.48-paleluna.log",
+    "log_sha256": "5626740DA181B5C2CBD23D63E3F7FC8099727B588FED116D6ABDF2E8A584B35F",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [],
+    "fatal_fields": [],
+    "stack": [],
+    "reached_new_game": false
+  },
+  "controlled_pid": 32836,
+  "closure": "CloseMainWindow, exact PID+path verified, natural exit0; exclusive slot released",
+  "fresh_input_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "isolated_appdata": "_appdata_ixray_postquest_pq02",
+  "isolated_scripts": "_op22_postquest_scripts_pq02",
+  "isolated_configs": "_op22_postquest_configs_pq02",
+  "live_binder_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+  "mode_safe_manifest_sha256": "8267673c3d016066cbff2618db960c32cd63e3530233375e69d51e07bfdaa12f",
+  "mode_safe_patch_sha256": "4b5d810b162a1862217898f3f2ed2718ee6fbe34ac00b14fe6fc70922ae261ac",
+  "fixture_manifest_sha256": "55343b77dc010dac09bbae751689a051ef5a5958af7b5e95ee6c08c2e010c519",
+  "evidence_root": ".local/agent-staging/actor-events/wave11-postquest-pq02",
+  "actual_result": {
+    "status": "PASS native postquest load state; visual inspection still required",
+    "tag": "pq02",
+    "source_save_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+    "source_and_copy_unchanged": true,
+    "native_bin": {
+      "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+      "xrGame.dll": "ca494fcdc3d5b34a48707ce5703bc6b93de0673619f9604dc46a6d25379313ba",
+      "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c"
+    },
+    "schema_sha256": "a47644b53fd21bd27ad23c2877f0458e63b3e03d82615f1ebf28016efead1409",
+    "schema_mode": "live_exact_v136_mode_safe",
+    "no_pause_on_load": true,
+    "pause_option_evidence": [
+      "PAUSE_OPTION actual=off expected=off exact_config_alias=true"
+    ],
+    "gate": {
+      "engine_log": "_appdata_ixray_postquest_pq02/logs/ixray-2026.12.23-19.21.48-paleluna.log",
+      "observed_log_sha256": "2ac5e6263d52251040a03f28cc76e431d1ca4cf84db73c45db13c90343c3a6a6",
+      "sync_marker_lines": [
+        504,
+        711
+      ],
+      "released_epoch": 1798042945.3842027,
+      "gate_sha256": "248e1b036b889ff33c55acec43bc609ed12c2e23a6f6f40f29bcb9c8ed6fb7d5"
+    },
+    "proof_sha256": "5f52590e8bc2dd35c630f1610392e469a347d9498202c7a09e609d14588bc666",
+    "native_exact_restrictors": true,
+    "codec_exact_restrictors": true,
+    "rows": [
+      [
+        "buusty_dialog.koshmar_peshera",
+        "1",
+        "1",
+        "1",
+        "39452"
+      ],
+      [
+        "arhara_dialog.moroz_sms",
+        "1",
+        "1",
+        "1",
+        "39453"
+      ],
+      [
+        "arhara_dialog.kanal_sms",
+        "1",
+        "1",
+        "1",
+        "39454"
+      ],
+      [
+        "arhara_dialog.garbage_adren_sms",
+        "1",
+        "1",
+        "1",
+        "39455"
+      ],
+      [
+        "arhara_dialog.gar_naemn_grup1_sms",
+        "1",
+        "1",
+        "1",
+        "39456"
+      ],
+      [
+        "arhara_dialog.lysyi_sms",
+        "1",
+        "1",
+        "1",
+        "39457"
+      ],
+      [
+        "arhara_dialog.sidor_piyn_sms1",
+        "1",
+        "1",
+        "1",
+        "39680"
+      ]
+    ],
+    "quest_state": [
+      "QUEST_STATE level=l01_escape actor_id=0 alive=true zvez=true first_run=true global_dialogs=true story91_absent=true medkit=1 wpn_pm=1 task_objectives=3 states=0:in_progress,1:in_progress,2:in_progress"
+    ],
+    "hud": [
+      "HUD_NATIVE_READY ui=true paused=false top=false talking=false tutorial=nil paused_on_load=false"
+    ],
+    "terminal": [
+      "PASS POSTQUEST_LOAD reason=native_raw_restrictors=true;codec_restrictors=true;quest=true;normal_hud=true;visual_inspection_required"
+    ],
+    "screenshot": {
+      "file": "_appdata_ixray_postquest_pq02/screenshots/ss_paleluna_12-23-26_19-22-30_(Кордон)_1.png",
+      "sha256": "aff4d51745d535884cda1334b6e8ed3f2fcb7c591b198dc61fb6ef8fa21e0da4",
+      "bytes": 930777,
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "frame": 403,
+      "epoch": 1798042950,
+      "visual_inspection_required": false,
+      "visual_inspection": "Inspected actual native PNG: rendered Cordon sky, trees, fog, center reticle, minimap, actor silhouette and ammo/HUD. No loading/menu/intro overlay. Terrain/foreground extremely dark, separate renderer/lighting discrepancy investigation; do not infer graphics parity.",
+      "evidence_copy": ".local/agent-staging/actor-events/wave11-postquest-pq02/postquest_HUD.png"
+    }
+  },
+  "load_option": {
+    "reason": "User confirmed normal slideshow expects any key; exact original menu option turned off in isolated clone only",
+    "live_original_on_sha256": "5eb4276bab0d05bd508cb7851f6cb917e66a0b0a260e1993e8afb730774dc7fe",
+    "isolated_off_sha256": "7d11e48b3538696582ebf122a0d332b726818849d30da803fc36aafc5755b12e",
+    "proof": "native op22_compat.param_get pause_on_load=off; exact config alias and source hash unchanged",
+    "duration_comparison": "pq01 117.1s vs pq02 64.1s actual runner elapsed; not a controlled benchmark but no manual loading slideshow input necessary"
+  },
+  "gameplay_input": "Probe never dispatches gameplay/menu keys, spawn, quest/task/flag writes, STATE_Read, save or UI setters. Actual native sync gate, readback and screenshot only."
+}

@@ -1,0 +1,53 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "10925d56c07c5fb5fbb1b6272e67802f092cabe50cfd565d79fd1453a6fcbfea",
+  "files": [
+    {
+      "file": "src/xrGame/inventory_item.h",
+      "before_sha256": "2eb31dbacabf7420f9d00179954d88bf174695e2e97ae25915e1ff52885cfc25",
+      "after_sha256": "6f0dac7c6f37d44e666840fca76dc3c9a9066957157376bed385832e0e86e7ab"
+    },
+    {
+      "file": "src/xrGame/inventory_item.cpp",
+      "before_sha256": "ff83c8b78929e95ab20a88061fca73cd68774ae501712cf15b54ddbca3769342",
+      "after_sha256": "26ab8906457a9aba183c2fc2469c5d90db51261b08e3b4bafa023adc9d4baf97"
+    },
+    {
+      "file": "src/xrServerEntities/xrMessages.h",
+      "before_sha256": "39d8c1b5e5eb642e1ef25d60298ea4267c6c912a393cfec75368d0c629daad48",
+      "after_sha256": "9f668bf1fe312ed153c879fa11116de4ef73ac1fc65d28e212686e4a643573c7"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_events.cpp",
+      "before_sha256": "282ab942c808ab11228ec99861a11e16999016016825fc77a7fa429c01b49622",
+      "after_sha256": "8dec51a4d8f1512ea4d264218fd963bedbfc9c978e8ee9769df3bbc3a28f7f12"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_props.cpp",
+      "before_sha256": "f16c9e1db4fd4a4b71f3cd45f68c39fa4e70f712aed99b5188765eea4b39ff21",
+      "after_sha256": "d71d38005366ade2230cb20e28dd5a065507c5d426089010ac8c8726976b899b"
+    },
+    {
+      "file": "src/xrGame/Actor_Events.cpp",
+      "before_sha256": "c8989d9b43469edbeb93c8d2f321bf6f95e82a1bd428489248c004d12f27b0d5",
+      "after_sha256": "5bcb609f2c505da763b6dc97c6d76ece2654ce939f29b28ed32fdfbe4c827156"
+    },
+    {
+      "file": "src/xrGame/xrServer.cpp",
+      "before_sha256": "4a5d54735c7c82f8ff1ca553e697c06eb9f44d07fae9d56c63ebfbf64073f2c8",
+      "after_sha256": "79ccba797396666d545298c67b56086a2c70ce08a920f7e1b4e4a986dc17fb77"
+    }
+  ],
+  "scope": "Original OP item_use_only config, separate appended asynchronous event, actual inventory st_use and TryUseItem accepts actor-owned SP use-only, actor event exact callback only no consumption, original ordinary eat unchanged. Original bit 0x2000 collides native FCanStack so separate boolean; original event 0x35 collides native event numbering so append.",
+  "validation": "Exact ordered prior manifests and patch hashes, scratch replay of every hunk, untouched per-file before/after pins retained, exact no live writes. Native build and runtime pending.",
+  "requires_previous_patch_sha256": [
+    "3100f27c8cc4845c6c7c41ce7669c16308402aa1ebd62b2e4d8b18d6fe951d4f",
+    "9aa4f1a3ee582d9b5a6293db3ef607ca462573561879f704c59047eba42b7cb1",
+    "b9ae021b3bbb1f05543142439e8d63d9a50a1b810aae03c0bbacff960b2a9ba4"
+  ],
+  "rebased_from_patch_sha256": "10925d56c07c5fb5fbb1b6272e67802f092cabe50cfd565d79fd1453a6fcbfea",
+  "rebased_preimages": [
+    "src/xrGame/inventory_item.h",
+    "src/xrGame/inventory_item.cpp"
+  ]
+}

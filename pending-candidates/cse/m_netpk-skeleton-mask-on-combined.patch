@@ -1,0 +1,34 @@
+--- a/gamedata/scripts/m_netpk.script
++++ b/gamedata/scripts/m_netpk.script
+@@ -1800,6 +1800,12 @@
+ 				ret[prop.name] = this["_r_"..prop.type](pk)
+ 			end
+ 		end
++		-- IX current native SPHBonesData stores the second u64 mask immediately
++		-- after bones_count only if there are more than 64 saved bones.
++		assert(ret.bones_count ~= nil, 'missing PH skeleton bones count')
++		if ret.bones_count > 64 then
++			ret.bones_mask_ex = this._r_u8v8(pk)
++		end
+ 		if ret.bones_count > 0 then -- read 'bone': ...
+ 			ret["bones"] = {}
+ 			for i=1,ret.bones_count do
+@@ -1829,10 +1835,17 @@
+ 		for _,prop in ipairs(self.st_props_bones) do -- write 'bones'
+ 			this["_w_"..prop.type](pk, data[prop.name] or prop.default or 0)
+ 		end
++		if data.bones_count > 64 then
++			assert(type(data.bones_mask_ex) == 'table' and #data.bones_mask_ex == 8, 'missing PH skeleton second native mask')
++			this._w_u8v8(pk, data.bones_mask_ex)
++		end
+ 		if data.bones then -- write 'bone' ...
+ 			for _,bone in ipairs(data.bones) do
+ 				for _,prop in ipairs(self.st_props_bone) do
+-					this["_w_"..prop.type](pk, bone[prop.name] or prop.default or 0)
++					local value = bone[prop.name]
++					if value == nil then value = prop.default end
++					if value == nil then value = 0 end
++					this["_w_"..prop.type](pk, value)
+ 				end
+ 			end
+ 		end

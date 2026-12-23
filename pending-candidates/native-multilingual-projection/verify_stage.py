@@ -1,6 +1,6 @@
 """Independent read-only verification of staged projection against source, baseline and chunks."""
 from pathlib import Path
-import argparse,collections,csv,hashlib,json,re,xml.etree.ElementTree as ET,zlib
+import argparse,collections,csv,hashlib,html,json,re,xml.etree.ElementTree as ET,zlib
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument("--dev-root",required=True,type=Path)
 p.add_argument("--original-root",required=True,type=Path)
@@ -36,8 +36,15 @@ for e in m["source_records"]:
         for key,vals in ov.items():
             if len(vals)==1 and lv.get(key)==vals:
                 source_values[lang].setdefault(key,set()).add(vals[0])
+# Parse quoted native IDs with matched delimiters; apostrophes inside double quotes
+# are real ID characters, including the original-priority Bandit's flash.
+id_re=re.compile(rb'<string\b[^>]*\bid\s*=\s*(?:"([^"]*)"|\x27([^\x27]*)\x27)[^>]*>',re.S)
+native_ids={lang:set() for lang in LANGS}
 for lang in LANGS:
     current={x.name:sha(x.read_bytes()) for x in (root/lang).glob("*.xml")}
+    for x in (root/lang).glob("*.xml"):
+        raw=x.read_bytes();enc="utf-8-sig" if b"utf-8" in raw[:200].lower() else "cp1251"
+        native_ids[lang].update(html.unescape((first or second).decode(enc)) for first,second in id_re.findall(raw))
     baseline={x["file"]:x["sha256"] for x in m["native_baseline"][lang]}
     if current!=baseline:raise SystemExit("native language baseline changed; regenerate before deployment: "+lang+", changed="+str(sorted(k for k in current.keys()|baseline.keys() if current.get(k)!=baseline.get(k))[:12]))
 expected={}
@@ -58,7 +65,7 @@ for lang in LANGS:
         if len(texts)!=e["rows"] or len(texts)>500:raise SystemExit("chunk row count")
         for n in texts:
             k=(lang,n.attrib["id"]);v=n.findtext("text")
-            if k in observed or expected.get(k)!=(sha(v.encode("utf-8")),Path(e["payload"]).name):raise SystemExit("candidate id/hash/chunk mismatch "+str(k))
+            if k[1] in native_ids[lang] or k in observed or expected.get(k)!=(sha(v.encode("utf-8")),Path(e["payload"]).name):raise SystemExit("candidate id/hash/chunk mismatch "+str(k))
             if source_values[lang].get(k[1])!={v}:raise SystemExit("independent original/current Unicode mismatch "+str(k))
             observed.add(k)
 if observed!=set(expected):raise SystemExit("candidate rows missing")

@@ -1,0 +1,78 @@
+{
+  "status": "Exact DEV paired Wave13 Lua deployment verified; schema/condition actual reload PASS, PDA/default-controls runtime pending",
+  "bin": "bin_ixray_wave13",
+  "native_stage_report": "WAVE13_BUILD_STAGE.json",
+  "schema_runtime_evidence_sha256": "4f199082396c23e691bbf4ffd5e3376332c5c0722c5dd5165979d1b41c8e9d76",
+  "before": [
+    {
+      "operation": "verify",
+      "patch_sha256": "c9431c4128b9138faab3fa080de98c3b94f1862bd58738dba0ea808818a194c8",
+      "files": [
+        {
+          "file": "gamedata/scripts/m_netpk.script",
+          "sha256": "a47644b53fd21bd27ad23c2877f0458e63b3e03d82615f1ebf28016efead1409"
+        }
+      ]
+    },
+    {
+      "operation": "verify",
+      "patch_sha256": "cb229cc03b4a0c393c802d0548058b0816c90522315ef63da693e9460d0d7983",
+      "files": [
+        {
+          "file": "gamedata/scripts/pda_addons.script",
+          "sha256": "8ceeb585f9d538ff98af3e1f1b42e8d88eec85d02961096741bd4a9ef3c5206a"
+        }
+      ]
+    },
+    {
+      "operation": "verify",
+      "patch_sha256": "14e796e00d2844ad0c933f0015b998489587a07f18d1cfe3a7ce966bd6e04dbf",
+      "files": [
+        {
+          "file": "gamedata/scripts/ui/ui_mm_opt_main.script",
+          "sha256": "5f52ede06bc0b15cfc6d793a804ca9d7f8067c232a0eb8fc023a05fb48f9c922"
+        },
+        {
+          "file": "gamedata/scripts/ui/ui_mm_opt_controls.script",
+          "sha256": "e04004ca2e29bf5308281242a02b53baff5848b5c2c60d36a6a1c8d90951dd05"
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "operation": "verify",
+      "patch_sha256": "c9431c4128b9138faab3fa080de98c3b94f1862bd58738dba0ea808818a194c8",
+      "files": [
+        {
+          "file": "gamedata/scripts/m_netpk.script",
+          "sha256": "ed00c47735ec6d62f46c8b513766305cfd4183c0f229bab5114585c53107aab8"
+        }
+      ]
+    },
+    {
+      "operation": "verify",
+      "patch_sha256": "cb229cc03b4a0c393c802d0548058b0816c90522315ef63da693e9460d0d7983",
+      "files": [
+        {
+          "file": "gamedata/scripts/pda_addons.script",
+          "sha256": "7e7a8a1d4d44f86de342797e057c39576527615afcf1176faa5280c59740cb1d"
+        }
+      ]
+    },
+    {
+      "operation": "verify",
+      "patch_sha256": "14e796e00d2844ad0c933f0015b998489587a07f18d1cfe3a7ce966bd6e04dbf",
+      "files": [
+        {
+          "file": "gamedata/scripts/ui/ui_mm_opt_main.script",
+          "sha256": "dc0e21f800664cba343cb0fbd6bd316c884ea1ff9dfae4e296edd242cf06cbae"
+        },
+        {
+          "file": "gamedata/scripts/ui/ui_mm_opt_controls.script",
+          "sha256": "fdf3ec6f1b738853b05d757d44b3e55f245d57b158741c678c97cd46bd41eddd"
+        }
+      ]
+    }
+  ]
+}

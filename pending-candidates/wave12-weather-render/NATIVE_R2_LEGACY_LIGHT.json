@@ -1,0 +1,13 @@
+{
+  "patch_sha256": "28454e5884edc61c40c4515dcaa8eb9b16fdab0a895bdb961cea2fbc41af0519",
+  "files": [
+    {
+      "file": "src/Layers/xrRenderPC_R2/r2_rendertarget_phase_combine.cpp",
+      "before_sha256": "f78945baf1420399cfbd3d46487305660a412ba875a929d681c0a6e0d94905d3",
+      "after_sha256": "c45b589546577a4616e86e488382fe1ab11ea57f8fd75365df645b5e9b07d15a"
+    }
+  ],
+  "scope": "Only R2 deferred combine pass supplies original-unit existing envclr and actual loaded legacy classification. Absent constant is a native no-op. Requires weather-format member fix and guarded shader pair; no other backend/forward/volumetric pass changes.",
+  "status": "REVIEW_ONLY_NOT_RUNTIME_VERIFIED",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4"
+}

@@ -1,0 +1,20 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "63b0ccdf8332d23ad23bb31a878d8cf09c0593a0f321c90dac685dbbb8d85cdb",
+  "requires_previous_patch_sha256": [
+    "35f28f383987959c029a1709d869403989f36abba490f14ef37d369d66b0fd5c",
+    "92af0d8ec4af9f513eb4f255b027e4ff3121eb31ec072c27f6d32a1553f0f35d"
+  ],
+  "files": [
+    {
+      "file": "src/xrGame/restricted_object.cpp",
+      "before_sha256": "6be3d60cac43afb80bc82db0d647794a6ccd29cc944b2cf68c178fc71da17a56",
+      "after_sha256": "1f239b54586d637925f7704aafd1eeb63a855d1467e60a82381215e4e93e6a36"
+    }
+  ],
+  "scope": "Future Wave14 only. Exact SP online ALife owner type/id/class/section/spawn-id/non-null owner name match selects authoritative dynamic vectors at client spawn; preserve packet static strings, unmatched snapshots/MP, valid IDs, existing missing-ID safety guard. First load of immutable a02 v136 source diagnosed exact stale queue; authoritative saved v137 raw four dog vectors empty and three rat IN6090 still valid. No mutation or version change.",
+  "validation": {
+    "status": "PASS exact in-memory replay and guard selection model only (not native build/runtime)",
+    "model_cases": 2560
+  }
+}

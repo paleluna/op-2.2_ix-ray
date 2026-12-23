@@ -1,0 +1,29 @@
+{
+  "status": "exact installed; actual Russian engine lookup VERIFIED test73",
+  "rows": {
+    "rus": 34794,
+    "eng": 34339
+  },
+  "total_rows": 69133,
+  "chunks": 141,
+  "existing_native_ids": "preserved; no overwrite",
+  "preflight": {
+    "exact_installed": 0,
+    "target_absent": 129
+  },
+  "postflight": {
+    "exact_installed": 129,
+    "target_absent": 0
+  },
+  "independent_verification": "93 archive sources, 92 byte-exact DEV, row Unicode and exact chunk hash; pinned native TinyXML double-parser standalone harness byte comparison all rows PASS",
+  "scope": "All original values verified by source archive, independent full parsing, pinned native TinyXML standalone harness. Actual corrected game full lookup test still pending.",
+  "initial_manifest_sha256": "fe56af3aeedbf52d7a9703f8f9dbc8e3b41e1dde2dda76eb7cd0bf4da82578b0",
+  "corrected_strict_manifest_sha256": "4fc36855c1c4630c82a2cc4377039e8307a9d1cb724af4ae6d03299532c7a4dd",
+  "fragment_manifest_sha256": "71ce61fe0e63875ca16e028e8034a8c005a06c3469b2cf52754c2e7e2a977528",
+  "initial_runtime_warning": "Bandit's flash duplicate in primary and fallback table, original native double-quoted identifier with internal apostrophe skipped by overly strict baseline regex; only two new duplicate rows removed, 127 strict files unchanged",
+  "exact_postflight": {
+    "strict_files": 129,
+    "fragment_files": 12
+  },
+  "runtime_report": "RUNTIME_TEST_73_NATIVE_LOCALIZATION_VERIFIED.json"
+}

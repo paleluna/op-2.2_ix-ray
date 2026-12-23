@@ -1,0 +1,22 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "68bf78d8e0102f50b54bdd2ed61e181bb3c9fdf84262b4c89517f015c0c9a268",
+  "requires_previous_patch_sha256": [
+    "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4",
+    "c7f9dac9a4cf164435a128b3a4d168c793407cc5968bb15e69e1224ed859bb12"
+  ],
+  "files": [
+    {
+      "file": "src/xrGame/ui/UICellItem.h",
+      "before_sha256": "39683bad98e6eecf9e44d455a87a1c7c11e7542cc77d500ebdd90861c319c078",
+      "after_sha256": "5acd0d05579735da99a675bef080dcd3a2e4a26081c86833fd557ef1f0324c47"
+    },
+    {
+      "file": "src/xrGame/ScriptXMLInit.cpp",
+      "before_sha256": "804dcacc6eabff34692bdaa4b70b75acf9a7120c50f0fd6740b4c8bbc37d26c1",
+      "after_sha256": "ffd0f3ffd755c92d4a240a7441d151f1cd865555b2c2986d004330cb492b7f55"
+    }
+  ],
+  "scope": "Original scripted XML adjust_cells (fill physical capacity and stretch entire icon without UV crop), explicit show_condition_bar override, original window_name attribute/fallback path. Script list only; ordinary native inventory grids unchanged. Original charger ddw_what 1x1 with adjust flag, akkumulytor 2x1 actual config. Normal script grids retain dimensions.",
+  "validation": "Exact V4 before/replayed after bytes verified, original decomp FUN_180b061b0/FUN_180b532a0 and actual all three charger XML variants checked. Independent native API/type review PASS. MSVC19.44 Release asserts extracted adjust-cell model PASS full UV stretch 2x1 into 1x1, explicit condition visibility and fallback, actual names, normal grid remains unchanged, rotated native capacity; all prior tombstone/grid tests PASS. Native engine build and actual runtime pending."
+}

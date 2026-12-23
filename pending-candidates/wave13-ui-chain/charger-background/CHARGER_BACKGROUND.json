@@ -1,0 +1,42 @@
+{
+  "file": "gamedata/configs/ui/textures_descr/op22_charger_background.xml",
+  "before_sha256": null,
+  "after_sha256": "535a3de6ef76aa2bd22bf32a7678a598dcba33eaa886449ab5ee567c04916c11",
+  "source_xml": {
+    "archive": "gamedata.db_bdata_0",
+    "record": "config/ui/ui_inventory2.xml",
+    "offset": 47672665,
+    "bytes": 9791,
+    "crc32": "27816d42",
+    "sha256": "1c4676af561c23ede07dee57bfa6ae56dbf3f5ac72ded3780564a77abadfe774"
+  },
+  "source_dds": {
+    "archive": "gamedata.db_textures_6",
+    "record": "textures/ui/ui_inventory2.dds",
+    "offset": 1191362437,
+    "bytes": 2097280,
+    "crc32": "39381d9f",
+    "sha256": "c624d7d724359cfd78839ce08161f6ae355538b5216568091906d61604fa7fab"
+  },
+  "dev_dds_exact_sha256": "c624d7d724359cfd78839ce08161f6ae355538b5216568091906d61604fa7fab",
+  "atlas_size": [
+    2048,
+    1024
+  ],
+  "descriptor": [
+    {
+      "id": "ui_pzu",
+      "x": "1050",
+      "y": "300",
+      "width": "400",
+      "height": "360"
+    }
+  ],
+  "consumers": [
+    "charger_viewer.xml",
+    "charger_viewer_16.xml",
+    "charger_viewer_21.xml"
+  ],
+  "native_loader": "CMainMenu::ReadTextureInfo wildcard configs/ui/textures_descr/*.xml; CUITextureMaster::ParseShTexInfo uses file/name, original rect, default scale1. No active ID collision; all three real charger variants reference this background.",
+  "observed": "Report92 original physical charger runtime previous three ID warnings resolved; ui_pzu remains missing, dark generic background. New isolated one-ID candidate, no original or DEV asset copied/changed."
+}

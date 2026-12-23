@@ -1,0 +1,13 @@
+--- a/gamedata/scripts/m_netpk.script
++++ b/gamedata/scripts/m_netpk.script
+@@ -2800,7 +2800,9 @@
+ 		{ name = 'upgrades', type = 'l32szv', default = {} },
+ 		-- IX current native v136 CSE_ALifeItem state (actual persisted mass).
+ 		{ name = 'weight_override', type = 'b8', default = false },
+-		{ name = 'weight', type = 'f32', default = 0 }
++		{ name = 'weight', type = 'f32', default = 0 },
++		-- IX current native v137 signed inventory radiation.
++		{ name = 'radiation', type = 'f32', default = 0 }
+ 	}
+ 	self.up_props = {
+ 		{ name = 'num_items', type = 'h8', default = 0 },

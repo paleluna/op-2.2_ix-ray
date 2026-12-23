@@ -108,3 +108,9 @@
 - [Checkpoint 53: actual article reload and ALife hook](../../compatibility-audit/CHECKPOINT_53.md)
 
 Latest: [Checkpoint 55 - Wave7 verified, Wave8 source-only](../../compatibility-audit/CHECKPOINT_55.md). Full campaign validation remains pending.
+
+- [Checkpoint 57: Wave8 compiled, actual r_vec3 and ALife helpers](../../compatibility-audit/CHECKPOINT_57.md). Full story pending.
+
+- [Checkpoint 62: real UI rendering, timer save/load and archive](../../compatibility-audit/CHECKPOINT_62.md). Wave9 fresh-link and full campaign pending.
+
+- [Checkpoint 70: Wave10 verified, stop point](../../compatibility-audit/CHECKPOINT_70.md). Full campaign pending.

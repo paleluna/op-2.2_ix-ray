@@ -1,0 +1,30 @@
+{
+  "test": "wave9-hud-render",
+  "bin": "bin_ixray_wave9",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+  "natural_exit": false,
+  "ended_by_test": true,
+  "termination_reason": "timeout",
+  "elapsed_seconds": 162.0,
+  "exit_code": 0,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-16.40.38-paleluna.log",
+  "log_sha256": "FFE477AFED2BC1FB156DFF40D721C34B03F2E6AA06B0EDDFDA423FA661064749",
+  "dltx_errors": 0,
+  "callbacks": [],
+  "class_registration": [],
+  "fatal_fields": [],
+  "stack": [],
+  "reached_new_game": true,
+  "probe": [
+    "OP22_NATIVE_HUD_SESSION=fdddd77872768c533d575762",
+    "[OP22-NATIVE-HUD] MODULE_LOADED",
+    "[OP22-NATIVE-HUD] MODULE_LOADED",
+    "[OP22-NATIVE-HUD] WAIT_ACTUAL_SECOND_SYNC_GATE",
+    "[OP22-NATIVE-HUD] STOPPED actor_net_destroy",
+    "[OP22-NATIVE-HUD] PARTIAL NATIVE_HUD_DONE sets=0 capture_requests=0 reason=actor_teardown"
+  ],
+  "probe_sha256": "809547c639d0ffa3b46c3e755bccaa0bddd161004031128d540922a311d0c4b7",
+  "result": "INCONCLUSIVE native screenshot sample gate released after time limit during build load; game clean exit, hidden setters previously verified; no visual HUD test result"
+}

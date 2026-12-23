@@ -1,0 +1,108 @@
+{
+  "source": {
+    "test": "wave8-archive02-source",
+    "bin": "bin_ixray_wave8",
+    "command": "-fsltx fsgame_archive_archive02_source.ltx -silent_error_mode -start server(all/single/alife/new) client(localhost)",
+    "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+    "natural_exit": true,
+    "ended_by_test": false,
+    "termination_reason": "natural_exit",
+    "elapsed_seconds": 138.8,
+    "exit_code": 0,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-16.16.26-paleluna.log",
+    "log_sha256": "89F0F06537793C2017023618EFD41481057943840EFB7BB20095665A799F5EDD",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [],
+    "fatal_fields": [],
+    "stack": [],
+    "reached_new_game": true,
+    "probe": [
+      "isolated alias verified before actor update",
+      "isolated alias verified before actor update",
+      "actor completed updates=1 state=0",
+      "actor completed updates=20 state=0",
+      "actor completed updates=100 state=0",
+      "fixture marker id=39169",
+      "normal fixture source A save requested",
+      "normal fixture source B save requested",
+      "current index archive count=0 source A/B both present",
+      "PASS source fixtures created; stop game and hash inputs before archive",
+      "actor completed updates=500 state=3"
+    ],
+    "probe_sha256": "a3e1136771deb85a7db858a70f3b52cc8edce00f731cd5504974a53ec3e5f322"
+  },
+  "verify": {
+    "test": "wave8-archive02-verify",
+    "bin": "bin_ixray_wave8",
+    "command": "-fsltx fsgame_archive_archive02_archive.ltx -silent_error_mode -start server(op22_archprobe_archive02_b/single/alife/load) client(localhost)",
+    "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+    "natural_exit": true,
+    "ended_by_test": false,
+    "termination_reason": "natural_exit",
+    "elapsed_seconds": 100.5,
+    "exit_code": 0,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-16.20.20-paleluna.log",
+    "log_sha256": "AEE03E6EC1831AD61D2DA8E18785513DECBFE69C18048AC202C29680CA307115",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [],
+    "fatal_fields": [],
+    "stack": [],
+    "reached_new_game": false,
+    "probe": [
+      "isolated alias verified before actor update",
+      "isolated alias verified before actor update",
+      "actor completed updates=1 state=0",
+      "actor completed updates=20 state=0",
+      "actor completed updates=100 state=0",
+      "ARCHIVE_RELOAD actual source B marker id=39169 exact tag and variant",
+      "current index archive count=0 source A/B both present",
+      "native A published return_hex=6f7032325f6172636870726f62655f6172636869766530325fd0b0d180d185d0b8d0b22e73636f70",
+      "archive indexed name_hex=6f7032325f6172636870726f62655f6172636869766530325fe0f0f5e8e22e73636f70 size=2108790",
+      "current index archive count=1 source A/B both present",
+      "native B collision suffix returned_hex=6f7032325f6172636870726f62655f6172636869766530325fd0b0d180d185d0b8d0b2202832292e73636f70",
+      "archive indexed name_hex=6f7032325f6172636870726f62655f6172636869766530325fe0f0f5e8e2202832292e73636f70 size=2109111",
+      "archive indexed name_hex=6f7032325f6172636870726f62655f6172636869766530325fe0f0f5e8e22e73636f70 size=2108790",
+      "current index archive count=2 source A/B both present",
+      "archive indexed name_hex=6f7032325f6172636870726f62655f6172636869766530325fe0f0f5e8e2202832292e73636f70 size=2109111",
+      "archive indexed name_hex=6f7032325f6172636870726f62655f6172636869766530325fe0f0f5e8e22e73636f70 size=2108790",
+      "current index archive count=2 source A/B both present",
+      "PASS native archive, immediate index, collision and identical retry; external byte hashes pending",
+      "actor completed updates=500 state=3"
+    ],
+    "probe_sha256": "d83071225dbfedf55d90ca11db548993e5ab2245791bdbe979f28c86a93b99b4"
+  },
+  "prior_sha_proof": {
+    "tag": "archive02",
+    "marker_id": 39169,
+    "input_sources": {
+      "op22_archprobe_archive02_a.scop": {
+        "sha256": "5db3e7718d6221796f2ad3764b4ba0438373097c1002077fefa285bf60f152cc",
+        "bytes": 2108790,
+        "header_version": 6,
+        "decoded_size": 8244171
+      },
+      "op22_archprobe_archive02_b.scop": {
+        "sha256": "f2e0190c9dcdc385e0ec07664358a0c75f9eb0c915698786bbeb68e95f8f90c7",
+        "bytes": 2109111,
+        "header_version": 6,
+        "decoded_size": 8244185
+      }
+    },
+    "input_previews": {
+      "op22_archprobe_archive02_a.dds": {
+        "sha256": "34ce6797b3f10b29e75e2cfe55259644b763f4779643a20dc5d23031493d3c58",
+        "bytes": 65664
+      },
+      "op22_archprobe_archive02_b.dds": {
+        "sha256": "503787c55f9570e6411f4bf5ce4b01775e9aa7218e7c597069c62cbf152d58ca",
+        "bytes": 65664
+      }
+    },
+    "source_log_sha256": "a3e1136771deb85a7db858a70f3b52cc8edce00f731cd5504974a53ec3e5f322"
+  },
+  "result": "PASS actual B marker, native archive A/B Unicode names, collision suffix, idempotent retry, immediate index; both source saves and DDS previews unchanged, exact byte hashes match each distinct archive"
+}

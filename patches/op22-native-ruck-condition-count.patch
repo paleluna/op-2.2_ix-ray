@@ -1,0 +1,43 @@
+diff --git a/src/xrGame/script_game_object_script3.cpp b/src/xrGame/script_game_object_script3.cpp
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -122,6 +122,31 @@
+     return owner->inventory().m_ruck.empty();
+ }
+ 
++// OP-2.2 cycling quests count actual ruck items, using condition truncated to 1%.
++static int op22_ruck_item_condition_count(const CScriptGameObject* self, const char* section, float from_condition, float to_condition)
++{
++	const auto* owner = self ? self->object().cast_inventory_owner() : nullptr;
++	if (!owner)
++	{
++		ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "Cannot cast to CInventoryOwner!");
++		return 1; // original invalid-owner return, valid quest actor is unaffected
++	}
++	if (!section)
++		return 0;
++	int count = 0;
++	// Keep original float division instead of a fast-math reciprocal approximation.
++	const volatile float percent_scale = 100.f;
++	for (const auto* item : owner->inventory().m_ruck)
++	{
++		if (!item || xr_strcmp(item->object().cNameSect().c_str(), section) != 0)
++			continue;
++		const float condition = static_cast<float>(static_cast<int>(item->GetCondition() * percent_scale)) / percent_scale;
++		if (!(condition < from_condition || to_condition < condition))
++			++count;
++	}
++	return count;
++}
++
+ // OP-2.2 raw simulated inventory addon byte; do not synthesize permanent flags.
+ static u8 op22_get_addon_state(const CScriptGameObject* item)
+ {
+@@ -648,6 +673,7 @@
+ 		.def("iterate_ruck", &CScriptGameObject::IterateRuck)
+ 		.def("iterate_ruck", +[](const CScriptGameObject* self, luabind::functor<void> fn) { op22_iterate_owned_place(self, fn, false); })
+ 		.def("is_empty_ruck", &op22_is_empty_ruck)
++		.def("ruck_item_condition_count", &op22_ruck_item_condition_count)
+ 		.def("enemys_see_actor", &op22_enemys_see_actor)
+ 		.def("enemy_see_actor", &op22_enemy_see_actor)
+ 		.def("iterate_belt", &CScriptGameObject::IterateBelt)

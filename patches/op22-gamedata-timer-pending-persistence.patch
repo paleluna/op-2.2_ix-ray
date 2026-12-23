@@ -1,0 +1,54 @@
+diff --git a/gamedata/scripts/timers.script b/gamedata/scripts/timers.script
+--- a/gamedata/scripts/timers.script
++++ b/gamedata/scripts/timers.script
+@@ -324,28 +324,29 @@
+ -- проверка таймеров
+ function CTimer:update()
+ 	self.milliseconds = game.milliseconds()
+-	local to_start = {} -- список таймеров на запуск
+-
+-	for i = #self.timers, 1, -1 do -- идём с хвоста по таймерам с наименьшим временем срабатывания
+-		self.name		= self.timers[i][1]
+-		self.delay		= self.timers[i][2]
+-		self.params		= self.timers[i][3]
+-		--if type(self.params) == "table" then
+-			--self.params = table.to_string(self.params)
+-		--end
+-		if self.delay <= self.milliseconds then
+-			-- таймер сработал
+-			table.insert(to_start, {self.name, self.params})
++	-- Preserve the original hidden due batch across any save performed by a callback.
++	local pending = container:get("op22_pending_due_timers")
++	if not pending or #pending == 0 then
++		pending = {}
++		for i = #self.timers, 1, -1 do
++			local entry = self.timers[i]
++			if entry[2] > self.milliseconds then break end
++			table.insert(pending, entry)
+ 			table.remove(self.timers)
+-		else
+-			break
+-		end
+-	end
+-
+-	-- выполняем таймеры
+-	for i = 1, #to_start do
+-		self.name		= to_start[i][1]
+-		self.params		= to_start[i][2]
++		end
++		if #pending == 0 then
++			container:remove("op22_pending_due_timers")
++			return
++		end
++		container:set("op22_pending_due_timers", pending)
++	end
++
++	-- A resumed batch is executed before taking another snapshot. Callbacks still
++	-- see only self.timers (future/new events) through has/get/remove, as before.
++	while #pending > 0 do
++		local entry = table.remove(pending, 1)
++		if #pending == 0 then container:remove("op22_pending_due_timers") end
++		self.name, self.delay, self.params = entry[1], entry[2], entry[3]
+ 		amk.oau_reason = "timer trigger "..self.name.." "..tostring(self.params)
+ 		self:trigger()
+ 	end

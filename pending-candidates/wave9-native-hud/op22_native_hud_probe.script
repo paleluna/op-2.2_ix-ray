@@ -1,0 +1,106 @@
+-- Render-only generic HUD text fixture, fresh disposable game. Never edits font,
+-- color, settings, input receiver, quest info, player state, or saves.
+local TAG="__OP22_TAG__"
+local TOKEN="__OP22_TOKEN__"
+local DELAY=__OP22_DELAY__
+local HOLD=__OP22_HOLD__
+local CAPTURE=__OP22_CAPTURE__
+local FILE="_appdata_ixray_/op22_native_hud_"..TAG..".probe"
+local GATE="_appdata_ixray_/op22_native_hud_"..TAG..".gate"
+local HEADER="OP22_NATIVE_HUD_SESSION="..TOKEN
+local PHASES={"SAMPLE","REPLACE","CLEAR"}
+local TEXT={"OP22 HUD "..TAG.." sample 100% literal", "OP22 HUD "..TAG.." replacement 100% literal", ""}
+local phase="waiting"
+local gate_due,gate_deadline,ready_at,render_at,render_frame,next_at
+local actor_id,level_id
+local i=1
+local sets,captures=0,0
+local status="PARTIAL"
+local owns_text=false
+local function emit(message)
+ local f=assert(io.open(FILE,"a+"));f:seek("set",0)
+ local header=f:read("*l")
+ if header and header~=HEADER then f:close();error("native HUD probe tag collision") end
+ f:seek("end",0);if not header then f:write(HEADER.."\n") end
+ f:write("[OP22-NATIVE-HUD] "..message.."\n");f:flush();f:close()
+ pcall(log,"[OP22-NATIVE-HUD] "..message)
+end
+emit("MODULE_LOADED")
+local function sync_gate()
+ local f=io.open(GATE,"r")
+ if not f then return false end
+ local header=f:read("*l"); f:close()
+ return header==HEADER..":SYNC_OK"
+end
+local function ordinary_world(actor)
+ return level.present() and actor and db and db.actor and actor:alive() and not level.main_input_receiver() and level.is_ui_shown()
+end
+local function same_world(actor)
+ return ordinary_world(actor) and actor:id()==actor_id and level.name()==level_id
+end
+local function done(reason)
+ emit(status.." NATIVE_HUD_DONE sets="..sets.." capture_requests="..captures.." reason="..reason)
+ phase="done"
+end
+local function tick_inner(actor)
+ if phase=="done" then return end
+ local now=time_global()
+ if phase=="waiting" then
+  if not gate_deadline then gate_deadline=now+120000;emit("WAIT_ACTUAL_SECOND_SYNC_GATE") end
+  if not sync_gate() then if now>=gate_deadline then done("sync_gate_timeout") end;return end
+  if not ready_at then ready_at=now+DELAY;emit("SYNC_GATE_ACCEPTED matching_session_token") end
+  if now<ready_at then return end
+  if not ordinary_world(actor) then if now>=gate_deadline then done("ordinary_world_unavailable") end;return end
+  if not get_hud() then if now>=gate_deadline then done("native_hud_absent") end;return end
+  actor_id=actor:id();level_id=level.name();phase="set"
+ end
+ if not same_world(actor) then
+  emit("PARTIAL external_or_nonordinary_world; no other UI altered")
+  if owns_text then emit("CLEANUP_PENDING text may remain until disposable native UI unload; do not overwrite another producer") end
+  done("world_or_input_changed");return
+ end
+ local hud=get_hud();if not hud then done("native_hud_lost");return end
+ if phase=="set" then
+  hud:SetCustomText(TEXT[i])
+  owns_text=(i~=3);sets=sets+1
+  emit("HUD_STATE phase="..PHASES[i].." rendered_text_expected="..(i==3 and "EMPTY" or TEXT[i]).." frame="..device().frame)
+  phase="settle";render_at=now+1000;render_frame=device().frame+3;next_at=now+HOLD;gate_due=next_at+10000
+  return
+ end
+ if phase=="settle" then
+  if now<render_at or device().frame<render_frame then
+   if now>=gate_due then
+    if owns_text then hud:SetCustomText("");owns_text=false;emit("CLEANUP_CLEAR native text; render frame timeout") end
+    done("render_frame_timeout")
+   end
+   return
+  end
+  if CAPTURE then
+   local ok,err=pcall(function() get_console():execute("screenshot op22_native_hud_"..TAG.."_"..PHASES[i]) end)
+   if ok then captures=captures+1;emit("CAPTURE_REQUEST phase="..PHASES[i].." epoch="..os.time().." frame="..device().frame.." tag="..TAG)
+   else emit("PARTIAL CAPTURE_REQUEST_FAILED phase="..PHASES[i].." "..tostring(err)) end
+  end
+  next_at=math.max(next_at,now+2000);phase="hold";return
+ end
+ if phase=="hold" and now>=next_at then
+  if i==3 then
+   status=(sets==3 and (not CAPTURE or captures==3)) and "PASS" or "PARTIAL"
+   done("native_set_replace_clear_issued; visual screenshot inspection required")
+  else i=i+1;phase="set" end
+ end
+end
+function tick(actor)
+ local ok,err=pcall(tick_inner,actor)
+ if not ok then
+  status="PARTIAL";emit("PROBE_ERROR "..tostring(err))
+  if owns_text then
+   local cleaned=pcall(function() if same_world(actor) then local hud=get_hud(); if hud then hud:SetCustomText("");owns_text=false end end end)
+   if not cleaned or owns_text then emit("CLEANUP_PENDING native UI unload; no force") end
+  end
+  if phase~="done" then done("probe_error") end
+ end
+end
+function stop(reason)
+ -- No native HUD calls during actor teardown. Actual CUIGameCustom::UnLoad clears text.
+ if phase~="done" then emit("STOPPED "..tostring(reason));status="PARTIAL";done("actor_teardown") end
+end

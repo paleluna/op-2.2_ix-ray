@@ -1,0 +1,34 @@
+--- a/src/xrGame/console_registrator_script.cpp
++++ b/src/xrGame/console_registrator_script.cpp
+@@ -11,6 +11,22 @@
+ CConsole*	console()
+ {
+ 	return Console;
++}
++
++// Modern IX renderer tokens are the selectable backends (R1/R2/R4), not OP's
++// old D3D9 shader-capability/result IDs. Read the actual menu choices, no HW claim.
++static bool op22_renderer_selection_available()
++{
++	const xr_token* modes = Console ? Console->GetXRToken("renderer") : nullptr;
++	return modes && modes[0].name && modes[1].name;
++}
++
++static const char* op22_renderer_mode_by_id(int id)
++{
++	const xr_token* mode = Console ? Console->GetXRToken("renderer") : nullptr;
++	for (; mode && mode->name; ++mode)
++		if (mode->id == id) return mode->name;
++	return nullptr;
+ }
+ 
+ int get_console_integer( CConsole* c, const char* cmd )
+@@ -140,6 +156,8 @@
+ 	module(L)
+ 	[
+ 		def("get_console",					&console),
++		def("op22_renderer_selection_available", &op22_renderer_selection_available),
++		def("op22_renderer_mode_by_id", &op22_renderer_mode_by_id),
+ 
+ 		class_<CConsole>("CConsole")
+ 			.def("execute", &CConsole::Execute)

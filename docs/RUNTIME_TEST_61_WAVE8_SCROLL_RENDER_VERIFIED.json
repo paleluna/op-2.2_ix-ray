@@ -1,0 +1,143 @@
+{
+  "test": "wave8-scroll-ui-captures",
+  "bin": "bin_ixray_wave8",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+  "natural_exit": true,
+  "ended_by_test": false,
+  "termination_reason": "natural_exit",
+  "elapsed_seconds": 81.2,
+  "exit_code": 0,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-16.13.54-paleluna.log",
+  "log_sha256": "B7CD2E2CE547D3AF9564C250A19074C6BF1A9FAE468CAB5C9168382D761B215A",
+  "dltx_errors": 0,
+  "callbacks": [],
+  "class_registration": [],
+  "fatal_fields": [],
+  "stack": [],
+  "reached_new_game": true,
+  "probe": [
+    "OP22_SCROLL_UI_SESSION=e4ffc7b75f683c51961f3514",
+    "[OP22-SCROLL-UI] MODULE_LOADED",
+    "[OP22-SCROLL-UI] MODULE_LOADED",
+    "[OP22-SCROLL-UI] DEFAULT_BEGIN pos=0 min=0 max=720 pad_h=720 view_h=377 bar_w=13 bar_h=377 bar_visible=true",
+    "[OP22-SCROLL-UI] CAPTURE_REQUEST phase=DEFAULT_BEGIN epoch=1798031653 frame=36 tag=wave8_scroll_02",
+    "[OP22-SCROLL-UI] DEFAULT_END pos=344 min=0 max=720 pad_h=720 view_h=377 bar_w=13 bar_h=377 bar_visible=true",
+    "[OP22-SCROLL-UI] CAPTURE_REQUEST phase=DEFAULT_END epoch=1798031660 frame=522 tag=wave8_scroll_02",
+    "[OP22-SCROLL-UI] DEFAULT_RETURN pos=0 min=0 max=720 pad_h=720 view_h=377 bar_w=13 bar_h=377 bar_visible=true",
+    "[OP22-SCROLL-UI] CAPTURE_REQUEST phase=DEFAULT_RETURN epoch=1798031667 frame=1017 tag=wave8_scroll_02",
+    "[OP22-SCROLL-UI] PDA_BEGIN pos=0 min=0 max=720 pad_h=720 view_h=377 bar_w=14 bar_h=377 bar_visible=true",
+    "[OP22-SCROLL-UI] CAPTURE_REQUEST phase=PDA_BEGIN epoch=1798031674 frame=1515 tag=wave8_scroll_02",
+    "[OP22-SCROLL-UI] PDA_END pos=344 min=0 max=720 pad_h=720 view_h=377 bar_w=14 bar_h=377 bar_visible=true",
+    "[OP22-SCROLL-UI] CAPTURE_REQUEST phase=PDA_END epoch=1798031681 frame=2026 tag=wave8_scroll_02",
+    "[OP22-SCROLL-UI] PDA_RETURN pos=0 min=0 max=720 pad_h=720 view_h=377 bar_w=14 bar_h=377 bar_visible=true",
+    "[OP22-SCROLL-UI] CAPTURE_REQUEST phase=PDA_RETURN epoch=1798031688 frame=2537 tag=wave8_scroll_02",
+    "[OP22-SCROLL-UI] PASS_NATIVE_SCROLL_STATE default_and_pda_begin_end_return; actual draw requires screenshot/no guard errors",
+    "[OP22-SCROLL-UI] CLOSED reason=complete"
+  ],
+  "probe_sha256": "394f6b18cba8fcf5b25fbeac5dad48ea13db80f359dde5d835550d0bbf93cf30",
+  "captures": {
+    "tag": "wave8_scroll_02",
+    "files": [
+      {
+        "phase": "DEFAULT_BEGIN",
+        "request_epoch": 1798031653,
+        "request_device_frame": 36,
+        "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_16-14-13_(Кордон)_1.png",
+        "sha256": "403b963d1bf348e1736c7bbbe242992f0d9c99d001bba5f0152e2dce5575f88d",
+        "bytes": 1576318,
+        "mtime_ns": 1798031654000000000,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "copy_name": "wave8_scroll_02_DEFAULT_BEGIN.png",
+        "visual_check_required": false,
+        "visual_check": "loading synchronization screen; NOT visible UI evidence"
+      },
+      {
+        "phase": "DEFAULT_END",
+        "request_epoch": 1798031660,
+        "request_device_frame": 522,
+        "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_16-14-20_(Кордон)_2.png",
+        "sha256": "87b77385e972f827fcc31f9fff00240b9b5ff394a76da8408b06ac20c437c273",
+        "bytes": 1011585,
+        "mtime_ns": 1798031662000000000,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "copy_name": "wave8_scroll_02_DEFAULT_END.png",
+        "visual_check_required": false,
+        "visual_check": "actual tagged rows 13-24 and dark scrollbar track/down thumb visible"
+      },
+      {
+        "phase": "DEFAULT_RETURN",
+        "request_epoch": 1798031667,
+        "request_device_frame": 1017,
+        "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_16-14-27_(Кордон)_3.png",
+        "sha256": "9e64a83eedef6f125b08c59aef2f6f037549cf2a59061d635e815f60a5c42ba2",
+        "bytes": 2328550,
+        "mtime_ns": 1798031668000000000,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "copy_name": "wave8_scroll_02_DEFAULT_RETURN.png",
+        "visual_check_required": false,
+        "visual_check": "actual top rows 01-13 and scrollbar top thumb visible, bright intro glare obscures heading"
+      },
+      {
+        "phase": "PDA_BEGIN",
+        "request_epoch": 1798031674,
+        "request_device_frame": 1515,
+        "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_16-14-34_(Кордон)_4.png",
+        "sha256": "c283f9248b160b06cc98b8907560272b221e890f2c34a31a8c65237380c317d1",
+        "bytes": 722206,
+        "mtime_ns": 1798031676000000000,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "copy_name": "wave8_scroll_02_PDA_BEGIN.png",
+        "visual_check_required": false,
+        "visual_check": "actual tagged rows 01-13 and PDA top thumb visible"
+      },
+      {
+        "phase": "PDA_END",
+        "request_epoch": 1798031681,
+        "request_device_frame": 2026,
+        "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_16-14-41_(Кордон)_5.png",
+        "sha256": "40ea9d9c1c8c92a2a4a99f2b84eca9b8dde3c636d76c29ff34a205568dabeab3",
+        "bytes": 2689358,
+        "mtime_ns": 1798031682000000000,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "copy_name": "wave8_scroll_02_PDA_END.png",
+        "visual_check_required": false,
+        "visual_check": "actual tagged rows 13-24 and PDA down thumb visible"
+      },
+      {
+        "phase": "PDA_RETURN",
+        "request_epoch": 1798031688,
+        "request_device_frame": 2537,
+        "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_16-14-48_(Кордон)_6.png",
+        "sha256": "6946766e2b118fcf3a3f250104492258e6e67df249cd906e9fed7c902bad0042",
+        "bytes": 2391056,
+        "mtime_ns": 1798031690000000000,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "copy_name": "wave8_scroll_02_PDA_RETURN.png",
+        "visual_check_required": false,
+        "visual_check": "actual tagged rows 01-13 and PDA top thumb visible"
+      }
+    ],
+    "capture_correlation": "six exact 1920x1200 native PNG files inspected, first loading screen and five actual test UI renders. Actual native state all six phases; visual evidence five only. No NPC quest state modification."
+  },
+  "result": "PASS actual rendered default/PDA scroll state and visual bar/thumb top/end; 5 visible screenshots, first still loading; clean exit0, no guard error; real NPC dialogue choice and input not exercised"
+}

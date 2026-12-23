@@ -1,0 +1,28 @@
+{
+  "source": "gamedata/scripts/m_netpk.script",
+  "before_sha256": "a19982ba8ced462f25cafd3767ac91e974af08723555881c4d14b7f21be80ec8",
+  "script_version": 7,
+  "native_spawn_version": 135,
+  "candidates": {
+    "trader-native": {
+      "patch": "m_netpk-trader-native.patch",
+      "sha256": "f61f771e7890ee4ada56e8546bc94e93037546fb3919cdcf8c5d14d9a281cdad",
+      "after_sha256": "d8739f92943a544f9dc2695bb2fe327d02db3e38dff0376eb7997094b6c2c60d"
+    },
+    "inventory-native": {
+      "patch": "m_netpk-inventory-native.patch",
+      "sha256": "bd2da297f2d22f8dc1e98437a348726be4599bf11e9a6740e626094ef96106c3",
+      "after_sha256": "ddec93add25063888859acee2c64eebce5e00c37713d32a5c4a6bf415d477fec"
+    },
+    "monster-job-flags": {
+      "patch": "m_netpk-monster-job-flags.patch",
+      "sha256": "5c9269518d764074af6a42db68fc49fb64b081bfd62fa6ec2de9acde2b17fa31",
+      "after_sha256": "8d9ff34add43ee3f4355c76b1fd9e6bbe6e788b443d4310b8c808806457fdc4f"
+    },
+    "combined": {
+      "patch": "m_netpk-combined.patch",
+      "sha256": "f9213cd72d19e98b74ed56b0276c7f4f38030c3ef86fdb6b24cf6f49fef89616",
+      "after_sha256": "c9bdc3bdd37c169ecfaf068a0e5067605904956a28aa71ddc89b30c88be007ca"
+    }
+  }
+}

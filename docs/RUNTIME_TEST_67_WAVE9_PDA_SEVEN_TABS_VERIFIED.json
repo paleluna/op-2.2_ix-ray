@@ -1,0 +1,167 @@
+{
+  "test": "wave9-pda-native-retest",
+  "bin": "bin_ixray_wave9",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+  "natural_exit": true,
+  "ended_by_test": false,
+  "termination_reason": "natural_exit",
+  "elapsed_seconds": 79.6,
+  "exit_code": 0,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-16.33.21-paleluna.log",
+  "log_sha256": "952E6860C20B37D1764D7A8BF37AFE9EDFAFD29FAFE3D69326ADB7837E94D7C6",
+  "dltx_errors": 0,
+  "callbacks": [],
+  "class_registration": [],
+  "fatal_fields": [],
+  "stack": [],
+  "reached_new_game": true,
+  "probe": [
+    "OP22_NATIVE_PDA_SESSION=d112cbd0c27a9feecf01d7c8",
+    "[OP22-NATIVE-PDA] MODULE_LOADED",
+    "[OP22-NATIVE-PDA] MODULE_LOADED",
+    "[OP22-NATIVE-PDA] WAIT_FRESH_ACTOR",
+    "[OP22-NATIVE-PDA] IDENTITY_MARK_SET native_root_window_name",
+    "[OP22-NATIVE-PDA] SHOW_REQUEST native_pda",
+    "[OP22-NATIVE-PDA] PDA_OPEN actual_tabs=7 section=eptQuests",
+    "[OP22-NATIVE-PDA] TAB_STATE phase=QUESTS index=0 id=eptQuests section=eptQuests parent=0.000,0.000,1024.000,768.000 rect=55.000,85.000,913.000,640.000 geometry=MATCH frame=302",
+    "[OP22-NATIVE-PDA] CAPTURE_REQUEST phase=QUESTS epoch=1798032821 frame=302 tag=wave9_pda_02",
+    "[OP22-NATIVE-PDA] TAB_STATE phase=MAP index=1 id=eptMap section=eptMap parent=0.000,0.000,1024.000,768.000 rect=82.000,90.000,761.000,475.000 geometry=MATCH frame=789",
+    "[OP22-NATIVE-PDA] CAPTURE_REQUEST phase=MAP epoch=1798032828 frame=789 tag=wave9_pda_02",
+    "[OP22-NATIVE-PDA] TAB_STATE phase=DIARY index=2 id=eptDiary section=eptDiary parent=0.000,0.000,1024.000,768.000 rect=82.000,90.000,761.000,475.000 geometry=MATCH frame=1276",
+    "[OP22-NATIVE-PDA] CAPTURE_REQUEST phase=DIARY epoch=1798032835 frame=1276 tag=wave9_pda_02",
+    "[OP22-NATIVE-PDA] TAB_STATE phase=CONTACTS index=3 id=eptContacts section=eptContacts parent=0.000,0.000,1024.000,768.000 rect=82.000,90.000,761.000,475.000 geometry=MATCH frame=1774",
+    "[OP22-NATIVE-PDA] CAPTURE_REQUEST phase=CONTACTS epoch=1798032842 frame=1774 tag=wave9_pda_02",
+    "[OP22-NATIVE-PDA] TAB_STATE phase=RANKING index=4 id=eptRankingGlobal section=eptRankingGlobal parent=0.000,0.000,1024.000,768.000 rect=82.000,90.000,761.000,455.000 geometry=MATCH frame=2273",
+    "[OP22-NATIVE-PDA] CAPTURE_REQUEST phase=RANKING epoch=1798032849 frame=2273 tag=wave9_pda_02",
+    "[OP22-NATIVE-PDA] TAB_STATE phase=STATISTICS index=5 id=eptActorStatistic section=eptActorStatistic parent=0.000,0.000,1024.000,768.000 rect=82.000,90.000,761.000,455.000 geometry=MATCH frame=2776",
+    "[OP22-NATIVE-PDA] CAPTURE_REQUEST phase=STATISTICS epoch=1798032856 frame=2776 tag=wave9_pda_02",
+    "[OP22-NATIVE-PDA] TAB_STATE phase=ENCYCLOPEDIA index=6 id=eptEncyclopedia section=eptEncyclopedia parent=0.000,0.000,1024.000,768.000 rect=82.000,90.000,761.000,455.000 geometry=MATCH frame=3268",
+    "[OP22-NATIVE-PDA] CAPTURE_REQUEST phase=ENCYCLOPEDIA epoch=1798032863 frame=3268 tag=wave9_pda_02",
+    "[OP22-NATIVE-PDA] HIDE_REQUEST reason=tab_sweep_finished",
+    "[OP22-NATIVE-PDA] IDENTITY_MARK_RESTORED exact_original_name",
+    "[OP22-NATIVE-PDA] PDA_HIDDEN native_close_observed",
+    "[OP22-NATIVE-PDA] PASS NATIVE_PDA_DONE seen=7 geometry_valid=7 captured=7 skipped=0 reason=native_hide_complete"
+  ],
+  "probe_sha256": "9497433f40560c70224c74a81676bf65806317a4582ada9658c15c3e98fe417a",
+  "captures": {
+    "tag": "wave9_pda_02",
+    "files": [
+      {
+        "phase": "QUESTS",
+        "request_epoch": 1798032821,
+        "request_device_frame": 302,
+        "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_16-33-41_(Кордон)_1.png",
+        "sha256": "cfede18514124fadf838860595d712ec74da91756264895fec700a55b4885a0f",
+        "bytes": 1327680,
+        "mtime_ns": 1798032822000000000,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "copy_name": "wave9_pda_02_QUESTS.png",
+        "visual_check_required": false,
+        "visual_check": "actual selected quests; map and list fit full parent, no active tasks yet"
+      },
+      {
+        "phase": "MAP",
+        "request_epoch": 1798032828,
+        "request_device_frame": 789,
+        "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_16-33-48_(Кордон)_2.png",
+        "sha256": "f44c8d94bbe2e73546a9011908397fef4c14bc3442e50f4b1018cf2c8c30cbcb",
+        "bytes": 1547742,
+        "mtime_ns": 1798032830000000000,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "copy_name": "wave9_pda_02_MAP.png",
+        "visual_check_required": false,
+        "visual_check": "actual selected map shows geographic texture and scroll; stock child size smaller than original parent"
+      },
+      {
+        "phase": "DIARY",
+        "request_epoch": 1798032835,
+        "request_device_frame": 1276,
+        "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_16-33-55_(Кордон)_3.png",
+        "sha256": "146a030dd21920f7a5bd55f7ca71832d5da756216573632c352be9392da5b02e",
+        "bytes": 1119490,
+        "mtime_ns": 1798032836000000000,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "copy_name": "wave9_pda_02_DIARY.png",
+        "visual_check_required": false,
+        "visual_check": "actual selected diary, empty early story; stock child smaller"
+      },
+      {
+        "phase": "CONTACTS",
+        "request_epoch": 1798032842,
+        "request_device_frame": 1774,
+        "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_16-34-02_(Кордон)_4.png",
+        "sha256": "4380553bdf0e292e5ccb1683451baf9d10c3c14d4122d6521fb00baf4a9fd111",
+        "bytes": 1165386,
+        "mtime_ns": 1798032844000000000,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "copy_name": "wave9_pda_02_CONTACTS.png",
+        "visual_check_required": false,
+        "visual_check": "actual selected contact and portrait, zvezdochet_name raw localization key (pending)"
+      },
+      {
+        "phase": "RANKING",
+        "request_epoch": 1798032849,
+        "request_device_frame": 2273,
+        "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_16-34-09_(Кордон)_5.png",
+        "sha256": "07541e5072b686af09f452561941cc69f71bd010eaf7d4b84f9a232c432cb03b",
+        "bytes": 1275340,
+        "mtime_ns": 1798032850000000000,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "copy_name": "wave9_pda_02_RANKING.png",
+        "visual_check_required": false,
+        "visual_check": "actual selected rankings populated with real NPCs, chimaera_name and sniper raw localization pending"
+      },
+      {
+        "phase": "STATISTICS",
+        "request_epoch": 1798032856,
+        "request_device_frame": 2776,
+        "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_16-34-16_(Кордон)_6.png",
+        "sha256": "c6e6bf21a632edec26cb57c6ad767c59d693010ff3aac12a53c84ee6710dfc31",
+        "bytes": 1202574,
+        "mtime_ns": 1798032858000000000,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "copy_name": "wave9_pda_02_STATISTICS.png",
+        "visual_check_required": false,
+        "visual_check": "actual selected player stats, counters 0, portrait visible"
+      },
+      {
+        "phase": "ENCYCLOPEDIA",
+        "request_epoch": 1798032863,
+        "request_device_frame": 3268,
+        "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_16-34-23_(Кордон)_7.png",
+        "sha256": "35963774648bfee32ac9d2e961a6c6117babeb3966681fcf83ee3e70416d6162",
+        "bytes": 1119572,
+        "mtime_ns": 1798032866000000000,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "copy_name": "wave9_pda_02_ENCYCLOPEDIA.png",
+        "visual_check_required": false,
+        "visual_check": "actual selected encyclopedia, empty early story; original article create/load already verified"
+      }
+    ],
+    "capture_correlation": "seven exact native 1920x1200 PNG, each actual selected tab visually inspected; no fabricated tasks, native close observed"
+  },
+  "result": "PASS actual native PDA open, seven selected tabs, all geometry bounds, seven visually inspected screenshots, native hide and root name restore, exit0. Some stock child panels smaller than original and raw localization IDs observed, feature fidelity pending"
+}

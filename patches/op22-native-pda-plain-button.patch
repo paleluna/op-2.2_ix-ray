@@ -1,0 +1,128 @@
+--- a/src/xrGame/ScriptXMLInit.h
++++ b/src/xrGame/ScriptXMLInit.h
+@@ -64,6 +64,7 @@
+ 	CUISpinText*		InitSpinText(const char* path, CUIWindow* parent);
+ 	CUISpinTextCustom* InitSpinTextCustom(const char* path, CUIWindow* parent);
+ 	CUIComboBox*		InitComboBox(const char* path, CUIWindow* parent);
++	CUIButton* InitButton(const char* path, CUIWindow* parent);
+ 	CUI3tButton*		Init3tButton(const char* path, CUIWindow* parent);
+ 	CUIListWnd*			InitListWnd(const char* path, CUIWindow* parent);
+ 
+--- a/src/xrGame/ScriptXMLInit.cpp
++++ b/src/xrGame/ScriptXMLInit.cpp
+@@ -255,6 +255,19 @@
+ 	return pWnd;
+ }
+ 
++CUIButton* CScriptXmlInit::InitButton(const char* path, CUIWindow* parent)
++{
++	CUIButton* pWnd = new CUIButton();
++	if (!CUIXmlInit::InitButton(m_xml, path, 0, pWnd))
++	{
++		xr_delete(pWnd);
++		return nullptr;
++	}
++	pWnd->SetAutoDelete(true);
++	_attach_child(pWnd, parent);
++	return pWnd;
++}
++
+ CUI3tButton* CScriptXmlInit::Init3tButton(const char* path, CUIWindow* parent)
+ {
+ 	CUI3tButton* pWnd = new CUI3tButton();
+@@ -391,6 +404,7 @@
+ 		.def("InitGamepadLegend",		&CScriptXmlInit::InitGamepadLegend)
+ 		.def("InitTextWnd",				&CScriptXmlInit::InitStatic)
+ 		.def("InitAnimStatic",			&CScriptXmlInit::InitAnimStatic)
++		.def("InitButton", &CScriptXmlInit::InitButton)
+ 		.def("Init3tButton",			&CScriptXmlInit::Init3tButton)
+ 		.def("InitCheck",				&CScriptXmlInit::InitCheck)
+ 		.def("InitSpinNum",				&CScriptXmlInit::InitSpinNum)
+--- a/src/xrUI/UIXmlInit.h
++++ b/src/xrUI/UIXmlInit.h
+@@ -58,6 +58,7 @@
+ 	static bool 	InitSpin				(CUIXml& xml_doc, const char* path, int index, CUICustomSpin* pWnd);
+ 	static bool 	InitText				(CUIXml& xml_doc, const char* path, int index, CUIStatic* pWnd);
+ 	static bool 	InitText				(CUIXml& xml_doc, const char* path, int index, CUILines* pLines);
++	static bool InitButton(CUIXml& xml_doc, const char* path, int index, CUIButton* pWnd, bool fatal = true);
+ 	static bool 	Init3tButton			(CUIXml& xml_doc, const char* path, int index, CUI3tButton* pWnd, bool fatal = true);
+ 	static bool 	InitProgressBar			(CUIXml& xml_doc, const char* path, int index, CUIProgressBar* pWnd, bool fatal = true);
+ 	static bool 	InitItemStateDisplay		(CUIXml& xml_doc, const char* path, int index, CUIItemStateDisplay* pWnd);
+--- a/src/xrUI/UIXmlInit.cpp
++++ b/src/xrUI/UIXmlInit.cpp
+@@ -452,6 +452,24 @@
+ 	return true;
+ }
+ ////////////////////////////////////////////////////////////////////////////////////////////
++bool CUIXmlInit::InitButton(CUIXml& xml_doc, const char* path, int index, CUIButton* pWnd, bool fatal)
++{
++	// OP-2.2 plain one-state button: static XML, not the multi-texture CUI3tButton.
++	if (!InitStatic(xml_doc, path, index, pWnd, fatal))
++		return false;
++
++	if (const char* accel = xml_doc.ReadAttrib(path, index, "accel", nullptr))
++		pWnd->SetAccelerator(keyname_to_dik(accel), 0);
++	if (const char* accel = xml_doc.ReadAttrib(path, index, "accel_ext", nullptr))
++		pWnd->SetAccelerator(keyname_to_dik(accel), 1);
++	pWnd->SetShadowOffset(xml_doc.ReadAttribFlt(path, index, "shadow_offset_x", 0.0f),
++		xml_doc.ReadAttribFlt(path, index, "shadow_offset_y", 0.0f));
++	pWnd->SetPushOffset(xml_doc.ReadAttribFlt(path, index, "push_off_x", 2.0f),
++		xml_doc.ReadAttribFlt(path, index, "push_off_y", 3.0f));
++	// InitStatic already sets the raw CUIStatic hint field (no second button hint).
++	return true;
++}
++
+ bool CUIXmlInit::Init3tButton(CUIXml& xml_doc, const char* path, int index, CUI3tButton* pWnd, bool fatal)
+ {
+ 	bool ValidNode = xml_doc.NavigateToNode(path, index);
+--- a/src/xrUI/Widgets/UIButton.h
++++ b/src/xrUI/Widgets/UIButton.h
+@@ -49,6 +49,7 @@
+ 
+ 	// Смещение подсветки текста относительно самого текста. Может для при дания эффекта тени
+ 	void				SetShadowOffset			(float offsetX, float offsetY) { m_iShadowOffsetX = offsetX; m_iShadowOffsetY = offsetY; }
++	void SetPushOffset(float offsetX, float offsetY) { m_pushOffsetX = offsetX; m_pushOffsetY = offsetY; }
+ 	shared_str			m_hint_text;
+ 	u32					m_hint_delay = 700;
+ 
+@@ -63,6 +64,9 @@
+ 	// Смещение подсветки текста
+ 	float				m_iShadowOffsetX;
+ 	float				m_iShadowOffsetY;
++	// Existing IX widgets keep their original one-pixel offsets. Only the OP XML factory changes these.
++	float m_pushOffsetX = 1.0f;
++	float m_pushOffsetY = 1.0f;
+ 
+ 	bool				m_bIsSwitch;
+ 
+--- a/src/xrUI/Widgets/UIButton.cpp
++++ b/src/xrUI/Widgets/UIButton.cpp
+@@ -6,8 +6,6 @@
+ #include "../../xrEngine/xr_input.h"	
+ #include "../../xrEngine/xr_level_controller.h"
+ 
+-#define PUSH_OFFSET_RIGHT 1
+-#define PUSH_OFFSET_DOWN  1
+ 
+ CUIButton:: CUIButton()
+ {
+@@ -105,7 +103,7 @@
+ 		if(GetButtonState() == BUTTON_UP || GetButtonState() == BUTTON_NORMAL)
+ 			m_UIStaticItem.SetPos(rect.left + m_TextureOffset.x, rect.top + m_TextureOffset.y);
+ 		else
+-			m_UIStaticItem.SetPos(rect.left + PUSH_OFFSET_RIGHT + m_TextureOffset.x, rect.top + PUSH_OFFSET_DOWN + m_TextureOffset.y);
++			m_UIStaticItem.SetPos(rect.left + m_pushOffsetX + m_TextureOffset.x, rect.top + m_pushOffsetY + m_TextureOffset.y);
+ 
+ 		if(m_bStretchTexture)
+ 			m_UIStaticItem.SetSize(Fvector2().set(rect.width(), rect.height()));
+@@ -131,8 +129,8 @@
+ 	}
+ 	else
+ 	{
+-		right_offset = PUSH_OFFSET_RIGHT;
+-		down_offset = PUSH_OFFSET_DOWN;
++		right_offset = m_pushOffsetX;
++		down_offset = m_pushOffsetY;
+ 	}
+ 
+ 	Frect rect;

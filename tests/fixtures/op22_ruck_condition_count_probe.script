@@ -1,0 +1,48 @@
+-- Read-only current actor ruck snapshot. No item grants, movement, condition writes or quest changes.
+function run(mark)
+    local a=db.actor; assert(a and a:alive(),"need existing live actor")
+    local by_section={}
+    mark("RUCK_COND SNAPSHOT_BEGIN")
+    a:iterate_ruck(function(item)
+        local section=item:section(); local cond=item:condition()
+        assert(type(section)=="string" and type(cond)=="number" and cond>=0 and cond<=1,"invalid snapshot item")
+        local list=by_section[section] or {}; by_section[section]=list; list[#list+1]=cond
+    end)
+    mark("RUCK_COND SNAPSHOT_OK")
+    local nsections=0
+    for section,list in pairs(by_section) do
+        nsections=nsections+1
+        mark("RUCK_COND FULL_BEGIN "..section)
+        local full=a:ruck_item_condition_count(section,0,1)
+        mark("RUCK_COND FULL "..section.." count="..tostring(full).." snapshot="..#list)
+        assert(full==#list,"ruck-only section count mismatch")
+        local reverse=a:ruck_item_condition_count(section,1.1,-0.1)
+        assert(reverse==0,"reversed bounds matched")
+    end
+    assert(a:ruck_item_condition_count("__op22_absent_condition_probe_section",0,1)==0,"missing section matched")
+    if nsections==0 then
+        mark("RUCK_COND PARTIAL empty_ruck absent_section_pass")
+        return "OP22_RUCK_CONDITION_PARTIAL_EMPTY"
+    end
+    -- Find an actual fractional condition safely away from integer-percent float rounding boundaries.
+    for section,list in pairs(by_section) do
+        local stable=true; local chosen=nil; local counts={}
+        for _,raw in ipairs(list) do
+            local scaled=raw*100; local percent=math.floor(scaled)
+            if raw~=0 and raw~=1 and math.abs(scaled-math.floor(scaled+0.5))<0.0001 then stable=false end
+            counts[percent]=(counts[percent] or 0)+1
+            if math.abs(raw-percent/100)>0.0001 then chosen=percent end
+        end
+        if stable and chosen~=nil then
+            local bound=chosen/100
+            mark("RUCK_COND QUANTIZED_BEGIN "..section.." bound="..bound)
+            local actual=a:ruck_item_condition_count(section,bound,bound)
+            mark("RUCK_COND QUANTIZED "..section.." count="..tostring(actual).." expected="..counts[chosen])
+            assert(actual==counts[chosen],"original 1-percent truncation + inclusive bounds mismatch")
+            mark("RUCK_COND PASS section_count reversed missing quantized")
+            return "OP22_RUCK_CONDITION_PASS"
+        end
+    end
+    mark("RUCK_COND PARTIAL section_count_pass no_natural_fractional_sample")
+    return "OP22_RUCK_CONDITION_PARTIAL_FULL_COUNTS"
+end

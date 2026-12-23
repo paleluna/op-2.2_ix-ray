@@ -1,0 +1,221 @@
+-- Disposable native PDA smoke fixture. No fake quest/info flags, tasks, saves,
+-- user settings, or HUD widget injection. Open/close existing game-owned PDA only.
+local TAG="__OP22_TAG__"
+local TOKEN="__OP22_TOKEN__"
+local DELAY=__OP22_DELAY__
+local HOLD=__OP22_HOLD__
+local CAPTURE=__OP22_CAPTURE__
+local FILE="_appdata_ixray_/op22_native_pda_"..TAG..".probe"
+local HEADER="OP22_NATIVE_PDA_SESSION="..TOKEN
+local PHASES={"QUESTS","MAP","DIARY","CONTACTS","RANKING","STATISTICS","ENCYCLOPEDIA"}
+local IDS={"eptQuests","eptMap","eptDiary","eptContacts","eptRankingGlobal","eptActorStatistic","eptEncyclopedia"}
+local EXPECT={{55,85,913,640},{82,90,761,475},{82,90,761,475},{82,90,761,475},{82,90,761,455},{82,90,761,455},{82,90,761,455}}
+local phase="waiting"
+local pda,tab
+local due,deadline,opened_at,next_at,render_at,render_frame
+local owned=false
+local original_name
+local name_marked=false
+local NAME_MARK="op22_native_pda_"..TAG.."_"..TOKEN
+local current=1
+local seen,valid,captured,skipped=0,0,0,0
+local status="PARTIAL"
+local function emit(message)
+    local f=assert(io.open(FILE,"a+"))
+    f:seek("set",0)
+    local header=f:read("*l")
+    if header and header~=HEADER then f:close();error("native PDA probe tag collision") end
+    f:seek("end",0)
+    if not header then f:write(HEADER.."\n") end
+    f:write("[OP22-NATIVE-PDA] "..message.."\n");f:flush();f:close()
+    pcall(log,"[OP22-NATIVE-PDA] "..message)
+end
+emit("MODULE_LOADED")
+local function live_actor(actor)
+    return actor and db and db.actor and actor:alive()
+end
+local function active_owner()
+    -- level.main_input_receiver() returns CUIDialogWnd base wrapper; luabind
+    -- userdata equality is not registered. Compare unique UI-only root name.
+    if not owned or not name_marked or not pda or not pda:IsShown() or pda:WindowName()~=NAME_MARK then return false end
+    local top=level.main_input_receiver()
+    return top and top:IsShown() and top:WindowName()==NAME_MARK
+end
+local function mark_name()
+    original_name=pda:WindowName()
+    -- Preflight the exact original value (including nil) before any change.
+    -- If nil is unsupported by this build, do not create an un-restorable mark.
+    local ok=pcall(function() pda:SetWindowName(original_name) end)
+    if not ok or pda:WindowName()~=original_name then return false end
+    pda:SetWindowName(NAME_MARK)
+    name_marked=pda:WindowName()==NAME_MARK
+    if name_marked then emit("IDENTITY_MARK_SET native_root_window_name") end
+    return name_marked
+end
+local function restore_name()
+    if not name_marked then return true end
+    local current=pda:WindowName()
+    if current~=NAME_MARK and current~=original_name then
+        status="PARTIAL";emit("CLEANUP_PENDING native root name changed externally; no overwrite");return false
+    end
+    if current==NAME_MARK then
+        local ok=pcall(function() pda:SetWindowName(original_name) end)
+        if not ok or pda:WindowName()~=original_name then
+            status="PARTIAL";emit("CLEANUP_PENDING native root name restoration failed");return false
+        end
+    end
+    name_marked=false;emit("IDENTITY_MARK_RESTORED exact_original_name")
+    return true
+end
+local function summary(reason)
+    emit(status.." NATIVE_PDA_DONE seen="..seen.." geometry_valid="..valid.." captured="..captured.." skipped="..skipped.." reason="..reason)
+    phase="done"
+end
+local function close_owned(reason)
+    status=(reason=="tab_sweep_finished" and seen==7 and valid==7 and skipped==0 and (not CAPTURE or captured==7)) and "PASS" or "PARTIAL"
+    if not owned then restore_name();summary(reason);return end
+    if not pda:IsShown() then
+        -- A legitimately gated native PDA or externally closed menu is never forced open.
+        owned=false; status="PARTIAL";restore_name();summary(reason.."_already_hidden");return
+    end
+    if not active_owner() then
+        status="PARTIAL";emit("CLEANUP_PENDING external_input_receiver; did not close any unrelated dialog")
+        restore_name();summary(reason.."_not_top_owner");return
+    end
+    pda:HideDialog()
+    phase="closing";deadline=time_global()+12000
+    emit("HIDE_REQUEST reason="..reason)
+end
+local function skip(reason)
+    skipped=skipped+1
+    emit("TAB_SKIPPED phase="..PHASES[current].." index="..(current-1).." reason="..reason)
+    current=current+1;phase="select";next_at=time_global()+1000
+end
+local function same(a,b) return type(a)=="number" and math.abs(a-b)<0.02 end
+local function tab_state()
+    if tab:GetActiveIndex()~=current-1 then return nil,"wrong_active_index" end
+    local section=pda:GetActiveSection()
+    local id=tab:GetActiveId()
+    if section~=IDS[current] or id~=IDS[current] then
+        return nil,"unexpected_section_"..tostring(section).."_id_"..tostring(id)
+    end
+    local wnd=pda:GetActiveDialog()
+    if not wnd or not wnd:IsShown() then return nil,"native_subdialog_unavailable" end
+    local parent=wnd:GetParent()
+    if not parent or not parent:IsShown() then return nil,"native_parent_unavailable" end
+    local pos=wnd:GetWndPos();local pp=parent:GetWndPos()
+    local r={pos.x,pos.y,wnd:GetWidth(),wnd:GetHeight()}
+    local pr={pp.x,pp.y,parent:GetWidth(),parent:GetHeight()}
+    local e=EXPECT[current]
+    local geom=same(pr[1],0) and same(pr[2],0) and same(pr[3],1024) and same(pr[4],768)
+    for i=1,4 do geom=geom and same(r[i],e[i]) end
+    geom=geom and r[1]>=0 and r[2]>=0 and r[1]+r[3]<=1024.02 and r[2]+r[4]<=768.02
+    return {section=section,id=id,r=r,pr=pr,geom=geom},nil
+end
+local function fmt(t) return string.format("%.3f,%.3f,%.3f,%.3f",t[1],t[2],t[3],t[4]) end
+local function tick_inner(actor)
+    if phase=="done" then return end
+    if not live_actor(actor) then
+        if phase~="waiting" then status="PARTIAL";emit("CLEANUP_PENDING actor unavailable; no native pointer calls");summary("actor_unavailable") end
+        return
+    end
+    local now=time_global()
+    if phase=="waiting" then
+        if not due then due=now+DELAY;deadline=due+30000;emit("WAIT_FRESH_ACTOR") end
+        if now<due then return end
+        if level.main_input_receiver() then
+            if now>=deadline then status="PARTIAL";summary("input_receiver_busy") end
+            return
+        end
+        pda=ActorMenu.get_pda_menu()
+        if not pda then
+            if now>=deadline then status="PARTIAL";summary("native_pda_absent") end
+            return
+        end
+        if pda:IsShown() then status="PARTIAL";summary("pda_preexisting");return end
+        if not mark_name() then status="PARTIAL";summary("native_name_preflight_failed");return end
+        owned=true;phase="opening";deadline=now+15000
+        emit("SHOW_REQUEST native_pda")
+        pda:ShowDialog(true) -- native wrapper respects actual PDA state/animation
+        return
+    end
+    if phase=="opening" then
+        if active_owner() and pda:IsEnabled() then
+            tab=pda:GetTabControl()
+            if not tab or not tab:IsShown() then close_owned("tab_control_unavailable");return end
+            emit("PDA_OPEN actual_tabs="..tab:GetTabsCount().." section="..tostring(pda:GetActiveSection()))
+            phase="select";next_at=now+1000;opened_at=now
+        elseif now>=deadline then
+            emit("PDA_GATE no eligible native top receiver after ShowDialog; no flags changed")
+            close_owned("pda_gated_or_busy")
+        end
+        return
+    end
+    if phase=="closing" then
+        if not pda:IsShown() then
+            owned=false
+            restore_name()
+            if level.main_input_receiver() then status="PARTIAL";emit("CLEANUP_PENDING another input receiver exists after normal hide") end
+            emit("PDA_HIDDEN native_close_observed")
+            summary("native_hide_complete")
+        elseif now>=deadline then
+            status="PARTIAL";emit("CLEANUP_PENDING native hide did not complete; no force")
+            restore_name();summary("hide_timeout")
+        end
+        return
+    end
+    if not active_owner() or not pda:IsEnabled() then
+        status="PARTIAL";emit("PDA_INTERRUPTED external_or_gated_input; no other UI altered")
+        close_owned("external_or_gated_input")
+        return
+    end
+    if phase=="select" then
+        if now<next_at then return end
+        if current>#PHASES then close_owned("tab_sweep_finished");return end
+        if current>tab:GetTabsCount() then skip("index_not_present");return end
+        local b=tab:GetButtonByIndex(current-1) -- native range asserted above
+        if not b or not b:IsShown() or not b:IsEnabled() then skip("button_hidden_or_disabled");return end
+        tab:SetNewActiveTab(current-1) -- normal TAB_CHANGED path, not fake state
+        if not active_owner() then close_owned("external_or_gated_after_selection");return end
+        phase="settle";render_at=now+1000;render_frame=device().frame+3;next_at=now+HOLD;deadline=now+math.max(HOLD+5000,10000)
+        return
+    end
+    if phase=="settle" then
+        if now<render_at or device().frame<render_frame then
+            if now>=deadline then skip("render_frame_timeout") end
+            return
+        end
+        local actual,err=tab_state()
+        if not actual then skip(err);return end
+        seen=seen+1
+        if actual.geom then valid=valid+1 end
+        emit("TAB_STATE phase="..PHASES[current].." index="..(current-1).." id="..actual.id.." section="..actual.section.." parent="..fmt(actual.pr).." rect="..fmt(actual.r).." geometry="..(actual.geom and "MATCH" or "DIFF").." frame="..device().frame)
+        if CAPTURE then
+            local ok,err=pcall(function() get_console():execute("screenshot op22_native_pda_"..TAG.."_"..PHASES[current]) end)
+            if ok then
+                captured=captured+1
+                emit("CAPTURE_REQUEST phase="..PHASES[current].." epoch="..os.time().." frame="..device().frame.." tag="..TAG)
+            else emit("PARTIAL CAPTURE_REQUEST_FAILED phase="..PHASES[current].." "..tostring(err)) end
+        end
+        phase="hold";next_at=math.max(next_at,now+2000)
+        return
+    end
+    if phase=="hold" and now>=next_at then
+        current=current+1;phase="select";next_at=now
+    end
+end
+function tick(actor)
+    local ok,err=pcall(tick_inner,actor)
+    if not ok then
+        status="PARTIAL";emit("PROBE_ERROR "..tostring(err))
+        -- No further calls on unavailable native pointers, and never close unrelated UI.
+        if phase~="done" then
+            local closed=pcall(close_owned,"probe_error")
+            if not closed then emit("CLEANUP_PENDING native hide failed; no force");summary("probe_error") end
+        end
+    end
+end
+function stop(reason)
+    -- actor_net_destroy can invalidate native pointers: no active UI calls on teardown.
+    if phase~="done" then status="PARTIAL";emit("STOPPED "..tostring(reason));summary("actor_teardown") end
+end

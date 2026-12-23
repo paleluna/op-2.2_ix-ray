@@ -1,0 +1,13 @@
+--- a/gamedata/scripts/m_netpk.script
++++ b/gamedata/scripts/m_netpk.script
+@@ -2247,8 +2247,8 @@
+ 		{ name = 'rank',               type = 'h32', default = -2147483647 },
+ 		{ name = 'reputation',         type = 'h32', default = -2147483647 },
+ 		{ name = 'checked_characters', type = 'sz',  default = ''          },
+-		{ name = 'cse_alife_trader_abstract__unk2', type = 'u8', default = 0, ver = 4 }, -- SCoP
+-		{ name = 'cse_alife_trader_abstract__unk3', type = 'u8', default = 0, ver = 4 }  -- SCoP
++		{ name = 'cse_alife_trader_abstract__unk2', type = 'u8', default = 1 }, -- IX current native deadbody_can_take -- SCoP
++		{ name = 'cse_alife_trader_abstract__unk3', type = 'u8', default = 0 } -- IX current native deadbody_closed  -- SCoP
+ 	}
+ 	self.up_props = {}
+ end

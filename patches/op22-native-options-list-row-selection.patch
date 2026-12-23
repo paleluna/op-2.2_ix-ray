@@ -1,0 +1,56 @@
+--- a/src/xrUI/Widgets/UIComboBox.h
++++ b/src/xrUI/Widgets/UIComboBox.h
+@@ -47,6 +47,7 @@
+ 	virtual void		OnFocusLost				();
+ 	virtual void		OnFocusReceive			();
+ 			int			CurrentID				()	{return m_itoken_id;}
++			void SetCurrentID(int row_index);
+ 			void		disable_id				(int id);
+ 			void		enable_id				(int id);
+ 			void		SetHighlighted			(bool val);
+--- a/src/xrUI/Widgets/UIComboBox.cpp
++++ b/src/xrUI/Widgets/UIComboBox.cpp
+@@ -246,6 +246,23 @@
+ 	m_text.SetText			(m_list_box.GetSelectedText());
+ 
+ 	OnChangedOptValue	();
++}
++
++// OP-2.2 SetCurrentID takes a zero-based list row, not a token ID.
++void CUIComboBox::SetCurrentID(int row_index)
++{
++	if (row_index < 0 || static_cast<u32>(row_index) >= GetSize())
++	{
++		Msg("! OP22 CUIComboBox::SetCurrentID invalid row %d", row_index);
++		return;
++	}
++	auto* item = m_list_box.GetItemByIDX(static_cast<u32>(row_index));
++	if (!item)
++		return;
++	m_list_box.SetSelectedIDX(static_cast<u32>(row_index));
++	m_itoken_id = static_cast<int>(reinterpret_cast<intptr_t>(item->GetData()));
++	m_text.SetText(m_list_box.GetSelectedText());
++	// The original setter does not call OnChangedOptValue or persist a console option.
+ }
+ 
+ void CUIComboBox::SetItemToken(int tok_id)
+--- a/src/xrUI/Widgets/UIComboBox_script.cpp
++++ b/src/xrUI/Widgets/UIComboBox_script.cpp
+@@ -34,6 +34,7 @@
+ 		.def("SetVertScroll",		&CUIComboBox::SetVertScroll)
+ 		.def("SetListLength",		&CUIComboBox::SetListLength)
+ 		.def("CurrentID",			&CUIComboBox::CurrentID)
++		.def("SetCurrentID", &CUIComboBox::SetCurrentID)
+ 		.def("disable_id",			&CUIComboBox::disable_id)
+ 		.def("enable_id",			&CUIComboBox::enable_id)
+ 		.def("AddItem",				&CUIComboBox::AddItem_)
+--- a/src/xrUI/Widgets/UIListWnd_script.cpp
++++ b/src/xrUI/Widgets/UIListWnd_script.cpp
+@@ -64,6 +64,7 @@
+ 				.def("NextItem", &CUIListWnd::NextItem)
+ 
+ 				.def("GetSelectedItem", &CUIListWnd::GetSelectedItem)
++				.def("SetSelectedItem", &CUIListWnd::SetSelectedItem)
+ 				.def("ResetFocusCapture", &CUIListWnd::ResetFocusCapture),
+ 
+ 				class_<CUIListItem, CUIButton, CUIListItemWrapper>("CUIListItem")

@@ -1,0 +1,149 @@
+--- a/src/xrUI/Widgets/UIFrameLineWnd.h
++++ b/src/xrUI/Widgets/UIFrameLineWnd.h
+@@ -2,6 +2,7 @@
+ 
+ #include "UIWindow.h"
+ #include "UIStatic.h"
++#include "UILines.h"
+ 
+ class UI_API CUIFrameLineWnd: 
+ 	public CUIWindow
+@@ -53,3 +54,19 @@
+ 	Frect				m_tex_rect			[flMax];
+ 	shared_str			dbg_tex_name;
+ };
++
++// OP-2.2 label: a frame-line with a separate caption, not its optional title.
++class UI_API CUILabel final : public CUIFrameLineWnd
++{
++public:
++	CUILabel();
++	void Draw() override;
++	void SetFont(CGameFont* font) override;
++	void SetText(const char* text);
++	const char* GetText();
++	CUILines* LabelTextControl() { return &m_labelText; }
++
++private:
++	CUILines m_labelText;
++	xrCriticalSection m_labelTextLock;
++};
+--- a/src/xrUI/Widgets/UIFrameLineWnd.cpp
++++ b/src/xrUI/Widgets/UIFrameLineWnd.cpp
+@@ -312,4 +312,42 @@
+ 	if(bHorizontal) rect.lt.x = RBp.x;
+ 	else			rect.lt.y = RBp.y;
+ 	return			true;
+-}
+\ No newline at end of file
++}
++CUILabel::CUILabel()
++{
++	m_labelText.SetVTextAlignment(valCenter);
++}
++
++void CUILabel::SetText(const char* text)
++{
++	xrCriticalSectionGuard guard(m_labelTextLock);
++	m_labelText.SetText(text);
++}
++
++const char* CUILabel::GetText()
++{
++	xrCriticalSectionGuard guard(m_labelTextLock);
++	return m_labelText.GetText();
++}
++
++void CUILabel::SetFont(CGameFont* font)
++{
++	xrCriticalSectionGuard guard(m_labelTextLock);
++	CUIFrameLineWnd::SetFont(font);
++	m_labelText.SetFont(font);
++}
++
++void CUILabel::Draw()
++{
++	CUIFrameLineWnd::Draw();
++	xrCriticalSectionGuard guard(m_labelTextLock);
++	const Fvector2 size = GetWndSize();
++	if (!fsimilar(m_labelText.m_wndSize.x, size.x) || !fsimilar(m_labelText.m_wndSize.y, size.y))
++	{
++		m_labelText.m_wndSize = size;
++		m_labelText.InvalidateLayout();
++	}
++	Fvector2 pos;
++	GetAbsolutePos(pos);
++	m_labelText.Draw(pos.x, pos.y); // CUILines adds the XML offset once.
++}
+--- a/src/xrGame/ScriptXMLInit.h
++++ b/src/xrGame/ScriptXMLInit.h
+@@ -17,6 +17,7 @@
+ class CUICheckButton;
+ class CUITabControl;
+ class CUIFrameLineWnd;
++class CUILabel;
+ class CUIEditBox;
+ class CUIMultiTextStatic;
+ class CUIAnimatedStatic;
+@@ -54,6 +55,7 @@
+ 	void				InitWindow(const char* path, int index, CUIWindow* pWnd);
+ 	CUIFrameWindow*		InitFrame(const char* path, CUIWindow* parent);
+ 	CUIFrameLineWnd*	InitFrameLine(const char* path, CUIWindow* parent);
++	CUILabel*			InitLabel(const char* path, CUIWindow* parent);
+ 	CUIEditBox*			InitEditBox(const char* path, CUIWindow* parent);
+ 	CUIStatic*			InitStatic(const char* path, CUIWindow* parent);
+ 	CUIStackPanel*		InitStackPanel(const char* path, CUIWindow* parent);
+--- a/src/xrGame/ScriptXMLInit.cpp
++++ b/src/xrGame/ScriptXMLInit.cpp
+@@ -9,6 +9,7 @@
+ #include "../../xrUI/Widgets/UIComboBox.h"
+ #include "../../xrUI/Widgets/UITabControl.h"
+ #include "../../xrUI/Widgets/UIFrameWindow.h"
++#include "../../xrUI/Widgets/UIFrameLineWnd.h"
+ #include "ui/ServerList.h"
+ #include "ui/UIMapList.h"
+ #include "ui/UIKeyBinding.h"
+@@ -141,6 +142,20 @@
+ 	return pWnd;
+ }
+ 
++CUILabel* CScriptXmlInit::InitLabel(const char* path, CUIWindow* parent)
++{
++	CUILabel* pWnd = new CUILabel();
++	CUIXmlInit::InitFrameLine(m_xml, path, 0, pWnd);
++	string256 textPath;
++	xr_strconcat(textPath, path, ":text");
++	CUILines* text = pWnd->LabelTextControl();
++	if (CUIXmlInit::InitText(m_xml, textPath, 0, text))
++		pWnd->SetFont(text->GetFont());
++	text->m_wndSize = pWnd->GetWndSize();
++	_attach_child(pWnd, parent);
++	return pWnd;
++}
++
+ 
+ CUIEditBox* CScriptXmlInit::InitEditBox(const char* path, CUIWindow* parent)
+ {
+@@ -417,7 +432,7 @@
+ 		.def("InitWindow",				&CScriptXmlInit::InitWindow)
+ 		.def("InitFrame",				&CScriptXmlInit::InitFrame)
+ 		.def("InitFrameLine",			&CScriptXmlInit::InitFrameLine)
+-		.def("InitLabel",				&CScriptXmlInit::InitFrameLine)
++		.def("InitLabel",				&CScriptXmlInit::InitLabel)
+ 		.def("InitEditBox",				&CScriptXmlInit::InitEditBox)
+ 		.def("InitStatic",				&CScriptXmlInit::InitStatic)
+ 		.def("InitStackPanel",			&CScriptXmlInit::InitStackPanel)
+--- a/src/xrUI/Widgets/UIWindow_script.cpp
++++ b/src/xrUI/Widgets/UIWindow_script.cpp
+@@ -281,6 +281,11 @@
+ 		.def("SetWidth",				&CUIFrameLineWnd::SetWidth)
+ 		.def("SetHeight",				&CUIFrameLineWnd::SetHeight)
+ 		.def("SetColor",				&CUIFrameLineWnd::SetTextureColor),
++
++		class_<CUILabel, CUIFrameLineWnd>("CUILabel")
++		.def(constructor<>())
++		.def("SetText", &CUILabel::SetText)
++		.def("GetText", &CUILabel::GetText),
+ 
+ 		class_<CUIStackPanel, CUIWindow>("CUIStackPanel")
+ 		.def(							constructor<>())

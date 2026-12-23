@@ -1,0 +1,11 @@
+diff --git a/src/xrGame/script_game_object_script2.cpp b/src/xrGame/script_game_object_script2.cpp
+--- a/src/xrGame/script_game_object_script2.cpp
++++ b/src/xrGame/script_game_object_script2.cpp
+@@ -100,6 +100,7 @@
+ 		.def("condition",					&CScriptGameObject::GetCondition)
+ 		.def("set_condition",				&CScriptGameObject::SetCondition)
+ 		.def("death_time",					&CScriptGameObject::DeathTime)
++		.def("level_death_time", &CScriptGameObject::DeathTime) // OP-2.2 name for CEntity::GetLevelDeathTime
+ //		.def("armor",						&CScriptGameObject::Armor)
+ 		.def("max_health",					&CScriptGameObject::MaxHealth)
+ 		.def("accuracy",					&CScriptGameObject::Accuracy)

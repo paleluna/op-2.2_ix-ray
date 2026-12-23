@@ -1,0 +1,62 @@
+{
+  "create": {
+    "test": "wave8-storage01-create",
+    "bin": "bin_ixray_wave8",
+    "command": "-fsltx fsgame_storage_storage01_create.ltx -silent_error_mode -start server(all/single/alife/new) client(localhost)",
+    "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+    "natural_exit": false,
+    "ended_by_test": true,
+    "termination_reason": "timeout",
+    "elapsed_seconds": 163.5,
+    "exit_code": 0,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-16.23.46-paleluna.log",
+    "log_sha256": "6BEB053530DDC6D1251F7291BDCD6F8A697B4554A0C34CE51E795DE7CE239A0C",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [],
+    "fatal_fields": [],
+    "stack": [],
+    "reached_new_game": true,
+    "probe": [
+      "PACKET_CONTRACT native NET_Packet true/false branches, CTime 999ms, typed following values, exact sentinel",
+      "INI_CREATE ids=39169,39170 raw status on/off/del, exact other fields, invalid rejected, independent object",
+      "LOCK_CREATE actual API CTime=2012-05-01 07:35:30.230 duration=120",
+      "SAVE_WIRE actual actor bool+CTime=9",
+      "SYNC_SAVE native Marshal bytes=1094075",
+      "PASS create"
+    ],
+    "probe_sha256": "832a424d6d33ac406079f8b0cb952d534c2fdec3b9edd9d778d490cf8be154a4"
+  },
+  "verify": {
+    "test": "wave8-storage01-verify",
+    "bin": "bin_ixray_wave8",
+    "command": "-fsltx fsgame_storage_storage01_verify.ltx -silent_error_mode -start server(op22_storage_storage01/single/alife/load) client(localhost)",
+    "engine_sha256": "EBC8BD945CA71D71227104FD132AE3F16C5ED0A777B9BFC136C2A5695A31CC87",
+    "natural_exit": true,
+    "ended_by_test": false,
+    "termination_reason": "natural_exit",
+    "elapsed_seconds": 82.1,
+    "exit_code": 0,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-16.26.19-paleluna.log",
+    "log_sha256": "775481C5C6B5997574A4E38061BFE80C06959EB40DAED8740852B1D42DEB2DCE",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [],
+    "fatal_fields": [],
+    "stack": [],
+    "reached_new_game": false,
+    "probe": [
+      "LOAD_WIRE actual IReader bool+CTime=9",
+      "LOAD_CHECK CTime=2012-05-01 07:35:30.230 duration=120 following pstor number/string/false exact",
+      "SPAWN_LOCK actual native level.disable_input executed with restored CTime/duration",
+      "INI_RELOAD ids=39169,39170 raw bytes exact, native typed table, independent object unchanged",
+      "EXPIRED actual native level.enable_input executed and all duration state removed",
+      "PASS verify native save/load + natural expiry"
+    ],
+    "probe_sha256": "85300efb62b9ba819ee2295a8ca88fcb26a9e5a6ab56f5e1c29192368ad6bce1"
+  },
+  "source_sha256": "d058381fbdc9d67be527f9a68033f1f01f69391953a145eb8791a9b6c821ac88",
+  "result": "PASS actual distinct object-local native INI read/write and reload, typed CTime+bool 9-byte packet, following pstor preserved, real native disable/enable branch and natural expiry, source SHA unchanged; physical key inputs not tested"
+}

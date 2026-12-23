@@ -1,0 +1,206 @@
+
+-- Standalone real CUI scroll view; no quest flags, NPC interactions, inventory,
+-- input receiver, console commands or saves. This temporary window is render-only.
+local TAG="__OP22_TAG__"
+local TOKEN="__OP22_TOKEN__"
+local DELAY=__OP22_DELAY__
+local HOLD=__OP22_HOLD__
+local CAPTURE=__OP22_CAPTURE__
+local FILE="_appdata_ixray_/op22_scroll_ui_"..TAG..".probe"
+local HEADER="OP22_SCROLL_UI_SESSION="..TOKEN
+local function emit(message)
+    local f=assert(io.open(FILE,"a+"))
+    f:seek("set",0)
+    local header=f:read("*l")
+    if header and header~=HEADER then f:close();error("scroll probe tag collision") end
+    f:seek("end",0)
+    if not header then f:write(HEADER.."\n") end
+    f:write("[OP22-SCROLL-UI] "..message.."\n");f:flush();f:close()
+    pcall(log,"[OP22-SCROLL-UI] "..message)
+end
+emit("MODULE_LOADED")
+local phase="waiting"
+local due=nil
+local expires=nil
+local hud,root,xml,frame,view,label
+local pending_capture
+local rows={}
+local registered=false
+local retained={}
+local minpos,beginpos
+local function same(a,b) return math.abs(a-b)<0.001 end
+local function cleanup()
+    if registered and hud and root then
+        local current=get_hud()
+        if current then
+            current:RemoveDialogToRender(root)
+        end
+        if root:IsShown() then
+            emit("PARTIAL render-list removal not observed; hide retained probe window")
+            root:Show(false)
+        end
+        registered=false
+    end
+    if view then
+        for _,item in ipairs(rows) do
+            if view:HasWindow(item) then view:RemoveWindow(item) end
+        end
+    end
+    -- Keep all script/native wrappers alive through the test session.
+    retained[#retained+1]={root,xml,frame,view,label,rows}
+    pending_capture=nil
+    hud,root,xml,frame,view,label=nil,nil,nil,nil,nil,nil
+    rows={}
+end
+function stop(reason)
+    if phase=="done" then return end
+    local ok,err=pcall(cleanup)
+    if not ok then emit("FAIL CLEANUP "..tostring(err)) else emit("CLOSED reason="..tostring(reason)) end
+    phase="done"
+end
+local function capture_later(name)
+    if label then label:SetText("OP22 "..TAG.." "..name) end
+    if CAPTURE then
+        local dev=device()
+        pending_capture={phase=name,start_frame=dev.frame,at=time_global()+1000}
+    end
+end
+local function capture_if_ready(now)
+    if not pending_capture then return end
+    local dev=device()
+    if now>=pending_capture.at and dev.frame>=pending_capture.start_frame+3 then
+        local target=pending_capture
+        pending_capture=nil
+        local ok,err=pcall(function()
+            -- Nonempty argument is mandatory: empty args print Status instead of Execute.
+            -- SM_NORMAL ignores the token for filenames; collector uses actual ss_* output.
+            get_console():execute("screenshot op22_scroll_"..TAG.."_"..target.phase)
+        end)
+        if ok then emit("CAPTURE_REQUEST phase="..target.phase.." epoch="..os.time().." frame="..dev.frame.." tag="..TAG)
+        else emit("PARTIAL CAPTURE_REQUEST_FAILED phase="..target.phase.." "..tostring(err)) end
+    end
+end
+local function profile_status(name)
+    local bar=assert(view:ScrollBar(),"native scrollbar absent")
+    assert(bar:IsInitialized(),"scrollbar not initialized")
+    assert(bar:IsShown(),"scrollbar not visible")
+    local mn,mx,cur=view:GetMinScrollPos(),view:GetMaxScrollPos(),view:GetCurrentScrollPos()
+    local pad=view:GetPadSize()
+    assert(pad.y>view:GetHeight() and mx>mn,"no genuine content overflow")
+    assert(cur>=mn and cur<=mx,"scroll position out of range")
+    emit(name.." pos="..cur.." min="..mn.." max="..mx.." pad_h="..pad.y.." view_h="..view:GetHeight().." bar_w="..bar:GetWidth().." bar_h="..bar:GetHeight().." bar_visible=true")
+    capture_later(name)
+    return mn,mx,cur,bar
+end
+local function init_default()
+    hud=assert(get_hud(),"HUD absent")
+    assert(not hud:TopInputReceiver(),"existing dialog active")
+    root=CUIWindow()
+    root:Init(0,0,1024,768)
+    root:SetWindowName("op22_scroll_probe_root")
+    root:Enable(false)
+    xml=CScriptXmlInit()
+    xml:ParseFile("talk.xml")
+    assert(xml:NodeExist("frame_top",0) and xml:NodeExist("answers_list",0),"current talk UI lacks expected static frame/list")
+    frame=xml:InitStatic("frame_top",root)
+    view=xml:InitScrollView("answers_list",frame)
+    assert(frame and view,"native frame/list creation failed")
+    local fp,vp=frame:GetWndPos(),view:GetWndPos()
+    assert(same(fp.x,258) and same(fp.y,42) and same(vp.x,17) and same(vp.y,46) and same(view:GetWidth(),467) and same(view:GetHeight(),377),"active XML is not exact 16:10 talk layout")
+    view:SetWindowName("op22_scroll_probe_answers")
+    label=CUIStatic()
+    label:Init(275,56,467,24)
+    label:SetFont(GetFontMedium())
+    label:SetText("OP22 "..TAG)
+    label:SetTextColor(255,255,255,255)
+    label:SetAutoDelete(true)
+    root:AttachChild(label)
+    for i=1,24 do
+        local row=CUIStatic()
+        row:Init(0,0,430,30)
+        row:SetFont(GetFontMedium())
+        row:SetText(string.format("OP22 UI TEST %02d / 24  --  no story changes",i))
+        row:SetTextColor(255,255,255,255)
+        row:SetAutoDelete(false)
+        rows[#rows+1]=row
+        view:AddWindow(row,false)
+    end
+    view:ScrollToBegin()
+    hud:AddDialogToRender(root) -- render list only, no input receiver / indicator changes.
+    registered=true
+    assert(not hud:TopInputReceiver(),"probe must not take input")
+    assert(root:IsShown(),"render-list registration not shown")
+    local mn,mx,cur,b=profile_status("DEFAULT_BEGIN")
+    assert(same(b:GetWidth(),13) and same(b:GetHeight(),377),"unexpected default native track geometry")
+    assert(cur==mn,"begin not at minimum")
+    minpos,beginpos=mn,cur
+end
+local function step()
+    if hud and hud:TopInputReceiver() then
+        emit("PARTIAL existing menu opened; stop without interfering")
+        stop("external_menu")
+        return
+    end
+    if phase=="default_begin" then
+        view:ScrollToEnd()
+        local _,_,cur=profile_status("DEFAULT_END")
+        assert(cur>beginpos,"native end movement did not advance")
+        phase="default_end"
+    elseif phase=="default_end" then
+        view:ScrollToBegin()
+        local mn,_,cur=profile_status("DEFAULT_RETURN")
+        assert(cur==mn and cur==minpos,"native return not at original start")
+        phase="default_return"
+    elseif phase=="default_return" then
+        view:SetScrollBarProfile("pda")
+        assert(view:ReinitScrollBar(),"native PDA profile reinitialize failed")
+        view:ScrollToBegin()
+        local mn,_,cur,b=profile_status("PDA_BEGIN")
+        assert(same(b:GetWidth(),14),"unexpected PDA width")
+        assert(cur==mn,"PDA not at start")
+        minpos,beginpos=mn,cur
+        phase="pda_begin"
+    elseif phase=="pda_begin" then
+        view:ScrollToEnd()
+        local _,_,cur=profile_status("PDA_END")
+        assert(cur>beginpos,"PDA end did not advance")
+        phase="pda_end"
+    elseif phase=="pda_end" then
+        view:ScrollToBegin()
+        local mn,_,cur=profile_status("PDA_RETURN")
+        assert(cur==mn and cur==minpos,"PDA return not at start")
+        phase="pda_return"
+    elseif phase=="pda_return" then
+        emit("PASS_NATIVE_SCROLL_STATE default_and_pda_begin_end_return; actual draw requires screenshot/no guard errors")
+        stop("complete")
+    end
+end
+function tick(actor)
+    if phase=="done" or not actor or not actor:alive() then return end
+    local now=time_global()
+    if not due then due=now+DELAY;expires=now+DELAY+30000;return end
+    if phase~="waiting" and hud and hud:TopInputReceiver() then
+        emit("PARTIAL existing menu opened; stop without interfering")
+        stop("external_menu")
+        return
+    end
+    if phase~="waiting" and CAPTURE then capture_if_ready(now) end
+    if now<due then return end
+    if pending_capture then
+        emit("PARTIAL CAPTURE_NO_RENDER_WINDOW phase="..pending_capture.phase)
+        pending_capture=nil
+    end
+    if phase=="waiting" then
+        local h=get_hud()
+        if not h or h:TopInputReceiver() then
+            if now>expires then emit("PARTIAL existing UI did not clear");stop("timeout") end
+            return
+        end
+        local ok,err=pcall(init_default)
+        if not ok then emit("FAIL INIT "..tostring(err));stop("init_failed");return end
+        phase="default_begin";due=now+HOLD;return
+    end
+    local ok,err=pcall(step)
+    if not ok then emit("FAIL STEP "..tostring(err));stop("step_failed");return end
+    due=now+HOLD
+end

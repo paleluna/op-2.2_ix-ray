@@ -1,0 +1,54 @@
+-- Read-only real actor inventory snapshot; does not spawn/use/eject any item,
+-- call update_charge, set_charge, discharge, teleport, or alter quest state.
+-- Run after actual cave acquisition/manual install; no exo is PARTIAL.
+function run(mark)
+    local a = db.actor
+    assert(a and a:alive(), "need actual live actor")
+    local exos, ordinary, installed, depleted = 0, 0, 0, 0
+    mark("EXO_LUA SNAPSHOT_BEGIN")
+    a:iterate_inventory(function(_, item)
+        assert(item, "invalid inventory object")
+        local exo = item:get_exo_outfit()
+        if exo == nil then
+            ordinary = ordinary + 1
+            return
+        end
+        exos = exos + 1
+        local first = exo:get_charge_info()
+        local second = exo:get_charge_info()
+        assert(type(first) == "table" and type(second) == "table" and first ~= second,
+            "charge info must be fresh independent table")
+        local charged = exo:is_charged()
+        assert(type(charged) == "boolean", "is_charged must be boolean")
+        assert(exo:is_charged(exo) == charged, "historical explicit self overload")
+        if charged then
+            installed = installed + 1
+            assert(type(first.section) == "string" and first.section ~= "", "installed section absent")
+            assert(type(first.charge) == "number" and first.charge >= 0 and first.charge <= 1,
+                "installed charge invalid")
+            assert(first.section == second.section and first.charge == second.charge, "snapshot mismatch")
+            if first.charge == 0 then depleted = depleted + 1 end
+            mark("EXO_LUA INSTALLED section="..tostring(item:section()).." battery="..
+                first.section.." charge="..tostring(first.charge))
+        else
+            assert(next(first) == nil and next(second) == nil, "empty Exo getter must return empty table")
+            mark("EXO_LUA EMPTY section="..tostring(item:section()))
+        end
+        -- A caller may annotate its detached table (real upgrade scripts do).
+        first.__op22_probe_annotation = true
+        assert(second.__op22_probe_annotation == nil and
+            exo:get_charge_info().__op22_probe_annotation == nil, "table alias/native mutation")
+    end)
+    mark("EXO_LUA SUMMARY ordinary="..ordinary.." exo="..exos..
+        " installed="..installed.." depleted="..depleted)
+    if exos == 0 then
+        mark("EXO_LUA PARTIAL no_actual_exo")
+        return "OP22_EXO_LUA_PARTIAL_NO_EXO"
+    end
+    if installed == 0 then
+        mark("EXO_LUA PARTIAL uncharged_only")
+        return "OP22_EXO_LUA_PARTIAL_EMPTY"
+    end
+    mark("EXO_LUA PASS borrowed getter / fresh snapshots / installed state only")
+    return "OP22_EXO_LUA_PASS_SNAPSHOT"
+end

@@ -8,6 +8,7 @@ param(
     [switch]$BuildOnly,
     [switch]$LuaDebug,
     [switch]$FreshGameLink,
+    [switch]$FreshUILink,
     [ValidateRange(1,8)][int]$Parallel=1,
     [ValidateRange(1,8)][int]$CompilerJobs=2
 )
@@ -24,7 +25,7 @@ $Expected='ebfe2458295a73b4e3e1c011576a5f621f629ce4'
 $Actual=git -C $Source rev-parse HEAD
 if($LASTEXITCODE -ne 0 -or $Actual -ne $Expected){throw 'Source commit does not match pinned reference. Confirm Codex source base before building.'}
 if($ConfigureOnly -and $BuildOnly){throw 'ConfigureOnly and BuildOnly are mutually exclusive.'}
-if($FreshGameLink -and $ConfigureOnly){throw 'FreshGameLink requires a build.'}
+if(($FreshGameLink -or $FreshUILink) -and $ConfigureOnly){throw 'Fresh link requires a build.'}
 $BuildName=$Preset
 if($LuaDebug){$BuildName+='-LuaDebug'}
 $Build=Join-Path $Local ("build\{0}" -f $BuildName)
@@ -51,6 +52,7 @@ Write-Output ("CMake: "+$CMake.Source)
 if(!$BuildOnly){Write-Output ("Configure: cmake "+($Configure -join ' '))}
 if(!$ConfigureOnly){Write-Output ("Build: cmake "+($BuildArgs -join ' ')+" (MSVC /MP$CompilerJobs)")}
 if($FreshGameLink){Write-Output 'Fresh xrGame LTCG: archive only generated DLL/PDB/IOBJ/IPDB before link.'}
+if($FreshUILink){Write-Output 'Fresh xrUI LTCG: archive only generated DLL/PDB/IOBJ/IPDB before link.'}
 if(!$Execute){Write-Output 'Dry run. No build executed. Use -Execute only with the verified .local source and toolchain.';return}
 if(!$PSCmdlet.ShouldProcess($Build,'Configure and build pinned IX-Ray inside repository; dependencies may be downloaded')){return}
 if($BuildOnly -and !(Test-Path -LiteralPath (Join-Path $Build 'IXRay.sln'))){throw 'BuildOnly requires an already generated IXRay.sln; configure first.'}
@@ -63,9 +65,12 @@ $env:DOTNET_CLI_HOME=Join-Path $Local 'dotnet'
 $Stamp=Get-Date -Format 'yyyyMMdd-HHmmss'
 # C++ layout changes can leave stale member offsets in incremental LTCG even after all unity units compile.
 # Preserve the prior generated outputs instead of deleting them; missing IPDB/IOBJ forces full LTCG.
-if($FreshGameLink){
+$FreshModules=@()
+if($FreshGameLink){$FreshModules+='xrGame'}
+if($FreshUILink){$FreshModules+='xrUI'}
+foreach($Module in $FreshModules){
     $BuildRoot=(Resolve-Path -LiteralPath $Build).Path
-    $Generated=@("bin/$Configuration/xrGame.dll","bin/$Configuration/xrGame.pdb","src/xrGame/xrGame.dir/$Configuration/xrGame.iobj","src/xrGame/xrGame.dir/$Configuration/xrGame.ipdb")
+    $Generated=@("bin/$Configuration/$Module.dll","bin/$Configuration/$Module.pdb","src/$Module/$Module.dir/$Configuration/$Module.iobj","src/$Module/$Module.dir/$Configuration/$Module.ipdb")
     $Plan=@()
     foreach($Relative in $Generated){
         $Candidate=Join-Path $BuildRoot $Relative
@@ -76,7 +81,7 @@ if($FreshGameLink){
         }
     }
     if($Plan.Count -gt 0){
-        $Archive=Join-Path $Logs "$Stamp-xrGame-prior-link"
+        $Archive=Join-Path $Logs "$Stamp-$Module-prior-link"
         if(Test-Path -LiteralPath $Archive){throw 'Link archive already exists; choose a fresh build stamp'}
         New-Item -ItemType Directory -Path $Archive|Out-Null
         $Plan|ConvertTo-Json -Depth 4|Set-Content -LiteralPath (Join-Path $Archive 'manifest.json') -Encoding utf8NoBOM

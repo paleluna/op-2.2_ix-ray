@@ -1,0 +1,61 @@
+--- a/gamedata/scripts/m_netpk.script
++++ b/gamedata/scripts/m_netpk.script
+@@ -442,6 +442,12 @@
+ _w_l32u16v = function(pk,tbl) pk:w_s32(#tbl) _w_chunk(pk,tbl,'u16') end
+ _w_l32szv  = function(pk,tbl) pk:w_s32(#tbl) _w_chunk(pk,tbl,'sz' ) end
+ 
++-- IX current native inventory physics (not compressed PH skeleton bones).
++_r_f32a3 = function(pk) return _r_chunk(pk,3,'f32') end
++_r_f32a4 = function(pk) return _r_chunk(pk,4,'f32') end
++_w_f32a3 = function(pk,tbl) _w_chunk(pk,tbl,'f32') end
++_w_f32a4 = function(pk,tbl) _w_chunk(pk,tbl,'f32') end
++
+ _r_l8szbv = function(pk)
+ 	local tbl = {}
+ 	local count = pk:r_u8()
+@@ -2787,22 +2793,19 @@
+ 		net_cse_alife_dynamic_object_visual(nil, mode)
+ 	}
+ 	self.st_props = {
+-		{ name = 'condition', 	type = 'f32',    default = 1.0          },
+-		{ name = 'weight', 		type = 'f32',    default = 1.0, ver = 1 }, --op2.1
+-		{ name = 'cost', 		type = 'u32',    default = 1.0, ver = 1 }, --op2.1
+-		{ name = 'radiation', 	type = 'f32',    default = 0, 	ver = 1 }, --op2.1
+-		{ name = 'energy', 		type = 'f32',    default = 1.0,	ver = 1 }, --op2.1
+-		{ name = 'upgrades',  	type = 'l32szv', default = nil, ver = 6 } -- CS&SCoP
++		{ name = 'condition', type = 'f32', default = 1.0 },
++		{ name = 'upgrades', type = 'l32szv', default = {} }
+ 	}
+ 	self.up_props = {
+-		{ name = 'num_items',      type = 'h8',    default = 0                            },
+-		{ name = 'force',          type = 'f32v3', default = vector():set(0,0,0), ver = 6 }, -- CS&SCoP
+-		{ name = 'torque',         type = 'f32v3', default = vector():set(0,0,0), ver = 6 }, -- CS&SCoP
+-		{ name = 'ph_position',    type = 'f32v3', default = vector():set(0,0,0)          },
+-		{ name = 'ph_rotation',    type = 'q8v4',  default = {0,0,0,0}                    }, -- quaterinon
+-		{ name = 'ph_angular_vel', type = 'q8v3',  default = {0,0,0}                      },
+-		{ name = 'ph_linear_vel',  type = 'q8v3',  default = {0,0,0}                      },
+-		{ name = 'enabled',        type = 'b8',    default = false,               ver = 6 } -- changed type 'u8'
++		{ name = 'num_items', type = 'h8', default = 0 },
++		{ name = 'force', type = 'f32v3', default = vector():set(0,0,0) },
++		{ name = 'torque', type = 'f32v3', default = vector():set(0,0,0) },
++		{ name = 'ph_position', type = 'f32v3', default = vector():set(0,0,0) },
++		{ name = 'ph_rotation', type = 'f32a4', default = {0,0,0,1} },
++		{ name = 'ph_angular_vel', type = 'f32a3', default = {0,0,0} },
++		{ name = 'ph_linear_vel', type = 'f32a3', default = {0,0,0} },
++		-- Native writer emits one final not-freezed byte after nonzero physics.
++		{ name = 'enabled', type = 'b8', default = true }
+ 	}
+ 	self.co_props = {
+ 		{ name = 'place_flags',    type = 'h8',    default = 0                            }, -- находится у кого-то (CoP: в слоте/на поясе/...)
+@@ -2844,7 +2847,10 @@
+ 	local skip_props = {}
+ 	for _,prop in ipairs(self.up_props) do
+ 		if can_ver(prop.ver) and not skip_props[prop.name] then
+-			this["_w_"..prop.type](pk, data.upd[prop.name] or prop.default or 0)
++			local value = data.upd[prop.name]
++			if value == nil then value = prop.default end
++			if value == nil then value = 0 end
++			this["_w_"..prop.type](pk, value)
+ 			if prop.name == 'num_items' then
+ 				local num_items = data.upd.num_items or 0
+ 				if num_items ~= 0 then

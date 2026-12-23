@@ -1,0 +1,260 @@
+--- a/gamedata/scripts/ui/ui_mm_opt_creator.script
++++ b/gamedata/scripts/ui/ui_mm_opt_creator.script
+@@ -77,6 +77,13 @@
+ 
+ function set_number_console(param_name,value)
+ 	setter_console_param(param_name,tostring(value))
++end
++
++-- IX-Ray: optional original profile manager is not ported yet. Never invent a profile list.
++local function op22_profile_enabled(factory)
++	if type(factory) ~= "function" then return false end
++	local manager = factory()
++	return manager ~= nil and manager:enabled()
+ end
+ 
+ local amk_radio_hud_emul={[1]="amk_hud_disabled",[2]="amk_hud_enabled",[3]="amk_hud_and_steam_enabled"}
+@@ -176,6 +183,7 @@
+ 		{	--gp_show_enemy_minimap_spot
+ 			["etype"]="check",
+ 			["hint"]="ui_show_enemy_minimap_spot_hint",
++			["op22_required_console"]={"gp_show_enemy_minimap_spot"},
+ 			["text"]="ui_show_enemy_minimap_spot",		
+ 			["load"]=function() return get_bool_console("gp_show_enemy_minimap_spot") end,
+ 			["save"]=function(param_value) set_bool_console("gp_show_enemy_minimap_spot",param_value) end
+@@ -184,7 +192,7 @@
+ 			["etype"]="button",
+ 			["text"]="ui_mm_huds",
+ 			["hint"]="ui_mm_huds_hint",
+-			["enable"]=function() return get_multihuds():enabled()	end,
++			["enable"]=function() return op22_profile_enabled(get_multihuds) end,
+ 			["click"]=function(handler) 
+ 				if not handler.huds then
+ 					handler.huds=ui_mm_opt_huds.opt_huds(handler,ui_mm_opt_huds.mc_index.hud)
+@@ -229,7 +237,7 @@
+ 			["etype"]="button",
+ 			["text"]="ui_mm_inventorys",
+ 			["hint"]="ui_mm_inventorys_hint",
+-			["enable"]=function() return get_multiinvs():enabled()	end,
++			["enable"]=function() return op22_profile_enabled(get_multiinvs) end,
+ 			["click"]=function(handler) 
+ 				if not handler.invs then
+ 					handler.invs=ui_mm_opt_huds.opt_huds(handler,ui_mm_opt_huds.mc_index.invs)
+@@ -259,6 +267,7 @@
+ 		},
+ 		{ 	--bolt_visual
+ 			["etype"]="spin_text",
++			["op22_required_console"]={"bolt_visual"},
+ 			["text"]="ui_mm_bolt_visual",
+ 			["hint"]="ui_mm_bolt_visual_hint",		
+ 			["fill"]=function(creator,spin)
+@@ -318,6 +327,7 @@
+ 		{	--dialog_numbered
+ 			["etype"]="check",
+ 			["hint"]="ui_mm_dialog_numbered_hint",
++			["op22_required_console"]={"dialog_numbered"},
+ 			["text"]="ui_mm_options_op21_dialog_numbered",		
+ 			["load"]=function() return get_bool_console("dialog_numbered") end,
+ 			["save"]=function(param_value) set_bool_console("dialog_numbered",param_value) end
+@@ -325,6 +335,7 @@
+ 		{
+ 			["etype"]="check",
+ 			["hint"]="ui_show_relation_in_ui_hint",
++			["op22_required_console"]={"g_show_relation_in_ui"},
+ 			["text"]="ui_show_relation_in_ui",		
+ 			["load"]=function() return get_bool_console("g_show_relation_in_ui") end,
+ 			["save"]=function(param_value) set_bool_console("g_show_relation_in_ui",param_value) end
+@@ -426,6 +437,7 @@
+ 		["text"]="ui_mm_crosshairs_grp", 	
+ 		{--button for crosshairs
+ 			["etype"]="button",
++			["op22_required_console"]={"hc_unarmed","hc_armed_custom","hc_armed_scale_type"},
+ 			["text"]="ui_mm_crosshairs",
+ 			["hint"]="ui_mm_crosshairs_hint",
+ 			["enable"]=function() return true end,
+@@ -492,6 +504,7 @@
+ 		},
+ 		{	--hud_min_crosshair
+ 			["etype"]="check",
++			["op22_required_console"]={"hud_min_crosshair"},
+ 			["text"]="ui_mm_options_op21_hud_min_crosshair",		
+ 			["hint"]="hud_min_crosshair_hint",		
+ 			["load"]=function() return get_bool_console("hud_min_crosshair") end,
+@@ -502,6 +515,7 @@
+ 		["text"]="ui_mm_options_op21_group_title", 		
+ 		{	--ui_show_focused
+ 			["etype"]="check", 								--тип элемента
++			["op22_required_console"]={"ui_show_focused"},
+ 			["text"]="ui_mm_options_op21_show_focused",		--текст для данного элемента
+ 			["hint"]="ui_show_focused_hint",
+ 			--результат этой функции будет помещен в значение UI элемента, желательно, чтобы функция учитывала и отсутствие параметра
+@@ -511,6 +525,7 @@
+ 		},
+ 		{	--ui_show_selected
+ 			["etype"]="check",
++			["op22_required_console"]={"ui_show_selected"},
+ 			["text"]="ui_mm_options_op21_show_selected",
+ 			["hint"]="ui_show_selected_hint",			
+ 			["load"]=function() return get_bool_console("ui_show_selected") end,
+@@ -518,6 +533,7 @@
+ 		},
+ 		{	--ui_show_extdesc
+ 			["etype"]="check",
++			["op22_required_console"]={"ui_show_extdesc"},
+ 			["text"]="ui_mm_options_op21_show_extdesc",	
+ 			["hint"]="ui_show_extdesc_hint",			
+ 			["load"]=function() return get_bool_console("ui_show_extdesc") end,
+@@ -525,6 +541,7 @@
+ 		},
+ 		{	--ui_show_conditions
+ 			["etype"]="check",
++			["op22_required_console"]={"ui_show_conditions"},
+ 			["text"]="ui_mm_options_op21_show_condition",	
+ 			["hint"]="ui_show_conditions_hint",			
+ 			["load"]=function() return get_bool_console("ui_show_conditions") end,
+@@ -532,6 +549,7 @@
+ 		},
+ 		{	--gp_show_modificators
+ 			["etype"]="check",
++			["op22_required_console"]={"gp_show_modificators"},
+ 			["text"]="ui_mm_options_op21_show_modificators",		
+ 			["hint"]="gp_show_modificators_hint",
+ 			["load"]=function() return get_bool_console("gp_show_modificators") end,
+@@ -539,6 +557,7 @@
+ 		},
+ 		{	--ui_show_trade_sb
+ 			["etype"]="check",
++			["op22_required_console"]={"ui_show_trade_sb"},
+ 			["text"]="ui_mm_options_op21_show_sb",		
+ 			["hint"]="ui_show_trade_sb_hint",
+ 			["load"]=function() return get_bool_console("ui_show_trade_sb") end,
+@@ -546,6 +565,7 @@
+ 		},
+ 		{	--ui_allow_operations_tsb
+ 			["etype"]="check",
++			["op22_required_console"]={"ui_allow_operations_tsb"},
+ 			["text"]="ui_mm_options_op21_allow_tsb",
+ 			["hint"]="ui_allow_operations_tsb_hint",
+ 			["load"]=function() return get_bool_console("ui_allow_operations_tsb") end,
+@@ -553,6 +573,7 @@
+ 		},
+ 		{	--ui_fly_show_info_delay
+ 			["etype"]="track",
++			["op22_required_console"]={"g_fly_show_info_delay"},
+ 			["text"]="ui_fly_show_info_delay",
+ 			["template_adorned"]="adorned_two_frame",
+ 			["template_track"]="vtrack_element_template",
+@@ -566,6 +587,7 @@
+ 		["text"]="ui_mm_options_op21_group_title3",
+ 		{	--gp_deffered_reload
+ 			["etype"]="check",
++			["op22_required_console"]={"gp_deffered_reload"},
+ 			["text"]="ui_mm_options_op21_deffered_reload",	
+ 			["hint"]="gp_deffered_reload_hint",
+ 			["load"]=function() return get_bool_console("gp_deffered_reload") end,
+@@ -573,6 +595,7 @@
+ 		},
+ 		{	--gp_demand_reload
+ 			["etype"]="check",
++			["op22_required_console"]={"gp_demand_reload"},
+ 			["text"]="ui_mm_options_op21_demand_reload",		
+ 			["hint"]="gp_demand_reload_hint",
+ 			["load"]=function() return get_bool_console("gp_demand_reload") end,
+@@ -580,6 +603,7 @@
+ 		},
+ 		{	--gp_fixed_reload
+ 			["etype"]="check",
++			["op22_required_console"]={"gp_fixed_reload"},
+ 			["text"]="ui_mm_options_op21_fixed_reload",		
+ 			["hint"]="gp_fixed_reload_hint",
+ 			["load"]=function() return get_bool_console("gp_fixed_reload") end,
+@@ -587,6 +611,7 @@
+ 		},
+ 		{	--gp_sticky_scope
+ 			["etype"]="check",
++			["op22_required_console"]={"gp_sticky_scope"},
+ 			["text"]="ui_mm_options_op21_sticky_scope",		
+ 			["hint"]="gp_sticky_scope_hint",
+ 			["load"]=function() return get_bool_console("gp_sticky_scope") end,
+@@ -594,6 +619,7 @@
+ 		},
+ 		{	--gp_open_scope
+ 			["etype"]="check",
++			["op22_required_console"]={"gp_open_scope"},
+ 			["text"]="ui_mm_options_scope_open",		
+ 			["hint"]="gp_open_scope_hint",
+ 			["load"]=function() return get_bool_console("gp_open_scope") end,
+@@ -846,6 +872,7 @@
+ 		},
+ 		{	--ls_show_progress
+ 			["etype"]="check",
++			["op22_required_console"]={"ls_show_progress"},
+ 			["text"]="ui_options_op21_ls_show_progress",
+ 			["hint"]="ls_show_progress_hint",
+ 			["load"]=function() return get_bool_console("ls_show_progress",false) end,
+@@ -910,6 +937,13 @@
+ 		group_label:SetText(game.translate_string(group_data["text"])) --с текстом
+ 		for id,node_data in ipairs(group_data) do --пройдемся по элементам группы
+ 			local node={}
++			local available=true
++			for _,key in ipairs(node_data["op22_required_console"] or {}) do
++				if console:get_string(key)==nil then
++					available=false
++					log("! OP22 options unavailable: console command [%s] not ported",key)
++				end
++			end
+ 			if node_data["etype"]=="check" then --если это чекбокс
+ 				--получим имя темплейта для элемента 
+ 				local node_template_name=node_data["template_check"] and node_data["template_check"] --если он описан для конкретной ноды
+@@ -959,9 +993,9 @@
+ 					caption:SetHintText(translate(node_data["hint"]))
+ 				end
+ 				node["ui"]=self.template_xml:InitEditBox(node_template_name..":edit_box",adorner) --едитбокс
+-				if node_data["name"] then
++				if node_data["name"] and type(node["ui"].LoadSettings)=="function" then
+ 					node["ui"]:LoadSettings(node_data["name"])
+-				end
++				end -- OP per-edit Windows input-language ini is not ported; IX SDL text input remains active.
+ 				if node_data["enable"] then
+ 					node["ui"]:Enable(node_data["enable"]())
+ 				end				
+@@ -1018,7 +1052,7 @@
+ 				node["ui"]=self.template_xml:Init3tButton(node_template_name,adorner)				
+ 				node["ui"]:SetText(game.translate_string(node_data["text"]))
+ 				if node_data["enable"] then
+-					local enabled=node_data["enable"]()
++					local enabled=available and node_data["enable"]()
+ 					node["ui"]:Enable(enabled)
+ 					if enabled then
+ 						self.handler:Register(node["ui"],node_data["text"])
+@@ -1045,6 +1079,8 @@
+ 				log("! COptCreator:generate_controls unknown node type [%s]",node_data["etype"])
+ 			end
+ 			if node then
++				node["op22_unavailable"]=not available
++				if not available and node["ui"] then node["ui"]:Enable(false) end
+ 				node["load"]=node_data["load"]
+ 				node["cancel"]=node_data["cancel"]
+ 				node["save"]=node_data["save"]
+@@ -1084,7 +1120,9 @@
+ 
+ function COptCreator:save_values()
+ 	for key,node in pairs(self.nodes) do
+-		if node["etype"]=="check" then
++		if node["op22_unavailable"] then
++			-- Explicitly skip unsupported console options, no bogus value or command.
++		elseif node["etype"]=="check" then
+ 			node["save"](node["ui"]:GetCheck())
+ 		elseif node["etype"]=="edit" then
+ 			node["save"](node["ui"]:GetText())
+@@ -1112,7 +1150,9 @@
+ 
+ function COptCreator:load_values()
+ 	for key,node in pairs(self.nodes) do
+-		if node["etype"]=="check" then
++		if node["op22_unavailable"] then
++			-- An unavailable read is not a false/zero setting, and nil is not a slider value.
++		elseif node["etype"]=="check" then
+ 			node["ui"]:SetCheck(node["load"]())
+ 		elseif node["etype"]=="edit" then
+ 			node["ui"]:SetText(node["load"]())

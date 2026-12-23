@@ -1,0 +1,172 @@
+diff --git a/src/xrUI/Widgets/UIFrameLineWnd.cpp b/src/xrUI/Widgets/UIFrameLineWnd.cpp
+--- a/src/xrUI/Widgets/UIFrameLineWnd.cpp
++++ b/src/xrUI/Widgets/UIFrameLineWnd.cpp
+@@ -124,51 +124,125 @@
+ 
+ void CUIFrameLineWnd::DrawElements()
+ {
+-	UIRender->SetShader			(*m_shader);
+-
+-	Fvector2					ts;
++	Frect rect;
++	GetAbsoluteRect(rect);
++	UI().ClientToScreenScaled(rect.lt);
++	UI().ClientToScreenScaled(rect.rb);
++
++	// Invalid/incomplete texture initialization must never reach the vertex stream.
++	// Keep the window/children alive, but report and disable this invalid frame
++	// until the owning widget initializes its texture again.
++	const auto reject = [&](const char* reason)
++	{
++		const shared_str wndName = WindowName();
++		const CUIWindow* parent = GetParent();
++		const shared_str parentName = parent ? parent->WindowName() : shared_str();
++		Msg("! UI frameline rejected (%s): window='%s' parent='%s' texture='%s' horizontal=%d rect=(%g,%g,%g,%g) center=(%g,%g,%g,%g)",
++			reason, wndName.c_str() ? wndName.c_str() : "<unnamed>",
++			parentName.c_str() ? parentName.c_str() : "<none>",
++			dbg_tex_name.c_str() ? dbg_tex_name.c_str() : "<unset>",
++			int(bHorizontal), rect.x1, rect.y1, rect.x2, rect.y2,
++			m_tex_rect[flBack].x1, m_tex_rect[flBack].y1,
++			m_tex_rect[flBack].x2, m_tex_rect[flBack].y2);
++		m_bTextureVisible = false;
++	};
++
++	if (!_valid(rect) || !_valid(rect.width()) || !_valid(rect.height()))
++	{
++		reject("non-finite window geometry");
++		return;
++	}
++	for (const Frect& tex : m_tex_rect)
++	{
++		if (!_valid(tex) || !_valid(tex.width()) || !_valid(tex.height()) ||
++			tex.width() < 0.f || tex.height() < 0.f)
++		{
++			reject("invalid segment rectangle");
++			return;
++		}
++	}
++	// Zero-sized end caps are intentional for single-texture scrollbars.
++	// The center tile, however, must have real dimensions to advance inc_pos.
++	if (m_tex_rect[flBack].width() <= 0.f || m_tex_rect[flBack].height() <= 0.f)
++	{
++		reject("uninitialized/zero center texture rectangle");
++		return;
++	}
++
++	// Preserve the existing short-frame extension and tile geometry.
++	const float backLen = bHorizontal
++		? rect.width() - m_tex_rect[flFirst].width() - m_tex_rect[flSecond].width()
++		: rect.height() - m_tex_rect[flFirst].height() - m_tex_rect[flSecond].height();
++	if (!_valid(backLen))
++	{
++		reject("non-finite frame length");
++		return;
++	}
++	if (backLen < 0.f)
++	{
++		if (bHorizontal)
++			rect.x2 -= backLen;
++		else
++			rect.y2 -= backLen;
++	}
++	if (!_valid(rect))
++	{
++		reject("window geometry overflow");
++		return;
++	}
++
++	UIRender->SetShader(*m_shader);
++	Fvector2 ts;
+ 	UIRender->GetActiveTextureResolution(ts);
+-
+-	Frect						rect;
+-	GetAbsoluteRect				(rect);
+-	UI().ClientToScreenScaled	(rect.lt);
+-	UI().ClientToScreenScaled	(rect.rb);
+-	
+-	float back_len				= 0.0f;
+-	u32 prim_count				= 6*2; //first&second 
+-	if(bHorizontal)
+-	{
+-		back_len				= rect.width()-m_tex_rect[flFirst].width()-m_tex_rect[flSecond].width();
+-		if(back_len<0.0f)
+-			rect.x2				-= back_len;
+-
+-		if(back_len>0.0f)
+-			prim_count				+= 6* iCeil(back_len / m_tex_rect[flBack].width());
+-	}else
+-	{
+-		back_len				= rect.height()-m_tex_rect[flFirst].height()-m_tex_rect[flSecond].height();
+-		if(back_len<0)
+-			rect.y2				-= back_len;
+-
+-		if(back_len>0.0f)
+-			prim_count				+= 6* iCeil(back_len / m_tex_rect[flBack].height());
+-	}
+-
+-	UIRender->StartPrimitive	(prim_count, IUIRender::ptTriList, UI().m_currentPointType);
+-
+-	for(int i=0; i<flMax; ++i)
+-	{
+-		Fvector2 LTt, RBt;
+-		Fvector2 LTp, RBp;
+-		int counter				= 0;
+-
+-		while(inc_pos(rect, counter, i, LTp, RBp, LTt, RBt))
++	if (!_valid(ts) || ts.x <= 0.f || ts.y <= 0.f)
++	{
++		reject("invalid active texture resolution");
++		return;
++	}
++
++	// VBuffMaxSize reports bytes. The renderer's largest current UI vertex
++	// is TL (28 bytes); a 32-byte upper bound is deliberately conservative.
++	// Preflight the exact same tile walk, rather than estimating with ceil.
++	const u32 maxQuads = UIRender->VBuffMaxSize() / (6u * 32u);
++	const auto walk = [&](Frect work, u32 capacity, bool emit, u32& used)
++	{
++		used = 0;
++		for (int i = 0; i < flMax; ++i)
+ 		{
+-			draw_rect				(LTp, RBp, LTt, RBt, m_texture_color, ts);
+-			++counter;
+-		};
+-	}
+-	UIRender->FlushPrimitive		();
++			Fvector2 LTp, RBp, LTt, RBt;
++			int counter = 0;
++			while (true)
++			{
++				const float previous = bHorizontal ? work.x1 : work.y1;
++				if (!inc_pos(work, counter, i, LTp, RBp, LTt, RBt))
++					break;
++				const float next = bHorizontal ? work.x1 : work.y1;
++				if (used >= capacity || !_valid(work) || !_valid(LTp) ||
++					!_valid(RBp) || !_valid(LTt) || !_valid(RBt) ||
++					(i == flBack && !(next > previous)))
++					return false;
++				if (emit)
++					draw_rect(LTp, RBp, LTt, RBt, m_texture_color, ts);
++				++used;
++				++counter;
++			}
++		}
++		return true;
++	};
++
++	u32 quads = 0;
++	if (!walk(rect, maxQuads, false, quads) || quads == 0)
++	{
++		reject("non-progressing or excessive frame tiling");
++		return;
++	}
++
++	UIRender->StartPrimitive(6u * quads, IUIRender::ptTriList, UI().m_currentPointType);
++	u32 emitted = 0;
++	const bool complete = walk(rect, quads, true, emitted);
++	UIRender->FlushPrimitive();
++	if (!complete || emitted != quads)
++		reject("frame tile count changed during emission");
+ }
+ 
+ 

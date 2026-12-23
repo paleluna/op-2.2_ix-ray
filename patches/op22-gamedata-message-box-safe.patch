@@ -1,0 +1,24 @@
+--- a/gamedata/configs/ui/message_box_16.xml
++++ b/gamedata/configs/ui/message_box_16.xml
+@@ -771,4 +771,23 @@
+     </button_no>
+   </message_box_download_level>
+ 
++  <message_box_error_safe type="ok" x="257" y="281" width="510" height="206"> 
++		<texture>ui_frame_error</texture>
++		
++		<picture x="35" y="65" width="77" height="77">
++			<texture>ui_frame_error_sign_red</texture>
++		</picture>
++		
++		<message_text x="170" y="40" width="310" height="60" complex_mode="1">
++			<text x="0" y="20" r="216" g="186" b="140" font="letterica18">ui_st_error</text>
++		</message_text>
++		
++		<button_ok x="350" y="130" width="117" height="29" check_mode="0">
++			<text x="0" y="0" font="letterica16"  r="238" g="153" b="26" >ui_st_btn_ok</text>
++			<texture>ui_button_ordinary</texture>
++		</button_ok>
++	</message_box_error_safe>+
+++
+ </w>

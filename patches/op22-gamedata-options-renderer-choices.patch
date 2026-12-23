@@ -1,0 +1,42 @@
+--- a/gamedata/scripts/ui/ui_mm_opt_main.script
++++ b/gamedata/scripts/ui/ui_mm_opt_main.script
+@@ -92,9 +92,10 @@
+ 
+ 	opt:SetCurrentValues("key_binding")
+ 
+-	if not xrRender_test_r2_hw() then
+-		self.combo_r2:SetCurrentID		(0)
+-		self.combo_r2:Enable			(false)
++	-- The IX renderer console list contains the actual available choices, not OP hardware tiers.
++	if not op22_renderer_selection_available() then
++		if self.combo_r2:GetSize() > 0 then self.combo_r2:SetCurrentID(0) end
++		self.combo_r2:Enable(false)
+ 	end
+ 
+ 	self:UpdateDependControls()
+@@ -103,7 +104,7 @@
+ 
+ function options_dialog:UpdateDependControls()
+ 	
+-	local _current_id	= self.combo_r2:CurrentID()
++	local _current_id = op22_renderer_mode_by_id(self.combo_r2:CurrentID())
+ 
+ 	for i,j in pairs(self.m_preconditions) do
+ 		j				(i, _current_id)
+--- a/gamedata/scripts/ui/ui_mm_opt_video_adv.script
++++ b/gamedata/scripts/ui/ui_mm_opt_video_adv.script
+@@ -7,12 +7,12 @@
+ end
+ 
+ function only_2_mode(ctrl, _id)
+-	local bEnabled	= _id==2
++	local bEnabled = _id=="renderer_r2" or _id=="renderer_r4"
+ 	ctrl:Enable		(bEnabled)
+ end
+ 
+ function only_12_mode(ctrl, _id)
+-	local bEnabled	= _id==1 or _id==2
++	local bEnabled = _id=="renderer_r2" or _id=="renderer_r4"
+ 	ctrl:Enable		(bEnabled)
+ end
+ 

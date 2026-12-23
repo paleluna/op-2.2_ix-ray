@@ -1,0 +1,129 @@
+-- Disposable candidate-clone helper only; no automatic calls, no quest writes.
+-- Caller first prepares a fresh isolated appdata + script alias and a separate
+-- already-created actor-owned benign bread item with empty native custom data.
+local function normalize(p)
+    if type(p)~="string" then return "" end
+    p=(p:gsub("\\","/")):lower():gsub("/+$","")
+    while p:sub(1,2)=="./" do p=p:sub(3) end
+    return p
+end
+local function guard(tag,app,scripts)
+    assert(type(tag)=="string" and tag:match("^[a-z0-9_]+$"))
+    assert(app=="_appdata_ixray_cse_"..tag and scripts=="_op22_cse_scripts_"..tag,"expected unique disposable aliases")
+    local fs=getFS();for _,name in ipairs({"$fs_root$","$app_data_root$","$game_saves$","$game_scripts$"}) do assert(fs:path_exist(name)) end
+    local root=normalize(fs:update_path("$fs_root$",""))
+    local function exact(n,rel)local q=normalize(fs:update_path(n,""));return q==rel or (root~="" and q==root.."/"..rel)end
+    assert(exact("$app_data_root$",app) and exact("$game_saves$",app.."/savedgames") and exact("$game_scripts$",scripts) and save_extension()==".scop","fixture wrong aliases; refusing native packet roundtrip")
+end
+local function bytes(o,update)
+    local p=net_packet();p:w_begin(0)
+    if update then o:UPDATE_Write(p) else o:STATE_Write(p) end
+    p:r_seek(2);local a={};while not p:r_eof() do a[#a+1]=string.char(p:r_u8()) end
+    return table.concat(a)
+end
+local function uint_bits(value,bits)
+    assert(type(value)=="number" and value==math.floor(value) and value==value and value<math.huge and value> -math.huge,"native ID must be integral")
+    assert(value >= -(2^(bits-1)) and value < 2^bits,"native ID representation outside signed/unsigned width")
+    return value % (2^bits)
+end
+local function inspect(o)
+    local codec=m_netpk.get(o)
+    assert(codec:isOk(),"missing packet class for "..o:section_name())
+    local d=codec:get()
+    assert(uint_bits(d.game_vertex_id,16)==uint_bits(o.m_game_vertex_id,16) and uint_bits(d.level_vertex_id,32)==uint_bits(o.m_level_vertex_id,32),"native ALife base shifted (unsigned wire bits)")
+    assert(type(d.custom_data)=="userdata" or type(d.custom_data)=="table","packet custom_data missing")
+    return codec,d
+end
+function inspect_story_readonly(tag,app,scripts)
+    guard(tag,app,scripts)
+    -- Original map objects; READ/STATE_Write only. Never STATE_Read or UPDATE_Read
+    -- on these, never initialize their quest flags or change position/inventory.
+    local vendor=server_object("esc_zvezdochet")
+    if not vendor then return false,"INCONCLUSIVE actual early NPC not registered" end
+    local c,d=inspect(vendor)
+    assert(vendor:section_name()=="stalker_sakharov" and d.character_profile==vendor:profile_name() and d.checked_characters==vendor:character_name_str(),"trader prefix/profile/raw name mismatch")
+    assert((d.cse_alife_trader_abstract__unk2==0 or d.cse_alife_trader_abstract__unk2==1) and (d.cse_alife_trader_abstract__unk3==0 or d.cse_alife_trader_abstract__unk3==1),"native trader flags absent")
+    assert(type(d.money)=="number" and type(d.health)=="number" and type(d.upd.health)=="number" and type(d.dynamic_in_restrictions)=="table","following NPC fields missing")
+    assert(d.__tail==nil and d.upd.__tail==nil,"unexpected untouched NPC packet tail; stop and audit")
+    SemiLog("OP22 CSE FIXTURE READ vendor profile/name, ALife graph/level, native body flags, money/health/restrictors, exact known schema OK id="..vendor.id)
+    local box=server_object("l01_escape_inventory_box_0003")
+    if not box then return false,"INCONCLUSIVE actual cave storage box not registered" end
+    local _,q=inspect(box)
+    assert(box:section_name()=="inventory_box" and type(q.object_flags)=="number","actual cave storage box schema mismatch")
+    -- Current native box suffix intentionally opaque; not a new patch because
+    -- active caller xr_box.del_flag only needs base object_flags.
+    assert(q.__tail and q.__tail_size>0,"current native inventory box suffix absent")
+    SemiLog("OP22 CSE FIXTURE READ cave storage box native graph/level/flags, opaque suffix retained id="..box.id)
+    return true
+end
+function roundtrip_existing_bread(actor,id,tag,app,scripts)
+    guard(tag,app,scripts)
+    local o=assert(alife():object(id),"disposable bread ID absent")
+    assert(o:section_name()=="bread" and o.parent_id==actor:id() and (o:get_ini_lua_string() or "")=="","receiver must be caller-created benign disposable actor bread with empty INI")
+    local before,up=bytes(o,false),bytes(o,true)
+    assert(before:sub(19,19)=="\0","unexpected CSE ALife base size")
+    local codec,d=inspect(o)
+    assert(type(d.condition)=="number" and type(d.upgrades)=="table" and d.weight==nil and type(d.upd.num_items)=="number","current IX item packet fields absent")
+    assert(d.__tail==nil and d.upd.__tail==nil,"unknown item packet suffix; do not write")
+    assert(codec:set(d),"actual native item codec no-op refused")
+    assert(bytes(o,false)==before and bytes(o,true)==up,"native byte identity failed on unchanged item")
+    local raw="\n[op22_cse_fixture]\nmarker = "..tag.."\n"
+    d=codec:get();d.custom_data:setTable({op22_cse_fixture={marker=tag}})
+    assert(codec:set(d),"native item custom-data update refused")
+    assert(o:get_ini_lua_string()==raw and o:get_ini_lua_table().op22_cse_fixture.marker==tag,"native INI marker mismatch")
+    assert(bytes(o,false)==before:sub(1,18)..raw.."\0"..before:sub(20),"unexpected STATE change outside marker")
+    assert(bytes(o,true)==up,"unexpected UPDATE change during custom-data edit")
+    -- Restore only caller-owned test marker; do not remove/dispose object or touch
+    -- any other game state. Confirm exact STATE and UPDATE bytes restored.
+    d=codec:get();d.custom_data:setTable({});assert(codec:set(d))
+    assert((o:get_ini_lua_string() or "")=="" and bytes(o,false)==before and bytes(o,true)==up,"fixture marker restoration lost native state")
+    SemiLog("OP22 CSE FIXTURE ROUNDTRIP disposable bread id="..id.." native state/update byte identity, marker-only edit, restored exact")
+    return true
+end
+
+-- Bounded real native packet cursor proof: exercise actual old/new module
+-- prefix methods only, stop before a known baseline shifted field propagates.
+-- No baseline STATE_Read or UPDATE_Read, even if a field is incorrect.
+function compare_vendor_prefix(name,expected_section,mode,tag,app,scripts)
+    guard(tag,app,scripts)
+    assert(mode=="baseline" or mode=="candidate")
+    local o=server_object(name)
+    if not o then return nil,"INCONCLUSIVE vendor not registered: "..name end
+    assert(o:section_name()==expected_section,"wrong named story object section")
+    local p=net_packet();p:w_begin(0);o:STATE_Write(p);p:r_seek(2)
+    local start=p:r_tell();local d={};local t=m_netpk.net_cse_alife_trader_abstract(nil,3)
+    t:_read_st_props(d,p)
+    local stop=p:r_tell();local flags1,flags2,raw_graph
+    assert(d.character_profile==o:profile_name() and d.checked_characters==o:character_name_str(),"vendor prefix identity mismatch")
+    if mode=="baseline" then
+        -- Actual baseline stopped before current native two flag bytes.
+        assert(d.cse_alife_trader_abstract__unk2==nil and d.cse_alife_trader_abstract__unk3==nil)
+        flags1=p:r_u8();flags2=p:r_u8();raw_graph=p:r_u16()
+    else
+        flags1=d.cse_alife_trader_abstract__unk2;flags2=d.cse_alife_trader_abstract__unk3;raw_graph=p:r_u16()
+    end
+    assert((flags1==0 or flags1==1) and (flags2==0 or flags2==1) and uint_bits(raw_graph,16)==uint_bits(o.m_game_vertex_id,16),"native flags and following graph mismatch")
+    local raw_graph_offset=p:r_tell()-2
+    assert(raw_graph_offset-stop==(mode=="baseline" and 2 or 0),"actual native schema cursor gap mismatch")
+    return string.format("VENDOR_CURSOR mode=%s name=%s id=%d start=%d prefix_stop=%d raw_graph_offset=%d gap=%d graph=%d flags=%d,%d state_total=%d",mode,name,o.id,start,stop,raw_graph_offset,raw_graph_offset-stop,raw_graph,flags1,flags2,p:w_tell())
+end
+function compare_bread_prefix(o,mode,tag,app,scripts)
+    guard(tag,app,scripts)
+    assert(o and o:section_name()=="bread" and (mode=="baseline" or mode=="candidate"))
+    local p=net_packet();p:w_begin(0);o:STATE_Write(p);p:r_seek(2)
+    -- Independently traverse current native ALife base and visual bytes.
+    local raw_graph=p:r_u16();p:r_float();p:r_u32();local raw_node=p:r_u32()
+    local ag,an=o.m_game_vertex_id,o.m_level_vertex_id
+    local detail=string.format("BREAD_BASE mode=%s id=%d raw_graph=%s accessor_graph=%s raw_node=%s accessor_node=%s raw_graph_bits=%s accessor_graph_bits=%s raw_node_bits=%s accessor_node_bits=%s",mode,o.id,tostring(raw_graph),tostring(ag),tostring(raw_node),tostring(an),tostring(uint_bits(raw_graph,16)),tostring(uint_bits(ag,16)),tostring(uint_bits(raw_node,32)),tostring(uint_bits(an,32)))
+    SemiLog("OP22 CSE FIXTURE "..detail)
+    assert(uint_bits(raw_graph,16)==uint_bits(ag,16) and uint_bits(raw_node,32)==uint_bits(an,32),"native CSE direct ID mismatch after unsigned normalization: "..detail)
+    p:r_u32();p:r_stringZ();p:r_u32();p:r_u32();p:r_stringZ();p:r_u8()
+    local start=p:r_tell();local condition=p:r_float();local count=p:r_u32()
+    assert(count==0 and p:r_eof(),"benign bread current native state must end with condition + zero upgrades vector")
+    p:r_seek(start)
+    local t=m_netpk.net_cse_alife_inventory_item(nil,3);local d={};t:_read_st_props(d,p)
+    local stop=p:r_tell();assert(d.condition==condition and p:r_eof())
+    if mode=="baseline" then assert(d.weight==0 and d.upgrades==nil,"baseline did not misinterpret vector count as weight")
+    else assert(d.weight==nil and type(d.upgrades)=="table" and #d.upgrades==0,"candidate did not decode native upgrades vector") end
+    return string.format("BREAD_CURSOR mode=%s id=%d start=%d stop=%d state_total=%d native_upgrade_count=0 %s",mode,o.id,start,stop,p:w_tell(),mode=="baseline" and "baseline_weight=0" or "candidate_upgrades=0").."\n"..detail
+end

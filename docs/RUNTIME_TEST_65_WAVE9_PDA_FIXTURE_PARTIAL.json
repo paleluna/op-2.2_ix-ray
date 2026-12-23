@@ -1,0 +1,32 @@
+{
+  "test": "wave9-pda-native",
+  "bin": "bin_ixray_wave9",
+  "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+  "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+  "natural_exit": true,
+  "ended_by_test": false,
+  "termination_reason": "natural_exit",
+  "elapsed_seconds": 49.9,
+  "exit_code": 0,
+  "log_present": true,
+  "log_file": "ixray-2026.12.23-16.29.48-paleluna.log",
+  "log_sha256": "4B38FF1D0510EDDBCABB650D8F22CBE085470E5FC0B50D986A06C7675165C727",
+  "dltx_errors": 0,
+  "callbacks": [],
+  "class_registration": [],
+  "fatal_fields": [],
+  "stack": [],
+  "reached_new_game": true,
+  "probe": [
+    "OP22_NATIVE_PDA_SESSION=51fcdc06bdd63382240d7343",
+    "[OP22-NATIVE-PDA] MODULE_LOADED",
+    "[OP22-NATIVE-PDA] MODULE_LOADED",
+    "[OP22-NATIVE-PDA] WAIT_FRESH_ACTOR",
+    "[OP22-NATIVE-PDA] SHOW_REQUEST native_pda",
+    "[OP22-NATIVE-PDA] PROBE_ERROR ! No such operator [__eq] defined in class [CUIDialogWnd]",
+    "[OP22-NATIVE-PDA] CLEANUP_PENDING native hide failed; no force",
+    "[OP22-NATIVE-PDA] PARTIAL NATIVE_PDA_DONE seen=0 geometry_valid=0 captured=0 skipped=0 reason=probe_error"
+  ],
+  "probe_sha256": "a803f7397f77525aee8041ff55ac4828b57d7706e472522ac11db2470f156d1f",
+  "result": "PARTIAL native Show requested and actual open paths reached, fixture CUIDialogWnd equality unsupported; game exited0, no fatal; native test needs safe identity"
+}

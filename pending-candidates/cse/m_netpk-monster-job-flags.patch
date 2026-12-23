@@ -1,0 +1,20 @@
+--- a/gamedata/scripts/m_netpk.script
++++ b/gamedata/scripts/m_netpk.script
+@@ -2416,7 +2416,7 @@
+ function net_se_monster:_read_st_props(ret,pk)
+ 	for _,prop in ipairs(self.st_props) do
+ 		if can_ver(prop.ver)
+-			and (prop.name ~= "job_online_condlist" or ret.job_online == 3)
++			and (prop.name ~= "job_online_condlist" or bit_and(ret.job_online or 0,3) == 3)
+ 			and not pk:r_eof()
+ 		then
+ 			ret[prop.name] = this["_r_"..prop.type](pk, prop.ver)
+@@ -2425,7 +2425,7 @@
+ end
+ function net_se_monster:_write_st_props(data,pk)
+ 	for _,prop in ipairs(self.st_props) do
+-		if can_ver(prop.ver) and (prop.name ~= "job_online_condlist" or data.job_online == 3) then
++		if can_ver(prop.ver) and (prop.name ~= "job_online_condlist" or bit_and(data.job_online or 0,3) == 3) then
+ 			this["_w_"..prop.type](pk, data[prop.name] or prop.default or 0)
+ 		end
+ 	end

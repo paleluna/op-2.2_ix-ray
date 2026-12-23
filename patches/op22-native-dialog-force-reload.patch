@@ -1,0 +1,151 @@
+--- a/src/xrGame/PhraseDialog.h
++++ b/src/xrGame/PhraseDialog.h
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include <memory>
+ #include "shared_data.h"
+ #include "Phrase.h"
+ #include "graph_abstract.h"
+@@ -28,6 +29,10 @@
+ 	//произвольное число - приоритет диалога (0 по умолчанию), может быть отрицательным
+ 	//в окне выбора у актера диалоги будут сортироваться по этому значению от меньшего (снизу) к большему (сверху)
+ 	int	m_iPriority;
++	bool m_forceReload = false;
++	// Only the shared-cache root stores the newest snapshot. Active dialogs own their own
++	// snapshot reference so a later forced reload never frees their CPhrase pointers.
++	std::shared_ptr<SPhraseDialogData> m_latestForcedSnapshot;
+ };
+ 
+ using PHRASE_VECTOR = xr_vector<CPhrase*>;
+@@ -122,11 +127,14 @@
+ 	CPhraseDialogManager*	m_pSpeakerSecond;
+ 	bool					m_bFirstIsSpeaking;
+ 
+-	const SPhraseDialogData* data		() const	{ VERIFY(inherited_shared::get_sd()); return inherited_shared::get_sd();}
+-	SPhraseDialogData*		data		()			{ VERIFY(inherited_shared::get_sd()); return inherited_shared::get_sd();}
++	std::shared_ptr<SPhraseDialogData> m_forcedSnapshot;
++	bool m_forceReloadFailed = false;
++	const SPhraseDialogData* data() const { VERIFY(inherited_shared::get_sd()); return m_forcedSnapshot ? m_forcedSnapshot.get() : inherited_shared::get_sd(); }
++	SPhraseDialogData* data() { VERIFY(inherited_shared::get_sd()); return m_forcedSnapshot ? m_forcedSnapshot.get() : inherited_shared::get_sd(); }
+ 
+ 	//загрузка диалога из XML файла
+ 	virtual void			load_shared	(const char*);
++	void load_dialog_xml(CUIXml* xml, XML_NODE* dialog_node);
+ 	
+ 	//рекурсивное добавление фраз в граф
+ 	void					AddPhrase	(CUIXml* pXml, XML_NODE* phrase_node, const shared_str& phrase_id, const shared_str& prev_phrase_id);
+--- a/src/xrGame/PhraseDialog.cpp
++++ b/src/xrGame/PhraseDialog.cpp
+@@ -8,6 +8,8 @@
+ #include "../xrScripts/script_engine.h"
+ #include "script_game_object.h"
+ #include "Actor.h"
++#include "ui/UIGameCustom.h"
++#include "ui/UITalkWnd.h"
+ 
+ SPhraseDialogData::SPhraseDialogData ()
+ {
+@@ -217,8 +219,61 @@
+ 
+ void CPhraseDialog::Load(shared_str dialog_id)
+ {
++	// The manager creates a new dialog for each available-dialog list entry.
++	VERIFY(!IsInited());
+ 	m_DialogId = dialog_id;
+-	inherited_shared::load_shared(m_DialogId, nullptr);
++	m_PhraseVector.clear();
++	m_forcedSnapshot.reset();
++	m_forceReloadFailed = false;
++	if (inherited_shared::start_load_shared(m_DialogId))
++	{
++		load_shared(nullptr);
++		inherited_shared::finish_load_shared();
++		if (data()->m_forceReload)
++			Msg("* OP22 dialog initial_load [%s] phrases=%u priority=%d", *m_DialogId,
++				static_cast<unsigned>(GetPhraseCount()), Priority());
++		return;
++	}
++
++	auto* cached = inherited_shared::get_sd();
++	m_forcedSnapshot = cached->m_latestForcedSnapshot;
++	if (!data()->m_forceReload || !g_pGameLevel || !IsGameTypeSingle())
++		return;
++
++	// Original reloads cached force_reload dialogs during talk initialization or while
++	// the talk window is shown. IX shows the window before InitTalkDialog, covering both.
++	auto* ui = CurrentGameUI();
++	if (!ui || !ui->TalkMenu || !ui->TalkMenu->IsActiveTalkUi())
++		return;
++
++	const ITEM_DATA& item_data = *id_to_index::GetById(m_DialogId);
++	const char* xml_path = item_data._xml->m_xml_file_name;
++	CUIXml refreshed;
++	// Reopen only this source file (with normal IX XML overrides), not every cached XML.
++	// A separate XML document also preserves all pointers in the shared ID-to-index table.
++	CXml::RemoveFromCache(CONFIG_PATH, xml_path);
++	if (!refreshed.Load(CONFIG_PATH, xml_path) || !refreshed.GetRoot())
++	{
++		Msg("! OP22 dialog force_reload [%s]: cannot reload %s", *m_DialogId, xml_path);
++		m_forceReloadFailed = true;
++		return;
++	}
++	refreshed.SetLocalRoot(refreshed.GetRoot());
++	XML_NODE* dialog_node = refreshed.NavigateToNodeWithAttribute(id_to_index::tag_name, "id", *m_DialogId);
++	if (!dialog_node)
++	{
++		Msg("! OP22 dialog force_reload [%s]: dialog removed from %s", *m_DialogId, xml_path);
++		m_forceReloadFailed = true;
++		return;
++	}
++
++	// Never clear the cached graph: another available/active instance can hold its raw
++	// CPhrase pointers. Publish the fresh snapshot only after its full init_func finishes.
++	m_forcedSnapshot = std::make_shared<SPhraseDialogData>();
++	load_dialog_xml(&refreshed, dialog_node);
++	cached->m_latestForcedSnapshot = m_forcedSnapshot;
++	Msg("* OP22 dialog force_reload [%s] phrases=%u priority=%d", *m_DialogId,
++		static_cast<unsigned>(GetPhraseCount()), Priority());
+ }
+ 
+ #include "../xrScripts/script_engine.h"
+@@ -234,8 +289,13 @@
+ 	//loading from XML
+ 	XML_NODE* dialog_node = pXML->NavigateToNode(id_to_index::tag_name, item_data.pos_in_file);
+ 	THROW3(dialog_node, "dialog id=", *item_data.id);
+-
++	load_dialog_xml(pXML, dialog_node);
++}
++
++void CPhraseDialog::load_dialog_xml(CUIXml* pXML, XML_NODE* dialog_node)
++{
+ 	pXML->SetLocalRoot(dialog_node);
++	data()->m_forceReload = pXML->ReadAttribInt(dialog_node, "force_reload", 0) == 1;
+ 
+ 
+ 	SetPriority	( pXML->ReadAttribInt(dialog_node, "priority", 0) );
+@@ -261,13 +321,13 @@
+ 	}
+ 
+ 	int phrase_num = pXML->GetNodesNum(phrase_list_node, "phrase");
+-	THROW3(phrase_num, "dialog %s has no phrases at all", *item_data.id);
++	THROW3(phrase_num, "dialog %s has no phrases at all", *m_DialogId);
+ 
+ 	pXML->SetLocalRoot(phrase_list_node);
+ 
+ #ifdef DEBUG // debug & mixed
+ 	const char* wrong_phrase_id = pXML->CheckUniqueAttrib(phrase_list_node, "phrase", "id");
+-	THROW3(wrong_phrase_id == nullptr, *item_data.id, wrong_phrase_id);
++	THROW3(wrong_phrase_id == nullptr, *m_DialogId, wrong_phrase_id);
+ #endif	
+ 
+ 	//ищем стартовую фразу
+@@ -336,6 +396,8 @@
+ 
+ bool  CPhraseDialog::Precondition(const CGameObject* pSpeaker1, const CGameObject* pSpeaker2)
+ {	
++	if (m_forceReloadFailed)
++		return false; // do not offer stale actions when an explicitly reloaded XML failed
+ 	return data()->m_ScriptDialogHelper.Precondition(pSpeaker1, pSpeaker2, m_DialogId.c_str(), "", "");
+ }
+ 

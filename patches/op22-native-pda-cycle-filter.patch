@@ -1,0 +1,96 @@
+--- a/src/xrGame/GameTask.h
++++ b/src/xrGame/GameTask.h
+@@ -172,6 +172,7 @@
+     CGameTask(const TASK_ID& id);
+ 
+     void Load(const shared_str& id);
++    bool IsCycleTaskDefinition() const;
+ 
+     void save(IWriter& stream) override;
+     void load(IReader& stream) override;
+--- a/src/xrGame/GameTask.cpp
++++ b/src/xrGame/GameTask.cpp
+@@ -115,6 +115,25 @@
+ 	Load(id);
+ }
+ 
++// OP-2.2 stores cycle=1 in its task XML. Consult that definition for the PDA
++// filter without changing task layout, save format, or active quest state.
++bool CGameTask::IsCycleTaskDefinition() const
++{
++	if (!g_gameTaskXml || !m_ID.size())
++		return false;
++	XML_NODE* root = g_gameTaskXml->GetRoot();
++	if (!root)
++		return false;
++	for (XML_NODE* node = root->FirstChildElement("game_task"); node;
++		node = node->NextSiblingElement("game_task"))
++	{
++		const char* id = g_gameTaskXml->ReadAttrib(node, "id", "");
++		if (id && xr_strcmp(id, m_ID.c_str()) == 0)
++			return g_gameTaskXml->ReadAttribInt(node, "cycle", 0) == 1;
++	}
++	return false;
++}
++
+ void CGameTask::Load(const shared_str& id)
+ {
+ 	m_ID = id;
+--- a/src/xrGame/ui/UIEventsWnd.h
++++ b/src/xrGame/ui/UIEventsWnd.h
+@@ -22,10 +22,12 @@
+ 	enum ETaskFilters{	eActiveTask			=	0,
+ 						eAccomplishedTask,
+ 						eFailedTask,
++						eCycleTask,
+ 						eMaxTask};
+ 	enum EEventWndFlags{
+ 						flNeedReload	=(1<<0),
+ 						flMapMode		=(1<<1),
++						flCycleFilter	=(1<<2),
+ 	};
+ 	Flags16						m_flags;
+ 	ETaskFilters				m_currFilter;
+--- a/src/xrGame/ui/UIEventsWnd.cpp
++++ b/src/xrGame/ui/UIEventsWnd.cpp
+@@ -91,6 +91,12 @@
+ 	m_TaskFilter					= new CUITabControl(); m_TaskFilter->SetAutoDelete(true);
+ 	m_UILeftFrame->AttachChild		(m_TaskFilter);
+ 	xml_init.InitTabControl			(uiXml, "main_wnd:left_frame:filter_tab", 0, m_TaskFilter);
++	// Only split the active list when the actual OP four-tab XML is loaded.
++	XML_NODE* filter_node = uiXml.NavigateToNode("main_wnd:left_frame:filter_tab", 0);
++	const char* cycle_hint = filter_node
++		? uiXml.ReadAttrib(filter_node, "button", eCycleTask, "hint", "") : "";
++	m_flags.set(flCycleFilter, m_TaskFilter->GetTabsCount() == eMaxTask &&
++		cycle_hint && xr_strcmp(cycle_hint, "pda_btn_cycle_hint") == 0);
+ 	m_TaskFilter->SetWindowName		("filter_tab");
+ 	Register						(m_TaskFilter);
+     AddCallbackStr					("filter_tab",TAB_CHANGED,CUIWndCallback::void_function(this,&CUIEventsWnd::OnFilterChanged));
+@@ -251,14 +257,19 @@
+ 
+ bool CUIEventsWnd::Filter(CGameTask* t)
+ {
+-	ETaskState task_state		= t->Objective(0).GetTaskState();
+-
+-	return 
+-				(
+-					(m_currFilter==eAccomplishedTask	&& task_state==eTaskStateCompleted )||
+-					(m_currFilter==eFailedTask			&& task_state==eTaskStateFail )||
+-					(m_currFilter==eActiveTask			&& task_state==eTaskStateInProgress )
+-				);
++	const ETaskState task_state = t->Objective(0).GetTaskState();
++	if (m_currFilter == eAccomplishedTask)
++		return task_state == eTaskStateCompleted;
++	if (m_currFilter == eFailedTask)
++		return task_state == eTaskStateFail;
++	if (task_state != eTaskStateInProgress)
++		return false;
++	const bool cycle_filter = m_flags.test(flCycleFilter);
++	if (m_currFilter == eActiveTask)
++		return !cycle_filter || !t->IsCycleTaskDefinition();
++	if (m_currFilter == eCycleTask)
++		return cycle_filter && t->IsCycleTaskDefinition();
++	return false;
+ }
+ 
+ 

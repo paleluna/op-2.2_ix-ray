@@ -1,0 +1,35 @@
+diff --git a/src/xrGame/alife_simulator_script.cpp b/src/xrGame/alife_simulator_script.cpp
+--- a/src/xrGame/alife_simulator_script.cpp
++++ b/src/xrGame/alife_simulator_script.cpp
+@@ -410,8 +410,29 @@
+ 
+ const char* get_level_name							(const CALifeSimulator *self_, int level_id)
+ {
+-	const char*								result_ = *ai().game_graph().header().level((GameGraph::_LEVEL_ID)level_id).name();
+-	return								(result_);
++	// OP-2.2 distinguishes a nonpositive argument from an absent graph level.
++	if (level_id < 1)
++	{
++		Msg("! ERROR level_name(%d) == invalid level id", level_id);
++		return "invalid_level_index";
++	}
++
++	const auto& levels = ai().game_graph().header().levels();
++	// Original FUN_180646570 truncates a positive ID to the graph u8 key.
++	const auto it = levels.find(static_cast<GameGraph::_LEVEL_ID>(level_id));
++	if (it == levels.end())
++	{
++		Msg("! ERROR level id not found in the game graph : [%d]", level_id);
++		g_pScriptEngine->print_stack();
++		return nullptr;
++	}
++	const char* result = *it->second.name();
++	if (!result)
++	{
++		Msg("! ERROR level found, but this not have correct name, id [%d]", level_id);
++		g_pScriptEngine->print_stack();
++	}
++	return result;
+ }
+ 
+ CSE_ALifeCreatureActor *get_actor				(const CALifeSimulator *self_)

@@ -1,0 +1,163 @@
+--- a/src/xrUI/Widgets/UIStatic_script.cpp
++++ b/src/xrUI/Widgets/UIStatic_script.cpp
+@@ -34,6 +34,8 @@
+        .def("SetTextST",			(void (CUIStatic::*)(const char*)) (&CUIStatic::SetTextST))
+ 
+        .def("GetText",				&CUIStatic::GetText)
++       // OP-2.2 per-widget hint text; inherited by buttons/checks, separate from UIHint.
++       .def("SetHintText", +[](CUIStatic* self, const char* text) { self->m_stat_hint_text = text; })
+ 
+ 		.def("SetFont",				&CUIStatic::SetFont)
+ 
+--- a/src/xrEngine/GameFont.h
++++ b/src/xrEngine/GameFont.h
+@@ -193,6 +193,8 @@
+ 	 * @param fmt - форматированный текст для вывода.
+ 	 */
+ 	void OutI(float _x, float _y, const char* fmt, ...);
++	// Queue literal text with explicit style without changing the shared font state.
++	void OutLiteralI(float x, float y, u32 color, EAligment alignment, const char* text);
+ 	
+ 	/**
+ 	 * Выводит на экран текст относительно указанных координат.
+--- a/src/xrEngine/GameFont.cpp
++++ b/src/xrEngine/GameFont.cpp
+@@ -482,6 +482,28 @@
+ 	{ va_list p; va_start ( p , fmt ); \
+ 	  MasterOut( CHECK_DEVICE , USE_COORDS , SCALE_COORDS , USE_SKIP , X , Y , SKIP , FMT, p ); \
+ 	  va_end( p ); }
++
++// Same normalized coordinates and font queue as OutSetI/OutNext, but literal
++// text and explicit per-entry style: no format expansion, global style change,
++// gradient or outline carried over from unrelated HUD/menu draws.
++void CGameFont::OutLiteralI(float x, float y, u32 color, EAligment alignment, const char* text)
++{
++	if (!Device.b_is_Active || !text || !*text) return;
++	String rs;
++	if (xr_strlen(text) >= sizeof(rs.string)) return; // bound copy; caller reports oversized input
++	xr_strcpy(rs.string, sizeof(rs.string), text);
++	if (!IsUTF8(rs.string)) rs.string_utf8 = Platform::ANSI_TO_UTF8(rs.string);
++	rs.x = DI2PX(x);
++	rs.y = DI2PY(y);
++	rs.c = color;
++	rs.gradientColor = color;
++	rs.height = fCurrentHeight;
++	rs.align = alignment;
++	rs.gradient = false;
++	rs.gradientMode = gm_vert;
++	xrCriticalSectionGuard guard(&s_cs);
++	strings.push_back(std::move(rs));
++}
+ 
+ void CGameFont::OutI(float _x, float _y, const char* fmt, ...)
+ {
+--- a/src/xrGame/ui/UIGameCustom.h
++++ b/src/xrGame/ui/UIGameCustom.h
+@@ -125,6 +125,10 @@
+ {
+ private:
+ 	xrCriticalSection ui_lock;
++	// Dedicated original OP text overlay, independent of custom statics/captions.
++	shared_str m_op22_custom_text;
++	shared_str m_op22_custom_text_font = "ui_font_letterica18_russian";
++	u32 m_op22_custom_text_color = 0xff08a315;
+ protected:
+ 	CUIWindow*			m_window;
+ 	CUICaption*			GameCaptions			() {return m_pgameCaptions;}
+@@ -208,6 +212,9 @@
+ 	SDrawStaticStruct*	AddHudMessage			(const char* text, const char* text2 = nullptr, const char* id = nullptr, bool trnslate_second_text = false, float time = 3.f, bool bSingleInstance = true);
+ 	SDrawStaticStruct*	GetCustomStatic			(const char* id);
+ 	void				RemoveCustomStatic		(const char* id);
++	void SetCustomText(const char* text);
++	void SetCustomTextFont(const char* font);
++	void SetCustomTextColor(u32 color);
+ 
+ 	void				CommonMessageOut		(const char* text);
+ 
+--- a/src/xrGame/ui/UIGameCustom.cpp
++++ b/src/xrGame/ui/UIGameCustom.cpp
+@@ -30,6 +30,7 @@
+ #include "UIUpgradeWnd.h"
+ #include "../inventory_upgrade_manager.h"
+ #include "../../xrScripts/script_callback_ex.h"
++#include "../../xrEngine/FontManager.h"
+ 
+ EGameIDs ParseStringToGameType(const char* str);
+ 
+@@ -140,6 +141,12 @@
+ 				it->Draw();
+ 			}
+ 		}
++		// Original OP renders the dedicated text after captions/custom statics.
++		if (m_op22_custom_text.size() && g_FontManager)
++		{
++			if (CGameFont* font = g_FontManager->GetFont(m_op22_custom_text_font))
++				font->OutLiteralI(0.f, -0.1f, m_op22_custom_text_color, CGameFont::alCenter, *m_op22_custom_text);
++		}
+ 	}
+ 
+ 	m_window->Draw();
+@@ -259,6 +266,38 @@
+ 	}
+ }
+ 
++void CUIGameCustom::SetCustomText(const char* text)
++{
++	// Current CGameFont has a 2048-byte entry buffer. Reject oversized input,
++	// rather than overflowing it or silently clipping a string.
++	if (text && xr_strlen(text) >= 2048)
++	{
++		Msg("! ERROR OP22 SetCustomText: text exceeds the native font entry limit");
++		return;
++	}
++	xrCriticalSectionGuard guard(ui_lock);
++	m_op22_custom_text = text;
++}
++
++void CUIGameCustom::SetCustomTextFont(const char* font)
++{
++	// Real native font section, not another custom static. Resolve the name
++	// on the render path so the shared font registry is not mutated here.
++	if (!font || !*font || !pSettings || !pSettings->section_exist(font) || !pSettings->line_exist(font, "shader"))
++	{
++		Msg("! ERROR OP22 SetCustomTextFont: unknown font [%s]", font ? font : "");
++		return;
++	}
++	xrCriticalSectionGuard guard(ui_lock);
++	m_op22_custom_text_font = font;
++}
++
++void CUIGameCustom::SetCustomTextColor(u32 color)
++{
++	xrCriticalSectionGuard guard(ui_lock);
++	m_op22_custom_text_color = color;
++}
++
+ void CUIGameCustom::OnInventoryAction(PIItem item, u16 action_type)
+ {
+ 	if (GetActiveInventoryWindow())
+@@ -537,6 +576,12 @@
+ 
+ void CUIGameCustom::UnLoad()
+ {
++	{
++		xrCriticalSectionGuard guard(ui_lock);
++		m_op22_custom_text = nullptr;
++		m_op22_custom_text_font = "ui_font_letterica18_russian";
++		m_op22_custom_text_color = 0xff08a315;
++	}
+ 	xr_delete					(m_msgs_xml);
+ 	xr_delete					(m_pgameCaptions);
+ 	xr_delete					(m_ActorMenu);
+--- a/src/xrGame/ui/UIGameCustom_script.cpp
++++ b/src/xrGame/ui/UIGameCustom_script.cpp
+@@ -160,6 +160,9 @@
+ 			.def("AddCustomMessage",		(void(CUIGameCustom::*)(const char*, float, float, float, CGameFont*, u16, u32/*, const char**/))&CUIGameCustom::AddCustomMessage)
+ 			.def("AddCustomMessage",		(void(CUIGameCustom::*)(const char*, float, float, float, CGameFont*, u16, u32/*, const char**/, float))&CUIGameCustom::AddCustomMessage)
+ 			.def("CustomMessageOut",		&CUIGameCustom::CustomMessageOut)
++			.def("SetCustomText", &CUIGameCustom::SetCustomText)
++			.def("SetCustomTextFont", &CUIGameCustom::SetCustomTextFont)
++			.def("SetCustomTextColor", &CUIGameCustom::SetCustomTextColor)
+ 			.def("RemoveCustomMessage",		&CUIGameCustom::RemoveCustomMessage)
+ 			.def("AddCustomStatic",			&CUIGameCustom::AddCustomStatic)
+ 			.def("AddHudMessage",			&CUIGameCustom::AddHudMessage)

@@ -1,0 +1,36 @@
+--- a/src/xrGame/PhraseDialog.cpp
++++ b/src/xrGame/PhraseDialog.cpp
+@@ -8,8 +8,10 @@
+ #include "../xrScripts/script_engine.h"
+ #include "script_game_object.h"
+ #include "Actor.h"
++#include "Level.h"
+ #include "ui/UIGameCustom.h"
+ #include "ui/UITalkWnd.h"
++#include <cstring>
+ 
+ SPhraseDialogData::SPhraseDialogData ()
+ {
+@@ -248,11 +250,21 @@
+ 
+ 	const ITEM_DATA& item_data = *id_to_index::GetById(m_DialogId);
+ 	const char* xml_path = item_data._xml->m_xml_file_name;
++	// CXML_IdToIndex loads via public Load(CONFIG_PATH, "gameplay", filename),
++	// which records exactly gameplay\filename. The two-argument Load is private.
++	constexpr char gameplayPrefix[] = "gameplay\\";
++	constexpr size_t prefixSize = sizeof(gameplayPrefix) - 1;
++	if (std::strncmp(xml_path, gameplayPrefix, prefixSize) != 0 || !xml_path[prefixSize])
++	{
++		Msg("! OP22 dialog force_reload [%s]: invalid source path %s", *m_DialogId, xml_path);
++		m_forceReloadFailed = true;
++		return;
++	}
+ 	CUIXml refreshed;
+ 	// Reopen only this source file (with normal IX XML overrides), not every cached XML.
+ 	// A separate XML document also preserves all pointers in the shared ID-to-index table.
+ 	CXml::RemoveFromCache(CONFIG_PATH, xml_path);
+-	if (!refreshed.Load(CONFIG_PATH, xml_path) || !refreshed.GetRoot())
++	if (!refreshed.Load(CONFIG_PATH, "gameplay", xml_path + prefixSize) || !refreshed.GetRoot())
+ 	{
+ 		Msg("! OP22 dialog force_reload [%s]: cannot reload %s", *m_DialogId, xml_path);
+ 		m_forceReloadFailed = true;

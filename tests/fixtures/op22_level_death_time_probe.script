@@ -1,0 +1,25 @@
+-- Read-only verification against the existing native death_time getter; no kill, spawn, move or save.
+function run(mark)
+    local a=db.actor; assert(a and a:alive(),"need existing live actor")
+    mark("LEVEL_DEATH_TIME LIVE_BEGIN")
+    local old=a:death_time(); local op=a:level_death_time()
+    mark("LEVEL_DEATH_TIME LIVE old="..tostring(old).." op="..tostring(op))
+    assert(type(op)=="number" and op==old and op==0,"live timestamp mismatch")
+    local seen=0
+    for id,obj in pairs(db.creatures or {}) do
+        if obj and obj:id()~=a:id() and not obj:alive() then
+            mark("LEVEL_DEATH_TIME NATURAL_DEAD_BEGIN id="..id)
+            local orig=obj:death_time(); local exact=obj:level_death_time()
+            mark("LEVEL_DEATH_TIME NATURAL_DEAD id="..id.." old="..tostring(orig).." op="..tostring(exact))
+            assert(type(exact)=="number" and exact==orig and exact>=0,"corpse timestamp mismatch")
+            seen=seen+1
+            if seen>=3 then break end
+        end
+    end
+    if seen==0 then
+        mark("LEVEL_DEATH_TIME PARTIAL live_pass no_natural_dead_entity")
+        return "OP22_LEVEL_DEATH_TIME_PARTIAL_LIVE"
+    end
+    mark("LEVEL_DEATH_TIME PASS live_and_natural_dead count="..seen)
+    return "OP22_LEVEL_DEATH_TIME_PASS"
+end

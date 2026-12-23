@@ -1,0 +1,95 @@
+--- a/gamedata/scripts/m_netpk.script
++++ b/gamedata/scripts/m_netpk.script
+@@ -1502,7 +1502,7 @@
+ 		{ name = 'phantom_id',         type = 'h16',    default = -1          },
+ 		{ name = 's_flags',            type = 'h16',    default = 33          },
+ 		{ name = 'version',            type = 'h16',    default = 118         }, -- SHoC:118|CS: 124|SCoP:128 (look ACDC)
+-		{ name = 'cse_abstract__unk1', type = 'h16',    default = -1, ver = 6 }, -- CS&SCoP
++		{ name = 'cse_abstract__unk1', type = 'h16',    default = -1 }, -- native game type; present when spawn version >120 -- CS&SCoP
+ 		{ name = 'script_version',     type = 'u16',    default = script_version }, -- SHoC:6/7|CS:8|SCoP:12
+ 		{ name = 'cobj_data',          type = 'l16u8v', default = {}          }, -- game_object params & dynamic data (unused_pad)
+ 		{ name = 'spawn_id',           type = 'u16',    default = 65535       }, -- index section from all.spawn
+@@ -1520,6 +1520,14 @@
+ 	return self.obj ~= nil and not (self.pk and self.pk.w_tell and self.pk:w_tell() < 4)
+ end
+ -- read from sobject's net-packet
++-- Script entity version gates Lua class tails, not the native spawn header.
++local function abstract_header_prop(prop, data)
++	if prop.name == 'cse_abstract__unk1' then
++		return data.version > 120
++	end
++	return can_ver(prop.ver)
++end
++
+ function net_cse_abstract:get(packet)
+ 	if packet then self.pk = packet end
+ 	if not (self.obj and self.pk) then
+@@ -1527,16 +1535,15 @@
+ 		return self._data or {} -- ошибка вызова/инициализации
+ 	end
+ 	local r_pos, w_pos = self.pk:r_tell(), self.pk:w_tell() -- begin&end of reading
+-	if r_pos < 4 or w_pos < 4 then
++	if w_pos < 4 then
+ 		return self._data or {} -- пакет 'пуст'
+ 	end
+ 	-- read data from packet
+ 	self._data = self:_read_data()
+ 	-- check left (подстраховка)
+-	local end_pos = r_pos -- читать до 'state'-part
+-	if r_pos > w_pos then -- если 'state'-part некорректна:
+-		end_pos = w_pos -- читать все записанные данные
+-	end
++	-- At native STATE_Write callback entry, write cursor marks the complete
++	-- current header; the read cursor can still be zero or stale.
++	local end_pos = w_pos
+ 	if self.pk:r_tell() < end_pos then -- exist left? -> read
+ 		self._data.__tail = tail_data():peekPartFrom(self.pk,end_pos)
+ 		self._data.__tail_size = self._data.__tail.pk:r_elapsed()
+@@ -1565,8 +1572,13 @@
+ 	pk:r_seek(0) -- installation of the beginning of reading
+ 	t.dummy16 = pk:r_u16() -- hook: считываем 'стартовые' байты пакета (2)
+ 	for _,prop in ipairs(self.props) do
+-		if can_ver(prop.ver) then
+-			if prop.name ~= 'cobj_data' or not self.bases[1] then
++		if abstract_header_prop(prop,t) then
++			if prop.name == 'cobj_data' and self._opaque_header_callback then
++				-- A direction-only callback must not decode or alter client data.
++				local size = pk:r_u16()
++				assert(size <= pk:r_elapsed() - 4, "m_netpk invalid client data size in spawn header")
++				t[prop.name] = _r_chunk(pk,size,'u8')
++			elseif prop.name ~= 'cobj_data' or not self.bases[1] then
+ 				t[prop.name] = this["_r_"..prop.type](pk, prop.ver)
+ 			else -- читаем 'клиентские' данные
+ 				local size = pk:r_u16() -- count bytes
+@@ -1602,8 +1614,8 @@
+ 	local pk,data = self.pk, self._data
+ 	pk:w_begin(data.dummy16) -- hook: пишем 'стартовые' байты (+2)
+ 	for _,prop in ipairs(self.props) do
+-		if can_ver(prop.ver) then
+-			if prop.name ~= 'cobj_data' or not data.cobj_size then
++		if abstract_header_prop(prop,data) then
++			if prop.name ~= 'cobj_data' or self._opaque_header_callback or not data.cobj_size then
+ 				this["_w_"..prop.type](pk, data[prop.name] or prop.default or 0)
+ 			else -- пишем 'клиентские' данные
+ 				local size = data.cobj_size
+@@ -1635,11 +1647,20 @@
+ function net_cse_abstract:setCallback(callback)
+ 	local lua_type = type(callback)
+ 	if lua_type ~= 'table' and lua_type ~= 'function' then return nil end
++	-- The real AEM caller supplies only direction. Preserve its client data
++	-- as opaque bytes; leave explicit get_cobj/other callbacks unchanged.
++	self._opaque_header_callback = lua_type == 'table' and callback.direction ~= nil
++	if self._opaque_header_callback then
++		for k in pairs(callback) do
++			if k ~= 'direction' then self._opaque_header_callback = false; break end
++		end
++	end
+ 	self.obj.cb_netpk = function(sobj, packet)
+ 		self.pk = packet
+ 		if self:isOk() then
+ 			sobj.cb_netpk = nil -- clear master-callback
+ 			local data = self:get() -- read params from sobject's net-packet
++			if not data.version then return end
+ 			if lua_type == 'function' then
+ 				callback(data) -- call function
+ 			else -- if lua_type == 'table' then

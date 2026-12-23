@@ -1,0 +1,272 @@
+--- a/src/xrUI/Widgets/UITrackBar.h
++++ b/src/xrUI/Widgets/UITrackBar.h
+@@ -103,4 +103,23 @@
+ 			int					m_i_opt_backup_value;
+ 		};
+ 	};
+-};
+\ No newline at end of file
++};
++
++// Standalone OP-2.2 numeric value control; its Lua caller persists the value itself.
++class UI_API CUITrackBarCustom final : public CUITrackBar
++{
++public:
++	CUITrackBarCustom();
++	void Configure(bool floating, float minimum, float maximum, float step, float value);
++	void SetType(bool floating);
++	void SetMinValue(float value);
++	void SetMaxValue(float value);
++	void SetStepCustom(float step);
++	void SetValue(float value);
++	float GetValue();
++	void ShowDynamicValue(bool show);
++	bool OnMouseAction(float x, float y, EUIMessages mouse_action) override;
++private:
++	void RefreshCustom();
++	bool HasUsableRange() const;
++};
+--- a/src/xrUI/Widgets/UITrackBar.cpp
++++ b/src/xrUI/Widgets/UITrackBar.cpp
+@@ -8,6 +8,9 @@
+ #include "../string_table.h"
+ #include <sstream> // for std::ostringstream
+ #include <iomanip> // for std::setprecision
++#include <limits>
++#include <cmath>
++#include <algorithm>
+ #include "../UICursor.h"
+ 
+ #define DEF_CONTROL_HEIGHT		16.0f
+@@ -585,3 +588,157 @@
+ {
+ 	m_pSlider->SetHighlighted(value);
+ }
++
++
++namespace
++{
++	int op22_track_integer(float value)
++	{
++		const double rounded = std::floor(static_cast<double>(value));
++		return static_cast<int>(std::clamp(rounded,
++			static_cast<double>(std::numeric_limits<int>::min()),
++			static_cast<double>(std::numeric_limits<int>::max())));
++	}
++}
++
++CUITrackBarCustom::CUITrackBarCustom()
++{
++	// Original custom widget displays the number by default, as %d or %f.
++	SetDrawingValue(true);
++	SetNumOfSigns(6);
++	Configure(true, 0.0f, 1.0f, 0.1f, 0.0f);
++}
++
++void CUITrackBarCustom::Configure(bool floating, float minimum, float maximum, float step, float value)
++{
++	if (!std::isfinite(minimum) || !std::isfinite(maximum) || !std::isfinite(step) || !std::isfinite(value))
++	{
++		Msg("! OP22 CUITrackBarCustom invalid initial numeric parameters");
++		return;
++	}
++	maximum = std::max(minimum, maximum);
++	SetTrackBarMode(floating ? eTrackBarModeFloat : eTrackBarModeInt);
++	if (floating)
++	{
++		m_f_min = minimum;
++		m_f_max = maximum;
++		m_f_step = step > 0.0f ? step : 0.1f;
++		m_f_val = std::clamp(value, m_f_min, m_f_max);
++		m_f_opt_backup_value = m_f_val;
++	}
++	else
++	{
++		m_i_min = op22_track_integer(minimum);
++		m_i_max = op22_track_integer(maximum);
++		m_i_step = std::max(1, op22_track_integer(step));
++		m_i_val = std::clamp(op22_track_integer(value), m_i_min, m_i_max);
++		m_i_opt_backup_value = m_i_val;
++	}
++}
++
++void CUITrackBarCustom::SetType(bool floating)
++{
++	if (floating == IsFltMode())
++		return;
++	const bool wasFloat = IsFltMode();
++	const float minimum = wasFloat ? m_f_min : static_cast<float>(m_i_min);
++	const float maximum = wasFloat ? m_f_max : static_cast<float>(m_i_max);
++	const float step = wasFloat ? m_f_step : static_cast<float>(m_i_step);
++	const float value = GetValue();
++	// Preserve numerical data on type changes instead of reinterpreting union bits.
++	Configure(floating, minimum, maximum, step, value);
++	RefreshCustom();
++}
++
++void CUITrackBarCustom::SetMinValue(float value)
++{
++	if (!std::isfinite(value)) return;
++	if (IsFltMode())
++	{
++		m_f_min = value;
++		m_f_max = std::max(m_f_min, m_f_max);
++	}
++	else
++	{
++		m_i_min = op22_track_integer(value);
++		m_i_max = std::max(m_i_min, m_i_max);
++	}
++	GetValue();
++	RefreshCustom();
++}
++
++void CUITrackBarCustom::SetMaxValue(float value)
++{
++	if (!std::isfinite(value)) return;
++	if (IsFltMode())
++	{
++		m_f_max = value;
++		m_f_min = std::min(m_f_min, m_f_max);
++	}
++	else
++	{
++		m_i_max = op22_track_integer(value);
++		m_i_min = std::min(m_i_min, m_i_max);
++	}
++	GetValue();
++	RefreshCustom();
++}
++
++void CUITrackBarCustom::SetStepCustom(float step)
++{
++	if (!std::isfinite(step) || step <= 0.0f) return;
++	if (IsFltMode()) m_f_step = step;
++	else m_i_step = std::max(1, op22_track_integer(step));
++}
++
++void CUITrackBarCustom::SetValue(float value)
++{
++	if (!std::isfinite(value)) return;
++	if (IsFltMode()) m_f_val = std::clamp(value, m_f_min, m_f_max);
++	else m_i_val = std::clamp(op22_track_integer(value), m_i_min, m_i_max);
++	// Do not quantize a programmatic value to step: the original setter just bounds it.
++	RefreshCustom();
++}
++
++float CUITrackBarCustom::GetValue()
++{
++	if (IsFltMode())
++	{
++		m_f_val = std::clamp(m_f_val, m_f_min, m_f_max);
++		return m_f_val;
++	}
++	m_i_val = std::clamp(m_i_val, m_i_min, m_i_max);
++	return static_cast<float>(m_i_val);
++}
++
++void CUITrackBarCustom::ShowDynamicValue(bool show)
++{
++	SetDrawingValue(show);
++	UpdateText();
++}
++
++bool CUITrackBarCustom::HasUsableRange() const
++{
++	return (IsFltMode() ? m_f_max > m_f_min : m_i_max > m_i_min) && GetWidth() > m_pSlider->GetWidth();
++}
++
++void CUITrackBarCustom::RefreshCustom()
++{
++	if (HasUsableRange())
++		UpdatePos();
++	else
++	{
++		Fvector2 pos = m_pSlider->GetWndPos();
++		pos.x = GetInvert() ? std::max(0.0f, GetWidth() - m_pSlider->GetWidth()) : 0.0f;
++		m_pSlider->SetWndPos(pos);
++		UpdateText();
++	}
++}
++
++bool CUITrackBarCustom::OnMouseAction(float x, float y, EUIMessages action)
++{
++	// The IX base slider divides by range/width and step. A fixed or empty range
++	// cannot move; consume its input without entering that calculation.
++	if (!HasUsableRange()) return true;
++	return CUITrackBar::OnMouseAction(x, y, action);
++}
+--- a/src/xrGame/ScriptXMLInit.h
++++ b/src/xrGame/ScriptXMLInit.h
+@@ -23,6 +23,7 @@
+ class CServerList;
+ class CUIMapList;
+ class CUITrackBar;
++class CUITrackBarCustom;
+ class CUIArrowStepper;
+ class CUIMapInfo;
+ class CUIMMShniaga;
+@@ -73,6 +74,7 @@
+ 	CUIMapList*			InitMapList(const char* path, CUIWindow* parent);
+ 	CUIMapInfo*			InitMapInfo(const char* path, CUIWindow* parent);
+ 	CUITrackBar*		InitTrackBar(const char* path, CUIWindow* parent);
++	CUITrackBarCustom* InitTrackBarCustom(const char* path, CUIWindow* parent);
+ 	CUIArrowStepper*	InitArrowStepper(const char* path, CUIWindow* parent);
+ 	CUIEditBox*			InitCDkey(const char* path, CUIWindow* parent);
+ 	CUIEditBox*			InitMPPlayerName(const char* path, CUIWindow* parent);
+--- a/src/xrGame/ScriptXMLInit.cpp
++++ b/src/xrGame/ScriptXMLInit.cpp
+@@ -326,6 +326,26 @@
+ 	return							pWnd;
+ }
+ 
++CUITrackBarCustom* CScriptXmlInit::InitTrackBarCustom(const char* path, CUIWindow* parent)
++{
++	CUITrackBarCustom* pWnd = new CUITrackBarCustom();
++	if (!CUIXmlInit::InitWindow(m_xml, path, 0, pWnd))
++	{
++		xr_delete(pWnd);
++		return nullptr;
++	}
++	pWnd->SetInvert(m_xml.ReadAttribInt(path, 0, "invert", 0) != 0);
++	pWnd->Configure(m_xml.ReadAttribInt(path, 0, "is_integer", 0) == 0,
++		m_xml.ReadAttribFlt(path, 0, "min", 0.0f), m_xml.ReadAttribFlt(path, 0, "max", 1.0f),
++		m_xml.ReadAttribFlt(path, 0, "step", 0.1f), m_xml.ReadAttribFlt(path, 0, "value", 0.0f));
++	// Original custom factory does not bind an options_item or write any console setting.
++	pWnd->InitTrackBar(pWnd->GetWndPos(), pWnd->GetWndSize());
++	pWnd->SetValue(pWnd->GetValue());
++	pWnd->SetAutoDelete(true);
++	_attach_child(pWnd, parent);
++	return pWnd;
++}
++
+ CUITrackBar* CScriptXmlInit::InitTrackBar(const char* path, CUIWindow* parent)
+ {
+ 	CUITrackBar* pWnd				= new CUITrackBar();
+@@ -417,6 +437,7 @@
+ 		.def("InitMapList",				&CScriptXmlInit::InitMapList)
+ 		.def("InitMapInfo",				&CScriptXmlInit::InitMapInfo)
+ 		.def("InitTrackBar",			&CScriptXmlInit::InitTrackBar)
++		.def("InitTrackBarCustom", &CScriptXmlInit::InitTrackBarCustom)
+ 		.def("InitArrowStepper",		&CScriptXmlInit::InitArrowStepper)
+ 		.def("InitCDkey",				&CScriptXmlInit::InitCDkey)
+ 		.def("InitMPPlayerName",		&CScriptXmlInit::InitMPPlayerName)
+--- a/src/xrUI/Widgets/UIButton_script.cpp
++++ b/src/xrUI/Widgets/UIButton_script.cpp
+@@ -117,6 +117,16 @@
+ 		.def("StepRight",				&CUITrackBar::StepRight)
+ 		.def("SetHighlighted",			&CUITrackBar::SetHighlighted),
+ 
++		class_<CUITrackBarCustom, CUITrackBar>("CUITrackBarCustom")
++		.def(constructor<>())
++		.def("SetValue", &CUITrackBarCustom::SetValue)
++		.def("GetValue", &CUITrackBarCustom::GetValue)
++		.def("SetStep", &CUITrackBarCustom::SetStepCustom)
++		.def("SetType", &CUITrackBarCustom::SetType)
++		.def("SetMaxValue", &CUITrackBarCustom::SetMaxValue)
++		.def("SetMinValue", &CUITrackBarCustom::SetMinValue)
++		.def("ShowDynamicValue", &CUITrackBarCustom::ShowDynamicValue),
++
+ 		class_<CUIArrowStepper, CUIWindow>("CUIArrowStepper")
+ 		.def(							constructor<>())
+ 		.def("GetCheck",				&CUIArrowStepper::GetCheck)

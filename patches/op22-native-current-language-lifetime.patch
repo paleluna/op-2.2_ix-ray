@@ -1,0 +1,16 @@
+--- a/src/xrGame/level_script.cpp
++++ b/src/xrGame/level_script.cpp
+@@ -1084,9 +1084,10 @@
+ 	return *g_pStringTable->ParseStringFromScript(str);
+ }
+ 
+-const char* current_language()
+-{
+-	return g_pStringTable->LangName().c_str();
++luabind::internal_string current_language()
++{
++	const xr_string language = g_pStringTable->LangName();
++	return luabind::internal_string(language.c_str(), language.size());
+ }
+ 
+ bool has_active_tutotial()

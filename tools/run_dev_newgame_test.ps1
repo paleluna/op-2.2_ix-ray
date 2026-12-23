@@ -1,22 +1,32 @@
 [CmdletBinding(SupportsShouldProcess=$true)]
-param([Parameter(Mandatory=$true)][string]$GameRoot,[ValidatePattern('^bin_ixray(?:_[a-zA-Z0-9_]+)?$')][string]$Bin='bin_ixray_local',[ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Tag='local-build-new-game',[ValidateRange(30,300)][int]$TimeoutSeconds=150,[switch]$Execute,[switch]$StopOnFatal,[ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$LoadSave)
+param([Parameter(Mandatory=$true)][string]$GameRoot,[ValidatePattern('^bin_ixray(?:_[a-zA-Z0-9_]+)?$')][string]$Bin='bin_ixray_local',[ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Tag='local-build-new-game',[ValidateRange(30,300)][int]$TimeoutSeconds=150,[switch]$Execute,[switch]$StopOnFatal,[ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$LoadSave,[ValidatePattern('^fsgame_[a-zA-Z0-9_]+\.ltx$')][string]$FsLtx,[ValidatePattern('^_appdata_ixray_[a-zA-Z0-9_]+$')][string]$AppDataName)
 $ErrorActionPreference='Stop'
 $Repo=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $Dev=(Resolve-Path -LiteralPath $GameRoot).Path
 if(!(Split-Path -Leaf $Dev).EndsWith(' dev',[StringComparison]::OrdinalIgnoreCase) -or !(Test-Path -LiteralPath (Join-Path $Dev 'gamedata'))){throw 'Only dev game is permitted.'}
 $Exe=Join-Path $Dev "$Bin\xrEngine.exe"
 if(!(Test-Path -LiteralPath $Exe)){throw 'Engine executable missing.'}
+if(($FsLtx -and !$AppDataName) -or (!$FsLtx -and $AppDataName)){throw 'Specify both isolated fsgame and appdata name.'}
+$AppData=if($AppDataName){$AppDataName}else{'_appdata_ixray_'}
+if($FsLtx){
+    $Config=Join-Path $Dev $FsLtx
+    if(!(Test-Path -LiteralPath $Config -PathType Leaf)){throw 'Isolated fsgame config missing'}
+    $AppLine=@(Get-Content -LiteralPath $Config | Where-Object {$_ -match '^\s*\$app_data_root\$\s*='})
+    if($AppLine.Count -ne 1 -or $AppLine[0] -notmatch ('\|\s*'+[regex]::Escape($AppData)+'[\\/]?\s*(?:;.*)?$')){throw 'Appdata fsgame alias mismatch'}
+    if(!(Test-Path -LiteralPath (Join-Path $Dev $AppData) -PathType Container)){throw 'Isolated appdata missing'}
+}
 $Args='-silent_error_mode -start server(all/single/alife/new) client(localhost)'
 if($LoadSave){
-    $Save=Join-Path $Dev "_appdata_ixray_\savedgames\$LoadSave.scop"
+    $Save=Join-Path $Dev "$AppData\savedgames\$LoadSave.scop"
     if(!(Test-Path -LiteralPath $Save -PathType Leaf)){throw "No dev save: $LoadSave"}
     $Args="-silent_error_mode -start server($LoadSave/single/alife/load) client(localhost)"
 }
+if($FsLtx){$Args="-fsltx $FsLtx $Args"}
 Write-Output "Test: $Exe $Args"
 if(!$Execute){Write-Output 'Dry run. Use -Execute to start the dev test.';return}
 if(!$PSCmdlet.ShouldProcess($Dev,'Start controlled dev test')){return}
 if(Get-Process -Name 'xrEngine','xr_3da' -ErrorAction SilentlyContinue){throw 'An engine is running; will not launch another.'}
-$Reports=Join-Path $Repo '.local\reports\runtime';$LogDirectory=Join-Path $Dev '_appdata_ixray_\logs';New-Item -ItemType Directory -Force -Path $Reports|Out-Null
+$Reports=Join-Path $Repo '.local\reports\runtime';$LogDirectory=Join-Path $Dev "$AppData\logs";New-Item -ItemType Directory -Force -Path $Reports|Out-Null
 $Started=Get-Date;$p=Start-Process -FilePath $Exe -WorkingDirectory $Dev -ArgumentList $Args -WindowStyle Hidden -PassThru
 Write-Output "PID=$($p.Id) dev only, timeout=${TimeoutSeconds}s"
 $EndedByTest=$false;$TerminationReason='timeout'

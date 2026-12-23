@@ -1,0 +1,12 @@
+--- a/src/xrGame/PhraseDialog_script.cpp
++++ b/src/xrGame/PhraseDialog_script.cpp
+@@ -40,7 +40,8 @@
+ 		.def("GetPhraseScript",		&CPhrase::GetScriptHelper),
+ 
+ 		class_<CPhraseDialog>("CPhraseDialog")
+-		.def("AddPhrase",			&CPhraseDialog::AddPhrase_script ),
++		.def("AddPhrase",			&CPhraseDialog::AddPhrase_script )
++		.def("SetPriority", &CPhraseDialog::SetPriority),
+ 
+ 		class_<CDialogScriptHelper>("CPhraseScript")
+ 		.def("AddPrecondition",		&CDialogScriptHelper::AddPrecondition)

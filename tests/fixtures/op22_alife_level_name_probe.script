@@ -1,0 +1,32 @@
+-- Read-only ALife name lookup; no spawns, movement, flags, saves or quest changes.
+-- mark(string) should synchronously append/flush a diagnostic log.
+function run(mark)
+    local a=alife(); assert(a,"no ALife instance")
+    mark("LEVEL_NAME MAP_BEGIN")
+    local present={}
+    for entry in game_graph():levels() do
+        local id=entry.id
+        assert(type(id)=="number" and id>=0 and id<=255,"invalid graph level key")
+        present[id]=true
+    end
+    mark("LEVEL_NAME MAP_OK")
+    local current=a:level_id(); assert(type(current)=="number" and current>=1 and present[current],"current level not in graph map")
+    mark("LEVEL_NAME POS_BEGIN id="..current)
+    local name=a:level_name(current)
+    mark("LEVEL_NAME POS="..tostring(name))
+    assert(type(name)=="string" and name==level.name(), "valid level name mismatch")
+    mark("LEVEL_NAME WRAP_BEGIN id="..(current+256))
+    local wrap=a:level_name(current+256)
+    mark("LEVEL_NAME WRAP="..tostring(wrap)); assert(wrap==name,"original positive u8 truncation mismatch")
+    local missing
+    for id=1,255 do if not present[id] then missing=id; break end end
+    assert(missing, "no absent positive u8 level ID available")
+    mark("LEVEL_NAME ABSENT_BEGIN id="..missing.." EXPECTED_ORIGINAL_DIAGNOSTIC")
+    local absent=a:level_name(missing)
+    mark("LEVEL_NAME ABSENT="..tostring(absent)); assert(absent==nil,"absent positive ID must return nil")
+    mark("LEVEL_NAME NONPOS_BEGIN id=0 EXPECTED_ORIGINAL_DIAGNOSTIC")
+    local invalid=a:level_name(0)
+    mark("LEVEL_NAME NONPOS="..tostring(invalid)); assert(invalid=="invalid_level_index","nonpositive original sentinel mismatch")
+    mark("LEVEL_NAME PASS positive wrap missing_nil nonpositive_literal")
+    return "OP22_ALIFE_LEVEL_NAME_PASS"
+end

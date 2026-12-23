@@ -1,0 +1,184 @@
+-- Fresh disposable early quest UI observer. No spawn/teleport, camera movement,
+-- dialogue model, task/flag writes, relationship changes, or quest-answer selection.
+-- Optional explicitly authorized one native bound use down/up only if all actual gates pass.
+local TAG="__OP22_TAG__"
+local TOKEN="__OP22_TOKEN__"
+local DELAY=__OP22_DELAY__
+local HOLD=__OP22_HOLD__
+local CAPTURE=__OP22_CAPTURE__
+local ALLOW_USE=__OP22_ALLOW_USE__
+local FILE="_appdata_ixray_/op22_zvez_talk_"..TAG..".probe"
+local GATE="_appdata_ixray_/op22_zvez_talk_"..TAG..".gate"
+local HEADER="OP22_ZVEZ_TALK_SESSION="..TOKEN
+local NPC="esc_zvezdochet"
+local phase="waiting"
+local deadline,ready_at,next_report,stable_at,stable_frame,render_at,render_frame,next_at
+local stable_id,stable_dik
+local npc_id
+local pressed=false
+local manual=false
+local function emit(message)
+ -- The actual localized prompt may be Windows-1251. Keep file ASCII and
+ -- escape exact nonprintable bytes rather than corrupting collector decoding.
+ message=tostring(message):gsub(".",function(c) local b=c:byte();if b<32 or b>126 then return string.format("\\x%02X",b) end;return c end)
+ local f=assert(io.open(FILE,"a+"));f:seek("set",0)
+ local header=f:read("*l")
+ if header and header~=HEADER then f:close();error("Zvezdochet probe tag collision") end
+ f:seek("end",0);if not header then f:write(HEADER.."\n") end
+ f:write("[OP22-ZVEZ-TALK] "..message.."\n");f:flush();f:close()
+ pcall(log,"[OP22-ZVEZ-TALK] "..message)
+end
+emit("MODULE_LOADED mode="..(ALLOW_USE and "allow_one_native_use" or "observe_only"))
+local function sync_gate()
+ local f=io.open(GATE,"r");if not f then return false end
+ local header=f:read("*l");f:close();return header==HEADER..":SYNC_OK"
+end
+local function done(ok,reason)
+ emit((ok and "PASS" or "PARTIAL").." NATIVE_TALK_DONE reason="..reason.." native_use_attempted="..tostring(pressed).." manual="..tostring(manual).." probe_selected_answer=false")
+ phase="done"
+end
+local function translate_prompt()
+ local text=game.translate_string("character_use")
+ if not text or text=="" or text=="character_use" then return nil end
+ return text
+end
+local function prompt_matches(actual,expected)
+ if not actual or not expected or actual=="" then return false end
+ if actual==expected then return true end
+ -- Short-key formatting can differ from game's ordinary translation. Require
+ -- exact translated action text after stripping only one trailing key label.
+ local function base(t) return (t:gsub("%s*%b()%s*$","")) end
+ local a,e=base(actual),base(expected)
+ return e~="" and a==e
+end
+local function bound_use_key()
+ local action=key_bindings.kUSE
+ if level.is_block_action(action)~=false then return nil,"use_action_blocked_or_unknown" end
+ if any_binded_key_for_action_pressed_c(action)~=false then return nil,"use_physically_held_or_unknown" end
+ for slot=0,1 do
+  local dik=bind_to_dik(action,slot)
+  if type(dik)=="number" and dik>0 and dik_to_bind(dik)==action and key_state(dik)==false then return dik,nil end
+ end
+ return nil,"normal_use_binding_unavailable"
+end
+local function actual_npc()
+ local se=server_object(NPC)
+ if not se or not se.id then return nil,"original_npc_absent" end
+ local npc=level.object_by_id(se.id)
+ if not npc then return nil,"original_npc_offline_id_"..se.id end
+ if npc:id()~=se.id then return nil,"npc_id_mismatch" end
+ return npc,nil
+end
+local function eligible(actor)
+ if not level.present() or not actor or not db or not db.actor or not actor:alive() then return nil,"actor_or_level_unavailable" end
+ if level.name()~="l01_escape" then return nil,"not_original_early_level" end
+ if has_info("zvezdochet_talk_start") or has_info("zvezdochet_talk1_start") then return nil,"early_dialog_already_started" end
+ if actor:is_talking() or level.main_input_receiver() or not level.is_ui_shown() then return nil,"actor_input_or_ui_busy" end
+ local npc,reason=actual_npc();if not npc then return nil,reason end
+ if not npc:alive() or not npc:is_talk_enabled() or npc:is_talking() then return nil,"npc_not_ordinary_talk_eligible id="..npc:id() end
+ local ap,np=actor:position(),npc:position()
+ local center=math.sqrt((ap.x-np.x)^2+(ap.y-np.y)^2+(ap.z-np.z)^2)
+ if not (center==center and center>0 and center<2) then return nil,string.format("npc_center_outside_2m id=%d distance=%.3f",npc:id(),center) end
+ local hit=level.get_target_obj();local ray=level.get_target_dist()
+ if not hit or hit:id()~=npc:id() or type(ray)~="number" or ray<=0 or ray>=2 or ray~=ray then
+  return nil,string.format("no_exact_natural_ray id=%d center=%.3f target=%s ray=%s",npc:id(),center,hit and tostring(hit:id()) or "nil",tostring(ray))
+ end
+ local main=ActorMenu.get_maingame();local prompt=main and main.UIStaticQuickHelp
+ local actual=prompt and prompt:IsShown() and prompt:GetText() or nil
+ local expected=translate_prompt()
+ if not prompt_matches(actual,expected) then return nil,"normal_talk_prompt_absent actual="..tostring(actual).." expected="..tostring(expected) end
+ local dik,reason=bound_use_key();if not dik then return nil,reason end
+ return {id=npc:id(),center=center,ray=ray,dik=dik,prompt=actual},nil
+end
+local function actual_talk(actor)
+ if has_info("zvezdochet_talk_start") or has_info("zvezdochet_talk1_start") then return false,"early_dialog_flag_changed" end
+ if not actor or not actor:alive() or not actor:is_talking() then return false,"actor_not_talking" end
+ local npc,reason=actual_npc();if not npc then return false,reason end
+ local partner=actor:get_talk_partner()
+ if not partner or partner:id()~=npc:id() then return false,"unexpected_talk_partner" end
+ local top=level.main_input_receiver();if not top or not top:IsShown() then return false,"native_talk_ui_not_top" end
+ local dialog=top:FindWindow("----CUITalkDialogWnd")
+ local questions=top:FindWindow("---UIQuestionsList")
+ local answers=top:FindWindow("---UIAnswersList")
+ if not dialog or not dialog:IsShown() or not questions or not questions:IsShown() or not answers or not answers:IsShown() then return false,"native_talk_widgets_not_ready" end
+ return true,npc:id()
+end
+local function observe_talk(actor,now)
+ local ok,id=actual_talk(actor)
+ if not ok then return false end
+ npc_id=id;phase="render";render_at=now+1000;render_frame=device().frame+3;next_at=now+HOLD;deadline=next_at+10000
+ emit("NATIVE_TALK_OPEN partner_id="..npc_id.." actor_is_talking=true top=CUITalkWnd named_dialog_questions_answers_present frame="..device().frame.." source="..(pressed and "single_native_use" or "physical_or_natural"))
+ return true
+end
+local function tick_inner(actor)
+ if phase=="done" then return end
+ local now=time_global()
+ if phase=="waiting" then
+  if not deadline then deadline=now+120000;emit("WAIT_ACTUAL_SECOND_SYNC_GATE") end
+  if not sync_gate() then if now>=deadline then done(false,"sync_gate_timeout") end;return end
+  if not ready_at then ready_at=now+DELAY;emit("SYNC_GATE_ACCEPTED matching_session_token") end
+  if now<ready_at then return end
+  if not level.present() or not actor or not actor:alive() then if now>=deadline then done(false,"actor_or_level_unavailable") end;return end
+  phase="observe";deadline=now+60000;next_report=now
+ end
+ if phase=="observe" then
+  if actor and actor:alive() and actor:is_talking() then manual=not pressed; if observe_talk(actor,now) then return end end
+  if now>=deadline then done(false,"naturally_eligible_target_not_observed; physical_player_aim_or_input_required");return end
+  local e,reason=eligible(actor)
+  if not e then
+   stable_id=nil;stable_dik=nil;stable_at=nil;stable_frame=nil
+   if now>=next_report then emit("NATIVE_USE_GATE_WAIT "..tostring(reason));next_report=now+5000 end
+   return
+  end
+  if stable_id~=e.id or stable_dik~=e.dik then
+   stable_id=e.id;stable_dik=e.dik;stable_at=now+500;stable_frame=device().frame+3
+   emit(string.format("NATIVE_USE_ELIGIBLE npc_id=%d center_m=%.3f ray_m=%.3f dik=%d prompt=%s",e.id,e.center,e.ray,e.dik,e.prompt))
+   return
+  end
+  if now<stable_at or device().frame<stable_frame then return end
+  -- Exact read-only gates just checked again. If observation-only, wait for real user use.
+  if not ALLOW_USE then
+   if now>=next_report then emit("NATIVE_USE_READY observe_only; physical bound Use required");next_report=now+5000 end
+   return
+  end
+  if pressed then done(false,"double_use_prevented");return end
+  pressed=true;npc_id=e.id;phase="await_talk";deadline=now+12000
+  emit(string.format("NATIVE_USE_PRESS_ONCE npc_id=%d dik=%d center_m=%.3f ray_m=%.3f",e.id,e.dik,e.center,e.ray))
+  local pok,perr=pcall(level.press_action,e.dik)
+  local rok,rerr=pcall(level.release_action,e.dik)
+  emit("NATIVE_USE_RELEASE_ONCE press_ok="..tostring(pok).." release_ok="..tostring(rok))
+  if not pok or not rok then emit("NATIVE_USE_API_ERROR "..tostring(perr or rerr));done(false,"single_use_call_failed") end
+  return
+ end
+ if phase=="await_talk" then
+  if observe_talk(actor,now) then return end
+  if now>=deadline then done(false,"native_use_not_accepted; no_retry") end;return
+ end
+ if phase=="render" then
+  local ok,id=actual_talk(actor)
+  if not ok or id~=npc_id then
+   if id=="native_talk_widgets_not_ready" and now<deadline then return end
+   done(false,"native_talk_closed_or_partner_changed_before_capture");return
+  end
+  if now<render_at or device().frame<render_frame then if now>=deadline then done(false,"render_frame_timeout") end;return end
+  if CAPTURE then
+   local ok,err=pcall(function() get_console():execute("screenshot op22_zvez_talk_"..TAG.."_OPEN") end)
+   if not ok then emit("PARTIAL CAPTURE_REQUEST_FAILED "..tostring(err));done(false,"screenshot_request_failed");return end
+   emit("CAPTURE_REQUEST phase=OPEN epoch="..os.time().." frame="..device().frame.." tag="..TAG)
+  end
+  phase="hold";next_at=math.max(next_at,now+2000);return
+ end
+ if phase=="hold" and now>=next_at then
+  -- No second press, no answer, no close, no PDA/read flags; leave legitimate talk open.
+  local ok,id=actual_talk(actor)
+  if ok and id==npc_id then done(true,"native_talk_visible_partner_proven; actual screenshot inspection required if captured")
+  else done(false,"native_talk_closed_before_end") end
+ end
+end
+function tick(actor)
+ local ok,err=pcall(tick_inner,actor)
+ if not ok and phase~="done" then emit("PROBE_ERROR "..tostring(err));done(false,"native_observer_error; no_retry") end
+end
+function stop(reason)
+ if phase~="done" then emit("STOPPED "..tostring(reason));done(false,"actor_teardown") end
+end

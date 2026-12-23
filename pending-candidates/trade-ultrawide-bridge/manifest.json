@@ -1,0 +1,137 @@
+{
+  "targets": [
+    {
+      "path": "gamedata/configs/ui/trade_21.xml",
+      "before_sha256": "5589d00f0c6599369f5b2b42f413edbc1d0de603ec371b8b6f5c1aebc06261b3",
+      "after_sha256": "7a932f71721c0042af548d85cd463e5458f0f1f8c8279c292399873511c3b3ee",
+      "candidate": "trade_21.xml"
+    },
+    {
+      "path": "gamedata/configs/ui/ui_inventory2.xml",
+      "before_sha256": "cd94519235c38344dfb0433c99dfe401e7f70ae7f67a79ecf15db351f3e803a1",
+      "after_sha256": "8c0d89fd94a6d33ae442aaf8d3e08dc32d89a39212de153a3ef4c386ee85f11f",
+      "candidate": "ui_inventory2.xml"
+    }
+  ],
+  "trade_source": {
+    "archive": "gamedata.db_bdata_0",
+    "record": "config/ui/trade_21.xml",
+    "offset": 47387881,
+    "size": 4921,
+    "crc32": "4bcfe1d7"
+  },
+  "atlas_source": {
+    "archive": "gamedata.db_bdata_0",
+    "record": "config/ui/ui_inventory2.xml",
+    "offset": 47672665,
+    "size": 9791,
+    "crc32": "27816d42"
+  },
+  "dds_source": {
+    "archive": "gamedata.db_textures_6",
+    "record": "textures/ui/ui_inventory2.dds",
+    "offset": 1191362437,
+    "size": 2097280,
+    "crc32": "39381d9f",
+    "sha256": "c624d7d724359cfd78839ce08161f6ae355538b5216568091906d61604fa7fab",
+    "width": 2048,
+    "height": 1024
+  },
+  "rename_map": {
+    "button_perform_trade": "button",
+    "button_to_talk": "button",
+    "dragdrop_list_our_bag": "dragdrop_list",
+    "dragdrop_list_other_bag": "dragdrop_list",
+    "dragdrop_list_our_trade": "dragdrop_list",
+    "dragdrop_list_other_trade": "dragdrop_list",
+    "static_our_trade": "static",
+    "static_other_trade": "static"
+  },
+  "mandatory_native_paths": [
+    [
+      "main",
+      0
+    ],
+    [
+      "top_background",
+      0
+    ],
+    [
+      "bottom_background",
+      0
+    ],
+    [
+      "static_icon",
+      0
+    ],
+    [
+      "static_icon",
+      1
+    ],
+    [
+      "static",
+      0
+    ],
+    [
+      "static",
+      1
+    ],
+    [
+      "price_mt_static",
+      0
+    ],
+    [
+      "dragdrop_list",
+      0
+    ],
+    [
+      "dragdrop_list",
+      1
+    ],
+    [
+      "dragdrop_list",
+      2
+    ],
+    [
+      "dragdrop_list",
+      3
+    ],
+    [
+      "our_bag_static",
+      0
+    ],
+    [
+      "others_bag_static",
+      0
+    ],
+    [
+      "our_money_static",
+      0
+    ],
+    [
+      "other_money_static",
+      0
+    ],
+    [
+      "desc_static",
+      0
+    ],
+    [
+      "button",
+      0
+    ],
+    [
+      "button",
+      1
+    ]
+  ],
+  "original_atlas_ids": [
+    "talk_button",
+    "talk_button_d",
+    "talk_button_e",
+    "talk_button_h",
+    "talk_button_t",
+    "ui_item_bag",
+    "ui_item_list"
+  ]
+}

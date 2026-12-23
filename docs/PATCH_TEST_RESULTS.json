@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-12-23T06:55:46Z",
+  "checks": [
+    "source+overlay hash: gamedata/scripts/op22_compat.script",
+    "source+overlay hash: gamedata/scripts/binders/bind_actor.script",
+    "source+overlay hash: gamedata/scripts/binders/bind_ggun.script",
+    "source+overlay hash: gamedata/configs/mod_system_ixray.ltx",
+    "Lua 5.1 syntax: gamedata/scripts/op22_compat.script",
+    "Lua 5.1 syntax: gamedata/scripts/binders/bind_actor.script",
+    "Lua 5.1 syntax: gamedata/scripts/binders/bind_ggun.script",
+    "mock INI save_as empty string keeps existing filename contract",
+    "mock IX and native OP keyboard bindings, bound action, cleanup, missing callbacks",
+    "mock r_matrix out-object integration (48-byte expectation from IX source)",
+    "17 missing-base override blocks disabled; all unrelated override headers unchanged"
+  ],
+  "passed": 11,
+  "runtime": "Lua 5.1 language DLL only, no game executable",
+  "scope": "mock/unit tests and byte-level checks; no game runtime or PDB build verified"
+}

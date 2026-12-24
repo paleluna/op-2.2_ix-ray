@@ -1,0 +1,199 @@
+{
+  "status": "OFFLINE_NORMAL_STARTUP_DEFAULT_CONTROL_SELECTION_AND_CONFLICT_MODEL_PASS",
+  "platform": "soc",
+  "platform_config_sha256": "19b9f171eb28e90272b56e8ab10b0ff83f9794402c321ce0768d3a054903abe7",
+  "prior_stock": {
+    "base_sha256": "1e52be75252ad8cff94171899bbbaf2977bd7d3f810456e60cb2c5127604d197",
+    "overlay_sha256": "6083817b6dafefea6b13bd346e925ccab4fc0c81edb286ff5b1d1a8a6d62d7a1",
+    "actions": 153,
+    "configured_nonempty_bind_values": 152
+  },
+  "candidate_stock": {
+    "overlay_sha256": "23f9abd142d5f3fd665ff8b09de635f01dd439d7bcc5779de1a4dafd6f4bd14f",
+    "actions": 158,
+    "configured_nonempty_bind_values": 156,
+    "all_previous_153_action_binding_values_unchanged": true,
+    "modern_four_slots_still_exact": {
+      "slot_0": "medkit",
+      "slot_1": "bandage",
+      "slot_2": "antirad",
+      "slot_3": "conserva"
+    },
+    "all_other_prior_conflict_resolution_outputs_same": true,
+    "op22_five_actions": {
+      "use_quick_slot0": [
+        "kINSERT",
+        null,
+        null,
+        null
+      ],
+      "use_quick_slot1": [
+        "kHOME",
+        null,
+        null,
+        null
+      ],
+      "use_quick_slot2": [
+        "kDELETE",
+        null,
+        null,
+        null
+      ],
+      "use_quick_slot3": [
+        "kEND",
+        null,
+        null,
+        null
+      ],
+      "use_quick_slot4": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "physical_key_aliases": {
+      "kinsert": [
+        "kINSERT"
+      ],
+      "khome": [
+        "kHOME"
+      ],
+      "kdelete": [
+        "kDELETE"
+      ],
+      "kend": [
+        "kEND"
+      ]
+    },
+    "authored_existing_bind_conflicts": []
+  },
+  "startup_order": "EngineLoadStage4 -> execUserScript -> default_controls (unbindall, default_controls.ltx, platform default_controls_soc.ltx) -> cfg_load user.ltx overlay. On absent profile and absent relative fallback, cfg_load only logs missing file and leaves initialized defaults intact. Current live DEV both relative fallback paths absent. Actual existing isolated/native profile runtime of newly appended action table remains pending.",
+  "current_live_profile_relevant_rows_only": {
+    "user_ltx_sha256": "39f0a38038d4b142f1b2350e6c8e886e111faf958463ff61eb3f096c55a68e47",
+    "unbindall_or_reserved_key_or_new_action_rows": [],
+    "note": "No collisions in current observed profile; no need to change live user.ltx manually. A user profile customized differently can legitimately override defaults."
+  },
+  "source_evidence": {
+    "xrEngine/x_ray.cpp": {
+      "sha256": "6f0ea227f53bf2969f2d97106ac8b2e5a2f0e5bb1aafa9c7acf6f0854e309bbc",
+      "anchors": {
+        "Console->Execute(\"default_controls\");": [
+          206
+        ],
+        "Console->ExecuteScript(Console->ConfigFile);": [
+          207
+        ],
+        "shared_str UserName = \"user.ltx\";": [
+          451
+        ]
+      }
+    },
+    "xrEngine/xr_level_controller.cpp": {
+      "sha256": "1f6ffdbaa8e668a7a696765160969a3153c36593e816d7e6ea6e7ac27b280995",
+      "anchors": {
+        "class CCC_DefControls : public CCC_UnBindAll": [
+          1472
+        ],
+        "CCC_UnBindAll::Execute(args);": [
+          1479
+        ],
+        "default_controls_": [
+          1492
+        ],
+        "is_group_not_conflicted": [
+          733,
+          1229,
+          1323
+        ],
+        "g_key_bindings[idx]": [
+          527,
+          814,
+          1226,
+          1249,
+          1265,
+          1320,
+          1340,
+          1356,
+          1389,
+          1422,
+          1445,
+          1462,
+          1514
+        ],
+        "kLASTACTION": [
+          187,
+          1160
+        ]
+      }
+    },
+    "xrEngine/xr_level_controller.h": {
+      "sha256": "8f90580f82214e1a3a83851086387b02a61850029e92af500c899ad6b058dcce",
+      "anchors": {
+        "#define bindings_count kLASTACTION": [
+          243
+        ]
+      }
+    },
+    "xrEngine/xr_ioc_cmd.cpp": {
+      "sha256": "ef67e01e35239f0b79caa7857b03b6405a9f35b4d388bf1b42db271d1639091e",
+      "anchors": {
+        "void CCC_LoadCFG::Execute": [
+          305
+        ],
+        "FS.update_path(cfg_full_name, _app_data_root_, cfg_name);": [
+          317
+        ],
+        "xr_strcpy(cfg_full_name, cfg_name);": [
+          320
+        ],
+        "Cannot open script file": [
+          337
+        ]
+      }
+    },
+    "xrCore/EngineExternal.cpp": {
+      "sha256": "fa9eb70cbd7ba53f0d886d22a764d62ca79b5431484dbb0ae903f5b465e82b51",
+      "anchors": {
+        "GetCurrentPlatformName()": [
+          40,
+          92,
+          193
+        ],
+        "\"Platform\", \"cop\"": [
+          91,
+          195,
+          229
+        ]
+      }
+    },
+    "xrEngine/XR_IOConsole.cpp": {
+      "sha256": "e687f45368d1e5096f185a7b053b34dc919a1a6e3cb15c7730ccfd46ffea4272",
+      "anchors": {
+        "void CConsole::ExecuteScript": [
+          798
+        ],
+        "xr_string Buffer = \"cfg_load \";": [
+          800
+        ]
+      }
+    },
+    "xrUI/Widgets/UIOptionsManager.cpp": {
+      "sha256": "315fe4bb369109590109129ef830af01ea2a539e38504e1323bc56e777ea99e3",
+      "anchors": {
+        "op22_read_default_controls": [
+          120,
+          218,
+          237
+        ],
+        "EngineExternal().GetCurrentPlatformName()": [
+          129
+        ],
+        "Console->Execute(\"default_controls\");": [
+          244
+        ]
+      }
+    }
+  },
+  "limitations": "Old native report113 tested 153 rows/152 bindings; candidate 158/156 proved by source and independent data model only, not current runtime. Confirm with new empty isolated profile and native bind_list then clean startup. No live profile edits."
+}

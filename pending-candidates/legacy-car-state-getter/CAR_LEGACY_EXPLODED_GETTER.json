@@ -1,0 +1,25 @@
+{
+  "status": "OFFLINE_EXACT_SOURCE_REPLAY_ONLY_RUNTIME_UNTESTED",
+  "old_original_contract": "Lua CCar.IsExploded -> FUN_180372740 returns byte this+0x6e8. Original registered CarExplode FUN_180939960 checks/sets same byte. Current native CCar stores analogous b_exploded. Read-only getter uses this state rather than CExplosive completion flag.",
+  "separate_gap": "original P2 vis_script_objects/vis_script_valid/vis_script_color callback dispatch absent current IX, one active authored UI section. Do not equate state getter with whole visual feature.",
+  "scope": "two additions only, no mutation or new gameplay logic, distinct native method name avoids hiding inherited CExplosive::IsExploded",
+  "patch_sha256": "a50c0978d63e90b1f565cda36af49ccf528b1a1d65631aafdf31a980d3100f3e",
+  "files": [
+    {
+      "file": "src/xrGame/Car.h",
+      "before_sha256": "87f3398b9ca6b5d5e7cc103bea399ade96ae60b6d5d55d271768ea5c34d5ef71",
+      "after_sha256": "0093004cba817989f09abade17bc46f124aac29dff835d5068c918d5c5c8f03f",
+      "added_ascii": "bool IsLegacyExploded() const { return b_exploded; }",
+      "bytes_before": 19753,
+      "bytes_after": 19808
+    },
+    {
+      "file": "src/xrGame/CarScript.cpp",
+      "before_sha256": "35d9addee7b1272643a7454d2f3a58dc2a51b80c690a273078cf895d5e1bd8c5",
+      "after_sha256": "454df11be5b3f482e8353ae75485f651212137e0a2ea1c0660f1318345994172",
+      "added_ascii": ".def(\"IsExploded\",\t\t&CCar::IsLegacyExploded)",
+      "bytes_before": 1557,
+      "bytes_after": 1605
+    }
+  ]
+}

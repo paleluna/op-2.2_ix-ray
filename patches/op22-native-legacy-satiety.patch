@@ -1,0 +1,44 @@
+diff --git a/src/xrGame/ActorCondition.cpp b/src/xrGame/ActorCondition.cpp
+--- a/src/xrGame/ActorCondition.cpp
++++ b/src/xrGame/ActorCondition.cpp
+@@ -578,11 +578,40 @@
+ 		return;
+ 	}
+ 
++    // OP's original UpdateSatiety (FUN_18082a5f0) ran only for the
++    // active, living local SP actor and used a sign, not a satiety fraction.
++    const bool legacy_satiety = pSettings && g_pGamePersistent && IsGameTypeSingle() &&
++        pSettings->section_exist("op22_compatibility") &&
++        READ_IF_EXISTS(pSettings, r_bool, "op22_compatibility", "legacy_satiety", false);
++    if (legacy_satiety && (psActorFlags.test(AF_GOD_MODE) || !object().g_Alive() ||
++        (!object().Local() && m_object != Level().CurrentViewEntity())))
++        return;
++
+ 	if (Satiety.Current > 0)
+ 	{
+ 		Satiety.Current -= Satiety.Variability * m_fDeltaTime;
+ 		clamp(Satiety.Current, 0.0f, 1.0f);
+ 	}
++
++    if (legacy_satiety)
++    {
++        // Retain IX's explicit condition-disable behavior (the original did
++        // not have that separate flag), and the previous-tick bleeding flag.
++        if (psActorFlags.test(AF_DISABLE_CONDITION_TEST))
++            return;
++
++        const bool can_be_harmed = CanBeHarmed();
++        if (!m_bIsBleeding && can_be_harmed)
++            m_fDeltaHealth += Satiety.HealthBoost * (Satiety.Current > 0.0f ? 1.0f : -1.0f) * m_fDeltaTime;
++
++        // The original base power recovery is unconditional, even at zero
++        // satiety or with the health harm gate closed. Preserve modern IX's
++        // independent booster contribution under its existing gate/weight.
++        m_fDeltaPower += Satiety.PowerBoost * m_fDeltaTime;
++        if (can_be_harmed)
++            m_fDeltaPower += m_fBoostPowerRestore * Satiety.Current * m_fDeltaTime;
++        return;
++    }
+ 
+ 	float satiety_health_koef = (Satiety.Current - Satiety.Critical) / (Satiety.Current >= Satiety.Critical ? 1 - Satiety.Critical : Satiety.Critical);
+ 	if (CanBeHarmed() && !psActorFlags.test(AF_DISABLE_CONDITION_TEST))

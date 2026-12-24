@@ -1,0 +1,144 @@
+{
+  "result": "ACTUAL_WAVE15_CONTAINER_SAFETY_ABORT_ORIGINAL_NO_OUTFIT_PICKUP_EFFECT_CONFIRMED",
+  "run": {
+    "tag": "cont01",
+    "bin": "bin_ixray_wave14",
+    "pid": 16332,
+    "command": "-fsltx fsgame_grid_cont01.ltx -silent_error_mode -start server(op22_grid_cont01_seed/single/alife/load) client(localhost)",
+    "reason": "probe_inconclusive",
+    "elapsed_seconds": 45.2,
+    "exit_code": 0,
+    "engine_sha": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "game_sha": "5E774E941AB49687635189AA1C530EE571E90BF5D0E410C70CB8929D03590C25",
+    "log": "_appdata_ixray_grid_cont01/logs/ixray-2026.12.23-21.38.43-paleluna.log",
+    "proof": "_appdata_ixray_grid_cont01/op22_container_only_cont01.probe"
+  },
+  "proof": [
+    "SEED_POSTQUEST_CONFIRMED actual zvez/first_run/global_dialogs flags and absent story91 read-only",
+    "INTRO_NORMAL_READY actual flag=true tutorial=false HUD=true four_stable_ticks=true",
+    "CONTAINER_CONDITION label=healed_seed phase=intro time_ms=38457 frame=137 hp=0.40257287 radiation=0.00000000 bleeding=0.00000000 satiety=0.89232117 power=1.00000000 psy=1.00000000",
+    "HEALED_NATIVE_SEED_RESTORED actual_actor_health=0.40257287025452 no_health_setter",
+    "SPAWN_DISPOSABLE_EMPTY_CONTAINER id=2597 no_positive_art_spawned",
+    "CONTAINER_CONDITION label=tick250 phase=spawn_wait time_ms=38714 frame=150 hp=0.40268695 radiation=0.00000000 bleeding=0.00000000 satiety=0.89230835 power=1.00000000 psy=1.00000000",
+    "CONTAINER_CONDITION label=native_inventory_open phase=spawn_wait time_ms=38714 frame=150 hp=0.40268695 radiation=0.00000000 bleeding=0.00000000 satiety=0.89230835 power=1.00000000 psy=1.00000000",
+    "EMPTY_CONTAINER_ACTUAL_READY mass=4 rad=0 slots=3",
+    "NATIVE_INVENTORY_KEY_OPEN current_bound_dik=12",
+    "CONTAINER_CONDITION label=tick250 phase=inventory_wait time_ms=38969 frame=161 hp=0.40280107 radiation=0.00000000 bleeding=0.00000000 satiety=0.89229548 power=1.00000000 psy=1.00000000",
+    "ACTUAL_NATIVE_INVENTORY_RECEIVER tagged actual native receiver, no CoP-only getter",
+    "CONTAINER_CONDITION label=before_positive_spawn phase=inventory_wait time_ms=38969 frame=161 hp=0.40280107 radiation=0.00000000 bleeding=0.00000000 satiety=0.89229548 power=1.00000000 psy=1.00000000",
+    "ARTIFACT_JUST_IN_TIME_SPAWN id=2593 actual_actor_health=0.40280106663704",
+    "CONTAINER_CONDITION label=terminal_failure phase=container_spawn_wait time_ms=39234 frame=173 hp=0.05010776 radiation=0.00012700 bleeding=0.00000000 satiety=0.89228237 power=1.00000000 psy=1.00000000",
+    "INCONCLUSIVE CONTAINER_ONLY [string \"op22_container_only_probe\"]:185: actor below safety threshold during positive sample; terminate isolated test without save"
+  ],
+  "immutable_ix_seed_sha256": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "immutable_ix_seed_copy_sha256": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "immutable_original_seed_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "seed_proof": {
+    "proof_path": ".local/agent-staging/actor-events/wave14-heal15/checkpoint_proof.json",
+    "proof_sha256": "a8250de2676c42843e0efffcc83f3597b24720cdcf0ee902edbd647c6c7b5f8e",
+    "report93_sha256": "d11421a8386264033838afced507ff8e03570353692e774297460ea96df294df",
+    "raw_actor_health": 0.39644449949264526,
+    "actor_owned": {
+      "1": "device_torch",
+      "2": "device_pda",
+      "39450": "wpn_pm"
+    },
+    "raw_medkit_id_absent": 39451,
+    "original_source_sha": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0"
+  },
+  "live_config_sha_verified": "d206a11eff03415580d4dfc2a10ab0d1f24fbd67f9b1ff5bfd4a1ce113766b90",
+  "clone_config_sha_verified": "51ebfd250c1806bda847bbcaf7be467ea4ace4e997f19731ce41978e99457901",
+  "live_scripts_sha_verified": "e05a1815b5ee5359c9eeab5e8c37e737cbe82bd2454cc35ab695d916628fc196",
+  "clone_scripts_sha_verified": "9b2dd3807c202f2dce5da12b30d7c5bf709fc82a2f188c322c3a7c45e2f7e4c8",
+  "live_atlas_sha": {
+    "ui/textures_descr/op22_charger_atlas.xml": "893b80377c05d2da1edf317d9b5c5316d30f218910bc81f32becaad91158e0e2",
+    "ui/textures_descr/op22_charger_background.xml": "535a3de6ef76aa2bd22bf32a7678a598dcba33eaa886449ab5ee567c04916c11"
+  },
+  "actual_native_condition": "Wave14 actual legacy HUD independent condition-disable1->0 god0",
+  "actual_before_after": {
+    "empty_container_actual_id": 2597,
+    "empty_container_mass": 4,
+    "empty_container_radiation": 0,
+    "slots": 3,
+    "actual_artifact_spawn_id": 2593,
+    "section": "af_medusa",
+    "start_hp": 0.40257287,
+    "pre_spawn_hp": 0.40280106663704,
+    "pre_spawn_radiation": 0,
+    "post_spawn_hp": 0.05010776,
+    "post_spawn_radiation": 0.000127,
+    "bleeding_before_after": 0,
+    "psy_health_before_after": 1,
+    "elapsed_since_spawn_ms": 265,
+    "frame_difference": 12,
+    "native_hit_observed": false,
+    "observer_error": false
+  },
+  "original_cause": {
+    "classification": "Original authored OP no-outfit artefact pickup consequence, not evidence of native radiation damage incompatibility.",
+    "actual_call_route": "actor_binder:on_item_take invokes art_hit.is_hitted_item(obj) then art_hit.hit_by_art(obj). Actual af_medusa in hazard table. Seed actor only torch/PDA/PM, no equipped outfit. Original no-outfit branch add_effector then additive health=-health+0.05, mutants_around_spawn and return; exact archived original and DEV same code. Native actor health setter uses conditions.ChangeHealth additive; predicts .05 plus observed passive small increase. No native hit callback expected in this direct health branch.",
+    "native_radiation_rate_arithmetic": "actor_condition radiation_health_v=.004; at radiation .000127 for .265s, health loss upper bound ~1.35e-7, far below observed scripted .35269.",
+    "original_archive_records": [
+      {
+        "archive": "gamedata.db_bdata_0",
+        "record": "scripts/art_hit.script",
+        "offset": 53687865,
+        "bytes": 15061,
+        "crc32": "e947593e",
+        "sha256": "19827fe3f8ff5f065a75c8d542002949fd1ab0e1a4b53dc0eee970eca7d4bf7b",
+        "active_dev_sha256": "ab7a73e82899021d0686ad69c09fdad5b2a13c1c38ee2b2072eb8cee2d3a9707"
+      },
+      {
+        "archive": "gamedata.dbz_patch",
+        "record": "scripts/binders/bind_actor.script",
+        "offset": 46187728,
+        "bytes": 28986,
+        "crc32": "88a102f7",
+        "sha256": "0d2521a9cc19ac3f6e2c5ad5243502bd2e7047e229f50ef6aa6b16602b121953",
+        "active_dev_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49"
+      },
+      {
+        "archive": "gamedata.dbz_patch",
+        "record": "config/misc/artefacts.ltx",
+        "offset": 3896683,
+        "bytes": 102041,
+        "crc32": "1a68f756",
+        "sha256": "4132810809d752357c2f9ff1fcb025c8980fbff34ade77a3cae13d5346c937ff",
+        "active_dev_sha256": "cd58326e3c47299633374cd9cf737ea6d98a9950a2287e2188ce1de026e0046c"
+      },
+      {
+        "archive": "gamedata.db_bdata_0",
+        "record": "scripts/ui/container_viewer.script",
+        "offset": 58482684,
+        "bytes": 13151,
+        "crc32": "2405a797",
+        "sha256": "1c832e47a8934eecc57b698144a377900a7931c41bec6814ec61a29fec3ddecd",
+        "active_dev_sha256": "675fd0139ebcd486625a9ddc53a4a3a30207c38fb634002fbcdbd28c6d6f4a18"
+      }
+    ]
+  },
+  "scope": "Actual empty container and native inventory key/top confirmed. Positive medusa acquired, intended unprotected pickup effect triggered; health >.25 guard correctly stops before use event/viewer/transfer/positive exposure continuation. No direct fixture health setters, no screenshot, no new save, no container transfer claim. Clean controlled exit. No gameplay workaround applied.",
+  "next_sample": "af_gnilec: exact original/DEV positive inventory_radiation .0002/mass .67, absent from original and DEV art_hit hazard table, no explicit cheat_item/quest_item true, actual original container accepts positive-rad artefacts; validate actual benign sample and repeat physical container test without weakening safeguards.",
+  "artifacts": {
+    "_appdata_ixray_grid_cont01/op22_container_only_cont01.probe": {
+      "sha256": "f88ea247ca290f7bd38e25eadec231086bd51e3eaa5f15a73f8f2948f89672a9",
+      "bytes": 1895
+    },
+    "_appdata_ixray_grid_cont01/logs/ixray-2026.12.23-21.38.43-paleluna.log": {
+      "sha256": "db86b71843633ed95c148902cd22d65d510da30cae408f792bace83baa2b102e",
+      "bytes": 35724
+    },
+    "_appdata_ixray_grid_cont01/op22_grid_run.json": {
+      "sha256": "a2f4ca6beec47dc975d9ecb418fa9e2ced3b0084b254eaf3f229fd000d29ca8e",
+      "bytes": 719
+    },
+    "_appdata_ixray_grid_cont01/op22_grid_manifest.json": {
+      "sha256": "6705aa03abc220fc68870d266bd3d3f656ca6375034448a9fc67fe9ddef6cad9",
+      "bytes": 3087
+    },
+    "_appdata_ixray_grid_cont01/savedgames/op22_grid_cont01_seed.scop": {
+      "sha256": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+      "bytes": 2150016
+    }
+  }
+}

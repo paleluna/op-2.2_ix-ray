@@ -1,0 +1,40 @@
+{
+  "status": "ORIGINAL_HUD_INITIAL_DEFAULTS_PE_AND_DECOMP_EXACT_READ_ONLY",
+  "original_xr3da_sha256": "9f7f9424e6773d329d739e540876fdda6313b41c5bfe75495cb5daaad4bfde72",
+  "image_base": "0x140000000",
+  "export_symbols_sha256": "796c5aeb10a00fba5f5c7e8ddeb3be87399998526c2458495fdb2631812d91d1",
+  "export_values": {
+    "psHUD_Flags": {
+      "va": "0x140146950",
+      "section": ".data",
+      "file_offset": "0x144f50",
+      "raw_hex": "fdfe0100",
+      "u32_value": 130813
+    },
+    "gQuickSlotUseAnimTime": {
+      "va": "0x140146984",
+      "section": ".data",
+      "file_offset": "0x144f84",
+      "raw_hex": "d0070000",
+      "u32_value": 2000
+    }
+  },
+  "original_visible_mask": "0x8000",
+  "original_visible_initial": true,
+  "original_empty_visible_mask": "0x10000",
+  "original_empty_visible_initial": true,
+  "original_animation_initial_ms": 2000,
+  "original_animation_console_range_ms": [
+    0,
+    8000
+  ],
+  "decomp_module_sha256": "5925245a354098fe92a3f2d4ee57c9bfec131a22bf96c402b940a3169f0b39cb",
+  "decomp_anchors": {
+    "*(int *)gQuickSlotUseAnimTime_exref +": 904043,
+    "hud_qs_panel_visible": 1230248,
+    "hud_qsp_empty_slot_visible": 1230257,
+    "hud_qspanel_anim_time": 1230647,
+    "(int *)gQuickSlotUseAnimTime_exref,0,8000": 1230648
+  },
+  "scope": "PE .data initial values, exact original exported symbols, original console registrations and use-time offset. Active old user cfg can override; no original game launched, no pixel/screenshot HUD claim."
+}

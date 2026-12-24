@@ -1,0 +1,30 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "c67033d621696a212100607f40724d125b6856aad3164ed1b18ce7e6015ede7a",
+  "requires_native_patches": [
+    {
+      "name": "legacy-subst-alpha",
+      "manifest_sha256": "9e43c329471123d5220978dfb898c4faaed7de07e27ddea0836eb8400a81782d",
+      "patch_sha256": "7390e7648be1b192df3fa6b78957a11562926d42f9bb637e955f9218d90df346"
+    }
+  ],
+  "files": [
+    {
+      "file": "src/xrUI/Widgets/UIWindow.h",
+      "before_sha256": "712ab4052773ea4f8451010a72b849793f8ab0162764e13056fc076f50c5bb5a",
+      "after_sha256": "0edf84a78b41bdb9e0088dd40557ef9654cf344bf75bcfcf0b17a9250e5d17b4"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIWindow.cpp",
+      "before_sha256": "de38b9efcea5661a2489ee7508be9a8e48093d5fb069aae3a04772acb5dd33b6",
+      "after_sha256": "0a7fdba1de653d9f5e56dd31357b68bfd51bb0c5e4492553cad035fb6c2b915d"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIWindow_script.cpp",
+      "before_sha256": "8610e36c5244833138391095f6e95b7ebeff7c2a521ca9d14d786a82eedc1a23",
+      "after_sha256": "4aea759b1d641b16b4d155b0ec888854dea5cb0ae98f92133e8b81f3bc00c5da"
+    }
+  ],
+  "scope": "Original bool direct-sibling BringToTop only; lock existing child vector, rotate known existing pointer to end; no attach/detach, allocation, delete, capture, parent/group mutation. Source only, native UI untested.",
+  "status": "OFFLINE_EXACT_SEQUENTIAL_SOURCE_REPLAY_ORIGINAL_DIRECT_SIBLING_ORDER_MODEL_PASS_UNBUILT_NOT_RUNTIME_VERIFIED"
+}

@@ -1,0 +1,34 @@
+{
+  "status": "exact_deployed_source_chain_verified_not_built",
+  "baseline_native_count": 103,
+  "baseline_paths": 174,
+  "new_groups": 1,
+  "unique_modified_paths": 1,
+  "groups": [
+    {
+      "key": "legacy-quick-ui-cursor-lvalue",
+      "ident": "LEGACY_QUICK_UI_CURSOR_LVALUE",
+      "patch_sha": "83742d47913b8e9e2f5a3ede0d0ee70cad6a3bab913596e4d3eb4177b394d7dc",
+      "manifest_sha": "d2583ddd138976c9b063a9a1f451ab5924c1758f6cf4a21320a663216ec24497",
+      "steps": [
+        {
+          "file": "src/xrGame/ui/UIInventoryWnd.cpp",
+          "before_sha256": "965bd966ab4fca55867236edfa7617ef5b9af444609f73b73f3ac85b8739f725",
+          "after_sha256": "761302a5b6aa5bc06a10862a16be3fcd20c8efbb4647b7e453cd912dbff1c76f"
+        }
+      ]
+    }
+  ],
+  "git_head": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "chain_before_sha": "53ddc26e5366197baaf751e975c8af359138f15ce42293d49e1ef4a468748a87",
+  "chain_after_sha": "f7677786fb8ae229005f71e544b21346b633633912acbdc045e05968279b8823",
+  "source_before_after": {
+    "src/xrGame/ui/UIInventoryWnd.cpp": {
+      "before": "965bd966ab4fca55867236edfa7617ef5b9af444609f73b73f3ac85b8739f725",
+      "after": "761302a5b6aa5bc06a10862a16be3fcd20c8efbb4647b7e453cd912dbff1c76f"
+    }
+  },
+  "cumulative_native_groups": 104,
+  "cumulative_distinct_paths": 174,
+  "source_backup": ".local/wave16-compile-fix-preimage-backup"
+}

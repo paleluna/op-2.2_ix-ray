@@ -1,0 +1,435 @@
+--- a/src/xrGame/Inventory.cpp
++++ b/src/xrGame/Inventory.cpp
+@@ -15,35 +15,141 @@
+ 
+ using namespace InventoryUtilities;
+ 
++// Original configured callbacks are synchronous and may run other Lua code.
++// Keep an allocation-free per-thread stack of actual callback items. Reject
++// re-entry for the SAME item before a native placement modifies its lists;
++// independent items and MP inventory behavior remain unaffected. The scope is
++// restored on normal return/exception, and no item is retained after dispatch.
++struct Op22PlacementCallbackFrame
++{
++    static thread_local const Op22PlacementCallbackFrame* current;
++    const CInventoryItem* item;
++    const Op22PlacementCallbackFrame* previous;
++
++    explicit Op22PlacementCallbackFrame(const CInventoryItem* value)
++        : item(value), previous(current) { current = this; }
++    ~Op22PlacementCallbackFrame() { current = previous; }
++    Op22PlacementCallbackFrame(const Op22PlacementCallbackFrame&) = delete;
++    Op22PlacementCallbackFrame& operator=(const Op22PlacementCallbackFrame&) = delete;
++
++    static bool Contains(const CInventoryItem* value)
++    {
++        for (auto* frame = current; frame; frame = frame->previous)
++            if (frame->item == value)
++                return true;
++        return false;
++    }
++};
++thread_local const Op22PlacementCallbackFrame* Op22PlacementCallbackFrame::current = nullptr;
++
++static bool RejectOp22PlacementReentry(PIItem item)
++{
++    if (!Op22PlacementCallbackFrame::Contains(item))
++        return false;
++    Msg("! WARNING: OP22 inventory place callback rejected same-item re-entry");
++    return true;
++}
++
++enum class Op22PlacementContinuity { Unchanged, ItemChanged, OwnerChanged };
++
++// Track only a genuine registered local actor/item pair; a raw pointer is not
++// enough after arbitrary synchronous Lua work. A queued destroy flag alone is
++// NOT ownership loss: complete the native placement so later normal reject/
++// destroy processing sees consistent real vectors and slot state.
++struct Op22PlacementIdentity
++{
++    const CInventory* inventory = nullptr;
++    const CObject* owner = nullptr;
++    const CObject* item = nullptr;
++    const CInventoryItem* inventory_item = nullptr;
++    decltype(g_pGameLevel) level = nullptr;
++    u16 owner_id = 0;
++    u16 item_id = 0;
++
++    Op22PlacementIdentity(const CInventory* inv, CInventoryOwner* inv_owner, PIItem inv_item)
++    {
++        if (!IsGameTypeSingle() || !inv || !inv_owner || !inv_item || !g_pGameLevel)
++            return;
++        auto* actor = inv_owner->cast_actor();
++        auto* game_item = inv_item->cast_game_object();
++        if (!actor || !actor->Local() || !game_item || !game_item->Local() ||
++            &actor->inventory() != inv || inv_item->m_pInventory != inv || game_item->H_Parent() != actor ||
++            Level().Objects.net_Find(actor->ID()) != actor || Level().Objects.net_Find(game_item->ID()) != game_item)
++            return;
++        inventory = inv;
++        owner = actor;
++        item = game_item;
++        inventory_item = inv_item;
++        level = g_pGameLevel;
++        owner_id = actor->ID();
++        item_id = game_item->ID();
++    }
++
++    bool Tracked() const { return level != nullptr; }
++    Op22PlacementContinuity Check() const
++    {
++        if (!Tracked())
++            return Op22PlacementContinuity::Unchanged;
++        if (g_pGameLevel != level)
++            return Op22PlacementContinuity::OwnerChanged;
++        auto* live_owner = Level().Objects.net_Find(owner_id);
++        if (!live_owner || live_owner != owner)
++            return Op22PlacementContinuity::OwnerChanged;
++        auto* actor = live_owner->cast_actor();
++        if (!actor || &actor->inventory() != inventory)
++            return Op22PlacementContinuity::OwnerChanged;
++        auto* live_item = Level().Objects.net_Find(item_id);
++        if (!live_item || live_item != item)
++            return Op22PlacementContinuity::ItemChanged;
++        auto* game_item = live_item->cast_game_object();
++        auto* inv_item = game_item ? game_item->cast_inventory_item() : nullptr;
++        if (!inv_item || inv_item != inventory_item || inv_item->m_pInventory != inventory ||
++            game_item->H_Parent() != actor)
++            return Op22PlacementContinuity::ItemChanged;
++        return Op22PlacementContinuity::Unchanged;
++    }
++};
++
+ // Original FUN_18086b2c0 config-directed owner/item/place-change notification.
+-// This wave restores only the verified original belt branches (2 and 4).
+-// Slot callbacks would activate unported nano-suit movement setters; do not
+-// synthesize those events, infer placement from metadata, or emit on UI hover.
+-static void NotifyOp22BeltPlaceChange(CInventory* inventory, CInventoryOwner* owner,
++// Belt plus actual Slot/Ruck transfer events; no extra owner take/drop/eat hooks.
++static Op22PlacementContinuity NotifyOp22ItemPlaceChange(CInventory* inventory, CInventoryOwner* owner,
+     PIItem item, Op22ItemPlaceChange change)
+ {
+     if (!IsGameTypeSingle() || !inventory || !owner || !item || item->m_pInventory != inventory ||
+-        (change != Op22ItemPlaceChange::RemoveFromBelt && change != Op22ItemPlaceChange::PutToBelt))
+-        return;
++        Op22PlacementCallbackFrame::Contains(item))
++        return Op22PlacementContinuity::Unchanged;
+ 
+     auto* actor = owner->cast_actor();
+     auto* game_item = item->cast_game_object();
+     if (!actor || &actor->inventory() != inventory || !actor->Local() || actor->getDestroy() || actor->object_removed() ||
+         !game_item || !game_item->Local() || game_item->getDestroy() || game_item->object_removed() ||
+         game_item->H_Parent() != actor)
+-        return;
++        return Op22PlacementContinuity::Unchanged;
++    const Op22PlacementIdentity identity(inventory, owner, item);
++    if (!identity.Tracked())
++        return Op22PlacementContinuity::Unchanged;
+ 
+     if (!pSettings || !pSettings->section_exist("maingame_ui") ||
+         !pSettings->line_exist("maingame_ui", "on_item_place_change"))
+-        return;
++        return Op22PlacementContinuity::Unchanged;
+     const char* configured = pSettings->r_string("maingame_ui", "on_item_place_change");
++    Op22PlacementCallbackFrame frame(item);
+     luabind::functor<void> callback;
+     if (!ai().script_engine().functor(configured, callback))
+     {
+         Msg("! ERROR function [%s] not exist for on_item_place_change callback", configured);
+-        return;
++        return identity.Check();
+     }
++    // Resolving a configured functor may load a Lua module. Revalidate before
++    // creating the actor/item wrappers, not only after the actual Lua call.
++    const auto resolved_continuity = identity.Check();
++    if (resolved_continuity != Op22PlacementContinuity::Unchanged)
++        return resolved_continuity;
+     callback(actor->lua_game_object(), game_item->lua_game_object(), int(change));
++    const auto continuity = identity.Check();
++    if (continuity != Op22PlacementContinuity::Unchanged)
++        Msg("! WARNING: OP22 inventory place callback changed native owner/item identity");
++    return continuity;
+ }
+ 
+ // what to block
+@@ -303,6 +409,7 @@
+ 	VERIFY(bForce || CanTakeItem(pIItem));
+ 
+ 	pIItem->m_pInventory = this;
++    const Op22PlacementIdentity place_identity(this, m_pOwner, pIItem);
+ 	pIItem->SetDropManual(false);
+ 	pIItem->AllowTrade();
+ 
+@@ -323,6 +430,7 @@
+ 			{
+ 				pWeapon->strapped_mode(false);
+ 				Ruck(pWeapon);
++                if (place_identity.Check() != Op22PlacementContinuity::Unchanged) return;
+ 			}
+ 		}
+ 	}
+@@ -342,6 +450,7 @@
+ 		case eItemPlaceBelt:
+ 		{
+ 			result = Belt(pIItem, strict_placement);
++            if (place_identity.Check() != Op22PlacementContinuity::Unchanged) return;
+ 			if (!result)
+ 				pIItem->m_ItemCurrPlace.type = eItemPlaceUndefined;
+ #ifdef DEBUG
+@@ -354,6 +463,7 @@
+ 		case eItemPlaceRuck:
+ 		{
+ 			result = Ruck(pIItem, strict_placement);
++            if (place_identity.Check() != Op22PlacementContinuity::Unchanged) return;
+ 			if (!result)
+ 				pIItem->m_ItemCurrPlace.type = eItemPlaceUndefined;
+ #ifdef DEBUG
+@@ -366,6 +476,7 @@
+ 		case eItemPlaceSlot:
+ 		{
+ 			result = Slot(pIItem->m_ItemCurrPlace.slot_id, pIItem, bNotActivate, strict_placement);
++            if (place_identity.Check() != Op22PlacementContinuity::Unchanged) return;
+ 			if (!result)
+ 				pIItem->m_ItemCurrPlace.type = eItemPlaceUndefined;
+ #ifdef DEBUG
+@@ -387,6 +498,7 @@
+ 				CanPutInSlot(pIItem, PISTOL_SLOT_NEW))
+ 			{
+ 				placedPreferred = Slot(PISTOL_SLOT_NEW, pIItem, bNotActivate, strict_placement);
++                    if (place_identity.Check() != Op22PlacementContinuity::Unchanged) return;
+ 				if (placedPreferred)
+ 				{
+ 					result = true;
+@@ -400,20 +512,28 @@
+ 				u16 const equipSlot = InventoryResolveSidearmEquipSlot(pIItem);
+ 				if (CanPutInSlot(pIItem, equipSlot))
+ 				{
+-					result = Slot(equipSlot, pIItem, bNotActivate, strict_placement); VERIFY(result);
++					result = Slot(equipSlot, pIItem, bNotActivate, strict_placement);
++                    if (place_identity.Check() != Op22PlacementContinuity::Unchanged) return;
++                    VERIFY(result);
+ 				}
+ 				else if (CanPutInBelt(pIItem))
+ 				{
+-					result = Belt(pIItem, strict_placement); VERIFY(result);
++					result = Belt(pIItem, strict_placement);
++                    if (place_identity.Check() != Op22PlacementContinuity::Unchanged) return;
++                    VERIFY(result);
+ 				}
+ 				else
+ 				{
+-					result = Ruck(pIItem, strict_placement); VERIFY(result);
++					result = Ruck(pIItem, strict_placement);
++                    if (place_identity.Check() != Op22PlacementContinuity::Unchanged) return;
++                    VERIFY(result);
+ 				}
+ 			}
+ 			else if (!result)
+ 			{
+-				result = Ruck(pIItem, strict_placement); VERIFY(result);
++				result = Ruck(pIItem, strict_placement);
++                if (place_identity.Check() != Op22PlacementContinuity::Unchanged) return;
++                VERIFY(result);
+ 			}
+ 		}
+ 	}
+@@ -422,6 +542,7 @@
+ 	if (!SavedInRuck)
+ 	{
+ 		TryRestorePersistentSlotItem(pIItem);
++        if (place_identity.Check() != Op22PlacementContinuity::Unchanged) return;
+ 	}
+ 
+ 	m_pOwner->OnItemTake(pIItem);
+@@ -570,6 +691,8 @@
+ bool CInventory::Slot(u16 slot_id, PIItem pIItem, bool bNotActivate, bool strict_placement)
+ {
+ 	VERIFY(pIItem);
++    if (RejectOp22PlacementReentry(pIItem))
++        return false;
+ 	if (m_pOwner && m_pOwner->cast_actor() && !InventoryOp22SlotAcceptsItem(pIItem, slot_id))
+ 		return false;
+ 
+@@ -636,12 +759,40 @@
+ 		if (it_ruck != m_ruck.end())
+ 		{
+ 			m_ruck.erase(it_ruck);
+-		}
+-
+-		if (it_belt != m_belt.end())
+-		{
+-			m_belt.erase(it_belt);
+-            NotifyOp22BeltPlaceChange(this, m_pOwner, pIItem, Op22ItemPlaceChange::RemoveFromBelt);
++            const auto continuity = NotifyOp22ItemPlaceChange(this, m_pOwner, pIItem,
++                Op22ItemPlaceChange::RemoveFromRuck);
++            if (continuity != Op22PlacementContinuity::Unchanged)
++            {
++                // The old source has really been erased. Only undo our own
++                // provisional destination pointer if the old owner still exists.
++                if (continuity == Op22PlacementContinuity::ItemChanged && ItemFromSlot(slot_id) == pIItem)
++                {
++                    m_slots[slot_id].m_pIItem = nullptr;
++                    InvalidateState();
++                }
++                return false;
++            }
++		}
++
++        // The original observed separate source vectors; a Lua callback may
++        // have moved another item. Never use a pre-callback vector iterator.
++        const auto current_belt = std::find(m_belt.begin(), m_belt.end(), pIItem);
++		if (current_belt != m_belt.end())
++		{
++			m_belt.erase(current_belt);
++            const auto continuity = NotifyOp22ItemPlaceChange(this, m_pOwner, pIItem,
++                Op22ItemPlaceChange::RemoveFromBelt);
++            if (continuity != Op22PlacementContinuity::Unchanged)
++            {
++                // The old source has really been erased. Only undo our own
++                // provisional destination pointer if the old owner still exists.
++                if (continuity == Op22PlacementContinuity::ItemChanged && ItemFromSlot(slot_id) == pIItem)
++                {
++                    m_slots[slot_id].m_pIItem = nullptr;
++                    InvalidateState();
++                }
++                return false;
++            }
+ 		}
+ 	}
+ 
+@@ -673,12 +824,17 @@
+ 	pIItem->object().processing_activate();
+ 
+ 	ReconcileItemPlacement(pIItem);
++    if (pIItem->CurrPlace() == eItemPlaceSlot && pIItem->CurrSlot() == slot_id &&
++        ItemFromSlot(slot_id) == pIItem)
++        NotifyOp22ItemPlaceChange(this, m_pOwner, pIItem, Op22ItemPlaceChange::PutToSlot);
+ 
+ 	return true;
+ }
+ 
+ bool CInventory::Belt(PIItem pIItem, bool strict_placement)
+ {
++    if (RejectOp22PlacementReentry(pIItem))
++        return false;
+ 	if (!strict_placement && !CanPutInBelt(pIItem))
+ 	{
+ 		return false;
+@@ -693,7 +849,13 @@
+ 			Activate(NO_ACTIVE_SLOT);
+ 		}
+ 
++        const u16 previous_slot = pIItem->CurrSlot();
++        const bool real_source_slot = previous_slot >= FirstSlot() && previous_slot <= LastSlot() &&
++            ItemFromSlot(previous_slot) == pIItem;
+ 		m_slots[pIItem->CurrSlot()].m_pIItem = nullptr;
++        if (real_source_slot && NotifyOp22ItemPlaceChange(this, m_pOwner, pIItem,
++            Op22ItemPlaceChange::RemoveFromSlot) != Op22PlacementContinuity::Unchanged)
++            return false;
+ 	}
+ 
+     const bool already_in_belt = std::find(m_belt.begin(), m_belt.end(), pIItem) != m_belt.end();
+@@ -705,6 +867,20 @@
+ 		if (m_ruck.end() != it)
+ 		{
+ 			m_ruck.erase(it);
++            const auto continuity = NotifyOp22ItemPlaceChange(this, m_pOwner, pIItem,
++                Op22ItemPlaceChange::RemoveFromRuck);
++            if (continuity != Op22PlacementContinuity::Unchanged)
++            {
++                // Belt insertion preceded ruck erasure in the original order.
++                // Only clear our provisional raw pointer if the old owner is
++                // still valid; no item dereference and no fake source restore.
++                if (continuity == Op22PlacementContinuity::ItemChanged)
++                {
++                    m_belt.erase(std::remove(m_belt.begin(), m_belt.end(), pIItem), m_belt.end());
++                    InvalidateState();
++                }
++                return false;
++            }
+ 		}
+ 	}
+ 
+@@ -727,13 +903,15 @@
+     // Real new membership after native type, move hook and processing update.
+     if (!already_in_belt && pIItem->CurrPlace() == eItemPlaceBelt &&
+         std::find(m_belt.begin(), m_belt.end(), pIItem) != m_belt.end())
+-        NotifyOp22BeltPlaceChange(this, m_pOwner, pIItem, Op22ItemPlaceChange::PutToBelt);
++        NotifyOp22ItemPlaceChange(this, m_pOwner, pIItem, Op22ItemPlaceChange::PutToBelt);
+ 
+ 	return true;
+ }
+ 
+ bool CInventory::Ruck(PIItem pIItem, bool strict_placement)
+ {
++    if (RejectOp22PlacementReentry(pIItem))
++        return false;
+ 	if (!strict_placement && !CanPutInRuck(pIItem))
+ 	{
+ 		return false;
+@@ -758,7 +936,13 @@
+ 			Activate(NO_ACTIVE_SLOT);
+ 		}
+ 
++        const u16 previous_slot = pIItem->CurrSlot();
++        const bool real_source_slot = previous_slot >= FirstSlot() && previous_slot <= LastSlot() &&
++            ItemFromSlot(previous_slot) == pIItem;
+ 		m_slots[pIItem->CurrSlot()].m_pIItem = nullptr;
++        if (real_source_slot && NotifyOp22ItemPlaceChange(this, m_pOwner, pIItem,
++            Op22ItemPlaceChange::RemoveFromSlot) != Op22PlacementContinuity::Unchanged)
++            return false;
+ 	}
+ 	else
+ 	{
+@@ -767,7 +951,9 @@
+ 		if (m_belt.end() != it)
+ 		{
+ 			m_belt.erase(it);
+-            NotifyOp22BeltPlaceChange(this, m_pOwner, pIItem, Op22ItemPlaceChange::RemoveFromBelt);
++            if (NotifyOp22ItemPlaceChange(this, m_pOwner, pIItem,
++                Op22ItemPlaceChange::RemoveFromBelt) != Op22PlacementContinuity::Unchanged)
++                return false;
+ 		}
+ 
+ 		if (!IsGameTypeSingle())
+@@ -784,6 +970,7 @@
+ 		}
+ 	}
+ 
++    const bool already_in_ruck = std::find(m_ruck.begin(), m_ruck.end(), pIItem) != m_ruck.end();
+ 	m_ruck.insert(m_ruck.end(), pIItem);
+ 
+ 	CalcTotalWeight();
+@@ -800,6 +987,9 @@
+ 	}
+ 
+ 	ReconcileItemPlacement(pIItem);
++    if (!already_in_ruck && pIItem->CurrPlace() == eItemPlaceRuck &&
++        std::find(m_ruck.begin(), m_ruck.end(), pIItem) != m_ruck.end())
++        NotifyOp22ItemPlaceChange(this, m_pOwner, pIItem, Op22ItemPlaceChange::PutToRuck);
+ 
+ 	return true;
+ }
+--- a/src/xrGame/script_game_object_script.cpp
++++ b/src/xrGame/script_game_object_script.cpp
+@@ -115,6 +115,12 @@
+     auto* device = self ? dynamic_cast<CNVG*>(&self->object()) : nullptr;
+     // Outfit contains a component, but is not itself a portable PNV.
+     return device && device->IsLegacyNvp();
++}
++
++// Original FUN_18077c0a0 is a boolean RTTI cast to actual CCustomOutfit.
++static bool op22_is_outfit(const CScriptGameObject* self)
++{
++    return self && dynamic_cast<CCustomOutfit*>(&self->object()) != nullptr;
+ }
+ 
+ static luabind::object op22_get_current_pnv(const CScriptGameObject* self)
+@@ -266,7 +272,7 @@
+ 		
+ 		script_register_game_object_ee(script_register_game_object2(
+ 			script_register_game_object1(
+-				script_register_game_object_trader(std::move(instance).def("set_actor_movement_restriction", &SetActorMovementRestriction).def("get_gbox", &op22_get_gbox).def("get_exo_outfit", &op22_get_exo_outfit).def("get_current_pnv", &op22_get_current_pnv).def("is_pnv", &op22_is_pnv))
++				script_register_game_object_trader(std::move(instance).def("set_actor_movement_restriction", &SetActorMovementRestriction).def("get_gbox", &op22_get_gbox).def("get_exo_outfit", &op22_get_exo_outfit).def("get_current_pnv", &op22_get_current_pnv).def("is_pnv", &op22_is_pnv).def("is_outfit", &op22_is_outfit))
+ 			)
+ 		)),
+ 

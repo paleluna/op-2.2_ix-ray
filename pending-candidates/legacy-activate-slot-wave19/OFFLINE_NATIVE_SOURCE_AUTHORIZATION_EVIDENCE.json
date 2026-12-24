@@ -1,0 +1,259 @@
+{
+  "status": "OFFLINE_EXACT_SOURCE_REPLAY_ABSTRACT_INVARIANTS_PASS_UNBUILT_NOT_RUNTIME_VERIFIED",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "cd835fc1ad9fdc703132126f5fc5ad26a2be9be530260c0e36dc8b5dd77e6421",
+  "original_callback_and_activation_hold_evidence_sha256": "a7ce7972ead45c6adbddbdab516c2bbb7c2b88aa12b0dd32aeb4d2039dc21eda",
+  "verified_current_wave18_predecessor": {
+    "name": "legacy-local-slot-callback-ordinary",
+    "manifest_sha256": "98d5440c5e821af3143943cb045bd30fb5489a040d9a0caf0064ffc831f7bf51",
+    "patch_sha256": "040bcc6a4d3f9f5e1ee5f6fdbbcbd7f8881b7261b989b70fcddcf0d806477f97"
+  },
+  "source_files": [
+    {
+      "file": "src/xrGame/Inventory.cpp",
+      "before_sha256": "7a0885ff8d0ae08d177a66c780ede1c974996516aadf2c7d5a01131ad980b631",
+      "after_sha256": "3b815cdae7a933fd48a1f6df8eb52fbc0587dd7def4e59c3c48237ca9397e1f1"
+    },
+    {
+      "file": "src/xrGame/Inventory.h",
+      "before_sha256": "77c5efa46c88ca8c20b0589615f8e228339b910fd937e583e11085a3f9435a6d",
+      "after_sha256": "5230ea96d04b34bf36a2c53b06f2d286461373e308634b6022f48e1f975a6a1d"
+    },
+    {
+      "file": "src/xrGame/InventoryOwner.cpp",
+      "before_sha256": "91c7cd1112bc3e1cee226bb0651eb459149272bcf9670f07eee502196d8e6b1a",
+      "after_sha256": "310beee87c7914b24b3172710a77d19891a55e53c7d92cd5f0b556fceed44dac"
+    },
+    {
+      "file": "src/xrGame/script_game_object.h",
+      "before_sha256": "dd06cc1e1755166025a96f04bacc18dbabf308c3bd9bdcdb1a23c26004ada40b",
+      "after_sha256": "ed7f963c1a21d8204c0b4adec3533926fe755e8d414f254e968b493d3d39eb64"
+    },
+    {
+      "file": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "before_sha256": "13bd54c692a8bc1b7ab3a085be9aef97ced27246e61455171ed72f0d3a98f746",
+      "after_sha256": "5e64e93d8180d37f840ab85761b114def58c3428986a486d59c14cf850310f30"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script2.cpp",
+      "before_sha256": "11b24e72d1a59cdbc6f6748d6ee3cf674b4cbb2be581b0e5229bdd1ae338d381",
+      "after_sha256": "e7d02a2f5f5d856d90200d8672661a07e29c2a4ecdbb3fa72b43c56f5ef0f86f"
+    }
+  ],
+  "unchanged_one_argument_wrapper_sha256": "69c760f77ee2665017965e1a2e5aecf80293d0431d38f818b07c8bceabe0d4f4",
+  "unchanged_inventory_owner_save_body_sha256": "3c47dee953321f0b2c8d496fbe9444308c2ca22fdf7a5db8e7ab00d607df81ad",
+  "load_body_only_added_runtime_cancel": true,
+  "raw_inventory_serialization_references": [],
+  "local_ordinary_slot_notify_references_unchanged": 4,
+  "source_wide_physical_slot_writes": [
+    [
+      "src/xrGame/Inventory.cpp",
+      261
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      289
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      331
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      621
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      706
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      757
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      805
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      878
+    ]
+  ],
+  "source_wide_next_slot_writes": [
+    [
+      "src/xrGame/Inventory.cpp",
+      993
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      1015
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      1031
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      1049
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      1064
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      1343
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      2196
+    ],
+    [
+      "src/xrGame/Inventory.h",
+      125
+    ],
+    [
+      "src/xrGame/Inventory.h",
+      173
+    ]
+  ],
+  "public_setactive_call_sites": [
+    [
+      "src/xrGame/actor_mp_client.cpp",
+      180
+    ],
+    [
+      "src/xrGame/Actor_Network.cpp",
+      354
+    ],
+    [
+      "src/xrGame/Grenade.cpp",
+      430
+    ],
+    [
+      "src/xrGame/HudAnimatorManager.cpp",
+      368
+    ],
+    [
+      "src/xrGame/HudItemAnimator.cpp",
+      73
+    ],
+    [
+      "src/xrGame/HudItemAnimator.cpp",
+      446
+    ],
+    [
+      "src/xrGame/HudPdaAnimator.cpp",
+      190
+    ],
+    [
+      "src/xrGame/InventoryOwner.cpp",
+      174
+    ],
+    [
+      "src/xrGame/InventoryOwner.cpp",
+      200
+    ],
+    [
+      "src/xrGame/ai/monsters/telekinetic_object.cpp",
+      269
+    ],
+    [
+      "src/xrGame/ai/stalker/ai_stalker_state_net.cpp",
+      257
+    ],
+    [
+      "src/xrGame/ai/monsters/basemonster/base_monster_feel.cpp",
+      166
+    ],
+    [
+      "src/xrGame/ai/monsters/burer/burer.cpp",
+      437
+    ],
+    [
+      "src/xrGame/ai/monsters/pseudogigant/pseudo_gigant.cpp",
+      368
+    ],
+    [
+      "src/xrGame/ai/monsters/snork/snork.cpp",
+      304
+    ]
+  ],
+  "owner_assignments": [
+    [
+      "src/xrGame/Car.cpp",
+      196
+    ],
+    [
+      "src/xrGame/InventoryOwner.cpp",
+      79
+    ]
+  ],
+  "item_inventory_assignment_sites": [
+    [
+      "src/xrGame/Grenade.cpp",
+      408
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      404
+    ],
+    [
+      "src/xrGame/Inventory.cpp",
+      638
+    ],
+    [
+      "src/xrGame/inventory_item.cpp",
+      1059
+    ],
+    [
+      "src/xrGame/inventory_item.h",
+      210
+    ]
+  ],
+  "original_anchors": {
+    "registration": "1054958-1054961 FUN_18077d070, FUN_18077d160",
+    "one_argument": "1049140-1049171 call FUN_18086fe20(inv,slot,0,0)",
+    "two_argument": "1049177-1049208 call FUN_18086fe20(inv,slot,0,bool)",
+    "block_check": "FUN_18086fe20 lines1139548-1139555 only bool bypasses physical slot block counter; old updater FUN_18086af80 lines1137670-1137702 does not recheck block after request accepted"
+  },
+  "scope": "Fictional local SP actor inventory selection only. Legacy true carries a transient request identity through deferred ordinary activation; false/one arg and native bForce/ForceHide behavior unchanged absent legacy request. No real combat/input simulation.",
+  "identity_and_lifetime": [
+    "Exact physical slot, PIItem identity checked against current slot and Level Objects registry before borrowed-pointer dereference; item ID, spawn generation, parent, actual inventory placement and ownership; actor owner registry ID, pointer, spawn, local/alive/not removed",
+    "All eight physical pointer writes go private setter; all seven pending assignments go private setter. Inline SetActiveSlot clears token. Take/Drop invalidate exact old item, Clear/reload/reinit/load/net_Destroy revoke. Every newer request cancels old special pending even if declined or actor unavailable. Update and block change validate before bypass, consume token before ActivateItem and revalidate epoch/identity before committing.",
+    "Actor UpdateCL before GameThread scheduling, device.cpp:310-311 joins tasks; current ActivateItem implementations request native deferred state event and no active synchronous Lua state callback installed. Additional mutation epoch fails closed on same-address rewrite/reentrant newer request."
+  ],
+  "abstract_model_sha256": "0a4d206fe08d805deff914bbc3424778dc5862dc1c33ab06dc7caba657a6585d",
+  "abstract_model_results": {
+    "model": "finite abstract ownership/slot/authorization model, not native runtime or compile",
+    "reachable_states": 98712,
+    "transition_cases": 2039256,
+    "blocked_authorized_commit_cases": 558,
+    "reentrant_mutation_checks": 2790,
+    "no_authority_modern_parity_checks": 359904,
+    "properties": [
+      "exact accepted item+owner identity required for blocked commit",
+      "authorization consumed before activation and never inherited by replacement; mutation-epoch checks same-address overwrite",
+      "ordinary requests cancel the entire old special selection even if declined",
+      "owner/reset/slot writes cancel special request",
+      "old hide/HUD gates retained",
+      "modern no-authority selection/update model parity",
+      "non-SP/no local actor/no valid target never gains authority; absent/unavailable owner declined; invalid fallback indices declined"
+    ],
+    "limits": [
+      "abstract model does not prove all current animation lifecycle behavior",
+      "original replacement item could be activated by its raw slot; candidate deliberately refuses stale permission",
+      "original same-active item and other modern state machine differences unchanged",
+      "native compile and isolated runtime test required before deployment"
+    ]
+  },
+  "limits": [
+    "Source-only; no native compiler/runtime verification yet. Requires isolated exact new build and positive local-actor slot transition test.",
+    "Original accepted raw physical slot could allow later replacement; candidate intentionally cancels special pending rather than transfer authorization. Any newer selection even declined supersedes special request, and rare synchronous ambiguous replacement/reentry cancels old commit.",
+    "Scope current valid occupied target; empty-slot grenade generation and same-active-slot original duplicate/UI timing differ from IX baseline and not reconstructed here. Non-SP/nonactor valid slots use stock behavior, unavailable actor/invalid fallback declines.",
+    "No changes to save schema, no original binder on_state_change restoration."
+  ],
+  "independent_review": "Controls peer independently replayed final sealed patch cd835fc1... across all six current Wave18 preimages and exact postimages; final change from ea024988 predecessor is only true-overload entry cancellation. Confirmed one physical setter, four existing ordinary Notify references retained, byte-identical save body, no static API blocker. Model reviewed and tightened absent-owner abstraction. No compile/game.",
+  "abstract_model_no_owner_guard": "Independent review identified abstract owner=0 as impossible native grant; model tightened target validity and wrapper guard and rerun. No blocked authorization in absent owner state.",
+  "source_preimages_and_manifest_verified": "870088835addd98621ee8a96fe38122e9d00de7ada4d61d516d0eb3d65d53dba"
+}

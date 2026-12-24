@@ -1,0 +1,23 @@
+{
+  "patch_sha256": "7ec163438104920825126e7663975f4f0dab651da10dcec87bf6167056f89814",
+  "requires_native_patch_sha256": "040bcc6a4d3f9f5e1ee5f6fdbbcbd7f8881b7261b989b70fcddcf0d806477f97",
+  "requires_gamedata_patch": {
+    "name": "legacy-belt-place-change",
+    "manifest_sha256": "64668e0f11862fc056de6b4449bde60f9b41fba2348467b027eff53d36a4d7cd",
+    "patch_sha256": "856f7e9d964f6bd40490e14b137f426f629e65ad5e9ed834c85e179a5c6d4ef5"
+  },
+  "files": [
+    {
+      "file": "gamedata/scripts/callbacks/callback_ui.script",
+      "before_sha256": "2739bf7cc13d191eb5c84967f4e239ba9c5eac53316e884934c9acdb16552891",
+      "after_sha256": "cceaac65c6d03fedbbb49f820a9e616e96110c8062e0e868a67a10310000e359"
+    },
+    {
+      "file": "gamedata/scripts/arhara_dialog.script",
+      "before_sha256": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe",
+      "after_sha256": "2498fd32272dd927dde853e0943bbb38cf8ff3ce17fed2700d6aa5493fc6f35f"
+    }
+  ],
+  "scope": "Original active callback body exact, shared pure original quest predicate and captured original outfit function unchanged from held narrow candidate. Native and Lua reject exact Nano special section in both directions; no nano binder edit. Ordinary/portable guarded local effects only; original quest effect/ruck/special outfits remain excluded. Not full compatibility.",
+  "supersedes_patch_sha256": "08dd9b092d2db999a744453b537d025885086295a7f1664e59a8ee7ec0a9d5cb"
+}

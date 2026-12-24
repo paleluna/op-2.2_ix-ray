@@ -1,0 +1,155 @@
+{
+  "status": "ACTUAL_WAVE14_NORMAL_PDA_ADDON_LIFECYCLE_NATIVE_INPUT_VISUAL_PASS",
+  "scope": "Normal PDA lifecycle only, fresh disposable copy of genuine native IX healed firstquest; no synthetic info changes. Two actual native bound PDA key presses, two original focused native mouse button callbacks and deferred owning close. Actual HUD+world restored both times, no added save. Broken PDA, unrelated receiver teardown, other input modes and campaign progression are not claimed.",
+  "bin": "bin_ixray_wave14",
+  "schema": "v137",
+  "m_netpk_exact_sha": "ed00c47735ec6d62f46c8b513766305cfd4183c0f229bab5114585c53107aab8",
+  "modules": {
+    "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "xrGame.dll": "5e774e941ab49687635189aa1c530ee571e90bf5d0e410c70cb8929d03590c25",
+    "xrUI.dll": "9799b70e8b26ccabe9c974013577b373f840ff6cecd79ba7b453fc52ccdb86c7",
+    "xrEngineCore.dll": "d127428f40b59d15c84f75d34bd65c0a97a8222c9ef7104fec05ffbfa6c9898d",
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c"
+  },
+  "source_seed_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "source_seed_proof_sha": "a8250de2676c42843e0efffcc83f3597b24720cdcf0ee902edbd647c6c7b5f8e",
+  "live_source_guard": {
+    "gamedata/scripts/pda_addons.script": "7e7a8a1d4d44f86de342797e057c39576527615afcf1176faa5280c59740cb1d",
+    "gamedata/scripts/binders/bind_actor.script": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "gamedata/scripts/m_netpk.script": "ed00c47735ec6d62f46c8b513766305cfd4183c0f229bab5114585c53107aab8",
+    "gamedata/configs/ui/ui_pda_add.xml": "964bf0d5bda81096c72eb4a021db88798bf715d423d21d9ddba15e58ecf46793",
+    "gamedata/textures/ui/ui_bsod.dds": "b348e3f83fd059cbea4aee74394a7f0a3ef50d80fdc5b7b612640aeeb5cc11fa"
+  },
+  "native_source_guard": {
+    "xrGame/ui/UIPdaWnd.cpp": "1cc3b50dd1acdf56c24e60d815b09e9ec64b03179043cbb318a3bde12e111aed",
+    "xrGame/ui/UIPdaWnd.h": "971c21fc5e5cbc3f5e6361c0ab1387e1dd0678cc2b65bc381d6b1c6be6238bf9",
+    "xrUI/Widgets/UIDialogHolder.cpp": "ea05c7ec358f6c8f6a593fbb9bb7d38640f5c2c4ae0747165cd69df877d353c9",
+    "xrGame/ui/UIGameSP.cpp": "8b8fce861510c9fb8b44cd7890284dae312e67bac93770f538ac37c7abc5e4ff",
+    "xrGame/ui/UIGameCustom_script.cpp": "b3035d2ac9614d7f0c8739895a7b14d697a42684ffe627a232f9ae49bcb5264d",
+    "xrGame/ui/UIScriptWnd.cpp": "a1d16c511f8d01943f31f34ef51617fe9d57c293958c8a5f450f9ec47e4ccbb7",
+    "xrGame/key_binding_registrator_script.cpp": "4b13360fa30562fa7603bb2a25948041c11ad2e9c7f57ef02d06dd961eb5497e",
+    "xrGame/level_script.cpp": "4f3f309dbde76a458f73bebc89b73f5eb21b955d269b1a746341be656ef18d1f"
+  },
+  "actual_full_tree_hashes_unchanged": {
+    "scripts": "e05a1815b5ee5359c9eeab5e8c37e737cbe82bd2454cc35ab695d916628fc196",
+    "configs": "d206a11eff03415580d4dfc2a10ab0d1f24fbd67f9b1ff5bfd4a1ce113766b90",
+    "clone_scripts": "8a3c79d290d748b843984548b4080fb5adbcc933acad4aba0237761c9a4a6c48",
+    "clone_configs": "51ebfd250c1806bda847bbcaf7be467ea4ace4e997f19731ce41978e99457901"
+  },
+  "pause_on_load": "Live on unchanged; exact isolated pre/post based on active op22_params only",
+  "isolated_pause_config_hashes": [
+    "5eb4276bab0d05bd508cb7851f6cb917e66a0b0a260e1993e8afb730774dc7fe",
+    "7d11e48b3538696582ebf122a0d332b726818849d30da803fc36aafc5755b12e"
+  ],
+  "native_run": {
+    "pid": 20996,
+    "elapsed_seconds": 49.2,
+    "exit_code": 0,
+    "forced_close": false,
+    "reason": "probe_pass_request",
+    "two_native_sync_before_probe": true,
+    "native_load_save": "same immutable .scop clone, no new save"
+  },
+  "probe_terminal": "PDA_LIFECYCLE_ACTUAL_PASS mode=normal opens=2 hides=2 physical_closures=2 captures=5",
+  "actual_native_probe": [
+    "NATIVE_PDA_IDENTITY_MARK_SET",
+    "BASELINE_NATIVE_HUD_READY actual_fresh_postquest hidden_request_refused=true mode=normal",
+    "CAPTURE_REQUEST phase=HUD_BASELINE epoch=1798052219 frame=189 tag=pda14normal01",
+    "NATIVE_BOUND_PDA_OPEN dik=19",
+    "ACTUAL_PDA_OPEN index=1 broken=false owner_shown=true actual_top=__op22_pda_pda14normal01 button=button_off",
+    "CAPTURE_REQUEST phase=NORMAL_1 epoch=1798052220 frame=267 tag=pda14normal01",
+    "NATIVE_ORIGINAL_BUTTON_FOCUS index=1 rect=320.000,0.000,387.000,20.000 frame=267",
+    "NATIVE_MOUSE_CLICK index=1",
+    "ORIGINAL_BUTTON_CALLBACK_REQUEST_TRUE index=1",
+    "ACTUAL_PDA_HIDE_ENTRY index=1",
+    "ACTUAL_PDA_HIDE_RETURN index=1",
+    "ACTUAL_PDA_CLOSE_HUD_RESTORED index=1 no_addon=true",
+    "CAPTURE_REQUEST phase=HUD_AFTER_1 epoch=1798052221 frame=308 tag=pda14normal01",
+    "NATIVE_BOUND_PDA_OPEN dik=19",
+    "ACTUAL_PDA_OPEN index=2 broken=false owner_shown=true actual_top=__op22_pda_pda14normal01 button=button_off",
+    "CAPTURE_REQUEST phase=NORMAL_2 epoch=1798052222 frame=386 tag=pda14normal01",
+    "NATIVE_ORIGINAL_BUTTON_FOCUS index=2 rect=320.000,0.000,387.000,20.000 frame=386",
+    "NATIVE_MOUSE_CLICK index=2",
+    "ORIGINAL_BUTTON_CALLBACK_REQUEST_TRUE index=2",
+    "ACTUAL_PDA_HIDE_ENTRY index=2",
+    "ACTUAL_PDA_HIDE_RETURN index=2",
+    "ACTUAL_PDA_CLOSE_HUD_RESTORED index=2 no_addon=true",
+    "CAPTURE_REQUEST phase=HUD_AFTER_2 epoch=1798052223 frame=426 tag=pda14normal01",
+    "NATIVE_PDA_IDENTITY_RESTORED exact_original_name",
+    "PDA_LIFECYCLE_ACTUAL_PASS mode=normal opens=2 hides=2 physical_closures=2 captures=5"
+  ],
+  "captures": [
+    {
+      "phase": "HUD_BASELINE",
+      "sha256": "74d14cdbe00b7a943a628a523aa1b34c5a966b24be4953aac804a61e5441458a",
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "frame": 189,
+      "file": "HUD_BASELINE.png",
+      "visual_review": "Actual native Cordon view, minimap, actor silhouette/condition, health/ammo HUD visible before PDA."
+    },
+    {
+      "phase": "NORMAL_1",
+      "sha256": "dbb22e7b1a6251236732ad678430002ba0e05fe02aaee67162076cf90a2b6334",
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "frame": 267,
+      "file": "NORMAL_1.png",
+      "visual_review": "Actual opened Russian PDA Quests, 7 tabs, red power icon and Strelok task/map visible, no broken cover."
+    },
+    {
+      "phase": "HUD_AFTER_1",
+      "sha256": "4350cfa5531a4c42775e0d3bfe8daa303346df46af4f48383b15e56b555e411c",
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "frame": 308,
+      "file": "HUD_AFTER_1.png",
+      "visual_review": "Actual native world, minimap, health/ammo HUD restored, PDA no longer visible."
+    },
+    {
+      "phase": "NORMAL_2",
+      "sha256": "2165165e7a31cddad50321e289a271582100c457cc285dc66e0f722b01bd246a",
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "frame": 386,
+      "file": "NORMAL_2.png",
+      "visual_review": "Actual reopen same native PDA, visible original red icon, Russian task/map and seven tabs."
+    },
+    {
+      "phase": "HUD_AFTER_2",
+      "sha256": "64db96d28afb6c4fb1aece69bd90bdfd7b9d242713f27e3b95a510306ee4a5f1",
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "frame": 426,
+      "file": "HUD_AFTER_2.png",
+      "visual_review": "Actual native world and original HUD restored again; no stale PDA overlay."
+    }
+  ],
+  "evidence_root": ".local/agent-staging/actor-events/wave14-pda-lifecycle-pda14normal01",
+  "evidence_files": {
+    "evidence.json": "a0cf99f8bd1637e214a30ae7490ab897e2946eb0f720a2dbcc3243570b9b4da9",
+    "HUD_AFTER_1.png": "4350cfa5531a4c42775e0d3bfe8daa303346df46af4f48383b15e56b555e411c",
+    "HUD_AFTER_2.png": "64db96d28afb6c4fb1aece69bd90bdfd7b9d242713f27e3b95a510306ee4a5f1",
+    "HUD_BASELINE.png": "74d14cdbe00b7a943a628a523aa1b34c5a966b24be4953aac804a61e5441458a",
+    "live_profile_before.json": "bf1e10bc82070b04dd2f083972ece91bbee822c0ef02c29710c7cb721890bfd2",
+    "manifest.json": "1290dfb322071cc641e47534575514d04d17a262c2af3912d678697e340a41d5",
+    "NORMAL_1.png": "dbb22e7b1a6251236732ad678430002ba0e05fe02aaee67162076cf90a2b6334",
+    "NORMAL_2.png": "2165165e7a31cddad50321e289a271582100c457cc285dc66e0f722b01bd246a",
+    "op22_pda_lifecycle_pda14normal01.probe": "3afea1e8226ab522866f5c828ac422c7a83d0b660b26e71975b57c3554807ffe",
+    "run.json": "6a7091cd42c77a76cef2ee39df61b23517cbcf078bcf39cf6480df1aed47e952",
+    "runtime.log": "02418c6e6762582462cae63acdc5fdd637386bf8ff23a1577b28aac7bc3cf20f"
+  },
+  "live_profile_postcheck": "2 original live profile files exact SHA unchanged independently checked; isolated user.ltx saved by game only to disposable alias.",
+  "full_checker": "PASS exact native module/source/live+clone whole-tree guards, exact original native source and paired script, actual unique native open/close callbacks, five native screenshot byte/time/frame sequence, clean exit0 and no fatal/Lua/DLTX, no extra save. All five images visually inspected.",
+  "pending": "Broken overlay separate report; controls separate standalone actual callback transaction."
+}

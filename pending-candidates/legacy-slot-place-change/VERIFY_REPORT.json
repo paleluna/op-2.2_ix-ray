@@ -1,0 +1,148 @@
+{
+  "result": "EXACT_SEQUENTIAL_NATIVE_REPLAY_ACTUAL_LUA_DLL_19_ORIGINAL_BRANCH_MOCKS_IDENTITY_MODEL_PASS",
+  "patch_groups": {
+    "legacy-belt-place-change": {
+      "patch_sha": "6a46a69df879ce73652e9133d4174712f104e6e7b6dfe6e318cc8dc06a9ddfe7",
+      "manifest_sha": "c636bdcfeec229f086dae134e582f5fab357252959497a51b0207d81faba2b81",
+      "files": [
+        {
+          "file": "src/xrGame/Inventory.cpp",
+          "before_sha256": "bae90ad6486288c8d59b1d73092fae176fae7bb0454aeb69ead77afec4e3b98f",
+          "after_sha256": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958"
+        },
+        {
+          "file": "src/xrGame/InventoryOwner_script.cpp",
+          "before_sha256": "eb23218ef598b06b93bc14215826fb9558ebd853a5381f8069e2b0ace83e62b9",
+          "after_sha256": "46ce9f3bb844854707983a48658e874277681823a430a2058bb0fa53507c9b73"
+        },
+        {
+          "file": "src/xrServerEntities/inventory_space.h",
+          "before_sha256": "d320b35fbd24a55a35e56100a59850510d3afa1ad058d76289f5c21dbfae32b6",
+          "after_sha256": "d515254913ca5a5305b0a04eed98c24b9705035d6349d5b65dd212dc1c43773a"
+        }
+      ]
+    },
+    "legacy-belt-place-change-gamedata": {
+      "patch_sha": "856f7e9d964f6bd40490e14b137f426f629e65ad5e9ed834c85e179a5c6d4ef5",
+      "manifest_sha": "64668e0f11862fc056de6b4449bde60f9b41fba2348467b027eff53d36a4d7cd",
+      "files": [
+        {
+          "file": "gamedata/scripts/callbacks/callback_ui.script",
+          "before_sha256": "ac8a12e801966b5534a0c60b961410141295b55f6c7823c1a18870f92360aa8c",
+          "after_sha256": "2739bf7cc13d191eb5c84967f4e239ba9c5eac53316e884934c9acdb16552891"
+        }
+      ]
+    },
+    "legacy-nano-suit-movement": {
+      "patch_sha": "df5e987b7c26425eae9ffd39ce025b269ca72ed09096d67dc06c1d7899f8d832",
+      "manifest_sha": "312370ccc865cab468802462d4aaf16394d313caa05170de79ef53487214b1e7",
+      "files": [
+        {
+          "file": "src/xrGame/script_game_object.h",
+          "before_sha256": "0f7df13ac9ea84c045ae5b795602b4dfc73f32a6b57e6dad005e577e33d48ba9",
+          "after_sha256": "dd06cc1e1755166025a96f04bacc18dbabf308c3bd9bdcdb1a23c26004ada40b"
+        },
+        {
+          "file": "src/xrGame/script_game_object_inventory_owner.cpp",
+          "before_sha256": "3dc2531f8193348de8e7e704827af4652e16c2a9540aaac885242e83d3734445",
+          "after_sha256": "13bd54c692a8bc1b7ab3a085be9aef97ced27246e61455171ed72f0d3a98f746"
+        },
+        {
+          "file": "src/xrGame/script_game_object_script2.cpp",
+          "before_sha256": "9dfd495b1a38d654cae5221230f879307d5f2b01a2b08bb00f126baea3a1921d",
+          "after_sha256": "11b24e72d1a59cdbc6f6748d6ee3cf674b4cbb2be581b0e5229bdd1ae338d381"
+        }
+      ]
+    },
+    "legacy-slot-place-change": {
+      "patch_sha": "6696d265e36cc6e310e407685db3233ade1fd78e3283d8039c629fcfb19ef6d9",
+      "manifest_sha": "9b56c75680ef8f78222fc44e1d3fc22952fc81edfb699338982f0e1226a7d5db",
+      "files": [
+        {
+          "file": "src/xrGame/Inventory.cpp",
+          "before_sha256": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958",
+          "after_sha256": "871327c2856052b377182bbc28521c678a37f8eb9db380aae29cd36faa1a0624"
+        },
+        {
+          "file": "src/xrGame/script_game_object_script.cpp",
+          "before_sha256": "d20c9a676c902794ec53ccf63d79d2560b6c9b5492ee824c3e95c364b6476d7f",
+          "after_sha256": "8ee379d7ce1bd5a272e859df7abb7ac07edd50b3d27b916e90e46fbf6d5dfa1c"
+        }
+      ]
+    }
+  },
+  "native_lua_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "is_outfit_original": "FUN_18077c0a0 boolean native RTTI CGameObject to CCustomOutfit, decomp 1048477",
+  "native_reentry_source_checks": "Same actual CInventoryItem stack pointer guard at all three native placement entries, before modifications; native identities checked after functor lookup and actual callback; registry pointer before dereference; no queued destroy flag alone interpreted as ownership lost. Guarded source-abort clears only own target pointer when owner still valid; no source resurrection. Take exact checks after ten placement paths before fallback/deref/VERIFY. Original ownership drop/other downstream functions byte-identical.",
+  "original_event_order_model": {
+    "ruck->slot": [
+      0,
+      3
+    ],
+    "belt->slot": [
+      2,
+      3
+    ],
+    "slot->belt": [
+      1,
+      4
+    ],
+    "ruck->belt": [
+      0,
+      4
+    ],
+    "slot->ruck": [
+      1,
+      5
+    ],
+    "belt->ruck": [
+      2,
+      5
+    ],
+    "none->slot": [
+      3
+    ],
+    "none->ruck": [
+      5
+    ],
+    "none->belt": [
+      4
+    ]
+  },
+  "continuity_cleanup_model_cases": 2560,
+  "nested_reentry_exception_model_pass": true,
+  "lua_mock_assertions": [
+    "ordinary outfit actual PNV property enabled",
+    "PNV denied by original info",
+    "nano actual binder put branch",
+    "nano actual binder remove branch",
+    "original outfit quest gated start",
+    "original completion gate blocks quest start",
+    "original outfit removal info/task/community order",
+    "original missing prerequisite blocks removal failure",
+    "original invisibility storage cleared before mono check",
+    "original mono outfit removal check",
+    "ordinary ruck placement no critical notice",
+    "original game condition low-state notification",
+    "healthy game item no notice",
+    "original remove ruck event dormant",
+    "original equipment quest condition event",
+    "original equipment quest completion suppresses event",
+    "existing belt dispatch retained",
+    "non-owner and nil item rejected",
+    "prior exact readiness guard retained"
+  ],
+  "source_manifest_before_after": [
+    {
+      "file": "src/xrGame/Inventory.cpp",
+      "before_sha256": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958",
+      "after_sha256": "871327c2856052b377182bbc28521c678a37f8eb9db380aae29cd36faa1a0624"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "d20c9a676c902794ec53ccf63d79d2560b6c9b5492ee824c3e95c364b6476d7f",
+      "after_sha256": "8ee379d7ce1bd5a272e859df7abb7ac07edd50b3d27b916e90e46fbf6d5dfa1c"
+    }
+  ],
+  "limitations": "No native C++ build or actual in-game slot/ruck callback invocation. Original Lua body after exact prior readiness guard executed against mocked actor/item/quest recipients on genuine staged Lua DLL. Model separately tests continuity/cleanup, not native runtime. No arbitrary level teardown or third-party callback correctness claim; current actual original branches enqueue online client destruction/ownership events and do not synchronously destroy client objects. No smoke, live, game, build or Git."
+}

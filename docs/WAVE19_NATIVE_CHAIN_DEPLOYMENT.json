@@ -1,0 +1,79 @@
+{
+  "status": "exact_deployed_source_chain_verified_not_built",
+  "baseline_native_count": 109,
+  "baseline_paths": 176,
+  "new_groups": 1,
+  "unique_modified_paths": 6,
+  "groups": [
+    {
+      "key": "legacy-activate-slot",
+      "ident": "LEGACY_ACTIVATE_SLOT",
+      "patch_sha": "cd835fc1ad9fdc703132126f5fc5ad26a2be9be530260c0e36dc8b5dd77e6421",
+      "manifest_sha": "870088835addd98621ee8a96fe38122e9d00de7ada4d61d516d0eb3d65d53dba",
+      "steps": [
+        {
+          "file": "src/xrGame/Inventory.cpp",
+          "before_sha256": "7a0885ff8d0ae08d177a66c780ede1c974996516aadf2c7d5a01131ad980b631",
+          "after_sha256": "3b815cdae7a933fd48a1f6df8eb52fbc0587dd7def4e59c3c48237ca9397e1f1"
+        },
+        {
+          "file": "src/xrGame/Inventory.h",
+          "before_sha256": "77c5efa46c88ca8c20b0589615f8e228339b910fd937e583e11085a3f9435a6d",
+          "after_sha256": "5230ea96d04b34bf36a2c53b06f2d286461373e308634b6022f48e1f975a6a1d"
+        },
+        {
+          "file": "src/xrGame/InventoryOwner.cpp",
+          "before_sha256": "91c7cd1112bc3e1cee226bb0651eb459149272bcf9670f07eee502196d8e6b1a",
+          "after_sha256": "310beee87c7914b24b3172710a77d19891a55e53c7d92cd5f0b556fceed44dac"
+        },
+        {
+          "file": "src/xrGame/script_game_object.h",
+          "before_sha256": "dd06cc1e1755166025a96f04bacc18dbabf308c3bd9bdcdb1a23c26004ada40b",
+          "after_sha256": "ed7f963c1a21d8204c0b4adec3533926fe755e8d414f254e968b493d3d39eb64"
+        },
+        {
+          "file": "src/xrGame/script_game_object_inventory_owner.cpp",
+          "before_sha256": "13bd54c692a8bc1b7ab3a085be9aef97ced27246e61455171ed72f0d3a98f746",
+          "after_sha256": "5e64e93d8180d37f840ab85761b114def58c3428986a486d59c14cf850310f30"
+        },
+        {
+          "file": "src/xrGame/script_game_object_script2.cpp",
+          "before_sha256": "11b24e72d1a59cdbc6f6748d6ee3cf674b4cbb2be581b0e5229bdd1ae338d381",
+          "after_sha256": "e7d02a2f5f5d856d90200d8672661a07e29c2a4ecdbb3fa72b43c56f5ef0f86f"
+        }
+      ]
+    }
+  ],
+  "git_head": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "chain_before_sha": "cd62ec5c50a2e382e2f4f0a2d70f9e93937b333424b006f5e2a6ce8db218734f",
+  "chain_after_sha": "7cf53fee361bd69c129cc9f401c64733885c7c88ee4a03f3e410175833b4141d",
+  "source_before_after": {
+    "src/xrGame/Inventory.cpp": {
+      "before": "7a0885ff8d0ae08d177a66c780ede1c974996516aadf2c7d5a01131ad980b631",
+      "after": "3b815cdae7a933fd48a1f6df8eb52fbc0587dd7def4e59c3c48237ca9397e1f1"
+    },
+    "src/xrGame/Inventory.h": {
+      "before": "77c5efa46c88ca8c20b0589615f8e228339b910fd937e583e11085a3f9435a6d",
+      "after": "5230ea96d04b34bf36a2c53b06f2d286461373e308634b6022f48e1f975a6a1d"
+    },
+    "src/xrGame/InventoryOwner.cpp": {
+      "before": "91c7cd1112bc3e1cee226bb0651eb459149272bcf9670f07eee502196d8e6b1a",
+      "after": "310beee87c7914b24b3172710a77d19891a55e53c7d92cd5f0b556fceed44dac"
+    },
+    "src/xrGame/script_game_object.h": {
+      "before": "dd06cc1e1755166025a96f04bacc18dbabf308c3bd9bdcdb1a23c26004ada40b",
+      "after": "ed7f963c1a21d8204c0b4adec3533926fe755e8d414f254e968b493d3d39eb64"
+    },
+    "src/xrGame/script_game_object_inventory_owner.cpp": {
+      "before": "13bd54c692a8bc1b7ab3a085be9aef97ced27246e61455171ed72f0d3a98f746",
+      "after": "5e64e93d8180d37f840ab85761b114def58c3428986a486d59c14cf850310f30"
+    },
+    "src/xrGame/script_game_object_script2.cpp": {
+      "before": "11b24e72d1a59cdbc6f6748d6ee3cf674b4cbb2be581b0e5229bdd1ae338d381",
+      "after": "e7d02a2f5f5d856d90200d8672661a07e29c2a4ecdbb3fa72b43c56f5ef0f86f"
+    }
+  },
+  "cumulative_native_groups": 110,
+  "cumulative_distinct_paths": 177,
+  "source_backup": ".local/wave19-source-preimage-backup"
+}

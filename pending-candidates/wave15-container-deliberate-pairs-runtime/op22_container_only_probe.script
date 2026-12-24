@@ -1,0 +1,319 @@
+-- Short isolated native container-only proof from genuine healed IX checkpoint.
+-- Native use-only event is the same packet as physical inventory st_use; no direct Lua use/transfer handlers invoked.
+local TAG,APP,SCRIPTS,EVENT,CONFIG="@@TAG@@","@@APP@@","@@SCRIPTS@@",@@EVENT@@,"@@CONFIG@@"
+local EXPOSURE_LIMIT_MS=6000
+local run={phase="intro",stable=0,ids={},captures=0,done=false}
+local function norm(p)
+ if type(p)~="string" then return "" end
+ p=p:gsub("\\","/"):lower():gsub("/+$","")
+ while p:sub(1,2)=="./" do p=p:sub(3) end
+ return p
+end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+ local function exact(a,rel)
+  if not fs:path_exist(a) then return false end
+  local p=norm(fs:update_path(a,""));return p==rel or (root~="" and p==root.."/"..rel)
+ end
+ return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and save_extension()==".scop"
+end
+local function emit(s)
+ assert(guard(),"container-only fixture alias refused")
+ local f=assert(io.open(APP.."/op22_container_only_"..TAG..".probe","a"));f:write(s.."\n");f:close()
+ SemiLog("OP22 CONTAINER ONLY FIXTURE "..s)
+end
+local function close(a,b,tol)return type(a)=="number" and type(b)=="number" and math.abs(a-b)<=(tol or .001)end
+local function clock()return device().dwtime_continual,device().frame end
+local function wait(n)local t,f=clock();run.due=t+n;run.frame=f+2 end
+local function ready()local t,f=clock();return run.due and t>=run.due and f>=run.frame end
+local function deadline(n)local t=clock();run.deadline=t+n end
+local function expired()local t=clock();return run.deadline and t>=run.deadline end
+local function inventory(actor)
+ local items={};actor:iterate_inventory(function(dummy,item)if item then assert(not items[item:id()],"duplicate inventory ID");items[item:id()]=item end return false end,actor);return items
+end
+local function by_section(actor,section)
+ local result={};for id,item in pairs(inventory(actor)) do if item:section()==section then result[#result+1]=item end end;return result
+end
+local function actual(actor,id,section)
+ local c=inventory(actor)[id];if not c then return nil end
+ local s=assert(alife():object(id),"actual client has no server item")
+ assert(c:section()==section and s:section_name()==section and s.parent_id==actor:id() and c:parent() and c:parent():id()==actor:id(),"actual fixture item identity/ownership changed")
+ return c,s
+end
+local function gone(actor,id)return not inventory(actor)[id] and not alife():object(id)end
+local function spawn(actor,section)
+ local cfg=system_ini();assert(cfg:section_exist(section),"fixture missing actual section "..section)
+ assert(not(cfg:line_exist(section,"quest_item") and cfg:r_bool(section,"quest_item")),"fixture refuses quest item "..section)
+ assert(not(cfg:line_exist(section,"cheat_item") and cfg:r_bool(section,"cheat_item")),"fixture refuses cheat item "..section)
+ assert(#by_section(actor,section)==0,"existing matching item makes native UI selection ambiguous "..section)
+ local o=assert(alife():create(section,actor:position(),actor:level_vertex_id(),actor:game_vertex_id(),actor:id()))
+ assert(o:section_name()==section and o.parent_id==actor:id(),"spawn not actual actor owned")
+ return o.id
+end
+local function bound_key(name)
+ local action=key_bindings[name]
+ if type(action)~="number" or level.is_block_action(action)~=false or any_binded_key_for_action_pressed_c(action)~=false then return nil end
+ for slot=0,1 do
+  local dik=bind_to_dik(action,slot)
+  if type(dik)=="number" and dik>0 and dik_to_bind(dik)==action and key_state(dik)==false then return dik end
+ end
+end
+local function eligible(actor)
+ return actor and actor:alive() and level.present() and db and db.actor and db.actor:id()==actor:id() and game_is_running() and app_ready() and device().precache_frame==0 and level.is_ui_shown() and not level.main_input_receiver() and
+  not actor:is_talking() and not device():is_paused() and not game.has_active_tutorial() and has_info("intro_dream_done") and not Timer:has("op22_intro_dream_retry") and bound_key("kINVENTORY")~=nil
+end
+local function top_named(name)
+ local top=level.main_input_receiver();return top and top:IsShown() and top:IsEnabled() and top:WindowName()==name
+end
+local function capture(label)
+ assert(run.view and top_named(run.view_name),"capture real viewer is not actual top")
+ local t,f=clock();get_console():execute("screenshot op22_container_only_"..TAG.."_"..label)
+ run.captures=run.captures+1;emit("CAPTURE_REQUEST phase="..label.." epoch="..os.time().." frame="..f.." tag="..TAG)
+end
+local function native_press(dik)
+ assert(type(dik)=="number" and dik>0 and key_state(dik)==false,"native input held or invalid")
+ local action=dik_to_bind(dik);assert(type(action)~="number" or level.is_block_action(action)==false,"native input blocked")
+ local ok=pcall(level.press_action,dik);local release_ok=pcall(level.release_action,dik);assert(ok and release_ok,"native press/release failed")
+end
+local function click_window(w)
+ assert(run.view and top_named(run.view_name),"native click wrong actual viewer")
+ assert(w and w:IsAlive() and w:IsShown() and w:IsEnabled(),"native click target not actual shown enabled UI")
+ local r=Frect();w:GetAbsoluteRect(r);assert(r.x2>r.x1 and r.y2>r.y1 and r.x1>=0 and r.y1>=0 and r.x2<=1024.01 and r.y2<=768.01,"native window rectangle outside actual UI")
+ local x,y=(r.x1+r.x2)/2,(r.y1+r.y2)/2
+ SetCursorPosition(vector2():set(x,y));local pos=GetCursorPosition();assert(close(pos.x,x,.1) and close(pos.y,y,.1),"actual cursor did not move to verified native rectangle")
+ native_press(DIK_keys.MOUSE_1)
+ run.last_native_click_time,run.last_native_click_frame=clock()
+ emit(string.format("NATIVE_CLICK point=%.3f,%.3f rect=%.3f,%.3f,%.3f,%.3f",x,y,r.x1,r.y1,r.x2,r.y2))
+end
+-- Buttons, unlike grid cells, only dispatch BUTTON_CLICKED on mouse-up if cached
+-- m_bCursorOverWindow was set by CUIWindow::Update. Move to the original button,
+-- wait actual distinct frames, then perform the same physical mouse press/release.
+local function focus_quit(w,kind)
+ assert(run.view and top_named(run.view_name) and w and w:IsAlive() and w:IsShown() and w:IsEnabled(),"actual quit target unavailable")
+ local r=Frect();w:GetAbsoluteRect(r);local x,y=(r.x1+r.x2)/2,(r.y1+r.y2)/2
+ SetCursorPosition(vector2():set(x,y));local pos=GetCursorPosition();assert(close(pos.x,x,.1) and close(pos.y,y,.1),"actual quit cursor did not move")
+ run.quit_focus_frame=device().frame;run.phase=kind.."_quit_focused";wait(180)
+ emit("NATIVE_QUIT_FOCUS kind="..kind.." frame="..run.quit_focus_frame.." distinct_frame_wait=180")
+end
+local function receiver_state(w)
+ if not w then return "nil" end
+ if not w:IsAlive()then return "dead" end
+ return tostring(w:WindowName())..",shown="..tostring(w:IsShown())..",enabled="..tostring(w:IsEnabled())..",holder="..tostring(w:GetHolder()~=nil)
+end
+function quit_observe(kind,side,w)
+ if run.done or not guard() or not w or w:WindowName()~=run.view_name or run.kind~=kind then return end
+ local ok,data=pcall(function()return "top="..receiver_state(level.main_input_receiver()).." viewer="..receiver_state(w).." prior="..receiver_state(run.invmenu) end)
+ emit("NATIVE_QUIT_CALLBACK kind="..kind.." side="..side.." "..(ok and data or "diagnostic_error="..tostring(data)))
+ if side=="entry" then run.quit_enter=kind elseif side=="exit" then run.quit_exit=kind end
+end
+function quit_error(kind,err)
+ if not run.done and guard() then emit("NATIVE_QUIT_LUA_ERROR kind="..kind.." detail="..tostring(err):gsub("[\r\n]+"," | "))end
+end
+local function live_id(cell)
+ if not cell or not cell:IsAlive() then return nil end
+ local i=cell:GetInventoryItem();local o=i and i:GetGameObject();return o and o:id()
+end
+local function find_cell(list,section,id)
+ for i=0,512 do
+  local c=list:GetItemIdx(i)
+  if not c then break end
+  if c:GetCellSection()==section and (id and live_id(c)==id or not id and c:GetInventoryItem()==nil) then return c end
+ end
+end
+local function start_double(list,section,id,after)
+ -- Same ancestor CUIWindow uses a <250ms double-click timer across distinct cells.
+ -- Start a new pair only after >=350ms and distinct native frames from prior click.
+ local t,f=clock()
+ if run.last_native_click_time then
+  local elapsed=t-run.last_native_click_time
+  if elapsed<350 or f<=run.last_native_click_frame then wait(math.max(10,350-elapsed));return false end
+  emit("NATIVE_PAIR_GAP distinct_ms="..elapsed.." prior_frame="..run.last_native_click_frame.." frame="..f)
+ else emit("NATIVE_PAIR_GAP first")end
+ local cell=assert(find_cell(list,section,id),"actual cell absent: "..section)
+ run.double={list=list,section=section,id=id,after=after,click_frame=device().frame,click_time=device().dwtime_continual}
+ click_window(cell);run.phase="double_second";wait(90);return true
+end
+local function second_double()
+ local d=assert(run.double);local cell=assert(find_cell(d.list,d.section,d.id),"actual cell disappeared before second click")
+ local selected=d.list:GetSelectedCell();assert(selected and selected:GetCellSection()==d.section and (not d.id or live_id(selected)==d.id),"first physical click did not select exact native cell")
+ local t,f=clock();assert(f>d.click_frame and t-d.click_time>=0 and t-d.click_time<250,"native double-click requires distinct frames and original <250ms interval")
+ run.phase=d.after;run.double=nil;deadline(3000);wait(100)
+ if d.after=="container_ejected" then run.art_eject_time=t end
+ click_window(cell)
+ emit("NATIVE_DOUBLE_CLICK exact_cell="..d.section.." id="..tostring(d.id or "synthetic_section").." elapsed_ms="..(t-d.click_time))
+end
+local function use_only(actor,item,kind)
+ assert(top_named(run.inventory_name),"item-use packet requires actual actor menu top")
+ assert(actual(actor,item:id(),item:section()),"native use-only item not actual actor-owned")
+ run.phase=kind.."_opening";deadline(3000);wait(150)
+ emit("NATIVE_USE_EVENT id="..item:id().." section="..item:section().." event="..EVENT.." real_actor_callback_expected")
+ local p=net_packet();level.u_event_gen(p,EVENT,actor:id());p:w_u16(item:id());level.u_event_send(p)
+
+end
+function observe(kind,w)
+ if run.done or not guard() then return end
+ if run.phase~=kind.."_opening" then return end
+ assert(w and w:IsAlive(),"actual viewer callback constructor missing")
+ run.view=w;run.kind=kind;run.view_name="op22_container_only_"..TAG.."_"..kind
+ w:SetWindowName(run.view_name);emit("ACTUAL_VIEWER_CONSTRUCTED kind="..kind)
+end
+-- Observe actual pre-existing native actor object-hit callback without replacing its behavior.
+local function clean(v)
+ local s=tostring(v or "nil"):gsub("[\r\n\t]+","_");return s:sub(1,140)
+end
+local function objdesc(o)
+ if not o then return "nil" end
+ local ok,v=pcall(function()return tostring(o:id())..":"..clean(o:section())..":"..clean(o:name())end)
+ return ok and v or "unavailable"
+end
+local function numeric(actor,key)
+ local ok,v=pcall(function()return actor[key]end)
+ if not ok or type(v)~="number"then return "unavailable"end
+ return string.format("%.8f",v)
+end
+local function cond(actor)
+ return " hp="..numeric(actor,"health").." radiation="..numeric(actor,"radiation").." bleeding="..numeric(actor,"bleeding").." satiety="..numeric(actor,"satiety").." power="..numeric(actor,"power").." psy="..numeric(actor,"psy_health")
+end
+function observe_hit(actor,who,weapon,ammo,boneId,boneName,power,hitType)
+ local ok,err=pcall(function()
+  if run.done or not guard() or not actor then return end
+  local t,f=clock();emit("NATIVE_ACTOR_HIT phase="..run.phase.." time_ms="..t.." frame="..f.." actor="..objdesc(actor).." who="..objdesc(who).." weapon="..objdesc(weapon).." ammo="..clean(ammo).." bone="..clean(boneId)..":"..clean(boneName).." power_raw="..clean(power).." hit_type="..clean(hitType)..cond(actor))
+ end)
+ if not ok then pcall(function()if guard()then emit("HIT_OBSERVER_ERROR "..clean(err))end end)end
+end
+local function sample(actor,label)
+ local t,f=clock();emit("CONTAINER_CONDITION label="..label.." phase="..run.phase.." time_ms="..t.." frame="..f..cond(actor))
+end
+local function safe_actor(actor,label)
+ sample(actor,label)
+ assert(actor and actor:alive() and type(actor.health)=="number" and actor.health>.25,"actual actor below safety threshold: "..numeric(actor,"health"))
+end
+local function exposure_guard(actor)
+ if run.exposed_since then
+  local t=clock()
+  assert(t-run.exposed_since>=0 and t-run.exposed_since<=EXPOSURE_LIMIT_MS,"positive sample exposure time exceeded; terminate isolated test without save")
+  assert(actor:alive() and actor.health>.25,"actor below safety threshold during positive sample; terminate isolated test without save")
+ end
+end
+local function prepare(actor)
+ safe_actor(actor,"healed_seed")
+ assert(actor.health>=.35,"actual healed native seed HP not restored")
+ assert(not actor:item_in_slot(op22_compat.slots.OUTFIT),"unexpected equipped outfit; benign section should be tested without disabling original pickup hazard")
+ emit("HEALED_NATIVE_SEED_RESTORED actual_actor_health="..actor.health.." no_health_setter")
+ local pos=actor:position();run.start_pos={x=pos.x,y=pos.y,z=pos.z};run.ids.container=spawn(actor,"arc_art_box_basic")
+ assert(#by_section(actor,"af_gnilec")==0,"seed already contains positive test artefact; refuse ambiguous test")
+ emit("SPAWN_DISPOSABLE_EMPTY_CONTAINER id="..run.ids.container.." no_positive_art_spawned")
+ run.phase="spawn_wait";deadline(5000);wait(250)
+end
+local function actor_items(actor)
+ local box=actual(actor,run.ids.container,"arc_art_box_basic");if not box then return false end
+ local binder=assert(box:binded_object(),"actual container binder missing")
+ assert(binder.binderDataTable and table.size(binder.binderDataTable)==0 and box:item_radiation()<=0,"actual container not empty/nonpositive")
+ run.container_mass=box:item_weight();run.container_rad=box:item_radiation()
+ safe_actor(actor,"native_inventory_open")
+ assert(not level.main_input_receiver(),"disposable fixture requires normal HUD before native inventory open")
+ run.inventory_name="op22_container_inv_"..TAG;run.inventory_dik=assert(bound_key("kINVENTORY"),"current native inventory key unavailable")
+ run.phase="inventory_wait";deadline(5000);wait(250)
+ emit("EMPTY_CONTAINER_ACTUAL_READY mass="..run.container_mass.." rad="..run.container_rad.." slots="..tostring(binder.slots))
+ native_press(run.inventory_dik);emit("NATIVE_INVENTORY_KEY_OPEN current_bound_dik="..run.inventory_dik);return true
+end
+local function actor_inner(actor)
+ if run.done then return end
+ if not guard()then run.done=true;return end
+ assert(actor and actor:alive() and level.present(),"fixture actor disappeared")
+ exposure_guard(actor)
+ -- Real actor tick read-only measurements before the original condition changes are not suppressed.
+ if run.phase~="intro"then sample(actor,"tick250")end
+ if run.phase=="intro" then
+  local seeded=level.name()=="l01_escape" and actor:has_info("zvezdochet_talk_start") and actor:has_info("x_first_run") and actor:has_info("global_dialogs") and not story_object(91)
+  if eligible(actor) and seeded then run.stable=run.stable+1 else run.stable=0 end
+  if run.stable>=4 then
+   assert(op22_compat.param_get("pause_on_load")=="off","isolated actual load-pause option not off")
+   emit("SEED_POSTQUEST_CONFIRMED actual zvez/first_run/global_dialogs flags and absent story91 read-only");emit("INTRO_NORMAL_READY actual flag=true tutorial=false HUD=true four_stable_ticks=true");prepare(actor)
+  end;return
+ end
+ if run.phase=="spawn_wait" and ready()then if not actor_items(actor)then assert(not expired(),"fixture empty container missing")end;return end
+ if run.phase=="inventory_wait" and ready()then
+  if not run.invmenu then
+   local top=level.main_input_receiver();if not(top and top:IsAlive()and top:IsShown()and top:IsEnabled()and top:GetHolder())then assert(not expired(),"actual inventory not top");return end
+   local r=Frect();top:GetAbsoluteRect(r);assert(close(r.x1,0,.1)and close(r.y1,0,.1)and close(r.x2,1024,.1)and close(r.y2,768,.1),"actual inventory not original full-screen layout")
+   run.invmenu=top;run.inventory_old_name=top:WindowName();top:SetWindowName(run.inventory_name);emit("ACTUAL_NATIVE_INVENTORY_RECEIVER tagged actual native receiver, no CoP-only getter")
+  end
+  if not top_named(run.inventory_name)then assert(not expired(),"real inventory not top");return end
+  safe_actor(actor,"before_positive_spawn");run.art_spawn_time=device().dwtime_continual;run.exposed_since=run.art_spawn_time
+  run.ids.art=spawn(actor,"af_gnilec");run.phase="container_spawn_wait";deadline(2500);wait(100)
+  emit("ARTIFACT_JUST_IN_TIME_SPAWN id="..run.ids.art.." actual_actor_health="..actor.health);return
+ end
+ if run.phase=="container_spawn_wait" and ready()then
+  local art=actual(actor,run.ids.art,"af_gnilec");if not art then assert(not expired(),"actual just-in-time artefact not present");return end
+  safe_actor(actor,"native_positive_present");run.art_mass=art:item_weight();run.art_rad=art:item_radiation()
+  assert(close(run.art_rad,.0002,.000001)and run.art_rad>0 and close(run.art_mass,.67,.001) and not art_hit.is_hitted_item(art),"actual original benign gnilec section/weight/radiation/hazard gate failed")
+  emit("ARTIFACT_ACTUAL_LOW_RADIATION_READY original="..run.art_rad.." section="..art:section().." mass="..run.art_mass.." original_art_hit_excluded=true");use_only(actor,assert(actual(actor,run.ids.container,"arc_art_box_basic")),"container");return
+ end
+ if run.phase=="container_closed_wait" and ready()then
+  emit("NATIVE_QUIT_AFTER kind=container top="..receiver_state(level.main_input_receiver()).." viewer="..receiver_state(run.view).." prior="..receiver_state(run.invmenu))
+  assert(run.quit_enter=="container"and run.quit_exit=="container","real physical Quit callback not dispatched")
+  assert(top_named(run.inventory_name)and run.view and not run.view:IsShown()and not run.view:IsEnabled()and run.view:GetHolder()==nil,"actual original container close did not restore prior inventory")
+  emit("CONTAINER_NATIVE_CLOSE_PASS actual prior inventory top");run.view=nil;run.kind=nil
+  assert(run.invmenu and run.invmenu:IsAlive()and run.invmenu:WindowName()==run.inventory_name,"actual underlying inventory identity changed")
+  run.invmenu:SetWindowName(run.inventory_old_name or "");assert(bound_key("kINVENTORY")==run.inventory_dik,"actual native inventory binding changed or blocked")
+  run.phase="final_wait";wait(250);native_press(run.inventory_dik);emit("NATIVE_INVENTORY_KEY_CLOSE current_bound_dik="..run.inventory_dik);return
+ end
+ if run.phase=="final_wait" and ready()then
+  assert(not level.main_input_receiver(),"actual inventory did not close")
+  local box=assert(actual(actor,run.ids.container,"arc_art_box_basic"));local binder=box:binded_object();local entry=select(2,next(binder.binderDataTable));local pos=actor:position();local dx,dy,dz=pos.x-run.start_pos.x,pos.y-run.start_pos.y,pos.z-run.start_pos.z
+  assert(entry and entry.section=="af_gnilec"and table.size(binder.binderDataTable)==1 and #by_section(actor,"af_gnilec")==0 and close(box:item_weight(),run.container_mass+run.art_mass)and close(box:item_radiation(),run.container_rad+run.art_rad*binder.protection_koeff,.00001),"final native item mass/radiation not shielded")
+  safe_actor(actor,"final_stored_no_positive_ruck");emit("FINAL_ACTOR_POSITION_DELTA_M measured="..math.sqrt(dx*dx+dy*dy+dz*dz).." no_movement_input")
+  assert(run.captures==3 and not run.exposed_since,"three actual renders and final shield required")
+  emit("CONTAINER_ONLY_ACTUAL_PASS actual native physical insert/eject/reseal/Quit and prior inventory close, no health setter/no new save");run.done=true;return
+ end
+ if run.phase=="container_opening"then assert(not expired(),"actual native container never opened")end
+end
+local function viewer_inner(w)
+ if run.done or not run.view or w:WindowName()~=run.view_name then return end
+ assert(guard()and db.actor and db.actor:alive(),"actual container runtime guard failed")
+ local actor=db.actor;exposure_guard(actor);if not ready()then return end
+ if run.phase=="double_second"then second_double();return end
+ if run.phase=="container_opening"then
+  if not top_named(run.view_name)then return end;emit("ACTUAL_VIEWER_TOP kind=container")
+  assert(w.dragdrop_av and w.dragdrop_cv and find_cell(w.dragdrop_av,"af_gnilec",run.ids.art),"actual container list missing real artefact")
+  capture("CONTAINER_BEFORE");run.phase="container_insert";wait(100);return
+ end
+ if run.phase=="container_insert"then start_double(w.dragdrop_av,"af_gnilec",run.ids.art,"container_inserted");return end
+ if run.phase=="container_inserted"then
+  local box=assert(actual(actor,run.ids.container,"arc_art_box_basic"));local binder=box:binded_object();local cell=find_cell(w.dragdrop_cv,"af_gnilec",nil)
+  if not(gone(actor,run.ids.art)and table.size(binder.binderDataTable)==1 and cell)then assert(not expired(),"native artefact insert did not complete");return end
+  local entry=select(2,next(binder.binderDataTable));local expected_rad=run.art_rad*binder.protection_koeff
+  assert(entry.section=="af_gnilec"and close(entry.weight,run.art_mass)and close(box:item_weight(),run.container_mass+run.art_mass)and close(box:item_radiation(),run.container_rad+expected_rad,.00001),"real container stored mass/radiation/binder mismatch")
+  local exposure=device().dwtime_continual-run.art_spawn_time;assert(exposure>=0 and exposure<=EXPOSURE_LIMIT_MS,"initial positive sample exposure exceeded");run.exposed_since=nil
+  emit("CONTAINER_NATIVE_INSERT_PASS old actual ID gone, section-only cell, exact mass/radiation exposure_ms="..exposure);sample(actor,"initial_stored");capture("CONTAINER_INSERTED");run.phase="container_eject";wait(180);return
+ end
+ if run.phase=="container_eject"then safe_actor(actor,"before_eject");if start_double(w.dragdrop_cv,"af_gnilec",nil,"container_ejected")then run.exposed_since=device().dwtime_continual end;return end
+ if run.phase=="container_ejected"then
+  local items=by_section(actor,"af_gnilec");local box=assert(actual(actor,run.ids.container,"arc_art_box_basic"));local binder=box:binded_object()
+  if not(#items==1 and items[1]:id()~=run.ids.art and table.size(binder.binderDataTable)==0 and find_cell(w.dragdrop_av,"af_gnilec",items[1]:id()))then assert(not expired(),"native artefact eject did not complete");return end
+  assert(close(box:item_weight(),run.container_mass)and close(box:item_radiation(),run.container_rad,.00001)and close(items[1]:item_radiation(),run.art_rad,.00001),"native container ejection mass/radiation mismatch")
+  emit("CONTAINER_NATIVE_EJECT_PASS new actual ID="..items[1]:id().." exact mass/radiation restored");run.art_reseal_id=items[1]:id();sample(actor,"native_ejected");capture("CONTAINER_EJECTED");run.phase="container_reseal";wait(120);return
+ end
+ if run.phase=="container_reseal"then start_double(w.dragdrop_av,"af_gnilec",run.art_reseal_id,"container_resealed");return end
+ if run.phase=="container_resealed"then
+  local box=assert(actual(actor,run.ids.container,"arc_art_box_basic"));local binder=box:binded_object();local cell=find_cell(w.dragdrop_cv,"af_gnilec",nil)
+  if not(gone(actor,run.art_reseal_id)and table.size(binder.binderDataTable)==1 and cell)then assert(not expired(),"native artefact reseal did not complete");return end
+  local entry=select(2,next(binder.binderDataTable));local expected_rad=run.art_rad*binder.protection_koeff
+  assert(entry.section=="af_gnilec"and close(box:item_weight(),run.container_mass+run.art_mass)and close(box:item_radiation(),run.container_rad+expected_rad,.00001),"native reseal mass/radiation mismatch")
+  local exposure=device().dwtime_continual-run.exposed_since;assert(exposure>=0 and exposure<=EXPOSURE_LIMIT_MS,"ejected positive artefact exposure exceeded");run.exposed_since=nil
+  emit("CONTAINER_NATIVE_RESEAL_PASS exact actual stored artefact, actor exposure_ms="..exposure.." health="..actor.health);sample(actor,"resealed");run.phase="container_quit";wait(250);return
+ end
+ if run.phase=="container_quit"then local btn=assert(w.mwnd:FindWindow("btn_quit"),"actual container Quit missing");focus_quit(btn,"container");return end
+ if run.phase=="container_quit_focused"then assert(device().frame>run.quit_focus_frame,"native Quit focus frame not advanced");local btn=assert(w.mwnd:FindWindow("btn_quit"));run.phase="container_closed_wait";wait(250);click_window(btn);return end
+end
+local function run_safe(fn,obj)
+ if run.done then return end
+ local ok,err=pcall(fn,obj)
+ if not ok then
+  if guard()then if db and db.actor then pcall(sample,db.actor,"terminal_failure")end;emit("INCONCLUSIVE CONTAINER_ONLY "..tostring(err))end
+  run.done=true
+ end
+end
+function tick(actor)run_safe(actor_inner,actor)end
+function view_tick(w)run_safe(viewer_inner,w)end

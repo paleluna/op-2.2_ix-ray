@@ -1,0 +1,257 @@
+-- Physical outfit repair fixture: real native drop only. External control must
+-- be approved, exact foreground controlled-game PID, release mouse in finally.
+-- Lua uses native clicks solely to identify target cells via actual prop-box
+-- fill; it never synthesizes a drag or invokes original repair directly.
+local TAG,APP,SCRIPTS,CONFIG="@@TAG@@","@@APP@@","@@SCRIPTS@@","@@CONFIG@@"
+local run={phase="intro",stable=0,done=false,ids={},captures=0}
+local function norm(p)
+ if type(p)~="string"then return ""end;p=p:gsub("\\","/"):lower():gsub("/+$","");while p:sub(1,2)=="./"do p=p:sub(3)end;return p
+end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+ local function exact(a,rel)if not fs:path_exist(a)then return false end;local p=norm(fs:update_path(a,""));return p==rel or(root~=""and p==root.."/"..rel)end
+ return exact("$app_data_root$",APP)and exact("$game_saves$",APP.."/savedgames")and exact("$game_scripts$",SCRIPTS)and exact("$game_config$",CONFIG)and save_extension()==".scop"
+end
+local function emit(s)
+ assert(guard(),"repair fixture alias refused")
+ local f=assert(io.open(APP.."/op22_outfit_repair_"..TAG..".probe","a"));f:write(s.."\n");f:close();SemiLog("OP22 OUTFIT REPAIR FIXTURE "..s)
+end
+local function clock()return device().dwtime_continual,device().frame end
+local function wait(n)local t,f=clock();run.due=t+n;run.frame=f+2 end
+local function ready()local t,f=clock();return run.due and t>=run.due and f>=run.frame end
+local function deadline(n)local t=clock();run.deadline=t+n end
+local function expired()local t=clock();return run.deadline and t>=run.deadline end
+local function close(a,b,tol)return type(a)=="number"and type(b)=="number"and math.abs(a-b)<=(tol or .001)end
+local function inventory(actor)
+ local items={};actor:iterate_inventory(function(dummy,item)if item then assert(not items[item:id()],"duplicate client inventory ID");items[item:id()]=item end return false end,actor);return items
+end
+local function actual(actor,key)
+ local id=run.ids[key];local section=run.sections[key]
+ local item=inventory(actor)[id];if not item then return nil end
+ local s=assert(alife():object(id),"client without native server")
+ assert(item:section()==section and s:section_name()==section and s.online==true and s.parent_id==actor:id()and item:parent()and item:parent():id()==actor:id(),"fixture actual ownership mismatch")
+ return item,s
+end
+local function gone(actor,key)local id=run.ids[key];return not inventory(actor)[id]and not alife():object(id)end
+local function state(actor,key)
+ local o,s=actual(actor,key);if not o then return nil end
+ local codec=m_netpk.get(s);assert(codec:isOk(),"real CSE item codec missing")
+ local d=codec:get();assert(type(d.condition)=="number"and not d.__tail and type(d.upd)=="table"and not d.upd.__tail,"real CSE item schema mismatch")
+ assert(close(o:condition(),d.condition,1/255+.0002),"actual client/CSE item condition differs")
+ return o,d
+end
+local function spawn(actor,key,section)
+ local cfg=system_ini();assert(cfg:section_exist(section),"missing actual sample section")
+ for _,name in ipairs({"quest_item","cheat_item"})do assert(not(cfg:line_exist(section,name)and cfg:r_bool(section,name)),"refuse special sample")end
+ local s=assert(alife():create(section,actor:position(),actor:level_vertex_id(),actor:game_vertex_id(),actor:id()))
+ assert(s:section_name()==section and s.parent_id==actor:id(),"native disposable item owner mismatch")
+ run.ids[key]=s.id;run.sections[key]=section;emit("DISPOSABLE key="..key.." id="..s.id.." section="..section)
+end
+local function bound_key()
+ local action=key_bindings.kINVENTORY
+ if type(action)~="number"or level.is_block_action(action)~=false or any_binded_key_for_action_pressed_c(action)~=false then return nil end
+ for slot=0,1 do local dik=bind_to_dik(action,slot);if type(dik)=="number"and dik>0 and dik_to_bind(dik)==action and key_state(dik)==false then return dik end end
+end
+local function eligible(actor)
+ return actor and actor:alive()and level.present()and db and db.actor and db.actor:id()==actor:id()and game_is_running()and app_ready()and device().precache_frame==0 and level.is_ui_shown()and not level.main_input_receiver()and not actor:is_talking()and not device():is_paused()and not game.has_active_tutorial()and has_info("intro_dream_done")and not Timer:has("op22_intro_dream_retry")and bound_key()~=nil
+end
+local function top_inv()
+ local top=level.main_input_receiver()
+ return top and top:IsAlive()and top:IsShown()and top:IsEnabled()and top:WindowName()==run.inv_name
+end
+local function capture(label,inventory_required)
+ assert(not inventory_required or top_inv(),"capture not actual inventory top")
+ local _,f=clock();get_console():execute("screenshot op22_outfit_repair_"..TAG.."_"..label)
+ run.captures=run.captures+1;emit("CAPTURE_REQUEST phase="..label.." epoch="..os.time().." frame="..f.." tag="..TAG)
+end
+local function native_press(dik)
+ assert(type(dik)=="number"and dik>0 and key_state(dik)==false,"native input held/invalid")
+ local action=dik_to_bind(dik);assert(type(action)~="number"or level.is_block_action(action)==false,"native input blocked")
+ local ok=pcall(level.press_action,dik);local released=pcall(level.release_action,dik);assert(ok and released,"native click press/release failed")
+end
+local function rect(w)
+ assert(w and w:IsAlive()and w:IsShown()and w:IsEnabled(),"real native box not visible")
+ local r=Frect();w:GetAbsoluteRect(r);assert(r.x2>r.x1 and r.y2>r.y1 and r.x1>=0 and r.y1>=0 and r.x2<=1024.01 and r.y2<=768.01,"native rect outside viewport");return r
+end
+local function inside(r,x,y)return x>r.x1 and x<r.x2 and y>r.y1 and y<r.y2 end
+local function cursor(x,y)
+ SetCursorPosition(vector2():set(x,y));local p=GetCursorPosition();assert(close(p.x,x,.11)and close(p.y,y,.11),"native cursor mismatch")
+ run.cursor_x=x;run.cursor_y=y;run.focus_frame=device().frame
+end
+local function click(dik,label)
+ assert(top_inv()and device().frame>run.focus_frame and key_state(DIK_keys.MOUSE_1)==false,"native click unexpected held/focus")
+ local p=GetCursorPosition();assert(close(p.x,run.cursor_x,.11)and close(p.y,run.cursor_y,.11),"unexpected external cursor")
+ local t,f=clock();if run.last_click then assert(t-run.last_click>=350,"native distinct click gap <350ms")end
+ run.last_click=t;emit(string.format("NATIVE_IDENTIFY_INPUT label=%s dik=%d x=%.3f y=%.3f frame=%d",label,dik,p.x,p.y,f));native_press(dik)
+end
+local function safe(actor)
+ assert(actor and actor:alive()and actor.health>.25 and not actor:enemy_see_actor(),"actor unsafe or original enemy denial not controlled")
+ assert(not actor:item_in_slot(op22_compat.slots.OUTFIT),"fixture outfits must remain in actual ruck")
+end
+local function fail(err)
+ if run.done then return end
+ if guard()then emit("INCONCLUSIVE OUTFIT_REPAIR "..tostring(err):gsub("[\r\n]+"," | ").." external_driver_must_release_in_finally")end
+ run.done=true
+end
+function observe_box(box,item,mode)
+ if run.done or not guard()then return end
+ local ok,err=pcall(function()
+  assert(run.phase=="identify_box_wait"and not run.box,"unsolicited/duplicate native property fill")
+  assert(mode==1 and item:id()==run.ident_id and item:section()==run.ident_section,"native selected cell differs from visual gate")
+  run.box=box;emit("ACTUAL_NATIVE_IDENTIFY phase="..run.trial.." key="..run.ident_key.." id="..item:id().." section="..item:section().." mode="..mode)
+ end);if not ok then fail(err)end
+end
+function observe_repair(side,kit_id,target)
+ if run.done or not guard()then return end
+ local ok,err=pcall(function()
+  assert(kit_id==run.ids.kit and target:id()==run.ids[run.trial],"actual native repair callback wrong IDs")
+  if side=="entry"then
+   assert(run.phase=="drag_held_target"and run.held_source and run.held_target and not run.entry,"native repair not causally preceded by real held mouse source/target")
+   run.entry=true;run.phase="drop_wait";deadline(5000);wait(250)
+   assert(key_state(DIK_keys.MOUSE_1)==false,"native repair triggered before real button release")
+   run.original_close_expected=has_info("ui_inventory")
+   emit("ACTUAL_NATIVE_REPAIR_ENTRY phase="..run.trial.." kit="..kit_id.." outfit="..target:id().." condition="..target:condition().." held_state_released=true ui_inventory="..tostring(run.original_close_expected))
+  else
+   assert(side=="exit"and run.entry and not run.exit,"duplicate or wrong native callback exit")
+   run.exit=true;emit("ACTUAL_NATIVE_REPAIR_EXIT phase="..run.trial.." kit="..run.ids.kit.." outfit="..target:id().." condition="..target:condition())
+  end
+ end);if not ok then fail(err)end
+end
+local function begin_trial(key)
+ assert(top_inv()and key_state(DIK_keys.MOUSE_1)==false,"actual inventory not ready")
+ run.trial=key;run.entry=nil;run.exit=nil;run.held_source=nil;run.held_target=nil;run.gate=nil
+ capture(key=="denial"and "DENIAL_BEFORE"or "SUCCESS_BEFORE",true)
+ run.phase="gate_wait";deadline(90000);wait(300);emit("WAIT_VISUAL_GATE phase="..key.." kit_id="..run.ids.kit.." outfit_id="..run.ids[key].." use_exact_native_screenshot_before_approved_physical_drag")
+end
+local function gate()
+ local f=io.open(APP.."/repair_gate_"..TAG.."_"..run.trial..".txt","r");if not f then return nil end
+ local line=f:read("*l");local extra=f:read("*l");f:close();assert(not extra,"gate must be one line")
+ local tag,trial,sx,sy,tx,ty,hash=line:match("^(%w+)%s+(%w+)%s+([%d%.]+)%s+([%d%.]+)%s+([%d%.]+)%s+([%d%.]+)%s+([a-f0-9]+)$")
+ assert(tag==TAG and trial==run.trial and hash and #hash==64,"invalid gate")
+ sx,sy,tx,ty=tonumber(sx),tonumber(sy),tonumber(tx),tonumber(ty)
+ -- Exact _16 bag origin x153,y274 and dims237x440. Coordinates must be
+ -- inside real bag and away from any edge, as externally reviewed screenshot.
+ local function bag(x,y)return x>158 and x<385 and y>280 and y<708 end
+ assert(bag(sx,sy)and bag(tx,ty)and math.abs(sx-tx)+math.abs(sy-ty)>24,"gate outside original bag or ambiguous")
+ return{sx=sx,sy=sy,tx=tx,ty=ty,hash=hash}
+end
+local function begin_ident(key,x,y)
+ run.ident_key=key;run.ident_id=run.ids[key];run.ident_section=run.sections[key];run.box=nil
+ cursor(x,y);run.phase="identify_focus";wait(400)
+end
+local function point_near(x,y,tol)
+ local p=GetCursorPosition();return close(p.x,x,tol)and close(p.y,y,tol),p
+end
+local function actor_inner(actor)
+ if run.done then return end;if not guard()then run.done=true;return end
+ assert(actor and actor:alive()and level.present()and actor.health>.25,"fixture actor unsafe")
+ if run.phase=="intro"then
+  local seeded=level.name()=="l01_escape"and actor:has_info("zvezdochet_talk_start")and actor:has_info("x_first_run")and actor:has_info("global_dialogs")and not story_object(91)
+  if eligible(actor)and seeded then run.stable=run.stable+1 else run.stable=0 end
+  if run.stable>=4 then
+   assert(op22_compat.param_get("pause_on_load")=="off"and actor.health>=.35,"actual healed seed not ready");safe(actor)
+   run.sections={};for _,o in pairs(inventory(actor))do local s=o:section();assert(s~="repair_item_outfit"and s~="novice_outfit"and s~="bandit_outfit","existing matching sample")end
+   local p=actor:position();run.start={x=p.x,y=p.y,z=p.z}
+   emit("SEED_POSTQUEST_CONFIRMED healed_native_hp="..actor.health.." no_actor_setter")
+   spawn(actor,"kit","repair_item_outfit");spawn(actor,"denial","novice_outfit");spawn(actor,"success","bandit_outfit")
+   run.phase="spawn_wait";deadline(5000);wait(250)
+  end;return
+ end
+ safe(actor)
+ if run.phase=="drag_wait"or run.phase=="drag_held_source"or run.phase=="drag_held_target"then
+  assert(top_inv()and not expired(),"physical input not provided/unsafe; no synthetic drag fallback")
+  local pressed=key_state(DIK_keys.MOUSE_1);assert(type(pressed)=="boolean","native physical mouse state unavailable")
+  local at_source,p=point_near(run.gate.sx,run.gate.sy,8);local at_target=point_near(run.gate.tx,run.gate.ty,8)
+  local t,f=clock()
+  if run.phase=="drag_wait"and pressed then
+   assert(at_source,"physical mouse held outside exact verified source")
+   run.held_source={time=t,frame=f};run.phase="drag_held_source";emit("ACTUAL_PHYSICAL_HELD_SOURCE phase="..run.trial.." frame="..f.." time_ms="..t.." x="..p.x.." y="..p.y)
+  elseif run.phase=="drag_held_source"then
+   assert(pressed,"physical mouse released before target")
+   if at_target then assert(f>run.held_source.frame and t-run.held_source.time>=250,"physical source→target hold too short")
+    run.held_target={time=t,frame=f};run.phase="drag_held_target";emit("ACTUAL_PHYSICAL_HELD_TARGET phase="..run.trial.." frame="..f.." time_ms="..t.." x="..p.x.." y="..p.y)
+   end
+  elseif run.phase=="drag_held_target"then
+   assert(pressed and at_target,"mouse release or cursor movement without actual native drop callback")
+  end
+  return
+ end
+ if not ready()then return end
+ if run.phase=="spawn_wait"then
+  local kit=actual(actor,"kit");local dn=actual(actor,"denial");local ok=actual(actor,"success")
+  if not(kit and dn and ok)then assert(not expired(),"disposables not native-owned yet");return end
+  assert(dn:get_slot()==op22_compat.slots.OUTFIT and ok:get_slot()==op22_compat.slots.OUTFIT,"sample native outfit type/slot mismatch")
+  dn:set_condition(.50);ok:set_condition(.85) -- disposal-only setup; no actor setter
+  run.phase="setup_wait";deadline(5000);wait(250);return
+ end
+ if run.phase=="setup_wait"then
+  local dn,d=state(actor,"denial");local ok,o=state(actor,"success");local kit,k=state(actor,"kit")
+  assert(dn and ok and kit and close(dn:condition(),.5)and close(ok:condition(),.85),"actual disposable setup mismatch")
+  run.expected_gain=repair_check.get({.1,.05});run.threshold=repair_check.get({.75,.8})
+  assert(dn:condition()<run.threshold and ok:condition()>run.threshold and ok:condition()<.99 and ok:condition()+run.expected_gain<1,"unsafe original difficulty sample")
+  run.denial_start=dn:condition();run.success_start=ok:condition();run.kit_start=kit:condition()
+  emit("DISPOSABLE_SETUP_PASS denial_client="..dn:condition().." denial_cse="..d.condition.." success_client="..ok:condition().." success_cse="..o.condition.." original_threshold="..run.threshold.." original_gain="..run.expected_gain.." difficulty="..level.get_game_difficulty())
+  run.key=assert(bound_key(),"native inventory binding unavailable");run.phase="inventory_wait";deadline(5000);wait(300);native_press(run.key);emit("NATIVE_INVENTORY_KEY_OPEN dik="..run.key);return
+ end
+ if run.phase=="inventory_wait"then
+  local top=level.main_input_receiver();if not(top and top:IsAlive()and top:IsShown()and top:IsEnabled()and top:GetHolder())then assert(not expired(),"actual native inventory not shown");return end
+  run.inv_name="op22_repair_inv_"..TAG;top:SetWindowName(run.inv_name);assert(top_inv(),"actual native inventory name refused")
+  begin_trial("denial");return
+ end
+ if run.phase=="gate_wait"then
+  local g=gate();if not g then assert(not expired(),"approved visual coordinate gate not provided");return end
+  run.gate=g;emit("VISUAL_GATE phase="..run.trial.." screenshot_sha="..g.hash.." source="..g.sx..","..g.sy.." target="..g.tx..","..g.ty)
+  begin_ident("kit",g.sx,g.sy);return
+ end
+ if run.phase=="identify_focus"then run.phase="identify_box_wait";deadline(3000);wait(350);click(DIK_keys.MOUSE_2,"identify_"..run.ident_key);return end
+ if run.phase=="identify_box_wait"then
+  if not(run.box and run.box:IsAlive()and run.box:IsShown()and run.box:IsEnabled())then assert(not expired(),"actual native context identification missing");return end
+  assert(not inside(rect(run.box),20,20),"cancel intersects actual box")
+  cursor(20,20);run.phase="identify_cancel_focus";wait(400);return
+ end
+ if run.phase=="identify_cancel_focus"then run.phase="identify_cancel_wait";deadline(3000);wait(350);click(DIK_keys.MOUSE_1,"cancel_identify_"..run.ident_key);return end
+ if run.phase=="identify_cancel_wait"then
+  if run.box:IsShown()then assert(not expired(),"actual native cancel not closed");return end
+  assert(top_inv()and actual(actor,"kit")and actual(actor,run.trial),"native identity cancel altered item")
+  if run.ident_key=="kit"then begin_ident(run.trial,run.gate.tx,run.gate.ty);return end
+  capture(run.trial=="denial"and "DENIAL_DRAG_READY"or "SUCCESS_DRAG_READY",true)
+  run.phase="drag_wait";deadline(90000);emit("DRAG_READY phase="..run.trial.." source="..run.gate.sx..","..run.gate.sy.." target="..run.gate.tx..","..run.gate.ty.." native_real_mouse_only");return
+ end
+ if run.phase=="drop_wait"then
+  assert(key_state(DIK_keys.MOUSE_1)==false,"external input driver did not release physical button")
+  if not run.exit then assert(not expired(),"original native repair callback exit missing");return end
+  local dn,d=state(actor,"denial");local ok,o=state(actor,"success");assert(dn and ok,"actual outfit disappeared")
+  if run.trial=="denial"then
+   local kit,k=state(actor,"kit")
+   assert(kit and close(kit:condition(),run.kit_start)and close(dn:condition(),run.denial_start)and close(ok:condition(),run.success_start)and top_inv(),"original denial changed kit, outfit or normal inventory")
+   emit("DENIAL_PASS kit_id="..run.ids.kit.." target_id="..run.ids.denial.." condition="..dn:condition().." cse="..d.condition.." original_threshold="..run.threshold.." kit_retained=true")
+   begin_trial("success");return
+  end
+  if not gone(actor,"kit")then assert(not expired(),"actual successful repair release not completed");return end
+  assert(close(ok:condition(),run.success_start+run.expected_gain,.0005)and close(dn:condition(),run.denial_start),"original success condition gain/other target mismatch")
+  if not run.success_evidence then run.success_evidence=true;emit("SUCCESS_PASS kit_id="..run.ids.kit.." target_id="..run.ids.success.." condition="..ok:condition().." cse="..o.condition.." gain="..(ok:condition()-run.success_start).." exact_kit_client_and_cse_absent=true")end
+  if run.original_close_expected then
+   if level.main_input_receiver()or not level.is_ui_shown()then assert(not expired(),"original authored sound auto-close not restored HUD");return end
+   capture("SUCCESS_HUD_AFTER",false);run.phase="final";wait(350);return
+  end
+  assert(top_inv()and bound_key()==run.key,"native manual inventory close unavailable")
+  capture("SUCCESS_INVENTORY_AFTER",true);run.phase="manual_close_wait";deadline(3000);wait(300);native_press(run.key);emit("NATIVE_INVENTORY_KEY_CLOSE dik="..run.key);return
+ end
+ if run.phase=="manual_close_wait"then
+  if level.main_input_receiver()or not level.is_ui_shown()then assert(not expired(),"normal native HUD not restored");return end
+  run.phase="final";wait(250);return
+ end
+ if run.phase=="final"then
+  assert(not level.main_input_receiver()and level.is_ui_shown()and key_state(DIK_keys.MOUSE_1)==false and gone(actor,"kit"),"actual final native HUD/input/kit mismatch")
+  local p=actor:position();local dx,dy,dz=p.x-run.start.x,p.y-run.start.y,p.z-run.start.z;local dist=math.sqrt(dx*dx+dy*dy+dz*dz)
+  assert(dist<.05 and run.captures==5,"actual final actor movement or captures mismatch")
+  emit("FINAL_ACTOR hp="..actor.health.." position_delta="..dist.." no_movement_input no_health_setter")
+  emit("OUTFIT_REPAIR_ACTUAL_PASS actual physical native mouse held/moved/released both original denial and successful repair plus exact CSE kit lifecycle");run.done=true
+ end
+end
+function tick(actor)
+ if run.done then return end
+ local ok,err=pcall(actor_inner,actor);if not ok then fail(err)end
+end
+
+

@@ -1,0 +1,1083 @@
+{
+  "scope": "read-only graph refresh/link plan, no graph or live edits; numeric indices not stable after rebuild, use node IDs",
+  "graph_detail_sha256": "24df75b4d1d5ac5ee62ec26a64f3845bed70ff61076fb5c196fcabc17a8861a0",
+  "graph_nodes": 347053,
+  "graph_edges": 865738,
+  "missing_docs": [
+    {
+      "file": "docs/RUNTIME_TEST_73_NATIVE_LOCALIZATION_VERIFIED.json",
+      "sha256": "851e0b64f33d269e04fed2b4cffd3f017515e8f9dc89e000c1b348113ea91116"
+    },
+    {
+      "file": "docs/WAVE11_NATIVE_LOCALIZATION_DEPLOYED.json",
+      "sha256": "c103147a15ae38e3c96b439c6eb8309a278d7c75f4f51deb91e778462f399e76"
+    },
+    {
+      "file": "docs/RUNTIME_TEST_100_WAVE15_SYNDOC_ORIGINAL_PREREQUISITE_CLOSURE_RELOCATION_PARTIAL.json",
+      "sha256": "c5530deac27b76c09b8759597d0924f155befa900d559080960ca938a1da7034"
+    },
+    {
+      "file": "docs/RUNTIME_TEST_103_WAVE15_SYNDOC_P2_ONLY_NATIVE_INVENTORY_SAFETY_PARTIAL.json",
+      "sha256": "4b97866d9b921b4e5017a723972fe061715f78bf934246caa2e5af4191c613dd"
+    },
+    {
+      "file": "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS.json",
+      "sha256": "5e8facb3ff407f9f0eec01337d9d0d0c242bcee458c4b3f97b22e7f2a7566fc0"
+    },
+    {
+      "file": "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_LOCALIZATION.md",
+      "sha256": "80db984f83d6597246c399991349d2aa9d03f56bd1b89c7995b247e2276f015e"
+    },
+    {
+      "file": "compatibility-audit/WAVE15_SYNTHETIC_QUEST_PREREQUISITE_GRAPH.json",
+      "sha256": "fac9252c483295dfbcb10d4f8d55d0e3ba7d377c1d0760eee05fc2803fa62ecc"
+    },
+    {
+      "file": "compatibility-audit/WAVE15_SYNTHETIC_QUEST_PREREQUISITE_PILOT.md",
+      "sha256": "1c406de6fdab9a469872ac01eec1d869aec04f1a2eb2e6fd3df2f82059ea376e"
+    },
+    {
+      "file": "compatibility-audit/WAVE15_SYNTHETIC_QUEST_PREREQUISITE_SOURCES.json",
+      "sha256": "f4924a0c91993a905a6fd5f919c46a6e937ab9e7d11c41b2735dd4c0459b134c"
+    }
+  ],
+  "projected_native_translation_files_in_old_graph": 0,
+  "new_candidate_or_already_existing_checked_pairs": [
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_sak_add_medkit",
+        "label": "add_medkit()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/sak.script",
+        "snapshot_line": "L831"
+      },
+      "to": {
+        "id": "op22cfg_section_6c5dc5320a35ed17c3c4",
+        "label": "OP-2.2 LTX [snotvornoe_tele] (configs/misc/arhara_items.ltx)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/misc/arhara_items.ltx",
+        "snapshot_line": "L121"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "sak.script:831\u2013834, got(\"snotvornoe_tele\")",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_new_inventory16",
+        "label": "new_inventory16()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/arhara_dialog.script",
+        "snapshot_line": "L267"
+      },
+      "to": {
+        "id": "op22cfg_section_bb7006e4bfafb4a5fcfc",
+        "label": "OP-2.2 LTX [m_inventory_box16] (configs/creatures/spawn_sections.ltx)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/creatures/spawn_sections.ltx",
+        "snapshot_line": "L4957"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "arhara_dialog.script:267\u2013269, create(\"m_inventory_box16\")",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_section_bb7006e4bfafb4a5fcfc",
+        "label": "OP-2.2 LTX [m_inventory_box16] (configs/creatures/spawn_sections.ltx)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/creatures/spawn_sections.ltx",
+        "snapshot_line": "L4957"
+      },
+      "to": {
+        "id": "op22cfg_file_28d046cf09c62a12a7b9",
+        "label": "OP-2.2 config: configs/scripts/treasure/m_inventory_box16.ltx",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/scripts/treasure/m_inventory_box16.ltx",
+        "snapshot_line": "L1"
+      },
+      "current_direct_edge": [
+        "references",
+        "EXTRACTED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "spawn_sections.ltx:4957\u20134958, custom_data to scripts/treasure/m_inventory_box16.ltx",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_af_part_monolit_spawn",
+        "label": "af_part_monolit_spawn()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/arhara_dialog.script",
+        "snapshot_line": "L272"
+      },
+      "to": {
+        "id": "op22cfg_section_7a9f0f353b60cec49bf7",
+        "label": "OP-2.2 LTX [af_part_monolit] (configs/misc/artefacts.ltx)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/misc/artefacts.ltx",
+        "snapshot_line": "L1046"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "arhara_dialog.script:272\u2013277, create(\"af_part_monolit\")",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_callbacks_callback_use",
+        "label": "callback_use.script",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/callbacks/callback_use.script",
+        "snapshot_line": "L1"
+      },
+      "to": {
+        "id": "op22cfg_section_6c5dc5320a35ed17c3c4",
+        "label": "OP-2.2 LTX [snotvornoe_tele] (configs/misc/arhara_items.ltx)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/misc/arhara_items.ltx",
+        "snapshot_line": "L121"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "callback_use.script:147, original table key; callback dispatches peshera_start",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_kostya_dialog_peshera_start",
+        "label": "peshera_start()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/kostya_dialog.script",
+        "snapshot_line": "L99"
+      },
+      "to": {
+        "id": "op22cfg_section_8a93d645d13f171862a3",
+        "label": "OP-2.2 LTX [peshera_blok_tp] (configs/misc/zone_teleport.ltx)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/misc/zone_teleport.ltx",
+        "snapshot_line": "L1285"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "kostya_dialog.script:120, create_teleport(\"peshera_blok_tp\")",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_kostya_dialog_peshera_start",
+        "label": "peshera_start()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/kostya_dialog.script",
+        "snapshot_line": "L99"
+      },
+      "to": {
+        "id": "op22cfg_xml_4d9307c7161c5c58a5c0",
+        "label": "OP-2.2 XML info_portion peshera_go (configs/gameplay/info_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_arhara.xml",
+        "snapshot_line": "L2598"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "kostya_dialog.script:122, give_info(\"peshera_go\")",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_kostya_dialog_peshera_go",
+        "label": "peshera_go()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/kostya_dialog.script",
+        "snapshot_line": "L91"
+      },
+      "to": {
+        "id": "op22cfg_xml_4d9307c7161c5c58a5c0",
+        "label": "OP-2.2 XML info_portion peshera_go (configs/gameplay/info_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_arhara.xml",
+        "snapshot_line": "L2598"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "kostya_dialog.script:93\u201398, has_info(\"peshera_go\")",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_23fae226b7471bfabcd2",
+        "label": "OP-2.2 XML info_portion arhara_shaxter_start (configs/gameplay/info_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_arhara.xml",
+        "snapshot_line": "L4458"
+      },
+      "to": {
+        "id": "op22cfg_xml_81857163a6aeeb142a6e",
+        "label": "OP-2.2 XML article emb1 (configs/gameplay/articles_snp.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/articles_snp.xml",
+        "snapshot_line": "L241"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "info_arhara.xml:4458, article emb1; articles_snp.xml inclusion by articles.xml",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_arhara_shaxter_done",
+        "label": "arhara_shaxter_done()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/arhara_dialog.script",
+        "snapshot_line": "L317"
+      },
+      "to": {
+        "id": "op22cfg_section_15472b53a803d64844e5",
+        "label": "OP-2.2 LTX [shaxter_tele] (configs/misc/arhara_items.ltx)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/misc/arhara_items.ltx",
+        "snapshot_line": "L143"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "arhara_dialog.script:317\u2013319, got(\"shaxter_tele\")",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_callbacks_callback_use",
+        "label": "callback_use.script",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/callbacks/callback_use.script",
+        "snapshot_line": "L1"
+      },
+      "to": {
+        "id": "op22cfg_section_15472b53a803d64844e5",
+        "label": "OP-2.2 LTX [shaxter_tele] (configs/misc/arhara_items.ltx)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/misc/arhara_items.ltx",
+        "snapshot_line": "L143"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "callback_use.script:152, original return table key; dispatches peshera_end",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_restr_spawn_esc_restrictor_sidor_sms_sr",
+        "label": "esc_restrictor_sidor_sms_sr()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/restr_spawn.script",
+        "snapshot_line": "L665"
+      },
+      "to": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_sidor_piyn_sms",
+        "label": "sidor_piyn_sms()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/arhara_dialog.script",
+        "snapshot_line": "L2471"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "restr_spawn.script:665\u2013672, CSE custom INI on_actor_inside; NOT direct synchronous call",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_sidor_piyn_sms",
+        "label": "sidor_piyn_sms()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/arhara_dialog.script",
+        "snapshot_line": "L2471"
+      },
+      "to": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_otkryvaem_door_sidora",
+        "label": "otkryvaem_door_sidora()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/arhara_dialog.script",
+        "snapshot_line": "L2476"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "arhara_dialog.script:2471\u20132474, timer(\"run\",20.0,callback); NOT direct synchronous call",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_otkryvaem_door_sidora",
+        "label": "otkryvaem_door_sidora()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/arhara_dialog.script",
+        "snapshot_line": "L2476"
+      },
+      "to": {
+        "id": "op22cfg_xml_0b93ec9913710188f4f9",
+        "label": "OP-2.2 XML info_portion open_door_sidor (configs/gameplay/info_buusty.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_buusty.xml",
+        "snapshot_line": "L397"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "arhara_dialog.script:2476\u20132480, guarded give_info(\"open_door_sidor\")",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_aa22d3048af7414217bc",
+        "label": "OP-2.2 XML info_portion kordon_doctor_dialog_start (configs/gameplay/info_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_arhara.xml",
+        "snapshot_line": "L4353"
+      },
+      "to": {
+        "id": "op22cfg_xml_af9abed0ebc7d1138e28",
+        "label": "OP-2.2 XML article zone_anomalies_zhar (configs/gameplay/encyclopedia.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/encyclopedia.xml",
+        "snapshot_line": "L1013"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "info_arhara.xml:4353, actual granted encyclopedia article; active encyclopedia.xml",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_aa22d3048af7414217bc",
+        "label": "OP-2.2 XML info_portion kordon_doctor_dialog_start (configs/gameplay/info_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_arhara.xml",
+        "snapshot_line": "L4353"
+      },
+      "to": {
+        "id": "op22cfg_xml_a514ef9140817d328b76",
+        "label": "OP-2.2 XML article zone_anomalies_xvatalka (configs/gameplay/encyclopedia.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/encyclopedia.xml",
+        "snapshot_line": "L1043"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "info_arhara.xml:4353, actual granted encyclopedia article; active encyclopedia.xml",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_aa22d3048af7414217bc",
+        "label": "OP-2.2 XML info_portion kordon_doctor_dialog_start (configs/gameplay/info_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_arhara.xml",
+        "snapshot_line": "L4353"
+      },
+      "to": {
+        "id": "op22cfg_xml_8e57cfd14617e3b7fa52",
+        "label": "OP-2.2 XML article zone_anomalies_zvezda (configs/gameplay/encyclopedia.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/encyclopedia.xml",
+        "snapshot_line": "L1049"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "info_arhara.xml:4353, actual granted encyclopedia article; active encyclopedia.xml",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_aa22d3048af7414217bc",
+        "label": "OP-2.2 XML info_portion kordon_doctor_dialog_start (configs/gameplay/info_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_arhara.xml",
+        "snapshot_line": "L4353"
+      },
+      "to": {
+        "id": "op22cfg_xml_fc208c805d909e03af5b",
+        "label": "OP-2.2 XML article zone_anomalies_smoke (configs/gameplay/encyclopedia.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/encyclopedia.xml",
+        "snapshot_line": "L1055"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "info_arhara.xml:4353, actual granted encyclopedia article; active encyclopedia.xml",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_aa22d3048af7414217bc",
+        "label": "OP-2.2 XML info_portion kordon_doctor_dialog_start (configs/gameplay/info_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_arhara.xml",
+        "snapshot_line": "L4353"
+      },
+      "to": {
+        "id": "op22cfg_xml_8334e06d1071ac84f1c6",
+        "label": "OP-2.2 XML article zone_anomalies_emi (configs/gameplay/encyclopedia.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/encyclopedia.xml",
+        "snapshot_line": "L1061"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "info_arhara.xml:4353, actual granted encyclopedia article; active encyclopedia.xml",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_aa22d3048af7414217bc",
+        "label": "OP-2.2 XML info_portion kordon_doctor_dialog_start (configs/gameplay/info_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_arhara.xml",
+        "snapshot_line": "L4353"
+      },
+      "to": {
+        "id": "op22cfg_xml_dd60d78f7925ce6da81f",
+        "label": "OP-2.2 XML article zone_anomalies_smallrain1 (configs/gameplay/encyclopedia.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/encyclopedia.xml",
+        "snapshot_line": "L1067"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "info_arhara.xml:4353, actual granted encyclopedia article; active encyclopedia.xml",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_aa22d3048af7414217bc",
+        "label": "OP-2.2 XML info_portion kordon_doctor_dialog_start (configs/gameplay/info_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_arhara.xml",
+        "snapshot_line": "L4353"
+      },
+      "to": {
+        "id": "op22cfg_xml_9bd17f7c0cfd1b61d315",
+        "label": "OP-2.2 XML article zone_anomalies_pulsar (configs/gameplay/encyclopedia.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/encyclopedia.xml",
+        "snapshot_line": "L1073"
+      },
+      "current_direct_edge": null,
+      "proposed_relation": "references",
+      "source_evidence": "info_arhara.xml:4353, actual granted encyclopedia article; active encyclopedia.xml",
+      "note": "Static source reference; not a runtime proof"
+    }
+  ],
+  "existing_do_not_duplicate": [
+    {
+      "from": {
+        "id": "op22cfg_xml_dc98fa2c91c2f964a94a",
+        "label": "OP-2.2 XML specific_character doktor1 (configs/gameplay/characters_storyline.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/characters_storyline.xml",
+        "snapshot_line": "L6499"
+      },
+      "to": {
+        "id": "op22cfg_xml_b553c2ccdc0829245b7d",
+        "label": "OP-2.2 XML dialog kordon_doctor_dialog (configs/gameplay/dialogs_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs_arhara.xml",
+        "snapshot_line": "L1141"
+      },
+      "current_direct_edge": [
+        "references",
+        "EXTRACTED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing XML start dialog",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_324c185ee4da401f88b9",
+        "label": "OP-2.2 XML phrase 0 (configs/gameplay/dialogs_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs_arhara.xml",
+        "snapshot_line": "L1144"
+      },
+      "to": {
+        "id": "op22cfg_xml_b2be3738d39f221c4093",
+        "label": "OP-2.2 XML info_portion helping_fox (configs/gameplay/info_new.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_new.xml",
+        "snapshot_line": "L196"
+      },
+      "current_direct_edge": [
+        "references",
+        "EXTRACTED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing phrase0 grant",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_8a224d23848bc3f87d38",
+        "label": "OP-2.2 XML phrase 3 (configs/gameplay/dialogs_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs_arhara.xml",
+        "snapshot_line": "L1157"
+      },
+      "to": {
+        "id": "op22cfg_xml_aa22d3048af7414217bc",
+        "label": "OP-2.2 XML info_portion kordon_doctor_dialog_start (configs/gameplay/info_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_arhara.xml",
+        "snapshot_line": "L4353"
+      },
+      "current_direct_edge": [
+        "references",
+        "EXTRACTED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing phrase3 grant",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_8a224d23848bc3f87d38",
+        "label": "OP-2.2 XML phrase 3 (configs/gameplay/dialogs_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs_arhara.xml",
+        "snapshot_line": "L1157"
+      },
+      "to": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_sak_add_medkit",
+        "label": "add_medkit()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/sak.script",
+        "snapshot_line": "L831"
+      },
+      "current_direct_edge": [
+        "references",
+        "EXTRACTED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing phrase3 callback",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_8a224d23848bc3f87d38",
+        "label": "OP-2.2 XML phrase 3 (configs/gameplay/dialogs_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs_arhara.xml",
+        "snapshot_line": "L1157"
+      },
+      "to": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_new_inventory16",
+        "label": "new_inventory16()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/arhara_dialog.script",
+        "snapshot_line": "L267"
+      },
+      "current_direct_edge": [
+        "references",
+        "EXTRACTED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing phrase3 callback",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_8a224d23848bc3f87d38",
+        "label": "OP-2.2 XML phrase 3 (configs/gameplay/dialogs_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs_arhara.xml",
+        "snapshot_line": "L1157"
+      },
+      "to": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_af_part_monolit_spawn",
+        "label": "af_part_monolit_spawn()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/arhara_dialog.script",
+        "snapshot_line": "L272"
+      },
+      "current_direct_edge": [
+        "references",
+        "EXTRACTED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing phrase3 callback",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_af_part_monolit_spawn",
+        "label": "af_part_monolit_spawn()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/arhara_dialog.script",
+        "snapshot_line": "L272"
+      },
+      "to": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_spawn_restrictor_bandit_krisyk_done_sr",
+        "label": "bandit_krisyk_done_sr()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/spawn_restrictor.script",
+        "snapshot_line": "L1291"
+      },
+      "current_direct_edge": [
+        "calls",
+        "INFERRED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing inferred call, report100/103 independently actual CSE evidence",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_callbacks_callback_use",
+        "label": "callback_use.script",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/callbacks/callback_use.script",
+        "snapshot_line": "L1"
+      },
+      "to": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_kostya_dialog_peshera_start",
+        "label": "peshera_start()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/kostya_dialog.script",
+        "snapshot_line": "L99"
+      },
+      "current_direct_edge": [
+        "calls",
+        "INFERRED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing inferred dispatch",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_kostya_dialog_peshera_start",
+        "label": "peshera_start()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/kostya_dialog.script",
+        "snapshot_line": "L99"
+      },
+      "to": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_spawn_level_changer_telepot_allowed",
+        "label": "telepot_allowed()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/spawn_level_changer.script",
+        "snapshot_line": "L425"
+      },
+      "current_direct_edge": [
+        "calls",
+        "INFERRED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing inferred call",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_34d2e72318f6aebca7f8",
+        "label": "OP-2.2 XML specific_character peshera_shaxter (configs/gameplay/characters_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/characters_arhara.xml",
+        "snapshot_line": "L141"
+      },
+      "to": {
+        "id": "op22cfg_xml_24b94010ae226827af83",
+        "label": "OP-2.2 XML dialog arhara_shaxter (configs/gameplay/dialogs_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs_arhara.xml",
+        "snapshot_line": "L1954"
+      },
+      "current_direct_edge": [
+        "references",
+        "EXTRACTED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing Miner dialog",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_24b94010ae226827af83",
+        "label": "OP-2.2 XML dialog arhara_shaxter (configs/gameplay/dialogs_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs_arhara.xml",
+        "snapshot_line": "L1954"
+      },
+      "to": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_peshera_veshabar_have",
+        "label": "peshera_veshabar_have()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/arhara_dialog.script",
+        "snapshot_line": "L280"
+      },
+      "current_direct_edge": [
+        "references",
+        "EXTRACTED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing gate",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_7953207b1acd5a777d26",
+        "label": "OP-2.2 XML phrase 6 (configs/gameplay/dialogs_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs_arhara.xml",
+        "snapshot_line": "L1982"
+      },
+      "to": {
+        "id": "op22cfg_xml_23fae226b7471bfabcd2",
+        "label": "OP-2.2 XML info_portion arhara_shaxter_start (configs/gameplay/info_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_arhara.xml",
+        "snapshot_line": "L4458"
+      },
+      "current_direct_edge": [
+        "references",
+        "EXTRACTED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing final phrase grant",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_7953207b1acd5a777d26",
+        "label": "OP-2.2 XML phrase 6 (configs/gameplay/dialogs_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs_arhara.xml",
+        "snapshot_line": "L1982"
+      },
+      "to": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_arhara_shaxter_done",
+        "label": "arhara_shaxter_done()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/arhara_dialog.script",
+        "snapshot_line": "L317"
+      },
+      "current_direct_edge": [
+        "references",
+        "EXTRACTED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing original callback",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_7953207b1acd5a777d26",
+        "label": "OP-2.2 XML phrase 6 (configs/gameplay/dialogs_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs_arhara.xml",
+        "snapshot_line": "L1982"
+      },
+      "to": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_shaxter_izaytie_habara",
+        "label": "shaxter_izaytie_habara()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/arhara_dialog.script",
+        "snapshot_line": "L292"
+      },
+      "current_direct_edge": [
+        "references",
+        "EXTRACTED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing original callback",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_callbacks_callback_use",
+        "label": "callback_use.script",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/callbacks/callback_use.script",
+        "snapshot_line": "L1"
+      },
+      "to": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_kostya_dialog_peshera_end",
+        "label": "peshera_end()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/kostya_dialog.script",
+        "snapshot_line": "L127"
+      },
+      "current_direct_edge": [
+        "calls",
+        "INFERRED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing inferred dispatch",
+      "note": "Static source reference; not a runtime proof"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_23fae226b7471bfabcd2",
+        "label": "OP-2.2 XML info_portion arhara_shaxter_start (configs/gameplay/info_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_arhara.xml",
+        "snapshot_line": "L4458"
+      },
+      "to": {
+        "id": "graphify_op22_op22_dev_gamedata_scripts_restr_spawn_esc_restrictor_sidor_sms_sr",
+        "label": "esc_restrictor_sidor_sms_sr()",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/scripts/restr_spawn.script",
+        "snapshot_line": "L665"
+      },
+      "current_direct_edge": [
+        "references",
+        "EXTRACTED"
+      ],
+      "proposed_relation": "references",
+      "source_evidence": "existing info callback",
+      "note": "Static source reference; not a runtime proof"
+    }
+  ],
+  "resolve_ambiguous_active_layer": [
+    {
+      "from": {
+        "id": "op22cfg_xml_34d2e72318f6aebca7f8",
+        "label": "OP-2.2 XML specific_character peshera_shaxter (configs/gameplay/characters_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/characters_arhara.xml",
+        "snapshot_line": "L141"
+      },
+      "active_target": {
+        "id": "op22cfg_xml_8c6a540364f5714b4acb",
+        "label": "OP-2.2 XML dialog hello_dialog (configs/gameplay/dialogs.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs.xml",
+        "snapshot_line": "L754"
+      },
+      "inactive_duplicate": {
+        "id": "op22cfg_xml_1f8768c8c189c49ad961",
+        "label": "OP-2.2 XML dialog hello_dialog (configs/gameplay/dialogs old.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs old.xml",
+        "snapshot_line": "L113"
+      },
+      "current_active_edge": [
+        "references",
+        "AMBIGUOUS"
+      ],
+      "why": "system activation audited: active dialogs.xml:754; inactive dialogs old.xml; healthy/wounded legitimate conditions, silent phrases 0/1"
+    },
+    {
+      "from": {
+        "id": "op22cfg_xml_7953207b1acd5a777d26",
+        "label": "OP-2.2 XML phrase 6 (configs/gameplay/dialogs_arhara.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/dialogs_arhara.xml",
+        "snapshot_line": "L1982"
+      },
+      "active_target": {
+        "id": "op22cfg_xml_f54ba89bd9e8c1bdec35",
+        "label": "OP-2.2 XML info_portion encyclopedy (configs/gameplay/info_encyclopedia.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_encyclopedia.xml",
+        "snapshot_line": "L5"
+      },
+      "inactive_duplicate": {
+        "id": "op22cfg_xml_52e730450d45e1853e12",
+        "label": "OP-2.2 XML info_portion encyclopedy (configs/gameplay/info_known_objects.xml)",
+        "snapshot_file": "graphify-op22/op22-dev/gamedata/configs/gameplay/info_known_objects.xml",
+        "snapshot_line": "L5"
+      },
+      "current_active_edge": [
+        "references",
+        "AMBIGUOUS"
+      ],
+      "why": "phrase6 grants encyclopedy as independent give_info; active info_encyclopedia.xml:5, inactive info_known_objects.xml. Do not invent arhara_shaxter_start\u2192encyclopedy causal edge."
+    }
+  ],
+  "quest_prerequisite_anchor_graph": {
+    "nodes": 32,
+    "edges": 38,
+    "classification": {
+      "R": "read/retain genuine state",
+      "S": "synthetic reconstructed or placement (not ordinary progression)",
+      "C": "actual native callback/interaction under test",
+      "U": "unresolved runtime observation required"
+    },
+    "new_doc_references_only": "Map R/S/C/U and actual run evidence without converting prerequisite edges into asserted runtime calls."
+  },
+  "localization": {
+    "scoped_anchor_edges": 289,
+    "unique_keys": 119,
+    "ru_en_records_total": 238,
+    "presence_all": true,
+    "exact_original_records": 208,
+    "preserved_existing_native_variants": 30,
+    "counts": [
+      {
+        "language": "eng",
+        "scope": "core",
+        "status": "exact",
+        "count": 60
+      },
+      {
+        "language": "eng",
+        "scope": "core",
+        "status": "native_differs_original",
+        "count": 20
+      },
+      {
+        "language": "eng",
+        "scope": "optional",
+        "status": "exact",
+        "count": 39
+      },
+      {
+        "language": "rus",
+        "scope": "core",
+        "status": "exact",
+        "count": 70
+      },
+      {
+        "language": "rus",
+        "scope": "core",
+        "status": "native_differs_original",
+        "count": 10
+      },
+      {
+        "language": "rus",
+        "scope": "optional",
+        "status": "exact",
+        "count": 39
+      }
+    ],
+    "representative_keys": {
+      "cit_doctor_name": {
+        "refs": [
+          "NPC:doktor1:name"
+        ],
+        "core": true,
+        "rus": {
+          "status": "exact",
+          "original_files": [
+            "questman.xml"
+          ],
+          "native_file": "stable_bio_name.xml"
+        },
+        "eng": {
+          "status": "native_differs_original",
+          "original_files": [
+            "questman.xml"
+          ],
+          "native_file": "stable_bio_name.xml"
+        }
+      },
+      "shaxter_name": {
+        "refs": [
+          "NPC:peshera_shaxter:name"
+        ],
+        "core": true,
+        "rus": {
+          "status": "exact",
+          "original_files": [
+            "questman.xml"
+          ],
+          "native_file": "ui_st_op22_root_rus_036_ca3734b04a19.xml"
+        },
+        "eng": {
+          "status": "exact",
+          "original_files": [
+            "questman.xml"
+          ],
+          "native_file": "ui_st_op22_root_eng_035_24e27e4d5ed0.xml"
+        }
+      },
+      "stranger": {
+        "refs": [
+          "NPC:doktor1:community"
+        ],
+        "core": true,
+        "rus": {
+          "status": "exact",
+          "original_files": [
+            "sak_strings.xml"
+          ],
+          "native_file": "ui_st_op22_root_rus_049_f896fb3eaa06.xml"
+        },
+        "eng": {
+          "status": "exact",
+          "original_files": [
+            "sak_strings.xml"
+          ],
+          "native_file": "ui_st_op22_root_eng_048_ad043a63178a.xml"
+        }
+      },
+      "sin": {
+        "refs": [
+          "NPC:peshera_shaxter:community"
+        ],
+        "core": true,
+        "rus": {
+          "status": "exact",
+          "original_files": [
+            "encyclopedia.xml"
+          ],
+          "native_file": "ui_st_op22_root_rus_036_ca3734b04a19.xml"
+        },
+        "eng": {
+          "status": "exact",
+          "original_files": [
+            "encyclopedia.xml"
+          ],
+          "native_file": "ui_st_op22_root_eng_036_91dc060d590c.xml"
+        }
+      },
+      "kordon_doctor_dialog_0": {
+        "refs": [
+          "dialog:kordon_doctor_dialog:0"
+        ],
+        "core": true,
+        "rus": {
+          "status": "exact",
+          "original_files": [
+            "dialogs_arhara.xml"
+          ],
+          "native_file": "ui_st_op22_root_rus_024_c7c8e1d50020.xml"
+        },
+        "eng": {
+          "status": "exact",
+          "original_files": [
+            "dialogs_arhara.xml"
+          ],
+          "native_file": "ui_st_op22_root_eng_023_1dd47e205669.xml"
+        }
+      },
+      "kordon_doctor_dialog_3": {
+        "refs": [
+          "dialog:kordon_doctor_dialog:3"
+        ],
+        "core": true,
+        "rus": {
+          "status": "exact",
+          "original_files": [
+            "dialogs_arhara.xml"
+          ],
+          "native_file": "ui_st_op22_root_rus_024_c7c8e1d50020.xml"
+        },
+        "eng": {
+          "status": "exact",
+          "original_files": [
+            "dialogs_arhara.xml"
+          ],
+          "native_file": "ui_st_op22_root_eng_023_1dd47e205669.xml"
+        }
+      },
+      "arhara_shaxter_0": {
+        "refs": [
+          "dialog:arhara_shaxter:0"
+        ],
+        "core": true,
+        "rus": {
+          "status": "exact",
+          "original_files": [
+            "dialogs_arhara.xml"
+          ],
+          "native_file": "ui_st_op22_root_rus_004_6197b38a9018.xml"
+        },
+        "eng": {
+          "status": "exact",
+          "original_files": [
+            "dialogs_arhara.xml"
+          ],
+          "native_file": "ui_st_op22_root_eng_004_088db74447b8.xml"
+        }
+      },
+      "arhara_shaxter_6": {
+        "refs": [
+          "dialog:arhara_shaxter:6"
+        ],
+        "core": true,
+        "rus": {
+          "status": "exact",
+          "original_files": [
+            "dialogs_arhara.xml"
+          ],
+          "native_file": "ui_st_op22_root_rus_004_6197b38a9018.xml"
+        },
+        "eng": {
+          "status": "exact",
+          "original_files": [
+            "dialogs_arhara.xml"
+          ],
+          "native_file": "ui_st_op22_root_eng_004_088db74447b8.xml"
+        }
+      },
+      "snotvornoe_tele": {
+        "refs": [
+          "item:snotvornoe_tele:inv_name"
+        ],
+        "core": true,
+        "rus": {
+          "status": "exact",
+          "original_files": [
+            "devices.xml"
+          ],
+          "native_file": "ui_st_op22_root_rus_044_78ff4751485e.xml"
+        },
+        "eng": {
+          "status": "exact",
+          "original_files": [
+            "devices.xml"
+          ],
+          "native_file": "ui_st_op22_root_eng_043_b6e9698f0227.xml"
+        }
+      },
+      "shaxter_tele": {
+        "refs": [
+          "item:shaxter_tele:inv_name"
+        ],
+        "core": true,
+        "rus": {
+          "status": "exact",
+          "original_files": [
+            "devices.xml"
+          ],
+          "native_file": "ui_st_op22_root_rus_036_ca3734b04a19.xml"
+        },
+        "eng": {
+          "status": "exact",
+          "original_files": [
+            "devices.xml"
+          ],
+          "native_file": "ui_st_op22_root_eng_035_24e27e4d5ed0.xml"
+        }
+      }
+    },
+    "future_link_rule": "Original raw text key \u2192 current effective native text/rus or text/eng string node \u2192 referenced profile, phrase, item or article; mark preserved native variant instead of overwriting. Runtime73 actual Russian lookup only; English parser/static only."
+  },
+  "runtime_scope": {
+    "report100": "Actual synthetic flags and 3 original callbacks plus actual CSE/restrictors, clean exit; relocation requested but not verified, no native potion use, Cave or save. Not original Doctor dialogue or natural play.",
+    "report103": "Independent synthetic closure, native inventory visible, stash online 682 m away, stopped before any context click by combined safety gate. No potion/Cave/Miner/save. No identified failed safety subcondition.",
+    "manual_genuine_checkpoint": "Fresh IX checkpoint SHA5f0bb4... independent post-Zvez successful healing; not old OP save. Use new game preferred; only use checkpoint with root-confirmed current compatibility and never synthetic aliases."
+  }
+}

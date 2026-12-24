@@ -1,0 +1,123 @@
+--- a/src/xrGame/Inventory.cpp
++++ b/src/xrGame/Inventory.cpp
+@@ -14,6 +14,37 @@
+ #include "ui/UICarBodyWnd.h"
+ 
+ using namespace InventoryUtilities;
++
++// Original FUN_18086b2c0 config-directed owner/item/place-change notification.
++// This wave restores only the verified original belt branches (2 and 4).
++// Slot callbacks would activate unported nano-suit movement setters; do not
++// synthesize those events, infer placement from metadata, or emit on UI hover.
++static void NotifyOp22BeltPlaceChange(CInventory* inventory, CInventoryOwner* owner,
++    PIItem item, Op22ItemPlaceChange change)
++{
++    if (!IsGameTypeSingle() || !inventory || !owner || !item || item->m_pInventory != inventory ||
++        (change != Op22ItemPlaceChange::RemoveFromBelt && change != Op22ItemPlaceChange::PutToBelt))
++        return;
++
++    auto* actor = owner->cast_actor();
++    auto* game_item = item->cast_game_object();
++    if (!actor || &actor->inventory() != inventory || !actor->Local() || actor->getDestroy() || actor->object_removed() ||
++        !game_item || !game_item->Local() || game_item->getDestroy() || game_item->object_removed() ||
++        game_item->H_Parent() != actor)
++        return;
++
++    if (!pSettings || !pSettings->section_exist("maingame_ui") ||
++        !pSettings->line_exist("maingame_ui", "on_item_place_change"))
++        return;
++    const char* configured = pSettings->r_string("maingame_ui", "on_item_place_change");
++    luabind::functor<void> callback;
++    if (!ai().script_engine().functor(configured, callback))
++    {
++        Msg("! ERROR function [%s] not exist for on_item_place_change callback", configured);
++        return;
++    }
++    callback(actor->lua_game_object(), game_item->lua_game_object(), int(change));
++}
+ 
+ // what to block
+ u16	INV_STATE_LADDER = INV_STATE_BLOCK_ALL;
+@@ -610,6 +641,7 @@
+ 		if (it_belt != m_belt.end())
+ 		{
+ 			m_belt.erase(it_belt);
++            NotifyOp22BeltPlaceChange(this, m_pOwner, pIItem, Op22ItemPlaceChange::RemoveFromBelt);
+ 		}
+ 	}
+ 
+@@ -664,6 +696,7 @@
+ 		m_slots[pIItem->CurrSlot()].m_pIItem = nullptr;
+ 	}
+ 
++    const bool already_in_belt = std::find(m_belt.begin(), m_belt.end(), pIItem) != m_belt.end();
+ 	m_belt.insert(m_belt.end(), pIItem);
+ 
+ 	if (!in_slot)
+@@ -691,6 +724,10 @@
+ 	pIItem->object().processing_activate();
+ 
+ 	ReconcileItemPlacement(pIItem);
++    // Real new membership after native type, move hook and processing update.
++    if (!already_in_belt && pIItem->CurrPlace() == eItemPlaceBelt &&
++        std::find(m_belt.begin(), m_belt.end(), pIItem) != m_belt.end())
++        NotifyOp22BeltPlaceChange(this, m_pOwner, pIItem, Op22ItemPlaceChange::PutToBelt);
+ 
+ 	return true;
+ }
+@@ -730,6 +767,7 @@
+ 		if (m_belt.end() != it)
+ 		{
+ 			m_belt.erase(it);
++            NotifyOp22BeltPlaceChange(this, m_pOwner, pIItem, Op22ItemPlaceChange::RemoveFromBelt);
+ 		}
+ 
+ 		if (!IsGameTypeSingle())
+--- a/src/xrGame/InventoryOwner_script.cpp
++++ b/src/xrGame/InventoryOwner_script.cpp
+@@ -8,6 +8,7 @@
+ 
+ // Only the confirmed legacy RUCK destination is exported here.
+ struct op22_inventory_ruck_tag {};
++struct op22_item_place_change_tag {};
+ 
+ #pragma optimize("s",on)
+ void CInventoryOwner::script_register(lua_State *L)
+@@ -19,6 +20,16 @@
+ 			[
+ 				luabind::value("RUCK", 16)
+ 			],
++            class_<op22_item_place_change_tag>("item_place_change")
++            .enum_("place_change")
++            [
++                luabind::value("REMOVE_FROM_RUCK", int(Op22ItemPlaceChange::RemoveFromRuck)),
++                luabind::value("REMOVE_FROM_SLOT", int(Op22ItemPlaceChange::RemoveFromSlot)),
++                luabind::value("REMOVE_FROM_BELT", int(Op22ItemPlaceChange::RemoveFromBelt)),
++                luabind::value("PUT_TO_SLOT", int(Op22ItemPlaceChange::PutToSlot)),
++                luabind::value("PUT_TO_BELT", int(Op22ItemPlaceChange::PutToBelt)),
++                luabind::value("PUT_TO_RUCK", int(Op22ItemPlaceChange::PutToRuck))
++            ],
+ 			class_<CInventory>("CInventory")
+ 			.def("TotalWeight", &CInventory::TotalWeight)
+ 			.def("CalcTotalWeight", &CInventory::CalcTotalWeight)
+--- a/src/xrServerEntities/inventory_space.h
++++ b/src/xrServerEntities/inventory_space.h
+@@ -54,6 +54,18 @@
+ 	eItemPlaceRuck
+ };
+ 
++// Original OP item_place_change Lua enum; these values are notification codes,
++// not the serialized eItemPlace values above (original register FUN_1805cebb0).
++enum class Op22ItemPlaceChange : int
++{
++    RemoveFromRuck = 0,
++    RemoveFromSlot = 1,
++    RemoveFromBelt = 2,
++    PutToSlot = 3,
++    PutToBelt = 4,
++    PutToRuck = 5,
++};
++
+ struct SInvItemPlace
+ {
+ 	union

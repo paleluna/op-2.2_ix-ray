@@ -1,0 +1,82 @@
+--- a/gamedata/scripts/m_netpk.script
++++ b/gamedata/scripts/m_netpk.script
+@@ -3049,22 +3049,36 @@
+ 	self.bases = {
+ 		net_cse_alife_inventory_item(nil, mode)
+ 	}
++	-- Standalone STATE/UPDATE uses the paired native v137 wire, not the
++	-- original script_version 7 client_data format (co_props below).
+ 	self.st_props = {
+ 		{ name = 'ammo_current', type = 'u16', default = 0 },
+ 		{ name = 'ammo_elapsed', type = 'u16', default = 0 },
++		{ name = 'grenades_elapsed', type = 'u16', default = 0 },
+ 		{ name = 'weapon_state', type = 'u8',  default = 0 },
+ 		{ name = 'addon_flags',  type = 'u8',  default = 0 },
+ 		{ name = 'ammo_type',    type = 'u8',  default = 0 },
+-		{ name = 'cse_alife_item_weapon__unk1', type = 'u8', default = 0, ver = 6 } -- CS&SCoP
++		{ name = 'cse_alife_item_weapon__unk1', type = 'u8', default = 0 },
++		{ name = 'misfire', type = 'u8', default = 0 },
++		{ name = 'rt_zoom_factor', type = 'f32', default = 0 },
++		{ name = 'cur_scope', type = 'u8', default = 0 },
++		{ name = 'chamber_ammo_type', type = 'u8', default = 0 },
++		{ name = 'chamber_elapsed', type = 'u16', default = 0 }
+ 	}
+ 	self.up_props = {
+ 		{ name = 'condition',    type = 'q8',  default = 1 },
+ 		{ name = 'weapon_flags', type = 'u8',  default = 0 },
+ 		{ name = 'ammo_elapsed', type = 'u16', default = 0 },
++		{ name = 'grenades_elapsed', type = 'u16', default = 0 },
+ 		{ name = 'addon_flags',  type = 'u8',  default = 0 },
+ 		{ name = 'ammo_type',    type = 'u8',  default = 0 },
+ 		{ name = 'weapon_state', type = 'u8',  default = 0 },
+ 		{ name = 'weapon_zoom',  type = 'u8',  default = 0 },
++		{ name = 'misfire', type = 'u8', default = 0 },
++		{ name = 'rt_zoom_factor', type = 'f32', default = 0 },
++		{ name = 'cur_scope', type = 'u8', default = 0 },
++		{ name = 'chamber_ammo_type', type = 'u8', default = 0 },
++		{ name = 'chamber_elapsed', type = 'u16', default = 0 },
+ 	}
+ 	self.co_props = {
+ 		{ name = 'ammo_elapsed', type = 'u8',  default = 0          }, -- остаток патронов/зарядов в магазине/аддоне
+@@ -3099,14 +3113,17 @@
+ 
+ class "net_cse_alife_item_weapon_magazined_w_gl" (net_base)
+ function net_cse_alife_item_weapon_magazined_w_gl:__init(obj,mode)
+-	super(obj, mode, only_up(mode), "cse_alife_item_weapon_magazined_w_gl")
++	super(obj, mode, mode, "cse_alife_item_weapon_magazined_w_gl")
+ 	self.bases = {
+ 		net_cse_alife_item_weapon_magazined(nil, mode)
+ 	}
+-	self.st_props = {}
++	-- Current native WGL writes one mode byte after STATE base and
++	-- before UPDATE base. Client_data (mode 0) remains unchanged.
++	self.st_props = {
++		{ name = 'grenade_mode', type = 'u8', default = 0 }
++	}
+ 	self.up_props = {
+-		{ name = 'grenade_mode',  type = 'u8', default = 0 }, --'b8'
+-		{ name = 'grenade_count', type = 'u8', default = 0, ver = 8 }, --+LA
++		{ name = 'grenade_mode', type = 'u8', default = 0 }
+ 	}
+ 	self.co_props = {
+ 		{ name = 'grenade_type',  type = 'u8', default = 0 },
+@@ -3127,6 +3144,9 @@
+ 			end
+ 		end
+ 		self:_read_bases(ret,stpk,uppk)
++		if self._can_st then
++			self:_read_st_props(ret,stpk)
++		end
+ 	end
+ end
+ function net_cse_alife_item_weapon_magazined_w_gl:_write(data,stpk,uppk)
+@@ -3142,6 +3162,9 @@
+ 			end
+ 		end
+ 		self:_write_bases(data,stpk,uppk)
++		if self._can_st then
++			self:_write_st_props(data,stpk)
++		end
+ 	end
+ end
+ 

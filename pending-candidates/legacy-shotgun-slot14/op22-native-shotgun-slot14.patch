@@ -1,0 +1,237 @@
+--- a/src/xrGame/InventoryWeaponSlotLayout.h
++++ b/src/xrGame/InventoryWeaponSlotLayout.h
+@@ -4,6 +4,9 @@
+ #include "../xrServerEntities/inventory_space.h"
+ 
+ inline constexpr u16 kWeaponCycleNoGameAction = u16(-1);
++// OP inventory slot 13 uses the shifted IX physical index 14.
++inline constexpr u16 OP22_LEGACY_SHOTGUN_SLOT = POWER_BANK_SLOT;
++bool Op22LegacyWeaponSlotLayout();
+ 
+ bool InventorySecondarySlotPairingStrict();
+ 
+@@ -26,6 +29,7 @@
+ 
+ class CInventory;
+ class CInventoryItem;
++bool InventoryOp22SlotAcceptsItem(CInventoryItem* item, u16 slotId);
+ bool InventoryAnySidearmCellOccupied(const CInventory& inv);
+ 
+ bool InventoryHolsterPistolSlotActiveInSettings();
+--- a/src/xrGame/InventoryWeaponSlotLayout.cpp
++++ b/src/xrGame/InventoryWeaponSlotLayout.cpp
+@@ -2,7 +2,27 @@
+ #include "InventoryWeaponSlotLayout.h"
+ #include "Inventory.h"
+ #include "inventory_item.h"
++#include "Level.h"
+ #include "../xrEngine/xr_level_controller.h"
++
++// Do not reinterpret the generic IX-Ray power-bank layout outside OP SP.
++bool Op22LegacyWeaponSlotLayout()
++{
++	return pSettings && g_pGamePersistent && IsGameTypeSingle() &&
++		pSettings->section_exist("op22_compatibility") &&
++		pSettings->line_exist("op22_compatibility", "legacy_shotgun_slot") &&
++		pSettings->r_bool("op22_compatibility", "legacy_shotgun_slot");
++}
++
++bool InventoryOp22SlotAcceptsItem(CInventoryItem* item, u16 slotId)
++{
++	if (!Op22LegacyWeaponSlotLayout() || !item)
++		return true;
++	const bool isLegacyWeapon = item->BaseSlot() == OP22_LEGACY_SHOTGUN_SLOT;
++	if (slotId != OP22_LEGACY_SHOTGUN_SLOT && !isLegacyWeapon)
++		return true;
++	return slotId == OP22_LEGACY_SHOTGUN_SLOT && isLegacyWeapon && item->cast_weapon();
++}
+ 
+ bool InventorySecondarySlotPairingStrict()
+ {
+@@ -86,6 +106,16 @@
+ 
+ u16 InventoryWeaponHotkeyToInventorySlot(u16 gameActionCmd)
+ {
++	if (Op22LegacyWeaponSlotLayout())
++	{
++		switch (gameActionCmd)
++		{
++		case kWPN_4: return OP22_LEGACY_SHOTGUN_SLOT;
++		case kWPN_5: return GRENADE_SLOT;
++		case kWPN_6: return BINOCULAR_SLOT;
++		case kWPN_7: return BOLT_SLOT;
++		}
++	}
+ 	if (gameActionCmd == kWPN_7)
+ 	{
+ 		return PISTOL_SLOT_NEW;
+@@ -106,17 +136,20 @@
+ {
+ xr_vector<u16> g_weaponCycleSlots;
+ bool g_weaponCycleLoaded = false;
++bool g_weaponCycleOp22 = false;
+ 
+ void BuildDefaultWeaponCycleSlots()
+ {
+ 	g_weaponCycleSlots.clear();
+ 	g_weaponCycleSlots.push_back(KNIFE_SLOT);
+-	if (InventoryHolsterPistolSlotActiveInSettings())
++	if (!g_weaponCycleOp22 && InventoryHolsterPistolSlotActiveInSettings())
+ 	{
+ 		g_weaponCycleSlots.push_back(PISTOL_SLOT_NEW);
+ 	}
+ 	g_weaponCycleSlots.push_back(INV_SLOT_2);
+ 	g_weaponCycleSlots.push_back(INV_SLOT_3);
++	if (g_weaponCycleOp22)
++		g_weaponCycleSlots.push_back(OP22_LEGACY_SHOTGUN_SLOT);
+ 	g_weaponCycleSlots.push_back(GRENADE_SLOT);
+ 	g_weaponCycleSlots.push_back(ARTEFACT_SLOT);
+ }
+@@ -124,6 +157,7 @@
+ void LoadWeaponCycleSlots()
+ {
+ 	g_weaponCycleSlots.clear();
++	g_weaponCycleOp22 = Op22LegacyWeaponSlotLayout();
+ 
+ 	if (pSettings != nullptr && pSettings->line_exist("inventory", "weapon_cycle_slots"))
+ 	{
+@@ -157,7 +191,7 @@
+ 
+ xr_span<const u16> InventoryWeaponCycleSlots()
+ {
+-	if (!g_weaponCycleLoaded)
++	if (!g_weaponCycleLoaded || g_weaponCycleOp22 != Op22LegacyWeaponSlotLayout())
+ 	{
+ 		LoadWeaponCycleSlots();
+ 	}
+@@ -166,6 +200,17 @@
+ 
+ u16 InventoryWeaponSlotToGameAction(u16 slotId)
+ {
++	if (Op22LegacyWeaponSlotLayout())
++	{
++		switch (slotId)
++		{
++		case OP22_LEGACY_SHOTGUN_SLOT: return kWPN_4;
++		case GRENADE_SLOT: return kWPN_5;
++		case BINOCULAR_SLOT: return kWPN_6;
++		case BOLT_SLOT: return kWPN_7;
++		case PISTOL_SLOT_NEW: return kWeaponCycleNoGameAction;
++		}
++	}
+ 	if (slotId == PISTOL_SLOT_NEW)
+ 	{
+ 		return kWPN_7;
+--- a/src/xrGame/Inventory.cpp
++++ b/src/xrGame/Inventory.cpp
+@@ -539,6 +539,8 @@
+ bool CInventory::Slot(u16 slot_id, PIItem pIItem, bool bNotActivate, bool strict_placement)
+ {
+ 	VERIFY(pIItem);
++	if (m_pOwner && m_pOwner->cast_actor() && !InventoryOp22SlotAcceptsItem(pIItem, slot_id))
++		return false;
+ 
+ 	if (ItemFromSlot(slot_id) == pIItem)
+ 	{
+@@ -1039,7 +1041,7 @@
+ 			return false;
+ 		}
+ 
+-		u16 slot = u16(cmd - kWPN_1 + 1);
++		const u16 slot = InventoryWeaponHotkeyToInventorySlot(cmd);
+ 		if (flags & CMD_START)
+ 		{
+ 			ActiveWeapon(slot);
+@@ -1065,7 +1067,11 @@
+ 		b_send_event = true;
+ 		if (flags & CMD_START)
+ 		{
+-			if (GetActiveSlot() == PISTOL_SLOT_NEW && ActiveItem() != nullptr)
++			if (Op22LegacyWeaponSlotLayout())
++			{
++				ActiveWeapon(InventoryWeaponHotkeyToInventorySlot(cmd));
++			}
++			else if (GetActiveSlot() == PISTOL_SLOT_NEW && ActiveItem() != nullptr)
+ 			{
+ 				Activate(NO_ACTIVE_SLOT);
+ 			}
+@@ -1083,7 +1089,7 @@
+ 		const u16 slotForDevice = InventoryWeaponHotkeyToInventorySlot(cmd);
+ 		// Pavel: для ножа и болта нам не нужны проверки
+ 		// Они нормально достаются / убираются с детектором в руках
+-		if (flags & CMD_START && cmd != kWPN_1 && cmd != kWPN_6 && slotForDevice != NO_ACTIVE_SLOT)
++		if (flags & CMD_START && slotForDevice != KNIFE_SLOT && slotForDevice != BOLT_SLOT && slotForDevice != NO_ACTIVE_SLOT)
+ 		{
+ 			// Pavel: Не достаем другое оружие, если прицеливаемся из текущего оружия
+ 			attachable_hud_item* i0 = g_player_hud->attached_item(0);
+@@ -1630,6 +1636,9 @@
+ 		return false;
+ 	}
+ 
++	if (m_pOwner && m_pOwner->cast_actor() && !InventoryOp22SlotAcceptsItem(pIItem, slot_id))
++		return false;
++
+ 	if (!GetOwner()->CanPutInSlot(pIItem, slot_id))
+ 	{
+ 		return false;
+--- a/src/xrGame/HudPdaAnimator.cpp
++++ b/src/xrGame/HudPdaAnimator.cpp
+@@ -591,7 +591,10 @@
+ 		case kWPN_4:
+ 		case kWPN_5:
+ 		case kWPN_6:
+-		{
++		case kWPN_7:
++		{
++			if (cmd == kWPN_7 && !Op22LegacyWeaponSlotLayout())
++				return false;
+ 			if (GetState() == eHiding || GetState() == eHidden)
+ 			{
+ 				return false;
+@@ -602,7 +605,7 @@
+ 				return false;
+ 			}
+ 
+-			u16 slot = u16(cmd - kWPN_1 + 1);
++			const u16 slot = InventoryWeaponHotkeyToInventorySlot(cmd);
+ 			PIItem item_from_slot = m_manager->Parent()->inventory().ItemFromSlot(slot);
+ 			if (item_from_slot != nullptr && !m_manager->Parent()->inventory().IsSlotBlocked(item_from_slot))
+ 			{
+--- a/src/xrGame/PowerBank.cpp
++++ b/src/xrGame/PowerBank.cpp
+@@ -3,6 +3,7 @@
+ #include "PowerCell.h"
+ #include "Actor.h"
+ #include "Inventory.h"
++#include "InventoryWeaponSlotLayout.h"
+ #include "ai_object_location.h"
+ #include "alife_simulator_base.h"
+ #include "alife_simulator.h"
+@@ -224,6 +225,8 @@
+ 
+ CInventoryItem* PowerBank::GetEquipedPowerBank()
+ {
++	if (Op22LegacyWeaponSlotLayout())
++		return nullptr;
+ 	if (CActor* act = Actor())
+ 	{
+ 		if (PIItem item_from_slot = act->inventory().ItemFromSlot(POWER_BANK_SLOT))
+--- a/src/xrGame/IPowerManager.cpp
++++ b/src/xrGame/IPowerManager.cpp
+@@ -2,6 +2,7 @@
+ #include "IPowerManager.h"
+ #include "Actor.h"
+ #include "Inventory.h"
++#include "InventoryWeaponSlotLayout.h"
+ #include "ai_object_location.h"
+ #include "alife_simulator_base.h"
+ #include "alife_simulator.h"
+@@ -48,6 +49,8 @@
+ 
+ PowerBank* IPowerManager::GetPowerBank()
+ {
++	if (Op22LegacyWeaponSlotLayout())
++		return nullptr;
+ 	if (CActor* act = Actor())
+ 	{
+ 		if (PIItem item_from_slot = act->inventory().ItemFromSlot(POWER_BANK_SLOT))

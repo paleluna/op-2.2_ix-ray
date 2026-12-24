@@ -1,0 +1,43 @@
+{
+  "status": "OFFLINE_ORIGINAL_ACTUAL_PE_AND_ARCHIVED_ISOLATED_COLOR_HELPERS_MODEL_PASS",
+  "manifest_sha": "9e43c329471123d5220978dfb898c4faaed7de07e27ddea0836eb8400a81782d",
+  "native_color_header": "d32f63ef4408d783844a4403614e89291ef40dbff5f55746397fa727a865458e",
+  "original_decomp_sha": "5925245a354098fe92a3f2d4ee57c9bfec131a22bf96c402b940a3169f0b39cb",
+  "original_retry_sha": "2ccb63082d2b8739e12091776f5604b2cba7eca0504b6616665af60f330ac84e",
+  "original_pe_sha": "9ae0ad19a48aeab09e9f78b96dafe72cbbe4543bda2f2221c3f7a30dbfc5fe4d",
+  "original_pe_va": "0x18008fe70",
+  "original_file_offset": "0x8f270",
+  "original_body_length": 146,
+  "original_body_sha": "0e2be3eb1aaf8dc2dbe6f2b3b9c9e528277eb95648438ee567561efb05586365",
+  "original_signature": "retry line2796 registration -> FUN18054c320 lines797380-385 function_commiter<unsigned_int (*)(unsigned_int,unsigned_int)>",
+  "original_decoded_operation": "build 0xff000000 via channels; NOT AND input RGB; build (alpha & 0xff)<<24, OR and return unsigned 32-bit",
+  "original_isolated_identity": {
+    "scripts/affects/booster.script": [
+      "gamedata.dbz_patch",
+      45446195,
+      "d6e11646",
+      "65ace76beaa8a894677c099de9685c635db3540648258917b512d781d5bcb52a",
+      "8581f459bc776807ef4bfefe22faabac6f2ae130dc38f210e1dc4b68c791204f",
+      "00e544d2e5715177a603a8c882182fadd51e75c139ad1e0bd6d442aafad4c53d"
+    ],
+    "scripts/affects/sickness.script": [
+      "gamedata.db_bdata_0",
+      52009254,
+      "0aafc668",
+      "a85493096d907add6b62efd1057bd39112b23538d2fbb32b0e5360fac6744d67",
+      "8a71f1e242d2284778527bea5c25bfd98070ad8f52b201514f844c3154964142",
+      "1358e10b4bfc20caea7bf1f450f3be095682ae4a88200b6c3f19c36fcb90056a"
+    ]
+  },
+  "lua_dll_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "full_script_syntax_pass": 4,
+  "model_cases": 550,
+  "direct_colors_alpha_boundary": 108,
+  "missing_export_repro_cases": 4,
+  "normal_booster_cases": 144,
+  "booster_terminal_cases": 144,
+  "cure_cases": 144,
+  "guarded_noop_cases": 6,
+  "scope": "Actual original PE bytes read only, exact current/archive helper and real Lua DLL with explicit original/current channel-operation Lua stand-in. No original PE function or native actual UI runtime execution.",
+  "source_live_game_save_untouched": true
+}

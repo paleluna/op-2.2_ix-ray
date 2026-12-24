@@ -1,0 +1,102 @@
+--- a/gamedata/scripts/op22_compat.script
++++ b/gamedata/scripts/op22_compat.script
+@@ -412,5 +412,5 @@
+ 
+ -- IX inventory slots from EInventorySlots. Zero denotes no active slot.
+-slots={NO_ACT_SLOT=0,KNIFE=1,PISTOL=2,RIFLE=3,BOLT=6,OUTFIT=7,PDA=8,DETECTOR_ARTS=9,TORCH=10,SHOTGUN=14,BIODEV=15}
++slots={NO_ACT_SLOT=0,KNIFE=1,PISTOL=2,RIFLE=3,BINOCULAR=5,BOLT=6,OUTFIT=7,PDA=8,DETECTOR_ARTS=9,TORCH=10,SHOTGUN=14,BIODEV=15}
+ function slot_count() return 27 end
+ function matches_slot(owner,wanted,slot)
+--- a/gamedata/scripts/drrr.script
++++ b/gamedata/scripts/drrr.script
+@@ -58,7 +58,7 @@
+ 	ini = config
+ 	
+-	slot0_id = (db.actor:item_in_slot(0) and db.actor:item_in_slot(0):id()) or -1
+-	slot1_id = (db.actor:item_in_slot(1) and db.actor:item_in_slot(1):id()) or -1
+-	slot2_id = (db.actor:item_in_slot(2) and db.actor:item_in_slot(2):id()) or -1
++	slot0_id = (db.actor:item_in_slot(op22_compat.slots.KNIFE) and db.actor:item_in_slot(op22_compat.slots.KNIFE):id()) or -1
++	slot1_id = (db.actor:item_in_slot(op22_compat.slots.PISTOL) and db.actor:item_in_slot(op22_compat.slots.PISTOL):id()) or -1
++	slot2_id = (db.actor:item_in_slot(op22_compat.slots.RIFLE) and db.actor:item_in_slot(op22_compat.slots.RIFLE):id()) or -1
+ 	slot6_id = (db.actor:item_in_slot(op22_compat.slots.OUTFIT) and db.actor:item_in_slot(op22_compat.slots.OUTFIT):id()) or -1
+ 
+@@ -136,5 +136,5 @@
+ 		has_info("teleport_started") or
+ 		not db.actor:alive() or
+-		(db.actor:active_slot() == 4 and screen.fov < 60)
++		(db.actor:active_slot() == op22_compat.slots.BINOCULAR and screen.fov < 60)
+ 	then return end
+ 
+--- a/gamedata/scripts/fly.script
++++ b/gamedata/scripts/fly.script
+@@ -39,5 +39,5 @@
+ 	if not has_info("actor_fly") then return end
+ 
+-	if db.actor:active_slot() == 5 or db.actor:item_in_slot(op22_compat.slots.OUTFIT) then
++	if db.actor:active_slot() == op22_compat.slots.BOLT or db.actor:item_in_slot(op22_compat.slots.OUTFIT) then
+ 		-- достали болт или одели броню
+ 		stop()
+--- a/gamedata/scripts/xr_conditions.script
++++ b/gamedata/scripts/xr_conditions.script
+@@ -250,5 +250,5 @@
+ -- Проверка, что лучшее оружие персонажа - пистолет
+ function best_pistol(actor, npc)
+-	local pistol = npc:item_in_slot(1)
++	local pistol = npc:item_in_slot(op22_compat.slots.PISTOL)
+ 	if pistol ~= nil then
+ 		return true
+@@ -610,5 +610,5 @@
+      printf("_bp: hit_by_actor_awm: %s", iif(hit_by_actor_awm, "true", "false"))
+      if hit_by_actor_awm then
+-      local weapon = db.actor:item_in_slot(2)
++      local weapon = db.actor:item_in_slot(op22_compat.slots.RIFLE)
+      if weapon and weapon:section() == "wpn_awm_new" then
+         return hit_by_actor_awm
+@@ -623,6 +623,6 @@
+      printf("_bp: hit_by_actor_eagle: %s", iif(hit_by_actor_eagle, "true", "false"))
+      if hit_by_actor_eagle then
+-      local weapon = db.actor:item_in_slot(1)
+-     if weapon and weapon:section() == "wpn_eagle_m2" and not db.actor:item_in_slot(2) then
++      local weapon = db.actor:item_in_slot(op22_compat.slots.PISTOL)
++     if weapon and weapon:section() == "wpn_eagle_m2" and not db.actor:item_in_slot(op22_compat.slots.RIFLE) then
+         return hit_by_actor_eagle
+       end
+@@ -635,5 +635,5 @@
+ 	local sak_mono_killed_right = t ~= nil and t.killer == actor:id()
+ 	if sak_mono_killed_right then
+-		local weapon = db.actor:item_in_slot(1)
++		local weapon = db.actor:item_in_slot(op22_compat.slots.PISTOL)
+ 		if weapon and weapon:section() == "wpn_svd_foto" then
+ 			return sak_mono_killed_right
+@@ -648,5 +648,5 @@
+ 	printf("_bp: killed_by_actor_svd: %s", iif(killed_by_actor_svd, "true", "false"))
+      if killed_by_actor_svd then
+-      local weapon = db.actor:item_in_slot(2)
++      local weapon = db.actor:item_in_slot(op22_compat.slots.RIFLE)
+      if weapon and weapon:section() == "wpn_svd_foto" then
+ 	return killed_by_actor_svd
+@@ -661,6 +661,6 @@
+ 	printf("_bp: killed_by_actor_eagle: %s", iif(killed_by_actor_eagle, "true", "false"))
+      if killed_by_actor_eagle then
+-      local weapon = db.actor:item_in_slot(1)
+-     if weapon and weapon:section() == "wpn_eagle_m2" and not db.actor:item_in_slot(2)
++      local weapon = db.actor:item_in_slot(op22_compat.slots.PISTOL)
++     if weapon and weapon:section() == "wpn_eagle_m2" and not db.actor:item_in_slot(op22_compat.slots.RIFLE)
+  then
+ 	return killed_by_actor_eagle
+@@ -1532,5 +1532,5 @@
+ -- для сюжета по Теням
+ function in_timer_pftp(actor, npc, p)
+-	return in_timer(actor, npc, p) and db.actor:item_in_slot(1) and db.actor:item_in_slot(1):section() == "snp_pftp"
++	return in_timer(actor, npc, p) and db.actor:item_in_slot(op22_compat.slots.PISTOL) and db.actor:item_in_slot(op22_compat.slots.PISTOL):section() == "snp_pftp"
+ end
+ 
+--- a/gamedata/scripts/akill/test_pistols.script
++++ b/gamedata/scripts/akill/test_pistols.script
+@@ -35,5 +35,5 @@
+ 
+ function test_pistols_death()
+-	local wpn = db.actor:item_in_slot(1)
++	local wpn = db.actor:item_in_slot(op22_compat.slots.PISTOL)
+ 	if not has_info("arny_test_start") or has_info("arny_test_have") or db.actor:active_slot() ~= op22_compat.slots.PISTOL or not wpn then return end
+ 	weapons_states(wpn:section())

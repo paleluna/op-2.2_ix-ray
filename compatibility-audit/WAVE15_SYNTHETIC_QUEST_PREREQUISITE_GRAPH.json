@@ -1,0 +1,1236 @@
+{
+  "schema": "op22_synthetic_quest_dependency_graph_v1",
+  "status": "STATIC_DESIGN_NO_GAME_RUN",
+  "classification": {
+    "R": "read/retain genuine state",
+    "S": "synthetic reconstructed or placement (not ordinary progression)",
+    "C": "actual native callback/interaction under test",
+    "U": "unresolved runtime observation required"
+  },
+  "source_manifest": "WAVE15_SYNTHETIC_QUEST_PREREQUISITE_SOURCES.json",
+  "source_manifest_sha256": "f4924a0c91993a905a6fd5f919c46a6e937ab9e7d11c41b2735dd4c0459b134c",
+  "nodes": [
+    {
+      "id": "checkpoint",
+      "classification": "R",
+      "description": "Genuine native IX source copy, actor alive normal HUD, no protected save, exact task + prior info states",
+      "requires": [],
+      "source_anchors": [
+        {
+          "path": "gamedata/configs/gameplay/info_arhara.xml",
+          "anchor": "<info_portion id=\"zvezdochet_talk_start\">",
+          "verified_lines": [
+            4553
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/configs/gameplay/tasks_storyline.xml",
+          "anchor": "<game_task id=\"storyline_eliminate_gunslinger\">",
+          "verified_lines": [
+            1466
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "doctor_identity",
+      "classification": "R",
+      "description": "Real Doctor SID9503 and actual online NPC name/level; no created replacement",
+      "requires": [
+        "checkpoint"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/configs/game_story_ids.ltx",
+          "anchor": "9503  = \"Doktor1\"",
+          "verified_lines": [
+            670
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/spawns/all.spawn",
+          "anchor": "0xf1c10",
+          "kind": "binary_reference"
+        },
+        {
+          "path": "gamedata/configs/scripts/esc/esc_doktor1.ltx",
+          "anchor": "on_info = {+kordon_doctor_dialog_start} walker2",
+          "verified_lines": [
+            9
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "doctor_placement",
+      "classification": "S",
+      "description": "Native same-level actor placement near actual NPC; traversal not tested",
+      "requires": [
+        "doctor_identity"
+      ],
+      "source_anchors": [
+        {
+          "path": "ixray/src/xrGame/script_game_object2.cpp",
+          "anchor": "void CScriptGameObject::SetActorPosition(Fvector pos)",
+          "verified_lines": [
+            386
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/levels/l01_escape/level.ai",
+          "anchor": "offline directed node41965",
+          "kind": "binary_reference"
+        }
+      ],
+      "level": "l01_escape",
+      "approach_reference": {
+        "vertex": 41965,
+        "position": [
+          -211.4,
+          -23.176,
+          -128.8
+        ]
+      },
+      "runtime_safe_position_preflight_required": true
+    },
+    {
+      "id": "doctor_dialog",
+      "classification": "C",
+      "description": "Real visible dialogue and original phrase0 then phrase3; no pregranted completion flag",
+      "requires": [
+        "doctor_placement"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/configs/gameplay/dialogs_arhara.xml",
+          "anchor": "<dialog id=\"kordon_doctor_dialog\">",
+          "verified_lines": [
+            1141
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "ixray/src/xrGame/PhraseScript.cpp",
+          "anchor": "void CDialogScriptHelper::Action",
+          "verified_lines": [
+            129,
+            177
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "doctor_phrase_inputs",
+      "classification": "S",
+      "description": "Alternative synthetic prerequisite input only, replicate exact original ordered phrase0 and3 info inputs and explicit actions",
+      "requires": [
+        "doctor_identity"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/configs/gameplay/dialogs_arhara.xml",
+          "anchor": "<dialog id=\"kordon_doctor_dialog\">",
+          "verified_lines": [
+            1141
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "ixray/src/xrGame/PhraseScript.cpp",
+          "anchor": "void CDialogScriptHelper::Action",
+          "verified_lines": [
+            129,
+            177
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ],
+      "omit": [
+        "actual dialog UI/partner, phrase graph traversal, walking"
+      ],
+      "ordered_info": [
+        "helping_fox",
+        "kordon_doctor_dialog_start"
+      ]
+    },
+    {
+      "id": "doctor_info_dispatch",
+      "classification": "C",
+      "description": "Native give_info cascade delivers authored info and articles once; no duplicate info-bound actions",
+      "requires": [],
+      "source_anchors": [
+        {
+          "path": "gamedata/configs/gameplay/info_arhara.xml",
+          "anchor": "<info_portion id=\"kordon_doctor_dialog_start\">",
+          "verified_lines": [
+            4353
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "ixray/src/xrGame/PhraseScript.cpp",
+          "anchor": "void CDialogScriptHelper::Action",
+          "verified_lines": [
+            129,
+            177
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "ixray/src/xrGame/inventory_owner_info.cpp",
+          "anchor": "bool CInventoryOwner::OnReceiveInfo",
+          "verified_lines": [
+            63
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "ixray/src/xrGame/inventory_owner_info.cpp",
+          "anchor": "void CInventoryOwner::TransferInfo",
+          "verified_lines": [
+            144
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ],
+      "requires_any": [
+        "doctor_dialog",
+        "doctor_phrase_inputs"
+      ]
+    },
+    {
+      "id": "doctor_reward",
+      "classification": "C",
+      "description": "Original explicit sak.add_medkit; native medkit and potion delivery IDs",
+      "requires": [
+        "doctor_info_dispatch"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/sak.script",
+          "anchor": "function add_medkit(",
+          "verified_lines": [
+            831
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/configs/gameplay/dialogs_arhara.xml",
+          "anchor": "<dialog id=\"kordon_doctor_dialog\">",
+          "verified_lines": [
+            1141
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "cave_box_spawn",
+      "classification": "C",
+      "description": "Original explicit new_inventory16; Cave box gv2880/lv32285 and exact custom spawn_supplies",
+      "requires": [
+        "doctor_reward"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/arhara_dialog.script",
+          "anchor": "function new_inventory16(",
+          "verified_lines": [
+            267
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/configs/scripts/treasure/m_inventory_box16.ltx",
+          "anchor": "[spawn]",
+          "verified_lines": [
+            1
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "cave_art_val_restrictors",
+      "classification": "C",
+      "description": "Original explicit af_part_monolit_spawn; cave art gv2880/lv32286 and exact three Val restrictions",
+      "requires": [
+        "cave_box_spawn"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/arhara_dialog.script",
+          "anchor": "function af_part_monolit_spawn(",
+          "verified_lines": [
+            272
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/spawn_restrictor.script",
+          "anchor": "function bandit_krisyk_done_sr(",
+          "verified_lines": [
+            1291
+          ],
+          "kind": "exact_checked_source_anchor",
+          "additional_verified": {
+            "function bandit_krisyk_done_sr1(": [
+              1298
+            ],
+            "function bandit_krisyk_done_sr2(": [
+              1305
+            ]
+          }
+        },
+        {
+          "path": "gamedata/configs/scripts/val/bandit_krisyk_done_sr.ltx",
+          "anchor": "on_actor_inside = {-bandit_krisyk_done}",
+          "verified_lines": [
+            5
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ],
+      "val": {
+        "graph": 1084,
+        "nodes": [
+          217656,
+          218650,
+          218610
+        ],
+        "radii": [
+          3.2,
+          2.2,
+          2.2
+        ]
+      }
+    },
+    {
+      "id": "stash_preflight",
+      "classification": "R",
+      "description": "Actual original stash identity, online client, open storage transaction preflight",
+      "requires": [
+        "cave_art_val_restrictors"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/spawns/all.spawn",
+          "anchor": "0xe5415",
+          "kind": "binary_reference"
+        },
+        {
+          "path": "gamedata/scripts/kostya_dialog.script",
+          "anchor": "function peshera_start(",
+          "verified_lines": [
+            101
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "stash_placement",
+      "classification": "S",
+      "description": "Optional same-level actual native position to approach stash, not inside geometry",
+      "requires": [
+        "stash_preflight"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/levels/l01_escape/level.ai",
+          "anchor": "offline directed node9831",
+          "kind": "binary_reference"
+        },
+        {
+          "path": "ixray/src/xrGame/script_game_object2.cpp",
+          "anchor": "void CScriptGameObject::SetActorPosition(Fvector pos)",
+          "verified_lines": [
+            386
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ],
+      "level": "l01_escape",
+      "approach_reference": {
+        "vertex": 9831,
+        "position": [
+          -250.6,
+          -24.7901,
+          -134.4
+        ]
+      },
+      "runtime_safe_position_preflight_required": true
+    },
+    {
+      "id": "potion_use",
+      "classification": "C",
+      "description": "Actual native item use and original permission/weight gate; original rejected bottle behavior retained",
+      "requires": [
+        "stash_preflight"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/callbacks/callback_use.script",
+          "anchor": "[\"snotvornoe_tele\"]",
+          "verified_lines": [
+            147
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/spawn_level_changer.script",
+          "anchor": "function telepot_allowed(",
+          "verified_lines": [
+            425
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ],
+      "optional_precedes": [
+        "stash_placement"
+      ]
+    },
+    {
+      "id": "potion_custody",
+      "classification": "C",
+      "description": "Real same-ID inventory ownership transfer to original Cordon stash and lock, protected exceptions",
+      "requires": [
+        "potion_use"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/kostya_dialog.script",
+          "anchor": "function peshera_start(",
+          "verified_lines": [
+            101
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/protected_items.script",
+          "anchor": "function actor_items_keep(",
+          "verified_lines": [
+            217
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "cave_blockade",
+      "classification": "C",
+      "description": "Original blockade restriction, actual id in OP2 variable, actual peshera_go and difficulty branch",
+      "requires": [
+        "potion_custody"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/kostya_dialog.script",
+          "anchor": "function peshera_start(",
+          "verified_lines": [
+            101
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "native_cave_transition",
+      "classification": "C",
+      "description": "Actual input restriction, original timer, native level changer story9799/shape and world load, original cleanup",
+      "requires": [
+        "cave_blockade"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/spawn_level_changer.script",
+          "anchor": "function jumpTo(",
+          "verified_lines": [
+            384
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/spawn_level_changer.script",
+          "anchor": "function teleport_start(",
+          "verified_lines": [
+            479
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/timers.script",
+          "anchor": "function CTimer:__init()",
+          "verified_lines": [
+            7
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ],
+      "destination": {
+        "level": "peshera",
+        "graph": 2880,
+        "level_vertex": 32280
+      },
+      "forbid_direct_jump_for_this_target": true
+    },
+    {
+      "id": "cave_environment",
+      "classification": "R",
+      "description": "Actual native cave owner, indoor weather/keyframes, torch state, clean swap, HUD/sync, save protection clear",
+      "requires": [
+        "native_cave_transition"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/level_weathers.script",
+          "anchor": "function WeatherManager:reset()",
+          "verified_lines": [
+            296
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/binders/bind_actor.script",
+          "anchor": "spawn_level_changer.remove_old_teleport()",
+          "verified_lines": [
+            230
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "cave_real_pickups",
+      "classification": "C",
+      "description": "Actual original box/artifact pickup; native parent IDs, original Inventory and OP2 registry callback",
+      "requires": [
+        "cave_environment"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/binders/bind_actor.script",
+          "anchor": "kostya_dialog.checking_taken_item(obj)",
+          "verified_lines": [
+            713
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/kostya_dialog.script",
+          "anchor": "function peshera_go(",
+          "verified_lines": [
+            93
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/inventory.script",
+          "anchor": "function CInventory:got(",
+          "verified_lines": [
+            48
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/configs/scripts/treasure/m_inventory_box16.ltx",
+          "anchor": "[spawn]",
+          "verified_lines": [
+            1
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "cave_synthetic_ingredients",
+      "classification": "S",
+      "description": "Alternative target-specific synthetic actual native ingredient creation/ownership only; no custody/return parity",
+      "requires": [
+        "cave_environment"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/arhara_dialog.script",
+          "anchor": "function peshera_veshabar_have(",
+          "verified_lines": [
+            280
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/inventory.script",
+          "anchor": "function CInventory:got(",
+          "verified_lines": [
+            48
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ],
+      "scope_only": "Miner inventory gate and actual dialog effects",
+      "forbid_fake_registry": true
+    },
+    {
+      "id": "miner_inventory_gate",
+      "classification": "C",
+      "description": "Actual predicate possession counts, negative one real item left uncollected; no forced gate",
+      "requires": [],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/arhara_dialog.script",
+          "anchor": "function peshera_veshabar_have(",
+          "verified_lines": [
+            280
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/inventory.script",
+          "anchor": "function CInventory:got(",
+          "verified_lines": [
+            48
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ],
+      "requires_any": [
+        "cave_real_pickups",
+        "cave_synthetic_ingredients"
+      ],
+      "counts": {
+        "af_dik_1": 5,
+        "af_part_monolit": 1,
+        "af_power_3": 1,
+        "wpn_usas20": 1,
+        "exo_military_outfit": 1,
+        "wpn_eagle_mark": 1,
+        "af_vyvert_green": 1,
+        "karta_peschera": 1
+      }
+    },
+    {
+      "id": "miner_placement",
+      "classification": "S",
+      "description": "Native same-level vetted approach near real Miner SID9999; cave traversal not tested",
+      "requires": [
+        "miner_inventory_gate"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/configs/game_story_ids.ltx",
+          "anchor": "9999  = \"peshera_shaxter\"",
+          "verified_lines": [
+            783
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/spawns/all.spawn",
+          "anchor": "0x5d11c1",
+          "kind": "binary_reference"
+        },
+        {
+          "path": "gamedata/levels/peshera/level.ai",
+          "anchor": "offline directed node510",
+          "kind": "binary_reference"
+        },
+        {
+          "path": "ixray/src/xrGame/script_game_object2.cpp",
+          "anchor": "void CScriptGameObject::SetActorPosition(Fvector pos)",
+          "verified_lines": [
+            386
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ],
+      "level": "peshera",
+      "approach_reference": {
+        "vertex": 510,
+        "position": [
+          -188.3,
+          -2.2122,
+          -73.5
+        ]
+      },
+      "runtime_safe_position_preflight_required": true
+    },
+    {
+      "id": "miner_dialog",
+      "classification": "C",
+      "description": "Actual hello_dialog_2 + arhara_shaxter_0 UI, real phrase graph final actor phase",
+      "requires": [
+        "miner_placement"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/configs/gameplay/dialogs_arhara.xml",
+          "anchor": "<dialog id=\"arhara_shaxter\">",
+          "verified_lines": [
+            1954
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/configs/gameplay/characters_arhara.xml",
+          "anchor": "<specific_character id=\"peshera_shaxter\"",
+          "verified_lines": [
+            141
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "miner_info_dispatch",
+      "classification": "C",
+      "description": "arhara_shaxter_start and encyclopedy; native attached article/SMS/one Sidor restriction and tutorial articles",
+      "requires": [
+        "miner_dialog"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/configs/gameplay/info_arhara.xml",
+          "anchor": "<info_portion id=\"arhara_shaxter_start\">",
+          "verified_lines": [
+            4458
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/configs/gameplay/info_encyclopedia.xml",
+          "anchor": "<info_portion id=\"encyclopedy\">",
+          "verified_lines": [
+            5
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/restr_spawn.script",
+          "anchor": "function esc_restrictor_sidor_sms_sr(",
+          "verified_lines": [
+            665
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "miner_return_reward_strip",
+      "classification": "C",
+      "description": "Original native return item delivery then script inventory stripping, preserve original exceptions",
+      "requires": [
+        "miner_info_dispatch"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/arhara_dialog.script",
+          "anchor": "function arhara_shaxter_done(",
+          "verified_lines": [
+            317
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/arhara_dialog.script",
+          "anchor": "function shaxter_izaytie_habara(",
+          "verified_lines": [
+            292
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "return_delivery_order",
+      "classification": "U",
+      "description": "Observe actual return potion survives intended delivery-vs-strip ordering; never regrant to pass",
+      "requires": [
+        "miner_return_reward_strip"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/arhara_dialog.script",
+          "anchor": "function shaxter_izaytie_habara(",
+          "verified_lines": [
+            292
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "miner_world_portals",
+      "classification": "C",
+      "description": "Original explicit callbacks create 3 CSE/story portals and Cordon restriction",
+      "requires": [
+        "miner_return_reward_strip"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/spawn_restrictor.script",
+          "anchor": "function breakup_after_peshera(",
+          "verified_lines": [
+            464
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/spawn_level_changer.script",
+          "anchor": "function create_lc(",
+          "verified_lines": [
+            400
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ],
+      "story_ids": [
+        17000,
+        17001,
+        17002
+      ]
+    },
+    {
+      "id": "return_custody_guard",
+      "classification": "R",
+      "description": "Requires real pickups lineage (not synthetic ingredients) and observed return item + original actor/stash/registry IDs",
+      "requires": [
+        "cave_real_pickups",
+        "return_delivery_order",
+        "miner_world_portals"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/kostya_dialog.script",
+          "anchor": "function peshera_end(",
+          "verified_lines": [
+            129
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "return_actual_use",
+      "classification": "C",
+      "description": "Native return item use, original gates and cleanup, native return graph59/lv42632",
+      "requires": [
+        "return_custody_guard"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/callbacks/callback_use.script",
+          "anchor": "[\"shaxter_tele\"]",
+          "verified_lines": [
+            152
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/kostya_dialog.script",
+          "anchor": "function peshera_end(",
+          "verified_lines": [
+            129
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/spawn_level_changer.script",
+          "anchor": "function jumpTo(",
+          "verified_lines": [
+            384
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ],
+      "destination": {
+        "level": "l01_escape",
+        "graph": 59,
+        "level_vertex": 42632
+      }
+    },
+    {
+      "id": "return_registry_cleanup",
+      "classification": "U",
+      "description": "Observe actual container removal/registry cleanup, original global release scope and saved restore; no invented correction",
+      "requires": [
+        "return_actual_use"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/kostya_dialog.script",
+          "anchor": "function peshera_end(",
+          "verified_lines": [
+            129
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/op22_compat.script",
+          "anchor": "local function values(self)",
+          "verified_lines": [
+            3
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "return_save_reload",
+      "classification": "C",
+      "description": "Actual native fresh save/reload reconstructs native world, custody, timer, registry, quest info",
+      "requires": [
+        "return_actual_use",
+        "return_registry_cleanup"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/binders/bind_actor.script",
+          "anchor": "spawn_level_changer.remove_old_teleport()",
+          "verified_lines": [
+            230
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "ixray/src/xrGame/alife_storage_manager.cpp",
+          "anchor": "PerformIDgen(id)",
+          "verified_lines": [
+            200
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    },
+    {
+      "id": "sidor_target_info_input",
+      "classification": "S",
+      "description": "Alternative separately scoped Cordon Sidor restriction target; absent prior flag and restriction, native give_info arhara_shaxter_start once",
+      "requires": [
+        "checkpoint"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/configs/gameplay/info_arhara.xml",
+          "anchor": "<info_portion id=\"arhara_shaxter_start\">",
+          "verified_lines": [
+            4458
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/restr_spawn.script",
+          "anchor": "function esc_restrictor_sidor_sms_sr(",
+          "verified_lines": [
+            665
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ],
+      "omit": [
+        "Miner dialog/actions",
+        "Cave transfer/return/custody",
+        "three portals",
+        "breakup restriction",
+        "encyclopedy"
+      ]
+    },
+    {
+      "id": "sidor_restrictor",
+      "classification": "C",
+      "description": "Actual original restriction and actor enter; trigger exact callback/timer",
+      "requires": [],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/restr_spawn.script",
+          "anchor": "function esc_restrictor_sidor_sms_sr(",
+          "verified_lines": [
+            665
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/scripts/arhara_dialog.script",
+          "anchor": "function sidor_piyn_sms(",
+          "verified_lines": [
+            2471
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ],
+      "requires_any": [
+        "return_save_reload",
+        "sidor_target_info_input"
+      ]
+    },
+    {
+      "id": "sidor_timer_door",
+      "classification": "C",
+      "description": "Actual 20-sec original timer yields open_door_sidor, native door normal use; no synthetic outcome grant",
+      "requires": [
+        "sidor_restrictor"
+      ],
+      "source_anchors": [
+        {
+          "path": "gamedata/scripts/arhara_dialog.script",
+          "anchor": "function otkryvaem_door_sidora(",
+          "verified_lines": [
+            2476
+          ],
+          "kind": "exact_checked_source_anchor"
+        },
+        {
+          "path": "gamedata/configs/scripts/esc/esc_trader_door.ltx",
+          "anchor": "+open_door_sidor",
+          "verified_lines": [
+            7
+          ],
+          "kind": "exact_checked_source_anchor"
+        }
+      ]
+    }
+  ],
+  "topological_order": [
+    "checkpoint",
+    "doctor_identity",
+    "sidor_target_info_input",
+    "doctor_placement",
+    "doctor_phrase_inputs",
+    "doctor_dialog",
+    "doctor_info_dispatch",
+    "doctor_reward",
+    "cave_box_spawn",
+    "cave_art_val_restrictors",
+    "stash_preflight",
+    "stash_placement",
+    "potion_use",
+    "potion_custody",
+    "cave_blockade",
+    "native_cave_transition",
+    "cave_environment",
+    "cave_real_pickups",
+    "cave_synthetic_ingredients",
+    "miner_inventory_gate",
+    "miner_placement",
+    "miner_dialog",
+    "miner_info_dispatch",
+    "miner_return_reward_strip",
+    "return_delivery_order",
+    "miner_world_portals",
+    "return_custody_guard",
+    "return_actual_use",
+    "return_registry_cleanup",
+    "return_save_reload",
+    "sidor_restrictor",
+    "sidor_timer_door"
+  ],
+  "edges": [
+    {
+      "from": "checkpoint",
+      "to": "doctor_identity",
+      "kind": "requires"
+    },
+    {
+      "from": "doctor_identity",
+      "to": "doctor_placement",
+      "kind": "requires"
+    },
+    {
+      "from": "doctor_placement",
+      "to": "doctor_dialog",
+      "kind": "requires"
+    },
+    {
+      "from": "doctor_identity",
+      "to": "doctor_phrase_inputs",
+      "kind": "requires"
+    },
+    {
+      "from": "doctor_dialog",
+      "to": "doctor_info_dispatch",
+      "kind": "requires_any"
+    },
+    {
+      "from": "doctor_phrase_inputs",
+      "to": "doctor_info_dispatch",
+      "kind": "requires_any"
+    },
+    {
+      "from": "doctor_info_dispatch",
+      "to": "doctor_reward",
+      "kind": "requires"
+    },
+    {
+      "from": "doctor_reward",
+      "to": "cave_box_spawn",
+      "kind": "requires"
+    },
+    {
+      "from": "cave_box_spawn",
+      "to": "cave_art_val_restrictors",
+      "kind": "requires"
+    },
+    {
+      "from": "cave_art_val_restrictors",
+      "to": "stash_preflight",
+      "kind": "requires"
+    },
+    {
+      "from": "stash_preflight",
+      "to": "stash_placement",
+      "kind": "requires"
+    },
+    {
+      "from": "stash_preflight",
+      "to": "potion_use",
+      "kind": "requires"
+    },
+    {
+      "from": "stash_placement",
+      "to": "potion_use",
+      "kind": "optional_precedes"
+    },
+    {
+      "from": "potion_use",
+      "to": "potion_custody",
+      "kind": "requires"
+    },
+    {
+      "from": "potion_custody",
+      "to": "cave_blockade",
+      "kind": "requires"
+    },
+    {
+      "from": "cave_blockade",
+      "to": "native_cave_transition",
+      "kind": "requires"
+    },
+    {
+      "from": "native_cave_transition",
+      "to": "cave_environment",
+      "kind": "requires"
+    },
+    {
+      "from": "cave_environment",
+      "to": "cave_real_pickups",
+      "kind": "requires"
+    },
+    {
+      "from": "cave_environment",
+      "to": "cave_synthetic_ingredients",
+      "kind": "requires"
+    },
+    {
+      "from": "cave_real_pickups",
+      "to": "miner_inventory_gate",
+      "kind": "requires_any"
+    },
+    {
+      "from": "cave_synthetic_ingredients",
+      "to": "miner_inventory_gate",
+      "kind": "requires_any"
+    },
+    {
+      "from": "miner_inventory_gate",
+      "to": "miner_placement",
+      "kind": "requires"
+    },
+    {
+      "from": "miner_placement",
+      "to": "miner_dialog",
+      "kind": "requires"
+    },
+    {
+      "from": "miner_dialog",
+      "to": "miner_info_dispatch",
+      "kind": "requires"
+    },
+    {
+      "from": "miner_info_dispatch",
+      "to": "miner_return_reward_strip",
+      "kind": "requires"
+    },
+    {
+      "from": "miner_return_reward_strip",
+      "to": "return_delivery_order",
+      "kind": "requires"
+    },
+    {
+      "from": "miner_return_reward_strip",
+      "to": "miner_world_portals",
+      "kind": "requires"
+    },
+    {
+      "from": "cave_real_pickups",
+      "to": "return_custody_guard",
+      "kind": "requires"
+    },
+    {
+      "from": "return_delivery_order",
+      "to": "return_custody_guard",
+      "kind": "requires"
+    },
+    {
+      "from": "miner_world_portals",
+      "to": "return_custody_guard",
+      "kind": "requires"
+    },
+    {
+      "from": "return_custody_guard",
+      "to": "return_actual_use",
+      "kind": "requires"
+    },
+    {
+      "from": "return_actual_use",
+      "to": "return_registry_cleanup",
+      "kind": "requires"
+    },
+    {
+      "from": "return_actual_use",
+      "to": "return_save_reload",
+      "kind": "requires"
+    },
+    {
+      "from": "return_registry_cleanup",
+      "to": "return_save_reload",
+      "kind": "requires"
+    },
+    {
+      "from": "checkpoint",
+      "to": "sidor_target_info_input",
+      "kind": "requires"
+    },
+    {
+      "from": "return_save_reload",
+      "to": "sidor_restrictor",
+      "kind": "requires_any"
+    },
+    {
+      "from": "sidor_target_info_input",
+      "to": "sidor_restrictor",
+      "kind": "requires_any"
+    },
+    {
+      "from": "sidor_restrictor",
+      "to": "sidor_timer_door",
+      "kind": "requires"
+    }
+  ],
+  "scope": [
+    "P1A actual Doctor conversation+synthetic positioning",
+    "P1C synthetic original phase inputs to prepare P2 actual Cave transition",
+    "P3A actual Cave loot + synthetic same-level Miner positioning + actual dialogue/return",
+    "P3B synthetic ingredients gate only; not return custody",
+    "P5 separate Sidor target only"
+  ],
+  "notes": [
+    "Sources are current active DEV/native source hashes. Original dialogue resources checked separately by preceding anchors audit.",
+    "Offline route coordinates are reference-only. Runtime identity/nav/surface safety preflight required.",
+    "All live actions belong to parent-exclusive isolated fixtures only; no gameplay or edits performed by this design."
+  ]
+}

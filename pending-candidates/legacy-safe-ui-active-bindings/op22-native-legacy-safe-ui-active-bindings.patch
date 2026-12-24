@@ -1,0 +1,44 @@
+--- a/src/xrUI/Widgets/UIListWnd.h
++++ b/src/xrUI/Widgets/UIListWnd.h
+@@ -118,7 +118,7 @@
+     void create_active_back();
+     void destroy_active_back();
+ 
+-    CUIScrollBar* m_ScrollBar;
++    CUIScrollBar* m_ScrollBar = nullptr;
+     CGameFont* m_pFont;
+ 
+     bool _initListScrollBar(Fvector2 size);
+--- a/src/xrUI/Widgets/UIListWnd_script.cpp
++++ b/src/xrUI/Widgets/UIListWnd_script.cpp
+@@ -39,6 +39,15 @@
+ 				.def("RemoveAll", &CUIListWnd::RemoveAll)
+ 				.def("SetScrollBarProfile", &CUIListWnd::SetScrollBarProfile)
+ 				.def("ScrollBar", &CUIListWnd::ScrollBar)
++                // OP legacy list scroll values are actual scrollbar row values.
++                .def("GetPageScrollSize", +[](CUIListWnd* self) {
++                    const CUIScrollBar* bar = self->ScrollBar();
++                    return bar ? bar->GetPageSize() : 0;
++                })
++                .def("GetCurrentScrollPos", +[](CUIListWnd* self) {
++                    const CUIScrollBar* bar = self->ScrollBar();
++                    return bar ? bar->GetScrollPos() : 0;
++                })
+ 				.def("ReinitScrollBar", &CUIListWnd::ReinitScrollBar)
+ 				.def("EnableScrollBar", &CUIListWnd::EnableScrollBar)
+ 				.def("IsScrollBarEnabled", &CUIListWnd::IsScrollBarEnabled)
+--- a/src/xrUI/Widgets/UIStatic_script.cpp
++++ b/src/xrUI/Widgets/UIStatic_script.cpp
+@@ -63,6 +63,12 @@
+ 		.def("GetTextureRect",		&CUIStatic::GetTextureRect_script)
+ 
+         .def("SetOriginalRect",		&CUIStatic::SetTextureRect_script)
++        // OP legacy overload uses origin and dimensions, not two corners.
++        .def("SetOriginalRect", +[](CUIStatic* self, float x, float y, float width, float height) {
++            Frect rect;
++            rect.set(x, y, x + width, y + height);
++            self->SetTextureRect(rect);
++        })
+         .def("GetOriginalRect",		&CUIStatic::GetTextureRect_script)
+ 
+ 		.def("SetStretchTexture",	&CUIStatic::SetStretchTexture)

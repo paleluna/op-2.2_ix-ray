@@ -1,0 +1,227 @@
+{
+  "tag": "repair01",
+  "bin": "bin_ixray_wave15",
+  "appdata": "_appdata_ixray_grid_repair01",
+  "scripts": "_op22_grid_scripts_repair01",
+  "config_clone_alias": "_op22_grid_configs_repair01",
+  "fsgame": "fsgame_grid_repair01.ltx",
+  "config_sha": "166e3579498ca7f2218ddf3efef4dd4d4e8639307264e4118a305df61f670242",
+  "seed_name": "op22_grid_repair01_seed",
+  "seed_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "seed_size": 2150016,
+  "seed_proof_sha": "a8250de2676c42843e0efffcc83f3597b24720cdcf0ee902edbd647c6c7b5f8e",
+  "native_repair_patch_sha": "983d89d98665f37b5b03d56849039c1cb899c49b73a10949a74f55b93a686acc",
+  "paired_repair_lua_sha": "fa8df49ae001ec2e5893cf7d55ab8360a3d866d772e82566ad8d145c98e80184",
+  "pair_mode": "clone-old-all",
+  "exact_config_pair": {
+    "system.ltx": {
+      "live_before": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+      "clone_after": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848"
+    },
+    "ui/inventory_new_16.xml": {
+      "live_before": "e070d64a2971b88698598b1c5f560d807daa0c30e509d812592d291eb62da402",
+      "clone_after": "d1ebaa9a2dbe9c2b9784cba768f78d1507fce76ba70c0b5c455a4d29aec09250"
+    },
+    "ui/inventory_new.xml": {
+      "live_before": "01f86ee0861dcac8085f7706ccbd36852b6a51cbec3cf07452b400be14bb6ab2",
+      "clone_after": "e8f61fd7c12f51de088cf14f6f5e58e7f83214e9b24349591fd3013978dc4f4b"
+    },
+    "text/rus/ui_st_keybinding.xml": {
+      "live_before": "0596b3dc7b2397a58409c048cdade7d7cddcafb4234db7575ffa62dcf73c83b3",
+      "clone_after": "129d780856e0b9ea9c2dd65d24e806c2804a8d0eac4f475336d40cc93afd1958"
+    },
+    "text/rus/ui_st_ixray.xml": {
+      "live_before": "42b0d8816f89ac9bf6f83a543ec5f4d68be9b67c6882fd61e41e1b0218d4b04f",
+      "clone_after": "b452a29c26acb6c893f2d63f1617d91f949ed4faef316a8dcabd1cd7f3a96d46"
+    },
+    "text/eng/ui_st_keybinding.xml": {
+      "live_before": "6ccb49dcbdce70e05bd9dea7147e3b43aac72f9cb9724cef14c34ab6faeec06b",
+      "clone_after": "e5e9c0aa9a8d8a55031d1ac6c2e1292bb111fb83cbe005968fad8e857f90d732"
+    },
+    "text/eng/ui_st_ixray.xml": {
+      "live_before": "17738f150e967bb6434bd2c1768f37563242e44a8d993964d223023a263f5cbf",
+      "clone_after": "892571a565bea625f68a1a31d70819eda391dfd174912672688a0a82eca2939d"
+    }
+  },
+  "stage_paired_postimages": {
+    "src/xrGame/InventoryWeaponSlotLayout.h": "e581f931b25f07088b1a6998a01ae9f849720875762ad152d41f7b062dd3980c",
+    "src/xrGame/InventoryWeaponSlotLayout.cpp": "070afc920a1aef24b6da7bee66728e0cc7dc5ed305849bb4de7a22bc6df7beb7",
+    "src/xrGame/Inventory.cpp": "bae90ad6486288c8d59b1d73092fae176fae7bb0454aeb69ead77afec4e3b98f",
+    "src/xrGame/HudPdaAnimator.cpp": "56f731e2d087bed4b9a60c38aabb2e6f74e1f0eb8460c901af4bd3b14232e7ac",
+    "src/xrGame/PowerBank.cpp": "98f08d2c72572d7ddb8925cfe50a38d6aef41eab5ffe6ccd6d99c9478f96ca1b",
+    "src/xrGame/IPowerManager.cpp": "46e958e6f4406e64546c11c966182f568b026649bafd8e4c854b1d00b6ef55cc",
+    "src/xrGame/ActorCondition.cpp": "f6e0d55786e11f8c59ae1b99f01130691eca3f3759ef5353481aba10b910ed3b",
+    "src/xrGame/ui/UIActorMenuBase_callbacks.cpp": "15805f9397ffe3137914a1d3ed6a2e64461d7f9c4e845a1b8c166449b9fdcf69",
+    "gamedata/scripts/m_netpk.script": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+    "gamedata/scripts/actor_menu.script": "fa0f8dcd95d3dce625ce32e8d8642578bb33b4cd88e2de7c5322d9cdc7c9cdb2",
+    "gamedata/scripts/pda_addons.script": "7d6731d16988e8541c4debbd2721cd50da81647260d926173c97b13ac17a98d1"
+  },
+  "config_param_before_sha": "5eb4276bab0d05bd508cb7851f6cb917e66a0b0a260e1993e8afb730774dc7fe",
+  "config_param_after_sha": "7d11e48b3538696582ebf122a0d332b726818849d30da803fc36aafc5755b12e",
+  "payloads": {
+    "repair_check.script": {
+      "before": "74474937cb88cfdda2231f39a0dd4a0678b7bee6d52c3ab4581c098acc90b866",
+      "after": "819c96641a06004a0bbabdf75a089467bdb9ae95ef94656e6d74667fddbb8361"
+    },
+    "actor_menu.script": {
+      "before": "fa0f8dcd95d3dce625ce32e8d8642578bb33b4cd88e2de7c5322d9cdc7c9cdb2",
+      "after": "ccdf996ebee7d0f369d03fc5f98bc768c52d7a0d18255b7a3ef979be85c9c93c"
+    },
+    "binders/bind_actor.script": {
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "a5130d78b52dd2930fec756c71c3dc8a6d7600d0d5190aa6459c437021bf72c8"
+    },
+    "op22_outfit_repair_probe.script": {
+      "before": null,
+      "after": "e2638688a39c67a35aca1f605ef2e85b94e3e217d1fc73cbccf852702d92d764"
+    }
+  },
+  "native_lua_compiler_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "sample_config_sha": {
+    "outfit": "ba4fee824c87d5b63e640bf32563c15791404493b246f72e312ecc7b9bc7181a",
+    "items": "4151dace6568a89e93018e1be7141aa1d2278d67afae72617882829e0f4b32c4",
+    "original_sound": "d6a98dc15819948bfc4d6bfd602a8e470e0b97a5898c3826fc58403a14c8eb7b"
+  },
+  "scope": "Actual original nonweapon outfit repair physical drag with real held state only; no synthetic drag/direct callback. Gate verifies native ID and actual foreground PID. Real physical input via separately approved native UI only.",
+  "build": {
+    "bin": "bin_ixray_wave15",
+    "stage_sha": "21af6860eb7b87c9041e1995c60111a791fcd2990f4d087b39550950a29fa3d4",
+    "verified_sha": "f305f513f404271c59acd33c199089e35ead67320fd778c81a09c35a8897ef52",
+    "stage_report": "WAVE15_BUILD_STAGE.json",
+    "verified_report": "WAVE15_BUILD_VERIFIED.json",
+    "build_patch": "wave15-frozen97-native-patch-groups-shotgun-slot14-satiety-outfit-repair",
+    "files": {
+      "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+      "xrGame.dll": "0a86a1a3098abc2bdfb567cb5af35f2e737b9d0d88056d66daf3e204a051eaa2",
+      "xrScripts.dll": "bdc53bbc540193e2e38402375f5b69e77b978088baf129879c5416ea03148a59",
+      "xrCore.dll": "14a6136b8af4b2f9394af51ab8a9a37aaa7ff85b796f0646b05a647cf9a15e1b",
+      "xrEngineCore.dll": "d127428f40b59d15c84f75d34bd65c0a97a8222c9ef7104fec05ffbfa6c9898d",
+      "xrUI.dll": "9799b70e8b26ccabe9c974013577b373f840ff6cecd79ba7b453fc52ccdb86c7",
+      "xrRender_R2.dll": "ea546841cd73341fc72a3fdef5bfa769d09100089343724d36bd5aaa25e0e520",
+      "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+      "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+      "xrEngine.pdb": "7416150a2f964b00cad6fe01e11b1c1b3655b86e48676cab41578648c385c762",
+      "xrGame.pdb": "93991f6b0427cd0968c0c56522dba84ca26cfa744d1c7a7bd3eba993892d8f99",
+      "xrScripts.pdb": "96f3e30c05149198edfb2a320afd33828ca36963dd1f108b4cfd70c6580fbc52",
+      "xrCore.pdb": "d0ea3f7ac8496329b7fe051c80cb2c1cf11553b88c4ed32c84eb33a0b95e5651",
+      "xrEngineCore.pdb": "a84c4efa0321b879674b2c0da7f736bda00e640a42c24c00e6bca2dfd83b2885",
+      "xrUI.pdb": "1161a36afac01bd37dc9e8c86892922ab92f0338366c939438de57a5c749015c",
+      "xrRender_R2.pdb": "38fd19b4c400eaf5a69c2406733adea56e73cdd02cd2217d6c7856822717c470"
+    },
+    "file_stamps": {
+      "xrEngine.exe": {
+        "size": 9019904,
+        "mtime_ns": 1798032132000000000
+      },
+      "xrGame.dll": {
+        "size": 28873216,
+        "mtime_ns": 1798054248000000000
+      },
+      "xrScripts.dll": {
+        "size": 2194944,
+        "mtime_ns": 1798031766000000000
+      },
+      "xrCore.dll": {
+        "size": 3061248,
+        "mtime_ns": 1798023434000000000
+      },
+      "xrEngineCore.dll": {
+        "size": 2905088,
+        "mtime_ns": 1798043222000000000
+      },
+      "xrUI.dll": {
+        "size": 2695680,
+        "mtime_ns": 1798048750000000000
+      },
+      "xrRender_R2.dll": {
+        "size": 3807744,
+        "mtime_ns": 1798043312000000000
+      },
+      "lua51.dll": {
+        "size": 552960,
+        "mtime_ns": 1798011956000000000
+      },
+      "lzo2.dll": {
+        "size": 182784,
+        "mtime_ns": 1798011956000000000
+      },
+      "xrEngine.pdb": {
+        "size": 11218944,
+        "mtime_ns": 1798032132000000000
+      },
+      "xrGame.pdb": {
+        "size": 308490240,
+        "mtime_ns": 1798054248000000000
+      },
+      "xrScripts.pdb": {
+        "size": 29102080,
+        "mtime_ns": 1798031766000000000
+      },
+      "xrCore.pdb": {
+        "size": 29716480,
+        "mtime_ns": 1798023434000000000
+      },
+      "xrEngineCore.pdb": {
+        "size": 29396992,
+        "mtime_ns": 1798043222000000000
+      },
+      "xrUI.pdb": {
+        "size": 33255424,
+        "mtime_ns": 1798048750000000000
+      },
+      "xrRender_R2.pdb": {
+        "size": 42979328,
+        "mtime_ns": 1798043312000000000
+      }
+    },
+    "codeview": {
+      "xrEngine.exe": {
+        "pdb": "xrEngine.pdb",
+        "guid": "d07a1d8f-36b5-43ec-8f68-bb97daa96ec3",
+        "age": 3
+      },
+      "xrGame.dll": {
+        "pdb": "xrGame.pdb",
+        "guid": "d7bd2b4f-eac7-4d58-99ce-f7a46757d103",
+        "age": 1
+      },
+      "xrScripts.dll": {
+        "pdb": "xrScripts.pdb",
+        "guid": "9ee5c1be-cccc-4cd8-9d79-f9229d2d95cf",
+        "age": 8
+      },
+      "xrCore.dll": {
+        "pdb": "xrCore.pdb",
+        "guid": "b3cbb119-5d07-4921-8a53-69a02aab8d55",
+        "age": 2
+      },
+      "xrEngineCore.dll": {
+        "pdb": "xrEngineCore.pdb",
+        "guid": "22015da6-c523-4758-b8bc-b6a1093be760",
+        "age": 5
+      },
+      "xrUI.dll": {
+        "pdb": "xrUI.pdb",
+        "guid": "443aefdd-2377-4bfd-84b6-ac75e51eb019",
+        "age": 1
+      },
+      "xrRender_R2.dll": {
+        "pdb": "xrRender_R2.pdb",
+        "guid": "e75c411b-34fe-4086-b51e-6b2382aef11d",
+        "age": 6
+      }
+    }
+  },
+  "result": "EXACT_ROOT_WAVE15_NATIVE_STAGE_AND_CLONE_ONLY_PAIR_DRY_VERIFIED",
+  "rejected_pair_modes": [
+    "clone-repair-only: old live system520aa, not final c51d59",
+    "live-final: old live repair_check744749, not exact paired fa8df49"
+  ],
+  "physical_input_status": "Not run. Approved actual native foreground held mouse input required; no synthetic drag or OS input driver. Actual native C++ build verified, physical native runtime untested.",
+  "fixture_files_sha256": {
+    "op22_outfit_repair_probe.script": "1532978e0b250cd8dfb7f0955135fce8824f18ef3795f9082d9d0887ba4ca932",
+    "repair_fixture_plan_v2.py": "8954aef6fc5dacfaef62b68998a205a615ac9083cb04935053042d59738f27ff",
+    "run_repair_only.ps1": "2e6fd07768f668af505aae4db4145fb160ef7ef63bd05c22a008ea3b0116b4a7",
+    "verify_repair_runtime_v2.py": "4f374c346057ea52af2a9cbda70f4f558e23544cf66e6ea53c65149660ff127c"
+  }
+}

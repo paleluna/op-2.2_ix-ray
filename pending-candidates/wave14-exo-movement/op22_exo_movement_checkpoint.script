@@ -1,0 +1,89 @@
+-- Wave14 isolated report84 physical charged Exo resave checkpoint. Native medkit and F5 only.
+local TAG,APP,SCRIPTS,CONFIG="@@TAG@@","@@APP@@","@@SCRIPTS@@","@@CONFIG@@"
+local run={phase="init",done=false,stable=0,med=false,saved=false}
+local EID,MID=1189,39451
+local function norm(s) return (s:gsub("\\","/"):lower():gsub("/+$",""):gsub("^%./","")) end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""));local function exact(a,sub) assert(fs:path_exist(a));local p=norm(fs:update_path(a,""));return p==sub or p==root.."/"..sub end
+ assert(exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and save_extension()==".scop","checkpoint fixture alias refused")
+end
+local function log(s) guard();local f=assert(io.open(APP.."/op22_exo_move_"..TAG..".probe","a"));f:write(s.."\n");f:close();SemiLog("OP22 EXO MOVE CHECKPOINT "..s) end
+local function now()return device().dwtime_continual end
+local function finite(n)return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function valid_vec(v)return v and finite(v.x) and finite(v.y) and finite(v.z)end
+local function close(a,b,t)return finite(a) and finite(b) and math.abs(a-b)<=(t or .000002)end
+local function dist(x,y)return math.sqrt((x.x-y.x)^2+(x.y-y.y)^2+(x.z-y.z)^2)end
+local function terminal(ok,why)if run.done then return end;run.done=true;log("CHECKPOINT_DONE "..(ok and "PASS" or "PARTIAL").." medkit_dispatches="..(run.med and 1 or 0).." quicksave_dispatches="..(run.saved and 1 or 0).." no_story_writes=true no_actor_setters=true external_native_save_verification_required=true reason="..why)end
+local function keys_clear()
+ for _,n in ipairs({"kLEFT","kRIGHT","kUP","kDOWN","kFWD","kBACK","kL_STRAFE","kR_STRAFE","kUSE","kJUMP","kACCEL","kCROUCH","kSPRINT_TOGGLE","kINVENTORY","kPDA","kQUIT","kQUICK_SAVE","kQUICK_LOAD","kWPN_FIRE","kWPN_ZOOM","kUSE_MEDKIT","kUSE_BANDAGE"})do local code=key_bindings[n];if type(code)=="number" and any_binded_key_for_action_pressed_c(code)~=false then return false end end
+ for _,n in ipairs({"DIK_MOUSE_1","DIK_MOUSE_2","DIK_MOUSE_3"})do local k=DIK_keys[n];if type(k)~="number" or key_state(k)~=false then return false end end
+ return true
+end
+local function basic(a)
+ return level.present() and level.name()=="l01_escape" and db and db.actor and a:id()==0 and a:id()==db.actor:id() and a:alive() and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and not game.has_active_tutorial() and level.is_ui_shown() and not level.main_input_receiver() and not a:is_talking() and has_info("intro_dream_done") and not Timer:has("op22_intro_dream_retry") and not is_god_mode() and get_console():get_bool("g_no_clip")==false and keys_clear() and a:has_info("zvezdochet_talk_start") and a:has_info("x_first_run") and a:has_info("global_dialogs") and not a:has_info("helping_fox") and not a:has_info("kordon_doctor_dialog_start") and not a:has_info("peshera_go") and not story_object(91)
+end
+local function ready(a)return basic(a) and not a:has_info("actor_cant_move") and not a:get_movement_state(EMovementStates.eReal,EMoveCommand.mcAnyMove) and not a:get_movement_state(EMovementStates.eReal,EMoveCommand.mcJumpSeq)end
+local function bound(name,expected)
+ local code=key_bindings[name];if type(code)~="number" or level.is_block_action(code)~=false or any_binded_key_for_action_pressed_c(code)~=false then return end
+ for slot=0,1 do local k=bind_to_dik(code,slot);if k==expected and type(k)=="number" and k>0 and dik_to_bind(k)==code and key_state(k)==false then return k end end
+end
+local function tap(name,dik)
+ local k=bound(name,dik);if not k then return false end;local a=pcall(level.press_action,k);local b=pcall(level.release_action,k);log("CHECKPOINT_NATIVE_INPUT action="..name.." dik="..k.." press_ok="..tostring(a).." release_ok="..tostring(b));return a and b
+end
+local function safe(a)
+ local p=a:position();local hp,rad,psy=a.health,a.radiation,a.psy_health
+ if not(valid_vec(p) and finite(hp) and finite(rad) and finite(psy)) or hp<=.01 or rad>.20 or psy<.50 then return false,"unsafe_condition" end
+ if not run.origin then run.origin={x=p.x,y=p.y,z=p.z} end
+ if dist(run.origin,p)>1.0 then return false,"stationary_displacement_limit" end
+ if run.last_hp and hp<run.last_hp-.003 or run.minrad and rad>run.minrad+.015 or run.maxpsy and psy<run.maxpsy-.015 then return false,"actual_damage_or_exposure" end
+ run.last_hp=math.max(run.last_hp or hp,hp);run.minrad=math.min(run.minrad or rad,rad);run.maxpsy=math.max(run.maxpsy or psy,psy)
+ if a:enemy_see_actor()~=false then return false,"native_enemy_visibility" end
+ local tm=now();if run.risk and tm-run.risk<150 then return true end;run.risk=tm
+ if not amk_anoms or type(amk_anoms.get_nearest_anomaly_for_pos)~="function" or type(amk_anoms.is_anomaly)~="function" or type(db.zone_by_name)~="table" or type(db.creatures)~="table" or type(isAliveEntity)~="function" then return false,"risk_registry_unavailable" end
+ local _,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(p);if not finite(d) or d<3 then return false,"registered_anomaly_margin" end
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid())then local q=z:position();if not valid_vec(q) or dist(p,q)<6 then return false,"online_anomaly_margin" end end end
+ for _,o in pairs(db.creatures)do if o and o:id()~=0 and isAliveEntity(o)then local q=o:position();if not valid_vec(q)then return false,"unknown_creature_position" end;if dist(p,q)<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy)then local en=o:best_enemy();if o:see(a)~=false or en and en:id()==0 then return false,"native_hostile_vision_or_target" end;local st=db.storage and db.storage[o:id()];if not run.med and not (dist(p,q)>=25 and o:name():match("^rat_%a+%d+$") and st and st.active_section=="mob_home")then return false,"near_hostile_before_input" end end end end
+ return true
+end
+local function inv(a)
+ local n,k,exo,med,loose=0,0,nil,nil,0
+ a:iterate_inventory(function(dummy,x) if x then if x:section()=="exo_military_outfit" then n=n+1;if x:id()==EID then exo=x end elseif x:section()=="akkumulytor" then loose=loose+1 end;if x:section()=="medkit" then k=k+1;if x:id()==MID then med=x end end end;return false end,a)
+ local eq=a:item_in_slot(op22_compat.slots.OUTFIT);local se=server_object(EID);local sm=server_object(MID)
+ if not(exo and eq and eq:id()==EID and se)then return nil end
+ assert(n==1 and loose==0 and exo:parent() and exo:parent():id()==a:id() and se.parent_id==a:id() and se:section_name()=="exo_military_outfit","physical Exo identity changed")
+ local x=exo:get_exo_outfit();local q=x:get_charge_info();local codec=m_netpk.get(se,1);assert(codec:isOk());local d=codec:get();assert(d.weight_override==true and close(d.weight,18) and close(d.radiation,0) and d.battery_section=="akkumulytor" and d.battery_charge==204 and q.section=="akkumulytor" and close(q.charge,.8,1/255) and close(exo:item_weight(),18) and close(exo:condition(),1,.005) and not d.__tail,"physical source charge/mass/radiation changed")
+ local p=net_packet();p:w_begin(0);se:STATE_Write(p);p:r_seek(p:w_tell()-#d.battery_section-2-9);assert(p:r_u8()==1 and close(p:r_float(),18) and close(p:r_float(),0) and p:r_stringZ()=="akkumulytor" and p:r_u8()==204 and p:r_eof());local u=net_packet();u:w_begin(0);se:UPDATE_Write(u);u:r_seek(u:w_tell()-1);assert(u:r_u8()==204 and u:r_eof())
+ local count_native=0;a:iterate_inventory(function(dummy,item)if item and item:clsid()==clsid.obj_medkit then count_native=count_native+1 end;return false end,a)
+ return {med_count=k,med_native=count_native,med=med,med_server=sm,charge=q.charge}
+end
+local function tick_inner(a)
+ guard();if run.done or not a then return end
+ if not basic(a)then return end
+ local s=inv(a);if not s then return end
+ local ok,why=safe(a);if not ok then terminal(false,why);return end
+ if run.phase=="init"then
+  if not ready(a)then run.stable=0;return end;run.stable=run.stable+1;if run.stable<6 then return end
+  assert(op22_compat.param_get("pause_on_load")=="off");local cfg=system_ini();assert(cfg:r_bool("op22_compatibility","legacy_hud_condition") and cfg:r_bool("op22_compatibility","legacy_food_psy_health"))
+  assert(s.med_count==1 and s.med_native==1 and s.med and s.med:parent() and s.med:parent():id()==a:id() and s.med_server and s.med_server:section_name()=="medkit" and s.med_server.parent_id==a:id())
+  run.before=a.health;run.at=now();log(string.format("CHECKPOINT_INPUT_PASS exo=1189 equipped=true raw_q8=204 mass=18 medkit=39451 original_unique=true health=%.8f power=%.8f satiety=%.8f",a.health,a.power,a.satiety))
+  if a.health>=.27 then log("CHECKPOINT_MEDKIT_PRESERVED naturally_safe_hp=true");run.phase="wait_ready";return end
+  if not bound("kUSE_MEDKIT",DIK_keys.DIK_LBRACKET)then terminal(false,"original_medkit_binding_unavailable");return end
+  run.med=true;assert(tap("kUSE_MEDKIT",DIK_keys.DIK_LBRACKET));run.phase="effect";return
+ end
+ if run.phase=="effect"then
+  if s.med_count==0 and s.med_native==0 and not s.med and not s.med_server and a.health-run.before>=.20 and a.health>=.27 and now()-run.at>=10000 then log(string.format("CHECKPOINT_MEDKIT_REAL_PASS id=39451 absent_server=true absent_inventory=true health_before=%.8f health_after=%.8f delta=%.8f",run.before,a.health,a.health-run.before));run.phase="wait_ready";return end
+  if now()-run.at>35000 then terminal(false,"actual_heal_effect_not_proven");return end;return
+ end
+ if run.phase=="wait_ready"then
+  if now()-run.at>90000 then terminal(false,"native_quicksave_movement_readiness_unproven");return end
+  if not ready(a) or a.health<.27 or a.power<=.30 or a.satiety<=.34 then return end
+  if not u3_utils.can_save() or a:has_info("save_prohibited") or a:has_info("teleport_started") then terminal(false,"actual_original_save_not_permitted");return end
+  if run.med then assert(s.med_count==0 and not s.med_server)else assert(s.med_count==1 and s.med_server and s.med_server.parent_id==a:id())end
+  if not bound("kQUICK_SAVE",DIK_keys.DIK_F5)then terminal(false,"ordinary_quicksave_binding_unavailable");return end
+  run.saved=true;assert(tap("kQUICK_SAVE",DIK_keys.DIK_F5));log(string.format("CHECKPOINT_QUICKSAVE_REQUEST health=%.8f power=%.8f satiety=%.8f equipped_exo=1189 raw_q8=204 medkit_consumed=%s epoch=%d frame=%d",a.health,a.power,a.satiety,tostring(run.med),os.time(),device().frame));run.phase="save_wait";run.wait=now();return
+ end
+ if run.phase=="save_wait" and now()-run.wait>=9000 then terminal(true,"ordinary_F5_dispatched_actual_file_external_check");return end
+end
+function tick(a)
+ if run.done then return end;local ok,e=pcall(tick_inner,a);if not ok then run.done=true;log("CHECKPOINT_FIXTURE_ERROR "..tostring(e));error(e)end
+end

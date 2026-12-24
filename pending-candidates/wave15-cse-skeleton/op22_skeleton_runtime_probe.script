@@ -1,0 +1,85 @@
+-- Isolated Wave14 native packet fixture. Original existing monsters are read/STATE_Write only.
+local TAG,MODE,APP,SCRIPTS,CONFIG="@@TAG@@","@@MODE@@","@@APP@@","@@SCRIPTS@@","@@CONFIG@@"
+local ORIGINALS=@@ORIGINALS@@
+local SEED_HEX="@@SEED_HEX@@" -- actual living dog5702 PH subspan, copied only into detached disposable server object
+local state={stable=0,ticks=0,done=false}
+local function norm(s)return (s:gsub("\\","/"):lower():gsub("/+$",""):gsub("^%./",""))end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""));local function same(k,v)assert(fs:path_exist(k));local p=norm(fs:update_path(k,""));return p==v or p==root.."/"..v end
+ assert(same("$app_data_root$",APP) and same("$game_saves$",APP.."/savedgames") and same("$game_scripts$",SCRIPTS) and same("$game_config$",CONFIG) and save_extension()==".scop","skeleton fixture aliases refused")
+end
+local function log(s)guard();local f=assert(io.open(APP.."/op22_skeleton_"..TAG..".probe","a"));f:write(s.."\n");f:close();SemiLog("OP22 SKELETON FIXTURE "..s)end
+local function normal(a)return level.present() and db and db.actor and a:id()==db.actor:id() and a:alive() and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and not game.has_active_tutorial() and level.is_ui_shown() and not level.main_input_receiver() and not a:is_talking() and has_info("intro_dream_done") and not Timer:has("op22_intro_dream_retry") end
+local function packet(b)local p=net_packet();p:w_begin(0);if b then for i=1,#b do p:w_u8(b:byte(i))end end;p:r_seek(2);return p end
+local function read_bytes(p,n)local a={};for i=1,n do a[i]=string.char(p:r_u8())end;return table.concat(a)end
+local function all_bytes(p)local a={};while not p:r_eof() do a[#a+1]=string.char(p:r_u8()) end;return table.concat(a)end
+local function raw(o)local p=packet();o:STATE_Write(p);p:r_seek(2);return all_bytes(p)end
+local function hex(s)return (s:gsub('.',function(c)return string.format('%02x',c:byte())end))end
+local function unhex(s)local b=s:gsub('..',function(c)return string.char(assert(tonumber(c,16)))end);assert(#b*2==#s);return b end
+local function inspect(b)
+ local p=packet(b);local graph=p:r_u16();p:r_float();p:r_s32();local node=p:r_s32();p:r_s32();p:r_stringZ();local story,spawnstory=p:r_s32(),p:r_s32();p:r_stringZ();p:r_u8();p:r_u8();p:r_u8();p:r_u8();local health=p:r_float()
+ local function ids()local n=p:r_s32();assert(n>=0 and n<=4096,"invalid dynamic restriction count");local ids={};for i=1,n do ids[i]=p:r_u16()end;return ids end
+ local ov,iv=ids(),ids();p:r_u16();read_bytes(p,8);p:r_stringZ();p:r_stringZ();p:r_u16();p:r_u8()
+ local first=p:r_tell()-2;local anim=p:r_stringZ();local flags=p:r_u8();local source=p:r_u16();local count=0;local disabled={}
+ if bit_and(flags,4)~=0 then
+  read_bytes(p,8);p:r_u16();read_bytes(p,24);count=p:r_u16();assert(count<=128)
+  if count>64 then read_bytes(p,8)end
+  for i=1,count do read_bytes(p,7);local j=p:r_tell()-2-first+1;local en=p:r_u8();assert(en==0 or en==1);if en==0 then disabled[#disabled+1]=j end end
+ end
+ local last=p:r_tell()-2;local ph=b:sub(first+1,last);local tail=b:sub(last+1);assert(#tail>0,"following class data missing")
+ return {prefix=b:sub(1,first),ph=ph,tail=tail,disabled=disabled,count=count,flags=flags,first=first,last=last,graph=graph,node=node,story=story,spawnstory=spawnstory,health=health,out=ov,inside=iv}
+end
+local function expected_old(ph,offsets)local t={};for i=1,#ph do t[i]=ph:sub(i,i)end;for _,p in ipairs(offsets)do assert(t[p]=="\0");t[p]="\1" end;return table.concat(t)end
+local function native_subcodec(b,x)
+ local p=packet(b);p:r_seek(x.first+2);local c=m_netpk.net_cse_ph_skeleton(nil,1);local d={};c:_read_st_props(d,p);assert(p:r_tell()==x.last+2,"native PH subcodec shifted following bytes")
+ assert(d.bones_count==x.count and #d.bones==x.count);local disabled=0;for _,bone in ipairs(d.bones)do if bone.enabled==false then disabled=disabled+1 end end;assert(disabled==#x.disabled,"typed disabled mismatch")
+ local q=packet();c:_write_st_props(d,q);q:r_seek(2);return all_bytes(q)
+end
+local function actual_existing()
+ local present=0
+ for _,spec in ipairs(ORIGINALS)do local o=alife():object(spec[1],true);if o and o:section_name()==spec[2] and o:name()==spec[3] then
+  present=present+1;local b=raw(o);local x=inspect(b)
+  if x.count>0 and x.count<=64 and #x.disabled>0 then
+   local result=native_subcodec(b,x);assert(result==(MODE=="baseline" and expected_old(x.ph,x.disabled) or x.ph),"actual native packet subcodec unexpected change")
+   assert(raw(o)==b,"read-only actual specimen spontaneously changed during same callback")
+   log(string.format("EXISTING_READ_ONLY_PASS mode=%s id=%d section=%s bones=%d disabled=%d exact_same_callback_state=true produced_bytes_equal=%s raw_ph=%s generated_ph=%s",MODE,o.id,o:section_name(),x.count,#x.disabled,tostring(result==x.ph),hex(x.ph),hex(result)))
+   return true
+  end
+ end end
+ log("INCONCLUSIVE no stable matching existing disabled-bone specimen observed present="..present.." no native STATE_Read attempted");return false
+end
+local function detached(a,o,original_id,original_name)
+ assert(o and o.id==original_id and o:name()==original_name and o:section_name()=="dog_weak" and o.parent_id==65535 and o:story_id()==-1 and not o.online and not level.object_by_id(o.id),"disposable no longer detached/offline/nonstory")
+ local gg=game_graph();assert(gg:vertex(o.m_game_vertex_id):level_id()~=gg:vertex(a:game_vertex_id()):level_id(),"disposable unexpectedly on actor level")
+end
+local function roundtrip(a)
+ local anchor=assert(alife():object(8565,true),"remote actual dog anchor missing");assert(anchor:section_name()=="dog_weak" and anchor:name()=="agr_dog_weak" and not anchor.online,"remote anchor identity changed")
+ local gg=game_graph();assert(gg:vertex(anchor.m_game_vertex_id):level_id()~=gg:vertex(a:game_vertex_id()):level_id(),"remote anchor on actor level")
+ local o=assert(alife():create("dog_weak",anchor.position,anchor.m_level_vertex_id,anchor.m_game_vertex_id));local id,name=o.id,o:name();assert(id~=anchor.id and id~=5702 and id~=5701);detached(a,o,id,name)
+ alife():set_switch_online(id,false);alife():set_switch_offline(id,true);detached(a,o,id,name)
+ local b=raw(o);local meta=inspect(b);assert(meta.story==-1 and meta.spawnstory==-1 and #meta.out==0 and #meta.inside==0,"disposable state has story/other refs")
+ local seeded=meta.prefix..unhex(SEED_HEX)..meta.tail
+ local p=packet(seeded);o:STATE_Read(p,p:w_tell());detached(a,o,id,name)
+ local before=raw(o);local x=inspect(before);assert(x.ph==unhex(SEED_HEX) and x.prefix==meta.prefix and x.tail==meta.tail and x.count==1 and #x.disabled==1,"native seed PH serialization changed or non-PH bytes changed; stop before codec write")
+ log(string.format("DETACHED_REAL_NATIVE_SEEDED id=%d section=dog_weak graph=%d bones=%d disabled=%d source_id=5702 native_subspan_exact=true",id,x.graph,x.count,#x.disabled))
+ local c=m_netpk.get(o,1);assert(c:isOk());local d=c:get();assert(not d.__tail and d.bones_count==1 and d.bones[1].enabled==false and #d.dynamic_in_restrictions==0,"full current typed state mismatch; stop before codec write")
+ -- Exact original net_destroy operation on this disposable's already-empty dynamic IN vector. Native STATE_Read only on disposable.
+ d.dynamic_in_restrictions={};assert(c:set(d));detached(a,o,id,name);assert(raw(o)==before,"native candidate full STATE no-op lost bytes")
+ log(string.format("NATIVE_DISPOSABLE_ROUNDTRIP_PASS id=%d original_empty_dynamic_in_write=true state_byte_identity=true disabled_still_false=true same_callback=true",id))
+ -- No saved world or actual existing NPC writes. Release only this just-created detached sample.
+ alife():release(o,true);assert(not alife():object(id,true) and not level.object_by_id(id),"disposable release not confirmed")
+ log("DISPOSABLE_RELEASE_PASS id="..id.." no_save=true")
+end
+function tick(a)
+ if state.done or not a then return end;state.ticks=state.ticks+1
+ if state.ticks<12 or not normal(a) then state.stable=0;return end;guard();state.stable=state.stable+1;if state.stable<4 then return end
+ local ok,err=xpcall(function()
+  assert(level.name()=="l01_escape" and a:has_info("zvezdochet_talk_start") and a:has_info("global_dialogs") and not story_object(91),"not report93 postquest seed")
+  log("POSTQUEST_HUD_READY mode="..MODE.." actual_health="..tostring(a.health).." no_actor_setters=true")
+  local found=actual_existing()
+  if MODE=="candidate" then roundtrip(a)end
+  if found then log("SKELETON_RUNTIME_PASS mode="..MODE)else log("SKELETON_RUNTIME_PARTIAL mode="..MODE.." original_readonly_unobserved=true")end
+ end,function(e)return tostring(e)end)
+ if not ok then log("SKELETON_RUNTIME_PARTIAL mode="..MODE.." detail="..tostring(err))end
+ state.done=true
+end

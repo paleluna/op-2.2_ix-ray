@@ -1,0 +1,12 @@
+--- a/gamedata/scripts/callbacks/callback_ui.script
++++ b/gamedata/scripts/callbacks/callback_ui.script
+@@ -336,7 +336,8 @@
+ 	end
+ --]]	
+ 	
+-	if not owner then
++    -- Native inventory attachment during load can precede script readiness.
++	if not owner or not item or not db or not db.actor or not _G.Inventory then
+ 		return
+ 	end
+ 	if owner:id() ~= db.actor:id() then

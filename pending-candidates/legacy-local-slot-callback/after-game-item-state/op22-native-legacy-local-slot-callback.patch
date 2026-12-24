@@ -1,0 +1,201 @@
+--- a/src/xrGame/Inventory.cpp
+src/xrGame/Inventory.cpp
++++ b/src/xrGame/Inventory.cpp
+@@ -9,6 +9,8 @@
+ #include "WeaponMagazined.h"
+ #include "Grenade.h"
+ #include "Actor.h"
++#include "CustomOutfit.h"
++#include "nvg.h"
+ #include "InventoryVolumeSystem.h"
+ #include "../xrScripts/script_callback_ex.h"
+ #include "ui/UICarBodyWnd.h"
+@@ -44,6 +46,100 @@
+         return;
+     }
+     callback(actor->lua_game_object(), game_item->lua_game_object(), int(change));
++}
++
++// Scoped local-slot compatibility only. The original slot callback also runs
++// later story branches; those are not enabled by this candidate. Actual
++// callback_ui classifier calls the captured original function exactly once
++// for verified ordinary outfit, portable legacy PNV, or original nano binder.
++struct Op22LocalSlotFrame
++{
++    static thread_local const Op22LocalSlotFrame* current;
++    const CInventoryItem* item;
++    const Op22LocalSlotFrame* previous;
++    explicit Op22LocalSlotFrame(const CInventoryItem* value)
++        : item(value), previous(current) { current = this; }
++    ~Op22LocalSlotFrame() { current = previous; }
++    Op22LocalSlotFrame(const Op22LocalSlotFrame&) = delete;
++    Op22LocalSlotFrame& operator=(const Op22LocalSlotFrame&) = delete;
++    static bool Contains(const CInventoryItem* value)
++    {
++        for (auto* p = current; p; p = p->previous)
++            if (p->item == value)
++                return true;
++        return false;
++    }
++};
++thread_local const Op22LocalSlotFrame* Op22LocalSlotFrame::current = nullptr;
++
++// False only if real native ownership continuity changed unexpectedly during
++// the scoped callback; a deliberately excluded branch does NOT fail movement.
++// This helper does not promise arbitrary callback/quest/level-teardown safety.
++static bool NotifyOp22LocalSlotPlaceChange(CInventory* inventory, CInventoryOwner* owner,
++    PIItem item, Op22ItemPlaceChange change)
++{
++    if (!IsGameTypeSingle() || !inventory || !owner || !item || item->m_pInventory != inventory ||
++        (change != Op22ItemPlaceChange::RemoveFromSlot && change != Op22ItemPlaceChange::PutToSlot) ||
++        Op22LocalSlotFrame::Contains(item) || !g_pGameLevel)
++        return true;
++    auto* actor = owner->cast_actor();
++    auto* game_item = item->cast_game_object();
++    if (!actor || &actor->inventory() != inventory || !actor->Local() || actor->getDestroy() || actor->object_removed() ||
++        !game_item || !game_item->Local() || game_item->getDestroy() || game_item->object_removed() ||
++        game_item->H_Parent() != actor)
++        return true;
++    auto* portable = dynamic_cast<CNVG*>(game_item);
++    if (!dynamic_cast<CCustomOutfit*>(game_item) && !(portable && portable->IsLegacyNvp()))
++        return true;
++    if (!pSettings || !pSettings->section_exist("maingame_ui") ||
++        !pSettings->line_exist("maingame_ui", "on_item_place_change"))
++        return true;
++    const char* configured = pSettings->r_string("maingame_ui", "on_item_place_change");
++    if (!configured || xr_strcmp(configured, "callback_ui.on_item_place_change") != 0)
++        return true; // do not enable arbitrary configured slot callbacks
++
++    const auto* level_identity = g_pGameLevel;
++    const CObject* owner_identity = actor;
++    const CObject* item_identity = game_item;
++    const u16 owner_id = actor->ID(), item_id = game_item->ID();
++    const u32 owner_spawn = actor->spawn_time(), item_spawn = game_item->spawn_time();
++    // Native registry lookup before using any borrowed pointer after Lua.
++    // A queued destroy flag alone is not ownership loss; native movement must
++    // remain coherent until the ordinary queued client destroy/reject event.
++    const auto still_owned = [&]() -> bool
++    {
++        if (g_pGameLevel != level_identity)
++            return false;
++        auto* current_owner = Level().Objects.net_Find(owner_id);
++        if (!current_owner || current_owner != owner_identity)
++            return false;
++        auto* current_actor = current_owner->cast_actor();
++        if (!current_actor || current_actor->spawn_time() != owner_spawn || &current_actor->inventory() != inventory)
++            return false;
++        auto* current_item = Level().Objects.net_Find(item_id);
++        if (!current_item || current_item != item_identity)
++            return false;
++        auto* object = current_item->cast_game_object();
++        auto* inv_item = object ? object->cast_inventory_item() : nullptr;
++        return object && object->spawn_time() == item_spawn && inv_item == item &&
++            inv_item->m_pInventory == inventory && object->H_Parent() == current_actor;
++    };
++    if (!still_owned())
++        return true; // no callback yet, leave existing native behavior unchanged
++    Op22LocalSlotFrame frame(item);
++    luabind::functor<bool> dispatch;
++    if (!ai().script_engine().functor("callback_ui.op22_dispatch_local_slot_place_change", dispatch))
++    {
++        Msg("! ERROR OP22 local slot callback dispatcher missing");
++        return still_owned();
++    }
++    if (!still_owned())
++        return false;
++    dispatch(actor->lua_game_object(), game_item->lua_game_object(), int(change));
++    const bool unchanged = still_owned();
++    if (!unchanged)
++        Msg("! WARNING OP22 local slot callback changed native ownership unexpectedly");
++    return unchanged;
+ }
+ 
+ // what to block
+@@ -570,6 +666,8 @@
+ bool CInventory::Slot(u16 slot_id, PIItem pIItem, bool bNotActivate, bool strict_placement)
+ {
+ 	VERIFY(pIItem);
++    if (Op22LocalSlotFrame::Contains(pIItem))
++        return false;
+ 	if (m_pOwner && m_pOwner->cast_actor() && !InventoryOp22SlotAcceptsItem(pIItem, slot_id))
+ 		return false;
+ 
+@@ -673,12 +771,17 @@
+ 	pIItem->object().processing_activate();
+ 
+ 	ReconcileItemPlacement(pIItem);
++    if (pIItem->CurrPlace() == eItemPlaceSlot && pIItem->CurrSlot() == slot_id &&
++        ItemFromSlot(slot_id) == pIItem)
++        NotifyOp22LocalSlotPlaceChange(this, m_pOwner, pIItem, Op22ItemPlaceChange::PutToSlot);
+ 
+ 	return true;
+ }
+ 
+ bool CInventory::Belt(PIItem pIItem, bool strict_placement)
+ {
++    if (Op22LocalSlotFrame::Contains(pIItem))
++        return false;
+ 	if (!strict_placement && !CanPutInBelt(pIItem))
+ 	{
+ 		return false;
+@@ -693,7 +796,13 @@
+ 			Activate(NO_ACTIVE_SLOT);
+ 		}
+ 
++        const u16 previous_slot = pIItem->CurrSlot();
++        const bool real_source_slot = previous_slot >= FirstSlot() && previous_slot <= LastSlot() &&
++            ItemFromSlot(previous_slot) == pIItem;
+ 		m_slots[pIItem->CurrSlot()].m_pIItem = nullptr;
++        if (real_source_slot && !NotifyOp22LocalSlotPlaceChange(this, m_pOwner, pIItem,
++            Op22ItemPlaceChange::RemoveFromSlot))
++            return false;
+ 	}
+ 
+     const bool already_in_belt = std::find(m_belt.begin(), m_belt.end(), pIItem) != m_belt.end();
+@@ -734,6 +843,8 @@
+ 
+ bool CInventory::Ruck(PIItem pIItem, bool strict_placement)
+ {
++    if (Op22LocalSlotFrame::Contains(pIItem))
++        return false;
+ 	if (!strict_placement && !CanPutInRuck(pIItem))
+ 	{
+ 		return false;
+@@ -758,7 +869,13 @@
+ 			Activate(NO_ACTIVE_SLOT);
+ 		}
+ 
++        const u16 previous_slot = pIItem->CurrSlot();
++        const bool real_source_slot = previous_slot >= FirstSlot() && previous_slot <= LastSlot() &&
++            ItemFromSlot(previous_slot) == pIItem;
+ 		m_slots[pIItem->CurrSlot()].m_pIItem = nullptr;
++        if (real_source_slot && !NotifyOp22LocalSlotPlaceChange(this, m_pOwner, pIItem,
++            Op22ItemPlaceChange::RemoveFromSlot))
++            return false;
+ 	}
+ 	else
+ 	{
+--- a/src/xrGame/script_game_object_script.cpp
++++ b/src/xrGame/script_game_object_script.cpp
+@@ -118,6 +118,12 @@
+     auto* device = self ? dynamic_cast<CNVG*>(&self->object()) : nullptr;
+     // Outfit contains a component, but is not itself a portable PNV.
+     return device && device->IsLegacyNvp();
++}
++
++// Original FUN_18077c0a0 is boolean native CCustomOutfit RTTI.
++static bool op22_is_outfit(const CScriptGameObject* self)
++{
++    return self && dynamic_cast<CCustomOutfit*>(&self->object()) != nullptr;
+ }
+ 
+ static luabind::object op22_get_current_pnv(const CScriptGameObject* self)
+@@ -341,7 +347,7 @@
+ 		
+ 		script_register_game_object_ee(script_register_game_object2(
+ 			script_register_game_object1(
+-				script_register_game_object_trader(std::move(instance).def("set_actor_movement_restriction", &SetActorMovementRestriction).def("get_gbox", &op22_get_gbox).def("get_exo_outfit", &op22_get_exo_outfit).def("get_current_pnv", &op22_get_current_pnv).def("is_pnv", &op22_is_pnv).def("get_weapon_state", &op22_get_weapon_state))
++				script_register_game_object_trader(std::move(instance).def("set_actor_movement_restriction", &SetActorMovementRestriction).def("get_gbox", &op22_get_gbox).def("get_exo_outfit", &op22_get_exo_outfit).def("get_current_pnv", &op22_get_current_pnv).def("is_pnv", &op22_is_pnv).def("get_weapon_state", &op22_get_weapon_state).def("is_outfit", &op22_is_outfit))
+ 			)
+ 		)),
+ 

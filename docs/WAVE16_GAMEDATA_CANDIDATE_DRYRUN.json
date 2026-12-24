@@ -1,0 +1,133 @@
+{
+  "status": "exact_combined_gamedata_dryrun_untouched_live_only",
+  "groups": [
+    {
+      "key": "legacy-belt-place-change",
+      "ident": "LEGACY_BELT_PLACE_CHANGE",
+      "folder": "legacy-belt-place-change",
+      "patch_sha": "856f7e9d964f6bd40490e14b137f426f629e65ad5e9ed834c85e179a5c6d4ef5",
+      "manifest_sha": "64668e0f11862fc056de6b4449bde60f9b41fba2348467b027eff53d36a4d7cd",
+      "changes": [
+        {
+          "file": "gamedata/scripts/callbacks/callback_ui.script",
+          "before_sha256": "ac8a12e801966b5534a0c60b961410141295b55f6c7823c1a18870f92360aa8c",
+          "after_sha256": "2739bf7cc13d191eb5c84967f4e239ba9c5eac53316e884934c9acdb16552891"
+        }
+      ]
+    },
+    {
+      "key": "legacy-physical-slot-lua",
+      "ident": "LEGACY_PHYSICAL_SLOT_LUA",
+      "folder": "legacy-physical-slot-lua",
+      "patch_sha": "80f9e2705b735a0afa0d71f0bd6e49aa7e48e85cb40ce88df823ced06fcf7c3d",
+      "manifest_sha": "028e05ee48f94786adfe9887d06b8418047a219152ee6acd8872b243b3ba9d13",
+      "changes": [
+        {
+          "file": "gamedata/scripts/op22_compat.script",
+          "before_sha256": "a2dbb64d06a46e47716d60eb707e7f11590625af97c66a92fec1166e42179296",
+          "after_sha256": "5bf68bb9c4c405e17e9ba1995026a1bad30613fb3a98443b2fc9b8de80d46132"
+        },
+        {
+          "file": "gamedata/scripts/drrr.script",
+          "before_sha256": "6d6ab3e74adb2cc14bf73786da0b8bcc01ae57c181236c67dd29183ff1925977",
+          "after_sha256": "6d44098df7bc3783a0b9a70d48405dff217ea06713fb81eb58533a878ff3b753"
+        },
+        {
+          "file": "gamedata/scripts/fly.script",
+          "before_sha256": "cf8d823faaaf81b8701b8f1fb1a5a27c5d91e1b5ebc5e07fd9fb45570f273a03",
+          "after_sha256": "3a151fa0402825c4f841c000cb1edaae4e4c6a00a9e273ecc99cfbb7ea8aef27"
+        },
+        {
+          "file": "gamedata/scripts/xr_conditions.script",
+          "before_sha256": "8205c290608d545cad627e7790ed562e6426009124dd8f2fcdb166d1f651f549",
+          "after_sha256": "1ec95f62391ed2aa01765d3e06482007cfd378edf1ac40fd1a3c2a25f2349f49"
+        },
+        {
+          "file": "gamedata/scripts/akill/test_pistols.script",
+          "before_sha256": "4c907b44acc81ad4beb4578053b9ae47a9986fad331bdda4a86cd1f0614f2e70",
+          "after_sha256": "46095ed6f7ed5ffce2373565044cf7a3354d5441fd967db3cb8d0bd025c4cb45"
+        }
+      ]
+    },
+    {
+      "key": "legacy-npc-knife-slot-lua",
+      "ident": "LEGACY_NPC_KNIFE_SLOT_LUA",
+      "folder": "legacy-npc-knife-slot-lua",
+      "patch_sha": "1bc13e803c029935b5a246ba336bded87ea41d0ca05dfe7d5d8e7f4b28b3fc4a",
+      "manifest_sha": "babe6d81edc50bc020f243fed766848ccb2254653862577f7e864272f3a7ec61",
+      "changes": [
+        {
+          "file": "gamedata/scripts/ai/rx_knife.script",
+          "before_sha256": "909800fba7a435c40654cd3814669d349a3805df3892589cda635868915466fb",
+          "after_sha256": "fe962c02d18da77e412fbaacb9c1dbe22a5f366df7f7c5b51d5b57f59c7ebb81"
+        }
+      ]
+    },
+    {
+      "key": "legacy-quick-slots-backend",
+      "ident": "LEGACY_QUICK_SLOTS_BACKEND",
+      "folder": "wave15-op-quickslot-gap",
+      "patch_sha": "036daf85f67b11f9ea8c7b214860a295f8a40670ac79567e6f232908c5b5b7cd",
+      "manifest_sha": "749673c6890a7bc499e5aa224c7f25dcad5376a5fb6c12771aca8d88d6972c32",
+      "changes": [
+        {
+          "file": "gamedata/configs/system.ltx",
+          "before_sha256": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+          "after_sha256": "e315f7955f866b9d96dabb2d1f396b2e26c17a0344727c71272bc1f115a92a43"
+        },
+        {
+          "file": "gamedata/configs/ixray_settings/default_controls_soc.ltx",
+          "before_sha256": "6083817b6dafefea6b13bd346e925ccab4fc0c81edb286ff5b1d1a8a6d62d7a1",
+          "after_sha256": "23f9abd142d5f3fd665ff8b09de635f01dd439d7bcc5779de1a4dafd6f4bd14f"
+        }
+      ]
+    },
+    {
+      "key": "legacy-inventory-base-functional",
+      "ident": "LEGACY_INVENTORY_BASE_FUNCTIONAL",
+      "folder": "wave15-legacy-quick-ui",
+      "patch_sha": "bea0e952b5b8243ee39971a37ddec254e8e8d28fe395c845dc55dd3122f45460",
+      "manifest_sha": "cdac28fac71a8d44824c593dc30115608899c2c7116f3eb8bdd977059409d581",
+      "changes": [
+        {
+          "file": "gamedata/configs/ui/inventory_new.xml",
+          "before_sha256": "e8f61fd7c12f51de088cf14f6f5e58e7f83214e9b24349591fd3013978dc4f4b",
+          "after_sha256": "699400caa28a2bfc35aeb7d407faa8a53bc192e4ed672862c011c17d9c07a977"
+        }
+      ]
+    },
+    {
+      "key": "legacy-quick-ui",
+      "ident": "LEGACY_QUICK_UI",
+      "folder": "wave15-legacy-quick-ui",
+      "patch_sha": "f2f27e8deba92f64f79dad4fc62bc8172fdc227a0ac857c668682f112cea5596",
+      "manifest_sha": "f479347eb7a94fc20d4e16aef36834db154fe9178cc8f531034ee0e2b97140be",
+      "changes": [
+        {
+          "file": "gamedata/configs/ui/inventory_new.xml",
+          "before_sha256": "699400caa28a2bfc35aeb7d407faa8a53bc192e4ed672862c011c17d9c07a977",
+          "after_sha256": "439d7c5845df7117a5f4ab6a6531c3045b24c2453df305ae16682a6b2df86850"
+        },
+        {
+          "file": "gamedata/configs/ui/inventory_new_16.xml",
+          "before_sha256": "d1ebaa9a2dbe9c2b9784cba768f78d1507fce76ba70c0b5c455a4d29aec09250",
+          "after_sha256": "6b376989b60dbb9214226fe6c78814a6f08a2472525a0cf15c0d86bceaa1c938"
+        }
+      ]
+    }
+  ],
+  "distinct_paths": 11,
+  "final_sha": {
+    "gamedata/scripts/callbacks/callback_ui.script": "2739bf7cc13d191eb5c84967f4e239ba9c5eac53316e884934c9acdb16552891",
+    "gamedata/scripts/op22_compat.script": "5bf68bb9c4c405e17e9ba1995026a1bad30613fb3a98443b2fc9b8de80d46132",
+    "gamedata/scripts/drrr.script": "6d44098df7bc3783a0b9a70d48405dff217ea06713fb81eb58533a878ff3b753",
+    "gamedata/scripts/fly.script": "3a151fa0402825c4f841c000cb1edaae4e4c6a00a9e273ecc99cfbb7ea8aef27",
+    "gamedata/scripts/xr_conditions.script": "1ec95f62391ed2aa01765d3e06482007cfd378edf1ac40fd1a3c2a25f2349f49",
+    "gamedata/scripts/akill/test_pistols.script": "46095ed6f7ed5ffce2373565044cf7a3354d5441fd967db3cb8d0bd025c4cb45",
+    "gamedata/scripts/ai/rx_knife.script": "fe962c02d18da77e412fbaacb9c1dbe22a5f366df7f7c5b51d5b57f59c7ebb81",
+    "gamedata/configs/system.ltx": "e315f7955f866b9d96dabb2d1f396b2e26c17a0344727c71272bc1f115a92a43",
+    "gamedata/configs/ixray_settings/default_controls_soc.ltx": "23f9abd142d5f3fd665ff8b09de635f01dd439d7bcc5779de1a4dafd6f4bd14f",
+    "gamedata/configs/ui/inventory_new.xml": "439d7c5845df7117a5f4ab6a6531c3045b24c2453df305ae16682a6b2df86850",
+    "gamedata/configs/ui/inventory_new_16.xml": "6b376989b60dbb9214226fe6c78814a6f08a2472525a0cf15c0d86bceaa1c938"
+  }
+}

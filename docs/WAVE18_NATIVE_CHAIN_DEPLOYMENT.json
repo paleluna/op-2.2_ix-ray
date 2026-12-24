@@ -1,0 +1,96 @@
+{
+  "status": "exact_deployed_source_chain_verified_not_built",
+  "baseline_native_count": 107,
+  "baseline_paths": 176,
+  "new_groups": 2,
+  "unique_modified_paths": 7,
+  "groups": [
+    {
+      "key": "legacy-local-slot-callback-ordinary",
+      "ident": "LEGACY_LOCAL_SLOT_CALLBACK_ORDINARY",
+      "patch_sha": "040bcc6a4d3f9f5e1ee5f6fdbbcbd7f8881b7261b989b70fcddcf0d806477f97",
+      "manifest_sha": "98d5440c5e821af3143943cb045bd30fb5489a040d9a0caf0064ffc831f7bf51",
+      "steps": [
+        {
+          "file": "src/xrGame/Inventory.cpp",
+          "before_sha256": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958",
+          "after_sha256": "7a0885ff8d0ae08d177a66c780ede1c974996516aadf2c7d5a01131ad980b631"
+        },
+        {
+          "file": "src/xrGame/script_game_object_script.cpp",
+          "before_sha256": "741a2f9e6ea0a17717261aa53bf0ef49af76dae42b6c087139567b3a1f29869c",
+          "after_sha256": "6d0b697b40e916838333ac6499fff1dc239bee43db4fdf70b026cd69bdc9053a"
+        }
+      ]
+    },
+    {
+      "key": "legacy-dressed-outfit-drop",
+      "ident": "LEGACY_DRESSED_OUTFIT_DROP",
+      "patch_sha": "bffce9bef5cf79dd8808163ac2ac7819a22529ebd0ba6c6cbb15f2297a693d35",
+      "manifest_sha": "3409365f8f51c00029898bda4af4bd60008e65892eaba5576e5bbca4f4d20a37",
+      "steps": [
+        {
+          "file": "src/xrGame/ui/UIActorMenuBase.h",
+          "before_sha256": "c37a90b538b80c9f8907e369855dfb5c36fa553b7aff7e4a1d2db41131905d63",
+          "after_sha256": "6ecc0b9531af5d6323168a6e8663d4bdad962a71a70c10dc5f123cfb1b27d833"
+        },
+        {
+          "file": "src/xrGame/ui/UIActorMenuBase.cpp",
+          "before_sha256": "d17b308420297867c35fc2c53613f9dabfe07b53f7e2aa90f23bad13c4ad4257",
+          "after_sha256": "0c7a7518e04a947e4b6f9eacb0949f19fdc13783383ae39e48cc27ddf0d74a32"
+        },
+        {
+          "file": "src/xrGame/ui/UIActorMenuBase_props.cpp",
+          "before_sha256": "d71d38005366ade2230cb20e28dd5a065507c5d426089010ac8c8726976b899b",
+          "after_sha256": "6e3cfda04d2ff2557c4b673cafc1b2cf5ee2cbfef61bd6883a90f6c1c9b726fa"
+        },
+        {
+          "file": "src/xrGame/ui/UIActorMenuBase_callbacks.cpp",
+          "before_sha256": "7b8bcdc8cd40ad4f2b98603392062b67e74e3753981a8de695a866061d04eca6",
+          "after_sha256": "f59f0a0761d0e3a068e9b170196783012af4ad6664afaf49dc1203d2f91ede85"
+        },
+        {
+          "file": "src/xrGame/ui/UIActorMenuBase_events.cpp",
+          "before_sha256": "8dec51a4d8f1512ea4d264218fd963bedbfc9c978e8ee9769df3bbc3a28f7f12",
+          "after_sha256": "d7e42905301898fdc7a8f55fca40dc397002509b0bb06a3d4dea5d3ebb9f7fb5"
+        }
+      ]
+    }
+  ],
+  "git_head": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "chain_before_sha": "285b82f3f832960c8eda1b7451800d98610176266d7561b2801587d3316a3e91",
+  "chain_after_sha": "cd62ec5c50a2e382e2f4f0a2d70f9e93937b333424b006f5e2a6ce8db218734f",
+  "source_before_after": {
+    "src/xrGame/Inventory.cpp": {
+      "before": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958",
+      "after": "7a0885ff8d0ae08d177a66c780ede1c974996516aadf2c7d5a01131ad980b631"
+    },
+    "src/xrGame/script_game_object_script.cpp": {
+      "before": "741a2f9e6ea0a17717261aa53bf0ef49af76dae42b6c087139567b3a1f29869c",
+      "after": "6d0b697b40e916838333ac6499fff1dc239bee43db4fdf70b026cd69bdc9053a"
+    },
+    "src/xrGame/ui/UIActorMenuBase.h": {
+      "before": "c37a90b538b80c9f8907e369855dfb5c36fa553b7aff7e4a1d2db41131905d63",
+      "after": "6ecc0b9531af5d6323168a6e8663d4bdad962a71a70c10dc5f123cfb1b27d833"
+    },
+    "src/xrGame/ui/UIActorMenuBase.cpp": {
+      "before": "d17b308420297867c35fc2c53613f9dabfe07b53f7e2aa90f23bad13c4ad4257",
+      "after": "0c7a7518e04a947e4b6f9eacb0949f19fdc13783383ae39e48cc27ddf0d74a32"
+    },
+    "src/xrGame/ui/UIActorMenuBase_props.cpp": {
+      "before": "d71d38005366ade2230cb20e28dd5a065507c5d426089010ac8c8726976b899b",
+      "after": "6e3cfda04d2ff2557c4b673cafc1b2cf5ee2cbfef61bd6883a90f6c1c9b726fa"
+    },
+    "src/xrGame/ui/UIActorMenuBase_callbacks.cpp": {
+      "before": "7b8bcdc8cd40ad4f2b98603392062b67e74e3753981a8de695a866061d04eca6",
+      "after": "f59f0a0761d0e3a068e9b170196783012af4ad6664afaf49dc1203d2f91ede85"
+    },
+    "src/xrGame/ui/UIActorMenuBase_events.cpp": {
+      "before": "8dec51a4d8f1512ea4d264218fd963bedbfc9c978e8ee9769df3bbc3a28f7f12",
+      "after": "d7e42905301898fdc7a8f55fca40dc397002509b0bb06a3d4dea5d3ebb9f7fb5"
+    }
+  },
+  "cumulative_native_groups": 109,
+  "cumulative_distinct_paths": 176,
+  "source_backup": ".local/wave18-source-preimage-backup"
+}

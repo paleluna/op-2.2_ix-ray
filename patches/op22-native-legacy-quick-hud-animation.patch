@@ -1,0 +1,236 @@
+--- a/src/xrGame/ui/UIMainIngameWnd.h
++++ b/src/xrGame/ui/UIMainIngameWnd.h
+@@ -16,6 +16,7 @@
+ inline constexpr u32 Op22QuickHudVisible = 1u << 0;
+ inline constexpr u32 Op22QuickHudEmptyVisible = 1u << 1;
+ extern Flags32 g_op22QuickHudFlags;
++extern int g_op22QuickHudAnimTime;
+ 
+ class	CUIPdaMsgListItem;
+ class	CLAItem;
+@@ -40,6 +41,7 @@
+ 	virtual ~CUIMainIngameWnd();
+ 
+ 	virtual void Init();
++    void Op22NotifyQuickSlotUse(u8 index, const shared_str& section);
+ 	virtual void Draw();
+ 	virtual void Update();
+ 	CUIScrollView* GetIconsView() const { return m_UIIcons; }
+@@ -134,6 +136,11 @@
+         CUIStatic* count = nullptr;
+         shared_str section;
+         bool iconReady = false;
++        shared_str blinkSection;
++        u32 blinkStart = 0;
++        u32 blinkDuration = 0;
++        bool blinkActive = false;
++        u32 baseTint = 0xffffffffu;
+     };
+     std::array<Op22QuickHudSlot, Op22QuickHudCount> m_op22QuickHudSlots{};
+     CUIWindow* m_op22QuickHudPanel = nullptr;
+@@ -143,6 +150,7 @@
+     float m_op22QuickHudIndent = 0.f;
+     void InitOp22QuickHud(CUIXml& uiXml);
+     void UpdateOp22QuickHud();
++    void TickOp22QuickHudAnimations();
+ protected:
+ // Panel fade state
+ 	bool				m_quick_slots_visible = false;                 // Temporary visibility (auto-hides after delay)
+--- a/src/xrGame/ui/UIMainIngameWnd.cpp
++++ b/src/xrGame/ui/UIMainIngameWnd.cpp
+@@ -72,6 +72,8 @@
+ // Exact original XR_3DA PE data defaults: psHUD_Flags 0x1fefd has both
+ // original quick panel and show-unassigned bits enabled (separate IX state).
+ Flags32 g_op22QuickHudFlags = {Op22QuickHudVisible | Op22QuickHudEmptyVisible};
++// Original XR_3DA.exe data default, public console range 0..8000 milliseconds.
++int g_op22QuickHudAnimTime = 2000;
+ 
+ void test_draw	();
+ void test_key	(int dik);
+@@ -904,6 +906,7 @@
+ 
+ 	TickQuickSlotsPanelFade();
+ 	TickQuickSlotsFx();
++    if (::Op22LegacyQuickSlotsEnabled()) TickOp22QuickHudAnimations();
+ 	
+ 	if( Device.dwFrame % 10 )
+ 		return;
+@@ -1482,6 +1485,16 @@
+ 
+ void CUIMainIngameWnd::reset_ui()
+ {
++    // Animation is transient acknowledgement, never imported from a save.
++    for (auto& entry : m_op22QuickHudSlots)
++    {
++        entry.blinkActive = false;
++        entry.blinkSection = nullptr;
++        if (entry.icon) entry.icon->SetTextureColor(entry.baseTint);
++        if (entry.frame)
++            if (auto* frameTexture = entry.frame->ui_cast_texture_owner())
++                frameTexture->SetTextureColor(0xffffffffu);
++    }
+ 	m_pPickUpItem					= nullptr;
+ 	UIMotionIcon->ResetVisibility	();
+ 	if (m_ui_hud_states)
+@@ -1986,6 +1999,23 @@
+         entry.frame->Show(false);
+     }
+     m_op22QuickHudReady = true;
++}
++
++void CUIMainIngameWnd::Op22NotifyQuickSlotUse(u8 index, const shared_str& section)
++{
++    if (!m_op22QuickHudReady || !m_op22QuickHudPanel || index >= Op22QuickHudCount ||
++        !section.size() || !g_pGameLevel) return;
++    CObject* current = Level().CurrentViewEntity();
++    CActor* actor = current ? current->cast_actor() : nullptr;
++    if (!actor || !actor->g_Alive() || !actor->Op22LegacyQuickSlotsEnabled() ||
++        actor->Op22QuickSlotSection(index) != section) return;
++    // Original CUIQuickSlot FUN_1805f6c80: accept the exact successfully used
++    // reference, snapshot current configured duration, restart on every use.
++    auto& entry = m_op22QuickHudSlots[index];
++    entry.blinkSection = section;
++    entry.blinkStart = Device.dwTimeContinual;
++    entry.blinkDuration = static_cast<u32>(std::clamp(g_op22QuickHudAnimTime, 0, 8000));
++    entry.blinkActive = true;
+ }
+ 
+ void CUIMainIngameWnd::UpdateOp22QuickHud()
+@@ -2046,8 +2076,7 @@
+         entry.key->SetText(bound ? caption : "N/B");
+         entry.key->SetTextColor(bound ? color_rgba(0,255,0,255) : color_rgba(255,0,0,255));
+         entry.icon->Show(assigned && entry.iconReady);
+-        if (assigned && entry.iconReady)
+-            entry.icon->SetTextureColor(counts[i] ? color_rgba(255,255,255,255) : color_rgba(255,100,100,255));
++        entry.baseTint = counts[i] ? color_rgba(255,255,255,255) : color_rgba(255,100,100,255);
+         entry.count->Show(assigned);
+         if (assigned)
+         {
+@@ -2057,6 +2086,61 @@
+         }
+     }
+     m_op22QuickHudPanel->Show(true);
++    // Count/section refresh is currently every ten frames. Apply the new
++    // base tint now; the normal HUD tick handles smooth animation each frame.
++    TickOp22QuickHudAnimations();
++}
++
++void CUIMainIngameWnd::TickOp22QuickHudAnimations()
++{
++    if (!m_op22QuickHudReady || !m_op22QuickHudPanel || !g_pGameLevel) return;
++    CObject* current = Level().CurrentViewEntity();
++    CActor* actor = current ? current->cast_actor() : nullptr;
++    if (!actor || !actor->g_Alive() || !actor->Op22LegacyQuickSlotsEnabled()) return;
++    const u32 now = Device.dwTimeContinual;
++    CLAItem* curve = nullptr;
++    bool lookedUpCurve = false;
++    for (u8 i = 0; i < Op22QuickHudCount; ++i)
++    {
++        auto& entry = m_op22QuickHudSlots[i];
++        // Unsigned elapsed comparison retains the original strict > deadline
++        // rule across the 32-bit continual-clock wrap. A changed reference is
++        // not an acknowledgement of the old one.
++        if (entry.blinkActive && (actor->Op22QuickSlotSection(i) != entry.blinkSection ||
++            u32(now - entry.blinkStart) > entry.blinkDuration))
++        {
++            entry.blinkActive = false;
++            entry.blinkSection = nullptr;
++        }
++        if (!entry.frame || !entry.icon) continue;
++        const bool ready = entry.iconReady && entry.section.size();
++        u32 tint = entry.baseTint;
++        bool animating = false;
++        // Original ui_slow_blinking uses the continual clock's absolute phase
++        // (not trigger-relative), assigning sampled alpha to icon and frame,
++        // leaving keyboard and count labels alone. Use the actual asset.
++        if (entry.blinkActive && ready && entry.section == entry.blinkSection)
++        {
++            if (!lookedUpCurve)
++            {
++                curve = LALib.FindItem("ui_slow_blinking");
++                lookedUpCurve = true;
++            }
++            if (curve && std::isfinite(curve->fFPS) && curve->fFPS > 0.f &&
++                curve->iFrameCount > 0 && !curve->Keys.empty() && curve->Keys.begin()->first == 0)
++            {
++                int animationFrame = 0;
++                const u32 sample = curve->CalculateBGR(float(now) / 1000.f, animationFrame);
++                tint = (tint & 0x00ffffffu) | (sample & 0xff000000u);
++                animating = true;
++            }
++        }
++        if (ready) entry.icon->SetTextureColor(tint);
++        // Restore full normal frame alpha after the deadline rather than leave
++        // the original final sampled frame tint stranded until a UI rebuild.
++        if (auto* frameTexture = entry.frame->ui_cast_texture_owner())
++            frameTexture->SetTextureColor(animating ? tint : 0xffffffffu);
++    }
+ }
+ 
+ void CUIMainIngameWnd::UpdateQuickSlots()
+--- a/src/xrGame/console_commands.cpp
++++ b/src/xrGame/console_commands.cpp
+@@ -2728,6 +2728,7 @@
+     // Original OP HUD options use independent state (old masks collide with IX).
+     CMD3(CCC_Mask32, "hud_qs_panel_visible", &g_op22QuickHudFlags, Op22QuickHudVisible);
+     CMD3(CCC_Mask32, "hud_qsp_empty_slot_visible", &g_op22QuickHudFlags, Op22QuickHudEmptyVisible);
++    CMD4(CCC_Integer, "hud_qspanel_anim_time", &g_op22QuickHudAnimTime, 0, 8000);
+ 	CMD3(CCC_Mask32, "hud_contextual_status", &psHUD_Flags, HUD_CONTEXTUAL_STATUS);
+ 	CMD3(CCC_Token, "hud_wpn_badge", &g_HudWeaponBadgeMode, hud_weapon_badge_token);
+ 	CMD3(CCC_Token, "hud_wpn_firemode", &g_HudWeaponFireModeView, hud_weapon_fire_mode_token);
+--- a/src/xrGame/ActorInput.cpp
++++ b/src/xrGame/ActorInput.cpp
+@@ -2688,6 +2688,17 @@
+     }
+     return nullptr;
+ }
++
++void op22_notify_quick_use(CActor* actor, u16 actorId, u8 index, const shared_str& section)
++{
++    // Eat/placement invokes scripts; do not dereference a removed actor or
++    // notify a replacement level/current-view actor after returning.
++    if (!g_pGameLevel || Level().Objects.net_Find(actorId) != actor ||
++        Level().CurrentViewEntity() != actor) return;
++    if (auto* ui = CurrentGameUI())
++        if (ui->UIMainIngameWnd)
++            ui->UIMainIngameWnd->Op22NotifyQuickSlotUse(index, section);
++}
+ }
+ 
+ bool CActor::Op22LegacyQuickSlotsEnabled() const
+@@ -2761,7 +2772,14 @@
+         CGameObject::u_EventSend(event);
+         return true; // dispatch, not a claim that arbitrary scripted use succeeded
+     }
+-    if (item->cast_eatable_item()) return inventory().Eat(item);
++    const shared_str usedSection = Op22QuickSlotSection(index);
++    const u16 actorId = ID();
++    if (item->cast_eatable_item())
++    {
++        const bool used = inventory().Eat(item);
++        if (used) op22_notify_quick_use(this, actorId, index, usedSection);
++        return used;
++    }
+ 
+     // Original secondary path equips an eligible non-eatable section from the
+     // ruck. Preserve native restrictions; no ownership drop, no forced slots.
+@@ -2771,7 +2789,6 @@
+         inv.SlotIsPersistent(slot) || inv.IsSlotBlocked(item) || !inv.CanPutInSlot(item, slot, true))
+         return false;
+     const u16 id = item->object_id();
+-    const u16 actorId = ID();
+     CObject* const identity = item->object().dcast_CObject();
+     auto* previous = inv.ItemFromSlot(slot);
+     if (previous && (!inv.CanPutInRuck(previous) || !inv.OP22MoveOwnedItemToRuck(previous)))
+@@ -2786,6 +2803,11 @@
+     if (!inv.Slot(slot, item, true)) return false;
+     if (Level().Objects.net_Find(actorId) != this || inv.ItemFromSlot(slot) != item) return false;
+     inv.Activate(slot);
++    // Do not blink for a merely rejected activation. Slot movement is already
++    // checked above; actual or queued native activation is the acceptance.
++    if (g_pGameLevel && Level().Objects.net_Find(actorId) == this &&
++        (inv.GetActiveSlot() == slot || inv.GetNextActiveSlot() == slot))
++        op22_notify_quick_use(this, actorId, index, usedSection);
+     return true;
+ }
+ 

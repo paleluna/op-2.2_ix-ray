@@ -1,0 +1,268 @@
+--- a/src/xrGame/ui/UIInventoryWnd.h
++++ b/src/xrGame/ui/UIInventoryWnd.h
+@@ -20,6 +20,9 @@
+ class CUIDragDropListEx;
+ class CUICellItem;
+ class CUIItemDropAmountWnd;
++
++// Original OP ui_windows_types registration (verified PE enum constants).
++enum class EOp22UIWindowType : int { Unknown=-1, Inventory=0, Trade=1, CarBody=2 };
+ 
+ class CUIInventoryWnd: public CUIActorMenuBase
+ {
+@@ -45,7 +48,15 @@
+ 	virtual CUIDragDropListEx*	GetActorList				() { return m_pUIBagList; }
+ 	virtual CUIDragDropListEx*	GetBeltList					() { return m_pUIBeltList; }
+ 	virtual void				UpdateActor					();
++
++    int GetUIWindowType() const { return static_cast<int>(EOp22UIWindowType::Inventory); }
++    bool Op22SelectionSuitabilityActive();
++    void ClearAllSuitables();
++    void SetSuitableBySection(const char* section);
+ protected:
++    std::array<CUIDragDropListEx*, 12> Op22SuitableLists();
++    void InvalidateDerivedCellRefsForList(CUIDragDropListEx* list) override;
++    void InvalidateDerivedCellRefsForCell(CUICellItem* cell) override;
+ 	CUIStatic					UIBeltSlots;
+ 	CUIStatic					UIBack;
+ 	CUIStatic*					UIRankFrame;
+--- a/src/xrGame/ui/uiinventorywnd2.cpp
++++ b/src/xrGame/ui/uiinventorywnd2.cpp
+@@ -1,5 +1,9 @@
+ #include "StdAfx.h"
+ #include "UIInventoryWnd.h"
++#include "../InventoryWeaponSlotLayout.h"
++#include "../script_game_object.h"
++#include "../ai_space.h"
++#include "../../xrScripts/script_engine.h"
+ #include "../Level.h"
+ #include "../Actor.h"
+ #include "../ActorCondition.h"
+@@ -17,11 +21,136 @@
+ #include "../WeaponKnife.h"
+ #include "../WeaponMagazinedWGrenade.h"
+ 
++bool CUIInventoryWnd::Op22SelectionSuitabilityActive()
++{
++    return IsGameTypeSingle() && m_currMenuMode == mmInventory &&
++        GetInventoryOwner() && GetInventoryOwner()->cast_actor() &&
++        pSettings->line_exist("maingame_ui", "on_cell_after_select");
++}
++
++std::array<CUIDragDropListEx*, 12> CUIInventoryWnd::Op22SuitableLists()
++{
++    // Original CUIInventoryWnd::Init registers bag/belt and exactly ten
++    // real physical slot lists; the quick-reference loop is NOT registered.
++    // The original slot ids are shifted by one in the current IX layout.
++    return {GetActorList(), GetBeltList(), m_pInvList[OUTFIT_SLOT],
++        m_pInvList[KNIFE_SLOT], m_pInvList[INV_SLOT_2], m_pInvList[INV_SLOT_3],
++        m_pInvList[OP22_LEGACY_SHOTGUN_SLOT], m_pInvList[DEVICE_SLOT],
++        m_pInvList[HELMET_SLOT], m_pInvList[BACKPACK_SLOT],
++        m_pInvList[BINOCULAR_SLOT], m_pInvList[NVG_SLOT]};
++}
++
++void CUIInventoryWnd::ClearAllSuitables()
++{
++    // Original owner FUN_1805efe40 clears suitability on every registered
++    // list. Do not clear unrelated quick refs or stock placement overlays.
++    for (auto* list : Op22SuitableLists())
++        if (list)
++            list->clear_select_armament();
++}
++
++void CUIInventoryWnd::SetSuitableBySection(const char* section)
++{
++    if (!section)
++        return;
++
++    // Original FUN_1805f0070/180b55c00 is additive, exact string compare,
++    // no clear, across actual native lists. The legacy inventory scope
++    // contains real inventory items (separate script grids keep their API).
++    for (auto* list : Op22SuitableLists())
++        if (list)
++            for (u32 i=0; i<list->ItemsCount(); ++i)
++            {
++                auto* cell=list->GetItemIdx(i);
++                if (!cell || !cell->HasValidInventoryBinding() ||
++                    !cell->IsOwnerListValid() || cell->OwnerList()!=list)
++                    continue;
++                auto* item=static_cast<PIItem>(cell->m_pData);
++                if (item && xr_strcmp(item->object().cNameSect().c_str(), section)==0)
++                    cell->m_select_armament=true;
++            }
++}
++
++void CUIInventoryWnd::InvalidateDerivedCellRefsForList(CUIDragDropListEx* list)
++{
++    inherited::InvalidateDerivedCellRefsForList(list);
++    // Base invalidation clears the selected native pointer before this hook.
++    // Do not retain highlights for a removed selection or re-invoke callback.
++    if (!CurrentItem() && Op22SelectionSuitabilityActive())
++    {
++        clear_highlight_lists();
++        ClearAllSuitables();
++    }
++}
++
++void CUIInventoryWnd::InvalidateDerivedCellRefsForCell(CUICellItem* cell)
++{
++    inherited::InvalidateDerivedCellRefsForCell(cell);
++    if (!CurrentItem() && Op22SelectionSuitabilityActive())
++    {
++        clear_highlight_lists();
++        ClearAllSuitables();
++    }
++}
++
+ void CUIInventoryWnd::SetCurrentItem(CUICellItem* itm)
+ {
++    const bool op22_changed=m_pCurrentCellItem!=itm && Op22SelectionSuitabilityActive();
+ 	m_pCurrentCellItem				= itm;
+ 	m_ItemInfo->InitItem			(CurrentItem(), nullptr, CurrentIItem() ? CurrentIItem()->Cost() : u32(-1));
+ 	TryHidePropertiesBox();
++
++    // Original CUIInventoryWnd::SetCurrentItem FUN_180aac0b0 invokes
++    // configured callback only after the actual selected pointer changes.
++    // Keep the existing native info/property behavior even on repeat calls.
++    if (!op22_changed)
++        return;
++
++    clear_highlight_lists();
++    ClearAllSuitables();
++
++    if (!itm || !itm->HasValidInventoryBinding() || !itm->IsOwnerListValid())
++        return;
++
++    const auto lists=Op22SuitableLists();
++    if (std::find(lists.begin(), lists.end(), itm->OwnerList())==lists.end())
++        return;
++
++    auto* item=CurrentIItem();
++    auto* owner=GetInventoryOwner();
++    auto* actor=owner ? owner->cast_actor() : nullptr;
++    auto* game_object=item ? item->cast_game_object() : nullptr;
++    if (!actor || !actor->Local() || !actor->g_Alive() || !item ||
++        item->m_pInventory!=GetInventory() || !game_object ||
++        game_object->H_Parent()!=actor || game_object->getDestroy() ||
++        game_object->object_removed() || !game_object->Local())
++        return;
++
++    // Preserve native stock fitting/placement markers and base matching,
++    // now computed on real selection for this legacy owner only.
++    set_highlight_item(itm);
++    if (auto* belt=GetBeltList())
++        highlight_armament(item, belt);
++
++    bool processed=false;
++    for (auto* list : lists)
++        if (list)
++            for (u32 i=0; i<list->ItemsCount(); ++i)
++            {
++                auto* cell=list->GetItemIdx(i);
++                if (cell && cell->m_select_armament)
++                    processed=true;
++            }
++
++    const char* name=pSettings->r_string("maingame_ui", "on_cell_after_select");
++    luabind::functor<void> callback;
++    if (!ai().script_engine().functor(name, callback))
++    {
++        Msg("! ERROR function [%s] not exist for on_cell_after_select callback", name);
++        return;
++    }
++    // Real native owner and cell; no fake Lua owner or copied policy.
++    callback(this, itm, processed);
+ }
+ 
+ void CUIInventoryWnd::SendMessage(CUIWindow *pWnd, s16 msg, void *pData)
+--- a/src/xrGame/ui/UIActorMenu_script.cpp
++++ b/src/xrGame/ui/UIActorMenu_script.cpp
+@@ -8,6 +8,7 @@
+ #include "StdAfx.h"
+ #include "pch_script.h"
+ #include "UIActorMenu.h"
++#include "UIInventoryWnd.h"
+ #include "UIGameCustom.h"
+ 
+ #include "../../xrUI/Widgets/UIWindow.h"
+@@ -385,6 +386,18 @@
+ }
+ 
+ #pragma optimize("s",on)
++static void Op22SuitableSectionTable(CUIInventoryWnd* owner, const luabind::object& table)
++{
++    if (!owner || luabind::get_type(table) != LUA_TTABLE)
++        return;
++    for (luabind::object::iterator it=table.begin(), end=table.end(); it!=end; ++it)
++    {
++        const luabind::object value=*it;
++        if (luabind::get_type(value)==LUA_TSTRING)
++            owner->SetSuitableBySection(luabind::object_cast<const char*>(value));
++    }
++}
++
+ void CUIActorMenu::script_register(lua_State *L)
+ {
+ 	module(L)
+@@ -414,6 +427,20 @@
+ 				value("iQuickSlot", int(EDDListType::iQuickSlot)),
+ 				value("iTrashSlot", int(EDDListType::iTrashSlot))
+ 			],
++
++        class_<enum_exporter<EOp22UIWindowType>>("ui_windows_types")
++            .enum_("ui_windows_types")
++            [
++                value("WT_UNKNOWN", static_cast<int>(EOp22UIWindowType::Unknown)),
++                value("WT_INVENTORY", static_cast<int>(EOp22UIWindowType::Inventory)),
++                value("WT_TRADE", static_cast<int>(EOp22UIWindowType::Trade)),
++                value("WT_CARBODY", static_cast<int>(EOp22UIWindowType::CarBody))
++            ],
++        class_<CUIInventoryWnd, CUIDialogWnd>("CUIInventoryWnd")
++            .def("GetUIWindowType", &CUIInventoryWnd::GetUIWindowType)
++            .def("ClearAllSuitables", &CUIInventoryWnd::ClearAllSuitables)
++            .def("SetSuitableBySection", &CUIInventoryWnd::SetSuitableBySection)
++            .def("SetSuitableBySection", &Op22SuitableSectionTable),
+ 
+ 			class_< CUIActorMenu, CUIDialogWnd, CUIWndCallback>("CUIActorMenu")
+ 				.def(constructor<>())
+--- a/src/xrGame/ui/UIActorMenuBase_callbacks.cpp
++++ b/src/xrGame/ui/UIActorMenuBase_callbacks.cpp
+@@ -364,6 +364,8 @@
+ 
+ bool CUIActorMenuBase::OnItemFocusedUpdate(CUICellItem* itm)
+ {
++    auto* legacy = dynamic_cast<CUIInventoryWnd*>(this);
++    const bool op22_selection = legacy && legacy->Op22SelectionSuitabilityActive();
+ 	if (m_pItemDropAmountWnd && m_pItemDropAmountWnd->IsShown())
+ 	{
+ 		return true;
+@@ -384,7 +386,7 @@
+ 				}
+ 			}
+ 		}
+-		else if (m_highlight_clear)
++		else if (m_highlight_clear && !op22_selection)
+ 		{
+ 			set_highlight_item(itm);
+ 		}
+@@ -425,7 +427,9 @@
+ 	}
+ 
+ 	InfoCurItem( nullptr );
+-	clear_highlight_lists();
++    auto* legacy = dynamic_cast<CUIInventoryWnd*>(this);
++    if (!legacy || !legacy->Op22SelectionSuitabilityActive())
++        clear_highlight_lists();
+ 
+ 	if (m_isItemFocusLost)
+ 	{
+@@ -482,7 +486,8 @@
+ 	if (!m_pItemDropAmountWnd || !m_pItemDropAmountWnd->IsShown())
+ 	{
+ 		itm->m_selected = true;
+-		if (m_currMenuMode != mmTrade)
++		auto* legacy = dynamic_cast<CUIInventoryWnd*>(this);
++		if (m_currMenuMode != mmTrade && (!legacy || !legacy->Op22SelectionSuitabilityActive()))
+ 		{
+ 			set_highlight_item( itm );
+ 		}

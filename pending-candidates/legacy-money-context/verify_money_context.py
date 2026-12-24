@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Verify exact original actor_menu patch and actual LuaJIT mocked dispatch. No game/live edits."""
+from pathlib import Path
+import argparse,ctypes,hashlib,importlib.util,json,re
+ROOT=Path(__file__).resolve().parent
+sha=lambda b:hashlib.sha256(b).hexdigest()
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--repo',type=Path,required=True);p.add_argument('--game-root',type=Path,required=True);p.add_argument('--proof',action='store_true');a=p.parse_args();r=a.repo.resolve(strict=True);d=a.game_root.resolve(strict=True);assert ROOT.is_relative_to(r/'pending-candidates') and d.name.lower().endswith(' dev')
+ manifest_path=ROOT/'GAMEDATA_LEGACY_MONEY_CONTEXT.json';m0=json.loads(manifest_path.read_text(encoding='utf-8'));patch=ROOT/'op22-gamedata-legacy-money-context.patch';b=(d/'gamedata/scripts/actor_menu.script').read_bytes();diff=patch.read_bytes();assert sha(b)==m0['files'][0]['before_sha256'] and sha(diff)==m0['patch_sha256'] and sha((d/'gamedata/scripts/callbacks/callback_ui.script').read_bytes())==m0['original_callbacks_sha256']
+ spec=importlib.util.spec_from_file_location('verifier',r/'tools/verify_native_patch_chain.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);out=m.apply_delta(b,re.split(rb'(?m)^--- a/',diff)[1]);assert sha(out)==m0['files'][0]['after_sha256'];dll=d/'bin_ixray_wave14/lua51.dll';lu=ctypes.CDLL(str(dll));lu.luaL_newstate.restype=ctypes.c_void_p;lu.luaL_openlibs.argtypes=[ctypes.c_void_p];lu.luaL_loadbuffer.argtypes=[ctypes.c_void_p,ctypes.c_char_p,ctypes.c_size_t,ctypes.c_char_p];lu.luaL_loadbuffer.restype=ctypes.c_int;lu.lua_pcall.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_int,ctypes.c_int];lu.lua_pcall.restype=ctypes.c_int;lu.lua_tolstring.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_void_p];lu.lua_tolstring.restype=ctypes.c_char_p;lu.lua_close.argtypes=[ctypes.c_void_p];L=lu.luaL_newstate();assert L;lu.luaL_openlibs(L)
+ def run(w,name):
+  c=lu.luaL_loadbuffer(L,w,len(w),name.encode());assert c==0,lu.lua_tolstring(L,-1,None);c=lu.lua_pcall(L,0,0,0);assert c==0,lu.lua_tolstring(L,-1,None)
+ mock=(ROOT/'mock_money_context.lua').read_bytes()
+ try:run(out,'@actor_menu_candidate');run(mock,'@mock_money_context')
+ finally:lu.lua_close(L)
+ checks=re.findall(rb'check\("([^"]+)"',mock);assert len(checks)==25
+ proof={'result':'ACTUAL_NATIVE_LUA_Dll_SYNTAX_AND_MOCKED_MONEY_CONTEXT_DISPATCH_PASS','scope':'Mocked dispatch only: no game launch, no real pack/wallet/achievement changes. Exact original callback_ui.script left unchanged; native source reviewed, actual physical context runtime pending.','patch':'pending-candidates/legacy-money-context/'+patch.name,'patch_sha256':sha(diff),'manifest_sha256':sha(manifest_path.read_bytes()),'actor_menu_before_sha256':sha(b),'actor_menu_after_sha256':sha(out),'original_callback_ui_sha256':m0['original_callbacks_sha256'],'native_lua_dll_sha256':sha(dll.read_bytes()),'mock_sha256':sha(mock),'mock_assertions':[x.decode('ascii') for x in checks],'native_contract':{'fill_click':'xrGame/ui/UIActorMenuBase_props.cpp ActivatePropertiesBox/ProcessPropertiesBoxClicked native current item and current property box, dynamic assigned tag, mode1; no asynchronous Lua callback; native box RemoveAll retains monotonic tag counter.','release':'xrGame/alife_simulator_script.cpp CALifeSimulator__release online GE_DESTROY packet; xrGame/Level_network.cpp Send direct server message; xrNetServer/BaseClient.cpp OnMessage enqueues client event. Legacy mode1 UpdateItemsPlace no-op; UpdateConditionProgressBars uses current inventory, existing original online release semantics preserved.'},'limitations':'No runtime ownership/lifecycle parity claim yet. Custom duplicate guard covers dynamic context actions and removes stock context use for pending IDs; existing normal use path not altered. Existing signal callbacks always preserved.'}
+ if a.proof:(ROOT/'MOCKED_DISPATCH_PROOF.json').write_text(json.dumps(proof,indent=2)+'\n',encoding='utf-8')
+ print(json.dumps(proof,indent=2));print('PASS native DLL syntax and mocked dispatch, no live changes.')
+if __name__=='__main__':main()

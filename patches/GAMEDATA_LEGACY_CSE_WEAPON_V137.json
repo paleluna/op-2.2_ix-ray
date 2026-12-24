@@ -1,0 +1,22 @@
+{
+  "scope": "Paired native IX v137 standalone CSE game-item packet schema for base/magazined/WGL/shotgun variants, no mode0 client_data modification or script version change; no live/source/save editing. Original OP saved-game import explicitly not supported. No gameplay or combat logic change.",
+  "native_wire_version": 137,
+  "paired_schema_before": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+  "patch_sha256": "a12333bf74eab5f14f28ca9045ac65f888bf6dc6744255f7bd4a34a6cb498c7c",
+  "files": [
+    {
+      "file": "gamedata/scripts/m_netpk.script",
+      "before_sha256": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+      "after_sha256": "870e34947daaf1b3a1b87b29362285c2a11e85405814789a937139192f42959d"
+    }
+  ],
+  "status": "exact portable replay and standalone actual Lua DLL regression PASS; runtime and live deployment pending",
+  "verification": {
+    "file": "ACTUAL_NATIVE_V137_WEAPON_CODEC_VERIFIED.json",
+    "sha256": "54f94d6f538c03ccc8b48f1fd6c7e2efeea529476dae676441bf272e9bbdbdb6",
+    "verifier": "verify_weapon_v137.py",
+    "verifier_sha256": "2f285895a57d5ead84a52b794ecd5bb1886d5f8c460dd91e6fc0754bcfa1821a",
+    "live_or_source_changed": false,
+    "runtime_tested": false
+  }
+}

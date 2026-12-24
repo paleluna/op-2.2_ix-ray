@@ -1,0 +1,165 @@
+-- Disposable native PDA lifecycle fixture: bound key, original add-on and button.
+-- Synthetic flag is opt-in separate scoped case; normal UI test does not grant anything.
+local TAG,APP,SCRIPTS,CONFIG,MODE="@@TAG@@","@@APP@@","@@SCRIPTS@@","@@CONFIG@@","@@MODE@@"
+local S={phase="ready",stable=0,opens=0,hides=0,clicks=0,captures=0,done=false}
+local NAME="__op22_pda_"..TAG
+local function norm(p)
+ if type(p)~="string" then return "" end
+ p=p:gsub("\\","/"):lower():gsub("/+$","")
+ while p:sub(1,2)=="./" do p=p:sub(3) end
+ return p
+end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+ local function exact(n,rel)if not fs:path_exist(n) then return false end;local p=norm(fs:update_path(n,""));return p==rel or (root~="" and p==root.."/"..rel)end
+ return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$screenshots$",APP.."/screenshots") and exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and save_extension()==".scop"
+end
+local function emit(s)
+ assert(guard(),"PDA fixture aliases refused")
+ local f=assert(io.open(APP.."/op22_pda_lifecycle_"..TAG..".probe","a"));f:write(s.."\n");f:close()
+ SemiLog("OP22 PDA LIFECYCLE "..s)
+end
+local function frame()return device().dwtime_continual,device().frame end
+local function wait(n)local t,f=frame();S.due=t+n;S.frame=f+3 end
+local function ready()local t,f=frame();return S.due and t>=S.due and f>=S.frame end
+local function deadline(n)local t=frame();S.deadline=t+n end
+local function is_visible(w)return w and w:IsAlive() and w:IsShown() and w:IsEnabled() end
+local function top_named(name)local w=level.main_input_receiver();return is_visible(w) and w:WindowName()==name end
+local function gameplay_ready(a)
+ return a and a:alive() and level.present() and level.name()=="l01_escape" and db and db.actor and db.actor:id()==a:id() and game_is_running() and app_ready() and device().precache_frame==0 and level.is_ui_shown() and not level.main_input_receiver() and not a:is_talking() and not device():is_paused() and not game.has_active_tutorial() and has_info("intro_dream_done") and not Timer:has("op22_intro_dream_retry") and has_info("zvezdochet_talk_start")
+end
+local function bound_key(name)
+ local action=key_bindings[name]
+ if type(action)~="number" or level.is_block_action(action)~=false or any_binded_key_for_action_pressed_c(action)~=false then return nil end
+ for i=0,1 do local dik=bind_to_dik(action,i);if type(dik)=="number" and dik>0 and dik_to_bind(dik)==action and key_state(dik)==false then return dik end end
+end
+local function press(dik)
+ assert(type(dik)=="number" and dik>0 and key_state(dik)==false,"invalid native input")
+ local action=dik_to_bind(dik);assert(type(action)~="number" or level.is_block_action(action)==false,"blocked native input")
+ local ok=pcall(level.press_action,dik);local rel=pcall(level.release_action,dik);assert(ok and rel,"native press/release failed")
+end
+local function shown_owner()
+ return S.pda and S.pda:IsAlive() and S.pda:IsShown() and S.pda:WindowName()==NAME and S.pda:GetHolder()~=nil
+end
+local function capture(label)
+ local _,f=frame();get_console():execute("screenshot op22_pda_"..TAG.."_"..label)
+ S.captures=S.captures+1;emit("CAPTURE_REQUEST phase="..label.." epoch="..os.time().." frame="..f.." tag="..TAG)
+end
+local function active(phase)
+ if S.done or not guard() then return false end
+ return S.phase==phase
+end
+-- Exact original pda_addons.on_info after existing callbacks; no new native actions.
+function observe_open(w)
+ if not active("opening") then return end
+ local p=S.pda
+ assert(shown_owner() and w and w.owner and w.owner:WindowName()==NAME,"original addon not owned by exact native PDA")
+ assert(w.broken==(MODE=="broken" and S.opens==1),"original PDA branch mismatch")
+ local expected=w.broken and "op22_pda_broken_overlay" or NAME
+ assert(top_named(expected),"wrong actual native top receiver")
+ assert(w.owner:GetHolder() and (not w.broken or w:GetHolder()),"original owner/cover holder unavailable")
+ if not w.broken then
+  assert(w.stat and is_visible(w.stat) and w.stat:WindowName()=="op22_pda_addon" and p:FindWindow("op22_pda_addon")~=nil,"native original addon child absent")
+ end
+ local btn=w.broken and w:FindWindow("button_off") or w.stat:FindWindow("button_off")
+ assert(is_visible(btn),"native original button_off missing")
+ S.w=w;S.btn=btn;S.broken=w.broken;S.opens=S.opens+1
+ emit("ACTUAL_PDA_OPEN index="..S.opens.." broken="..tostring(S.broken).." owner_shown=true actual_top="..expected.." button=button_off")
+ S.phase="opened";wait(600);deadline(9000)
+end
+function observe_hide(w,side)
+ if S.done or not guard() or S.phase~="closing" then return end
+ assert(w==S.w,"hide callback not exact opening instance") -- Lua script class, not native base wrapper
+ if side=="before" then
+  emit("ACTUAL_PDA_HIDE_ENTRY index="..S.opens)
+ else
+  S.hides=S.hides+1;emit("ACTUAL_PDA_HIDE_RETURN index="..S.opens);S.w=nil;S.btn=nil
+ end
+end
+function observe_click(queued)
+ if not active("closing") or S.broken then return end
+ assert(queued==true,"native request refused actual PDA close")
+ S.clicks=S.clicks+1;emit("ORIGINAL_BUTTON_CALLBACK_REQUEST_TRUE index="..S.opens)
+end
+function observe_broken_key(bind)
+ if not active("closing") or not S.broken then return end
+ assert(bind==key_bindings.kMAP,"original broken close did not use bound map action")
+ S.clicks=S.clicks+1;emit("ORIGINAL_BROKEN_KEY_CALLBACK kMAP index="..S.opens)
+end
+local function open()
+ assert(not level.main_input_receiver(),"unexpected UI receiver before native bound input")
+ assert(not S.pda:IsShown(),"PDA already shown before bound input")
+ local dik=assert(bound_key("kACTIVE_JOBS"),"no native PDA binding")
+ S.phase="opening";deadline(9000);emit("NATIVE_BOUND_PDA_OPEN dik="..dik);press(dik)
+end
+local function focus()
+ assert(shown_owner() and top_named(S.broken and "op22_pda_broken_overlay" or NAME),"native PDA moved before focus")
+ local r=Frect();assert(is_visible(S.btn),"button ceased to be native shown")
+ S.btn:GetAbsoluteRect(r);assert(r.x2>r.x1 and r.y2>r.y1 and r.x1>=0 and r.y1>=0 and r.x2<=1024.01 and r.y2<=768.01,"native original button rect invalid")
+ local x,y=(r.x1+r.x2)/2,(r.y1+r.y2)/2
+ SetCursorPosition(vector2():set(x,y));local pos=GetCursorPosition();assert(math.abs(pos.x-x)<.1 and math.abs(pos.y-y)<.1,"native cursor focus failed")
+ S.phase="focused";S.focus_frame=device().frame;wait(250);deadline(9000)
+ emit(string.format("NATIVE_ORIGINAL_BUTTON_FOCUS index=%d rect=%.3f,%.3f,%.3f,%.3f frame=%d",S.opens,r.x1,r.y1,r.x2,r.y2,S.focus_frame))
+end
+local function pda_identity(a)
+ local p=assert(ActorMenu.get_pda_menu(),"no native game-owned PDA")
+ assert(p:IsAlive() and not p:IsShown() and not p:FindWindow("op22_pda_addon"),"PDA already attached/shown")
+ local old=p:WindowName();p:SetWindowName(old);assert(p:WindowName()==old,"identity mark cannot restore native root name")
+ p:SetWindowName(NAME);assert(p:WindowName()==NAME)
+ S.pda=p;S.old=old
+ emit("NATIVE_PDA_IDENTITY_MARK_SET")
+end
+local function step(a)
+ if not guard() or S.done then return end
+ local t=frame()
+ if S.phase~="ready" and S.deadline and t>S.deadline then error("bounded PDA phase timeout "..S.phase) end
+ if S.phase=="ready" then
+  if not gameplay_ready(a) then S.stable=0;return end
+  S.stable=S.stable+1;if S.stable<8 then return end
+  assert(not has_info("pda_dont_work"),"fresh seed already broken; refuse synthetic change")
+  pda_identity(a);assert(get_hud():RequestOp22PdaClose()==false,"hidden PDA native close should refuse")
+  emit("BASELINE_NATIVE_HUD_READY actual_fresh_postquest hidden_request_refused=true mode="..MODE);capture("HUD_BASELINE");S.phase="reopen";wait(600);deadline(9000);return
+ end
+ if S.phase=="opening" or not ready() then return end
+ if S.phase=="opened" then
+  capture(S.broken and "BROKEN" or "NORMAL_"..S.opens)
+  if S.broken then
+   S.phase="broken_capture";wait(600);deadline(9000);return
+  else focus() end
+  return
+ end
+ if S.phase=="broken_capture" then
+   assert(shown_owner() and top_named("op22_pda_broken_overlay"),"actual broken overlay not held after screenshot")
+   local key=assert(bound_key("kMAP"),"native mapped map close unavailable")
+   assert(get_hud():RequestOp22PdaClose()==false,"native owner close must refuse when exact overlay top")
+   S.phase="closing";wait(300);deadline(9000);emit("NATIVE_BOUND_BROKEN_CLOSE dik="..key);press(key)
+   return
+ end
+ if S.phase=="focused" then
+  assert(device().frame>S.focus_frame and shown_owner() and top_named(NAME),"physical button focus state invalid")
+  S.phase="closing";wait(300);deadline(9000);emit("NATIVE_MOUSE_CLICK index="..S.opens);press(DIK_keys.MOUSE_1);return
+ end
+ if S.phase=="closing" then
+  if S.pda:IsShown() or level.main_input_receiver() then return end
+  assert(gameplay_ready(a),"actual indicator/HUD restoration not ready")
+  assert(S.hides==S.opens and S.clicks==S.opens and not S.pda:FindWindow("op22_pda_addon"),"original hide, click or addon cleanup mismatch")
+  emit("ACTUAL_PDA_CLOSE_HUD_RESTORED index="..S.opens.." no_addon=true")
+  capture("HUD_AFTER_"..S.opens)
+  if S.opens==1 and MODE=="broken" then
+   assert(not has_info("pda_dont_work"));a:give_info_portion("pda_dont_work");assert(has_info("pda_dont_work"));emit("SYNTHETIC_ISOLATED_EMPTY_INFO pda_dont_work=true")
+  elseif S.opens==2 and MODE=="broken" then
+   assert(has_info("pda_dont_work"));a:disable_info_portion("pda_dont_work");assert(not has_info("pda_dont_work"));emit("SYNTHETIC_ISOLATED_EMPTY_INFO pda_dont_work=false")
+  end
+  if S.opens==(MODE=="broken" and 3 or 2) then
+   assert(not has_info("pda_dont_work"));S.pda:SetWindowName(S.old);assert(S.pda:WindowName()==S.old);emit("NATIVE_PDA_IDENTITY_RESTORED exact_original_name")
+   S.done=true;emit("PDA_LIFECYCLE_ACTUAL_PASS mode="..MODE.." opens="..S.opens.." hides="..S.hides.." physical_closures="..S.clicks.." captures="..S.captures);return
+  end
+  S.phase="reopen";wait(650);deadline(9000);return
+ end
+ if S.phase=="reopen" then assert(gameplay_ready(a));open();return end
+end
+function tick(a)
+ if S.done or not guard() then return end
+ local ok,err=xpcall(function()step(a)end,(debug and debug.traceback) or tostring)
+ if not ok then S.done=true;emit("INCONCLUSIVE "..tostring(err):gsub("[\r\n]+"," | "))end
+end

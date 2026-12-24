@@ -1,0 +1,75 @@
+{
+  "status": "exact_combined_wave18_data_dryrun_against_isolated_wave17_no_writes",
+  "wave17_isolated_receipt_sha": "6a99f0d38355b8c72b4f9e60831b5090661c99bb21f838d49386c39157913f78",
+  "groups": [
+    {
+      "key": "legacy-local-slot-callback-ordinary",
+      "ident": "LEGACY_LOCAL_SLOT_CALLBACK_ORDINARY",
+      "folder": "legacy-local-slot-callback-ordinary",
+      "patch_sha": "7ec163438104920825126e7663975f4f0dab651da10dcec87bf6167056f89814",
+      "manifest_sha": "4e22c7068abc967db811ea71012a1c2e07527f1865cceffcf669e1dd172e5858",
+      "changes": [
+        {
+          "file": "gamedata/scripts/callbacks/callback_ui.script",
+          "before_sha256": "2739bf7cc13d191eb5c84967f4e239ba9c5eac53316e884934c9acdb16552891",
+          "after_sha256": "cceaac65c6d03fedbbb49f820a9e616e96110c8062e0e868a67a10310000e359"
+        },
+        {
+          "file": "gamedata/scripts/arhara_dialog.script",
+          "before_sha256": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe",
+          "after_sha256": "2498fd32272dd927dde853e0943bbb38cf8ff3ce17fed2700d6aa5493fc6f35f"
+        }
+      ]
+    },
+    {
+      "key": "legacy-quick-hud-settings",
+      "ident": "LEGACY_QUICK_HUD_SETTINGS",
+      "folder": "wave17-legacy-quick-hud-settings",
+      "patch_sha": "741c1342576806bf57d69cc04b306ba6d0e7e82be2ae29815c194bfcf4b70d9b",
+      "manifest_sha": "78a426c5cdab290291fc378d34a8992326ec42c75b1628d666cf2605c2bd4a1d",
+      "changes": [
+        {
+          "file": "gamedata/scripts/ui/ui_mm_opt_creator.script",
+          "before_sha256": "d6ef0a3aa734fec9e49cbed5afece39ff87d8f49bb55a410a87a24744b2457db",
+          "after_sha256": "fa06497f1937760b77a31ac33dd7be787513764b9074033ba11ccc57bfede2f7"
+        }
+      ]
+    },
+    {
+      "key": "legacy-dressed-outfit-drop",
+      "ident": "LEGACY_DRESSED_OUTFIT_DROP",
+      "folder": "legacy-dressed-outfit-drop/opt-in",
+      "patch_sha": "ee827b85620932d00ad8281d2f7fe34c009279af90eb1fab7d2321138c79ca0d",
+      "manifest_sha": "71ba345f125de208412ebaba70f36fbbb6f54eb13d4aad5218b2df20fec594ad",
+      "changes": [
+        {
+          "file": "gamedata/configs/system.ltx",
+          "before_sha256": "e315f7955f866b9d96dabb2d1f396b2e26c17a0344727c71272bc1f115a92a43",
+          "after_sha256": "fdf26bc3a8ffb3ac667d4033e1a6d2a377394744b4d603b397740bc70fad2864"
+        }
+      ]
+    },
+    {
+      "key": "legacy-fixed-physics-cse-angle",
+      "ident": "LEGACY_FIXED_PHYSICS_CSE_ANGLE",
+      "folder": "legacy-fixed-physics-cse-angle",
+      "patch_sha": "e024fa0ba428e8ce10e78416ee585bc32b3844ee44bd21917499be1e82c2382a",
+      "manifest_sha": "3c992dbfef8603f12e6f77189b6f41e105f3a33a94bcffd871f337ae409eb73d",
+      "changes": [
+        {
+          "file": "gamedata/scripts/binders/bind_physic_object.script",
+          "before_sha256": "eebf342a011aed4e334fc039cab95021709e814f7ece78481aa48d69a7ce4c8b",
+          "after_sha256": "95ae56b2c0dd0bdb56e2b8f42d86c721338d40a5b1cbc903cb36977248d176a9"
+        }
+      ]
+    }
+  ],
+  "distinct_paths": 5,
+  "final_sha": {
+    "gamedata/scripts/callbacks/callback_ui.script": "cceaac65c6d03fedbbb49f820a9e616e96110c8062e0e868a67a10310000e359",
+    "gamedata/scripts/arhara_dialog.script": "2498fd32272dd927dde853e0943bbb38cf8ff3ce17fed2700d6aa5493fc6f35f",
+    "gamedata/scripts/ui/ui_mm_opt_creator.script": "fa06497f1937760b77a31ac33dd7be787513764b9074033ba11ccc57bfede2f7",
+    "gamedata/configs/system.ltx": "fdf26bc3a8ffb3ac667d4033e1a6d2a377394744b4d603b397740bc70fad2864",
+    "gamedata/scripts/binders/bind_physic_object.script": "95ae56b2c0dd0bdb56e2b8f42d86c721338d40a5b1cbc903cb36977248d176a9"
+  }
+}

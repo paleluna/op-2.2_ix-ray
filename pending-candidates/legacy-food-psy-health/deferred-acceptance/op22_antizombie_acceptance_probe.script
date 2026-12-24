@@ -1,0 +1,86 @@
+-- Deferred isolated acceptance only. Never creates a psychic deficit or changes actor stats directly.
+local TAG,APP,SCRIPTS,CONFIG,LEVEL="@@TAG@@","@@APP@@","@@SCRIPTS@@","@@CONFIG@@","@@LEVEL@@"
+local S={phase="gate",stable=0,done=false,hit_count=0,entry=0,exit=0}
+local function norm(s)return (s:gsub("\\","/"):lower():gsub("/+$",""):gsub("^%./",""))end
+local function guard()local fs=getFS();local root=norm(fs:update_path("$fs_root$",""));local function same(k,v)assert(fs:path_exist(k));local p=norm(fs:update_path(k,""));return p==v or p==root.."/"..v end;assert(same("$app_data_root$",APP) and same("$game_saves$",APP.."/savedgames") and same("$game_scripts$",SCRIPTS) and same("$game_config$",CONFIG) and save_extension()==".scop","antizombie fixture alias refused")end
+local function log(s)guard();local f=assert(io.open(APP.."/op22_antizombie_"..TAG..".probe","a"));f:write(s.."\n");f:close();SemiLog("OP22 ANTIZOMBIE ACCEPTANCE "..s)end
+local function finite(x)return type(x)=="number" and x==x and math.abs(x)<math.huge end
+local function close(x,y,t)return finite(x) and finite(y) and math.abs(x-y)<=(t or .000002)end
+local function vec(p)return p and finite(p.x) and finite(p.y) and finite(p.z)end
+local function dist(p,q)return math.sqrt((p.x-q.x)^2+(p.y-q.y)^2+(p.z-q.z)^2)end
+local function current(a)return a and db and db.actor and a:id()==db.actor:id() and a:id()==0 end
+local function normal(a)return current(a) and level.present() and level.name()==LEVEL and a:alive() and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and not game.has_active_tutorial() and level.is_ui_shown() and not level.main_input_receiver() and not a:is_talking() and has_info("intro_dream_done") and not Timer:has("op22_intro_dream_retry") and a:has_info("zvezdochet_talk_start") and a:has_info("global_dialogs")end
+local function action_valid(x)return type(x)=="number" and type(key_bindings.kNOTBINDED)=="number" and x>=0 and x<key_bindings.kNOTBINDED-1 and x==math.floor(x)end
+local function input_clear()
+ for _,name in ipairs({"kLEFT","kRIGHT","kUP","kDOWN","kFWD","kBACK","kL_STRAFE","kR_STRAFE","kUSE","kJUMP","kACCEL","kCROUCH","kSPRINT_TOGGLE","kINVENTORY","kPDA","kQUIT","kQUICK_SAVE","kQUICK_LOAD","kWPN_FIRE","kWPN_ZOOM","kUSE_MEDKIT","kUSE_BANDAGE"})do local a=key_bindings[name];if (name=="kUSE_MEDKIT" or name=="kQUICK_SAVE") and not action_valid(a) or action_valid(a) and any_binded_key_for_action_pressed_c(a)~=false then return false end end
+ for _,name in ipairs({"DIK_MOUSE_1","DIK_MOUSE_2","DIK_MOUSE_3"})do if type(DIK_keys[name])~="number" or key_state(DIK_keys[name])~=false then return false end end;return true
+end
+local function risk(a)
+ local p=a:position();if not vec(p) or type(db.creatures)~="table" or type(isAliveEntity)~="function" then return "risk_registry_unavailable" end
+ for _,o in pairs(db.creatures)do if o and o:id()~=a:id() and isAliveEntity(o)then local q=o:position();if not vec(q) then return "unknown_creature_pos" end;if dist(p,q)<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy)then return "hostile_within_30m_id_"..o:id() end end end
+ if not amk_anoms or type(amk_anoms.get_nearest_anomaly_for_pos)~="function" or type(amk_anoms.is_anomaly)~="function" or type(db.zone_by_name)~="table" then return "anomaly_registry_unavailable" end
+ local id,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(p);if not finite(d) then return "anomaly_distance_unknown" end;if d<3 then return "anomaly_margin_id_"..tostring(id)end
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid())then local q=z:position();if not vec(q) then return "zone_position_unknown"end;if dist(p,q)<6 then return "anomaly_center_id_"..z:id()end end end
+end
+local function report(a,label)log(string.format("TELEMETRY stage=%s hp=%.7f psy=%.7f rad=%.7f bleed=%.7f power=%.7f satiety=%.7f native_hits=%d wall=%d time_factor=%.4f",label,a.health,a.psy_health,a.radiation,a.bleeding,a.power,a.satiety,S.hit_count,device().dwtime_continual,level.get_time_factor()))end
+local function finish(a,ok,why)if S.done then return end;S.done=true;report(a,"terminal");log((ok and "ANTIZOMBIE_NATIVE_PSY_PASS" or "ANTIZOMBIE_NATIVE_PSY_PARTIAL").." reason="..why.." no_actor_setters=true no_save=true synthetic_disposable_only=true")end
+local function inv(a)local r={};a:iterate_inventory(function(dummy,x)if x then r[x:id()]=x end;return false end,a);return r end
+local function safe(a)
+ if not normal(a) or not input_clear()then return "native_input_or_HUD_unready"end
+ if not(finite(a.health) and finite(a.psy_health) and finite(a.radiation) and finite(a.bleeding) and finite(a.power) and finite(a.satiety))then return "unknown_condition"end
+ if a.health<=.52 or a.psy_health<.55 or a.psy_health>1.0 or a.radiation<0 or a.radiation>=.12 or math.abs(a.bleeding)>.0001 or S.hit_count>0 then return "unsafe_actor_condition"end
+ if S.prev_hp and (a.health<S.prev_hp-.005 or a.radiation>S.prev_rad+.01)then return "actual_health_or_radiation_decline"end;S.prev_hp=a.health;S.prev_rad=a.radiation
+ if S.origin and dist(a:position(),S.origin)>.25 then return "uncontrolled_actor_movement"end
+ return risk(a)
+end
+-- These are passive clone-only observers inserted around the unmodified original actor callbacks.
+function observe_hit(a,who,amount,hittype)
+ if not S.started or S.done or not current(a)then return end;S.hit_count=S.hit_count+1;pcall(function()log(string.format("NATIVE_VICTIM_HIT count=%d who=%s section=%s type=%s power=%s",S.hit_count,who and tostring(who:id()) or "nil",who and tostring(who:section()) or "nil",tostring(hittype),tostring(amount)))end)
+end
+function observe_use_entry(a,obj)
+ if not S.started or S.done or not current(a) or not S.id or not obj then return nil end
+ local id;local ok=pcall(function()if obj:id()==S.id and obj:section()=="antizombie" then id=obj:id();S.entry=S.entry+1;log(string.format("ORIGINAL_USE_CALLBACK_ENTRY id=%d section=antizombie count=%d pre_psy=%.7f sent_by_fixture=%s",id,S.entry,a.psy_health,tostring(S.sent==true)))end end);return ok and id or nil
+end
+function observe_use_exit(a,id)
+ if id~=S.id or not id then return end;pcall(function()S.exit=S.exit+1;log(string.format("ORIGINAL_USE_CALLBACK_EXIT id=%d count=%d after_original_handlers=true",id,S.exit))end)
+end
+local function use_config()
+ local ini=system_ini();assert(ini:section_exist("antizombie") and ini:r_string("antizombie","class")=="II_ANTIR" and close(ini:r_float("antizombie","eat_psy_health"),1) and ini:r_u32("antizombie","eat_portions_num")==1,"original psy consumable section changed")
+ for _,k in ipairs({"eat_health","eat_power","eat_satiety","eat_radiation","eat_alcohol","wounds_heal_perc"})do assert(ini:line_exist("antizombie",k) and close(ini:r_float("antizombie",k),0),"unexpected original influence "..k)end
+ assert(not ini:line_exist("antizombie","apply_time_sec") or ini:r_float("antizombie","apply_time_sec")<0);assert(not ini:line_exist("antizombie","animator_sect") and (not ini:line_exist("antizombie","quest_item") or not ini:r_bool("antizombie","quest_item")) and (not ini:line_exist("antizombie","cheat_item") or not ini:r_bool("antizombie","cheat_item")),"not ordinary original instantaneous item")
+end
+local function work(a)
+ if not S.started then
+  if not normal(a)then S.stable=0;return end;guard();S.stable=S.stable+1;if S.stable<4 then return end;S.started=true;local p=a:position();S.origin={x=p.x,y=p.y,z=p.z};report(a,"initial_actual")
+  if a.psy_health>.92 then finish(a,false,"psy_saturated_or_insufficient_deficit_before_creation");return end
+  local why=safe(a);if why then finish(a,false,why);return end;S.phase="baseline";S.baseline_t=game.get_game_time();S.baseline_p=a.psy_health;return
+ end
+ local why=safe(a);if why then finish(a,false,why);return end
+ if S.phase=="baseline"then
+  local dt=game.get_game_time():diffSec(S.baseline_t);assert(finite(dt) and dt>=0 and dt<=12,"bad baseline game clock");if dt<3 then return end
+  local rate=(a.psy_health-S.baseline_p)/dt;log(string.format("NATIVE_PSY_BACKGROUND game_seconds=%.7f rate=%.7f start=%.7f end=%.7f",dt,rate,S.baseline_p,a.psy_health));if rate<-.0002 or rate>.002 or a.psy_health>.92 then finish(a,false,"unstable_or_saturated_background");return end
+  S.rate=rate;use_config();for _,item in pairs(inv(a))do assert(item:section()~="antizombie","existing same-section item, refuse synthetic duplicate")end
+  local o=assert(alife():create("antizombie",a:position(),a:level_vertex_id(),a:game_vertex_id(),a:id()));assert(o:section_name()=="antizombie" and o.parent_id==a:id() and o:story_id()==-1);S.id=o.id;S.created_at=device().dwtime_continual;S.phase="owned";log("DISPOSABLE_ORIGINAL_ANTIZOMBIE_CREATED id="..o.id.." no_ordinary_story_claim=true");return
+ end
+ if S.phase=="owned"then
+  if S.entry~=0 or S.exit~=0 then finish(a,false,"unexpected_original_auto_use_before_fixture");return end
+  local i=inv(a);local c,o=i[S.id],alife():object(S.id,true);if not c then if not o or device().dwtime_continual-S.created_at>5000 then finish(a,false,"disposable_not_ready");end;return end
+  assert(o and c:section()=="antizombie" and c:clsid()==clsid.obj_antirad and c:parent() and c:parent():id()==a:id() and o.parent_id==a:id() and o:section_name()=="antizombie" and o:story_id()==-1,"disposable item identity/native class mismatch")
+  local n=0;for _,it in pairs(i)do if it:section()=="antizombie"then n=n+1 end end;assert(n==1);local ruck=false;a:iterate_ruck(function(it)if it:id()==S.id then ruck=true end end);assert(ruck,"not ordinary owned ruck consumable")
+  if a.psy_health>.92 then finish(a,false,"deficit_lost_before_use");return end
+  S.pre=a.psy_health;S.hp_pre=a.health;S.t_use=game.get_game_time();S.wall_use=device().dwtime_continual;S.sent=true;S.phase="effect"
+  log(string.format("NATIVE_ORIGINAL_EAT_REQUEST id=%d psy_before=%.7f hp_before=%.7f original_meceniy_api=actor_eat",S.id,S.pre,S.hp_pre));a:eat(c);return
+ end
+ if S.phase=="effect"then
+  local wall=device().dwtime_continual-S.wall_use;local dt=game.get_game_time():diffSec(S.t_use);assert(finite(dt) and dt>=0 and dt<=35 and wall>=0,"invalid native clock")
+  if not S.recovered and a.psy_health>=.999 and a.psy_health-S.pre>=.078 and a.psy_health-S.pre-S.rate*dt>=.06 and wall<=2000 then
+   S.recovered=true;log(string.format("IMMEDIATE_NATIVE_PSY_EFFECT_OBSERVED id=%d before=%.7f after=%.7f delta=%.7f corrected=%.7f game_seconds=%.7f wall_ms=%d hp_before=%.7f hp_after=%.7f",S.id,S.pre,a.psy_health,a.psy_health-S.pre,a.psy_health-S.pre-S.rate*dt,dt,wall,S.hp_pre,a.health))
+  end
+  local gone=not inv(a)[S.id] and not alife():object(S.id,true)
+  if S.recovered and gone and S.entry==1 and S.exit==1 then log("NATIVE_CONSUMPTION_CALLBACK_PASS id="..S.id.." absent_inventory=true absent_server=true exactly_one_original_entry_exit=true");finish(a,true,"unsaturated_original_immediate_psy_restore");return end
+  if wall>5000 or S.entry>1 or S.exit>1 then finish(a,false,"effect_consumption_or_original_callback_not_verified");return end
+ end
+end
+function tick(a)
+ if S.done or not a then return end;local ok,err=xpcall(function()work(a)end,function(e)return tostring(e)end);if not ok then S.done=true;log("ANTIZOMBIE_NATIVE_PSY_PARTIAL probe_error="..tostring(err).." no_actor_setters=true no_save=true")end
+end

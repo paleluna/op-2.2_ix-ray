@@ -1,0 +1,13 @@
+from pathlib import Path
+import argparse,ctypes,os,importlib.util,json,hashlib,time
+P=Path(__file__).resolve().parent
+s=importlib.util.spec_from_file_location('v',P/'verify.py');v=importlib.util.module_from_spec(s);s.loader.exec_module(v)
+a=argparse.ArgumentParser();a.add_argument('--repo',required=True,type=Path);a.add_argument('--game',required=True,type=Path);a.add_argument('--marshal-dll',required=True,type=Path);a.add_argument('--output',required=True,type=Path);x=a.parse_args();d=x.output.resolve();assert d.is_relative_to(Path.home().resolve()) and not d.exists();d.mkdir();(d/'_appdata_ixray_prerandom_mock01').mkdir();raw,candidate,_,_=v.patch(x.game);source1,source2=v.native_raw(x.repo,x.game);reader=v.load('raw_queue',P/'raw_queue_evidence.py');refs=reader.Reader(source2,1).val();expected=b'{'+b','.join(b'['+json.dumps(k).encode()+b']='+str(i).encode() for k,i in sorted(refs.items()))+b'}';probe=(P/'op22_prerandom_runtime_probe.script').read_bytes()
+for k,val in (('TAG',b'mock01'),('APP',b'_appdata_ixray_prerandom_mock01'),('SCRIPTS',b'_op22_prerandom_scripts_mock01'),('CONFIG',b'_op22_prerandom_configs_mock01'),('TOKEN',b'standalone_mock_only'),('EXPECTED',expected)):
+ z=('@@'+k+'@@').encode();assert probe.count(z)==1;probe=probe.replace(z,val)
+p=x.game/'bin_ixray_wave14/lua51.dll';assert v.H(p.read_bytes())==v.LUA;os.add_dll_directory(str(p.parent));l=ctypes.CDLL(str(p));m=ctypes.CDLL(str(x.marshal_dll));l.luaL_newstate.restype=ctypes.c_void_p;l.luaL_openlibs.argtypes=[ctypes.c_void_p];l.luaL_loadbuffer.argtypes=[ctypes.c_void_p,ctypes.c_char_p,ctypes.c_size_t,ctypes.c_char_p];l.luaL_loadbuffer.restype=ctypes.c_int;l.lua_pcall.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_int,ctypes.c_int];l.lua_pcall.restype=ctypes.c_int;l.lua_tolstring.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_void_p];l.lua_tolstring.restype=ctypes.c_char_p;l.lua_settop.argtypes=[ctypes.c_void_p,ctypes.c_int];l.lua_pushlstring.argtypes=[ctypes.c_void_p,ctypes.c_char_p,ctypes.c_size_t];l.lua_setfield.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_char_p];l.lua_close.argtypes=[ctypes.c_void_p];m.luaopen_marshal.argtypes=[ctypes.c_void_p];m.luaopen_marshal.restype=ctypes.c_int;st=l.luaL_newstate();assert st
+try:
+ l.luaL_openlibs(st);assert m.luaopen_marshal(st)==1;l.lua_settop(st,0)
+ for k,b in ((b'CANDIDATE',candidate),(b'RAW_OLD_IX_QUEUES',source1),(b'RAW_OLD_IX_RQUEUES',source2),(b'PROBE',probe)):l.lua_pushlstring(st,b,len(b));l.lua_setfield(st,-10002,k)
+ b=(P/'runtime_probe_mock.lua').read_bytes();os.chdir(d);rc=l.luaL_loadbuffer(st,b,len(b),b'@op22-mock-queue-probe');assert rc==0,l.lua_tolstring(st,-1,None);rc=l.lua_pcall(st,0,0,0);assert rc==0,l.lua_tolstring(st,-1,None)
+finally:l.lua_close(st)

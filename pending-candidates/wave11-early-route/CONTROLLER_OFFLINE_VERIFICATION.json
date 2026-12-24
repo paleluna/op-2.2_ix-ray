@@ -1,0 +1,111 @@
+{
+  "status": "PASS exact Wave12 syntax, passive mock and deterministic controller safety/full AI-point geometry mocks; no actual runtime yet",
+  "source_seed_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "native_stage_sha256": "cdd83b5f78704a5f765740e1689ff7ba9e5bf3edacafaa1ce0e486541550888f",
+  "native_game_sha256": "28c70728a34d265053ac7fc8fb20dc298ffde8022423c69c02ed18667c495a56",
+  "native_lua_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "mode_safe_live_schema_sha256": "a47644b53fd21bd27ad23c2877f0458e63b3e03d82615f1ebf28016efead1409",
+  "isolated_pause_off_sha256": "7d11e48b3538696582ebf122a0d332b726818849d30da803fc36aafc5755b12e",
+  "route02_probe_sha256": "5751efcdd65985093ac41f274788d474fb1b043dadeeaeac411d5f402a6a2e63",
+  "route02_controller_sha256": "e2702b3a043b50b2db6debba3bd11201bdfed79e6992c81a14b59432f27fe885",
+  "route01_passive_probe_sha256": "afefa1e0bd505dcd085537691445270796a6031de8d9b79e0b90838e27c93872",
+  "short_mock": {
+    "travel_m": 38.095,
+    "pulses": 54,
+    "press_release": 57,
+    "time_s": 21.1,
+    "use": 1,
+    "reviewed": 2
+  },
+  "full_graph_points_mock": {
+    "source_nodes": 1307,
+    "path_length_m": 919.251,
+    "simulated_movement_m": 808.198,
+    "pulses": 820,
+    "press_release": 823,
+    "time_s": 312.0,
+    "use": 1,
+    "reviewed": 2,
+    "scope": "simplified simulated geometry only; no actual collision/AI proof"
+  },
+  "risk_stop_mock": [
+    "hostile",
+    "anomaly",
+    "physical input",
+    "unexpected UI",
+    "obstruction",
+    "damage",
+    "stall"
+  ],
+  "all_held_released": true,
+  "fixture_files": [
+    {
+      "file": "CORDON_DOCTOR_AI_ROUTE.json",
+      "sha256": "2d5723ba5157300e22055c93b3b7bfc48e7cd69e48ec57460645d0a41f252282",
+      "bytes": 103007
+    },
+    {
+      "file": "DOCTOR_CONTROLLER_README.md",
+      "sha256": "ff93c77c967f8d427ed5237f7e52389d8774e43680288245ced7b8a238c2dc07",
+      "bytes": 8450
+    },
+    {
+      "file": "doctor_nav_controller.lua",
+      "sha256": "e2702b3a043b50b2db6debba3bd11201bdfed79e6992c81a14b59432f27fe885",
+      "bytes": 27331
+    },
+    {
+      "file": "doctor-nav-selftest.lua",
+      "sha256": "a877ea23d17794728f4bcdf9d3021b71a8bcb4a570964789bf47420278ae5329",
+      "bytes": 11995
+    },
+    {
+      "file": "manage_doctor_route.py",
+      "sha256": "c307f35bd6a00a17d9c6f458323c9ad3e3ef00246f0b1f09f97ba7a99e48d453",
+      "bytes": 5531
+    },
+    {
+      "file": "observer-selftest.lua",
+      "sha256": "2f0f510bb15c037fb60533de6c4ff9e19539b55e18a5ecefd980769bb272822a",
+      "bytes": 6840
+    },
+    {
+      "file": "op22_early_route_probe.script",
+      "sha256": "acdbdc3239c0143a8021cf17c1f570b3fe2e44a8335b575bbea66e8d0aa47f51",
+      "bytes": 16484
+    },
+    {
+      "file": "PESHERA_MINER_AI_ROUTE.json",
+      "sha256": "8758a6786a23b5b66028434f8ddef8c3087d9359d5ce9f6a78987f3057c785a6",
+      "bytes": 40925
+    },
+    {
+      "file": "prepare_early_route.py",
+      "sha256": "e24bf700a00f6b73a0f689decf12ae3699cf4dea2e8452947d9356b15c692dfb",
+      "bytes": 11602
+    },
+    {
+      "file": "README.md",
+      "sha256": "3cf3b745b8e2565d743c8309dc36f21d154e6ba7220633f9ecbf082cc4f30461",
+      "bytes": 13299
+    },
+    {
+      "file": "run_doctor_nav_selftest.py",
+      "sha256": "334c18c8010695af4870fbf94f377b5a330590ad219c9cb722bd19c0991394bd",
+      "bytes": 1394
+    },
+    {
+      "file": "run_observer_selftest.py",
+      "sha256": "5e9dfef47b4b743d98132c893752f8e02306cb06ea205c328586bb6249c18cc1",
+      "bytes": 1496
+    },
+    {
+      "file": "soc_ai_route.py",
+      "sha256": "4a7a8f8430b91b3a6c059db5995b03bfb28827315891c92ae8aa67fa8996815c",
+      "bytes": 3973
+    }
+  ],
+  "writes": "no game writes during dry run/mock",
+  "actual_runtime": "pending exclusive slot, ordinary input only when explicit opt-in",
+  "unbound_number_sentinel_guard": "PASS simulated unbound numeric routed through native key, never out-of-range blocked_bings lookup; both full and short mock passes."
+}

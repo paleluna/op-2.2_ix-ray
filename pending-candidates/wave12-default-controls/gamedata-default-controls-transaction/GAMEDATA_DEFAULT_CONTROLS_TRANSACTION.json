@@ -1,0 +1,18 @@
+{
+  "patch_sha256": "14e796e00d2844ad0c933f0015b998489587a07f18d1cfe3a7ce966bd6e04dbf",
+  "files": [
+    {
+      "file": "gamedata/scripts/ui/ui_mm_opt_main.script",
+      "before_sha256": "5f52ede06bc0b15cfc6d793a804ca9d7f8067c232a0eb8fc023a05fb48f9c922",
+      "after_sha256": "dc0e21f800664cba343cb0fbd6bd316c884ea1ff9dfae4e296edd242cf06cbae"
+    },
+    {
+      "file": "gamedata/scripts/ui/ui_mm_opt_controls.script",
+      "before_sha256": "e04004ca2e29bf5308281242a02b53baff5848b5c2c60d36a6a1c8d90951dd05",
+      "after_sha256": "fdf3ec6f1b738853b05d757d44b3e55f245d57b158741c678c97cd46bd41eddd"
+    }
+  ],
+  "requires_base_patch_sha256": "1bbe181a6a712e1cba1ed381336d9a17f7c5188b3bad99cbe37cf567995344f6",
+  "requires_native_export": "COptionsManager::{Stage,Commit,Cancel}DefaultControls",
+  "scope": "Real defaults pending only after native UI preview. Real reset after explicit Accept; Cancel/Esc/finalize discard pending; no global mutations; safe disabled fallback if native methods unavailable."
+}

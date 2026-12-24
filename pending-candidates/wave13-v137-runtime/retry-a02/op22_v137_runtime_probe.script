@@ -1,0 +1,111 @@
+-- Test-only, exact isolated v137 aliases. No quest changes or actor setters.
+local TAG,APP,SCRIPTS,CONFIG,OUTPUT="@@TAG@@","@@APP@@","@@SCRIPTS@@","@@CONFIG@@","@@OUTPUT@@"
+local run={ticks=0,stable=0,phase="init",mode="create"}
+local function norm(s) return (s:gsub("\\","/"):lower():gsub("/+$",""):gsub("^%./","")) end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""));local function exact(k,v) assert(fs:path_exist(k));local p=norm(fs:update_path(k,""));return p==v or p==root.."/"..v end
+ assert(exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and save_extension()==".scop","v137 fixture alias refused")
+end
+local function log(s) guard();local f=assert(io.open(APP.."/op22_v137_"..TAG.."_"..run.mode..".probe","a"));f:write(s.."\n");f:close();SemiLog("OP22 V137 FIXTURE "..s) end
+local function close(a,b,t) return type(a)=="number" and type(b)=="number" and math.abs(a-b)<=(t or 0.000002) end
+local function cfg_rad(sec) local i=system_ini();return i:line_exist(sec,"inventory_radiation") and i:r_float(sec,"inventory_radiation") or 0 end
+local function inv(a) local r={};a:iterate_inventory(function(dummy,x) if x then assert(not r[x:id()]);r[x:id()]=x end;return false end,a);return r end
+local function actual(a,i,id,sec) local c=i[id];if not c then return end;local o=assert(alife():object(id));assert(c:section()==sec and c:parent() and c:parent():id()==a:id() and o:section_name()==sec and o.parent_id==a:id(),"actual identity/owner mismatch");return c,o end
+local function inspect(c,o,is_exo)
+ local codec=m_netpk.get(o,1);assert(codec:isOk(),"v137 typed STATE codec unavailable");local d=codec:get();assert(not d.__tail and type(d.condition)=="number" and type(d.weight_override)=="boolean" and type(d.radiation)=="number")
+ local p=net_packet();p:w_begin(0);o:STATE_Write(p);p:r_seek(2)
+ p:r_u16();p:r_float();p:r_u32();p:r_u32();p:r_u32();p:r_stringZ();p:r_u32();p:r_u32();p:r_stringZ();p:r_u8()
+ local cond=p:r_float();local n=p:r_u32();assert(n<=1000 and n==#d.upgrades)
+ for k=1,n do assert(p:r_stringZ()==d.upgrades[k]) end
+ local flag,mass,rad=p:r_u8(),p:r_float(),p:r_float()
+ assert(flag==(d.weight_override and 1 or 0) and close(mass,d.weight) and close(rad,d.radiation) and close(cond,d.condition) and close(c:item_radiation(),rad),"native raw/typed/client STATE disagreement")
+ if is_exo then local sec,q=p:r_stringZ(),p:r_u8();assert(sec==d.battery_section and q==d.battery_charge);local u=net_packet();u:w_begin(0);o:UPDATE_Write(u);u:r_seek(u:w_tell()-1);assert(u:r_u8()==q and u:r_eof());end
+ assert(p:r_eof(),"v137 unexpected raw STATE tail")
+ return d,flag,mass,rad,cond
+end
+local function old_controls(a,i)
+ local b,bs=actual(a,i,1287,"bread");local e,es=actual(a,i,1473,"exo_military_outfit");local x,xs=actual(a,i,1369,"akkumulytor");if not (b and e and x) then return false end
+ local bd,bf,bm,br=inspect(b,bs,false);local ed,ef,em,er=inspect(e,es,true);local xd,xf,xm,xr,xc=inspect(x,xs,false)
+ local q=assert(e:get_exo_outfit()):get_charge_info();assert(bf==1 and close(bm,.675) and close(b:item_weight(),bm) and ef==1 and close(em,16.375) and close(e:item_weight(),em) and ed.battery_section=="akkumulytor" and ed.battery_charge==105 and q.section=="akkumulytor" and close(q.charge,105/255,1/255),"sealed v136 mass/battery did not survive")
+ assert(xf==0 and close(xc,1) and close(x:condition(),1) and close(br,cfg_rad("bread")) and close(er,cfg_rad("exo_military_outfit")) and close(xr,cfg_rad("akkumulytor")),"v136 old radiation defaults or immutable control changed")
+ log(string.format("OLD_V136_CONTROLS_PASS bread=1287 mass=%.6f exo=1473 mass=%.6f q8=%d battery=1369 condition=%.6f rad_defaults=%.7f,%.7f,%.7f",bm,em,ed.battery_charge,xc,br,er,xr));return true
+end
+local sections={pos="af_medusa",neg="af_protomedusa",control="akkumulytor"}
+local function spawn(a,sec,i)
+ local cfg=system_ini();assert(cfg:section_exist(sec) and not(cfg:line_exist(sec,"quest_item") and cfg:r_bool(sec,"quest_item")) and not(cfg:line_exist(sec,"cheat_item") and cfg:r_bool(sec,"cheat_item")),"fixture refuses cheat/quest section "..sec)
+ local o=assert(alife():create(sec,a:position(),a:level_vertex_id(),a:game_vertex_id(),a:id()));assert(o:section_name()==sec and o.parent_id==a:id() and not i[o.id]);return o.id
+end
+local function owned(a,i)
+ local c,s={},{};for k,sec in pairs(sections) do c[k],s[k]=actual(a,i,run.ids[k],sec);if not c[k] then return end end
+ local ruck,belt={},{};a:iterate_ruck(function(x)ruck[x:id()]=true end);a:iterate_belt(function(x)belt[x:id()]=true end)
+ for k,id in pairs(run.ids)do assert(ruck[id] and not belt[id],"fixture item not in ordinary actor ruck "..k)end
+ return c,s
+end
+local function val(c,s,v) c:item_radiation(v);local _,_,_,r=inspect(c,s,false);assert(close(r,v));end
+local function normal(a) return level.present() and db and db.actor and a:id()==db.actor:id() and a:alive() and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and not game.has_active_tutorial() and level.is_ui_shown() and not level.main_input_receiver() and not a:is_talking() and has_info("intro_dream_done") and not Timer:has("op22_intro_dream_retry") end
+local function safe_actor(a) return type(a.health)=="number" and type(a.radiation)=="number" and a.health>0.5 and a.radiation>=0 and a.radiation<0.24 end
+local function skip_exposure(a,c,s,why)
+ val(c.pos,s.pos,0);val(c.neg,s.neg,0)
+ log(string.format("EXPOSURE_INCONCLUSIVE reason=%s actual_health=%.7f actual_radiation=%.7f no_actor_setters=true",why,a.health,a.radiation))
+ run.phase="save"
+end
+local function begin_window(a,phase,c,s)
+ if not safe_actor(a) then skip_exposure(a,c,s,"unsafe_"..phase);return false end
+ run.phase=phase;run.start_time=device().dwtime_continual;run.r0=a.radiation;run.h0=a.health;return true
+end
+local function window(a,c,s)
+ if not safe_actor(a) then skip_exposure(a,c,s,"unsafe_"..run.phase);return end
+ local dt=(device().dwtime_continual-run.start_time)/1000;if dt<2.1 then return end
+ return a.radiation-run.r0,dt
+end
+local function key()return keyvals("op22_v137_fixture_"..TAG)end
+local function persist(a,c,s)
+ if has_info("save_prohibited") or Timer:has("no_save") then return end
+ val(c.pos,s.pos,.0075);val(c.neg,s.neg,-.0125);val(c.control,s.control,0)
+ c.control:set_condition(.61)
+ local _,_,_,r,cond=inspect(c.control,s.control,false);assert(close(cond,.61) and close(c.control:condition(),.61) and close(r,0),"same-callback server condition not synchronized")
+ key():set("state",{tag=TAG,phase="saved",ids=run.ids})
+ assert(not getFS():exist("$game_saves$",OUTPUT..".scop"),"fixture output already exists")
+ log(string.format("SAME_CALLBACK_SAVE_ENTER battery=%d condition_client=%.7f condition_cse_raw=%.7f positive=%.7f negative=%.7f",run.ids.control,c.control:condition(),cond,c.pos:item_radiation(),c.neg:item_radiation()))
+ get_console():execute("save "..OUTPUT);assert(getFS():exist("$game_saves$",OUTPUT..".scop"),"native save not published")
+ log("SAVE_PUBLISHED "..OUTPUT..".scop");log("V137_CREATE_PASS");run.done=true
+end
+function tick(a)
+ if run.done or not a then return end;run.ticks=run.ticks+1
+ if run.ticks<12 or not normal(a) then run.stable=0;return end;guard();run.stable=run.stable+1;if run.stable<4 then return end
+ local i=inv(a)
+ if run.phase=="init" then
+  local saved=key():get("state");local f=io.open(APP.."/op22_v137_"..TAG.."_reload.ready","r");local reload=f~=nil;if f then assert(f:read("*l")==TAG);f:close()end
+  assert(level.name()=="l01_escape" and a:has_info("zvezdochet_talk_start") and a:has_info("x_first_run") and a:has_info("global_dialogs") and not story_object(91),"not sealed fresh IX postquest state")
+  assert(op22_compat.param_get("pause_on_load")=="off")
+  if reload then assert(saved and saved.tag==TAG and saved.phase=="saved" and type(saved.ids)=="table");run.mode="reload";run.ids=saved.ids else assert(not saved,"unexpected pre-existing fixture state")end
+  if not old_controls(a,i) then return end
+  log("POSTQUEST_HUD_READY actual normal HUD and original quest state read-only")
+  if reload then run.phase="reload_owned";return end
+  run.ids={};for _,k in ipairs({"pos","neg","control"})do run.ids[k]=spawn(a,sections[k],i)end
+  assert(run.ids.pos~=run.ids.neg and run.ids.pos~=run.ids.control and run.ids.neg~=run.ids.control)
+  log(string.format("DISPOSABLE_IDS pos=%d neg=%d control=%d",run.ids.pos,run.ids.neg,run.ids.control));run.phase="defaults";return
+ end
+ local c,s=owned(a,i);if not c then return end
+ if run.phase=="reload_owned" then
+  local _,pf,_,pr=inspect(c.pos,s.pos,false);local _,nf,_,nr=inspect(c.neg,s.neg,false);local _,cf,_,cr,cc=inspect(c.control,s.control,false)
+  assert(pf==0 and nf==0 and cf==0 and close(pr,.0075) and close(nr,-.0125) and close(cr,0) and close(cc,.61) and close(c.control:condition(),.61,1/255),"v137 actual reload state lost")
+  log(string.format("V137_RELOAD_PASS pos=%d positive=%.7f neg=%d negative=%.7f control=%d condition=%.7f raw_eof=true ruck=true",run.ids.pos,pr,run.ids.neg,nr,run.ids.control,cc));run.done=true;return
+ end
+ if run.phase=="defaults" then
+  local _,pf,_,pr=inspect(c.pos,s.pos,false);local _,nf,_,nr=inspect(c.neg,s.neg,false);local _,cf,_,cr,cc=inspect(c.control,s.control,false)
+  assert(pf==0 and nf==0 and cf==0 and close(pr,cfg_rad(sections.pos)) and close(nr,cfg_rad(sections.neg)) and close(pr,.0003) and close(nr,-.001) and close(cr,0) and close(cc,1),"actual radiation/default mass/condition mismatch")
+  log(string.format("DEFAULTS_RUCK_PASS positive=%.7f negative=%.7f zero=%.7f mass_false=true",pr,nr,cr));val(c.pos,s.pos,0);val(c.neg,s.neg,0);log(string.format("EXPOSURE_BASELINE_TELEMETRY actual_health=%.7f actual_radiation=%.7f",a.health,a.radiation));begin_window(a,"baseline",c,s);return
+ end
+ if run.phase=="baseline" then
+  local dr,dt=window(a,c,s);if not dr then return end;if math.abs(dr/dt)>=.005 then skip_exposure(a,c,s,"unstable_background");return end;run.baseline=dr/dt;log(string.format("ZERO_RUCK_BASELINE dr=%.7f dt=%.3f rate=%.7f",dr,dt,run.baseline));val(c.pos,s.pos,.035);begin_window(a,"positive",c,s);return
+ end
+ if run.phase=="positive" then
+  local dr,dt=window(a,c,s);if not dr then return end;assert(close(c.pos:item_radiation(),.035) and close(c.neg:item_radiation(),0));if dr<.01 or dr/dt-run.baseline<.007 then skip_exposure(a,c,s,"positive_not_observed");return end;log(string.format("POSITIVE_RUCK_EFFECT_PASS dr=%.7f dt=%.3f rate=%.7f",dr,dt,dr/dt));val(c.pos,s.pos,0);val(c.neg,s.neg,-.025);begin_window(a,"negative",c,s);return
+ end
+ if run.phase=="negative" then
+  local dr,dt=window(a,c,s);if not dr then return end;assert(close(c.pos:item_radiation(),0) and close(c.neg:item_radiation(),-.025));if dr>-.005 or dr/dt-run.baseline>-.006 then skip_exposure(a,c,s,"negative_not_observed");return end;log(string.format("NEGATIVE_RUCK_EFFECT_PASS dr=%.7f dt=%.3f rate=%.7f",dr,dt,dr/dt));val(c.pos,s.pos,0);val(c.neg,s.neg,0);run.phase="save";return
+ end
+ if run.phase=="save" then persist(a,c,s)end
+end
+

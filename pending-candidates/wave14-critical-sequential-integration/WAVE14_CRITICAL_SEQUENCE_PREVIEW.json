@@ -1,0 +1,129 @@
+{
+  "status": "PASS exact read-only FROZEN Wave14 critical four-group preview; no live changes/build/runtime",
+  "native_count": 4,
+  "native_file_steps": 7,
+  "native_unique_paths": 7,
+  "native_steps": [
+    {
+      "folder": "legacy-hud-condition",
+      "patch": "op22-native-legacy-hud-condition.patch",
+      "manifest": "NATIVE_LEGACY_HUD_CONDITION.json",
+      "patch_sha256": "65c8febc8f1c06c8e58c2f6b20f38cbb075fe2fd36b3d0ef99f3fd31cf642892",
+      "requires_previous": [],
+      "files": [
+        {
+          "file": "src/xrGame/Actor_Flags.h",
+          "before_sha256": "a02a66748e8f86915fb8c21e8353b26de80b6a029bdb29f94eb68130506ad4ec",
+          "after_sha256": "6cd1b55cab737bd95b90de011cf5624f05c268993d9bf5a8554bcc1175d3b44a"
+        },
+        {
+          "file": "src/xrGame/Actor.cpp",
+          "before_sha256": "af604e415cf3592d84d211a530503ed2fb18133d3807eabb4a530441e44135e5",
+          "after_sha256": "3ec634938f98804a0a1e66829cfa99a95f95351062335381032472df0e8f7fb1"
+        },
+        {
+          "file": "src/xrGame/Actor_Network.cpp",
+          "before_sha256": "da5f99fe7a34e0e6fa74d4a13d45c6a4c6715d6fd82c33b37d39400b8ff5bd44",
+          "after_sha256": "5608b8bd29fa18c454862d75b3ef0434937c55e69876c7527231264fa56568c8"
+        },
+        {
+          "file": "src/xrGame/level_script.cpp",
+          "before_sha256": "e7088cb6fb0e3870b36271d300c95a67d6c3e18d13fbe7012fb3f8ec9f55894a",
+          "after_sha256": "4f3f309dbde76a458f73bebc89b73f5eb21b955d269b1a746341be656ef18d1f"
+        }
+      ]
+    },
+    {
+      "folder": "restrictor-authoritative-client-spawn",
+      "patch": "op22-native-restrictor-authoritative-client-spawn.patch",
+      "manifest": "NATIVE_RESTRICTOR_AUTHORITATIVE_CLIENT_SPAWN.json",
+      "patch_sha256": "63b0ccdf8332d23ad23bb31a878d8cf09c0593a0f321c90dac685dbbb8d85cdb",
+      "requires_previous": [
+        "35f28f383987959c029a1709d869403989f36abba490f14ef37d369d66b0fd5c",
+        "92af0d8ec4af9f513eb4f255b027e4ff3121eb31ec072c27f6d32a1553f0f35d"
+      ],
+      "files": [
+        {
+          "file": "src/xrGame/restricted_object.cpp",
+          "before_sha256": "6be3d60cac43afb80bc82db0d647794a6ccd29cc944b2cf68c178fc71da17a56",
+          "after_sha256": "1f239b54586d637925f7704aafd1eeb63a855d1467e60a82381215e4e93e6a36"
+        }
+      ]
+    },
+    {
+      "folder": "wave14-nullable-text-font",
+      "patch": "op22-native-nullable-text-font.patch",
+      "manifest": "NATIVE_NULLABLE_TEXT_FONT.json",
+      "patch_sha256": "2e1e3a03329cfd9192ea3c84889fb65db7e7e984ab1b46645c51ff2eb682d098",
+      "requires_previous": [],
+      "files": [
+        {
+          "file": "src/xrUI/UIXmlInit.cpp",
+          "before_sha256": "7c31189d8510ce27e8dd0e9d0cb0719af8e7e0832326b9e2d06cf32c54ebd360",
+          "after_sha256": "a11d716c1afb772e0c501ad3dc42305e1b13166471a42754d6e902db5a11d17e"
+        }
+      ]
+    },
+    {
+      "folder": "legacy-food-psy-health",
+      "patch": "op22-native-legacy-food-psy-health.patch",
+      "manifest": "NATIVE_LEGACY_FOOD_PSY_HEALTH.json",
+      "patch_sha256": "eeb624ba53313f535a7417ca1161f0b53a90ba4d796ea262172755c6379080cb",
+      "requires_previous": [],
+      "files": [
+        {
+          "file": "src/xrGame/EntityCondition.cpp",
+          "before_sha256": "7fb1ec6e2ce091731ea1e24f52b77f2f3993707e5152946a159079f000015fd7",
+          "after_sha256": "a1904961250df9188420935012d8df56d0c442ed641b9c1f474896511b783cc9"
+        }
+      ]
+    }
+  ],
+  "native_overlap": {},
+  "gamedata_patch_count": 2,
+  "gamedata_unique_paths": 1,
+  "gamedata_steps": [
+    {
+      "folder": "legacy-hud-condition",
+      "patch": "op22-gamedata-legacy-hud-condition.patch",
+      "manifest": "GAMEDATA_LEGACY_HUD_CONDITION.json",
+      "patch_sha256": "f099f2dfe4242b508c0d84279f0cd528a7981f949db9a43527cccd1133936b06",
+      "requires_native_sha256": "65c8febc8f1c06c8e58c2f6b20f38cbb075fe2fd36b3d0ef99f3fd31cf642892",
+      "requires_prior_gamedata_patch_sha256": null,
+      "files": [
+        {
+          "file": "gamedata/configs/system.ltx",
+          "before_sha256": "02de30042785d535fa720dd453dded3018154ddd99df0e480c65782e2a37ab71",
+          "after_sha256": "f3890fae8d8c32294e149f1f880b153105998cdff633671af61951dd5baf6de1"
+        }
+      ]
+    },
+    {
+      "folder": "legacy-food-psy-health",
+      "patch": "op22-gamedata-legacy-food-psy-health.patch",
+      "manifest": "GAMEDATA_LEGACY_FOOD_PSY_HEALTH.json",
+      "patch_sha256": "40f8b0da678e849116ba2eb804c572e5055d614b1fc5860f1488c516a755d935",
+      "requires_native_sha256": "eeb624ba53313f535a7417ca1161f0b53a90ba4d796ea262172755c6379080cb",
+      "requires_prior_gamedata_patch_sha256": "f099f2dfe4242b508c0d84279f0cd528a7981f949db9a43527cccd1133936b06",
+      "files": [
+        {
+          "file": "gamedata/configs/system.ltx",
+          "before_sha256": "f3890fae8d8c32294e149f1f880b153105998cdff633671af61951dd5baf6de1",
+          "after_sha256": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6"
+        }
+      ]
+    }
+  ],
+  "final_config_sha": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+  "only_appended_config_lines": [
+    "",
+    "[op22_compatibility]",
+    "legacy_hud_condition = true ; Original OP HUD visibility and condition rules are independent.",
+    "legacy_food_psy_health = true ; Original OP consumables may restore signed psy-health immediately."
+  ],
+  "notes": [
+    "Order frozen: HUD condition, authoritative stale client snapshot, nullable text font, original immediate food psy. Satiety and callback lifetime deferred, no scope expansion.",
+    "Actual isolated clone system.ltx must exact replay both paired config patches before any live deployment; root-owned Wave14 native verified then actual medkit/health test and quicksave on known fresh IX seed.",
+    "Config defaults absent false, SP opt-in only; original archives untouched. Both config patches belong same system.ltx and must apply in order."
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "spawns/all.spawn": {
+    "archive": "gamedata.db_adata_0",
+    "record": [
+      9904943,
+      9904943,
+      4018317159,
+      39141581
+    ],
+    "sha256": "d49c901509f94650b4828cd555f045d56a9d691bc426bce0b251ee66e16a030d",
+    "bytes": 9904943,
+    "dev_sha256": "6e6d87ebb7ec252f484a779dac6cbf4a953fa64fd57f3321280149a635eca5ae",
+    "dev_byte_exact": false,
+    "original_actor": {
+      "name": "level_prefix_actor_0001",
+      "offset": "0xf32b3",
+      "version": 118,
+      "script_version": 7,
+      "state_sha": "3e725657bfb5378ca23f4b9a8b7ec0244c58ea4b9b1ecbf5987fcaa1b86c7248",
+      "update_sha": "e9fb6f6edfea21fd8f020ece556977872368334758906f59fb58f2603105bcb5",
+      "state_len": 173,
+      "update_len": 63,
+      "raw_health_state": 1.0,
+      "raw_health_update": 0.05000000074505806,
+      "update_message": 0,
+      "update_health_bytes": "cdcc4c3d",
+      "state_health_bytes": "0000803f"
+    },
+    "dev_actor": {
+      "name": "level_prefix_actor_0001",
+      "offset": "0xf32b3",
+      "version": 118,
+      "script_version": 7,
+      "state_sha": "3e725657bfb5378ca23f4b9a8b7ec0244c58ea4b9b1ecbf5987fcaa1b86c7248",
+      "update_sha": "e9fb6f6edfea21fd8f020ece556977872368334758906f59fb58f2603105bcb5",
+      "state_len": 173,
+      "update_len": 63,
+      "raw_health_state": 1.0,
+      "raw_health_update": 0.05000000074505806,
+      "update_message": 0,
+      "update_health_bytes": "cdcc4c3d",
+      "state_health_bytes": "0000803f"
+    },
+    "actor_packet_exact_old_vs_dev": true
+  },
+  "scripts/intro_dream.script": {
+    "archive": "gamedata.db_bdata_0",
+    "record": [
+      877,
+      877,
+      928158182,
+      55902341
+    ],
+    "sha256": "f6cb7a8d4afde044aaab0a5bce6c19cb29b78952815f7ccb75bdf55f3d58aebf",
+    "bytes": 877,
+    "dev_sha256": "a239f83283fe3e16497b92df1274b3597931ee6dd72ec7b54a43a6809e776301",
+    "dev_byte_exact": false,
+    "original_intro_lines": [
+      "function show()",
+      "\txr_effects.disable_ui()",
+      "\tlevel.add_pp_effector(\"deadcity_wake_old.ppe\", 2001, false)",
+      "\t--game.start_tutorial(\"intro_dream\")",
+      "\tgame.start_tutorial(\"intro_dream2\")",
+      "end",
+      "",
+      "function on_stop()",
+      "\tsay(\"ambient\\\\random\\\\rnd_respawn\")",
+      "\ttimer(\"run\", 3.5, \"intro_dream.on_stop2()\")",
+      "end",
+      "function on_stop2()",
+      "\tlevel.remove_pp_effector (2001)",
+      "\tlevel.add_pp_effector(\"deadcity_wake_old.ppe\", 2001, false)",
+      "\ttimer(\"run\", 3, \"intro_dream.on_stop3()\")",
+      "end",
+      "function on_stop3()",
+      "\tlevel.add_cam_effector(\"camera_effects\\\\fatigue.anm\", 3001, false, \"\")    ",
+      "\ttimer(\"run\", 23, \"intro_dream.on_stop4()\")",
+      "end",
+      "function on_stop4()",
+      "\txr_effects.enable_ui()",
+      "\tamk.send_tip(\"%c[255,0,255,0]\"..translate(\"new_stalker_found\")..\" \"..translate(\"name_mechenii_small\")..\". \"..translate(\"new_stalker_added\")..\"%c[default]\", translate(\"name_lokalnaya_set\"), 0, 15, \"questman_death\")",
+      "end"
+    ]
+  },
+  "scripts/binders/bind_actor.script": {
+    "archive": "gamedata.db_bdata_0",
+    "record": [
+      28990,
+      28990,
+      786138181,
+      53913297
+    ],
+    "sha256": "52110ee36134136ee086bea2674f87960b9ef7492149f02507d641dc77880df3",
+    "bytes": 28990,
+    "dev_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "dev_byte_exact": false
+  },
+  "config/creatures/actor.ltx": {
+    "archive": "gamedata.db_bdata_0",
+    "record": [
+      11820,
+      11820,
+      634798893,
+      75515
+    ],
+    "sha256": "f4aabc0979a9967c07f557bafb849abdf50699fe942e1495bba6699645ecefdf",
+    "bytes": 11820,
+    "dev_sha256": "f4aabc0979a9967c07f557bafb849abdf50699fe942e1495bba6699645ecefdf",
+    "dev_byte_exact": true,
+    "original_health_config_lines": [
+      "satiety_health_v\t\t\t= 0.0001\t\t\t\t;\u0443\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u0435 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f \u043f\u0440\u0438 \u0443\u043c\u0435\u043d\u044c\u0448\u0435\u043d\u0438\u0438 \u0441\u044b\u0442\u043e\u0441\u0442\u0438",
+      "radiation_health_v\t\t\t= 0.004\t\t\t\t\t;\u0443\u043c\u0435\u043d\u044c\u0448\u0435\u043d\u0438\u0435 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f \u043f\u0440\u0438 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0438 \u0440\u0430\u0434\u0438\u0430\u0446\u0438\u0438",
+      "limping_health_begin =\t0.15\t\t;\u043f\u043e\u0440\u043e\u0433 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f \u043c\u0435\u043d\u044c\u0448\u0435 \u043a\u043e\u0442\u043e\u0440\u043e\u0433\u043e \u0430\u043a\u0442\u0435\u0440 \u043d\u0430\u0447\u0438\u043d\u0430\u0435\u0442 \u0445\u0440\u043e\u043c\u0430\u0442\u044c",
+      "limping_health_end   =\t0.25\t\t;\u043f\u043e\u0440\u043e\u0433 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f \u0431\u043e\u043b\u044c\u0448\u0435 \u043a\u043e\u0442\u043e\u0440\u043e\u0433\u043e \u0430\u043a\u0442\u0435\u0440 \u043f\u0435\u0440\u0435\u0441\u0442\u0430\u0435\u0442 \u0445\u0440\u043e\u043c\u0430\u0442\u044c"
+    ]
+  },
+  "scripts/buusty_dialog.script": {
+    "archive": "gamedata.db_bdata_0",
+    "record": [
+      353963,
+      353963,
+      1705644007,
+      54228286
+    ],
+    "sha256": "99bb827e4681e1e9915f25d4851e2740c1b5d452c64dc37350b6299e02f9ed6e",
+    "bytes": 353963,
+    "dev_sha256": "7eab8b8ffc2134fd32e703263aec4873e08981849aa7fb11d7481eb82a655910",
+    "dev_byte_exact": false,
+    "relevant_firstquest_lines": []
+  },
+  "scripts/arhara_dialog.script": {
+    "archive": "gamedata.db_bdata_0",
+    "record": [
+      293798,
+      293798,
+      984124243,
+      53344301
+    ],
+    "sha256": "7bc473e14da34bb985436845c211505dd181b66c696dbb2c707a03c7d654d096",
+    "bytes": 293798,
+    "dev_sha256": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe",
+    "dev_byte_exact": false,
+    "relevant_firstquest_lines": []
+  },
+  "scripts/dialogs.script": {
+    "archive": "gamedata.db_bdata_0",
+    "record": [
+      8061,
+      8061,
+      3454505977,
+      54893089
+    ],
+    "sha256": "dbf9e762ce26457e829928c6e037ae195b99e4c00773c9de51c7b00ecc8d7ad7",
+    "bytes": 8061,
+    "dev_sha256": "dbf9e762ce26457e829928c6e037ae195b99e4c00773c9de51c7b00ecc8d7ad7",
+    "dev_byte_exact": true,
+    "relevant_firstquest_lines": []
+  },
+  "config/gameplay/dialogs_escape.xml": {
+    "archive": "gamedata.db_bdata_0",
+    "record": [
+      196499,
+      196499,
+      396637663,
+      4374972
+    ],
+    "sha256": "e8ab1b0f919f65580ab087856bb00dc1e48c219795f963d451cd9528bfaae1f2",
+    "bytes": 196499,
+    "dev_sha256": "e8ab1b0f919f65580ab087856bb00dc1e48c219795f963d451cd9528bfaae1f2",
+    "dev_byte_exact": true,
+    "relevant_firstquest_lines": []
+  },
+  "config/gameplay/dialogs_arhara.xml": {
+    "archive": "gamedata.db_bdata_0",
+    "record": [
+      307282,
+      307282,
+      2837750863,
+      3642743
+    ],
+    "sha256": "8f178f8f6964d6dc0eb2c6a37fe4ecd56947cb43f44cb0f83897c7c872f123ea",
+    "bytes": 307282,
+    "dev_sha256": "274dca5b9d9313c3c7a24d6fd4dfe80a685466ce01eeb55b26e958e5de210b39",
+    "dev_byte_exact": false,
+    "relevant_firstquest_lines": [
+      {
+        "line": 1190,
+        "text": "<give_info>zvezdochet_talk1_start</give_info>"
+      },
+      {
+        "line": 3588,
+        "text": "<dialog id=\"zvezdochet_talk\">"
+      },
+      {
+        "line": 3589,
+        "text": "<dont_has_info>zvezdochet_talk_start</dont_has_info>"
+      },
+      {
+        "line": 3592,
+        "text": "<text>zvezdochet_talk_0</text>"
+      },
+      {
+        "line": 3596,
+        "text": "<text>zvezdochet_talk_1</text>"
+      },
+      {
+        "line": 3600,
+        "text": "<text>zvezdochet_talk_2</text>"
+      },
+      {
+        "line": 3604,
+        "text": "<text>zvezdochet_talk_3</text>"
+      },
+      {
+        "line": 3608,
+        "text": "<text>zvezdochet_talk_4</text>"
+      },
+      {
+        "line": 3612,
+        "text": "<text>zvezdochet_talk_5</text>"
+      },
+      {
+        "line": 3616,
+        "text": "<text>zvezdochet_talk_6</text>"
+      },
+      {
+        "line": 3624,
+        "text": "<give_info>zvezdochet_talk_start</give_info>"
+      },
+      {
+        "line": 3630,
+        "text": "<dialog id=\"zvezdochet_talk1\">"
+      },
+      {
+        "line": 3631,
+        "text": "<dont_has_info>zvezdochet_talk1_start</dont_has_info>"
+      },
+      {
+        "line": 3635,
+        "text": "<text>zvezdochet_talk1_0</text>"
+      },
+      {
+        "line": 3639,
+        "text": "<text>zvezdochet_talk1_1</text>"
+      },
+      {
+        "line": 3643,
+        "text": "<text>zvezdochet_talk1_2</text>"
+      },
+      {
+        "line": 3644,
+        "text": "<give_info>zvezdochet_talk1_start</give_info>"
+      },
+      {
+        "line": 4305,
+        "text": "<dialog id=\"zvezdochet_aver_talk\">"
+      },
+      {
+        "line": 4306,
+        "text": "<dont_has_info>zvezdochet_aver_talk_start</dont_has_info>"
+      },
+      {
+        "line": 4309,
+        "text": "<text>zvezdochet_aver_talk_0</text>"
+      },
+      {
+        "line": 4313,
+        "text": "<text>zvezdochet_aver_talk_1</text>"
+      },
+      {
+        "line": 4317,
+        "text": "<text>zvezdochet_aver_talk_2</text>"
+      },
+      {
+        "line": 4321,
+        "text": "<text>zvezdochet_aver_talk_3</text>"
+      },
+      {
+        "line": 4325,
+        "text": "<text>zvezdochet_aver_talk_4</text>"
+      },
+      {
+        "line": 4329,
+        "text": "<text>zvezdochet_aver_talk_5</text>"
+      },
+      {
+        "line": 4333,
+        "text": "<text>zvezdochet_aver_talk_6</text>"
+      },
+      {
+        "line": 4334,
+        "text": "<give_info>zvezdochet_aver_talk_start</give_info>"
+      }
+    ]
+  },
+  "scripts/new_spawn.script": {
+    "archive": "gamedata.db_bdata_0",
+    "record": [
+      55119,
+      55119,
+      1640440753,
+      56785584
+    ],
+    "sha256": "a6a1722d294a546e87475ba18eb9d280e253d2894a2f528d99560a2dda35726b",
+    "bytes": 55119,
+    "dev_sha256": "b7dc1d5ba195804461ab29461e2267f62391fead0a0fe43da177b6a0827f21d6",
+    "dev_byte_exact": false
+  },
+  "scripts/xr_effects.script": {
+    "archive": "gamedata.db_bdata_0",
+    "record": [
+      86835,
+      86835,
+      3077348840,
+      59053362
+    ],
+    "sha256": "b74f112e11da3d57fa68e9370bff3609d259dfe0033191d22281f3c7175bbcee",
+    "bytes": 86835,
+    "dev_sha256": "a4a79340c1548eb3a48031e131a9002bca044ee13e38e62a1bf088d4a7fa39e1",
+    "dev_byte_exact": false
+  }
+}

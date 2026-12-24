@@ -1,0 +1,21 @@
+{
+  "result": "ACTUAL_LUABIND_CALLBACK_LIFETIME_PASS",
+  "exit_code": 0,
+  "scope": "Stand-alone MSVC /std:c++20 /EHsc /MD /DNDEBUG; linked actual project luabind.lib + lua51.lib, loaded from exact local RelWithDebInfo runtime; no game launch or native source edits. Harness includes exact extracted production struct and Set/Clear overloads; Call uses same optional copied real function/context semantics; synthetic Grid event ID and payload only.",
+  "checks": [
+    "actual Lua fn/context registration and call",
+    "two-argument nil unregister repeated",
+    "weak table GC release of real function and context",
+    "reentrant self-unregister during copied callback invocation",
+    "replacement and nonfunction clear",
+    "three-argument nil unregister",
+    "destructor clears active references"
+  ],
+  "source_sha256": "6ed2c5f0d64040cf97b8349dce21cb9bf156f481d21bf6be7fce636dbd3ba671",
+  "patch_sha256": "2b96cb5caf412b2af0330019c557e1f76c435282c97697be065010df780641a0",
+  "manifest_sha256": "c2f03c812cf40924b591eebb65c0848784b9f495f230604493f43405629302d9",
+  "harness_sha256": "372f6dbe8c7936592dff834fe2af31519ec652d103557f3e94c00468131c7836",
+  "luabind_dll_sha256": "efc5d0b36bdd452167c7e6a1aff1729a01ee7e4614c6083091ce0b81c949081f",
+  "lua51_dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "stdout": "ACTUAL_LUABIND_CALLBACK_LIFETIME_PASS register/call/context/nil unregister/GC/reentrant clear/nonfunction/destructor"
+}

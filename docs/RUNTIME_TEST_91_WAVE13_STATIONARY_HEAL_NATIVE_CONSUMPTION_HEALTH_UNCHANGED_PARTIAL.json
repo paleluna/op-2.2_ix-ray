@@ -1,0 +1,156 @@
+{
+  "report": 91,
+  "status": "PARTIAL actual native unique medkit quick-use consumed actor inventory item, actual native health remained unchanged across passive post-use window; no healthy checkpoint saved",
+  "scope": "Stationary only. Single actual bound kUSE_MEDKIT [LBRACKET] with exact unique real medkit class and owner; native actor medkit count 1\u21920, no further input. No direct health/condition setters, no movement, no F5 or new save. No proof of exact CSE registry absence after consumption because full heal_outcome terminal never satisfied. Actual same health remained during passive observation after safety terminal, no damage; investigation required, not claim original callback root cause yet. Original e0eb input immutable. Controlled normal CloseMainWindow exit0; slot released.",
+  "actual_initial_health": 0.0581548,
+  "actual_medkit_id": 39451,
+  "actual_medkit_class_count": 1,
+  "actual_native_input": "INTENDED_NORMAL_INPUT action=kUSE_MEDKIT dik=47 press_ok=true release_ok=true",
+  "actual_native_quest_inventory_state_before_after": [
+    "STATE_NATIVE af_dik_1=0 af_part_monolit=0 af_power_3=0 af_vyvert_green=0 akkumulytor=0 ammo_9x18_fmj=0 ammo_9x18_pmm=0 device_pda=1 exo_military_outfit=0 karta_peschera=0 medkit=1 medkit_scientic=0 shaxter_tele=0 snotvornoe_tele=0 snp_pda1=0 vodka=0 wpn_addon_scope_cmore=0 wpn_eagle_mark=0 wpn_knife=0 wpn_pm=1 wpn_usas20=0 | arhara_shaxter_start=false biznes_remove_special_item=false encyclopedy=false esc_bridge_pass_fire=false esc_bridge_pass_off=false esc_bridge_pass_on=false global_dialogs=true helping_fox=false kordon_doctor_dialog_start=false open_door_sidor=false paused_on_load=false peshera_go=false save_prohibited=false teleport_started=false x_first_run=true zvezdochet_talk_start=true | task=count=3 states=0:in_progress,1:in_progress,2:in_progress",
+    "STATE_NATIVE af_dik_1=0 af_part_monolit=0 af_power_3=0 af_vyvert_green=0 akkumulytor=0 ammo_9x18_fmj=0 ammo_9x18_pmm=0 device_pda=1 exo_military_outfit=0 karta_peschera=0 medkit=0 medkit_scientic=0 shaxter_tele=0 snotvornoe_tele=0 snp_pda1=0 vodka=0 wpn_addon_scope_cmore=0 wpn_eagle_mark=0 wpn_knife=0 wpn_pm=1 wpn_usas20=0 | arhara_shaxter_start=false biznes_remove_special_item=false encyclopedy=false esc_bridge_pass_fire=false esc_bridge_pass_off=false esc_bridge_pass_on=false global_dialogs=true helping_fox=false kordon_doctor_dialog_start=false open_door_sidor=false paused_on_load=false peshera_go=false save_prohibited=false teleport_started=false x_first_run=true zvezdochet_talk_start=true | task=count=3 states=0:in_progress,1:in_progress,2:in_progress"
+  ],
+  "actual_native_health_progress_samples_after_input": 59,
+  "actual_native_health_observed_all_same_0_05815": true,
+  "actual_damage_observed": false,
+  "approx_seconds_from_input_to_controlled_close": 59,
+  "controlled_close_observed_epoch": 1798048072,
+  "actual_terminal": "CONTROL_PARTIAL reason=actual_heal_hazard_stationary_imminent_or_unknown_hostile_38943_dist_24.905 route_index=nil pulses=0 walk_pulses=0 turn_pulses=0 distance_m=0.000 reviewed_numbers=0 native_use_once=false",
+  "last_actual_progress": "ROUTE_PROGRESS level=l01_escape pos=(79.177,-0.081,462.569) health=0.05815 damage_since_last=false enemy_near_25m=0 enemy_min_dist=inf route_index=1/363 nearest_dist=0.153 actor_vertex=373155 hint_index=8 hint_vertex=373148 hint_native_ray_vertex=373149 hint_pos=(79.100,-0.044,457.800)",
+  "actual_native_eligibility": [
+    "INTENDED_HEAL_BASELINE actual_native_health=0.058155 original_medkit_count=1",
+    "INTENDED_HEAL_UNIQUE id=39451 native_section=medkit actual_actor_parent=true count=1",
+    "INTENDED_QUICK_MEDKIT_ELIGIBLE native_dik=47 original_binding=LBRACKET unique_native_class=1 expected_id=39451 actual_health_before=0.058155 prior_native_HUD_capture=true",
+    "INTENDED_HEAL_USE_NATIVE_INPUT expected_id=39451 actual_health_before=0.058155 via_bound_quick_medkit=true normal_stationary_native_input=true"
+  ],
+  "actual_stationary_safety": [
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=37.800 tolerated_roaming_rat_25_30m=0 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=36.751 tolerated_roaming_rat_25_30m=0 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=35.748 tolerated_roaming_rat_25_30m=0 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=34.728 tolerated_roaming_rat_25_30m=0 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=33.737 tolerated_roaming_rat_25_30m=0 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=33.466 tolerated_roaming_rat_25_30m=0 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=32.545 tolerated_roaming_rat_25_30m=0 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=31.641 tolerated_roaming_rat_25_30m=0 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=30.758 tolerated_roaming_rat_25_30m=0 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=29.901 tolerated_roaming_rat_25_30m=1 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=29.063 tolerated_roaming_rat_25_30m=2 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=28.237 tolerated_roaming_rat_25_30m=2 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=27.441 tolerated_roaming_rat_25_30m=2 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=26.684 tolerated_roaming_rat_25_30m=2 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=25.963 tolerated_roaming_rat_25_30m=2 no_movement_input=true",
+    "INTENDED_STATIONARY_SAFETY actual_hp=0.058155 enemy_visibility=false nearest_hostile=25.313 tolerated_roaming_rat_25_30m=2 no_movement_input=true"
+  ],
+  "actual_native_wpn_hide_log": [
+    "* loading script hide_wpn.script",
+    "Set slots blocked: activating slot [-1], Frame[542]"
+  ],
+  "native_stage_sha": "a7bf3cd38fd47546b3d4ee9b1010e754243f2e9f738ed545db711a9a15887fbc",
+  "native_bin": {
+    "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "xrGame.dll": "50b53ae6f62d8f101ed5412d1d06e74f3225d3a6079ae0828801af3afbeed4bc",
+    "xrScripts.dll": "bdc53bbc540193e2e38402375f5b69e77b978088baf129879c5416ea03148a59",
+    "xrCore.dll": "14a6136b8af4b2f9394af51ab8a9a37aaa7ff85b796f0646b05a647cf9a15e1b",
+    "xrEngineCore.dll": "d127428f40b59d15c84f75d34bd65c0a97a8222c9ef7104fec05ffbfa6c9898d",
+    "xrUI.dll": "9d4d492d597eb735958f859c55e8d9537d73f4184f635a2a97df7206da1d01f5",
+    "xrRender_R2.dll": "ea546841cd73341fc72a3fdef5bfa769d09100089343724d36bd5aaa25e0e520",
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+    "xrEngine.pdb": "7416150a2f964b00cad6fe01e11b1c1b3655b86e48676cab41578648c385c762",
+    "xrGame.pdb": "252defab89dd4b8a7c643e45ae4a1b637bdb610955efcd4e9c37193d1f19dca5",
+    "xrScripts.pdb": "96f3e30c05149198edfb2a320afd33828ca36963dd1f108b4cfd70c6580fbc52",
+    "xrCore.pdb": "d0ea3f7ac8496329b7fe051c80cb2c1cf11553b88c4ed32c84eb33a0b95e5651",
+    "xrEngineCore.pdb": "a84c4efa0321b879674b2c0da7f736bda00e640a42c24c00e6bca2dfd83b2885",
+    "xrUI.pdb": "93842033f08ec37e702383040c64f13a80eda97d06a5f9460b1eb68bd4093d60",
+    "xrRender_R2.pdb": "38fd19b4c400eaf5a69c2406733adea56e73cdd02cd2217d6c7856822717c470"
+  },
+  "schema_evidence": {
+    "path": "_appdata_ixray_v137_a02/op22_v137_evidence.json",
+    "sha256": "4f199082396c23e691bbf4ffd5e3376332c5c0722c5dd5165979d1b41c8e9d76",
+    "manifest_sha": "db5e7b06cb3443c07374bb16e24fc2988721f423f29293e8921746b9950ecf2f",
+    "output_save_sha": "8c865e8607f164b2ed5c9ae72d7efb786f4c21005b90097c32984d1eb3794c54",
+    "status": "ACTUAL_V137_ITEM_FIELDS_CREATE_RESAVE_RELOAD_PASS_EXPOSURE_AND_RESTRICTIONS_SEPARATELY_CLASSIFIED",
+    "exposure_status": "INCONCLUSIVE_ACTOR_EXPOSURE",
+    "restrictor_lifecycle_status": "PARTIAL_CLIENT_SPAWN_SNAPSHOT_STALE_AUTHORITATIVE_CSE_CLEAN",
+    "authoritative_saved_restrictor_vectors_clean": true,
+    "queued_client_snapshot_warnings_partial": true,
+    "actual_item_fields_create_resave_reload_pass": true,
+    "paired_live_deployment_sha": "a171dc8bff7e9a5724e2fc23579614fc2fb218498c9f8d2e4dce6ed52ec377ff",
+    "paired_schema_sha": "ed00c47735ec6d62f46c8b513766305cfd4183c0f229bab5114585c53107aab8",
+    "native_engine_sha": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "native_game_sha": "50b53ae6f62d8f101ed5412d1d06e74f3225d3a6079ae0828801af3afbeed4bc"
+  },
+  "source_save_sha": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "source_save_unchanged": true,
+  "live_binder_sha": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+  "live_schema_sha": "ed00c47735ec6d62f46c8b513766305cfd4183c0f229bab5114585c53107aab8",
+  "manifest_sha": "864a41ffcbb311452bf6d0e1aa19eca409e3d4c74f37f53e30b1c9ff7d90e37d",
+  "probe_sha": "000052e0825b355fec2e8691ef70ed35c8775d10586bbbf74812e54c6c9a6b80",
+  "controller_sha": "a0d7a13eb33a8e8bbec95bedf689665cb37c2fe47f9465b869a696898ac7bb25",
+  "gate": {
+    "r2_active_cache": [
+      {
+        "file": "shaders_cache/r2/combine_1_3810905296.ps/20481111100001000001102111",
+        "sha256": "e4cba2f5d184abb09d24d39c6ed7b320c05f9d2c3a7d01015cb43cbac31518ac",
+        "legacy_uniform": true,
+        "native_ps_bytecode": true
+      }
+    ],
+    "engine_log": "_appdata_ixray_early_heal14/logs/ixray-2026.12.23-20.45.59-paleluna.log",
+    "observed_log_sha256": "0c6647ab66a2ffec6184c28e504003ad5a8fb3c2d35069e2e0ae0274e0024a1e",
+    "sync_marker_lines": [
+      504,
+      712
+    ],
+    "gate_sha256": "04721226478a55e84cf1cf0c11c34e2ae1264cd4765f88532946ad8b4a4c62c5",
+    "released_epoch": 1798048011.6401243
+  },
+  "actual_R2_cache": [
+    {
+      "file": "shaders_cache/r2/combine_1_3810905296.ps/20481111100001000001102111",
+      "sha256": "e4cba2f5d184abb09d24d39c6ed7b320c05f9d2c3a7d01015cb43cbac31518ac",
+      "legacy_uniform": true,
+      "native_ps_bytecode": true
+    }
+  ],
+  "native_screenshot": {
+    "type": "PASSIVE",
+    "label": "SEED_BASELINE",
+    "epoch": 1798048012,
+    "frame": 524,
+    "source": "_appdata_ixray_early_heal14/screenshots/ss_paleluna_12-23-26_20-46-52_(\u041a\u043e\u0440\u0434\u043e\u043d)_1.png",
+    "preserved": ".local/agent-staging/actor-events/wave13-heal14-partial/seed_HUD.png",
+    "sha256": "446a476cb0ddde1db7bb70926f9adf6f682773251f4846a1d1e5217045ca3ed7",
+    "bytes": 4135395,
+    "dims": [
+      1920,
+      1200
+    ],
+    "visual_review": "Actual ordinary Cordon scene/HUD visible corrected R2, near-empty red health bar, HUD ammo0/0, no visible threat in current forward view; taken before stationary native input, not post-use healing proof."
+  },
+  "runner": {
+    "test": "wave13-heal14",
+    "bin": "bin_ixray_wave13",
+    "command": "-fsltx fsgame_early_heal14.ltx -silent_error_mode -start server(firstquest_native/single/alife/load) client(localhost)",
+    "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "natural_exit": true,
+    "ended_by_test": false,
+    "termination_reason": "natural_exit",
+    "elapsed_seconds": 116.1,
+    "exit_code": 0,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-20.45.59-paleluna.log",
+    "log_sha256": "2ECD5616E2D25F8D4B4C4D3F6C8032C94B074350ED2652F6ACD6AE8089EE7ECE",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [],
+    "fatal_fields": [],
+    "stack": [],
+    "reached_new_game": false
+  },
+  "runner_sha": "185a7a85ac0bbb92d95a8d6bab53d872c3f0d1ffa55234895cc8cfc45813f610",
+  "runner_log_sha": "2ecd5616e2d25f8d4b4c4d3f6c8032c94b074350ed2652f6acd6ae8089ee7ece",
+  "native_new_save_files": [],
+  "actual_healing_effect_verified": false,
+  "next": "Trace original medkit use animation callback/native CEatableItem effect and OP game item condition behavior; no repeated heal until plausible exact cause/root review. Later independent route uses genuine corpse loot, not injected gear."
+}

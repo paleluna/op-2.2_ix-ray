@@ -1,0 +1,274 @@
+{
+  "status": "exact sequential scratch replay only",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_order": [
+    "3100f27c8cc4845c6c7c41ce7669c16308402aa1ebd62b2e4d8b18d6fe951d4f",
+    "9aa4f1a3ee582d9b5a6293db3ef607ca462573561879f704c59047eba42b7cb1",
+    "b9ae021b3bbb1f05543142439e8d63d9a50a1b810aae03c0bbacff960b2a9ba4",
+    "10925d56c07c5fb5fbb1b6272e67802f092cabe50cfd565d79fd1453a6fcbfea",
+    "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4",
+    "c7f9dac9a4cf164435a128b3a4d168c793407cc5968bb15e69e1224ed859bb12",
+    "68bf78d8e0102f50b54bdd2ed61e181bb3c9fdf84262b4c89517f015c0c9a268"
+  ],
+  "source_before_sha256": {
+    "src/xrGame/inventory_item_script.cpp": "371e089ab4270febd7dac29280c55a56ba671ca2ca8f0c7729a7de64919f0164",
+    "src/xrGame/script_game_object_script3.cpp": "e7ac9aaab8eb101dc696182c5141f41d0978e761234f620f36317130b9c40d02",
+    "src/xrServerEntities/xrServer_Objects.h": "1e70446a0b885f29911fe7408f979c1f60909d31549afac24487c81200f24b33",
+    "src/xrServerEntities/xrMessages.h": "39d8c1b5e5eb642e1ef25d60298ea4267c6c912a393cfec75368d0c629daad48",
+    "src/xrGame/inventory_item.h": "73dbdb428b0a374a7e190c47278d29320530a57c436d38726bd4cba2d1ada8b3",
+    "src/xrGame/game_object_space.h": "7f051537b9794a5782b530acd8cec6f350e62a567cb9e2fc6968adf58bf1fc02",
+    "src/xrGame/inventory_item.cpp": "bfeafd56ef844f06eb921ed291a42404761472eca496d92da1590bf11c159c0c",
+    "src/xrGame/Actor_Events.cpp": "c8989d9b43469edbeb93c8d2f321bf6f95e82a1bd428489248c004d12f27b0d5",
+    "src/xrGame/script_game_object.h": "e3dacf9116ffe8432429fcca02530e670b64ff92b3e35b6fcf279251eba072e1",
+    "src/xrGame/ScriptXMLInit.cpp": "9200eec5555a5bfd0c41c8a2853ad2ca77cdd3c86206cabd16ea631ffbe8c7c2",
+    "src/xrGame/ui/UIDragDropListEx.h": "706316bea39c292faa3e79bcb32f87085d35c7b2355f99fc2cea2a260f293b98",
+    "src/xrGame/ui/UIDragDropListEx.cpp": "8d9d663dc4958d5768b52f9c79df090c8c1869f0a9c7fa3d745bec329e4f718b",
+    "src/xrServerEntities/xrServer_Objects_ALife_Monsters_script4.cpp": "a88e9a6fd11d23e784ce8e23fcc49c8287b3ec21b3c69a573a3d12096959d977",
+    "src/xrServerEntities/xrServer_Objects_ALife_Items.h": "df719a37252a58ae89edd8b45078ea4b3f604eb6bfae5c64be7bed02a7382078",
+    "src/xrGame/xrServer.cpp": "4a5d54735c7c82f8ff1ca553e697c06eb9f44d07fae9d56c63ebfbf64073f2c8",
+    "src/xrGame/script_game_object_inventory_owner.cpp": "9095d08f73cfac3b812a2c5a40dc1eb717b0b390c109b5b0948c6f8cc6632f09",
+    "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp": "381cea77df969785b7dd5120eac7c89c839dc256e56ad64306162f85cec09fa0",
+    "src/xrGame/Actor.cpp": "b500bfeb19884ebf0d7a5cc4d6af83f284915097e976794b6539745921b3969a",
+    "src/xrGame/ui/UIActorMenuBase_props.cpp": "f16c9e1db4fd4a4b71f3cd45f68c39fa4e70f712aed99b5188765eea4b39ff21",
+    "src/xrGame/ui/UICellItem.h": "e7c964690d151262def3664336b184f7061a3859ff0bc5f2c3396bf0ed4e6324",
+    "src/xrGame/script_game_object_script.cpp": "a035026283fc23ea6607321f3e7f07d5ba15b7fe6522841bb348deb79a38d9a9",
+    "src/xrGame/ScriptXMLInit.h": "b3255ef8d2fec968eca993eb8fb31e3713dffb30419d7972fa22182e3d1342f3",
+    "src/xrGame/ui/UICellItem.cpp": "437c2a8c5b701f21463e6f5f5ea001c8d48237613f9fc7eac7c45daac9c6e70b",
+    "src/xrGame/ui/UIActorMenuBase_events.cpp": "282ab942c808ab11228ec99861a11e16999016016825fc77a7fa429c01b49622",
+    "src/xrGame/ui/UICellCustomItems.cpp": "1c044adca02509a072f05245b867ccab48b547fdb17923b7c494ff27d1f27a3d"
+  },
+  "source_final_sha256": {
+    "src/xrGame/inventory_item_script.cpp": "14d7c6f269dd1c16b41d52c0968f5634aff8153aa2a19ef367fe6c72035c658e",
+    "src/xrGame/script_game_object_script3.cpp": "e06b103bf307a38c7081159cf1a5569366ed4d3432646736dadd3b2818a940ee",
+    "src/xrServerEntities/xrServer_Objects.h": "f5675fa0ceefcf3c2eb4c6a2a28429f08c2459534fb7f23c6e55b1a8a9961d67",
+    "src/xrServerEntities/xrMessages.h": "9f668bf1fe312ed153c879fa11116de4ef73ac1fc65d28e212686e4a643573c7",
+    "src/xrGame/inventory_item.h": "6f0dac7c6f37d44e666840fca76dc3c9a9066957157376bed385832e0e86e7ab",
+    "src/xrGame/game_object_space.h": "712758d2a9a5effc758a169219c0d33b2070d22538a240b1019f4cc92a486de6",
+    "src/xrGame/inventory_item.cpp": "dfa270fe97b0afcae245f205fa9820b40362e1c3b7c43ee3f37d34e455a1c3ce",
+    "src/xrGame/Actor_Events.cpp": "5bcb609f2c505da763b6dc97c6d76ece2654ce939f29b28ed32fdfbe4c827156",
+    "src/xrGame/script_game_object.h": "0f7df13ac9ea84c045ae5b795602b4dfc73f32a6b57e6dad005e577e33d48ba9",
+    "src/xrGame/ScriptXMLInit.cpp": "ffd0f3ffd755c92d4a240a7441d151f1cd865555b2c2986d004330cb492b7f55",
+    "src/xrGame/ui/UIDragDropListEx.h": "f6f51c9dd28d9482b459560eb66e56b7a56cfdcc936d8523bc162663fca72c89",
+    "src/xrGame/ui/UIDragDropListEx.cpp": "05d7792b9729720d1e15af6f1f9aa0c8625f3b9203547081f77147d45adef414",
+    "src/xrServerEntities/xrServer_Objects_ALife_Monsters_script4.cpp": "4d98a949da054d064b92823c4a50736926cc7b9022441df8983791be06977bc0",
+    "src/xrServerEntities/xrServer_Objects_ALife_Items.h": "ec532cafbf693820fbb9ca3ef32fbc08d80bb18551745cf681dc50d2b9c846ba",
+    "src/xrGame/xrServer.cpp": "79ccba797396666d545298c67b56086a2c70ce08a920f7e1b4e4a986dc17fb77",
+    "src/xrGame/script_game_object_inventory_owner.cpp": "3dc2531f8193348de8e7e704827af4652e16c2a9540aaac885242e83d3734445",
+    "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp": "738b7e6a86ac3f0cf836ef85d968f342d12b5e9e21ee107c840ce713025f3bb3",
+    "src/xrGame/Actor.cpp": "af604e415cf3592d84d211a530503ed2fb18133d3807eabb4a530441e44135e5",
+    "src/xrGame/ui/UIActorMenuBase_props.cpp": "d71d38005366ade2230cb20e28dd5a065507c5d426089010ac8c8726976b899b",
+    "src/xrGame/ui/UICellItem.h": "5acd0d05579735da99a675bef080dcd3a2e4a26081c86833fd557ef1f0324c47",
+    "src/xrGame/script_game_object_script.cpp": "d20c9a676c902794ec53ccf63d79d2560b6c9b5492ee824c3e95c364b6476d7f",
+    "src/xrGame/ScriptXMLInit.h": "63a7bf243f70ec05cb560c0dd7df03e657d82136dd37e8012c7269ce65847d0b",
+    "src/xrGame/ui/UICellItem.cpp": "dda9cf7fa03c1b5f84cda42acea6bb1f946432012bc79f7e6db549815ead97e8",
+    "src/xrGame/ui/UIActorMenuBase_events.cpp": "8dec51a4d8f1512ea4d264218fd963bedbfc9c978e8ee9769df3bbc3a28f7f12",
+    "src/xrGame/ui/UICellCustomItems.cpp": "6cdb029812a4705188c8300976c30bae8ef29394fd80d4cbbc3a5c43fc9099dc"
+  },
+  "replayed_steps": [
+    {
+      "file": "src/xrGame/inventory_item.h",
+      "before_sha256": "73dbdb428b0a374a7e190c47278d29320530a57c436d38726bd4cba2d1ada8b3",
+      "after_sha256": "2eb31dbacabf7420f9d00179954d88bf174695e2e97ae25915e1ff52885cfc25",
+      "patch_sha256": "3100f27c8cc4845c6c7c41ce7669c16308402aa1ebd62b2e4d8b18d6fe951d4f"
+    },
+    {
+      "file": "src/xrGame/inventory_item.cpp",
+      "before_sha256": "bfeafd56ef844f06eb921ed291a42404761472eca496d92da1590bf11c159c0c",
+      "after_sha256": "dd2f8af96939636a61f9b87039548cb4407bb3bdfc3ad5fd92f3f50a42d24e15",
+      "patch_sha256": "3100f27c8cc4845c6c7c41ce7669c16308402aa1ebd62b2e4d8b18d6fe951d4f"
+    },
+    {
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items.h",
+      "before_sha256": "df719a37252a58ae89edd8b45078ea4b3f604eb6bfae5c64be7bed02a7382078",
+      "after_sha256": "ec532cafbf693820fbb9ca3ef32fbc08d80bb18551745cf681dc50d2b9c846ba",
+      "patch_sha256": "3100f27c8cc4845c6c7c41ce7669c16308402aa1ebd62b2e4d8b18d6fe951d4f"
+    },
+    {
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp",
+      "before_sha256": "381cea77df969785b7dd5120eac7c89c839dc256e56ad64306162f85cec09fa0",
+      "after_sha256": "738b7e6a86ac3f0cf836ef85d968f342d12b5e9e21ee107c840ce713025f3bb3",
+      "patch_sha256": "3100f27c8cc4845c6c7c41ce7669c16308402aa1ebd62b2e4d8b18d6fe951d4f"
+    },
+    {
+      "file": "src/xrServerEntities/xrServer_Objects.h",
+      "before_sha256": "1e70446a0b885f29911fe7408f979c1f60909d31549afac24487c81200f24b33",
+      "after_sha256": "f5675fa0ceefcf3c2eb4c6a2a28429f08c2459534fb7f23c6e55b1a8a9961d67",
+      "patch_sha256": "3100f27c8cc4845c6c7c41ce7669c16308402aa1ebd62b2e4d8b18d6fe951d4f"
+    },
+    {
+      "file": "src/xrGame/script_game_object.h",
+      "before_sha256": "e3dacf9116ffe8432429fcca02530e670b64ff92b3e35b6fcf279251eba072e1",
+      "after_sha256": "56da794c730860baa017f875312bf7925fb0a1211685b809472878b60ba6ccbd",
+      "patch_sha256": "3100f27c8cc4845c6c7c41ce7669c16308402aa1ebd62b2e4d8b18d6fe951d4f"
+    },
+    {
+      "file": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "before_sha256": "9095d08f73cfac3b812a2c5a40dc1eb717b0b390c109b5b0948c6f8cc6632f09",
+      "after_sha256": "4f2b78e2eebd90055ac25c866d6b0a3f92f522c32055262415854388fc9f77a3",
+      "patch_sha256": "3100f27c8cc4845c6c7c41ce7669c16308402aa1ebd62b2e4d8b18d6fe951d4f"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "e7ac9aaab8eb101dc696182c5141f41d0978e761234f620f36317130b9c40d02",
+      "after_sha256": "ac2a999602070cb93b809c03285a81f470c2024bc3f3099b39cd950aa921579f",
+      "patch_sha256": "3100f27c8cc4845c6c7c41ce7669c16308402aa1ebd62b2e4d8b18d6fe951d4f"
+    },
+    {
+      "file": "src/xrGame/Actor.cpp",
+      "before_sha256": "b500bfeb19884ebf0d7a5cc4d6af83f284915097e976794b6539745921b3969a",
+      "after_sha256": "af604e415cf3592d84d211a530503ed2fb18133d3807eabb4a530441e44135e5",
+      "patch_sha256": "3100f27c8cc4845c6c7c41ce7669c16308402aa1ebd62b2e4d8b18d6fe951d4f"
+    },
+    {
+      "file": "src/xrGame/inventory_item.cpp",
+      "before_sha256": "dd2f8af96939636a61f9b87039548cb4407bb3bdfc3ad5fd92f3f50a42d24e15",
+      "after_sha256": "ff83c8b78929e95ab20a88061fca73cd68774ae501712cf15b54ddbca3769342",
+      "patch_sha256": "9aa4f1a3ee582d9b5a6293db3ef607ca462573561879f704c59047eba42b7cb1"
+    },
+    {
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Monsters_script4.cpp",
+      "before_sha256": "a88e9a6fd11d23e784ce8e23fcc49c8287b3ec21b3c69a573a3d12096959d977",
+      "after_sha256": "4d98a949da054d064b92823c4a50736926cc7b9022441df8983791be06977bc0",
+      "patch_sha256": "b9ae021b3bbb1f05543142439e8d63d9a50a1b810aae03c0bbacff960b2a9ba4"
+    },
+    {
+      "file": "src/xrGame/script_game_object.h",
+      "before_sha256": "56da794c730860baa017f875312bf7925fb0a1211685b809472878b60ba6ccbd",
+      "after_sha256": "0f7df13ac9ea84c045ae5b795602b4dfc73f32a6b57e6dad005e577e33d48ba9",
+      "patch_sha256": "b9ae021b3bbb1f05543142439e8d63d9a50a1b810aae03c0bbacff960b2a9ba4"
+    },
+    {
+      "file": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "before_sha256": "4f2b78e2eebd90055ac25c866d6b0a3f92f522c32055262415854388fc9f77a3",
+      "after_sha256": "3dc2531f8193348de8e7e704827af4652e16c2a9540aaac885242e83d3734445",
+      "patch_sha256": "b9ae021b3bbb1f05543142439e8d63d9a50a1b810aae03c0bbacff960b2a9ba4"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "ac2a999602070cb93b809c03285a81f470c2024bc3f3099b39cd950aa921579f",
+      "after_sha256": "e06b103bf307a38c7081159cf1a5569366ed4d3432646736dadd3b2818a940ee",
+      "patch_sha256": "b9ae021b3bbb1f05543142439e8d63d9a50a1b810aae03c0bbacff960b2a9ba4"
+    },
+    {
+      "file": "src/xrGame/inventory_item.h",
+      "before_sha256": "2eb31dbacabf7420f9d00179954d88bf174695e2e97ae25915e1ff52885cfc25",
+      "after_sha256": "6f0dac7c6f37d44e666840fca76dc3c9a9066957157376bed385832e0e86e7ab",
+      "patch_sha256": "10925d56c07c5fb5fbb1b6272e67802f092cabe50cfd565d79fd1453a6fcbfea"
+    },
+    {
+      "file": "src/xrGame/inventory_item.cpp",
+      "before_sha256": "ff83c8b78929e95ab20a88061fca73cd68774ae501712cf15b54ddbca3769342",
+      "after_sha256": "26ab8906457a9aba183c2fc2469c5d90db51261b08e3b4bafa023adc9d4baf97",
+      "patch_sha256": "10925d56c07c5fb5fbb1b6272e67802f092cabe50cfd565d79fd1453a6fcbfea"
+    },
+    {
+      "file": "src/xrServerEntities/xrMessages.h",
+      "before_sha256": "39d8c1b5e5eb642e1ef25d60298ea4267c6c912a393cfec75368d0c629daad48",
+      "after_sha256": "9f668bf1fe312ed153c879fa11116de4ef73ac1fc65d28e212686e4a643573c7",
+      "patch_sha256": "10925d56c07c5fb5fbb1b6272e67802f092cabe50cfd565d79fd1453a6fcbfea"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_events.cpp",
+      "before_sha256": "282ab942c808ab11228ec99861a11e16999016016825fc77a7fa429c01b49622",
+      "after_sha256": "8dec51a4d8f1512ea4d264218fd963bedbfc9c978e8ee9769df3bbc3a28f7f12",
+      "patch_sha256": "10925d56c07c5fb5fbb1b6272e67802f092cabe50cfd565d79fd1453a6fcbfea"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_props.cpp",
+      "before_sha256": "f16c9e1db4fd4a4b71f3cd45f68c39fa4e70f712aed99b5188765eea4b39ff21",
+      "after_sha256": "d71d38005366ade2230cb20e28dd5a065507c5d426089010ac8c8726976b899b",
+      "patch_sha256": "10925d56c07c5fb5fbb1b6272e67802f092cabe50cfd565d79fd1453a6fcbfea"
+    },
+    {
+      "file": "src/xrGame/Actor_Events.cpp",
+      "before_sha256": "c8989d9b43469edbeb93c8d2f321bf6f95e82a1bd428489248c004d12f27b0d5",
+      "after_sha256": "5bcb609f2c505da763b6dc97c6d76ece2654ce939f29b28ed32fdfbe4c827156",
+      "patch_sha256": "10925d56c07c5fb5fbb1b6272e67802f092cabe50cfd565d79fd1453a6fcbfea"
+    },
+    {
+      "file": "src/xrGame/xrServer.cpp",
+      "before_sha256": "4a5d54735c7c82f8ff1ca553e697c06eb9f44d07fae9d56c63ebfbf64073f2c8",
+      "after_sha256": "79ccba797396666d545298c67b56086a2c70ce08a920f7e1b4e4a986dc17fb77",
+      "patch_sha256": "10925d56c07c5fb5fbb1b6272e67802f092cabe50cfd565d79fd1453a6fcbfea"
+    },
+    {
+      "file": "src/xrGame/ScriptXMLInit.h",
+      "before_sha256": "b3255ef8d2fec968eca993eb8fb31e3713dffb30419d7972fa22182e3d1342f3",
+      "after_sha256": "63a7bf243f70ec05cb560c0dd7df03e657d82136dd37e8012c7269ce65847d0b",
+      "patch_sha256": "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4"
+    },
+    {
+      "file": "src/xrGame/ScriptXMLInit.cpp",
+      "before_sha256": "9200eec5555a5bfd0c41c8a2853ad2ca77cdd3c86206cabd16ea631ffbe8c7c2",
+      "after_sha256": "804dcacc6eabff34692bdaa4b70b75acf9a7120c50f0fd6740b4c8bbc37d26c1",
+      "patch_sha256": "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4"
+    },
+    {
+      "file": "src/xrGame/game_object_space.h",
+      "before_sha256": "7f051537b9794a5782b530acd8cec6f350e62a567cb9e2fc6968adf58bf1fc02",
+      "after_sha256": "712758d2a9a5effc758a169219c0d33b2070d22538a240b1019f4cc92a486de6",
+      "patch_sha256": "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "a035026283fc23ea6607321f3e7f07d5ba15b7fe6522841bb348deb79a38d9a9",
+      "after_sha256": "d20c9a676c902794ec53ccf63d79d2560b6c9b5492ee824c3e95c364b6476d7f",
+      "patch_sha256": "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4"
+    },
+    {
+      "file": "src/xrGame/ui/UICellItem.h",
+      "before_sha256": "e7c964690d151262def3664336b184f7061a3859ff0bc5f2c3396bf0ed4e6324",
+      "after_sha256": "39683bad98e6eecf9e44d455a87a1c7c11e7542cc77d500ebdd90861c319c078",
+      "patch_sha256": "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4"
+    },
+    {
+      "file": "src/xrGame/ui/UICellItem.cpp",
+      "before_sha256": "437c2a8c5b701f21463e6f5f5ea001c8d48237613f9fc7eac7c45daac9c6e70b",
+      "after_sha256": "dda9cf7fa03c1b5f84cda42acea6bb1f946432012bc79f7e6db549815ead97e8",
+      "patch_sha256": "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4"
+    },
+    {
+      "file": "src/xrGame/inventory_item.cpp",
+      "before_sha256": "26ab8906457a9aba183c2fc2469c5d90db51261b08e3b4bafa023adc9d4baf97",
+      "after_sha256": "dfa270fe97b0afcae245f205fa9820b40362e1c3b7c43ee3f37d34e455a1c3ce",
+      "patch_sha256": "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4"
+    },
+    {
+      "file": "src/xrGame/ui/UIDragDropListEx.h",
+      "before_sha256": "706316bea39c292faa3e79bcb32f87085d35c7b2355f99fc2cea2a260f293b98",
+      "after_sha256": "f6f51c9dd28d9482b459560eb66e56b7a56cfdcc936d8523bc162663fca72c89",
+      "patch_sha256": "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4"
+    },
+    {
+      "file": "src/xrGame/ui/UIDragDropListEx.cpp",
+      "before_sha256": "8d9d663dc4958d5768b52f9c79df090c8c1869f0a9c7fa3d745bec329e4f718b",
+      "after_sha256": "05d7792b9729720d1e15af6f1f9aa0c8625f3b9203547081f77147d45adef414",
+      "patch_sha256": "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4"
+    },
+    {
+      "file": "src/xrGame/inventory_item_script.cpp",
+      "before_sha256": "371e089ab4270febd7dac29280c55a56ba671ca2ca8f0c7729a7de64919f0164",
+      "after_sha256": "14d7c6f269dd1c16b41d52c0968f5634aff8153aa2a19ef367fe6c72035c658e",
+      "patch_sha256": "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4"
+    },
+    {
+      "file": "src/xrGame/ui/UICellCustomItems.cpp",
+      "before_sha256": "1c044adca02509a072f05245b867ccab48b547fdb17923b7c494ff27d1f27a3d",
+      "after_sha256": "6cdb029812a4705188c8300976c30bae8ef29394fd80d4cbbc3a5c43fc9099dc",
+      "patch_sha256": "c7f9dac9a4cf164435a128b3a4d168c793407cc5968bb15e69e1224ed859bb12"
+    },
+    {
+      "file": "src/xrGame/ui/UICellItem.h",
+      "before_sha256": "39683bad98e6eecf9e44d455a87a1c7c11e7542cc77d500ebdd90861c319c078",
+      "after_sha256": "5acd0d05579735da99a675bef080dcd3a2e4a26081c86833fd557ef1f0324c47",
+      "patch_sha256": "68bf78d8e0102f50b54bdd2ed61e181bb3c9fdf84262b4c89517f015c0c9a268"
+    },
+    {
+      "file": "src/xrGame/ScriptXMLInit.cpp",
+      "before_sha256": "804dcacc6eabff34692bdaa4b70b75acf9a7120c50f0fd6740b4c8bbc37d26c1",
+      "after_sha256": "ffd0f3ffd755c92d4a240a7441d151f1cd865555b2c2986d004330cb492b7f55",
+      "patch_sha256": "68bf78d8e0102f50b54bdd2ed61e181bb3c9fdf84262b4c89517f015c0c9a268"
+    }
+  ],
+  "native_build_runtime_pending": true
+}

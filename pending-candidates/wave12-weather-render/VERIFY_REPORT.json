@@ -1,0 +1,67 @@
+{
+  "status": "PASS static exact delta replay, provenance, independent loader/lighting model and offline shader compiler guards; NOT runtime visual parity",
+  "legacy_formats": [
+    [
+      "legacy cycle",
+      false,
+      true
+    ],
+    [
+      "modern cycle",
+      false,
+      false
+    ],
+    [
+      "legacy FX",
+      true,
+      true
+    ],
+    [
+      "modern FX",
+      false,
+      false
+    ],
+    [
+      "no-config sentinel",
+      false,
+      false
+    ]
+  ],
+  "old_original_pe_constants": [
+    2.0,
+    9.999999747378752e-06
+  ],
+  "captured_save_time": "2012-05-01T07:35:26.360000",
+  "captured_weather": "cloudy_dark_rain,cloudy_dark:0,storm:0,cloudy_dark_rain:0,clear:0,cloudy_light:0,cloudy_light_rain:0,clear_alt:0",
+  "formula_controls": 50,
+  "at_saved_time": {
+    "sky": 0.9254393333333333,
+    "hemi": 0.49907413888888885,
+    "original_exact_units_same_ix_setting": 3.5166884666661864,
+    "active_ix_units": 1.05500084,
+    "active_over_same_settings_squared_ratio": 0.08999902749683196,
+    "original_current_profile_units": 2.9614218666662624
+  },
+  "shader_controls": {
+    "active": {
+      "before_sha256": "220bbfee8b81464f4eb14f31f16d0246b7b0a7a84da28bccaf91dd672dceace1",
+      "after_sha256": "fdbce9e9c0ee4c707fd46e983236df6406921d8eee8422cdc6092014ddd705ac",
+      "byte_identical": false
+    },
+    "modern": {
+      "before_sha256": "4442d1255d8ce0f4d6c78024a5d440883ad82108889237e587250cf7a9007713",
+      "after_sha256": "4442d1255d8ce0f4d6c78024a5d440883ad82108889237e587250cf7a9007713",
+      "byte_identical": true
+    },
+    "bgra": {
+      "before_sha256": "530492f7dbd5ccf4183c3a8cc6dceb9b26b86af60fca3dcdb104b9b5b0cf9a02",
+      "after_sha256": "530492f7dbd5ccf4183c3a8cc6dceb9b26b86af60fca3dcdb104b9b5b0cf9a02",
+      "byte_identical": true
+    },
+    "forward": {
+      "before_sha256": "c6962c8b222f03be0cd1826a11d0f4fe06eaf5fc8cefd8fb9daeb52fd3d03b85",
+      "after_sha256": "c6962c8b222f03be0cd1826a11d0f4fe06eaf5fc8cefd8fb9daeb52fd3d03b85",
+      "byte_identical": true
+    }
+  }
+}

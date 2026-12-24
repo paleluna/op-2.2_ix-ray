@@ -1,0 +1,15 @@
+--- a/src/xrGame/EntityCondition.cpp
++++ b/src/xrGame/EntityCondition.cpp
+@@ -862,6 +862,12 @@
+ 	ChangeThirst	(V.fThirst);
+ 	ChangeRadiation	(V.fRadiation);
+ 	ChangeBleeding	(V.fWoundsHeal);
++	// OP22 CEatableItem::UseBy applied the optional, signed eat_psy_health value immediately.
++	// Keep this independent of timed medicine/save data and disabled for non-OP22 configurations.
++	if (IsGameTypeSingle() && pSettings && pSettings->section_exist("op22_compatibility") &&
++		READ_IF_EXISTS(pSettings, r_bool, "op22_compatibility", "legacy_food_psy_health", false) &&
++		pSettings->line_exist(sect.c_str(), "eat_psy_health"))
++		ChangePsyHealth(pSettings->r_float(sect.c_str(), "eat_psy_health"));
+ 	SetMaxPower		(GetMaxPower()+V.fMaxPowerUp);
+ 	ChangeAlcohol	(V.fAlcohol);
+ 	ChangeIntoxication(V.fIntoxication);

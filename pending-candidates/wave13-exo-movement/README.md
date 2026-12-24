@@ -1,0 +1,44 @@
+# Wave13 actual ordinary SP movement restriction, charged sprint and depleted Exo (test-only candidate)
+
+**Status:** exact read-only `--plan` passed. Native Wave13 runtime NOT run. Separate from `wave13-v137-runtime` CSE/radiation/condition candidate. Use after main v137/grid/route with root-exclusive runtime slot only. Uses immutable fresh IX v136 report84 physical save, not old OP save, no output save, no original story/info writes, no original game/live DEV source/config change. No actual engine launched during preparation.
+
+## Commands after verified Wave13 build/stage (integration owner only)
+
+```powershell
+$R='C:\2. Git\op-2.2_ix-ray'
+$D=(Get-ChildItem -LiteralPath 'D:\2. Games\2. InstalledGames' -Directory|Where-Object Name -like '*2.2. dev').FullName
+$F="$R\pending-candidates\wave13-exo-movement\exo_movement_fixture.py"
+$T='move01' # unique short ASCII tag; no existing aliases
+python -B $F --game-root "$D" --tag $T --prepare
+& "$R\tools\run_dev_newgame_test.ps1" -GameRoot $D -Bin bin_ixray_wave13 -Tag "wave13-exomove-$T" -LoadSave "op22_exo_move_${T}_input" -FsLtx "fsgame_exo_move_${T}.ltx" -AppDataName "_appdata_ixray_exo_move_$T" -TimeoutSeconds 360 -StopOnFatal -Execute
+```
+
+Monitor `_appdata_ixray_exo_move_<tag>/op22_exo_move_<tag>.probe`; stop the **exact verified own PID** gracefully after terminal `MOVEMENT_TEST_DONE PASS/PARTIAL` (or if genuine timeout, preserve partial logs, do not claim pass). The fixture itself performs no shell actions, no native build/launch, no save command. Runner exit0 and exact immutable source/input/clone hashes required before checker. Any later original autosave in isolated profile is listed, not invented as fixture save proof. No source save overwritten.
+
+```powershell
+python -B $F --game-root "$D" --tag $T --check
+```
+
+The checker writes only isolated `movement_evidence.json` with scoped PASS/INCONCLUSIVE/NOT_RUN by phase and exact runner/evidence. Do not equate complete scoped pass with campaign validation. Optional `--run-tag` if root used distinct runner tag. Exact stage manifest validation reused from CSE peer; refuses stage mismatches. An unexpected live binder hash requires intentional rebase, no blind overwrite.
+
+## Exact immutable input and evidence
+
+Input `_appdata_ixray_exo_exop01legacy/savedgames/op22_exo_exop01.scop`, 2,181,000 bytes SHA `165107c923ee97aedc82ae3341b5b6c64b61a6ef1fd55fb0b79c8a11123640bb`, report84 original physical equip/attach/jump/save/reload/eject. The source save is the charged state **before ejection** and remains immutable. Offline full actual raw v136 registry decode: 33,254 objects, Exo1189 actor parent0, `exo_military_outfit` condition0.9999995827674866, mass_override=1 weight18.0, installed `akkumulytor` raw STATE and UPDATE q8=204, state SHA a5970c86e0e0caf8d9e85f632797be1542a2295fa464c52a0c92ae9ca6db4206, old battery1127 absent, zero loose actor batteries. On Wave13 actual probe expects same exact equipped ID, native v137 signed radiation field present in raw STATE, raw mass flag/mass/radiation and exact battery section+q8 + UPDATE checked to EOF; no new radiation/condition tests, these are read-only controls. Legitimate unrelated ID1127 reuse after load is recorded, never confused with a returned actor battery.
+
+`actor_binder:update` exact tail test-only hook after original normal hunger/timer callbacks, not source live edit. Native normal readiness: actual HUD and no modal/tutorial/paused, actual postquest flags read-only, real PS actor no god/noclip, actual power>.3, health>.5, satiety>=.5, no player-held movement controls, real quiet baseline; no actor health/power/satiety or movement-state setter. Original real profile pause option off in separate config alias only. Actor stays within <=3.2m of original start and <=1.7m per test . One submitted native press/hold/pulse on actual bind then native release, max14 pulses/1.3s each plus settling. No camera movement, teleport, NPC targeting, quest flags or direct UI callbacks. Actual original context UI may open in a real gameplay state; if unsafe/inconclusive, stop the scope rather than force UI.
+
+## Actual phases and proof standards
+
+1. **Natural actor_cant_move info lifecycle.** Actual ordinary bound inventory open on original legacy CUIInventoryWnd (not absent CoP ActorMenu) must show real top and emit normal native `actor_cant_move` info via original `hide_wpn`/callback path, then normal bound close clears original info. No direct give/disable_info. No movement input during the modal: the modal captures inputs; **independent actual native CanMove freeze gate not proved by this UI observation alone**. Report separately. Original `actor_cant_move` native implementation and SP/MP exact control-mask model documented `actor-info-move-gate/README.md`. Need legitimate non-modal game event setting this original info for independent CanMove actual proof; do not artificially set it or claim normal story reached.
+2. **Charged walk:** native bound FWD press/hold/release, actual `actor:get_movement_state(EMovementStates.eReal, EMoveCommand.mcAnyMove)` true and no sprint, observed per supplied impulse charge matches original configured moving rate / actual outfit condition within 1.5e-7 float32 tolerance. Original actor UpdatePlayerView clears directional wishful bits after control call. No direct real/wishful setter. Scheduler may miss samples; bounded inconclusive allowed.
+3. **Charged sprint:** actual `kSPRINT_TOGGLE` and native FWD press+hold, actual `eReal mcSprint` and move observed; per supplied impulse charge drop >= original moving+sprint rate / actual condition minus same tolerance. This proves an observed extra sprint energy floor beyond walking, not exact number of sprint control invocations or frame-rate invariance. Stop sprint using only normal native bound toggle if needed.
+4. **Ordinary no_jump/no_sprint public API:** charge remains installed and initially positive. Test-only original published `set_actor_movement_restriction(EActorMovementRestrictions.no_jump+no_sprint)` after ordinary hunger update for bounded pulse; immediately restore original `hunger.apply_hunger_step()` after sample/release (including errors). Actual native `cant_hunger_jump_sprint` HUD warning, actual eReal no jump (no charge drain) or no sprint (walking may remain without observed sprint surcharge). Log every mask setup/restore count, independent checker requires both counts equal pulses. This is explicitly fixture-only API setup, **not natural starvation story/quest**, does not mutate satiety or original info flags, source save remains read-only. Fresh warning expiry before repeated phase; no direct HUD warning injection.
+5. **Installed depleted Exo:** test-only `update_charge(-remaining)` on exact existing disposable Exo1189, section retained `akkumulytor`, native STATE/UPDATE q8=0 and client0. Explicitly label public API fixture setup, do not pretend depleted naturally; no item spawn/removal or physical UI event. Actual bound jump and sprint negative controls require real native `cant_exo_jump`/`cant_exo_sprint` warning + no corresponding real movement bit, actual depleted sprint permits real walking. Depleted ordinary real walk still allowed, actual observed total actor power falls; **not claiming exact extra fallback stamina attribution without frame-count/control isolation**. Distinguish installed-but-zero from no installed section; report84 real ejection proved absence/mass, independent running after absent battery remains follow-up if relevant.
+
+If charge baseline or native movement restrictions/geometry prevent ordinary state (real sprint never observed, actor power low, stale warning, other user input, native UI unavailable), report actual bounded INCONCLUSIVE. Every key released at phase end or exception; restore only original hunger mask, no saved settings/story changes. The test uses no `set_movement_state`, `give_info`, `disable_info`, direct teleport, fake event or direct native UI handler.
+
+## Read-only plan and checker regression
+
+Actual `--plan --lua-dll "$D\bin_ixray_wave12\lua51.dll"` verified input exact full registry decode, paired `a476 -> ed00` schema exact patch replay, real existing Wave12 Lua DLL **syntax only** for v137 schema + binder + movement module, exact original live binder SHA35899bb... and rendered binder hash81674eed..., rendered probe hash recorded in `PLAN_VERIFIED.json`. Actual Wave13 stage required for --prepare. No game/build or aliases created by plan.
+
+`test_movement_checker.py` synthetic evidence-parser tests 8 valid cases + 11 false/invalid proof mutations rejected (missing real movement bit, no additive sprint cost, invalid mask restore, nonzero depleted raw charge, fake warning, no power observation, too far, modal direct freeze overclaim). Synthetic checker validation only, not engine movement runtime.

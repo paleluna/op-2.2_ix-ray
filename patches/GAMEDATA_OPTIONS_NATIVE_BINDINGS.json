@@ -1,0 +1,112 @@
+{
+  "patch_sha256": "ec03f3331e31cd1e702b46d5018012d203fc2f9c8de387d419b46b6d0a853e14",
+  "files": [
+    {
+      "file": "gamedata/configs/ui/backend/combobox.xml",
+      "before_sha256": "822701f7674e1cff11b0e381947669b0441d42bdb564a984d64e2cef951cb2c6",
+      "after_sha256": "e9d8d1eac538ef7cdd202d9387a6699390a900f29637fcc96b18e209cb9fb9da"
+    },
+    {
+      "file": "gamedata/configs/ui/ui_keybinding.xml",
+      "before_sha256": "c1ed3384d5eff4b3ffc5bbecc8adf7c292120c754f1853c932c4781ba55d4d87",
+      "after_sha256": "600e53542120e2e6800d181779cab18e3f62923aaf9b1bc210a16814c8bf1ba9"
+    },
+    {
+      "file": "gamedata/scripts/callbacks/key_handlers.script",
+      "before_sha256": "8266be1e7ee6d15fe544699f9283a886fc55c3adbb0d6cc800868d6f732c4e4b",
+      "after_sha256": "8f0d34d300f72f0fac148ba6683ebfa2648bf767325a51c8f081d9f6ce1d651e"
+    }
+  ],
+  "scope": "Actual original combo-button atlas IDs mapped to native e/h arrow suffixes. Six legacy OP script-only actions re-bound to existing IX custom1..6 with unchanged original caption and Lua implementation. Remaining unported eleven original actions must display N/A through native guard; no fake native action.",
+  "atlas": {
+    "dds_sha256": "b59fe443ecf63c2194c0f9184799a31b75934bf33d044bef4cde9e3cceafb00a",
+    "size": [
+      2048,
+      1024
+    ],
+    "xml_sha256": "a2307d6c3cd000d39890239b82502d26a7536ba8eb27a119508dbb0844ba1e24",
+    "rectangles": {
+      "ui_cb_button_e": [
+        186,
+        180,
+        25,
+        23
+      ],
+      "ui_cb_button_h": [
+        277,
+        206,
+        25,
+        23
+      ],
+      "ui_cb_linetext_e_e": [
+        186,
+        180,
+        25,
+        23
+      ],
+      "ui_cb_linetext_h_e": [
+        277,
+        206,
+        25,
+        23
+      ],
+      "ui_checker_e": [
+        115,
+        262,
+        30,
+        23
+      ],
+      "ui_checker_h": [
+        214,
+        206,
+        30,
+        23
+      ],
+      "ui_checker_d": [
+        115,
+        285,
+        30,
+        23
+      ],
+      "ui_checker_t": [
+        115,
+        239,
+        30,
+        23
+      ]
+    }
+  },
+  "custom_aliases": [
+    {
+      "old": "use_user_action0",
+      "native": "custom1",
+      "caption": "kb_runner"
+    },
+    {
+      "old": "use_user_action1",
+      "native": "custom2",
+      "caption": "kb_super_jump"
+    },
+    {
+      "old": "use_user_action2",
+      "native": "custom3",
+      "caption": "kb_save_on_level"
+    },
+    {
+      "old": "use_user_action3",
+      "native": "custom4",
+      "caption": "ui_mm_load_last_game"
+    },
+    {
+      "old": "use_user_action4",
+      "native": "custom5",
+      "caption": "ui_place_turrel"
+    },
+    {
+      "old": "use_user_action5",
+      "native": "custom6",
+      "caption": "ui_outfit_funcs"
+    }
+  ],
+  "staged_diff_sha256": "f0a9764c377438a1983420f6a62cf7edd81fe59feea89af8e35d67f7f9e45fe7"
+}

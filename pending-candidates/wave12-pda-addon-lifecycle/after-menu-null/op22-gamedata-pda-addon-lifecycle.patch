@@ -1,0 +1,167 @@
+--- a/gamedata/scripts/pda_addons.script
++++ b/gamedata/scripts/pda_addons.script
+@@ -1,16 +1,19 @@
+ -- Приделываем к окну КПК разное своё
++-- Original normal close button and broken PDA page; native info opening now
++-- arrives only after the actual PDA is the holder's input receiver.
+ local wnd = nil
+ 
+ function on_info(info_id)
+ 	if info_id == "ui_pda" then
+ 		local l_mir=level.main_input_receiver()
+-		if not wnd and l_mir then	
+-			wnd = PDAAdd(l_mir)
+-		end
++		if wnd or not l_mir then return end
++		wnd=PDAAdd(l_mir)
++		wnd:ActivateBroken()
+ 	elseif info_id == "ui_pda_hide" then
+ 		if wnd then
+-			wnd:DetachWnd()
+-			wnd = nil
++			local old=wnd
++			wnd=nil
++			old:DetachWnd()
+ 		end
+ 	end
+ end
+@@ -18,71 +21,94 @@
+ class "PDAAdd" (CUIScriptWnd)
+ 
+ function PDAAdd:__init(owner) super()
+-	self.owner = owner
+-	self:Init(0, 0, 1024, 768)
++	self.owner=owner
++	self:Init(0,0,1024,768)
+ 	self:InitControls()
+ end
+ 
+ function PDAAdd:InitControls()
+-	local xml = CScriptXmlInit()
++	local xml=CScriptXmlInit()
+ 	xml:ParseFile("ui_pda_add.xml")
+-	
+-	if has_info("pda_dont_work") then
+-		self.owner:Show(false)
+-		
+-		xml:InitStatic("bsod_back", self)
+-	--	xml:InitStatic("bsod", self)
+-	
+-		local k = (1024/768) / (screen.width/screen.height)
+-		local w = 1920
+-		local h = (w*696/974) *k
+-		self.bsod = CUIStatic()
+-		self.bsod:Init(25, 32, 974, 696)
++	self.broken=has_info("pda_dont_work")
++	if self.broken then
++		self:SetWindowName("op22_pda_broken_overlay")
++		xml:InitStatic("bsod_back",self)
++		local k=(1024/768)/(screen.width/screen.height)
++		local w=1920
++		local h=(w*696/974)*k
++		self.bsod=CUIStatic()
++		self.bsod:Init(25,32,974,696)
+ 		self.bsod:SetAutoDelete(true)
+ 		self.bsod:InitTexture("ui\\ui_bsod")
+-		self.bsod:SetOriginalRect(0, 0, w, h)
++		self.bsod:SetOriginalRect(0,0,w,h)
+ 		self.bsod:SetStretchTexture(true)
+ 		self:AttachChild(self.bsod)
+-		
+-		self.OnQuit = function()
+-			self:GetHolder():start_stop_menu(self, true)
+-			level.start_stop_menu(self.owner, true)
+-		end
+-		self:Register(xml:InitButton("btn_off", self), "button_off")
+-		self:AddCallback("button_off", ui_events.BUTTON_CLICKED, self.OnQuit, self)
+-			
+-		level.start_stop_menu(self, true)
++		self:Register(xml:InitButton("btn_off",self),"button_off")
++		self:AddCallback("button_off",ui_events.BUTTON_CLICKED,function()
++			self.close_requested=true
++		end,self)
+ 	else
+-		self.stat = CUIStatic()
+-		self.stat:Init(0, 0, 1024, 768)
++		self.stat=CUIStatic()
++		self.stat:Init(0,0,1024,768)
++		self.stat:SetWindowName("op22_pda_addon")
++		self.stat:SetAutoDelete(true)
+ 		self.owner:AttachChild(self.stat)
+ 		self.stat:Show(true)
+-		
+-		local btn = xml:InitButton("btn_off", self.stat)
+-		self:Register(btn, "button_off")
+-		self:AddCallback("button_off", ui_events.BUTTON_CLICKED, function()
+-			level.start_stop_menu(level.main_input_receiver(), true)
+-		end, self)
++		local btn=xml:InitButton("btn_off",self.stat)
++		self:Register(btn,"button_off")
++		self:AddCallback("button_off",ui_events.BUTTON_CLICKED,function()
++			-- Native queue closes on the next PDA Update, once click has returned.
++			-- Do not close an unrelated input receiver and do not destroy this
++			-- button inside its own native mouse event.
++			get_hud():RequestOp22PdaClose()
++		end,self)
++	end
++end
++
++function PDAAdd:ActivateBroken()
++	if not self.broken then return end
++	-- Keep the real PDA shown/in its holder. Starting a covering native modal
++	-- must never call owner:Show(false), which fires the hide info recursively.
++	level.start_stop_menu(self,true)
++	if not get_hud():CoverOp22PdaOverlay(self) then
++		log("! OP22 PDA broken overlay refused: closing actual PDA")
++		local holder=self:GetHolder()
++		if holder and self:IsShown() then holder:start_stop_menu(self,true) end
++		if self.owner:IsAlive() and self.owner:IsShown() then self.owner:HideDialog() end
+ 	end
+ end
+ 
+ function PDAAdd:DetachWnd()
++	self.close_requested=false
+ 	if self.stat then
+-		self.owner:DetachChild(self.stat)
++		local stat=self.stat
++		self.stat=nil
++		if self.owner:IsAlive() and stat:IsAlive() then
++			self.owner:DetachChild(stat) -- native AutoDelete owns exactly once
++		end
++	elseif self:IsShown() and self:GetHolder() then
++		-- Native PDA can close due to death/transition while the overlay is top.
++		self:GetHolder():start_stop_menu(self,true)
+ 	end
+ end
+ 
+-function PDAAdd:OnKeyboard(dik, action)
+-	CUIScriptWnd.OnKeyboard(self, dik, action)
+-	if self.stat then return true end
+-	if action == ui_events.WINDOW_KEY_PRESSED then
+-		local bind = dik_to_bind(dik)
+-		if bind == key_bindings.kQUIT	-- 47
+-			or bind == 53				-- key_bindings.kACTIVE_JOBS
+-			or bind == 54				-- key_bindings.kMAP
+-			or bind == 55				-- key_bindings.kCONTACTS
+-		then
+-			self.OnQuit()
++function PDAAdd:Update()
++	CUIScriptWnd.Update(self)
++	if not self.broken or not self.close_requested then return end
++	local holder=self:GetHolder()
++	local top=holder and holder:TopInputReceiver()
++	if not top or top:WindowName()~="op22_pda_broken_overlay" or not self:IsShown() then return end
++	self.close_requested=false
++	holder:start_stop_menu(self,true) -- actual modal first; no reentrant hide
++	if self.owner:IsAlive() and self.owner:IsShown() then self.owner:HideDialog() end
++end
++
++function PDAAdd:OnKeyboard(dik,action)
++	CUIScriptWnd.OnKeyboard(self,dik,action)
++	if self.broken and action==ui_events.WINDOW_KEY_PRESSED then
++		local bind=dik_to_bind(dik)
++		if bind==key_bindings.kQUIT or bind==key_bindings.kACTIVE_JOBS or bind==key_bindings.kMAP or bind==key_bindings.kCONTACTS then
++			self.close_requested=true
+ 		end
+ 	end
+ 	return true

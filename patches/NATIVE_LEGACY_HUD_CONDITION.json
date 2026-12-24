@@ -1,0 +1,31 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "65c8febc8f1c06c8e58c2f6b20f38cbb075fe2fd36b3d0ef99f3fd31cf642892",
+  "files": [
+    {
+      "file": "src/xrGame/Actor_Flags.h",
+      "before_sha256": "a02a66748e8f86915fb8c21e8353b26de80b6a029bdb29f94eb68130506ad4ec",
+      "after_sha256": "6cd1b55cab737bd95b90de011cf5624f05c268993d9bf5a8554bcc1175d3b44a"
+    },
+    {
+      "file": "src/xrGame/Actor.cpp",
+      "before_sha256": "af604e415cf3592d84d211a530503ed2fb18133d3807eabb4a530441e44135e5",
+      "after_sha256": "3ec634938f98804a0a1e66829cfa99a95f95351062335381032472df0e8f7fb1"
+    },
+    {
+      "file": "src/xrGame/Actor_Network.cpp",
+      "before_sha256": "da5f99fe7a34e0e6fa74d4a13d45c6a4c6715d6fd82c33b37d39400b8ff5bd44",
+      "after_sha256": "5608b8bd29fa18c454862d75b3ef0434937c55e69876c7527231264fa56568c8"
+    },
+    {
+      "file": "src/xrGame/level_script.cpp",
+      "before_sha256": "e7088cb6fb0e3870b36271d300c95a67d6c3e18d13fbe7012fb3f8ec9f55894a",
+      "after_sha256": "4f3f309dbde76a458f73bebc89b73f5eb21b955d269b1a746341be656ef18d1f"
+    }
+  ],
+  "scope": "Future Wave14 only. Explicit OP system.ltx opt-in, SP only; successful local main actor spawn clears only current IX default AF_DISABLE_CONDITION_TEST, no HUD coupling under opt-in, preserve original HUD hide/show and hide_safe UI effects, generic IX/MP and explicit GodMode/harm APIs. No EngineExternal ABI, no serialization change.",
+  "validation": {
+    "status": "PASS exact read-only replay and independent boolean mask model; native build/runtime pending",
+    "cases": 4096
+  }
+}

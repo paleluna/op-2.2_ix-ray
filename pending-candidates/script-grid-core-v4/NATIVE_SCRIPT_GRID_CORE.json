@@ -1,0 +1,59 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4",
+  "files": [
+    {
+      "file": "src/xrGame/ScriptXMLInit.h",
+      "before_sha256": "b3255ef8d2fec968eca993eb8fb31e3713dffb30419d7972fa22182e3d1342f3",
+      "after_sha256": "63a7bf243f70ec05cb560c0dd7df03e657d82136dd37e8012c7269ce65847d0b"
+    },
+    {
+      "file": "src/xrGame/ScriptXMLInit.cpp",
+      "before_sha256": "9200eec5555a5bfd0c41c8a2853ad2ca77cdd3c86206cabd16ea631ffbe8c7c2",
+      "after_sha256": "804dcacc6eabff34692bdaa4b70b75acf9a7120c50f0fd6740b4c8bbc37d26c1"
+    },
+    {
+      "file": "src/xrGame/game_object_space.h",
+      "before_sha256": "7f051537b9794a5782b530acd8cec6f350e62a567cb9e2fc6968adf58bf1fc02",
+      "after_sha256": "712758d2a9a5effc758a169219c0d33b2070d22538a240b1019f4cc92a486de6"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "a035026283fc23ea6607321f3e7f07d5ba15b7fe6522841bb348deb79a38d9a9",
+      "after_sha256": "d20c9a676c902794ec53ccf63d79d2560b6c9b5492ee824c3e95c364b6476d7f"
+    },
+    {
+      "file": "src/xrGame/ui/UICellItem.h",
+      "before_sha256": "e7c964690d151262def3664336b184f7061a3859ff0bc5f2c3396bf0ed4e6324",
+      "after_sha256": "39683bad98e6eecf9e44d455a87a1c7c11e7542cc77d500ebdd90861c319c078"
+    },
+    {
+      "file": "src/xrGame/ui/UICellItem.cpp",
+      "before_sha256": "437c2a8c5b701f21463e6f5f5ea001c8d48237613f9fc7eac7c45daac9c6e70b",
+      "after_sha256": "dda9cf7fa03c1b5f84cda42acea6bb1f946432012bc79f7e6db549815ead97e8"
+    },
+    {
+      "file": "src/xrGame/inventory_item.cpp",
+      "before_sha256": "bfeafd56ef844f06eb921ed291a42404761472eca496d92da1590bf11c159c0c",
+      "after_sha256": "c038e38d86c7d69bd06848eb78c60156a6410f16f42211530b6352002a87e165"
+    },
+    {
+      "file": "src/xrGame/ui/UIDragDropListEx.h",
+      "before_sha256": "706316bea39c292faa3e79bcb32f87085d35c7b2355f99fc2cea2a260f293b98",
+      "after_sha256": "f6f51c9dd28d9482b459560eb66e56b7a56cfdcc936d8523bc162663fca72c89"
+    },
+    {
+      "file": "src/xrGame/ui/UIDragDropListEx.cpp",
+      "before_sha256": "8d9d663dc4958d5768b52f9c79df090c8c1869f0a9c7fa3d745bec329e4f718b",
+      "after_sha256": "05d7792b9729720d1e15af6f1f9aa0c8625f3b9203547081f77147d45adef414"
+    },
+    {
+      "file": "src/xrGame/inventory_item_script.cpp",
+      "before_sha256": "371e089ab4270febd7dac29280c55a56ba671ca2ca8f0c7729a7de64919f0164",
+      "after_sha256": "14d7c6f269dd1c16b41d52c0968f5634aff8153aa2a19ef367fe6c72035c658e"
+    }
+  ],
+  "scope": "Charger/container/core scripted list and section-only item display bridge. Real native XML list, live inventory cell ownership and removal, true original condition-force flag, actual four Lua callbacks, no generic drag bypass. Storage-specific weapon/outfit attachments not restored; not deploy until complete compile and actual runtime.",
+  "validation": "Exact V4 peer correction: native CUIStatic::InitTexture raster/SVG second parameter nullptr, not false; all other source deltas and extracted grid-list model unchanged. Native build and runtime pending.",
+  "supersedes_grid_v3_patch_sha256": "7e093bc9def8819e6d0f9cb622064a75974435e2ac5238f98256462cddc01766"
+}

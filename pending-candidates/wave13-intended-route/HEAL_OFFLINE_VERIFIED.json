@@ -1,0 +1,38 @@
+{
+  "status": "PASS actual Wave13 Lua VM synthetic fenced healing control tests, no gameplay proof",
+  "controller_sha256": "1b5e88b512500c627130333a8b2da96cd1da7b1f2466c3ebd219bd003fa0d987",
+  "mock_body_sha256": "4a3f863f8089d8a6f56dd0abbe0a122e3f579b189f045c4ed6e5240e02efb3f5",
+  "native_lua_dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "controls": [
+    "normal healthy actor skips and keeps actual mock medkit",
+    "low actor requires unique owned matching native mock item",
+    "ordinary inventory and reviewed context SELECT then USE input only",
+    "health gain without consumption rejected",
+    "consumption without improvement rejected",
+    "actual mock health delta+consumed ID required",
+    "close HUD and actual capture gate before farm route",
+    "no medkit rejected",
+    "wrong owner rejected",
+    "hazard rejected",
+    "natural recovery preserves medkit",
+    "wrong review stage rejected",
+    "disappeared item rejected"
+  ],
+  "game_launched": false,
+  "original_medkit_source_sha256": "4151dace6568a89e93018e1be7141aa1d2278d67afae72617882829e0f4b32c4",
+  "original_inherited_portion_source_sha256": "acd47113155a97b566a89f15c36534c52849279fa264bf05fdf055d2f7fc8acf",
+  "source_medkit": {
+    "eat_health": 0.3,
+    "eat_power": -0.3,
+    "eat_radiation": -0.1,
+    "eat_portions_num": 1,
+    "EnableMedIntoxication": false
+  },
+  "actual_assembled_wave13_lua_syntax": true,
+  "assembled_placeholder_probe_sha256": "6a98692e68fc9248d9ff49bef158e0e249cd9910397b90c04c0fc156a12cb02c",
+  "actual_live_health": "unknown until authorized native game test; raw serialized .058154825 not equated to client health",
+  "runtime_expected_minimum_delta": 0.2,
+  "runtime_expected_minimum_health": 0.22,
+  "normal_health_skip_at": 0.25,
+  "dev_writes": false
+}

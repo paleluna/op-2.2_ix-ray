@@ -1,0 +1,49 @@
+{
+  "status": "Exact narrow original default font DEV deployment, real charger font and physical four transfers proven; container actual pending",
+  "patch": "e11a69b77bef2d8595f343cfee18914ed203475185e87c49f8db7aef0fa4bdcb",
+  "before": {
+    "operation": "verify",
+    "patch_sha256": "e11a69b77bef2d8595f343cfee18914ed203475185e87c49f8db7aef0fa4bdcb",
+    "files": [
+      {
+        "file": "gamedata/configs/ui/charger_viewer.xml",
+        "sha256": "4d524d67447c31942d068f1a84a4f05ff779e09090d4f990d4e00ed4418a27e9"
+      },
+      {
+        "file": "gamedata/configs/ui/charger_viewer_16.xml",
+        "sha256": "c15269a6428dbad925595cf16fd4a3f1ce823d89b9fb5aaca5a19aa0c7fabd40"
+      },
+      {
+        "file": "gamedata/configs/ui/charger_viewer_21.xml",
+        "sha256": "18a37be110512104243643ab2a3f4f0400434854cf78e9e38c57036d8a68ace8"
+      },
+      {
+        "file": "gamedata/configs/ui/container_viewer.xml",
+        "sha256": "28a6757574eec0ec20b303408d81b7da021074e91a9f2d623036d9598841d58b"
+      }
+    ]
+  },
+  "after": {
+    "operation": "verify",
+    "patch_sha256": "e11a69b77bef2d8595f343cfee18914ed203475185e87c49f8db7aef0fa4bdcb",
+    "files": [
+      {
+        "file": "gamedata/configs/ui/charger_viewer.xml",
+        "sha256": "9fe22975980c3bb1f0f8a2caeb7ecbceef74d580719d175a1912ca54089e68cd"
+      },
+      {
+        "file": "gamedata/configs/ui/charger_viewer_16.xml",
+        "sha256": "85d2a684463942fa141061d5cee9900c6214cd60a65056ff9377e3401a23b61a"
+      },
+      {
+        "file": "gamedata/configs/ui/charger_viewer_21.xml",
+        "sha256": "06ce139fbea59976e85a9a5e86b44e4c62c14777c8aa18ce8afbf1be4a32cc47"
+      },
+      {
+        "file": "gamedata/configs/ui/container_viewer.xml",
+        "sha256": "00617c704f6d9666b432fa11ddce2f266946a8cbb60840816dd62ee648f74821"
+      }
+    ]
+  },
+  "report": "RUNTIME_TEST_90_SCRIPT_GRID_CHARGER_ACTUAL_PARTIAL.json"
+}

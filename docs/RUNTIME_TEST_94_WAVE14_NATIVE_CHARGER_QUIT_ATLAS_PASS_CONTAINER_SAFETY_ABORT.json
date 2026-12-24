@@ -1,0 +1,160 @@
+{
+  "result": "ACTUAL_WAVE14_CHARGER_FOUR_PHYSICAL_TRANSFERS_FOCUSED_QUIT_AND_ORIGINAL_ATLAS_PASS_CONTAINER_SAFETY_ABORT",
+  "run": {
+    "tag": "grid04",
+    "bin": "bin_ixray_wave14",
+    "pid": 12472,
+    "command": "-fsltx fsgame_grid_grid04.ltx -silent_error_mode -start server(op22_grid_grid04_seed/single/alife/load) client(localhost)",
+    "reason": "probe_inconclusive",
+    "elapsed_seconds": 62.8,
+    "exit_code": 0,
+    "log": "D:\\2. Games\\2. InstalledGames\\\u041e\u041f-2.2. dev\\_appdata_ixray_grid_grid04\\logs\\ixray-2026.12.23-21.12.20-paleluna.log",
+    "proof": "D:\\2. Games\\2. InstalledGames\\\u041e\u041f-2.2. dev\\_appdata_ixray_grid_grid04\\op22_script_grid_grid04.probe",
+    "engine_sha": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "game_sha": "5E774E941AB49687635189AA1C530EE571E90BF5D0E410C70CB8929D03590C25"
+  },
+  "proof": [
+    "SEED_POSTQUEST_CONFIRMED actual zvez/first_run/global_dialogs flags and absent story91 read-only",
+    "NATIVE_OPTION_PAUSE_OFF actual op22_params.ltx; isolated config only",
+    "INTRO_NORMAL_READY actual flag=true tutorial=false HUD=true four_stable_ticks=true",
+    "HEALED_NATIVE_SEED_RESTORED actual_actor_health=0.40375691652298 no_health_setter",
+    "SPAWN_DISPOSABLE_IDS charger=2470 battery=2471 fuel=2472 container=2473 seed_health=0.40375691652298 no_positive_art_spawned",
+    "DISPOSABLE_ACTUAL_READY charger_mass=2 container_mass=4 passive_nonpositive_samples=true",
+    "NATIVE_INVENTORY_KEY_OPEN current_bound_dik=12",
+    "ACTUAL_NATIVE_INVENTORY_RECEIVER tagged actual top from bound kINVENTORY; no CoP-only getter",
+    "NATIVE_USE_EVENT id=2470 section=portable_charger event=72 real_actor_callback_expected",
+    "ACTUAL_VIEWER_CONSTRUCTED kind=charger",
+    "ACTUAL_VIEWER_TOP kind=charger",
+    "CAPTURE_REQUEST phase=CHARGER_BEFORE epoch=1798049587 frame=209 tag=grid04",
+    "NATIVE_CLICK point=415.000,398.000 rect=386.000,378.000,444.000,418.000",
+    "NATIVE_CLICK point=415.000,398.000 rect=386.000,378.000,444.000,418.000",
+    "NATIVE_DOUBLE_CLICK exact_cell=akkumulytor id=2471 elapsed_ms=105",
+    "CHARGER_NATIVE_BATTERY_INSERT_PASS old actual ID gone, section-only cell, binder state/mass",
+    "CAPTURE_REQUEST phase=CHARGER_INSERTED epoch=1798049589 frame=305 tag=grid04",
+    "NATIVE_CLICK point=431.000,312.000 rect=402.000,292.000,460.000,332.000",
+    "NATIVE_CLICK point=431.000,312.000 rect=402.000,292.000,460.000,332.000",
+    "NATIVE_DOUBLE_CLICK exact_cell=akkumulytor id=synthetic_section elapsed_ms=98",
+    "CHARGER_NATIVE_BATTERY_EJECT_PASS new actual ID=2810 exact condition/mass",
+    "NATIVE_CLICK point=536.500,398.000 rect=522.000,378.000,551.000,418.000",
+    "NATIVE_CLICK point=536.500,398.000 rect=522.000,378.000,551.000,418.000",
+    "NATIVE_DOUBLE_CLICK exact_cell=art_acumm id=2472 elapsed_ms=100",
+    "CHARGER_NATIVE_FUEL_INSERT_PASS actual grid position/binder/mass",
+    "NATIVE_CLICK point=575.000,294.500 rect=558.000,272.000,592.000,317.000",
+    "NATIVE_CLICK point=575.000,294.500 rect=558.000,272.000,592.000,317.000",
+    "NATIVE_DOUBLE_CLICK exact_cell=art_acumm id=synthetic_section elapsed_ms=100",
+    "CHARGER_NATIVE_FUEL_EJECT_PASS new actual ID=2595 exact condition/mass",
+    "CAPTURE_REQUEST phase=CHARGER_EJECTED epoch=1798049595 frame=600 tag=grid04",
+    "NATIVE_QUIT_FOCUS kind=charger frame=652 distinct_frame_wait=180",
+    "NATIVE_QUIT_CALLBACK kind=charger side=entry top=op22_script_grid_grid04_charger,shown=true,enabled=true,holder=true viewer=op22_script_grid_grid04_charger,shown=true,enabled=true,holder=true prior=op22_grid_inv_grid04,shown=true,enabled=true,holder=true",
+    "NATIVE_QUIT_CALLBACK kind=charger side=exit top=op22_grid_inv_grid04,shown=true,enabled=true,holder=true viewer=op22_script_grid_grid04_charger,shown=false,enabled=false,holder=false prior=op22_grid_inv_grid04,shown=true,enabled=true,holder=true",
+    "NATIVE_CLICK point=511.000,530.000 rect=454.000,514.000,568.000,546.000",
+    "NATIVE_QUIT_AFTER kind=charger top=op22_grid_inv_grid04,shown=true,enabled=true,holder=true viewer=op22_script_grid_grid04_charger,shown=false,enabled=false,holder=false prior=op22_grid_inv_grid04,shown=true,enabled=true,holder=true",
+    "CHARGER_NATIVE_CLOSE_PASS actual prior inventory top",
+    "INCONCLUSIVE SCRIPT_GRID_PROBE [string \"op22_script_grid_probe\"]:216: actual actor insufficient health; refuse positive disposable sample"
+  ],
+  "immutable_ix_seed_sha256": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "immutable_ix_seed_copy_sha256": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "immutable_original_seed_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "seed_proof": {
+    "proof_path": "C:\\2. Git\\op-2.2_ix-ray\\.local\\agent-staging\\actor-events\\wave14-heal15\\checkpoint_proof.json",
+    "proof_sha256": "a8250de2676c42843e0efffcc83f3597b24720cdcf0ee902edbd647c6c7b5f8e",
+    "report93_sha256": "d11421a8386264033838afced507ff8e03570353692e774297460ea96df294df",
+    "raw_actor_health": 0.39644449949264526,
+    "actor_owned": {
+      "1": "device_torch",
+      "2": "device_pda",
+      "39450": "wpn_pm"
+    },
+    "raw_medkit_id_absent": 39451,
+    "original_source_sha": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0"
+  },
+  "native_condition_active": "actual legacy HUD independent condition-disable1->0 god0",
+  "health_safety": {
+    "raw_healed_seed_hp": 0.39644449949264526,
+    "actual_loaded_actor_hp": 0.40375691652298,
+    "last_health_gate": "actor alive at actor_inner entry; guard required HP>.25 and failed. Exact HP at guard not logged. No positive artifact created, no direct health setter, no new save.",
+    "visual_hazard": "CHARGER_BEFORE actual screenshot shows whole-scene red hit-like vignette; later captures clear. Native log does not identify source. Actor passive nonpositive disposable sample check passed. Cause of health loss not proven, do not claim radiation/health parity."
+  },
+  "atlas_candidate": {
+    "manifest_sha256": "01c0db003342443e0a4c752b00c6328396f618709877a339149f5cc412c44a27",
+    "file": "gamedata/configs/ui/textures_descr/op22_charger_atlas.xml",
+    "after_sha256": "893b80377c05d2da1edf317d9b5c5316d30f218910bc81f32becaad91158e0e2",
+    "dds_sha256": "c624d7d724359cfd78839ce08161f6ae355538b5216568091906d61604fa7fab"
+  },
+  "background_candidate": {
+    "manifest_sha256": "dbe014fa7de829a52b4865267911527d1eeb03ef6ca342067d24fe33c619051c",
+    "file": "gamedata/configs/ui/textures_descr/op22_charger_background.xml",
+    "after_sha256": "535a3de6ef76aa2bd22bf32a7678a598dcba33eaa886449ab5ee567c04916c11",
+    "dds_sha256": "c624d7d724359cfd78839ce08161f6ae355538b5216568091906d61604fa7fab"
+  },
+  "config_clone_tree_sha": "51ebfd250c1806bda847bbcaf7be467ea4ace4e997f19731ce41978e99457901",
+  "config_live_tree_sha_verified_preimages": "b546c0a334f1c5e5cbd01f492506b8b791121280cb9d2bfe7408c3ea69d5e63a",
+  "script_clone_tree_sha": "d86c81e08120d8aa6590554e1167cb55626165385f41f46d0f1e60798af16a62",
+  "script_live_tree_sha_verified": "e05a1815b5ee5359c9eeab5e8c37e737cbe82bd2454cc35ab695d916628fc196",
+  "screenshots": [
+    {
+      "phase": "CHARGER_BEFORE",
+      "file": "ss_paleluna_12-23-26_21-13-07_(\u041a\u043e\u0440\u0434\u043e\u043d)_1.png",
+      "sha256": "447509dd3600d380fcb285ae68eaabc9105af6997febad7c793cfda2512599b6",
+      "bytes": 3415024,
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "request_epoch": 1798049587,
+      "frame": 209,
+      "mtime_ns": 1798049590000000000
+    },
+    {
+      "phase": "CHARGER_INSERTED",
+      "file": "ss_paleluna_12-23-26_21-13-09_(\u041a\u043e\u0440\u0434\u043e\u043d)_2.png",
+      "sha256": "4250e841c021473c41bb2def6a318f63a7228dacaed832bd654a997b09de84d9",
+      "bytes": 3460530,
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "request_epoch": 1798049589,
+      "frame": 305,
+      "mtime_ns": 1798049592000000000
+    },
+    {
+      "phase": "CHARGER_EJECTED",
+      "file": "ss_paleluna_12-23-26_21-13-15_(\u041a\u043e\u0440\u0434\u043e\u043d)_3.png",
+      "sha256": "2198e03340da3d57457ff2f0c9552eb9bf297e95d9c3ef73ff43eaafbbda0d42",
+      "bytes": 3547819,
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "request_epoch": 1798049595,
+      "frame": 600,
+      "mtime_ns": 1798049596000000000
+    }
+  ],
+  "visual_review": "All three actual native screenshots inspected in contact sheet: full original metal enclosure/background/slot frame visible; correct white timer and Cyrillic caption/Quit; actual inserted battery with green .61 fill and numbered charge scale; before/after inventory and native UI correctly render. No corresponding missing texture warning for any four original IDs. Initial red world vignette unrelated to texture art; exact source unknown.",
+  "texture_warnings": [],
+  "scope": "Actual charger four native mouse transfers PASS, battery/fuel ejection preserve exact conditions/mass and recreate actual IDs; focused physical Quit original callback entry/exit restored actual prior inventory shown/enabled/holder, child hidden disabled detached and binder UI nil. Previous Grid03 real Quit fatal no longer occurs after native callback-lifetime patch. Original four atlas IDs resolved actual visual. Container branch safety guard refused positive artifact spawn; no container functionality/pass claimed. No new save; live source/config and original seed unchanged during isolated runtime.",
+  "artifacts": {
+    "_appdata_ixray_grid_grid04/op22_script_grid_grid04.probe": {
+      "sha256": "2d9e50146be8c900b4bd98a05872e324380a9c0ddf82d339bc749e24f51bcf35",
+      "bytes": 3333
+    },
+    "_appdata_ixray_grid_grid04/logs/ixray-2026.12.23-21.12.20-paleluna.log": {
+      "sha256": "7922eb0d3179ef4230907cc451ccb0adc49622afa4438d704414ef8f2fcaa72b",
+      "bytes": 37860
+    },
+    "_appdata_ixray_grid_grid04/op22_grid_run.json": {
+      "sha256": "45b4b0ca9d6da96b660b6633efc98204191462ff1a1bb3f8289cd2504924b7bd",
+      "bytes": 716
+    },
+    "_appdata_ixray_grid_grid04/op22_grid_manifest.json": {
+      "sha256": "85a9100d7cffb2baa2e36ee1a8eac2666197b56251916c19f67ac0f47579ead1",
+      "bytes": 3809
+    },
+    "_appdata_ixray_grid_grid04/savedgames/op22_grid_grid04_seed.scop": {
+      "sha256": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+      "bytes": 2150016
+    }
+  }
+}

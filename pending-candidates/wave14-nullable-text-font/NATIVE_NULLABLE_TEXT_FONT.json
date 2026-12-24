@@ -1,0 +1,14 @@
+{
+  "patch_sha256": "2e1e3a03329cfd9192ea3c84889fb65db7e7e984ab1b46645c51ff2eb682d098",
+  "files": [
+    {
+      "file": "src/xrUI/UIXmlInit.cpp",
+      "before_sha256": "7c31189d8510ce27e8dd0e9d0cb0719af8e7e0832326b9e2d06cf32c54ebd360",
+      "after_sha256": "a11d716c1afb772e0c501ad3dc42305e1b13166471a42754d6e902db5a11d17e"
+    }
+  ],
+  "scope": "Optional future Wave14 only. Restore original nullable CUIXmlInit::InitText(CUILines*) font semantics: retain existing font if nil, allow existing CUILines::SetText lazy letterica16 as needed. Explicit valid font still assigned. Existing color/alignment/text/gradient/shadow/XML handling unchanged; no sibling font lookup, no generic substitution. Current Wave13 proven narrow charger XML remains.",
+  "status": "REVIEW_ONLY_NOT_RUNTIME_VERIFIED",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "original_evidence": "compatibility-audit/CHARGER_ORIGINAL_FONT_REGISTRY_EVIDENCE.md"
+}

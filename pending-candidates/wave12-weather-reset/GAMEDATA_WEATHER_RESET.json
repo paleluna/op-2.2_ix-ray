@@ -1,0 +1,19 @@
+{
+  "status": "REVIEW_ONLY_NOT_RUNTIME_VERIFIED",
+  "patch_sha256": "472323ad8d462df780414d9d8fcf46ec8ce285ca610a9d23ec325a77e9df0656",
+  "files": [
+    {
+      "file": "gamedata/scripts/level_weathers.script",
+      "before_sha256": "27c0c0496090615e1a9028a94106d7f739c29f1a257fd51b92707f7daef07f44",
+      "after_sha256": "c71a501f8cb343b2c36f4f7b4fc2b00dde72b1998d64a5ce752f3dd8f481455e"
+    }
+  ],
+  "source_archive": {
+    "name": "gamedata.db_bdata_0",
+    "offset": 55984105,
+    "bytes": 16281,
+    "crc32": "2ebc3056",
+    "sha256": "27c0c0496090615e1a9028a94106d7f739c29f1a257fd51b92707f7daef07f44"
+  },
+  "scope": "Only WeatherManager:reset (game begin/load/level transition) explicitly initializes actual authored native cycle, if original blowout/HT guard permits and no active native WFX. Preserve all timed dynamic transition selection/probability/state/save/load, active effect using existing nonforced underlying cycle selection, and idol default true behavior. No weather/time/color/settings/gamma alteration or native build."
+}

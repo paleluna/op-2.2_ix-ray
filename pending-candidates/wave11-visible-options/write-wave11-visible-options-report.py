@@ -1,0 +1,24 @@
+from pathlib import Path
+import sys,json,re,hashlib
+r,dev,p=map(Path,sys.argv[1:4]);app=dev/'_appdata_ixray_options_wave11opt01';out=r/'pending-candidates/wave11-visible-options';sha=lambda b:hashlib.sha256(b).hexdigest()
+raw=(p/'wave11opt01-external-check.txt').read_text(encoding='utf-8-sig');check=json.loads(raw[raw.index('\n{')+1:]);run=json.loads((app/'op22_options_run.json').read_text(encoding='utf-8-sig'));proof=(app/'op22_visible_options_wave11opt01.probe').read_text(encoding='ascii');logpath=Path(check['log']);log=logpath.read_bytes().decode('cp1251',errors='replace')
+assert run['reason']=='probe_pass_request' and run['exit_code']==0 and 'NATIVE_UNSUPPORTED_ACTIONS 17 original -> 11 retained N/A' in raw and 'DISABLED_DEFAULT_NATIVE_BINDINGS_UNCHANGED 153 actions' in raw
+assert all(x not in log for x in ('FATAL ERROR','[LUA] Error:','!!!DLTX ERROR','Creating new game'))
+visual={
+ 'VIDEO':'Actual Basic Video: real FPS integer slider 0/unlimited; native Russian language token; real dropdown arrow glyph; absent old fullscreen/font visible N/A.',
+ 'ADVANCED':'Real advanced geometry/visibility controls; unsupported supersample visible N/A; native checkbox atlas glyph at natural size, no stretched bars.',
+ 'SOUND':'Actual volume/EAX controls, original readable Cyrillic embedded labels; missing menu-volume and absent native sound controls marked N/A in separate status column, no overlap or mojibake; native EAX checkbox natural size.',
+ 'GAMEPLAY':'Actual 46-node creator, 28 disabled; checkbox glyph natural size (no stretched bars); original labels visible.',
+ 'CONTROLS':'Actual native binding list, mouse sensitivity and normal checkbox; explicitly disabled Default: N/A visible. No rebinding performed; exact 11 unavailable rows proven in native log, only first visible list rows screenshot.',
+ 'RETURN_VIDEO':'Actual basic Video restored with FPS, resolution, language and combo arrow.',
+ 'MAIN_RETURN':'Actual native main menu restored after real Cancel.'}
+for row in check['captures']:
+ f=Path(row['file']);assert sha(f.read_bytes())==row['sha256'] and row['dimensions']==[1920,1200]
+ row['file']=f.relative_to(dev).as_posix();row['visual_check']=visual[row['phase']]
+unknown=sorted(set(re.findall(r'OP22 legacy key binding unavailable: \[([^\]]+)\]',log)));assert len(unknown)==11
+lists=re.findall(r'--- Bind list start ---\s*\r?\n(.*?)--- Bind list end\s+---',log,re.S)
+rows=[re.findall(r'\[([^\]]+)\] primary is\[([^\]]*)\] secondary is\[([^\]]*)\] gamepad primary is \[([^\]]*)\] gamepad secondary is \[([^\]]*)\]',x) for x in lists[-3:]]
+assert len(rows)==3 and len(rows[0])==153 and rows[0]==rows[1]==rows[2]
+assert not any((app/'savedgames').glob('*'))
+obj={'result':'PASS actual native Wave11 combined Options and safe disabled Default. All seven actual renderer PNGs visually inspected.','tag':'wave11opt01','combined_candidate_sha256':'2939eb73728f2208fa5093943339b103a8f314f287a190fa9ed873c0c513f3ac','verified_deploy_components':['1bbe181a6a712e1cba1ed381336d9a17f7c5188b3bad99cbe37cf567995344f6','f0a9764c377438a1983420f6a62cf7edd81fe59feea89af8e35d67f7f9e45fe7'],'engine_bin':run['bin'],'engine_sha256':run['engine_sha'],'elapsed_seconds':run['elapsed_seconds'],'native_exit_code':run['exit_code'],'native_log':logpath.name,'native_log_sha256':check['log_sha256'],'proof_sha256':check['evidence_sha256'],'external_checker_sha256':sha((p/'wave11opt01-external-check.txt').read_bytes()),'actual_console_missing':sorted(set(re.findall(r'CONSOLE key=(\S+) value="nil"',proof))),'native_unavailable_action_names':unknown,'legacy_unknown_actions_before':17,'legacy_unknown_actions_after':11,'native_custom_aliases':re.findall(r'CUSTOM_ACTION_READBACK index=(\d+) name=(custom\d+) handler=(true)',proof),'native_bind_list_three_exact_rows':{'actions':153,'slots_per_action':4,'rows_sha256':sha(json.dumps(rows[0],ensure_ascii=True,separators=(',',':')).encode()),'equal':True,'meaning':'Printed actual native keyboard primary/secondary and gamepad primary/secondary values identical before/after disabled Default and after Cancel.'},'texture_warnings':sorted(set(re.findall(r"Can't find texture '([^']+)'",log))),'script_events':proof.splitlines(),'captures':check['captures'],'contact_sha256':sha((p/'wave11opt01-contact.png').read_bytes()),'save_count':0,'limitations':['Explicit unsupported options/actions remain N/A, not claimed restored. Native six custom ID and Lua handler identities validated, not action execution.','Real Apply/rebind/default transaction remains separate actual test; no Accept in this proof.','No live gamedata changes: fixture was isolated cloned scripts/configs/profile, exact process closed.']}
+q=out/'RUNTIME_VISIBLE_OPTIONS_WAVE11_SAFE.json';q.write_text(json.dumps(obj,indent=2,ensure_ascii=True),encoding='ascii');print('WAVE11 actual runtime report SHA256',sha(q.read_bytes()))

@@ -1,0 +1,250 @@
+--- a/src/xrUI/Widgets/UIDialogWnd.h
++++ b/src/xrUI/Widgets/UIDialogWnd.h
+@@ -39,4 +39,7 @@
+ 	virtual bool IR_process						();
+ 
+ 	virtual CUIWindow* ui_cast_window() { return this; }
++	// Only after StartMenu has installed the actual input receiver and indicator state.
++	virtual void OnMenuStarted() {}
++	virtual void BeforeMenuStopped() {}
+ };
+--- a/src/xrUI/Widgets/UIDialogHolder.cpp
++++ b/src/xrUI/Widgets/UIDialogHolder.cpp
+@@ -88,6 +88,11 @@
+ 		GActorInterface->IR_OnKeyboardRelease(get_action_dik(kWPN_ZOOM));
+ 		GActorInterface->IR_OnKeyboardRelease(get_action_dik(kWPN_FIRE));
+ 	}
++
++	// Call last: a legacy PDA callback can open another dialog or close itself.
++	// The existing early Show and talk-dialog short-close handling stay unchanged.
++	if (pDialog->IsShown() && pDialog->GetHolder() == this && TopInputReceiver() == pDialog)
++		pDialog->OnMenuStarted();
+ }
+ 
+ void CDialogHolder::StartStopMenu(CUIDialogWnd* pDialog, bool bDoHideIndicators)
+@@ -110,6 +115,9 @@
+ {
+ 	xrCriticalSectionGuard Guard(DialogsLock);
+ 	R_ASSERT( pDialog->IsShown() );
++	// Exact owner may close its covering child first; preserves the existing
++	// indicator stack and leaves unrelated dialogs untouched.
++	pDialog->BeforeMenuStopped();
+ 
+ 	if( TopInputReceiver()==pDialog )
+ 	{
+--- a/src/xrGame/ui/UIPdaWnd.h
++++ b/src/xrGame/ui/UIPdaWnd.h
+@@ -77,6 +77,8 @@
+ 	CUIWindow*				ResolveNativeSubdialog			(const shared_str& resolvedSection);
+ 	void					ApplyActiveSubdialog			(const shared_str& tabButtonSection, const shared_str& resolvedSection);
+ private:
++	bool m_op22_close_requested = false;
++	CUIDialogWnd* m_op22_cover = nullptr; // non-owning, compare only to actual top receiver
+ 	bool m_isSetActiveSubdialog = false;
+ 	const char* m_onSetActiveSubdialog = {};
+ 
+@@ -112,6 +114,10 @@
+ 	virtual void 			Draw				();
+ 	virtual void 			Update				();
+ 	virtual void 			Show				(bool status);
++	void OnMenuStarted() override;
++	void BeforeMenuStopped() override;
++	bool RequestLegacyClose();
++	bool CoverLegacyOverlay(CUIDialogWnd* overlay);
+ 	virtual bool			OnMouseAction		(float x, float y, EUIMessages mouse_action) override;
+ 	virtual bool			OnKeyboardAction	(int dik, EUIMessages keyboard_action);
+ 	virtual bool			OnGamepadKeyAction	(int key, EUIMessages gamepad_action);
+--- a/src/xrGame/ui/UIPdaWnd.cpp
++++ b/src/xrGame/ui/UIPdaWnd.cpp
+@@ -468,34 +468,11 @@
+ void CUIPdaWnd::Show(bool status)
+ {
+ 	inherited::Show						(status);
++	m_op22_close_requested = false;
++	m_op22_cover = nullptr;
+ 	if(status)
+ 	{
+ 		UI().GetUICursor().m_static->SetWidth(UI().GetUICursor().m_width_initial * CHudPdaAnimator::GetPDAScreen_kx());
+-		InventoryUtilities::SendInfoToActor	(PdaActorInfo::Show);
+-		UpdateLocationName();
+-		UpdateDateTime(true);
+-
+-		m_uiSounds.Play(EPdaUiSound::Open);
+-		m_uiSounds.SetSuppressTabSound(true);
+-		if (m_sActiveSection == nullptr || strcmp(m_sActiveSection.c_str(), "") == 0)
+-		{
+-			const char* defaultSection = PdaSectionId::Quests;
+-			if (UITabControl->GetButtonById(ResolveTabId(PdaSectionId::Tasks)))
+-			{
+-				defaultSection = PdaSectionId::Tasks;
+-			}
+-			else if (UITabControl->GetButtonById(ResolveTabId(PdaSectionId::TaskList)))
+-			{
+-				defaultSection = PdaSectionId::TaskList;
+-			}
+-			SetActiveSubdialog(ResolveTabId(defaultSection));
+-			UITabControl->SetActiveTab(ResolveTabId(defaultSection));
+-		}
+-		else
+-		{
+-			SetActiveSubdialog(m_sActiveSection);
+-		}
+-		m_uiSounds.SetSuppressTabSound(false);
+ 	}
+ 	else
+ 	{
+@@ -520,6 +497,65 @@
+ 	}
+ }
+ 
++void CUIPdaWnd::OnMenuStarted()
++{
++	if (!IsShown() || !GetHolder() || GetHolder()->TopInputReceiver() != this) return;
++	InventoryUtilities::SendInfoToActor	(PdaActorInfo::Show);
++	if (!IsShown() || !GetHolder()) return;
++	UpdateLocationName();
++	UpdateDateTime(true);
++
++	m_uiSounds.Play(EPdaUiSound::Open);
++	m_uiSounds.SetSuppressTabSound(true);
++	if (m_sActiveSection == nullptr || strcmp(m_sActiveSection.c_str(), "") == 0)
++	{
++		const char* defaultSection = PdaSectionId::Quests;
++		if (UITabControl->GetButtonById(ResolveTabId(PdaSectionId::Tasks)))
++		{
++			defaultSection = PdaSectionId::Tasks;
++		}
++		else if (UITabControl->GetButtonById(ResolveTabId(PdaSectionId::TaskList)))
++		{
++			defaultSection = PdaSectionId::TaskList;
++		}
++		SetActiveSubdialog(ResolveTabId(defaultSection));
++		UITabControl->SetActiveTab(ResolveTabId(defaultSection));
++	}
++	else
++	{
++		SetActiveSubdialog(m_sActiveSection);
++	}
++	m_uiSounds.SetSuppressTabSound(false);
++}
++
++void CUIPdaWnd::BeforeMenuStopped()
++{
++	// Close exactly our covering overlay first, if it is current top. This
++	// restores the saved PDA indicator state before the PDA restores gameplay.
++	auto* holder = GetHolder();
++	CUIDialogWnd* cover = m_op22_cover;
++	m_op22_cover = nullptr;
++	if (holder && cover && holder->TopInputReceiver() == cover)
++		holder->StopDialog(cover);
++}
++
++bool CUIPdaWnd::RequestLegacyClose()
++{
++	if (!IsShown() || !GetHolder() || GetHolder()->TopInputReceiver() != this)
++		return false;
++	m_op22_close_requested = true;
++	return true;
++}
++
++bool CUIPdaWnd::CoverLegacyOverlay(CUIDialogWnd* overlay)
++{
++	if (!overlay || overlay == this || !IsShown() || !GetHolder() ||
++		GetHolder()->TopInputReceiver() != overlay || overlay->GetHolder() != GetHolder() || !overlay->IsShown())
++		return false;
++	m_op22_cover = overlay;
++	return true;
++}
++
+ void CUIPdaWnd::UpdateDateTime(bool force)
+ {
+ 	const bool hasTimerTarget = UITimerBackground != nullptr;
+@@ -584,6 +620,25 @@
+ 
+ void CUIPdaWnd::Update()
+ {
++	// The request comes from the child button. Never destroy that child while
++	// its mouse callback is still executing.
++	if (m_op22_cover && GetHolder() && GetHolder()->TopInputReceiver() == this)
++	{
++		// An external generic close dismissed the broken overlay, so close
++		// its actual owner instead of revealing a broken PDA as normal.
++		m_op22_cover = nullptr;
++		HideDialog();
++		return;
++	}
++	if (m_op22_close_requested)
++	{
++		m_op22_close_requested = false;
++		if (IsShown() && GetHolder() && GetHolder()->TopInputReceiver() == this)
++		{
++			HideDialog();
++			return;
++		}
++	}
+ 	inherited::Update();
+ 	if (m_pActiveDialog)
+ 		m_pActiveDialog->Update();
+@@ -859,6 +914,10 @@
+ 
+ void CUIPdaWnd::Draw()
+ {
++	// Broken PDA overlay covers the underlying native window, but it remains
++	// shown and in its holder. Do not send a spurious hide/info event.
++	if (m_op22_cover && GetHolder() && GetHolder()->TopInputReceiver() == m_op22_cover)
++		return;
+ 	if (g_pdaRenderFrame == Device.dwFrame)
+ 	{
+ 		return;
+--- a/src/xrGame/ui/UIGameCustom.h
++++ b/src/xrGame/ui/UIGameCustom.h
+@@ -183,6 +183,8 @@
+ 			CScriptGameObject* CurrentItemAtCell(); //Alundaio
+ 			bool		ShowPdaMenu				();
+ 			void		HidePdaMenu				();
++			bool RequestOp22PdaClose();
++			bool CoverOp22PdaOverlay(CUIDialogWnd* overlay);
+ 			void		ShowMessagesWindow		();
+ 			void		HideMessagesWindow		();
+ 			bool		ShowRadialMenuWeapon	();
+--- a/src/xrGame/ui/UIGameCustom.cpp
++++ b/src/xrGame/ui/UIGameCustom.cpp
+@@ -425,6 +425,16 @@
+ 	}
+ }
+ 
++bool CUIGameCustom::RequestOp22PdaClose()
++{
++	return m_PdaMenu && m_PdaMenu->RequestLegacyClose();
++}
++
++bool CUIGameCustom::CoverOp22PdaOverlay(CUIDialogWnd* overlay)
++{
++	return m_PdaMenu && m_PdaMenu->CoverLegacyOverlay(overlay);
++}
++
+ bool CUIGameCustom::ShowRadialMenuWeapon()
+ {
+ 	if (!m_RadialMenuWeapon->isInitialized)
+--- a/src/xrGame/ui/UIGameCustom_script.cpp
++++ b/src/xrGame/ui/UIGameCustom_script.cpp
+@@ -174,6 +174,8 @@
+ 			.def("CurrentItemAtCell",		&CUIGameCustom::CurrentItemAtCell)
+ 			//-Alundaio
+ 			.def("HidePdaMenu",				&CUIGameCustom::HidePdaMenu)
++			.def("RequestOp22PdaClose", &CUIGameCustom::RequestOp22PdaClose)
++			.def("CoverOp22PdaOverlay", &CUIGameCustom::CoverOp22PdaOverlay)
+ 			.def("show_messages",			&CUIGameCustom::ShowMessagesWindow)
+ 			.def("hide_messages",			&CUIGameCustom::HideMessagesWindow)
+ 			.def("GetCustomStatic",			&CUIGameCustom::GetCustomStatic)
+--- a/src/xrGame/key_binding_registrator_script.cpp
++++ b/src/xrGame/key_binding_registrator_script.cpp
+@@ -175,6 +175,8 @@
+ 				value("kSKIN",						int(kSKIN)),
+ 				value("kTEAM",						int(kTEAM)),
+ 				value("kACTIVE_JOBS",				int(kACTIVE_JOBS)),
++				value("kMAP", int(kMAP)),
++				value("kCONTACTS", int(kCONTACTS)),
+ 				value("kQUICK_SAVE",				int(kQUICK_SAVE)),
+ 				value("kQUICK_LOAD",				int(kQUICK_LOAD)),
+ 				value("kPAUSE",				        int(kPAUSE)),

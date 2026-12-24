@@ -1,0 +1,205 @@
+{
+  "status": "PARTIAL visual A/B causal comparison failed only camera direction. Both actual native wrong underground keyframe ownership reproduced; no new native crash.",
+  "save_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "target_game_seconds": 27600,
+  "cells": {
+    "r2ab01-a": {
+      "probe": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab01-a/probe.txt",
+        "sha256": "de77681127bc18c4bd58b416cdef5b1ab0b010e98bef0a5422fb774b502e7dfe",
+        "bytes": 226
+      },
+      "runner": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab01-a/runner.json",
+        "sha256": "9428d23934074a28456536a8990f52349d487d7455903cd1e51b32f63254aa5e",
+        "bytes": 723
+      },
+      "log": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab01-a/engine.log",
+        "sha256": "3441e7573965a4332945da5d329a8dbe98a64b7439b723eb2765ab4825ec308f",
+        "bytes": 32470
+      },
+      "manifest": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab01-a/manifest.json",
+        "sha256": "16710678b41c3dd67775f52202b468f79acfdc22d4268d3d58561ff7530adf11",
+        "bytes": 5598
+      },
+      "sync_gate": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab01-a/sync_gate.json",
+        "sha256": "a2b62b59c0d40c7131d690d628590e99511a7fcc8e0bc3cb25fcde1b5e142948",
+        "bytes": 254
+      },
+      "actual_probe_lines": [
+        "OP22_R2_VISUAL_AB=d85c071ab9ceb0c7794e1173:a",
+        "WAIT_ACTUAL_SECOND_SYNC_GATE target=27600",
+        "SYNC_GATE_ACCEPTED matching_session_token",
+        "PAUSE_OPTION actual=off exact_config_alias=true",
+        "PARTIAL VISUAL_AB different_natural_weather"
+      ],
+      "natural_exit": true,
+      "exit_code": 0
+    },
+    "r2ab02-a": {
+      "probe": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab02-a/probe.txt",
+        "sha256": "a7e4f18813104bd3a48ba4db256f700e58325814dba21847b1318dad5d096eba",
+        "bytes": 1532
+      },
+      "runner": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab02-a/runner.json",
+        "sha256": "6b25441650d1e3ca816492448ec30c82c0214ea868d6522f7f750c004964fb75",
+        "bytes": 723
+      },
+      "log": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab02-a/engine.log",
+        "sha256": "5a766a96a332e9875a624db0de2068d17a1160490631d42736dbee57d52c4488",
+        "bytes": 32470
+      },
+      "manifest": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab02-a/manifest.json",
+        "sha256": "7af9708e8063b5fb9c820b61229879d97afab41734b3244879d5befbf9caf775",
+        "bytes": 5652
+      },
+      "sync_gate": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab02-a/sync_gate.json",
+        "sha256": "afe7dd2ee794eba91e7c305d9abaa5f078ca8ed55d7bb8028cd79a72b6c4bf1a",
+        "bytes": 255
+      },
+      "actual_probe_lines": [
+        "OP22_R2_VISUAL_AB=14e448725835170245bfe96b:a",
+        "WAIT_ACTUAL_SECOND_SYNC_GATE target=27600",
+        "SYNC_GATE_ACCEPTED matching_session_token",
+        "PAUSE_OPTION actual=off exact_config_alias=true",
+        "SETTINGS renderer=renderer_r2|vid_mode=1920x1200|rs_fullscreen=nil|rs_v_sync=off|rs_c_brightness=1.|rs_c_contrast=1.|rs_c_gamma=1.|r2_sun=on|r2_sun_lumscale=1.1|r2_sun_lumscale_amb=0.6|r2_sun_lumscale_hemi=0.95|r2_sun_lumscale_sky=1.2|r2_tonemap=on|r2_tonemap_adaptation=3.|r2_tonemap_amount=0.7|r2_tonemap_lowlum=0.01|r2_tonemap_middlegray=0.8|r2_ssao_mode=ui_mm_ssao|r2_sun_quality=st_opt_medium|r2_new_autoexposure=false|r2_new_bloom_tonemap=false|r2_cloud_shadows=on|r2_use_bump=on|r2_detail_bump=on",
+        "CAPTURE_BEFORE epoch=1798044023 frame=2121 weather_seconds=27600.05664 weather=cloudy_dark_rain past=06:30:00 next=12:00:00 past_cycle=NPP_ugrnd next_cycle=NPP_ugrnd past_sec=23400.00000 next_sec=43200.00000 actor=79.179222,-0.080436,462.555847 camera=79.179222,1.575564,462.555847 direction=0.759246,-0.116358,-0.640317 top=0.088949,0.993207,-0.075016 fov=67.50000 size=1920x1200",
+        "CAPTURE_AFTER epoch=1798044023 frame=2122 weather_seconds=27600.15820 weather=cloudy_dark_rain past=06:30:00 next=12:00:00 past_cycle=NPP_ugrnd next_cycle=NPP_ugrnd past_sec=23400.00000 next_sec=43200.00000 actor=79.179222,-0.080436,462.555847 camera=79.179222,1.575564,462.555847 direction=0.759246,-0.116358,-0.640317 top=0.088949,0.993207,-0.075016 fov=67.50000 size=1920x1200",
+        "PASS VISUAL_AB native_screenshot_requested_next_frame_observed_verify_actual_file"
+      ],
+      "natural_exit": true,
+      "exit_code": 0,
+      "screenshot": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab02-a/native.png",
+        "sha256": "6cdc7575e86a2eee4871446e35eeb71830a89910d9f8155930630aed362971c0",
+        "bytes": 2650155
+      }
+    },
+    "r2ab02-b": {
+      "probe": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab02-b/probe.txt",
+        "sha256": "271617724b9a6792dae23a018d7879eca6bf48c671454539bf511be8b7eff49d",
+        "bytes": 1532
+      },
+      "runner": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab02-b/runner.json",
+        "sha256": "97b92ca98086c64cd2a67dc259c0722358b1bef913bf97a13c25034408cd5f88",
+        "bytes": 723
+      },
+      "log": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab02-b/engine.log",
+        "sha256": "c0dbe6187cbaa02839250197d474f3d1c168301f4f35170a16e169881f6e5e65",
+        "bytes": 32470
+      },
+      "manifest": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab02-b/manifest.json",
+        "sha256": "7af9708e8063b5fb9c820b61229879d97afab41734b3244879d5befbf9caf775",
+        "bytes": 5652
+      },
+      "sync_gate": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab02-b/sync_gate.json",
+        "sha256": "c29417222ae105d96d8891824a9fd20831d3edc9372ab056ca9e265764b10c2e",
+        "bytes": 255
+      },
+      "actual_probe_lines": [
+        "OP22_R2_VISUAL_AB=14e448725835170245bfe96b:b",
+        "WAIT_ACTUAL_SECOND_SYNC_GATE target=27600",
+        "SYNC_GATE_ACCEPTED matching_session_token",
+        "PAUSE_OPTION actual=off exact_config_alias=true",
+        "SETTINGS renderer=renderer_r2|vid_mode=1920x1200|rs_fullscreen=nil|rs_v_sync=off|rs_c_brightness=1.|rs_c_contrast=1.|rs_c_gamma=1.|r2_sun=on|r2_sun_lumscale=1.1|r2_sun_lumscale_amb=0.6|r2_sun_lumscale_hemi=0.95|r2_sun_lumscale_sky=1.2|r2_tonemap=on|r2_tonemap_adaptation=3.|r2_tonemap_amount=0.7|r2_tonemap_lowlum=0.01|r2_tonemap_middlegray=0.8|r2_ssao_mode=ui_mm_ssao|r2_sun_quality=st_opt_medium|r2_new_autoexposure=false|r2_new_bloom_tonemap=false|r2_cloud_shadows=on|r2_use_bump=on|r2_detail_bump=on",
+        "CAPTURE_BEFORE epoch=1798044109 frame=2172 weather_seconds=27600.04102 weather=cloudy_dark_rain past=06:30:00 next=12:00:00 past_cycle=NPP_ugrnd next_cycle=NPP_ugrnd past_sec=23400.00000 next_sec=43200.00000 actor=79.172333,-0.081796,462.590363 camera=79.172333,1.574204,462.590363 direction=-0.047596,-0.110347,0.992753 top=-0.005284,0.993893,0.110220 fov=67.50000 size=1920x1200",
+        "CAPTURE_AFTER epoch=1798044109 frame=2173 weather_seconds=27600.13672 weather=cloudy_dark_rain past=06:30:00 next=12:00:00 past_cycle=NPP_ugrnd next_cycle=NPP_ugrnd past_sec=23400.00000 next_sec=43200.00000 actor=79.172333,-0.081796,462.590393 camera=79.172333,1.574204,462.590393 direction=-0.047596,-0.110347,0.992753 top=-0.005284,0.993893,0.110220 fov=67.50000 size=1920x1200",
+        "PASS VISUAL_AB native_screenshot_requested_next_frame_observed_verify_actual_file"
+      ],
+      "natural_exit": true,
+      "exit_code": 0,
+      "screenshot": {
+        "path": ".local/agent-staging/weather-r2ab02/r2ab02-b/native.png",
+        "sha256": "68404276199edbabdb1e7cbbfe8f9d0aa388489a35a00e99a3462d00b88b396f",
+        "bytes": 3923037
+      }
+    }
+  },
+  "strict_checker": "All preceding exact source/PE/PDB, config/shader trees, actual native settings/PNG/time/weather/readback, clean runner results and position gates passed; then ValueError: camera direction not comparable: direction.",
+  "actual_wrong_weather": "cloudy_dark_rain native selected name; both descriptor pointers owned by actual NPP_ugrnd, 06:30 and 12:00 authored underground frames. GetWeatherKeyframeCycle uses pointer membership, not time/name.",
+  "visual_inspection": "Wave11 actual dark forest barely visible lower ground; Wave12 actual readable road, trees, ground and weapon. Different camera direction; no causal claim or exact parity.",
+  "individual_roi_metrics": {
+    "a": {
+      "sha256": "6cdc7575e86a2eee4871446e35eeb71830a89910d9f8155930630aed362971c0",
+      "roi": {
+        "full": {
+          "mean": 26.94,
+          "median": 9,
+          "p90": 106,
+          "black": 0.00134,
+          "below5": 0.19719
+        },
+        "world_lower_no_hud": {
+          "mean": 6.954,
+          "median": 7,
+          "p90": 10,
+          "black": 0.00161,
+          "below5": 0.32237
+        },
+        "sky_window": {
+          "mean": 74.865,
+          "median": 96,
+          "p90": 129,
+          "black": 0.0,
+          "below5": 7e-05
+        },
+        "mid_world": {
+          "mean": 7.032,
+          "median": 7,
+          "p90": 10,
+          "black": 0.00012,
+          "below5": 0.28002
+        }
+      }
+    },
+    "b": {
+      "sha256": "68404276199edbabdb1e7cbbfe8f9d0aa388489a35a00e99a3462d00b88b396f",
+      "roi": {
+        "full": {
+          "mean": 46.76,
+          "median": 43,
+          "p90": 70,
+          "black": 0.00034,
+          "below5": 0.00462
+        },
+        "world_lower_no_hud": {
+          "mean": 42.148,
+          "median": 43,
+          "p90": 59,
+          "black": 2e-05,
+          "below5": 0.01005
+        },
+        "sky_window": {
+          "mean": 95.345,
+          "median": 108,
+          "p90": 133,
+          "black": 0.0,
+          "below5": 0.0001
+        },
+        "mid_world": {
+          "mean": 40.756,
+          "median": 41,
+          "p90": 55,
+          "black": 0.0,
+          "below5": 0.00094
+        }
+      }
+    },
+    "comparison": "NOT like-for-like: actual camera yaw differs. Individual real native frames only."
+  },
+  "no_runtime_remaining": true,
+  "live_pause_before_sha": "5eb4276bab0d05bd508cb7851f6cb917e66a0b0a260e1993e8afb730774dc7fe"
+}

@@ -1,0 +1,202 @@
+-- OP22 actual visible Options test fixture. This module is injected into an
+-- isolated script alias only, opens actual menu callback, never applies settings,
+-- starts no game, and captures real renderer output before Cancel.
+local APP="@@APP@@"
+local SCRIPTS="@@SCRIPTS@@"
+local CONFIGS="@@CONFIGS@@"
+local TAG="@@TAG@@"
+local ROOT_NAME="__op22_mm_"..TAG
+local OPT_NAME="__op22_opt_"..TAG
+local S={phase="start", captures=0, step=1}
+local ORDER={"VIDEO","ADVANCED","SOUND","GAMEPLAY","CONTROLS","RETURN_VIDEO","MAIN_RETURN"}
+local function guard()
+ local fs=getFS()
+ local function norm(p)
+  if type(p)~="string" then return "" end
+  p=p:gsub("\\","/"):lower():gsub("/+$","")
+  while p:sub(1,2)=="./" do p=p:sub(3) end
+  return p
+ end
+ local r=norm(fs:update_path("$fs_root$",""))
+ local function exact(n,rel)
+  if not fs:path_exist(n) then return false end
+  local p=norm(fs:update_path(n,""))
+  return p==rel or (r~="" and p==r.."/"..rel)
+ end
+ return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and
+        exact("$game_settings$",APP.."/settings") and exact("$screenshots$",APP.."/screenshots") and
+        exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIGS)
+end
+local function emit(s)
+ assert(guard(),"options probe alias refused")
+ local f=assert(io.open(APP.."/op22_visible_options_"..TAG..".probe","a"))
+ f:write(s.."\n");f:close()
+end
+local function clock()
+ return device().dwtime_continual,device().frame
+end
+local function wait(n)
+ local now,frame=clock();S.due=now+n;S.frame=frame+3
+end
+local function ready()
+ local now,frame=clock()
+ return S.due and now>=S.due and frame>=S.frame
+end
+local function top_is(w,marker)
+ local h=w:GetHolder()
+ if not h then return false end
+ local t=h:TopInputReceiver()
+ return t and t:WindowName()==marker and w:WindowName()==marker and w:IsShown() and w:IsEnabled()
+end
+local function capture(phase)
+ local now,frame=clock()
+ get_console():execute("screenshot op22_options_"..TAG.."_"..phase)
+ S.captures=S.captures+1
+ emit("CAPTURE_REQUEST phase="..phase.." epoch="..os.time().." frame="..frame.." tag="..TAG)
+end
+local function report_settings()
+ local console=get_console()
+ local keys={"renderer","_preset","rs_fps_limit","r_fps_lock","vid_mode","rs_c_gamma","rs_c_contrast","rs_c_brightness","rs_fullscreen","font_profile","g_lang","g_langc","g_langf","language","g_dialog_wnd_alpha","rs_vis_distance","r__geometry_lod","r__detail_density","texture_lod","r__tf_aniso","r__supersample","r2_sun","r2_sun_details","r2_slight_fade","ai_use_torch_dynamic_lights","r2_ls_squality","rs_v_sync","rs_refresh_60hz","cam_inert","snd_efx","mm_music","snd_level_emb_music","snd_level_emb_sounds","snd_volume_eff","snd_volume_music","snd_mm_volume_music","mouse_sens","mouse_invert"}
+ local rows={}
+ for _,key in ipairs(keys) do
+  local v=console:get_string(key)
+  rows[key]=v or false;emit("CONSOLE key="..key.." value="..string.format("%q",tostring(v)))
+ end
+ return rows
+end
+local function main_inner(w)
+ if S.phase=="done" or S.phase=="options" or S.phase=="opening" then return end
+ if not guard() then S.phase="done";return end
+ -- No game is permitted. level.present() returns false in native main menu.
+ assert(not level.present(),"only standalone main menu is permitted")
+ if S.phase=="start" then
+  if not S.main_named then S.main_old=w:WindowName();w:SetWindowName(ROOT_NAME);S.main_named=true end
+  if not top_is(w,ROOT_NAME) then return end
+  S.phase="main_wait";wait(1250);emit("MAIN_READY real shown enabled input receiver width="..w:GetWidth().." height="..w:GetHeight())
+  S.settings=report_settings()
+  return
+ end
+ if S.phase=="main_wait" and ready() then
+  assert(top_is(w,ROOT_NAME),"main menu receiver changed")
+  S.phase="opening"
+  emit("OPTIONS_CALLBACK_BEGIN actual main_menu:OnButton_options_clicked")
+  w:OnButton_options_clicked()
+  emit("OPTIONS_CALLBACK_RETURNED")
+  return
+ end
+ if S.phase=="return_wait" and ready() then
+  assert(top_is(w,ROOT_NAME),"cancel did not restore actual main-menu receiver")
+  for key,old in pairs(S.settings) do
+   local current=get_console():get_string(key) or false
+   assert(current==old,"console changed without applying "..key)
+  end
+  if S.reset_guard then get_console():execute("bind_list");emit("BIND_LIST_AFTER_CANCEL") end
+  emit("SETTINGS_UNCHANGED "..tostring(#ORDER).." render states; no Accept")
+  capture("MAIN_RETURN")
+  w:SetWindowName(S.main_old or "")
+  assert(S.captures==#ORDER)
+  emit("NATIVE_OPTIONS_DRAW_REQUEST_PASS captures="..S.captures.." visual inspection required")
+  S.phase="done"
+ end
+end
+local function visible_panel(w,key)
+ assert(top_is(w,OPT_NAME),"options actual receiver not active")
+ local panels={VIDEO=w.dlg_video,ADVANCED=w.dlg_video_adv,SOUND=w.dlg_sound,GAMEPLAY=w.gen_opt,CONTROLS=w.dlg_controls}
+ local n=0
+ for name,p in pairs(panels) do
+  if p:IsShown() then
+   assert(name==key,"unexpected visible options panel "..name)
+   assert(p:IsEnabled(),"visible panel disabled "..name)
+   n=n+1
+  end
+ end
+ assert(n==1,"exactly one real options panel must be shown")
+ local p=panels[key]
+ emit("PANEL phase="..ORDER[S.step].." active_tab="..w.tab:GetActiveIndex().." panel_w="..p:GetWidth().." panel_h="..p:GetHeight())
+end
+local function native_summary(w)
+ assert(w.tab:GetTabsCount()==4,"expected four actual OP tabs")
+ assert(w:GetWidth()==1024 and w:GetHeight()==768,"options root geometry")
+ emit("OPTIONS_READY width="..w:GetWidth().." height="..w:GetHeight().." tabs="..w.tab:GetTabsCount().." renderer_rows="..w.combo_r2:GetSize())
+ local available,disabled=0,0
+ for _,node in pairs(w.gen_opt.nodes) do
+  if node.ui then
+   available=available+1
+   if not node.ui:IsEnabled() then disabled=disabled+1 end
+   if node.op22_unavailable then assert(not node.ui:IsEnabled(),"unavailable creator node active") end
+  end
+ end
+ emit("CREATOR_NODES actual="..available.." disabled="..disabled)
+ -- Read actual canonical native IDs and actual script routing, never invoke
+ -- original action handlers (could move the actor, save, or change story state).
+ for i=1,6 do
+  local id=key_bindings["kCUSTOM"..i]
+  local name=id and id_to_action_name(id) or ""
+  local fn=id and key_handlers.get_handler_action(id) or nil
+  emit("CUSTOM_ACTION_READBACK index="..i.." name="..tostring(name).." handler="..tostring(type(fn)=="function"))
+ end
+end
+local function options_inner(w)
+ if S.phase=="done" or S.phase=="return_wait" then return end
+ if not guard() then S.phase="done";return end
+ assert(not level.present(),"only standalone main menu is permitted")
+ if S.phase=="opening" then
+  if not S.opt_named then S.opt_old=w:WindowName();w:SetWindowName(OPT_NAME);S.opt_named=true end
+  if not top_is(w,OPT_NAME) then return end
+  native_summary(w)
+  S.phase="options";S.step=1
+  -- Set the real native tab, which dispatches actual TAB_CHANGED normally.
+  -- If native init already selected index 0 the screen is already VIDEO.
+  if w.tab:GetActiveIndex()~=0 then w.tab:SetNewActiveTab(0) end
+  wait(1250)
+  return
+ end
+ if S.phase~="options" or not ready() then return end
+ local phase=ORDER[S.step]
+ if not S.captured then
+  local key=phase=="RETURN_VIDEO" and "VIDEO" or phase
+  visible_panel(w,key)
+  capture(phase)
+  -- A screenshot may be deferred to the next render. Hold the exact panel,
+  -- then switch later; never switch on the screenshot request's update.
+  S.captured=true;wait(1250);return
+ end
+ S.captured=false;S.step=S.step+1
+ if phase=="VIDEO" then
+  w:OnBtnAdvGraphic()
+ elseif phase=="ADVANCED" then
+  w.tab:SetNewActiveTab(1)
+ elseif phase=="SOUND" then
+  w.tab:SetNewActiveTab(2)
+ elseif phase=="GAMEPLAY" then
+  w.tab:SetNewActiveTab(3)
+ elseif phase=="CONTROLS" then
+  if w.dlg_controls.op22_reset_default_button then
+   assert(not w.dlg_controls.op22_reset_default_button:IsEnabled(),"unsafe reset button active")
+   get_console():execute("bind_list");emit("BIND_LIST_BEFORE_DISABLED_DEFAULT")
+   assert(w:OnBtnDefault()==false,"disabled default callback must refuse")
+   get_console():execute("bind_list");emit("BIND_LIST_AFTER_DISABLED_DEFAULT")
+   S.reset_guard=true;emit("DEFAULT_DISABLED_GUARD_PASS")
+  end
+  w.tab:SetNewActiveTab(0)
+ elseif phase=="RETURN_VIDEO" then
+  -- ordinary Cancel, no save or Apply path. Retain marker until after callback.
+  w:SetWindowName(S.opt_old or "")
+  S.phase="return_wait";wait(1250)
+  w:OnBtnCancel()
+  emit("CANCEL_RETURNED")
+  return
+ end
+ wait(1250)
+end
+local function run(inner,w)
+ if S.phase=="done" then return end
+ local ok,err=pcall(inner,w)
+ if not ok then
+  if guard() then emit("INCONCLUSIVE PROBE_ERROR "..tostring(err)) end
+  -- do not force-close another UI or mutate settings on failure.
+  S.phase="done"
+ end
+end
+function main_tick(w) run(main_inner,w) end
+function options_tick(w) run(options_inner,w) end

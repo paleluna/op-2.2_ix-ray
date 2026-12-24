@@ -1,0 +1,38 @@
+--- a/src/xrGame/restricted_object.cpp
++++ b/src/xrGame/restricted_object.cpp
+@@ -84,8 +84,33 @@
+ 	xr_strcpy						(temp1,*monster->m_in_space_restrictors);
+ 
+ 	if (ai().get_alife()) {
+-		construct_string		(temp0,sizeof(temp0),monster->m_dynamic_out_restrictions,monster->ID,monster->name_replace(),"out");
+-		construct_string		(temp1,sizeof(temp1),monster->m_dynamic_in_restrictions,monster->ID,monster->name_replace(),"in");
++        // SP connection packets are queued before actor net_spawn. The OP
++        // actor binder can release a dynamic anomaly before its queued monster
++        // packets arrive. Use current authoritative dynamic vectors only for a
++        // positively matched online ALife monster; keep static packet strings,
++        // unmatched snapshots, and multiplayer behavior unchanged.
++        const CSE_ALifeMonsterAbstract* dynamic_source = monster;
++        if (IsGameTypeSingle())
++        {
++            auto* entry = ai().alife().objects().object(monster->ID, true);
++            auto* current = entry ? smart_cast<CSE_ALifeMonsterAbstract*>(entry) : nullptr;
++            if (current && current->m_bOnline && current->ID == monster->ID &&
++                current->m_tClassID == monster->m_tClassID && current->s_name == monster->s_name &&
++                current->m_tSpawnID == monster->m_tSpawnID &&
++                current->name_replace() && monster->name_replace() &&
++                !xr_strcmp(current->name_replace(), monster->name_replace()))
++            {
++                if (current->m_dynamic_out_restrictions != monster->m_dynamic_out_restrictions ||
++                    current->m_dynamic_in_restrictions != monster->m_dynamic_in_restrictions)
++                    Msg("~ [OP22 RESTRICTOR] creature=%u name=%s authoritative online dynamic refs replace queued spawn snapshot out=%u->%u in=%u->%u",
++                        unsigned(monster->ID), monster->name_replace(),
++                        unsigned(monster->m_dynamic_out_restrictions.size()), unsigned(current->m_dynamic_out_restrictions.size()),
++                        unsigned(monster->m_dynamic_in_restrictions.size()), unsigned(current->m_dynamic_in_restrictions.size()));
++                dynamic_source = current;
++            }
++        }
++		construct_string		(temp0,sizeof(temp0),dynamic_source->m_dynamic_out_restrictions,monster->ID,monster->name_replace(),"out");
++		construct_string		(temp1,sizeof(temp1),dynamic_source->m_dynamic_in_restrictions,monster->ID,monster->name_replace(),"in");
+ 	}
+ 
+ #if 0

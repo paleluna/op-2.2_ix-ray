@@ -1,0 +1,114 @@
+{
+  "status": "OFFLINE source audit only; no native cave transition, loot, Miner, or return proof",
+  "source_scope": "OP-derived DEV, existing compatibility edits possible",
+  "source_sha256": {
+    "scripts/arhara_dialog.script": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe",
+    "scripts/kostya_dialog.script": "715ef93d2a65e232f07846258e100d15ec774e0ec1c4098d585569f7e12c1201",
+    "scripts/spawn_level_changer.script": "2f2a1de07c9903e21d22e3e831c9b731c935aa3b8733c5298ff11cba08187cc3",
+    "scripts/callbacks/callback_use.script": "385683c22e81cf5acc6c20d4493e85997e2516385d879d10837a7eab0909332f",
+    "scripts/protected_items.script": "cd6b7f6ce91c5a225cce40236d06d5c17e6d6b3c4d1e6a4115b1e864730daf62",
+    "scripts/binders/bind_actor.script": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "scripts/inventory.script": "3279c67d5b4c4aa21f28e71a09f1dcb3a0b2a6c045b8a3546b2c629a32e0301d",
+    "scripts/_g.script": "82f703aaec32582441c11fa4d034e048ab9a13b6ed2891dd804f04a98777729d",
+    "configs/gameplay/dialogs_arhara.xml": "274dca5b9d9313c3c7a24d6fd4dfe80a685466ce01eeb55b26e958e5de210b39",
+    "configs/gameplay/characters_storyline.xml": "1f0b21e34a61d299ec78729f905db8274b9eab818d6d89ccd12a36dc4c297610",
+    "configs/gameplay/characters_arhara.xml": "48d71d8d2ed02b8bc5486cb63b540a9ccb5e06493e193c86fe1231ee2561389a",
+    "configs/creatures/spawn_sections.ltx": "aa5b95d36e45151c7888ed721ea108180eb468cc21898d513e302eb5828ac45b",
+    "configs/scripts/treasure/m_inventory_box16.ltx": "19d10c239307fb3db2f87a028c95058e14ffd03d98eb5fd3da42b97f838b49c6",
+    "configs/misc/outfit.ltx": "ba4fee824c87d5b63e640bf32563c15791404493b246f72e312ecc7b9bc7181a",
+    "configs/misc/zone_teleport.ltx": "eb29a154694a93062b91d298c2c75bbbf0c0376bca7a26d6e9304da45ec29b8d",
+    "configs/misc/dialog_exo_charge.ltx": "7f6d5ab5e678c00c15625957adc44472e141c25ad5a1f50e808a438060274787"
+  },
+  "native_source_sha256": {
+    "xrGame/alife_simulator_base.cpp": "44f499f8a5913b9fdc64c074147911bab4f2da5d62f3c7ee4a85a56ee66cca86",
+    "xrGame/alife_object.cpp": "7d31472345c589c641141ce273be4f80e11722a411bcdd964139772030a395be",
+    "xrGame/ui/UIActorMenu_script.cpp": "08a1f39633576f1ddd82759730792e216687a5bab084f12ff16815312462077b",
+    "xrGame/Level_input.cpp": "67989c6c92f4428c59bfc83579d315b4e63b7659f8281abfdb6592eb0b3e934f"
+  },
+  "entry": {
+    "level": "peshera",
+    "lv": 32280,
+    "gv": 2880,
+    "pos": [
+      -0.06784837692976,
+      -2.0694215297699,
+      -12.294366836548
+    ]
+  },
+  "box": {
+    "section": "m_inventory_box16",
+    "lv": 32285,
+    "gv": 2880,
+    "pos": [
+      -0.047491822391748,
+      -2.4808914661407,
+      -9.304651260376
+    ],
+    "declared_spawn_quantities": {
+      "wpn_usas20": 1,
+      "ammo_12x70_kart": 40,
+      "ammo_12x70_buck": 20,
+      "exo_military_outfit": 1,
+      "af_dik_1": 5,
+      "af_power_3": 1,
+      "medkit_scientic": 5,
+      "wpn_eagle_mark": 1,
+      "ammo_50ae_fmj": 5,
+      "ammo_50ae_hp": 5,
+      "grenade_he": 5,
+      "grenade_sg": 5,
+      "grenade_fb": 5,
+      "grenade_7643b": 5,
+      "af_vyvert_green": 1,
+      "karta_peschera": 1,
+      "akkumulytor": 1,
+      "wpn_addon_scope_cmore": 1
+    }
+  },
+  "artifact": {
+    "section": "af_part_monolit",
+    "lv": 32286,
+    "gv": 2880,
+    "pos": [
+      0.101,
+      -2.429,
+      -8.607
+    ]
+  },
+  "miner_required": {
+    "af_dik_1": 5,
+    "af_part_monolit": 1,
+    "af_power_3": 1,
+    "wpn_usas20": 1,
+    "exo_military_outfit": 1,
+    "wpn_eagle_mark": 1,
+    "af_vyvert_green": 1,
+    "karta_peschera": 1
+  },
+  "legitimate_exo": {
+    "section": "exo_military_outfit",
+    "battery_section": "akkumulytor",
+    "compatible_batteries": [
+      "acumm",
+      "akkumulytor"
+    ],
+    "miner_requires_equipped_or_charged": false
+  },
+  "return": {
+    "level": "l01_escape",
+    "lv": 42632,
+    "gv": 59,
+    "pos": [
+      -210.77,
+      -22.88,
+      -122.47
+    ],
+    "reward": "shaxter_tele",
+    "flags": [
+      "arhara_shaxter_start",
+      "encyclopedy"
+    ],
+    "required_negative_flag": "peshera_go"
+  },
+  "potential_not_established_issue": "Original return item is spawned before explicit inventory strip; CSE/client delivery timing may preserve it. Verify actual unique return item before natural use, no speculative fix."
+}

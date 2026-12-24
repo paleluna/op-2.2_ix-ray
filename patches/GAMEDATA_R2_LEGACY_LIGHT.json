@@ -1,0 +1,17 @@
+{
+  "patch_sha256": "da2359d5d06d3fcb89911b0271f2075585a05419a224b2ec312746480481763b",
+  "files": [
+    {
+      "file": "gamedata/shaders/r2/combine_1.ps.hlsl",
+      "before_sha256": "e6458b0a6d359adf3b9df387119376cbe6560f97ab532e71715379229109ca94",
+      "after_sha256": "d229e537e1234f4093bd8ea8c412cc3e725530efdb9162ac8435dda819a820c6"
+    },
+    {
+      "file": "gamedata/shaders/r2/hmodel.hlsli",
+      "before_sha256": "8ba7c2b31375cae2c408f5febe5e64b9313fdefe24496d60bc8861ed02bfe21a",
+      "after_sha256": "c19dde77ee8efab069a6764494271f764b558009f7394fcd9525597b0ddcd0be"
+    }
+  ],
+  "scope": "R2 deferred combine only, explicit legacy options and actual legacy descriptor; preserve original shader branches for modern weather, BGRA custom override, forward render and all other renderers. No changes to gamma, weather, tonemap, sun options or ambient values. Requires corresponding native source pair.",
+  "status": "REVIEW_ONLY_NOT_RUNTIME_VERIFIED"
+}

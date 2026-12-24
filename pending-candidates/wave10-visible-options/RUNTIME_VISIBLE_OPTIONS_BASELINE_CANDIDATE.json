@@ -1,0 +1,426 @@
+{
+  "scope": "actual standalone native main-menu, no new game or save changes; exact callbacks, tab selection, cancel; 14 captured PNGs visually inspected",
+  "engine_bin": "bin_ixray_wave10",
+  "candidate_patch_sha": "06192ca291aebdccdade44bf84e2fb6c3f50962d3b9766ed702d4897d8fe9fe0",
+  "results": {
+    "wave10opt01": {
+      "native_exit_code": 0,
+      "elapsed_seconds": 33.2,
+      "native_engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+      "log": "ixray-2026.12.23-18.28.23-paleluna.log",
+      "log_sha256": "7e028abbba61e084b2ab6fb6e8deb8d2e0235f447f8ebcb2e92c6d9f94c01109",
+      "evidence_sha256": "999d69684ee1687242fbd362f08efb0c752ead8d297cfb98f1e30830ad61ef40",
+      "actual_console_missing": [
+        "font_profile",
+        "g_dialog_wnd_alpha",
+        "g_lang",
+        "g_langc",
+        "g_langf",
+        "mm_music",
+        "r__supersample",
+        "r_fps_lock",
+        "rs_fullscreen",
+        "rs_refresh_60hz",
+        "snd_level_emb_music",
+        "snd_level_emb_sounds",
+        "snd_mm_volume_music"
+      ],
+      "unknown_key_actions": [
+        "car_body_take_all",
+        "creep",
+        "crouch_toggle",
+        "use_quick_slot0",
+        "use_quick_slot1",
+        "use_quick_slot2",
+        "use_quick_slot3",
+        "use_quick_slot4",
+        "use_user_action0",
+        "use_user_action1",
+        "use_user_action2",
+        "use_user_action3",
+        "use_user_action4",
+        "use_user_action5",
+        "wpn_gl_ops",
+        "wpn_scope_ops",
+        "wpn_sl_ops"
+      ],
+      "texture_warnings": [
+        "ui_cb_arrow_e"
+      ],
+      "script_events": [
+        "MAIN_READY real shown enabled input receiver width=1024 height=768",
+        "CONSOLE key=renderer value=\"renderer_r2\"",
+        "CONSOLE key=_preset value=\"Default\"",
+        "CONSOLE key=rs_fps_limit value=\"0\"",
+        "CONSOLE key=r_fps_lock value=\"nil\"",
+        "CONSOLE key=vid_mode value=\"1920x1200\"",
+        "CONSOLE key=rs_c_gamma value=\"1.\"",
+        "CONSOLE key=rs_c_contrast value=\"1.\"",
+        "CONSOLE key=rs_c_brightness value=\"1.\"",
+        "CONSOLE key=rs_fullscreen value=\"nil\"",
+        "CONSOLE key=font_profile value=\"nil\"",
+        "CONSOLE key=g_lang value=\"nil\"",
+        "CONSOLE key=g_langc value=\"nil\"",
+        "CONSOLE key=g_langf value=\"nil\"",
+        "CONSOLE key=language value=\"rus\"",
+        "CONSOLE key=g_dialog_wnd_alpha value=\"nil\"",
+        "CONSOLE key=rs_vis_distance value=\"1.\"",
+        "CONSOLE key=r__geometry_lod value=\"0.75\"",
+        "CONSOLE key=r__detail_density value=\"0.6\"",
+        "CONSOLE key=texture_lod value=\"0\"",
+        "CONSOLE key=r__tf_aniso value=\"16\"",
+        "CONSOLE key=r__supersample value=\"nil\"",
+        "CONSOLE key=r2_sun value=\"on\"",
+        "CONSOLE key=r2_sun_details value=\"off\"",
+        "CONSOLE key=r2_slight_fade value=\"0.6\"",
+        "CONSOLE key=ai_use_torch_dynamic_lights value=\"on\"",
+        "CONSOLE key=r2_ls_squality value=\"5.\"",
+        "CONSOLE key=rs_v_sync value=\"off\"",
+        "CONSOLE key=rs_refresh_60hz value=\"nil\"",
+        "CONSOLE key=cam_inert value=\"0.\"",
+        "CONSOLE key=snd_efx value=\"off\"",
+        "CONSOLE key=mm_music value=\"nil\"",
+        "CONSOLE key=snd_level_emb_music value=\"nil\"",
+        "CONSOLE key=snd_level_emb_sounds value=\"nil\"",
+        "CONSOLE key=snd_volume_eff value=\"1.\"",
+        "CONSOLE key=snd_volume_music value=\"0.\"",
+        "CONSOLE key=snd_mm_volume_music value=\"nil\"",
+        "CONSOLE key=mouse_sens value=\"0.12\"",
+        "CONSOLE key=mouse_invert value=\"false\"",
+        "OPTIONS_CALLBACK_BEGIN actual main_menu:OnButton_options_clicked",
+        "OPTIONS_CALLBACK_RETURNED",
+        "OPTIONS_READY width=1024 height=768 tabs=4 renderer_rows=3",
+        "CREATOR_NODES actual=46 disabled=28",
+        "PANEL phase=VIDEO active_tab=0 panel_w=738 panel_h=416",
+        "CAPTURE_REQUEST phase=VIDEO epoch=1798039716 frame=340 tag=wave10opt01",
+        "PANEL phase=ADVANCED active_tab=0 panel_w=738 panel_h=416",
+        "CAPTURE_REQUEST phase=ADVANCED epoch=1798039718 frame=694 tag=wave10opt01",
+        "PANEL phase=SOUND active_tab=1 panel_w=738 panel_h=416",
+        "CAPTURE_REQUEST phase=SOUND epoch=1798039721 frame=1052 tag=wave10opt01",
+        "PANEL phase=GAMEPLAY active_tab=2 panel_w=738 panel_h=416",
+        "CAPTURE_REQUEST phase=GAMEPLAY epoch=1798039723 frame=1410 tag=wave10opt01",
+        "PANEL phase=CONTROLS active_tab=3 panel_w=738 panel_h=416",
+        "CAPTURE_REQUEST phase=CONTROLS epoch=1798039726 frame=1768 tag=wave10opt01",
+        "PANEL phase=RETURN_VIDEO active_tab=0 panel_w=738 panel_h=416",
+        "CAPTURE_REQUEST phase=RETURN_VIDEO epoch=1798039728 frame=2127 tag=wave10opt01",
+        "CANCEL_RETURNED",
+        "SETTINGS_UNCHANGED 7 render states; no Accept",
+        "CAPTURE_REQUEST phase=MAIN_RETURN epoch=1798039731 frame=2483 tag=wave10opt01",
+        "NATIVE_OPTIONS_DRAW_REQUEST_PASS captures=7 visual inspection required"
+      ],
+      "captures": [
+        {
+          "phase": "VIDEO",
+          "file": "_appdata_ixray_options_wave10opt01/screenshots/ss_paleluna_12-23-26_18-28-36_(mainmenu)_1.png",
+          "size": 1691267,
+          "sha256": "395726aa7ae985a96229e883b2be3710cd531e55d318861f39097cb7191feba5",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039716,
+          "frame": 340,
+          "visual_check": "Real Basic video, legacy FPS/language/font combos blank, fullscreen not an actual registered command",
+          "visual_check_required": false
+        },
+        {
+          "phase": "ADVANCED",
+          "file": "_appdata_ixray_options_wave10opt01/screenshots/ss_paleluna_12-23-26_18-28-38_(mainmenu)_2.png",
+          "size": 1722700,
+          "sha256": "d0e4f77a107564132b0824437eb66e264fac5ec8ec526d42440ed18bdebd12bd",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039718,
+          "frame": 694,
+          "visual_check": "Real advanced geometry/visibility controls, supersample nominal slider despite missing backend, stretched checkbox rows",
+          "visual_check_required": false
+        },
+        {
+          "phase": "SOUND",
+          "file": "_appdata_ixray_options_wave10opt01/screenshots/ss_paleluna_12-23-26_18-28-41_(mainmenu)_3.png",
+          "size": 1678374,
+          "sha256": "b0989eb7afa211f59a43668c1342fa198c94c49a861f2f75ccd5c776e2820306",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039721,
+          "frame": 1052,
+          "visual_check": "Actual volume controls present; absent menu volume still drawn, old checks stretched",
+          "visual_check_required": false
+        },
+        {
+          "phase": "GAMEPLAY",
+          "file": "_appdata_ixray_options_wave10opt01/screenshots/ss_paleluna_12-23-26_18-28-43_(mainmenu)_4.png",
+          "size": 1804961,
+          "sha256": "6320a8e919ed79dccb02467e9f2308579ca7a6c0e5b3c91422a6d554b1f3f2b5",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039723,
+          "frame": 1410,
+          "visual_check": "Actual 46-node creator, 28 disabled; native non-empty labels present, checkbox graphics stretched",
+          "visual_check_required": false
+        },
+        {
+          "phase": "CONTROLS",
+          "file": "_appdata_ixray_options_wave10opt01/screenshots/ss_paleluna_12-23-26_18-28-46_(mainmenu)_5.png",
+          "size": 1662587,
+          "sha256": "c2c007929476e47e6167573667e96a12368ec90be7f460f076e2ca8c0107e335",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039726,
+          "frame": 1768,
+          "visual_check": "Real native keyboard list and visible heading; absent binding rows can cause null deref if edited; no edit performed",
+          "visual_check_required": false
+        },
+        {
+          "phase": "RETURN_VIDEO",
+          "file": "_appdata_ixray_options_wave10opt01/screenshots/ss_paleluna_12-23-26_18-28-48_(mainmenu)_6.png",
+          "size": 1690866,
+          "sha256": "79ff16f090247404c8ded9c708e2d0479cb56ef7698b8f69adca8ed037b1ed2e",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039728,
+          "frame": 2127,
+          "visual_check": "Actual basic video restored",
+          "visual_check_required": false
+        },
+        {
+          "phase": "MAIN_RETURN",
+          "file": "_appdata_ixray_options_wave10opt01/screenshots/ss_paleluna_12-23-26_18-28-51_(mainmenu)_7.png",
+          "size": 3107459,
+          "sha256": "add0fca4d21e377f505c20c55f30fd3673f2ebc371fd9b8059c60ce015f514af",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039731,
+          "frame": 2483,
+          "visual_check": "Actual native main menu restored",
+          "visual_check_required": false
+        }
+      ],
+      "save_count": 0
+    },
+    "wave10opt02": {
+      "native_exit_code": 0,
+      "elapsed_seconds": 33.1,
+      "native_engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+      "log": "ixray-2026.12.23-18.30.16-paleluna.log",
+      "log_sha256": "5100d7f4596144e1eea7d9bd1de891bff90e4e97fed21dfc98c4d1092947a5e0",
+      "evidence_sha256": "c24e771281228ceb8e4f9fb824f2a2203919e16f01ef3c1fce4c64c1c0ca5f14",
+      "actual_console_missing": [
+        "font_profile",
+        "g_dialog_wnd_alpha",
+        "g_lang",
+        "g_langc",
+        "g_langf",
+        "mm_music",
+        "r__supersample",
+        "r_fps_lock",
+        "rs_fullscreen",
+        "rs_refresh_60hz",
+        "snd_level_emb_music",
+        "snd_level_emb_sounds",
+        "snd_mm_volume_music"
+      ],
+      "unknown_key_actions": [
+        "car_body_take_all",
+        "creep",
+        "crouch_toggle",
+        "use_quick_slot0",
+        "use_quick_slot1",
+        "use_quick_slot2",
+        "use_quick_slot3",
+        "use_quick_slot4",
+        "use_user_action0",
+        "use_user_action1",
+        "use_user_action2",
+        "use_user_action3",
+        "use_user_action4",
+        "use_user_action5",
+        "wpn_gl_ops",
+        "wpn_scope_ops",
+        "wpn_sl_ops"
+      ],
+      "texture_warnings": [
+        "ui_cb_arrow_e"
+      ],
+      "script_events": [
+        "MAIN_READY real shown enabled input receiver width=1024 height=768",
+        "CONSOLE key=renderer value=\"renderer_r2\"",
+        "CONSOLE key=_preset value=\"Default\"",
+        "CONSOLE key=rs_fps_limit value=\"0\"",
+        "CONSOLE key=r_fps_lock value=\"nil\"",
+        "CONSOLE key=vid_mode value=\"1920x1200\"",
+        "CONSOLE key=rs_c_gamma value=\"1.\"",
+        "CONSOLE key=rs_c_contrast value=\"1.\"",
+        "CONSOLE key=rs_c_brightness value=\"1.\"",
+        "CONSOLE key=rs_fullscreen value=\"nil\"",
+        "CONSOLE key=font_profile value=\"nil\"",
+        "CONSOLE key=g_lang value=\"nil\"",
+        "CONSOLE key=g_langc value=\"nil\"",
+        "CONSOLE key=g_langf value=\"nil\"",
+        "CONSOLE key=language value=\"rus\"",
+        "CONSOLE key=g_dialog_wnd_alpha value=\"nil\"",
+        "CONSOLE key=rs_vis_distance value=\"1.\"",
+        "CONSOLE key=r__geometry_lod value=\"0.75\"",
+        "CONSOLE key=r__detail_density value=\"0.6\"",
+        "CONSOLE key=texture_lod value=\"0\"",
+        "CONSOLE key=r__tf_aniso value=\"16\"",
+        "CONSOLE key=r__supersample value=\"nil\"",
+        "CONSOLE key=r2_sun value=\"on\"",
+        "CONSOLE key=r2_sun_details value=\"off\"",
+        "CONSOLE key=r2_slight_fade value=\"0.6\"",
+        "CONSOLE key=ai_use_torch_dynamic_lights value=\"on\"",
+        "CONSOLE key=r2_ls_squality value=\"5.\"",
+        "CONSOLE key=rs_v_sync value=\"off\"",
+        "CONSOLE key=rs_refresh_60hz value=\"nil\"",
+        "CONSOLE key=cam_inert value=\"0.\"",
+        "CONSOLE key=snd_efx value=\"off\"",
+        "CONSOLE key=mm_music value=\"nil\"",
+        "CONSOLE key=snd_level_emb_music value=\"nil\"",
+        "CONSOLE key=snd_level_emb_sounds value=\"nil\"",
+        "CONSOLE key=snd_volume_eff value=\"1.\"",
+        "CONSOLE key=snd_volume_music value=\"0.\"",
+        "CONSOLE key=snd_mm_volume_music value=\"nil\"",
+        "CONSOLE key=mouse_sens value=\"0.12\"",
+        "CONSOLE key=mouse_invert value=\"false\"",
+        "OPTIONS_CALLBACK_BEGIN actual main_menu:OnButton_options_clicked",
+        "OPTIONS_CALLBACK_RETURNED",
+        "OPTIONS_READY width=1024 height=768 tabs=4 renderer_rows=3",
+        "CREATOR_NODES actual=46 disabled=28",
+        "PANEL phase=VIDEO active_tab=0 panel_w=738 panel_h=416",
+        "CAPTURE_REQUEST phase=VIDEO epoch=1798039829 frame=346 tag=wave10opt02",
+        "PANEL phase=ADVANCED active_tab=0 panel_w=738 panel_h=416",
+        "CAPTURE_REQUEST phase=ADVANCED epoch=1798039832 frame=701 tag=wave10opt02",
+        "PANEL phase=SOUND active_tab=1 panel_w=738 panel_h=416",
+        "CAPTURE_REQUEST phase=SOUND epoch=1798039834 frame=1059 tag=wave10opt02",
+        "PANEL phase=GAMEPLAY active_tab=2 panel_w=738 panel_h=416",
+        "CAPTURE_REQUEST phase=GAMEPLAY epoch=1798039837 frame=1417 tag=wave10opt02",
+        "PANEL phase=CONTROLS active_tab=3 panel_w=738 panel_h=416",
+        "CAPTURE_REQUEST phase=CONTROLS epoch=1798039839 frame=1775 tag=wave10opt02",
+        "PANEL phase=RETURN_VIDEO active_tab=0 panel_w=738 panel_h=416",
+        "CAPTURE_REQUEST phase=RETURN_VIDEO epoch=1798039842 frame=2132 tag=wave10opt02",
+        "CANCEL_RETURNED",
+        "SETTINGS_UNCHANGED 7 render states; no Accept",
+        "CAPTURE_REQUEST phase=MAIN_RETURN epoch=1798039844 frame=2488 tag=wave10opt02",
+        "NATIVE_OPTIONS_DRAW_REQUEST_PASS captures=7 visual inspection required"
+      ],
+      "captures": [
+        {
+          "phase": "VIDEO",
+          "file": "_appdata_ixray_options_wave10opt02/screenshots/ss_paleluna_12-23-26_18-30-29_(mainmenu)_1.png",
+          "size": 1697405,
+          "sha256": "7250760dc26f40deac3c1e64661c8550cef7b8a8a6457fbe158b3cf32136fb3e",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039829,
+          "frame": 346,
+          "visual_check": "Actual FPS slider displays 0 (unlimited); actual language token \u0420\u0443\u0441\u0441\u043a\u0438\u0439; unavailable fullscreen/font displayed N/A; native settings untouched",
+          "visual_check_required": false
+        },
+        {
+          "phase": "ADVANCED",
+          "file": "_appdata_ixray_options_wave10opt02/screenshots/ss_paleluna_12-23-26_18-30-32_(mainmenu)_2.png",
+          "size": 1718371,
+          "sha256": "18b1f9c5a4f370d16d8257043417bf3b6982fd1ab7a78367aa37e481a6d0d352",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039832,
+          "frame": 701,
+          "visual_check": "Actual supersample guard displays N/A, other real controls shown",
+          "visual_check_required": false
+        },
+        {
+          "phase": "SOUND",
+          "file": "_appdata_ixray_options_wave10opt02/screenshots/ss_paleluna_12-23-26_18-30-34_(mainmenu)_3.png",
+          "size": 1667470,
+          "sha256": "ccbea6faac2cf1fefe4ae084b286efc53ab66521ad20e27ff9cf94435c4d12e8",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039834,
+          "frame": 1059,
+          "visual_check": "Unavailable volume and 3 old check controls no longer create settings items. Minor visual defect: N/A overlaps long menu-volume caption, embedded Cyrillic descriptions use wrong fallback font (v2 pending).",
+          "visual_check_required": false
+        },
+        {
+          "phase": "GAMEPLAY",
+          "file": "_appdata_ixray_options_wave10opt02/screenshots/ss_paleluna_12-23-26_18-30-37_(mainmenu)_4.png",
+          "size": 1804985,
+          "sha256": "76c1d31ae0b0e7c40e0baa280fff08d05c217da0492bf9c58596d4ba858185cb",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039837,
+          "frame": 1417,
+          "visual_check": "Real creator remains same 46 nodes/28 disabled; actual checkbox stretching remains separate visual defect",
+          "visual_check_required": false
+        },
+        {
+          "phase": "CONTROLS",
+          "file": "_appdata_ixray_options_wave10opt02/screenshots/ss_paleluna_12-23-26_18-30-39_(mainmenu)_5.png",
+          "size": 1662557,
+          "sha256": "1f03b0d504183e0f361359405628d246531aa0988759f3f8c2f407bd7dc0aa56",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039839,
+          "frame": 1775,
+          "visual_check": "Actual keyboard list unchanged, missing-action crash guard separate native candidate",
+          "visual_check_required": false
+        },
+        {
+          "phase": "RETURN_VIDEO",
+          "file": "_appdata_ixray_options_wave10opt02/screenshots/ss_paleluna_12-23-26_18-30-42_(mainmenu)_6.png",
+          "size": 1697824,
+          "sha256": "aff943b0b2aa9a419703074d108a3ffc4338d8a3e12b9655b431eaadba785a3e",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039842,
+          "frame": 2132,
+          "visual_check": "Actual basic Video restored with FPS and language",
+          "visual_check_required": false
+        },
+        {
+          "phase": "MAIN_RETURN",
+          "file": "_appdata_ixray_options_wave10opt02/screenshots/ss_paleluna_12-23-26_18-30-44_(mainmenu)_7.png",
+          "size": 3107464,
+          "sha256": "cf44c2b2c44694892ece0fb1ddc7efc0f22612e677efa72b104f77ded597c925",
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "request_epoch": 1798039844,
+          "frame": 2488,
+          "visual_check": "Actual main menu restored after real Cancel",
+          "visual_check_required": false
+        }
+      ],
+      "save_count": 0
+    }
+  },
+  "limitations": [
+    "Actual normal Cancel route verified; actual Apply/settings persistence and real user keyboard rebinding are not yet exercised. Native language selection uses actual engine token list; changing language is pending.",
+    "Missing old profile managers, unsupported original console backends, keybinding parity and checkbox rendering remain separate backlog. V1 candidate minor Sound status label visual defect noted; improve v2 before deployment if practical.",
+    "No live gamedata changes, no new game, no script binder or original game changes."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "0c228befe26179a44328c2a412015881d11e7c32a87ccd048866a1a414e3be61",
+  "files": [
+    {
+      "file": "src/xrGame/ui/UIMap.cpp",
+      "before_sha256": "a226a3a0415c91c7cfd967b75ebe7fcaa8a09a8cddb375cdc05b607f00ba16da",
+      "after_sha256": "91c44b0aa6f61366ce00d587be2ec44c15ede1268257cace872a52f06342c4bf"
+    }
+  ],
+  "scope": "Exact seven original OP stale level-local map references only. Existing local textures/atlas IDs, unknown local maps, changed or absent authoritative global config, invalid global bounds, missing canonical texture or missing no-map DDS, multiplayer remain unchanged. No level config or FDemoRecord changes."
+}

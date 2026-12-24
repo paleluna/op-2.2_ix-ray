@@ -1,0 +1,36 @@
+{
+  "status": "PASS exact-input dry run, syntax only; actual runtime not yet executed",
+  "source_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "source_bytes": 2123606,
+  "source_format": "fresh IX native .scop, not original OP migration",
+  "binder_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+  "schema_live_sha256": "c9bdc3bdd37c169ecfaf068a0e5067605904956a28aa71ddc89b30c88be007ca",
+  "schema_exact_v136_sha256": "a756026e0b99db0284ae1eb53322c980dffe8eb7b77e267225bde72cc83744a5",
+  "schema_mode": "isolated_exact_v136_reconstruction",
+  "native_stage_sha256": "4bb7ab14e42304192603f2159942d344349b4fa1798331fd1583f77314db5148",
+  "native_bin": {
+    "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "xrGame.dll": "ca494fcdc3d5b34a48707ce5703bc6b93de0673619f9604dc46a6d25379313ba",
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c"
+  },
+  "syntax": "exact Wave11 luaL_loadbuffer: binder clone, probe, m_netpk candidate passed",
+  "files": [
+    {
+      "file": "op22_postquest_probe.script",
+      "sha256": "a1a8ff48bafe4f40b039cb8ce40d40ba9a1a964054a5fa22c1b747690663e3e4",
+      "bytes": 11044
+    },
+    {
+      "file": "prepare_postquest_load.py",
+      "sha256": "780d875b4269c58da7b090444ab768ee0225bc1ec92ba8cd07a19cd13e0e6037",
+      "bytes": 13134
+    },
+    {
+      "file": "README.md",
+      "sha256": "7181d0547d3e9c6d4cd94ec265afc1a4a308f03103a15ee01f49f60bc220baa1",
+      "bytes": 3081
+    }
+  ],
+  "writes": "No live/game/source/isolated fixture writes in dry run",
+  "actual_runtime": "pending exclusive slot"
+}

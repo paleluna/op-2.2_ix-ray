@@ -1,0 +1,37 @@
+{
+  "status": "PASS read-only plan input decode, paired v137 schema replay, exact binder and actual Lua DLL syntax; no actual Wave13 runtime",
+  "tag": "move01",
+  "input_save_sha256": "165107c923ee97aedc82ae3341b5b6c64b61a6ef1fd55fb0b79c8a11123640bb",
+  "input_size": 2181000,
+  "canonical_v136_objects": 33254,
+  "input_exo": {
+    "id": 1189,
+    "parent": 0,
+    "section": "exo_military_outfit",
+    "condition": 0.9999995827674866,
+    "weight_override": 1,
+    "mass": 18.0,
+    "battery_section": "akkumulytor",
+    "state_update_q8": 204,
+    "state_sha256": "a5970c86e0e0caf8d9e85f632797be1542a2295fa464c52a0c92ae9ca6db4206",
+    "old_consumed_id1127_absent": true,
+    "loose_actor_battery_count": 0
+  },
+  "source_schema_sha256": "a47644b53fd21bd27ad23c2877f0458e63b3e03d82615f1ebf28016efead1409",
+  "rendered_schema_sha256": "ed00c47735ec6d62f46c8b513766305cfd4183c0f229bab5114585c53107aab8",
+  "rendered_binder_sha256": "81674eed40e9e79d969d25b50bf5646d6fdb615456b3108c2b0891c4962d5125",
+  "rendered_probe_sha256": "8c91a6697eb78afe70c0cf012c4118e1dbdb966a295c8d01a62a44f64b491e61",
+  "fsgame_sha256": "4d92b1005835f83cc9006b21377b5859253cc5e73d0802addb80eb9ca9f3ccf6",
+  "pause_live_sha256": "5eb4276bab0d05bd508cb7851f6cb917e66a0b0a260e1993e8afb730774dc7fe",
+  "pause_clone_sha256": "7d11e48b3538696582ebf122a0d332b726818849d30da803fc36aafc5755b12e",
+  "files": {
+    "exo_movement_fixture.py": "80d94fc227efbb5e277b9ab299a88dad817cb38589e3ff17b154faf065c106c7",
+    "op22_exo_movement_probe.script": "9f40032567f6d06bb757e2d9b5504b6bb3728719875af05d95ec42b5fa7cc0bc",
+    "test_movement_checker.py": "ae1540a5626eb2b88b4bb1adb863e89e27977b416c28bbe5d9f6222ad6d86b25",
+    "README.md": "b8967ddf8f5b3e9149f8df67fbadfc86e1d5df9ed814bc68b1b411e16c3d63bc"
+  },
+  "reused_v137_parser_verifier_sha256": "d8ba4d1f31ca23ef2623d3c5c3d1971aae467abfc0c2d70e56450b2ba31527be",
+  "checker_negative_controls": "PASS 8 synthetic valid cases, 11 false cases rejected; no runtime claim",
+  "aliases_created": false,
+  "game_launched": false
+}

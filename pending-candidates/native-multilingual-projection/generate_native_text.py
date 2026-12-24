@@ -22,8 +22,8 @@ LANGS=("rus","eng")
 HEADER=b'<?xml version="1.0" encoding="windows-1251" ?>\r\n<string_table>\r\n'
 FOOTER=b'</string_table>\r\n'
 MAX_ROWS=500; MAX_BYTES=256*1024
-ID_RE=re.compile(rb'<string\b[^>]*\bid\s*=\s*["\x27]([^"\x27]+)["\x27][^>]*>',re.S)
-ROW_RE=re.compile(rb'<string\b[^>]*\bid\s*=\s*["\x27]([^"\x27]+)["\x27][^>]*>.*?</string>',re.S)
+ID_RE=re.compile(rb'<string\b[^>]*\bid\s*=\s*(?:"([^"]*)"|\x27([^\x27]*)\x27)[^>]*>',re.S)
+ROW_RE=re.compile(rb'<string\b[^>]*\bid\s*=\s*(?:"([^"]*)"|\x27([^\x27]*)\x27)[^>]*>.*?</string>',re.S)
 def at(root,relative):
     p=(root/relative).resolve()
     if not p.is_relative_to(root):raise SystemExit("path escapes root: "+str(p))
@@ -44,8 +44,8 @@ def encoding(b, native=False):
     try:b.decode("utf-8");return "utf-8-sig"
     except UnicodeDecodeError:return "cp1251"
 def decode_id(b,enc):
-    try:return b.decode(enc)
-    except UnicodeDecodeError:return b.decode("cp1251","replace")
+    try:return html.unescape(b.decode(enc))
+    except UnicodeDecodeError:return html.unescape(b.decode("cp1251","replace"))
 def values(node, tags=LANGS):
     result={}; errors={}
     for lang in tags:
@@ -65,16 +65,16 @@ def extract(b, allow_fragments=False, native=False):
         mode="strict"
         invalid=[]
         # Protect against a non-string-table wrapper producing partial results.
-        ids=collections.Counter(decode_id(m.group(1),enc) for m in ID_RE.finditer(b))
+        ids=collections.Counter(decode_id(m.group(1) if m.group(1) is not None else m.group(2),enc) for m in ID_RE.finditer(b))
         parsed=collections.Counter(n.attrib.get("id","") for n in nodes)
         # XML comments can contain example rows; only actual parsed nodes matter.
     except (ET.ParseError,LookupError,UnicodeDecodeError):
         if not allow_fragments:return "non_strict",[],[],0,enc
         nodes=[];invalid=[];mode="fragment"
-        opens=collections.Counter(decode_id(m.group(1),enc) for m in ID_RE.finditer(b))
+        opens=collections.Counter(decode_id(m.group(1) if m.group(1) is not None else m.group(2),enc) for m in ID_RE.finditer(b))
         closed=collections.Counter()
         for m in ROW_RE.finditer(b):
-            key=decode_id(m.group(1),enc);closed[key]+=1
+            key=decode_id(m.group(1) if m.group(1) is not None else m.group(2),enc);closed[key]+=1
             try:
                 n=ET.fromstring(m.group(0).decode(enc))
                 if n.attrib.get("id")!=key:raise ValueError("ID mismatch")
@@ -99,7 +99,7 @@ for lang in LANGS:
         b=p.read_bytes();is_mod=p.name.lower().startswith("mod_");enc=encoding(b,True)
         snapshots.append({"file":p.name,"sha256":sha(b),"bytes":len(b),"excluded_mod":is_mod})
         for m in ID_RE.finditer(b):
-            key=decode_id(m.group(1),enc);entries[key].append(p.name)
+            key=decode_id(m.group(1) if m.group(1) is not None else m.group(2),enc);entries[key].append(p.name)
             if is_mod:mod_ids.add(key)
             else:active[key]+=1
         mode,rows,invalid,_,enc=extract(b,True,True)

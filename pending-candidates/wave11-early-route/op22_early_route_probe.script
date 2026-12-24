@@ -1,0 +1,187 @@
+-- Isolated, passive genuine early quest route observer. No button presses,
+-- position setters, spawn, quest/task/item writes, teleport calls or saves.
+local TAG,APP,SCRIPTS,CONFIGS,TOKEN="@@TAG@@","@@APP@@","@@SCRIPTS@@","@@CONFIGS@@","@@TOKEN@@"
+local HEADER="OP22_EARLY_ROUTE_SESSION="..TOKEN
+local FILE=APP.."/op22_early_"..TAG..".observe"
+local GATE=APP.."/op22_early_"..TAG..".gate"
+local routes=@@ROUTES@@
+local DRIVE=@@DRIVE@@
+local controller_tick,controller_stop
+local accepted=false;local active=true;local last=0;local last_world;local last_count;local last_inventory;local last_health;local last_level
+local seen={};local captures={};local capture_pending=nil;local route_valid={};local world_cache=nil;local world_sample_at=-10000;local saved_state_loaded=false
+local function norm(p)
+ if type(p)~="string" then return "" end
+ p=(p:gsub("\\","/")):lower():gsub("/+$","");while p:sub(1,2)=="./" do p=p:sub(3) end;return p
+end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+ local function exact(n,rel) if not fs:path_exist(n) then return false end;local p=norm(fs:update_path(n,""));return p==rel or (root~="" and p==root.."/"..rel)end
+ return save_extension()==".scop" and exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIGS)
+end
+local function emit(s)
+ assert(guard(),"wrong isolated aliases")
+ s=tostring(s):gsub(".",function(c)local b=c:byte();if b<32 or b>126 then return string.format("\\x%02X",b) end;return c end)
+ local f=assert(io.open(FILE,"a+"));f:seek("set",0);local h=f:read("*l");if h and h~=HEADER then f:close();error("route session collision") end;f:seek("end",0);if not h then f:write(HEADER.."\n") end;f:write(s.."\n");f:close()
+end
+local function gate()
+ local f=io.open(GATE,"r");if not f then return false end;local h=f:read("*l");f:close();return h==HEADER..":SYNC_OK"
+end
+local function recover()
+ if saved_state_loaded then return end;saved_state_loaded=true
+ local f=io.open(FILE,"r");if not f then return end
+ local header=f:read("*l");if header~=HEADER then f:close();error("route evidence collision") end
+ for l in f:lines() do local x=l:match("^MILESTONE label=(%w+)");if x then seen[x]=true end;local c=l:match("^CAPTURE label=(%w+)");if c then captures[c]=true end end;f:close()
+end
+local function posstr(p)if not p then return "nil" end;return string.format("(%.3f,%.3f,%.3f)",p.x,p.y,p.z)end
+local function dist(p,q)return math.sqrt((p.x-q.x)^2+(p.y-q.y)^2+(p.z-q.z)^2)end
+local function route_pos(node)return {x=node[2],y=node[3],z=node[4]}end
+local function verify_route(name)
+ local rows=routes[name];if not rows then return false end
+ if route_valid[name]~=nil then return route_valid[name] end
+ local maxerr=0
+ for _,node in ipairs(rows) do
+  if not level.valid_vertex_id(node[1]) then emit("ROUTE_VERIFY_FAIL level="..name.." invalid_node="..node[1]);route_valid[name]=false;return false end
+  local p=level.vertex_position(node[1]);local e=dist(p,route_pos(node));maxerr=math.max(maxerr,e)
+  if e>.08 then emit("ROUTE_VERIFY_FAIL level="..name.." node="..node[1].." err="..e);route_valid[name]=false;return false end
+ end
+ route_valid[name]=true;emit(string.format("ROUTE_NATIVE_MAP_MATCH level=%s verified_nodes=%d max_error_m=%.5f",name,#rows,maxerr));return true
+end
+local function route_hint(actor,name)
+ local rows=routes[name];if not rows or not verify_route(name) then return "route_unavailable" end
+ local pos=actor:position();local best,d=1,math.huge
+ for i,node in ipairs(rows) do local x=dist(pos,route_pos(node));if x<d then best,d=i,x end end
+ local av=actor:level_vertex_id();if not level.valid_vertex_id(av) then av=level.vertex_id(pos) end
+ if not level.valid_vertex_id(av) then return "actor_no_native_ai_node" end
+ -- Only a short native directed ray hint, never a path setter or proof of collision safety.
+ local next_i,vertex=nil,nil
+ if d<=8 and level.is_accessible_vertex_id(av) then
+  local base=level.vertex_position(av)
+  for i=best+1,math.min(#rows,best+18) do
+   local q=route_pos(rows[i]);local dist_to=dist(base,q)
+   if dist_to>.3 and dist_to<=5.0 and level.is_accessible_vertex_id(rows[i][1]) then
+    local dir=vector():set(q.x-base.x,q.y-base.y,q.z-base.z)
+    local v=level.vertex_in_direction(av,dir,dist_to)
+    if level.valid_vertex_id(v) and dist(level.vertex_position(v),q)<=.8 then next_i,vertex=i,v end
+   end
+  end
+ end
+ return string.format("route_index=%d/%d nearest_dist=%.3f actor_vertex=%d hint_index=%s hint_vertex=%s hint_native_ray_vertex=%s hint_pos=%s",best,#rows,d,av,tostring(next_i),tostring(next_i and rows[next_i][1]),tostring(vertex),next_i and posstr(route_pos(rows[next_i])) or "nil")
+end
+local flags={"zvezdochet_talk_start","x_first_run","global_dialogs","helping_fox","kordon_doctor_dialog_start","peshera_go","arhara_shaxter_start","encyclopedy","biznes_remove_special_item","teleport_started","open_door_sidor","save_prohibited","paused_on_load"}
+local sections={"device_pda","snp_pda1","medkit","wpn_pm","snotvornoe_tele","shaxter_tele","af_dik_1","af_part_monolit","af_power_3","wpn_usas20","exo_military_outfit","wpn_eagle_mark","af_vyvert_green","karta_peschera","medkit_scientic","akkumulytor","wpn_addon_scope_cmore"}
+local required={af_dik_1=5,af_part_monolit=1,af_power_3=1,wpn_usas20=1,exo_military_outfit=1,wpn_eagle_mark=1,af_vyvert_green=1,karta_peschera=1}
+local function info(actor)local out={};for _,k in ipairs(flags) do out[k]=actor:has_info(k) end;return out end
+local function counts(actor)
+ local out={};for _,k in ipairs(sections) do out[k]=0 end
+ actor:iterate_inventory(function(dummy,item)local k=item:section();if out[k]~=nil then out[k]=out[k]+1 end;return false end,actor)
+ return out
+end
+local function kv(t)
+ local keys={};for k in pairs(t) do keys[#keys+1]=k end;table.sort(keys);local out={};for _,k in ipairs(keys) do out[#out+1]=k.."="..tostring(t[k])end;return table.concat(out," ")
+end
+local function task_state(actor)
+ local q=actor:get_task("storyline_eliminate_gunslinger",false);if not q then return "absent",false end;local n=q:get_objectives_cnt();local ok=n==3;local states={}
+ for i=0,n-1 do local obj=q:get_objective(i);local st=obj and obj:get_state();states[#states+1]=i..":"..(st==task.in_progress and "in_progress" or tostring(st));ok=ok and st==task.in_progress end
+ return "count="..n.." states="..table.concat(states,","),ok
+end
+-- Cache scalar observations only; never retain native CSE userdata across actor frames or teardown.
+local function record(o)
+ if not o then return nil end;local p=o.position
+ return {id=o.id,section=o:section_name(),pos=p and {x=p.x,y=p.y,z=p.z} or nil,graph=o.m_game_vertex_id,node=o.m_level_vertex_id,parent=o.parent_id,client=level.object_by_id(o.id)~=nil}
+end
+local function object_detail(o)
+ if not o then return "absent" end;return string.format("id=%d section=%s pos=%s graph=%s node=%s client=%s parent=%s",o.id,o.section,posstr(o.pos),tostring(o.graph),tostring(o.node),tostring(o.client),tostring(o.parent))
+end
+local function world_scan()
+ local out={doctor=record(server_object("doktor1")),miner=record(server_object("peshera_shaxter")),cordon_box=record(server_object("l01_escape_inventory_box_0003")),cave_box={},artifact={}}
+ alife():iterate_alife_objects(function(o)
+  if not o then return end;local k=o:section_name()
+  local p=o.position
+  if k=="m_inventory_box16" and p and o.m_game_vertex_id==2880 and o.m_level_vertex_id==32285 and dist(p,{x=-.047491822391748,y=-2.4808914661407,z=-9.304651260376})<.08 then out.cave_box[#out.cave_box+1]=record(o) elseif k=="af_part_monolit" and p and o.m_game_vertex_id==2880 and o.m_level_vertex_id==32286 and dist(p,{x=.101,y=-2.429,z=-8.607})<.10 then out.artifact[#out.artifact+1]=record(o) end
+ end)
+ local box=out.cave_box[1];out.box_items={};out.cordon_items={}
+ alife():iterate_alife_objects(function(o)
+  if not o then return end;local bag=box and o.parent_id==box.id and out.box_items or out.cordon_box and o.parent_id==out.cordon_box.id and out.cordon_items
+  if bag then local section=o:section_name();bag[section]=(bag[section] or 0)+1 end
+ end)
+ return out
+end
+local function read_world(now,force)
+ if world_cache and not force and now-world_sample_at<5000 then return world_cache end
+ world_sample_at=now;world_cache=world_scan();local w=world_cache
+ local lines={"doctor "..object_detail(w.doctor),"miner "..object_detail(w.miner),"cordon_box "..object_detail(w.cordon_box),"cave_box_count="..#w.cave_box,"artifact_count="..#w.artifact,"cave_box_items "..kv(w.box_items),"cordon_box_items "..kv(w.cordon_items)}
+ for _,o in ipairs(w.cave_box) do lines[#lines+1]="cave_box "..object_detail(o) end;for _,o in ipairs(w.artifact) do lines[#lines+1]="artefact "..object_detail(o) end
+ local sig=table.concat(lines,"; ");if sig~=last_world then emit("WORLD_NATIVE "..sig);last_world=sig end
+ return w
+end
+local function actual_talk(actor,o)
+ if not o or not actor:is_talking() then return false end;local live=level.object_by_id(o.id);local p=actor:get_talk_partner();local top=level.main_input_receiver()
+ if not live or not p or p:id()~=o.id or not top or not top:IsShown() then return false end
+ local d=top:FindWindow("----CUITalkDialogWnd");local q=top:FindWindow("---UIQuestionsList");local a=top:FindWindow("---UIAnswersList")
+ return d and d:IsShown() and q and q:IsShown() and a and a:IsShown()
+end
+local function box_open(w)
+ local menu=ActorMenu.get_actor_menu();if not menu or not menu:IsShown() or menu:GetMenuMode()~=EMenuMode.mmDeadBodySearch or not w.cave_box[1] then return false end
+ local b=menu:GetInvBox();return b and b:id()==w.cave_box[1].id
+end
+local function normal(actor)
+ return actor:alive() and not actor:is_talking() and not level.main_input_receiver() and level.is_ui_shown() and app_ready() and device().precache_frame==0 and not device():is_paused() and not game.has_active_tutorial()
+end
+local function danger(actor)
+ local p=actor:position();local near=0;local min=math.huge
+ -- Same native relation tests as OP scripts, only actual online creatures.
+ for id,o in pairs(db.creatures or {}) do
+  if o and o:id()~=actor:id() and isAliveEntity(o) then local d=dist(p,o:position());if d<25 and (actor:relation(o)==game_object.enemy or o:relation(actor)==game_object.enemy) then near=near+1;min=math.min(min,d) end end
+ end
+ return near,min
+end
+local function snapshot(label,details,when)
+ if seen[label] then return end;seen[label]=true;emit("MILESTONE label="..label.." "..details.." epoch="..os.time().." frame="..device().frame)
+ if not (DRIVE and label=="DOCTOR_TALK_OPEN") and not captures[label] and not capture_pending then capture_pending={label=label,at=time_global()+800,frame=device().frame+3,check=when} end
+end
+local function capture_tick(actor,w)
+ if not capture_pending then return end;local e=capture_pending
+ if time_global()<e.at or device().frame<e.frame then return end
+ capture_pending=nil;if e.check and not e.check(actor,w) then emit("CAPTURE_PARTIAL label="..e.label.." native_state_changed_before_render");return end
+ local ok,err=pcall(function()get_console():execute("screenshot op22_early_"..TAG.."_"..e.label)end)
+ if ok then captures[e.label]=true;emit("CAPTURE label="..e.label.." epoch="..os.time().." frame="..device().frame.." tag="..TAG)else emit("CAPTURE_PARTIAL label="..e.label.." error="..tostring(err))end
+end
+local function inner(actor)
+ if not active or not guard() then return end;recover();local now=time_global()
+ if not accepted then
+  if not gate() then if not last_level then emit("WAIT_ACTUAL_SECOND_SYNC_GATE");last_level="waiting" end;return end
+  local setting=op22_compat.param_get("pause_on_load");emit("SYNC_GATE_ACCEPTED actual_pause_on_load="..tostring(setting));if setting~="off" then emit("PARTIAL WRONG_ISOLATED_LOAD_OPTION");active=false;return end;accepted=true;last_level=nil
+ end
+ if not actor or not db.actor or not level.present() then return end
+ if not actor:alive() then emit("PARTIAL ACTOR_NOT_ALIVE no_input_assistance");active=false;return end
+ local levelname=level.name();local changed=last_level~=levelname
+ if changed then emit("LEVEL_NATIVE name="..levelname.." actor_id="..actor:id().." pos="..posstr(actor:position()).." frame="..device().frame);last_level=levelname;last=0;world_cache=nil;last_count=nil;last_inventory=nil end
+ if levelname~="l01_escape" and levelname~="peshera" then emit("PARTIAL UNEXPECTED_LEVEL "..levelname);active=false;return end
+ if now-last<1000 and not changed then if world_cache then capture_tick(actor,world_cache)end;return end;last=now
+ local f=info(actor);local c=counts(actor);local q,qok=task_state(actor);local inventory_sig=kv(c);local w=read_world(now,changed or last_inventory~=inventory_sig);last_inventory=inventory_sig
+ local sig=inventory_sig.." | "..kv(f).." | task="..q
+ if sig~=last_count then emit("STATE_NATIVE "..sig);last_count=sig end
+ local hp=actor.health;local hurt=last_health and hp<last_health-.005;last_health=hp;local en,mind=0,math.huge;local ok,a,b=pcall(danger,actor);if ok then en,mind=a,b end
+ local p=actor:position();emit(string.format("ROUTE_PROGRESS level=%s pos=%s health=%.5f damage_since_last=%s enemy_near_25m=%s enemy_min_dist=%s %s",levelname,posstr(p),hp,tostring(hurt==true),tostring(ok and en or "unknown"),tostring(ok and mind or "unknown"),route_hint(actor,levelname)))
+ if not seen.SEED_BASELINE then
+  if levelname~="l01_escape" or not f.zvezdochet_talk_start or not f.x_first_run or not f.global_dialogs or f.helping_fox or f.kordon_doctor_dialog_start or f.peshera_go or f.arhara_shaxter_start or c.medkit~=1 or c.wpn_pm~=1 or c.snotvornoe_tele~=0 or c.shaxter_tele~=0 or not qok or story_object(91)~=nil then emit("PARTIAL START_SEED_MISMATCH");active=false;return end
+  if normal(actor) then snapshot("SEED_BASELINE","fresh_IX_postquest flag/items/task exact; native_guide_matched="..tostring(route_valid[levelname]),normal) end
+ end
+ if levelname=="l01_escape" and actual_talk(actor,w.doctor) then snapshot("DOCTOR_TALK_OPEN","actual_native_partner="..w.doctor.id,function(a,x)return actual_talk(a,x.doctor)end) end
+ if f.helping_fox and f.kordon_doctor_dialog_start and c.snotvornoe_tele>=1 and #w.cave_box>=1 and #w.artifact>=1 and not f.peshera_go then snapshot("DOCTOR_QUEST_REWARD","sleep_item="..c.snotvornoe_tele.." medkit="..c.medkit.." cave_box_count="..#w.cave_box.." artifact_count="..#w.artifact,function(a,x)return a:has_info("kordon_doctor_dialog_start") and a:object("snotvornoe_tele")~=nil end) end
+ if levelname=="peshera" and f.peshera_go and normal(actor) then snapshot("CAVE_ENTRY","actual_level=peshera sleep_item="..c.snotvornoe_tele.." cordon_box="..object_detail(w.cordon_box),normal)end
+ if levelname=="peshera" and box_open(w) then snapshot("CAVE_BOX_OPEN","actual_native_invbox="..w.cave_box[1].id.." native_contents="..kv(w.box_items),function(a,x)return box_open(x)end)end
+ local all=true;for section,n in pairs(required) do all=all and c[section]>=n end
+ if levelname=="peshera" and all then snapshot("CAVE_REQUIRED_ITEMS_READY","actual_actor_counts "..kv(c),function(a,x)local n=counts(a);for k,v in pairs(required) do if n[k]<v then return false end end;return true end)end
+ if levelname=="peshera" and actual_talk(actor,w.miner) then snapshot("MINER_TALK_OPEN","actual_native_partner="..w.miner.id,function(a,x)return actual_talk(a,x.miner)end)end
+ if levelname=="peshera" and f.arhara_shaxter_start and f.encyclopedy and c.shaxter_tele>=1 then snapshot("MINER_HANDIN_REWARD","flag true, actual return item="..c.shaxter_tele,function(a,x)return a:has_info("arhara_shaxter_start") and a:object("shaxter_tele")~=nil end)end
+ if levelname=="l01_escape" and seen.CAVE_ENTRY and f.arhara_shaxter_start and not f.peshera_go and normal(actor) then snapshot("RETURN_CORDON","native_return_level and original state",normal)end
+ capture_tick(actor,w)
+end
+@@CONTROLLER@@
+function tick(actor)
+ local ok,err=pcall(inner,actor);if not ok and active then pcall(emit,"OBSERVER_ERROR "..tostring(err));active=false end
+ if not active and controller_stop then pcall(controller_stop,"passive_observer_failed") end
+ if active and accepted and controller_tick then local cok,cerr=pcall(controller_tick,actor);if not cok then pcall(controller_stop,"controller_error_"..tostring(cerr)) end end
+end
+function stop()if controller_stop then pcall(controller_stop,"actor_teardown")end;pcall(emit,"ACTOR_TEARDOWN passive observer; native level unload may resume same session")end

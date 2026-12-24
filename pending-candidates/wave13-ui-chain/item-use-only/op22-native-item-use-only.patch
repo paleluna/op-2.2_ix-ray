@@ -1,0 +1,125 @@
+--- a/src/xrGame/inventory_item.h
++++ b/src/xrGame/inventory_item.h
+@@ -103,12 +103,14 @@
+ 
+ 	Flags16	m_flags;
+ 	bool m_can_trade = true;
++    bool m_op22_use_only = false; // original OP flag bit collides with IX FCanStack; separate bool
+ public:
+ 	CInventoryItem();
+ 	virtual	~CInventoryItem();
+ 
+ public:
+ 	virtual void Load(const char* section);
++    bool Op22UseOnly() const { return m_op22_use_only; }
+ 	void ReadCustomTextAndMarks(const char* section);
+ 	void Read3dStaticsData(const char* section);
+ 	shared_str GetIconVisualName() const;
+--- a/src/xrGame/inventory_item.cpp
++++ b/src/xrGame/inventory_item.cpp
+@@ -92,6 +92,7 @@
+ 
+ void CInventoryItem::Load(const char* section)
+ {
++    m_op22_use_only = READ_IF_EXISTS(pSettings, r_bool, section, "item_use_only", false);
+ 	CHitImmunity::LoadImmunities(pSettings->r_string(section, "immunities_sect"), pSettings);
+ 
+ 	// FFx0001 ++ begin
+--- a/src/xrServerEntities/xrMessages.h
++++ b/src/xrServerEntities/xrMessages.h
+@@ -181,6 +181,8 @@
+ 	GE_STALKER_ANIMATION,
+ 	GE_TRADER_FLAGS,
+ 
++    // OP22 original item_use_only used a separate event. Append without shifting IX IDs.
++    GEG_OP22_PLAYER_ITEM_USE_ONLY,
+ 	GE_FORCEDWORD				= u32(-1)
+ };
+ 
+--- a/src/xrGame/ui/UIActorMenuBase_events.cpp
++++ b/src/xrGame/ui/UIActorMenuBase_events.cpp
+@@ -152,6 +152,18 @@
+ 
+ void CUIActorMenuBase::SendEvent_Item_Eat(PIItem pItem, u16 recipient)
+ {
++    // Legacy separate 0x35 event was a nonconsuming actor-owned use only.
++    if(pItem && pItem->Op22UseOnly())
++    {
++        if(!IsGameTypeSingle() || pItem->parent_id()!=recipient)
++            return;
++        NET_Packet event;
++        CGameObject::u_EventGen(event, GEG_OP22_PLAYER_ITEM_USE_ONLY, recipient);
++        event.w_u16(pItem->object().ID());
++        CGameObject::u_EventSend(event);
++        clear_highlight_lists();
++        return;
++    }
+ 	if (pItem->parent_id() != recipient)
+ 	{
+ 		if (!GetInventoryOwner()->inventory().CanTakeItem(pItem))
+@@ -801,6 +813,15 @@
+ 		return false;
+ 	}
+ 	PIItem item	= (PIItem)cell_itm->m_pData;
++    if (!item) return false;
++    if (item->Op22UseOnly())
++    {
++        if (!IsGameTypeSingle() || !GetInventoryOwner() || item->parent_id() != GetInventoryOwner()->object_id() || !item->Useful())
++            return false;
++        SendEvent_Item_Eat(item, GetInventoryOwner()->object_id());
++        PlaySnd(eItemUse);
++        return true;
++    }
+ 
+ 	CBottleItem*	pBottleItem		= smart_cast<CBottleItem*>	(item);
+ 	CMedkit*		pMedkit			= smart_cast<CMedkit*>		(item);
+--- a/src/xrGame/ui/UIActorMenuBase_props.cpp
++++ b/src/xrGame/ui/UIActorMenuBase_props.cpp
+@@ -145,7 +145,7 @@
+     }
+ 
+ 	//ability to set eat string from settings
+-	act_str = READ_IF_EXISTS(pSettings, r_string, section_name, "default_use_text", 0);
++	act_str = item->Op22UseOnly() && IsGameTypeSingle() ? "st_use" : READ_IF_EXISTS(pSettings, r_string, section_name, "default_use_text", 0);
+ 	if (act_str)
+ 	{
+ 		m_UIPropertiesBox->AddItem(act_str, nullptr, INVENTORY_EAT_ACTION);
+--- a/src/xrGame/Actor_Events.cpp
++++ b/src/xrGame/Actor_Events.cpp
+@@ -219,6 +219,20 @@
+ 			HudAnimator()->ItemAnimator()->StartAnimator(animator_section);
+ 		}
+ 	}break;
++    case GEG_OP22_PLAYER_ITEM_USE_ONLY:
++    {
++        P.r_u16(id);
++        if(!IsGameTypeSingle() || !g_Alive()) break;
++        CObject* obj=Level().Objects.net_Find(id);
++        if(!obj || obj->getDestroy() || obj->H_Parent()!=this) break;
++        CGameObject* game_object=obj->cast_game_object();
++        CInventoryItem* item=game_object?game_object->cast_inventory_item():nullptr;
++        if(!item || !item->Op22UseOnly() || item->m_pInventory!=&inventory()) break;
++        // Original OP CActor::OnEvent case 0x35 invoked actor callback.use_object only;
++        // unlike eat, no UseBy, condition/portion decrement, removal, or inventory move.
++        callback(GameObject::eUseObject)(game_object->lua_game_object());
++        break;
++    }
+ 	case GEG_PLAYER_ITEM2SLOT:
+ 	case GEG_PLAYER_ITEM2BELT:
+ 	case GEG_PLAYER_ITEM2RUCK:
+--- a/src/xrGame/xrServer.cpp
++++ b/src/xrGame/xrServer.cpp
+@@ -2975,6 +2975,13 @@
+ #endif
+ 		}
+ 		break;
++        case GEG_OP22_PLAYER_ITEM_USE_ONLY:
++        {
++            // Single-player only; the destination actor revalidates exact item ownership.
++            if(IsGameTypeSingle() && SV_Client)
++                SendTo(SV_Client->ID, P, net_flags(true, true));
++        }
++        break;
+ 		case GEG_PLAYER_ACTIVATE_SLOT:
+ 		case GEG_PLAYER_ITEM_EAT:
+ 		{

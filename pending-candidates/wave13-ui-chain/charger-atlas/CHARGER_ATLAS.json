@@ -1,0 +1,79 @@
+{
+  "file": "gamedata/configs/ui/textures_descr/op22_charger_atlas.xml",
+  "before_sha256": null,
+  "after_sha256": "893b80377c05d2da1edf317d9b5c5316d30f218910bc81f32becaad91158e0e2",
+  "source_xml": {
+    "archive": "gamedata.db_bdata_0",
+    "record": "config/ui/ui_inventory2.xml",
+    "offset": 47672665,
+    "bytes": 9791,
+    "packed_bytes": 9791,
+    "crc32": "27816d42",
+    "sha256": "1c4676af561c23ede07dee57bfa6ae56dbf3f5ac72ded3780564a77abadfe774"
+  },
+  "source_dds": {
+    "archive": "gamedata.db_textures_6",
+    "record": "textures/ui/ui_inventory2.dds",
+    "offset": 1191362437,
+    "bytes": 2097280,
+    "packed_bytes": 2097280,
+    "crc32": "39381d9f",
+    "sha256": "c624d7d724359cfd78839ce08161f6ae355538b5216568091906d61604fa7fab"
+  },
+  "dev_dds_exact_sha256": "c624d7d724359cfd78839ce08161f6ae355538b5216568091906d61604fa7fab",
+  "atlas_size": [
+    2048,
+    1024
+  ],
+  "descriptor": [
+    {
+      "id": "ui_inv_exo_power_progress",
+      "x": "1500",
+      "y": "750",
+      "width": "160",
+      "height": "16"
+    },
+    {
+      "id": "ui_inv_pzu",
+      "x": "1288",
+      "y": "976",
+      "width": "111",
+      "height": "18"
+    },
+    {
+      "id": "ui_inv_pzu_s",
+      "x": "1288",
+      "y": "1002",
+      "width": "80",
+      "height": "18"
+    }
+  ],
+  "consumers": {
+    "ui_inv_exo_power_progress": [
+      "carbody_item_21.xml",
+      "carbody_new_1366x768.xml",
+      "carbody_new_16x10.xml",
+      "carbody_new_21.xml",
+      "inventory_item_21.xml",
+      "inventory_item_fly.xml",
+      "inventory_item_fly_1280x720.xml",
+      "inventory_item_fly_16.xml",
+      "inventory_item_fly_16x10.xml",
+      "inventory_item_fly_21.xml",
+      "inventory_new_21.xml",
+      "trade_item_21.xml",
+      "charger_viewer.xml",
+      "charger_viewer_16.xml",
+      "charger_viewer_21.xml"
+    ],
+    "ui_inv_pzu": [
+      "charger_viewer_16.xml",
+      "charger_viewer_21.xml"
+    ],
+    "ui_inv_pzu_s": [
+      "charger_viewer.xml"
+    ]
+  },
+  "native_loader": "CUITextureMaster::ParseShTexInfo reads configs/ui/textures_descr/*.xml, file/name, default scale=1, unique texture IDs; no conflicting active entries.",
+  "scope": "Original archive text regions on exact already present DEV original backing DDS; no asset copy, no replacement of stock/legacy atlas, no broad texture registration."
+}

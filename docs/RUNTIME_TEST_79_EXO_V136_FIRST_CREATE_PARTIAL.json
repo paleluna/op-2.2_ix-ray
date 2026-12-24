@@ -1,0 +1,92 @@
+{
+  "test": "RUNTIME_TEST_79_EXO_V136_FIRST_CREATE_PARTIAL",
+  "status": "PARTIAL actual native v118 preplaced Exo read and v136 bread mass roundtrip pass; public m_netpk STATE-only mode1 fatal before Exo battery operation/save",
+  "scope": "Genuine fresh game, original intro completed, only caller-created disposable bread/Exo/battery; no original OP saved games. No claim battery API, save/reload, UI, movement or physical transfer validated.",
+  "controlled_pid": 30788,
+  "runner": {
+    "test": "wave11-exos01-create",
+    "bin": "bin_ixray_wave11",
+    "command": "-fsltx fsgame_exo_exos01.ltx -silent_error_mode -start server(all/single/alife/new) client(localhost)",
+    "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "natural_exit": false,
+    "ended_by_test": true,
+    "termination_reason": "confirmed_fatal",
+    "elapsed_seconds": 204.5,
+    "exit_code": -1,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-19.04.50-paleluna.log",
+    "log_sha256": "071273DD581F21F0ABB5D92179018795B7CF246A749AA2A11D34FBB82957D7D3",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [
+      "[LUA] Error: [string \"m_netpk\"]:1237: attempt to index local 'uppk' (a nil value)",
+      "[LUA] Error: [string \"m_netpk\"]:1237: attempt to index local 'uppk' (a nil value)"
+    ],
+    "fatal_fields": [
+      "[error]Expression    : !ErrorCode",
+      "[error]Function      : CScriptStorage::print_output",
+      "[error]Line          : 584",
+      "[error]Description   : see call_stack for details!",
+      "[error]Expression    : fatal error",
+      "[error]Function      : CScriptEngine::lua_error",
+      "[error]Line          : 75",
+      "[error]Description   : <no expression>"
+    ],
+    "stack": [
+      "Frame 1: xrScripts!CScriptEngine::lua_error+0xB1 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrScripts\\script_engine.cpp:72",
+      "Frame 2: xrGame!luabind::detail::proxy_member_void_caller<unsigned int const *>::~proxy_member_void_caller<unsigned int const *>+0x5F - C:\\2. Git\\op-2.2_ix-ray\\.local\\build\\Engine-x64-Windows\\_deps\\luabind-src\\luabind\\include\\luabind\\detail\\call_member.hpp:286",
+      "Frame 3: xrGame!CScriptBinderObjectWrapper::shedule_Update+0x8E - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\script_binder_object_wrapper.cpp:152",
+      "Frame 4: xrGame!CScriptBinder::shedule_Update+0x7A - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\script_binder.cpp:160",
+      "Frame 5: xrGame!CEntity::shedule_Update+0x2D - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Entity.cpp:344",
+      "Frame 6: xrGame!CEntityAlive::shedule_Update+0x17A - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\entity_alive.cpp:255",
+      "Frame 7: xrGame!CActor::shedule_Update+0x119 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Actor.cpp:2802",
+      "Frame 8: xrEngineCore!CSheduler::Update+0x1F0 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\xrSheduler.cpp:367",
+      "Frame 9: xrEngineCore!XRay::Engine::GameThread+0x1C0 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\EngineThreading.cpp:62",
+      "Frame 10: CONCRT140!Concurrency::details::_AsyncTaskCollection::_Destroy+0x807",
+      "Frame 11: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x262A",
+      "Frame 12: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x188A",
+      "Frame 13: CONCRT140!Concurrency::details::_TaskCollection::_Schedule+0xBD0",
+      "Frame 14: KERNEL32!BaseThreadInitThunk+0x17",
+      "Frame 15: ntdll!RtlUserThreadStart+0x2C",
+      "Frame 1: xrScripts!CScriptEngine::lua_error+0x11F - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrScripts\\script_engine.cpp:76",
+      "Frame 2: xrGame!luabind::detail::proxy_member_void_caller<unsigned int const *>::~proxy_member_void_caller<unsigned int const *>+0x5F - C:\\2. Git\\op-2.2_ix-ray\\.local\\build\\Engine-x64-Windows\\_deps\\luabind-src\\luabind\\include\\luabind\\detail\\call_member.hpp:286",
+      "Frame 3: xrGame!CScriptBinderObjectWrapper::shedule_Update+0x8E - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\script_binder_object_wrapper.cpp:152",
+      "Frame 4: xrGame!CScriptBinder::shedule_Update+0x7A - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\script_binder.cpp:160",
+      "Frame 5: xrGame!CEntity::shedule_Update+0x2D - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Entity.cpp:344",
+      "Frame 6: xrGame!CEntityAlive::shedule_Update+0x17A - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\entity_alive.cpp:255",
+      "Frame 7: xrGame!CActor::shedule_Update+0x119 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\Actor.cpp:2802",
+      "Frame 8: xrEngineCore!CSheduler::Update+0x1F0 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\xrSheduler.cpp:367",
+      "Frame 9: xrEngineCore!XRay::Engine::GameThread+0x1C0 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrEngine\\EngineThreading.cpp:62",
+      "Frame 10: CONCRT140!Concurrency::details::_AsyncTaskCollection::_Destroy+0x807",
+      "Frame 11: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x262A",
+      "Frame 12: CONCRT140!Concurrency::scheduler_resource_allocation_error::get_error_code+0x188A",
+      "Frame 13: CONCRT140!Concurrency::details::_TaskCollection::_Schedule+0xBD0",
+      "Frame 14: KERNEL32!BaseThreadInitThunk+0x17",
+      "Frame 15: ntdll!RtlUserThreadStart+0x2C"
+    ],
+    "reached_new_game": true
+  },
+  "closure": "Runner terminated exact controlled process after confirmed fatal. No engine remains from this test.",
+  "isolated_appdata": "_appdata_ixray_exo_exos01",
+  "isolated_scripts": "_op22_exo_scripts_exos01",
+  "schema_sha256": "a756026e0b99db0284ae1eb53322c980dffe8eb7b77e267225bde72cc83744a5",
+  "fixture_manifest_sha256": "32eaaf644193f0be6106869b2d0a3a10bb36d3e060e3e395c7fa1a5fefb6232a",
+  "actual_probe_sha256": "1f8c5e92c2a1b0a936976c8c91f711b654b1ca576814eabbfa4cdad4a0cd948b",
+  "actual_probe": [
+    "INTRO_NORMAL_READY actual flag=true retry_timer=false tutorial=false HUD=true four_stable_ticks=true",
+    "MAP_PREPLACED_READ_PASS name=jup_outfit_1 id=4748 section=outfit_lethalspeed_exo_m2 mass=18.000000 original_template_v118 read_only=true",
+    "DISPOSABLE_CREATED bread=39437 exo=39438 battery=39439 exact_actor=0 no_story_writes=true",
+    "BREAD_MASS_ROUNDTRIP_PASS id=39437 override_false=0 override_true=1 base=0.300000 changed=0.675000 exact_state_update=true"
+  ],
+  "final_disposable_save_present": false,
+  "ordinary_auto_save_only": [
+    "all.scop"
+  ],
+  "failure": {
+    "lua": "m_netpk:1237 attempt to index local uppk (a nil value)",
+    "caller": "op22_exo_wave11_probe:88 noop (owned_ready line150, STATE-only mode1)",
+    "classification": "Real public m_netpk mode-local diagnostic bug already independently staged for mode-safe repair; not evidence of native battery implementation failure."
+  },
+  "other_observation": "Engine log rejection parent_id=5502 entity_id=39190 frame8807 preceded all fixture allocations; separate world/NPC observation not caused by fixture.",
+  "next": "Exact mode-safe a476 candidate in new seeded isolated alias, no live schema modification; then same-callback save and reload."
+}

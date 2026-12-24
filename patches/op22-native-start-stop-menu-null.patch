@@ -1,0 +1,42 @@
+--- a/src/xrGame/level_script.cpp
++++ b/src/xrGame/level_script.cpp
+@@ -573,6 +573,14 @@
+ 
+ void start_stop_menu(CUIDialogWnd* pDialog, bool bDoHideIndicators)
+ {
++	// Original OP intentionally accepts nil (traceback then no-op).
++	if (!pDialog)
++	{
++		Msg("~ [OP22 UI] level.start_stop_menu received nil dialog; no-op");
++		if (g_pScriptEngine && g_pScriptEngine->lua())
++			g_pScriptEngine->print_stack();
++		return;
++	}
+ 	if(pDialog->IsShown())
+ 		pDialog->HideDialog();
+ 	else
+--- a/src/xrUI/Widgets/UIDialogHolder.cpp
++++ b/src/xrUI/Widgets/UIDialogHolder.cpp
+@@ -10,6 +10,7 @@
+ #include "../xrEngine/xr_object.h"
+ #include "../../xrEngine/GamepadService.h"
+ #include "Widgets/UIStatic.h"
++#include "../../xrScripts/script_engine.h"
+ 
+ dlgItem::dlgItem(CUIWindow* pWnd)
+ {
+@@ -92,6 +93,14 @@
+ 
+ void CDialogHolder::StartStopMenu(CUIDialogWnd* pDialog, bool bDoHideIndicators)
+ {
++	// Original OP intentionally accepts nil (traceback then no-op).
++	if (!pDialog)
++	{
++		Msg("~ [OP22 UI] CDialogHolder::start_stop_menu received nil dialog; no-op");
++		if (g_pScriptEngine && g_pScriptEngine->lua())
++			g_pScriptEngine->print_stack();
++		return;
++	}
+ 	xrCriticalSectionGuard Guard(DialogsLock);
+ 	if (pDialog->IsShown())
+ 		StopMenu(pDialog);

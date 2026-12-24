@@ -1,0 +1,73 @@
+{
+  "result": "PARTIAL_ACTUAL_NATIVE_GRID_BLOCKED_VIEWER_XML_FONT",
+  "run": {
+    "tag": "grid01",
+    "bin": "bin_ixray_wave13",
+    "pid": 28768,
+    "command": "-fsltx fsgame_grid_grid01.ltx -silent_error_mode -start server(op22_grid_grid01_seed/single/alife/load) client(localhost)",
+    "reason": "confirmed_fatal",
+    "elapsed_seconds": 34.1,
+    "exit_code": -1,
+    "log": "D:\\2. Games\\2. InstalledGames\\\u041e\u041f-2.2. dev\\_appdata_ixray_grid_grid01\\logs\\ixray-2026.12.23-20.32.35-paleluna.log",
+    "proof": "D:\\2. Games\\2. InstalledGames\\\u041e\u041f-2.2. dev\\_appdata_ixray_grid_grid01\\op22_script_grid_grid01.probe",
+    "engine_sha": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "game_sha": "50B53AE6F62D8F101ED5412D1D06E74F3225D3A6079AE0828801AF3AFBEED4BC"
+  },
+  "proof": [
+    "SEED_POSTQUEST_CONFIRMED actual zvez/first_run/global_dialogs flags and absent story91 read-only",
+    "NATIVE_OPTION_PAUSE_OFF actual op22_params.ltx; isolated config only",
+    "INTRO_NORMAL_READY actual flag=true tutorial=false HUD=true four_stable_ticks=true",
+    "SPAWN_DISPOSABLE_IDS charger=1287 battery=1473 fuel=1369 container=1288 seed_health=0.058154825121164 no_positive_art_spawned",
+    "DISPOSABLE_ACTUAL_READY charger_mass=2 container_mass=4 passive_nonpositive_samples=true",
+    "NATIVE_INVENTORY_KEY_OPEN current_bound_dik=12",
+    "ACTUAL_NATIVE_INVENTORY_RECEIVER tagged actual top from bound kINVENTORY; no CoP-only getter",
+    "NATIVE_USE_EVENT id=1287 section=portable_charger event=72 real_actor_callback_expected"
+  ],
+  "fatal": [
+    "FATAL ERROR",
+    "",
+    "[error]Expression    : pTmpFont",
+    "[error]Function      : CUIXmlInit::InitText",
+    "[error]File          : C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrUI\\UIXmlInit.cpp",
+    "[error]Line          : 393",
+    "[error]Description   : Cannot initialize text without font",
+    "[error]Argument 0    : ui\\charger_viewer_16.xml",
+    "[error]Argument 1    : dialog:view_what:charge_timer:text",
+    "",
+    "stack trace:",
+    "Frame 1: xrUI!CUIXmlInit::InitText+0x110 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrUI\\UIXmlInit.cpp:394",
+    "Frame 2: xrUI!CUIXmlInit::InitStatic+0xE9 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrUI\\UIXmlInit.cpp:180",
+    "Frame 3: xrGame!CScriptXmlInit::InitStatic+0x73 - C:\\2. Git\\op-2.2_ix-ray\\.local\\ixray-source\\src\\xrGame\\ScriptXMLInit.cpp:548",
+    "Frame 4: luabind!luabind::detail::class_rep::function_dispatcher+0x195 - C:\\2. Git\\op-2.2_ix-ray\\.local\\build\\Engine-x64-Windows\\_deps\\luabind-src\\luabind\\src\\class_rep.cpp:747"
+  ],
+  "source_build_scope": "Wave13 paired v137; direct original freshly created IX v135 seed load, bound native inventory key, actual actor native use-only event72 \u2192 original charger constructor. Fatal before actual viewer construction, no cell transfer/ejection or container evidence. No screenshot or new save.",
+  "immutable_seed_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "immutable_seed_copy_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "artifacts": {
+    "_appdata_ixray_grid_grid01/op22_script_grid_grid01.probe": {
+      "sha256": "cd7cbf0df05d3e2c5b358b5394fd7c70dc7252261a6bf0301a97083db02e111a",
+      "bytes": 700
+    },
+    "_appdata_ixray_grid_grid01/logs/ixray-2026.12.23-20.32.35-paleluna.log": {
+      "sha256": "ca44be8f4cbaab99c17d8385792220a93bd8d6e139c03a1a09af13c5dd5d2311",
+      "bytes": 37124
+    },
+    "_appdata_ixray_grid_grid01/op22_grid_run.json": {
+      "sha256": "58049853b8d8256671caa1d6768d2de5ee36bb7e3e743cb10e57b3f653a64151",
+      "bytes": 714
+    },
+    "_appdata_ixray_grid_grid01/op22_grid_manifest.json": {
+      "sha256": "af6c01dc0e2b5dbe24ba8aba4d289386ef11fb40cbe5006802e1060f1c05aee1",
+      "bytes": 2397
+    },
+    "_appdata_ixray_grid_grid01/op22_grid_cache_reuse.json": {
+      "sha256": "a66504772d04d3183e4f4a892c022324833c82638d16b2204eedf0f71b0a589a",
+      "bytes": 1247
+    },
+    "_appdata_ixray_grid_grid01/savedgames/op22_grid_grid01_seed.scop": {
+      "sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+      "bytes": 2123606
+    }
+  },
+  "next_candidate": "pending-candidates/wave13-ui-chain/viewer-fonts/VIEWER_FONTS.json; exact original implicit font applied only to scoped real statics, pending grid02 actual isolated retest"
+}

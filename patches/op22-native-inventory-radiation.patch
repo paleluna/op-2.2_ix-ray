@@ -1,0 +1,220 @@
+diff --git a/src/xrGame/Actor.cpp b/src/xrGame/Actor.cpp
+index e2c2894..74f895d 100644
+--- a/src/xrGame/Actor.cpp
++++ b/src/xrGame/Actor.cpp
+@@ -3551,6 +3551,20 @@ void CActor::UpdateArtefactsOnBeltAndOutfit()
+ 		conditions().ChangeThirst		(helmet->m_fThirstRestoreSpeed   * f_update_time);
+ 		conditions().ChangeRadiation	(helmet->m_fRadiationRestoreSpeed * f_update_time);
+ 	}
++
++    // OP FUN_1807fb790 applies each owned item's signed inventory radiation
++    // at this same accumulated restore tick, after belt/outfit effects.
++    // m_all is IX's authoritative ownership list; scan it instead of
++    // maintaining an extra pointer list with duplicate/drop lifecycle risk.
++    // This covers ordinary items, ruck, belt and slots exactly once.
++    if (IsGameTypeSingle())
++    {
++        for (const PIItem item : inventory().m_all)
++        {
++            if (item && item->InventoryRadiation() != 0.f)
++                conditions().ChangeRadiation(item->InventoryRadiation() * f_update_time);
++        }
++    }
+ }
+ 
+ float CActor::HitArtefactsOnBelt(float hit_power, ALife::EHitType hit_type)
+diff --git a/src/xrGame/inventory_item.cpp b/src/xrGame/inventory_item.cpp
+index d028eab..5753b73 100644
+--- a/src/xrGame/inventory_item.cpp
++++ b/src/xrGame/inventory_item.cpp
+@@ -148,6 +148,7 @@ void CInventoryItem::Load(const char* section)
+ 	R_ASSERT(m_weight >= 0.f);
+ 
+ 	m_cost = pSettings->r_u32(section, "cost");
++    m_inventory_radiation = READ_IF_EXISTS(pSettings, r_float, section, "inventory_radiation", 0.f);
+ 	u32 sl = READ_IF_EXISTS(pSettings, r_u32, section, "slot", -1);
+ 	m_ItemCurrPlace.base_slot_id = (sl == -1) ? 0 : (sl + 1);
+ 
+@@ -626,6 +627,7 @@ bool CInventoryItem::net_Spawn(CSE_Abstract* DC)
+             m_has_runtime_mass = item->m_has_runtime_mass;
+             if (m_has_runtime_mass)
+                 m_weight = item->m_fMass;
++            m_inventory_radiation = item->m_inventory_radiation;
+         }
+ 	}
+ 
+@@ -1317,6 +1319,32 @@ void CInventoryItem::setWeight(float value)
+     }
+ }
+ 
++void CInventoryItem::SetInventoryRadiation(float value)
++{
++    // OP FUN_18087b430 stores the signed value without a range clamp and
++    // sends event 0x34 to its CSE item. Reject non-finite invalid inputs;
++    // negative values are legitimate (radiation-removing inventory items).
++    if (!std::isfinite(value))
++    {
++        Msg("! ERROR OP22 invalid inventory radiation for %s", object().Name());
++        return;
++    }
++    m_inventory_radiation = value;
++    // The local SP CSE is the persistent registered object. Update it now
++    // instead of relying on an asynchronous event before a same-tick save.
++    if (IsGameTypeSingle())
++    {
++        if (const auto* sim = ai().get_alife())
++        {
++            auto* entry = sim->objects().object(object_id(), true);
++            if (auto* item = dynamic_cast<CSE_ALifeItem*>(entry))
++                item->m_inventory_radiation = value;
++            else if (entry)
++                Msg("! WARNING OP22 runtime radiation has no corresponding CSE_ALifeItem for %s", object().Name());
++        }
++    }
++}
++
+ u16 CInventoryItem::object_id()const
+ {
+ 	return object().ID();
+diff --git a/src/xrGame/inventory_item.h b/src/xrGame/inventory_item.h
+index 22d6ef5..37882bf 100644
+--- a/src/xrGame/inventory_item.h
++++ b/src/xrGame/inventory_item.h
+@@ -195,6 +195,8 @@ public:
+ 	virtual float Weight() const { return m_weight; }
+ 	void setWeight(float value);
+     bool HasRuntimeMass() const { return m_has_runtime_mass; }
++    float InventoryRadiation() const { return m_inventory_radiation; }
++    void SetInventoryRadiation(float value);
+ 
+ 	Fvector Get3DStaticRotate() const
+ 	{
+@@ -300,6 +302,7 @@ protected:
+ 	u32 m_cost = 0;
+ 	float m_weight = 0.0f;
+     bool m_has_runtime_mass = false;
++    float m_inventory_radiation = 0.f;
+ 	float m_fCondition = 1.0f;
+ 
+ 	shared_str m_Description;
+diff --git a/src/xrGame/script_game_object.h b/src/xrGame/script_game_object.h
+index a55140b..a87bcc7 100644
+--- a/src/xrGame/script_game_object.h
++++ b/src/xrGame/script_game_object.h
+@@ -943,6 +943,8 @@ public:
+ 			void				StartTrade(CScriptGameObject* obj);
+ 			void				StartUpgrade(CScriptGameObject* obj);
+ 			void				SetWeight(float w);
++            float GetItemRadiation() const;
++            void SetItemRadiation(float value);
+ 			void				SetCost(u32 Value);
+ 			u64					GetSpatialType();
+ 			void				SetSpatialType(u64 sptype);
+diff --git a/src/xrGame/script_game_object_inventory_owner.cpp b/src/xrGame/script_game_object_inventory_owner.cpp
+index fad15b8..bee3143 100644
+--- a/src/xrGame/script_game_object_inventory_owner.cpp
++++ b/src/xrGame/script_game_object_inventory_owner.cpp
+@@ -2492,6 +2492,24 @@ void CScriptGameObject::SetWeight(float w)
+ 	}
+ }
+ 
++float CScriptGameObject::GetItemRadiation() const
++{
++    if (const auto* item = object().cast_inventory_item())
++        return item->InventoryRadiation();
++    ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError,
++        "CSciptEntity : cannot access class member AP_Radiation!");
++    return 0.f;
++}
++
++void CScriptGameObject::SetItemRadiation(float value)
++{
++    if (auto* item = object().cast_inventory_item())
++        item->SetInventoryRadiation(value);
++    else
++        ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError,
++            "CSciptEntity : cannot access class member SetAP_Radiation!");
++}
++
+ void CScriptGameObject::SetCost(u32 Value)
+ {
+ 	if (CInventoryItem* InventoryItem = object().cast_inventory_item())
+diff --git a/src/xrGame/script_game_object_script3.cpp b/src/xrGame/script_game_object_script3.cpp
+index 73800d3..0a71181 100644
+--- a/src/xrGame/script_game_object_script3.cpp
++++ b/src/xrGame/script_game_object_script3.cpp
+@@ -837,6 +837,8 @@ class_<CScriptGameObject> script_register_game_object2(class_<CScriptGameObject>
+ 		.def("weight",						&CScriptGameObject::Weight)
+ 		.def("item_weight", &CScriptGameObject::Weight)
+ 		.def("item_weight", &CScriptGameObject::SetWeight)
++        .def("item_radiation", &CScriptGameObject::GetItemRadiation)
++        .def("item_radiation", &CScriptGameObject::SetItemRadiation)
+ 		.def("get_slot", +[](const CScriptGameObject* self) -> u32
+ 		{
+ 			const auto* item = self ? self->object().cast_inventory_item() : nullptr;
+diff --git a/src/xrServerEntities/xrServer_Objects.h b/src/xrServerEntities/xrServer_Objects.h
+index 8f6d57b..0da94cf 100644
+--- a/src/xrServerEntities/xrServer_Objects.h
++++ b/src/xrServerEntities/xrServer_Objects.h
+@@ -174,7 +174,7 @@
+ //------------------------------------------------------------------------------
+ // Gate default extensions on both version and M_SPAWN_FLAG_A.
+ // Develop can use the same version number for a different layout.
+-#define SPAWN_VERSION u16(136)
++#define SPAWN_VERSION u16(137)
+ 
+ SERVER_ENTITY_DECLARE_BEGIN2(CSE_Shape,ISE_Shape,CShapeData)
+ public:
+diff --git a/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp b/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp
+index 6e75d3b..62cdd43 100644
+--- a/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp
++++ b/src/xrServerEntities/xrServer_Objects_ALife_Items.cpp
+@@ -358,6 +358,7 @@ void CSE_ALifeInventoryItem::add_upgrade( const shared_str& upgrade_id )
+ CSE_ALifeItem::CSE_ALifeItem				(const char* caSection) : CSE_ALifeDynamicObjectVisual(caSection), CSE_ALifeInventoryItem(caSection)
+ {
+ 	m_physics_disabled			= false;
++    m_inventory_radiation = READ_IF_EXISTS(pSettings, r_float, caSection, "inventory_radiation", 0.f);
+ }
+ 
+ CSE_ALifeItem::~CSE_ALifeItem				()
+@@ -389,6 +390,8 @@ void CSE_ALifeItem::STATE_Write				(NET_Packet &tNetPacket)
+     // fields. Rat also derives CSE_ALifeInventoryItem but is not this class.
+     tNetPacket.w_u8(m_has_runtime_mass ? 1 : 0);
+     tNetPacket.w_float(m_fMass);
++    // v137 adds signed radiation after the complete v136 mass tail.
++    tNetPacket.w_float(m_inventory_radiation);
+ }
+ 
+ void CSE_ALifeItem::STATE_Read				(NET_Packet &tNetPacket, u16 size)
+@@ -415,6 +418,18 @@ void CSE_ALifeItem::STATE_Read				(NET_Packet &tNetPacket, u16 size)
+         else
+             m_fMass = pSettings->r_float(s_name, "inv_weight");
+     }
++    // Original OP map version 118 predates dynamic radiation (OP CSE
++    // FUN_1809bf220 reads it only for >121). Prior IX v135/v136 do not
++    // contain this field either. Reset to the section default for them.
++    m_inventory_radiation = READ_IF_EXISTS(pSettings, r_float, s_name, "inventory_radiation", 0.f);
++    if (m_wVersion >= 137 && s_flags.test(M_SPAWN_FLAG_A))
++    {
++        R_ASSERT2(tNetPacket.inistream || (tNetPacket.r_tell() <= tNetPacket.B.count &&
++            tNetPacket.r_elapsed() >= sizeof(float)), "OP22 inventory radiation state truncated");
++        const float radiation = tNetPacket.r_float();
++        R_ASSERT2(std::isfinite(radiation), "OP22 inventory radiation state invalid");
++        m_inventory_radiation = radiation;
++    }
+ }
+ 
+ void CSE_ALifeItem::UPDATE_Write			(NET_Packet &tNetPacket)
+diff --git a/src/xrServerEntities/xrServer_Objects_ALife_Items.h b/src/xrServerEntities/xrServer_Objects_ALife_Items.h
+index 078e6a1..33afd97 100644
+--- a/src/xrServerEntities/xrServer_Objects_ALife_Items.h
++++ b/src/xrServerEntities/xrServer_Objects_ALife_Items.h
+@@ -92,6 +92,8 @@ SERVER_ENTITY_DECLARE_BEGIN2(CSE_ALifeItem,CSE_ALifeDynamicObjectVisual,CSE_ALif
+     // Config/upgrade-derived mass remains the default. Explicit script or
+     // physical battery changes persist as the actual CSE m_fMass value.
+     bool m_has_runtime_mass = false;
++    // Signed inventory exposure, independent of artifact belt restoration.
++    float m_inventory_radiation = 0.f;
+ 
+ 									CSE_ALifeItem	(const char* caSection);
+ 	virtual							~CSE_ALifeItem	();

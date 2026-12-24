@@ -1,0 +1,10 @@
+--- a/src/xrEngine/Environment_misc.cpp
++++ b/src/xrEngine/Environment_misc.cpp
+@@ -371,6 +371,7 @@
+ 		identifier = section;
+ 		oldStyle = true;
+ 	}
++	old_style = oldStyle;
+ 
+ 	Ivector3 tm				={0,0,0};
+     [[maybe_unused]] const int result = sscanf(m_identifier.c_str(), "%d:%d:%d", &tm.x, &tm.y, &tm.z);

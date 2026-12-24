@@ -1,0 +1,80 @@
+diff --git a/src/xrGame/ScriptXMLInit.cpp b/src/xrGame/ScriptXMLInit.cpp
+--- a/src/xrGame/ScriptXMLInit.cpp
++++ b/src/xrGame/ScriptXMLInit.cpp
+@@ -46,6 +46,7 @@
+ #include <luabind/adopt_policy.hpp>
+ #include <algorithm>
+ #include <cmath>
++#include <optional>
+ 
+ namespace
+ {
+@@ -179,7 +180,22 @@
+ 
+ class CUIOp22ScriptDragDropList final : public CUIDragDropListEx
+ {
+-    struct Callback {luabind::object fn, context;bool active=false;};
++    struct Callback
++    {
++        std::optional<luabind::object> fn,context;
++        bool active=false;
++        void Clear()
++        {
++            // Default luabind::object has no valid Lua reference or state;
++            // assigning it calls pushvalue() on an invalid reference. Destroy
++            // the owned reference instead, including in the dialog destructor.
++            active=false;fn.reset();context.reset();
++        }
++        void Set(const luabind::object& f,const luabind::object& c)
++        {
++            Clear();fn.emplace(f);context.emplace(c);active=true;
++        }
++    };
+     Callback focusIn,focusOut,selected,dblClick;
+     CUICellItem* focused=nullptr;
+     bool adjustCells=false;
+@@ -204,7 +220,7 @@
+     {
+         if(!cb.active)return;
+         // Copy both refs: callback can clear itself or close its owning menu.
+-        auto fn=cb.fn;auto context=cb.context;
++        auto fn=*cb.fn;auto context=*cb.context;
+         luabind::call_function<void>(fn,context,cell);
+     }
+     bool Valid(CUICellItem* cell)const
+@@ -269,22 +285,22 @@
+     }
+     ~CUIOp22ScriptDragDropList()override
+     {
+-        focusIn={};focusOut={};selected={};dblClick={};focused=nullptr;
++        focusIn.Clear();focusOut.Clear();selected.Clear();dblClick.Clear();focused=nullptr;
+         ClearAll(true);
+     }
+     void SetCallback(int event, const luabind::object& fn, const luabind::object& context)
+     {
+         if(auto* cb=Event(event))
+         {
+-            if(luabind::get_type(fn)==LUA_TFUNCTION){cb->fn=fn;cb->context=context;cb->active=true;}
+-            else *cb={};
++            if(fn.is_valid()&&luabind::get_type(fn)==LUA_TFUNCTION)cb->Set(fn,context);
++            else cb->Clear();
+         }
+     }
+     void ClearCallback(int event,const luabind::object& fn)
+     {
+         if(auto* cb=Event(event))
+         {
+-            if(luabind::get_type(fn)==LUA_TNIL)*cb={};
++            if(!fn.is_valid()||luabind::get_type(fn)==LUA_TNIL)cb->Clear();
+             else Msg("! OP22 grid callback requires explicit context");
+         }
+     }
+@@ -378,7 +394,7 @@
+     {
+         auto* cell=w?w->ui_cast_cell_item():nullptr;if(!Usable(cell))return;
+         OnItemSelected(w,data);if(!Usable(cell))return;
+-        if(dblClick.active){auto fn=dblClick.fn;auto context=dblClick.context;luabind::call_function<bool>(fn,context,cell);}
++        if(dblClick.active){auto fn=*dblClick.fn;auto context=*dblClick.context;luabind::call_function<bool>(fn,context,cell);}
+         // Do not access cell after callback: it may have been detached/released.
+     }
+ };

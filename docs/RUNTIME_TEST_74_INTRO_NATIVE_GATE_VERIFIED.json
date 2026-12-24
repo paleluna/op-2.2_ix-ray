@@ -1,0 +1,218 @@
+{
+  "test": "RUNTIME_TEST_74_INTRO_NATIVE_GATE_VERIFIED",
+  "status": "PASS actual native intro lifecycle and normal talk opening; PARTIAL reviewed dialogue controller, actual quest state advanced with no reviewed key",
+  "scope": "Fresh IX-Ray OP-2.2 DEV campaign, actual Wave10 engine; permanent intro candidate review/deploy owned by root, runtime tests here temporarily applied and restored.",
+  "native_root_cause": "level_script.cpp:1051–1055 start_tutorial silently returns while load_screen_renderer.IsActive(); original intro_dream.show() disabled HUD and added PPE first. In baseline native script loaded at engine log line699, before second sync line715; original flag true and tutorial absent/HUD false throughout long observation.",
+  "candidate": {
+    "status": "candidate_only_not_deployed",
+    "path": "gamedata/scripts/intro_dream.script",
+    "before_sha256": "f6cb7a8d4afde044aaab0a5bce6c19cb29b78952815f7ccb75bdf55f3d58aebf",
+    "after_sha256": "a239f83283fe3e16497b92df1274b3597931ee6dd72ec7b54a43a6809e776301",
+    "patch_sha256": "4fd80787bbaaa9626a9440cb9d19a4f90c7fc3ad669c29d5e8d3e8127ce2329b",
+    "original_same_as_dev": false,
+    "original_on_stop_chain_unchanged": true,
+    "native_source": "level_script.cpp:1051-1055 start_tutorial returns before creating tutorial while load_screen_renderer.IsActive(); GamePersistent.cpp:811-812 stops load renderer only after precache=0 and no intro/event",
+    "actual_baseline": "wave10_zvez05 intro_dream.script log line699 before second synchronization715; no active tutorial while intro_dream_done=true/HUD hidden/paused false; black screenshot SHA DF1355268EA4F20B79A37E6DAD1C2AE3E1A5EFAC5B34B39E5E8CA01209EA800A",
+    "candidate_semantics": "native start first, verify exact tutorial identity, then original disable HUD + PPE same tick; one unique named op22_intro_dream_retry via existing Timer:has and timer(0.5) if refused/blocked. If exact tutorial already active, do not restart. Other active tutorial deferred. Timer callback survives module reload because it checks actual existing original flag independently of local latch. Original on_stop/timers/enable_ui untouched.",
+    "original_file_present_loose": false,
+    "timer_source": "actor_binder:required_pre_init() sets _G.Timer before actor online; Timer:update() called each 250ms; CTimer:start persists name/due/callback params; CTimer:trigger invokes loadstring(self.params) for unregistered timer name; native wave8 pending due timer save/load verified in prior checkpoint",
+    "diagnostics": "two bounded optional engine_log events: first defer and actual exact native tutorial registered after original HUD/PPE; no timer callback bypass"
+  },
+  "baseline": {
+    "runner": {
+      "test": "wave10-zvez05-firstquest",
+      "bin": "bin_ixray_wave10",
+      "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+      "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+      "natural_exit": true,
+      "ended_by_test": false,
+      "termination_reason": "natural_exit",
+      "elapsed_seconds": 245.7,
+      "exit_code": 0,
+      "log_present": true,
+      "log_file": "ixray-2026.12.23-18.33.05-paleluna.log",
+      "log_sha256": "5B61581246A0F6024597C92C2F44846C1E788B8D0879A080878D54B962F507D0",
+      "dltx_errors": 0,
+      "callbacks": [],
+      "class_registration": [],
+      "fatal_fields": [],
+      "stack": [],
+      "reached_new_game": true
+    },
+    "probe_sha256": "2efcf0136843478bac5442430f513f37186abf19a3d9d34f988917da996146d9",
+    "second_sync_gate": {
+      "tag": "wave10_zvez05",
+      "engine_log": "_appdata_ixray_/logs/ixray-2026.12.23-18.33.05-paleluna.log",
+      "observed_log_bytes": 31226,
+      "observed_log_sha256": "fa3ad774b03aa9395ef87202e43f1bd4d1190bf0f36624347691ef4588248b02",
+      "sync_marker_lines": [
+        510,
+        715
+      ],
+      "released_epoch": 1798040010.3654323,
+      "gate_sha256": "ad86b5f846077339193a58dc37f083d1b501eff9d7ac44e8367176811509a3e6"
+    },
+    "busy_observations": 44,
+    "guard_example": "[OP22-ZVEZ-TALK] NATIVE_USE_GATE_WAIT actor_input_or_ui_busy talking=false top=nil ui_shown=false paused=false tutorial_active=false tutorial_name=nil intro_dream_done=true paused_on_load=false",
+    "diagnostic_screenshot": {
+      "sha256": "df1355268ea4f20b79a37e6dad1c2ae3e1a5efac5b34b39e5e8ca01209ea800a",
+      "bytes": 6860,
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "visually_inspected": "completely black"
+    },
+    "terminal": "[OP22-ZVEZ-TALK] PARTIAL NATIVE_TALK_DONE reason=actor_teardown native_use_attempted=false manual=false probe_selected_answer=false",
+    "native_use_count": 0,
+    "interpretation": "loading-time native refusal stranded original HUD false; no actual navigation or Use. Controlled close, exit0, no fatal/class/DLTX."
+  },
+  "candidate_actual_runner": {
+    "test": "wave11-zvez06-intro-candidate",
+    "bin": "bin_ixray_wave10",
+    "command": "-silent_error_mode -start server(all/single/alife/new) client(localhost)",
+    "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "natural_exit": true,
+    "ended_by_test": false,
+    "termination_reason": "natural_exit",
+    "elapsed_seconds": 212.4,
+    "exit_code": 0,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-18.40.45-paleluna.log",
+    "log_sha256": "AFDCF641E89C67FF686D3F0D9D2F6892E0D440E09AB430EB1291C995F11C7027",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [],
+    "fatal_fields": [],
+    "stack": [],
+    "reached_new_game": true
+  },
+  "candidate_gate": {
+    "tag": "wave11_zvez06",
+    "engine_log": "_appdata_ixray_/logs/ixray-2026.12.23-18.40.45-paleluna.log",
+    "observed_log_bytes": 31492,
+    "observed_log_sha256": "b77699ba8cd2678171b756bb722461fd178118967a9f5e55cf92128bfbd11e63",
+    "sync_marker_lines": [
+      510,
+      719
+    ],
+    "released_epoch": 1798040468.0373895,
+    "gate_sha256": "cf1b220e71fcd64ceceeeda0a3b2a3d552bd0f9dad834435bd0d48a22980fe26"
+  },
+  "candidate_probe_sha256": "e511d7328376af05a3a949171f7daf35a8a9f38fa965779cb0e46a621f70a731",
+  "actual_intro_lifecycle": [
+    "[OP22-ZVEZ-TALK] INTRO_LIFECYCLE active=false name=nil paused=false ui=true pending_retry=false stop_callbacks= original_flag=false epoch=1798040460 frame=31 continual_ms=8827",
+    "[OP22-ZVEZ-TALK] INTRO_LIFECYCLE active=false name=nil paused=false ui=true pending_retry=true stop_callbacks= original_flag=true epoch=1798040464 frame=33 continual_ms=18185",
+    "[OP22-ZVEZ-TALK] INTRO_LIFECYCLE active=true name=intro_dream2 paused=true ui=false pending_retry=false stop_callbacks= original_flag=true epoch=1798040467 frame=106 continual_ms=20054",
+    "[OP22-ZVEZ-TALK] INTRO_LIFECYCLE active=false name=nil paused=false ui=false pending_retry=false stop_callbacks=intro_dream.on_stop2() original_flag=true epoch=1798040572 frame=7334 continual_ms=126696",
+    "[OP22-ZVEZ-TALK] INTRO_LIFECYCLE active=false name=nil paused=false ui=false pending_retry=false stop_callbacks=intro_dream.on_stop3() original_flag=true epoch=1798040576 frame=7592 continual_ms=130351",
+    "[OP22-ZVEZ-TALK] INTRO_LIFECYCLE active=false name=nil paused=false ui=false pending_retry=false stop_callbacks=intro_dream.on_stop4() original_flag=true epoch=1798040579 frame=7820 continual_ms=133563",
+    "[OP22-ZVEZ-TALK] INTRO_LIFECYCLE active=false name=nil paused=false ui=true pending_retry=false stop_callbacks= original_flag=true epoch=1798040602 frame=9487 continual_ms=156891",
+    "[OP22-ZVEZ-TALK] INTRO_LIFECYCLE active=false name=nil paused=false ui=false pending_retry=false stop_callbacks= original_flag=true epoch=1798040614 frame=10298 continual_ms=168895",
+    "[OP22-ZVEZ-TALK] INTRO_LIFECYCLE active=false name=nil paused=false ui=true pending_retry=false stop_callbacks= original_flag=true epoch=1798040617 frame=10481 continual_ms=171785",
+    "[OP22-ZVEZ-TALK] INTRO_LIFECYCLE active=false name=nil paused=false ui=false pending_retry=false stop_callbacks= original_flag=true epoch=1798040622 frame=10823 continual_ms=176870",
+    "[OP22-ZVEZ-TALK] INTRO_LIFECYCLE active=false name=nil paused=false ui=true pending_retry=false stop_callbacks= original_flag=true epoch=1798040624 frame=10977 continual_ms=179055"
+  ],
+  "movie_capture": {
+    "sha256": "5f87e3ccb70fe8b41cc2cb08ac1854b3c33897b3bb08f8c7f6d484f60e6ce87d",
+    "bytes": 9472,
+    "dimensions": [
+      1920,
+      1200
+    ],
+    "visually_inspected": "near-black initial registration frame, NOT proof of decoded video content; actual native tutorial active + natural stop/callback chain proven"
+  },
+  "postmovie_diagnostic": {
+    "sha256": "df1355268ea4f20b79a37e6dad1c2ae3e1a5efac5b34b39e5e8ca01209ea800a",
+    "bytes": 6860,
+    "visually_inspected": "black expected immediate postmovie original PPE fade before original stop callbacks finish"
+  },
+  "actual_ordinary_navigation": {
+    "press_count": 47,
+    "release_count": 47,
+    "bounded_native_actions_only": [
+      "kDOWN",
+      "kFWD",
+      "kLEFT",
+      "kRIGHT"
+    ],
+    "start": "[OP22-ZVEZ-TALK] NAV_START npc_id=6416 center=6.409 actor=(79.319,-0.074,462.920) npc=(73.255,0.004,460.846) mode=ordinary_bound_keys_only",
+    "examples": [
+      "[OP22-ZVEZ-TALK] NAV_RESULT action=kLEFT center=6.138 yaw=-1.2884 pitch=-0.1150 effect=0.6240 moved=0.0000 ray=43.843 hit=-1",
+      "[OP22-ZVEZ-TALK] NAV_RESULT action=kLEFT center=5.894 yaw=-0.7588 pitch=-0.1241 effect=0.5296 moved=0.0000 ray=20.149 hit=-1",
+      "[OP22-ZVEZ-TALK] NAV_RESULT action=kLEFT center=5.713 yaw=-0.4592 pitch=-0.1314 effect=0.2996 moved=0.0000 ray=14.291 hit=-1",
+      "[OP22-ZVEZ-TALK] NAV_RESULT action=kRIGHT center=2.207 yaw=0.0539 pitch=-0.0162 effect=0.0869 moved=0.0000 ray=2.195 hit=6416",
+      "[OP22-ZVEZ-TALK] NAV_RESULT action=kFWD center=2.145 yaw=0.0561 pitch=-0.0246 effect=0.0618 moved=0.0618 ray=2.145 hit=6416",
+      "[OP22-ZVEZ-TALK] NAV_RESULT action=kFWD center=2.016 yaw=0.0611 pitch=-0.0437 effect=0.1299 moved=0.1299 ray=2.038 hit=6416"
+    ],
+    "eligible": "[OP22-ZVEZ-TALK] NATIVE_USE_ELIGIBLE npc_id=6416 center_m=1.954 ray_m=1.988 dik=9 prompt=\\xD0\\x93\\xD0\\xBE\\xD0\\xB2\\xD0\\xBE\\xD1\\x80\\xD0\\xB8\\xD1\\x82\\xD1\\x8C (F)",
+    "no_direct_position_camera_or_story_mutation": true
+  },
+  "actual_native_talk": {
+    "press_release_open_capture": [
+      "[OP22-ZVEZ-TALK] NATIVE_USE_PRESS_ONCE npc_id=6416 dik=9 center_m=1.954 ray_m=1.989",
+      "[OP22-ZVEZ-TALK] NATIVE_USE_RELEASE_ONCE press_ok=true release_ok=true",
+      "[OP22-ZVEZ-TALK] NATIVE_TALK_OPEN partner_id=6416 actor_is_talking=true top=CUITalkWnd named_dialog_questions_answers_present frame=10298 source=single_native_use",
+      "[OP22-ZVEZ-TALK] CAPTURE_REQUEST phase=OPEN epoch=1798040615 frame=10368 tag=wave11_zvez06",
+      "[OP22-ZVEZ-TALK] PARTIAL NATIVE_TALK_DONE reason=native_talk_closed_before_end native_use_attempted=true manual=false probe_selected_answer=false"
+    ],
+    "capture": {
+      "tag": "wave11_zvez06",
+      "files": [
+        {
+          "phase": "OPEN",
+          "request_epoch": 1798040615,
+          "request_device_frame": 10368,
+          "source": "_appdata_ixray_\\screenshots\\ss_paleluna_12-23-26_18-43-35_(Кордон)_3.png",
+          "sha256": "bceb22200316fd63fd92af2387a44ffd8b821e2630462a051e7840801641bffc",
+          "bytes": 1170996,
+          "mtime_ns": 1798040616000000000,
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "copy_name": "wave11_zvez06_OPEN.png",
+          "visual_check_required": true
+        }
+      ]
+    },
+    "visual_check": "Actual native open screenshot 1920x1200: correctly localized Меченый and Звездочёт name/portrait, greeting Привет!, three numbered actor topic choices («Голова гудит... ...кто я?», «Что можешь интересного рассказать?», «До встречи!»). Dark actual world/transparent backdrop; not full visual parity claim. Native dialog closed within 7s hold, after actual quest state advancement. Strict hold marked PARTIAL, no number key chosen by reviewed controller."
+  },
+  "actual_passive_quest_state": {
+    "observer_sha256": "7a8f01c15dea6e26b7437b31e61d7bbe72d6bc5c2b680ef815333a98e15a2f93",
+    "selected_actual_state_changes": [
+      "t=21948 level=l01_escape SNAPSHOT info.zvezdochet_talk_start=false",
+      "t=21948 level=l01_escape SNAPSHOT item.medkit=0",
+      "t=21948 level=l01_escape SNAPSHOT item.wpn_pm=0",
+      "t=21948 level=l01_escape SNAPSHOT story.91=absent",
+      "t=21948 level=l01_escape SNAPSHOT task.storyline_eliminate_gunslinger=absent",
+      "t=21948 level=l01_escape SNAPSHOT world.talking=false",
+      "t=64276 level=l01_escape CHANGE world.talking=true old=false",
+      "t=66459 level=l01_escape CHANGE info.zvezdochet_talk_start=true old=false",
+      "t=66459 level=l01_escape CHANGE item.medkit=1 old=0",
+      "t=66459 level=l01_escape CHANGE item.wpn_pm=1 old=0",
+      "t=66459 level=l01_escape CHANGE task.storyline_eliminate_gunslinger=present objectives=3 [0:in_progress,1:in_progress,2:in_progress] old=absent",
+      "t=67467 level=l01_escape CHANGE world.talking=false old=true"
+    ],
+    "actual_objectives": 3,
+    "reviewed_controller_key_press_count": 0,
+    "restrictor_native_shape_scan": "NOT PERFORMED; strict talk hold was partial so gated scan did not start. Do not claim seven exact shapes until postquest native readback.",
+    "interpretation": "Real quest original flag, task objectives, pistol and medkit changed in actual native game; unique known source is zvezdochet_talk phrase6. Existing evidence does not establish exact originating key/mouse or each intervening phrase, so no claimed deliberate reviewed sequence. Original NPC changes walker state on actual flag, closure after quest may be expected."
+  },
+  "actual_fresh_quest_autosave": {
+    "path_rel": "_appdata_ixray_/savedgames/Убить Стрелка.scop",
+    "bytes": 2123606,
+    "sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+    "native_log_line": "Game Убить Стрелка.scop is successfully saved",
+    "source_preserved": true,
+    "note": "Original actual game autosave, NOT invoked by fixture; fresh IX-Ray save, not original OP save migration. Can be copied to isolated unique appdata for next read-only load/restrictor verification without mutating source."
+  },
+  "restoration_at_test_end": {
+    "binder_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "intro_sha256": "f6cb7a8d4afde044aaab0a5bce6c19cb29b78952815f7ccb75bdf55f3d58aebf",
+    "probe_absent": true,
+    "active_engine_count": 0,
+    "root_may_deploy_candidate_after_test": true
+  },
+  "next": "Trace only actual game input and native phrase callbacks, closer natural approach ~1.2m if necessary; compare original OP only if needed and authorized isolated no old save modifications. Separate fresh native autosave load proof of quest/restrictors, PDA task view, save/load, subsequent Doctor route."
+}

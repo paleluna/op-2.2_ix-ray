@@ -1,0 +1,197 @@
+-- Fresh saved first quest read-only observer. No spawn, state-read mutation,
+-- give_info, task writes, save writes, gameplay/menu input or source changes.
+local TAG="@@TAG@@"
+local APP="@@APP@@"
+local SCRIPTS="@@SCRIPTS@@"
+local CONFIGS="@@CONFIGS@@"
+local TOKEN="@@TOKEN@@"
+local HEADER="OP22_POSTQUEST_SESSION="..TOKEN
+local FILE=APP.."/op22_postquest_"..TAG..".probe"
+local GATE=APP.."/op22_postquest_"..TAG..".gate"
+local phase="wait"
+local deadline,settle_at,settle_frame,hud_at,hud_frame
+local last_report=0
+local function norm(p)
+ if type(p)~="string" then return "" end
+ p=(p:gsub("\\","/")):lower():gsub("/+$","")
+ while p:sub(1,2)=="./" do p=p:sub(3) end
+ return p
+end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+ local function exact(n,rel)
+  if not fs:path_exist(n) then return false end
+  local q=norm(fs:update_path(n,""))
+  return q==rel or (root~="" and q==root.."/"..rel)
+ end
+ return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_scripts$",SCRIPTS) and (CONFIGS=="" or exact("$game_config$",CONFIGS)) and save_extension()==".scop"
+end
+local function emit(s)
+ assert(guard(),"wrong isolated aliases")
+ s=tostring(s):gsub(".",function(c)local b=c:byte();if b<32 or b>126 then return string.format("\\x%02X",b) end;return c end)
+ local f=assert(io.open(FILE,"a+"));f:seek("set",0);local h=f:read("*l")
+ if h and h~=HEADER then f:close();error("postquest evidence collision") end
+ f:seek("end",0);if not h then f:write(HEADER.."\n")end;f:write(s.."\n");f:close()
+end
+local function gate()
+ local f=io.open(GATE,"r");if not f then return false end
+ local h=f:read("*l");f:close();return h==HEADER..":SYNC_OK"
+end
+local function done(ok,why)
+ emit((ok and "PASS" or "PARTIAL").." POSTQUEST_LOAD reason="..why)
+ phase="done"
+end
+-- Explicit source-exact seven dynamic quest CSE space restrictors:
+local restrictor_specs={
+ {marker="buusty_dialog.koshmar_peshera",x=-136.4626464,y=2.6658339,z=27.6743106,node=7033,graph=2866,radius=8.0,cond="on_actor_inside = {+zvezdochet_talk_start} nil %=buusty_dialog.koshmar_peshera%"},
+ {marker="arhara_dialog.moroz_sms",x=-225.412872314453,y=-20.2424755096436,z=-147.42,node=29122,graph=47,radius=10.35,cond="on_actor_inside = nil %=arhara_dialog.moroz_sms%"},
+ {marker="arhara_dialog.kanal_sms",x=88.9789886474609,y=-7.53719186782837,z=305.2,node=385782,graph=190,radius=20.05,cond="on_actor_inside = nil %=arhara_dialog.kanal_sms%"},
+ {marker="arhara_dialog.garbage_adren_sms",x=-159.426651000977,y=.0154429972171783,z=2.05,node=59896,graph=318,radius=12.05,cond="on_actor_inside = nil %=arhara_dialog.garbage_adren_sms%"},
+ {marker="arhara_dialog.gar_naemn_grup1_sms",x=144.31184387207,y=-3.50784492492676,z=146.11,node=301238,graph=374,radius=8.75,cond="on_actor_inside = nil %=arhara_dialog.gar_naemn_grup1_sms +sval_naem_grup1%"},
+ {marker="arhara_dialog.lysyi_sms",x=27.4400005340576,y=1.11000001430511,z=231.35,node=200762,graph=359,radius=20.05,cond="on_actor_inside = nil %=arhara_dialog.lysyi_sms%"},
+ {marker="arhara_dialog.sidor_piyn_sms1",x=-249.147430419922,y=-24.8009071350098,z=-134.543884277344,node=10444,graph=7,radius=2.2,cond="on_actor_inside = {-arhara_shaxter_start} nil %=arhara_dialog.sidor_piyn_sms1%"}
+}
+local function restr_packet(o,sp,ini)
+ local p=net_packet();p:w_begin(0);o:STATE_Write(p)
+ -- header(2), base prefix(18), stringZ, story IDs(8), count/type/sphere/restrictor(19).
+ local expected=2+18+#ini+1+8+19
+ local size=p:w_tell();if size~=expected then return false,"packet_size="..size.." expected="..expected end
+ p:r_seek(2)
+ local graph=p:r_u16();p:r_float();p:r_u32()
+ local node=p:r_u32();p:r_u32()
+ local read_ini=p:r_stringZ()
+ p:r_u32();p:r_u32()
+ local count=p:r_u8();local typ=p:r_u8()
+ if count~=1 or typ~=0 then return false,"shape_count="..count.." type="..typ end
+ local x,y,z,radius=p:r_float(),p:r_float(),p:r_float(),p:r_float()
+ local rt=p:r_u8()
+ local valid=p:r_eof() and graph==sp.graph and node==sp.node and ini==read_ini and math.abs(x)<.0001 and math.abs(y)<.0001 and math.abs(z)<.0001 and math.abs(radius-sp.radius)<.0001
+ return valid,string.format("graph=%d/%d node=%d/%d count=%d type=%d center=(%.4f,%.4f,%.4f) radius=%.4f/%.4f restrictor_type=%d eof=%s exact_ini=%s",graph,sp.graph,node,sp.node,count,typ,x,y,z,radius,sp.radius,rt,tostring(p:r_eof()),tostring(ini==read_ini))
+end
+
+local function codec_read(o,sp)
+ local codec=m_netpk.get(o,1);if not codec or not codec:isOk() then return false,"no codec" end
+ local d=codec:get()
+ if type(d)~="table" or not d.shapes or d.shapes:count()~=1 then return false,"codec shape count" end
+ local v=d.shapes:get(1):getTable()
+ local ok=v.type==0 and v.offset and math.abs(v.offset.x)<.0001 and math.abs(v.offset.y)<.0001 and math.abs(v.offset.z)<.0001 and math.abs(v.radius-sp.radius)<.0001
+ return ok and d.game_vertex_id==sp.graph and d.level_vertex_id==sp.node,string.format("graph=%s node=%s shape_type=%s radius=%s",tostring(d.game_vertex_id),tostring(d.level_vertex_id),tostring(v.type),tostring(v.radius))
+end
+local function scan_restrictors()
+ local rows={}
+ for i,sp in ipairs(restrictor_specs) do rows[i]={ids={},raw=0,codec=0} end
+ local visited=0
+ alife():iterate_alife_objects(function(o)
+  if not o or o:section_name()~="space_restrictor" then return end
+  visited=visited+1
+  local ini=o:get_ini_lua_string();if type(ini)~="string" then return end
+  for i,sp in ipairs(restrictor_specs) do
+   if string.find(ini,sp.marker,1,true) then
+    local expected="[logic]\nactive = sr_idle\n[sr_idle]\n"..sp.cond
+    local pos=o.position
+    local posok=pos and math.abs(pos.x-sp.x)<.03 and math.abs(pos.y-sp.y)<.03 and math.abs(pos.z-sp.z)<.03
+    local exact=ini==expected;local row=rows[i];row.ids[#row.ids+1]=o.id
+    local raw,detail=false,"nonexact source marker"
+    if posok and exact then raw,detail=restr_packet(o,sp,ini) end
+    if raw then row.raw=row.raw+1 end
+    local call,codec,cdetail=pcall(codec_read,o,sp)
+    if call and codec then row.codec=row.codec+1 end
+    emit(string.format("RESTRICTOR_READ marker=%s id=%d exact_pos=%s exact_ini=%s native_shape=%s %s codec_shape=%s %s",sp.marker,o.id,tostring(posok),tostring(exact),tostring(raw),detail,tostring(call and codec),tostring(call and cdetail or codec)))
+   end
+  end
+ end)
+ local raw_total,codec_total,unique=0,0,0
+ for i,sp in ipairs(restrictor_specs) do
+  local row=rows[i];table.sort(row.ids)
+  if #row.ids==1 then unique=unique+1 end
+  if #row.ids==1 and row.raw==1 then raw_total=raw_total+1 end
+  if #row.ids==1 and row.codec==1 then codec_total=codec_total+1 end
+  emit("RESTRICTOR_COUNT marker="..sp.marker.." count="..#row.ids.." native_shape="..row.raw.." codec_shape="..row.codec.." ids="..table.concat(row.ids,","))
+ end
+ emit(string.format("RESTRICTOR_SUMMARY unique=%d native_exact=%d codec_exact=%d expected=7 visited=%d",unique,raw_total,codec_total,visited))
+ return unique==7 and raw_total==7,codec_total==7
+end
+local function check_quest(actor)
+ local z=actor:has_info("zvezdochet_talk_start")
+ local first=actor:has_info("x_first_run");local gd=actor:has_info("global_dialogs")
+ local old_gate=story_object(91)
+ local medkit,wpn=0,0
+ actor:iterate_inventory(function(dummy,item)
+  local section=item:section()
+  if section=="medkit" then medkit=medkit+1 elseif section=="wpn_pm" then wpn=wpn+1 end
+  return false
+ end,actor)
+ local q=actor:get_task("storyline_eliminate_gunslinger",false)
+ local n=q and q:get_objectives_cnt() or 0
+ local states={}
+ local statesok=q and n==3
+ if q then
+  for i=0,n-1 do
+   local obj=q:get_objective(i)
+   local st=obj and obj:get_state()
+   local ok=st==task.in_progress
+   statesok=statesok and ok
+   states[#states+1]=tostring(i)..":"..(ok and "in_progress" or tostring(st))
+  end
+ end
+ emit(string.format("QUEST_STATE level=%s actor_id=%d alive=%s zvez=%s first_run=%s global_dialogs=%s story91_absent=%s medkit=%d wpn_pm=%d task_objectives=%d states=%s",level.name(),actor:id(),tostring(actor:alive()),tostring(z),tostring(first),tostring(gd),tostring(old_gate==nil),medkit,wpn,n,table.concat(states,",")))
+ return actor:alive() and level.name()=="l01_escape" and z and first and gd and not old_gate and medkit==1 and wpn==1 and statesok
+end
+local function normal_hud(actor)
+ local top=level.main_input_receiver()
+ local active=game.has_active_tutorial()
+ local clean=actor:alive() and not actor:is_talking() and not top and level.is_ui_shown() and app_ready() and device().precache_frame==0 and not device():is_paused() and not active
+ return clean,"ui="..tostring(level.is_ui_shown()).." paused="..tostring(device():is_paused()).." top="..tostring(top~=nil).." talking="..tostring(actor:is_talking()).." tutorial="..tostring(active and game.active_tutorial_name() or "nil").." paused_on_load="..tostring(actor:has_info("paused_on_load"))
+end
+local raw_ok,codec_ok,quest_ok
+local function inner(actor)
+ if phase=="done" then return end
+ if not guard() then phase="done";return end
+ local now=time_global()
+ if phase=="wait" then
+  if not deadline then emit("WAIT_ACTUAL_SECOND_SYNC_GATE");deadline=now+120000 end
+  if not gate() then if now>=deadline then done(false,"no_actual_sync_gate") end;return end
+  emit("SYNC_GATE_ACCEPTED matching_session_token")
+  if CONFIGS~="" then
+   local actual=op22_compat.param_get("pause_on_load");emit("PAUSE_OPTION actual="..tostring(actual).." expected=off exact_config_alias=true")
+   if actual~="off" then done(false,"isolated_pause_option_mismatch");return end
+  end
+  phase="settle";settle_at=now+4000;settle_frame=device().frame+10
+  deadline=now+60000;return
+ end
+ if phase=="settle" then
+  if now<settle_at or device().frame<settle_frame then return end
+  if not level.present() or not actor or not db.actor then if now>=deadline then done(false,"actor_not_ready")end;return end
+  quest_ok=check_quest(actor)
+  raw_ok,codec_ok=scan_restrictors()
+  phase="hud";deadline=now+50000
+ end
+ if phase=="hud" then
+  local ok,reason=normal_hud(actor)
+  if not ok then
+   hud_at=nil;hud_frame=nil
+   if now>=last_report+5000 then emit("HUD_WAIT "..reason);last_report=now end
+   if now>=deadline then done(false,"normal_hud_not_proven")end;return
+  end
+  if not hud_at then hud_at=now+1000;hud_frame=device().frame+3;return end
+  if now<hud_at or device().frame<hud_frame then return end
+  emit("HUD_NATIVE_READY "..reason)
+  local ok,err=pcall(function()get_console():execute("screenshot op22_postquest_"..TAG.."_HUD")end)
+  if not ok then done(false,"native_screenshot_request_error_"..tostring(err));return end
+  emit("HUD_CAPTURE epoch="..os.time().." frame="..device().frame.." tag="..TAG)
+  phase="hold";settle_at=now+2000;settle_frame=device().frame+3;deadline=now+10000
+  return
+ end
+ if phase=="hold" then
+  if now<settle_at or device().frame<settle_frame then if now>=deadline then done(false,"hud_capture_frame_timeout")end;return end
+  local ok=normal_hud(actor)
+  done(raw_ok and codec_ok and quest_ok and ok,"native_raw_restrictors="..tostring(raw_ok)..";codec_restrictors="..tostring(codec_ok)..";quest="..tostring(quest_ok)..";normal_hud="..tostring(ok)..";visual_inspection_required")
+ end
+end
+function tick(actor)
+ local ok,err=pcall(inner,actor)
+ if not ok and phase~="done" then pcall(emit,"OBSERVER_ERROR "..tostring(err));phase="done" end
+end
+function stop()
+ if phase~="done" then pcall(done,false,"actor_teardown") end
+end

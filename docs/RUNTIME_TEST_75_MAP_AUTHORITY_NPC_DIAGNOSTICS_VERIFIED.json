@@ -1,0 +1,50 @@
+{
+  "status": "PASS actual native map authority selection, not visual validation",
+  "log_sha256": "9c12acb5fcb36d06562cefd33b69ef992e7e075b288d706842e92234de2fc577",
+  "fallback_counts": {
+    "l37_kurchatov": 2,
+    "l38u_labx5": 2,
+    "l39u_lab_x14": 2,
+    "l46_science_station": 2,
+    "l62u_collector": 2,
+    "l65_polesie": 2,
+    "l66u_labx19": 2
+  },
+  "positive_selections": 7,
+  "fallback_targets": {
+    "l37_kurchatov": "map/map_l37_kurchatov",
+    "l38u_labx5": "ui/ui_nomap2",
+    "l39u_lab_x14": "ui/ui_nomap2",
+    "l46_science_station": "map/map_l46_science_station",
+    "l62u_collector": "ui/ui_nomap2",
+    "l65_polesie": "map/map_l65_polesie",
+    "l66u_labx19": "map/map_l66u_labx19"
+  },
+  "intentional_no_map_levels": [
+    "l38u_labx5",
+    "l39u_lab_x14",
+    "l62u_collector"
+  ],
+  "remaining_missing_map_textures": {},
+  "sync_count": 2,
+  "visual_verified": false,
+  "baseline_log_sha256": "242cbe01eaa0286bcf0cecdc40df624cb97232ed1c5e0b9fbcc03aeaed6f5c41",
+  "baseline_stale_map_warnings": {
+    "map/map_level_city": 1,
+    "map/map_level_labx5": 1,
+    "map/map_lab_x14": 1,
+    "map/map_yantar_1935": 1,
+    "map/map_collector22": 1,
+    "map/map_ncloka_maks": 1,
+    "map/map_marsh_podzemka": 1
+  },
+  "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+  "bin": "bin_ixray_wave11",
+  "exit_code": 0,
+  "npc_direction_diagnostic": {
+    "baseline_non_normalized_warning_count": 7,
+    "wave11_non_normalized_warning_count": 0,
+    "note": "Actual log no former warning; exact native vector normalization equivalence independently validated. Visual NPC behavior not fully tested."
+  },
+  "scope_extra": "Cold first CSE mass fixture timeout during real intro; map loading and two synchronization markers actual, clean controlled exit0; CSE mass not tested by first attempt."
+}

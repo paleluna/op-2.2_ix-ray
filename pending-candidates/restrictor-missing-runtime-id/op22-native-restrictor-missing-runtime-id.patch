@@ -1,0 +1,38 @@
+--- a/src/xrGame/restricted_object.cpp
++++ b/src/xrGame/restricted_object.cpp
+@@ -25,13 +25,22 @@
+ {
+ }
+ 
+-IC	void construct_string					(LPSTR result, u32 const result_size, const xr_vector<ALife::_OBJECT_ID> &restrictions)
++IC	void construct_string					(LPSTR result, u32 const result_size, const xr_vector<ALife::_OBJECT_ID> &restrictions,
++	ALife::_OBJECT_ID owner_id, const char* owner_name, const char* direction)
+ {
+ 	u32		count = xr_strlen(result) ? _GetItemCount(result) : 0;
+ 	xr_vector<ALife::_OBJECT_ID>::const_iterator	I = restrictions.begin();
+ 	xr_vector<ALife::_OBJECT_ID>::const_iterator	E = restrictions.end();
+ 	for ( ; I != E; ++I) {
+-		CSE_ALifeDynamicObject	*object = ai().alife().objects().object(*I);
++		CSE_ALifeDynamicObject	*object = ai().alife().objects().object(*I, true);
++		if (!object)
++		{
++			// A saved restriction reference can outlive its currently registered entity.
++			// No geometry/name can be resolved now; keep the server ID vector unchanged.
++			Msg("! [OP22 RESTRICTOR] creature=%u name=%s direction=%s missing_dynamic_id=%u; skipped unresolved runtime name, persistent ID retained",
++				unsigned(owner_id), owner_name ? owner_name : "<unnamed>", direction, unsigned(*I));
++			continue;
++		}
+ 		if (ai().game_graph().vertex(object->m_tGraphID)->level_id() != ai().level_graph().level_id())
+ 			continue;
+ 
+@@ -75,8 +84,8 @@
+ 	xr_strcpy						(temp1,*monster->m_in_space_restrictors);
+ 
+ 	if (ai().get_alife()) {
+-		construct_string		(temp0,sizeof(temp0),monster->m_dynamic_out_restrictions);
+-		construct_string		(temp1,sizeof(temp1),monster->m_dynamic_in_restrictions);
++		construct_string		(temp0,sizeof(temp0),monster->m_dynamic_out_restrictions,monster->ID,monster->name_replace(),"out");
++		construct_string		(temp1,sizeof(temp1),monster->m_dynamic_in_restrictions,monster->ID,monster->name_replace(),"in");
+ 	}
+ 
+ #if 0

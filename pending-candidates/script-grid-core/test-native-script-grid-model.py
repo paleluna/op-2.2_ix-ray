@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Independent exact candidate scripted-grid ownership/event model. Not native engine compile."""
+from pathlib import Path
+import argparse,hashlib,json
+p=argparse.ArgumentParser();p.add_argument('--candidate',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();m=json.loads((a.candidate/'NATIVE_SCRIPT_GRID_CORE.json').read_text());rel='src/xrGame/ScriptXMLInit.cpp';b=(a.candidate/'candidate'/rel).read_bytes();assert hashlib.sha256(b).hexdigest()==next(x['after_sha256'] for x in m['files'] if x['file']==rel);s=b.decode('latin1').replace('\r\n','\n')
+start=s.index('class CUIOp22ScriptDragDropList final');end=s.index('\nnamespace\n{\nvoid ScriptSelectCell',start);body=s[start:end]
+life=s[s.index("namespace\n{\n// Only real cells created by this scripted bridge"):s.index("namespace\n{\nclass CUIOp22SectionCell")]; inv=(a.candidate/"candidate/src/xrGame/inventory_item.cpp").read_text(encoding="latin1"); assert inv.index("Op22InvalidateScriptGridInventoryItem(this)")<inv.index("delete_data(m_net_updateData)",inv.index("CInventoryItem::~CInventoryItem()"))
+base=r'''
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+#include <cassert>
+#include <cstdio>
+#include <cstring>
+#include <cmath>
+#include <string>
+#include <vector>
+#include <algorithm>
+#include <functional>
+#include <set>
+using u32=unsigned;
+#define R_ASSERT2(x,msg) assert(x)
+#define R_ASSERT(x) assert(x)
+template<class T>using xr_vector=std::vector<T>;
+#define xr_delete(x) do{delete x;x=nullptr;}while(0)
+void Msg(const char*,...){}
+int xr_strcmp(const char*a,const char*b){return strcmp(a,b);}
+namespace GameObject{enum{eOp22CellFocusReceive=80,eOp22CellFocusLost,eOp22CellSelected,eOp22CellDblClick};}
+enum{LUA_TFUNCTION=6,LUA_TNIL=0,LUA_TTABLE=5,LUA_TSTRING=4};
+struct Ivector2{int x=0,y=0;Ivector2&set(int a,int b){x=a;y=b;return *this;}};
+struct Fvector2{float x=0,y=0;Fvector2&set(float a,float b){x=a;y=b;return *this;}};
+struct CInventoryItem{std::string sec;};struct CGameObject{CInventoryItem*i;CInventoryItem*cast_inventory_item(){return i;}};
+struct CScriptGameObject{CGameObject o;CGameObject&object(){return o;}};
+struct CUICellItem;struct CUIDragDropListEx;
+void Op22TrackScriptGridCell(CUICellItem*);void Op22UntrackScriptGridCell(CUICellItem*);void Op22InvalidateScriptGridInventoryItem(CInventoryItem*);
+namespace luabind{
+ struct object{int type=LUA_TNIL;std::function<void(CUICellItem*)> f;std::vector<std::string> strings;std::string str;
+ struct iterator{const object*p;size_t i;bool operator!=(const iterator&o)const{return i!=o.i;}iterator&operator++(){++i;return *this;}object operator*()const{object r;r.type=LUA_TSTRING;r.str=p->strings[i];return r;}};
+ iterator begin()const{return {this,0};}iterator end()const{return {this,strings.size()};}};
+ int get_type(const object&o){return o.type;}template<class T>T object_cast(const object&o){return o.str.c_str();}
+ template<class T>T call_function(const object&fn,const object&,CUICellItem* cell){fn.f(cell);if constexpr(!std::is_void_v<T>)return true;}
+}
+struct CUIWindow{static std::set<const CUIWindow*> live;CUIWindow(){live.insert(this);}virtual~CUIWindow(){live.erase(this);}virtual CUICellItem*ui_cast_cell_item(){return nullptr;}static bool IsAliveWindow(const CUIWindow*w){return live.count(w)>0;}};
+std::set<const CUIWindow*> CUIWindow::live;
+int destroys=0,creates=0;
+struct CUICellItem:CUIWindow{static CUICellItem*m_mouse_selected_item;CUIDragDropListEx*owner=nullptr;bool m_selected=false,m_select_armament=false,mark=false,m_op22_force_condition=false,m_op22_script_owned=false,autoDelete=false;void*m_pData=nullptr;std::string section="display",guid="test";Ivector2 grid{1,1};std::vector<CUICellItem*> children;
+ ~CUICellItem()override{if(m_op22_script_owned)Op22UntrackScriptGridCell(this);++destroys;for(auto*c:children)delete c;}CUICellItem*ui_cast_cell_item()override{return this;}CUIDragDropListEx*OwnerList(){return owner;}bool IsOwnerListValid(){return owner!=nullptr;}
+ Ivector2 GetGridSize()const{return grid;}void SetAutoDelete(bool v){autoDelete=v;}void Mark(bool active){mark=active;}u32 ChildsCount(){return children.size();}CUICellItem*Child(u32 i){return children[i];}};
+CUICellItem*CUICellItem::m_mouse_selected_item=nullptr;
+CUICellItem*create_cell_item(CInventoryItem*i){++creates;auto*c=new CUICellItem;c->m_pData=i;c->section=i->sec;return c;}
+const char* ScriptGuid(CUICellItem*c){return c->guid.c_str();}const char*ScriptSectionName(CUICellItem*c){return c->section.c_str();}
+struct GridCell{CUICellItem*m_item;};
+struct CUIDragDropListEx:CUIWindow{
+ std::vector<CUICellItem*>cells;CUICellItem*m_selected_item=nullptr;Ivector2 capacity{4,1};bool grow=false,vertical=false,group=false;
+ virtual~CUIDragDropListEx()=default;virtual void Update(){for(auto*c:cells){assert(!c->m_op22_script_owned||c->m_pData);for(auto*d:c->children)assert(!d->m_op22_script_owned||d->m_pData);}}
+ virtual void OnItemSelected(CUIWindow*,void*){}virtual void OnItemFocusReceived(CUIWindow*,void*){}virtual void OnItemFocusLost(CUIWindow*,void*){}virtual void OnItemStartDragging(CUIWindow*,void*){}virtual void OnItemDrop(CUIWindow*,void*){}virtual void OnItemDBClick(CUIWindow*,void*){}
+ bool GetVerticalPlacement(){return vertical;}Ivector2 CellsCapacity(){return capacity;}bool IsAutoGrow(){return grow;}bool Op22HasFreeCell(Ivector2 s){return int(cells.size())+s.x<=capacity.x;}
+ bool Op22TryGroup(CUICellItem*c){if(!group||!c->m_pData)return false;for(auto*old:cells)if(old->section==c->section){old->children.push_back(c);c->owner=this;return true;}return false;}
+ Ivector2 Op22CellPosition(CUICellItem*c){auto i=std::find(cells.begin(),cells.end(),c);return {i==cells.end()?-1:int(i-cells.begin()),0};}
+ void SetItem(CUICellItem*c){assert(!c->autoDelete&&!c->owner);if(Op22TryGroup(c))return;assert(grow||Op22HasFreeCell(c->grid));cells.push_back(c);c->owner=this;}
+ CUICellItem*RemoveItem(CUICellItem*c,bool force){assert(c->owner==this);auto i=std::find(cells.begin(),cells.end(),c);if(i!=cells.end()){if(!force&&!c->children.empty()){auto*ch=c->children.back();c->children.pop_back();std::swap(ch->m_pData,c->m_pData);ch->owner=nullptr;return ch;}cells.erase(i);}else{for(auto*r:cells){auto j=std::find(r->children.begin(),r->children.end(),c);if(j!=r->children.end()){auto*last=r->children.back();r->children.pop_back();if(last!=c)std::swap(last->m_pData,c->m_pData);c=last;break;}}}c->owner=nullptr;return c;}
+ u32 ItemsCount(){return cells.size();}CUICellItem*GetItemIdx(u32 i){return cells.at(i);}GridCell GetCellAt(Ivector2 p){return {p.y==0&&p.x>=0&&p.x<int(cells.size())?cells[p.x]:nullptr};}
+ void ClearAll(bool destroy){assert(destroy);for(auto*c:cells)delete c;cells.clear();m_selected_item=nullptr;}
+};
+'''
+# Access the exact protected native event handlers in this MODEL only; no production code changed.
+body=body.replace('protected:\n    void OnItemSelected','public:\n    void OnItemSelected')
+tests=r'''
+int main(){
+ int initial=destroys;
+ {CUIOp22ScriptDragDropList list;auto*synthetic=new CUICellItem;list.AddCell(synthetic);assert(synthetic->m_pData==nullptr&&synthetic->owner==&list&&list.ItemAtIndex(0)==synthetic&&list.ItemAtIndex(99)==nullptr);assert(list.ItemPos(synthetic).x==0&&list.CellAt({0,0})==synthetic&&list.CellAt({-1,0})==nullptr);
+  list.Select(synthetic,true);list.Focus(synthetic,true);assert(list.Selected()==synthetic&&synthetic->mark);
+  auto*detached=list.RemoveCell(synthetic);assert(detached==synthetic&&detached->owner==nullptr&&list.Selected()==nullptr&&list.ItemsCount()==0&&destroys==initial);list.AddCell(detached);assert(list.CellByGuid("test")==synthetic);
+  CInventoryItem real{"real"};CScriptGameObject obj{{&real}};list.AddObject(&obj,true);assert(creates==1&&list.GetItemIdx(1)->m_op22_force_condition);list.AddObject(&obj,true);assert(creates==1);auto*realCell=list.GetItemIdx(1);
+  luabind::object nil,fn;fn.type=LUA_TFUNCTION;int clicks=0;fn.f=[&](CUICellItem*c){assert(c==realCell);++clicks;list.Select(c,true);};list.SetCallback(GameObject::eOp22CellSelected,fn,nil);list.OnItemSelected(realCell,nullptr);assert(list.Selected()==realCell&&clicks==1);
+  fn.f=[&](CUICellItem*c){assert(c==realCell);++clicks;auto*d=list.RemoveCell(c);assert(d==c&&d->owner==nullptr);delete d;};list.SetCallback(GameObject::eOp22CellDblClick,fn,nil);list.OnItemDBClick(realCell,nullptr);assert(clicks==3&&list.ItemsCount()==1&&list.Selected()==nullptr);list.ClearCallback(GameObject::eOp22CellDblClick,nil);
+  list.ClearCells();assert(list.ItemsCount()==0);
+ }
+ assert(destroys==initial+2);
+ {CUIOp22ScriptDragDropList list;list.capacity={1,1};list.group=true;CInventoryItem a{"same"},b{"same"};CScriptGameObject first{{&a}},second{{&b}};list.AddObject(&first,false);list.AddObject(&second,false);assert(list.ItemsCount()==1&&list.ItemAtIndex(0)->ChildsCount()==1);auto*r=list.RemoveCell(list.ItemAtIndex(0));assert(r&&r->owner==nullptr&&list.ItemsCount()==1);delete r;}
+ {CUIOp22ScriptDragDropList list;list.group=true;CInventoryItem a{"same"},b{"same"};CScriptGameObject first{{&a}},second{{&b}};
+  list.AddObject(&first,false);list.AddObject(&second,false);auto*root=list.ItemAtIndex(0);assert(root&&root->ChildsCount()==1&&root->m_op22_script_owned);
+  Op22InvalidateScriptGridInventoryItem(&a);assert(root->m_pData==nullptr&&list.ItemAtIndex(0)==nullptr);list.Update();assert(list.ItemsCount()==1&&list.ItemAtIndex(0)->m_pData==&b&&list.ItemAtIndex(0)->ChildsCount()==0);
+  auto*detached=list.RemoveCell(list.ItemAtIndex(0));assert(detached&&detached->m_pData==&b);Op22InvalidateScriptGridInventoryItem(&b);assert(detached->m_pData==nullptr);delete detached;assert(Op22LiveScriptGridCells().empty());}
+ std::puts("PASS exact scripted native list model: synthetic no live pointer, real force condition flag, grid positions/bounds, duplicate live prevention, grouped insertion in full grid, detached ownership/reinsert, callback selection and removal, external item invalidate + grouped root prune, detached pointer cleared before release. MODEL ONLY.");
+}
+'''
+a.output.mkdir(parents=True,exist_ok=False);(a.output/'main.cpp').write_text(base+life+body+'\n'+tests,encoding='utf-8');(a.output/'CMakeLists.txt').write_text('cmake_minimum_required(VERSION 3.20)\nproject(op22_script_grid_model LANGUAGES CXX)\nadd_executable(op22_script_grid_model main.cpp)\nset_property(TARGET op22_script_grid_model PROPERTY CXX_STANDARD 17)\n',encoding='ascii');print('exact staged native script list extracted')

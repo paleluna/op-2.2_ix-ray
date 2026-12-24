@@ -102,3 +102,29 @@ Latest: [Checkpoint 55 - Wave7 verified, Wave8 source-only](compatibility-audit/
 - [Checkpoint 62: real UI rendering, timer save/load and archive](compatibility-audit/CHECKPOINT_62.md). Wave9 fresh-link and full campaign pending.
 
 - [Checkpoint 70: Wave10 verified, stop point](compatibility-audit/CHECKPOINT_70.md). Full campaign pending.
+
+- [Checkpoint 73: CSE byte roundtrip and native Russian localization verified](compatibility-audit/CHECKPOINT_73.md)
+
+- [Checkpoint 74: original intro, real Zvez interaction and Wave11 build](compatibility-audit/CHECKPOINT_74.md)
+
+- [Checkpoint 76: Wave11 v136 real CSE mass and native map proof](compatibility-audit/CHECKPOINT_76.md)
+
+- [Checkpoint 78: visible options and genuine first-quest fresh IX save reload](compatibility-audit/CHECKPOINT_78.md)
+
+- [Checkpoint 83: Wave12 actual Exo reload/ejection and AMK restrictor diagnostic](compatibility-audit/CHECKPOINT_83.md)
+
+- [Current scoped verification matrix and remaining acceptance](compatibility-audit/LATEST_VERIFICATION_MATRIX.md).
+
+- [Checkpoint 84: actual legacy exoskeleton physical equip, charge, movement, save/reload, ejection](compatibility-audit/CHECKPOINT_84.md).
+
+- [Checkpoint 86: actual corrected weather and same-view authored legacy R2 lighting deployed](compatibility-audit/CHECKPOINT_86.md).
+
+- [Wave13 frozen native source and actual staged build; first runtime gate active](compatibility-audit/CHECKPOINT_WAVE13_BUILT.md).
+
+- [Checkpoint 87: actual v137 field persistence, durable server cleanup and paired live Lua](compatibility-audit/CHECKPOINT_87.md).
+
+- [Wave14 exact native build and critical real healing gate](compatibility-audit/CHECKPOINT_WAVE14_BUILT.md).
+
+- [Checkpoint 93: genuine native healing/condition and stationary F5 checkpoint PASS](compatibility-audit/CHECKPOINT_93.md).
+
+- [Checkpoint 94: real charger transfers, native Quit restored and original atlas verified](compatibility-audit/CHECKPOINT_94.md).

@@ -1,0 +1,57 @@
+diff --git a/gamedata/configs/ui/charger_viewer.xml b/gamedata/configs/ui/charger_viewer.xml
+--- a/gamedata/configs/ui/charger_viewer.xml
++++ b/gamedata/configs/ui/charger_viewer.xml
+@@ -34,7 +34,7 @@
+             </progress_what>
+ 			<charge_timer x="0" y="-4" width="400" height="50">
+ 				<texture></texture>
+-				<text vert_align="c" align="c" complex_mode="0">13:00</text>
++				<text vert_align="c" align="c" complex_mode="0" font="ui_font_letterica16_russian">13:00</text>
+ 				<font font="graffiti19" r="240" g="217" b="182"/>
+ 			</charge_timer>
+ 			<dragdrop_than x="263" y="8" width="110" height="110" cell_width = "46" cell_height="45" 
+diff --git a/gamedata/configs/ui/charger_viewer_16.xml b/gamedata/configs/ui/charger_viewer_16.xml
+--- a/gamedata/configs/ui/charger_viewer_16.xml
++++ b/gamedata/configs/ui/charger_viewer_16.xml
+@@ -34,7 +34,7 @@
+             </progress_what>
+ 			<charge_timer x="0" y="-4" width="294" height="50">
+ 				<texture></texture>
+-				<text vert_align="c" align="c" complex_mode="0">13:00</text>
++				<text vert_align="c" align="c" complex_mode="0" font="ui_font_letterica16_russian">13:00</text>
+ 				<font font="graffiti19" r="240" g="217" b="182"/>
+ 			</charge_timer>
+ 			<dragdrop_than x="193" y="8" width="110" height="110" cell_width = "34" cell_height="45" 
+diff --git a/gamedata/configs/ui/charger_viewer_21.xml b/gamedata/configs/ui/charger_viewer_21.xml
+--- a/gamedata/configs/ui/charger_viewer_21.xml
++++ b/gamedata/configs/ui/charger_viewer_21.xml
+@@ -34,7 +34,7 @@
+             </progress_what>
+ 			<charge_timer x="0" y="-4" width="240" height="50">
+ 				<texture></texture>
+-				<text vert_align="c" align="c" complex_mode="0">13:00</text>
++				<text vert_align="c" align="c" complex_mode="0" font="ui_font_letterica16_russian">13:00</text>
+ 				<font font="graffiti19" r="240" g="217" b="182"/>
+ 			</charge_timer>
+ 			<dragdrop_than x="158" y="7" width="110" height="110" cell_width = "28" cell_height="46" 
+diff --git a/gamedata/configs/ui/container_viewer.xml b/gamedata/configs/ui/container_viewer.xml
+--- a/gamedata/configs/ui/container_viewer.xml
++++ b/gamedata/configs/ui/container_viewer.xml
+@@ -6,7 +6,7 @@
+ 		<texture>ui_tablist_textbox</texture>
+ 		
+ 		<container_info x="10" y="245" width="375" height="40" stretch="1">
+-			<text vert_align="c" align="l" complex_mode="1"></text>
++			<text vert_align="c" align="l" complex_mode="1" font="ui_font_letterica16_russian"></text>
+ 			<texture></texture> <!-- maybe set texture  :) -->
+ 		</container_info>
+ 		
+@@ -38,7 +38,7 @@
+ 		</container_view_1>
+ 		
+ 		<actor_info x="10" y="285" width="375" height="40" stretch="1">
+-			<text vert_align="c" align="l" complex_mode="1"></text>
++			<text vert_align="c" align="l" complex_mode="1" font="ui_font_letterica16_russian"></text>
+ 			<texture></texture> <!-- maybe set texture  :) -->
+ 		</actor_info>
+ 		<actor_view x="0" y="330" width="400" height="300" stretch="1">

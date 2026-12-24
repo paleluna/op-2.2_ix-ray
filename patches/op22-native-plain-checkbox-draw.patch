@@ -1,0 +1,37 @@
+--- a/src/xrUI/Widgets/UICheckButton.h
++++ b/src/xrUI/Widgets/UICheckButton.h
+@@ -16,6 +16,7 @@
+ 	virtual			~CUICheckButton			();
+ 
+ 	virtual void	Update					();
++	void DrawTexture() override;
+ 
+ 	// CUIOptionsItem
+ 	virtual void	SetCurrentOptValue	();	// opt->current
+--- a/src/xrUI/Widgets/UICheckButton.cpp
++++ b/src/xrUI/Widgets/UICheckButton.cpp
+@@ -30,6 +30,24 @@
+ 		m_pDependControl->Enable(GetCheck());
+ }
+ 
++
++void CUICheckButton::DrawTexture()
++{
++	// A plain checkbox owns a small state glyph plus a wider text/interaction
++	// rectangle. The ordinary 3t button stretches its texture over that full
++	// rectangle; doing so here renders a smeared yellow/gray bar under text.
++	// Use the original actual texture dimensions; retain real input geometry.
++	if (m_frameline_mode == Framemode_None && m_background)
++	{
++		if (m_bTextureEnable)
++		{
++			m_background->SetStretchTexture(false);
++			m_background->Draw();
++		}
++		return;
++	}
++	inherited::DrawTexture();
++}
+ 
+ void CUICheckButton::SetCurrentOptValue()
+ {

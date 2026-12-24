@@ -1,0 +1,1933 @@
+{
+  "status": "verified",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_count": 94,
+  "source_file_count": 162,
+  "steps": [
+    {
+      "patch": "op22-native-story-id.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_script.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_script.cpp",
+      "before_sha256": "3ab12d8af91aa7dd648d1877e2c47a6880212cb2e0e3517b68ffc50420f2fd35",
+      "after_sha256": "3f772b0ec3073c10a88c141295eb1a40d124fa4ec932ec9b271d763d63f59cba"
+    },
+    {
+      "patch": "op22-native-time-table.patch",
+      "file": "src/xrGame/level_script.cpp",
+      "canonical_git_file": "src/xrGame/level_script.cpp",
+      "before_sha256": "a6bf655c77b7466258708d57f8600a05ab67965738633756138ae616c11e65b3",
+      "after_sha256": "f1d69abc4829b1a392da58d2e60debecf2179376fe7e4f2ec01b9628bf30ac3b"
+    },
+    {
+      "patch": "op22-native-item-in-belt.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "51714aa67e8db5ef7097a41d255b4f0a08ca4b662ffd2b40b7dc4f5fd695e4a4",
+      "after_sha256": "555cb6b0e3b6894e11d6c5e822467628e33df867af516d0ce78a1c17f4d22cb1"
+    },
+    {
+      "patch": "op22-native-time-diffmsec.patch",
+      "file": "src/xrGame/xr_time.h",
+      "canonical_git_file": "src/xrGame/xr_time.h",
+      "before_sha256": "d7859a917b6b6587cb85c3546f7dbed4dd938b472d005a29cb5979abc6f2d7d1",
+      "after_sha256": "ccd84c616b127ccae20dea40ecbb5715213ec2c5b06670c0ca979912e8d67870"
+    },
+    {
+      "patch": "op22-native-time-diffmsec.patch",
+      "file": "src/xrGame/level_script.cpp",
+      "canonical_git_file": "src/xrGame/level_script.cpp",
+      "before_sha256": "f1d69abc4829b1a392da58d2e60debecf2179376fe7e4f2ec01b9628bf30ac3b",
+      "after_sha256": "908c6b7c734090ccc49bbc5aae384cc9a4016774edcfdcf6114f028b75dc0f4d"
+    },
+    {
+      "patch": "op22-native-add-shape.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_script.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_script.cpp",
+      "before_sha256": "b983561329ae24dc27081964f0be0ee4f3066137c75a7aee0cf2c6e82d22b77e",
+      "after_sha256": "36792690e7cf8e5607cd406dc9a72abc6d083200cb97a7457f98ac8de782ef28"
+    },
+    {
+      "patch": "op22-native-valid-spawn-id.patch",
+      "file": "src/xrGame/alife_simulator_script.cpp",
+      "canonical_git_file": "src/xrGame/alife_simulator_script.cpp",
+      "before_sha256": "fc90b9054ab7e727c824271440272a7820cf364cfc970d22e5914b5755b20e79",
+      "after_sha256": "e7632ab1c5689758261bd9f51e063a803aac167b38376d937b18c658f6dc8e2c"
+    },
+    {
+      "patch": "op22-native-iterate-alife-objects.patch",
+      "file": "src/xrGame/alife_simulator_script.cpp",
+      "canonical_git_file": "src/xrGame/alife_simulator_script.cpp",
+      "before_sha256": "e7632ab1c5689758261bd9f51e063a803aac167b38376d937b18c658f6dc8e2c",
+      "after_sha256": "f0c6313822d6003675f5b052d00fc76ee7e308d5b24ec8c0e3f3c6301b9964ca"
+    },
+    {
+      "patch": "op22-native-breakable-object.patch",
+      "file": "src/xrGame/PhysicsShellHolder_script.cpp",
+      "canonical_git_file": "src/xrGame/PhysicsShellHolder_script.cpp",
+      "before_sha256": "c9ac53134a64bdbb384a35360fda02b1b9d8be01b033c1f609aded9490890f0f",
+      "after_sha256": "0592bd4552424d0ac638a604b162a67e2e4c01924b3a5e407a28f39717dc6c11"
+    },
+    {
+      "patch": "op22-native-iterate-level-objects.patch",
+      "file": "src/xrGame/level_script.cpp",
+      "canonical_git_file": "src/xrGame/level_script.cpp",
+      "before_sha256": "908c6b7c734090ccc49bbc5aae384cc9a4016774edcfdcf6114f028b75dc0f4d",
+      "after_sha256": "c7ac33bda2ddcb8c297ae649a0d29b2588c8da97166c94f72cae308451614426"
+    },
+    {
+      "patch": "op22-native-assign-story-id.patch",
+      "file": "src/xrGame/alife_simulator_script.cpp",
+      "canonical_git_file": "src/xrGame/alife_simulator_script.cpp",
+      "before_sha256": "f0c6313822d6003675f5b052d00fc76ee7e308d5b24ec8c0e3f3c6301b9964ca",
+      "after_sha256": "96bfff45e1853df0e868ef657fab95e8261f04578a02ca8e5b2e9031922d3521"
+    },
+    {
+      "patch": "op22-native-belt-immunities.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "555cb6b0e3b6894e11d6c5e822467628e33df867af516d0ce78a1c17f4d22cb1",
+      "after_sha256": "c01296e9af9a86e4586e7baf4eec99080f44c1074a36f6a448f3fac2739286ca"
+    },
+    {
+      "patch": "op22-native-movement-restriction.patch",
+      "file": "src/xrGame/ActorCondition.h",
+      "canonical_git_file": "src/xrGame/ActorCondition.h",
+      "before_sha256": "062279cd69c4af72cf07750678056c586d5be49b14da5e6d2cdc8deb688b72f6",
+      "after_sha256": "8006e3f7bad1bdb055f776192f707f267a4a91a0bbc7f9463aacfc3845959408"
+    },
+    {
+      "patch": "op22-native-movement-restriction.patch",
+      "file": "src/xrGame/ActorCondition.cpp",
+      "canonical_git_file": "src/xrGame/ActorCondition.cpp",
+      "before_sha256": "afbd73193fbc09ebd21a81d5c115fe12e1326142d31c4fcaf6dbf36f4567e37e",
+      "after_sha256": "76d0268f13775279292edd1ea4a98fb32ac19b5f60c0da0f4774b22f15b4a413"
+    },
+    {
+      "patch": "op22-native-movement-restriction.patch",
+      "file": "src/xrGame/Actor_Movement.cpp",
+      "canonical_git_file": "src/xrGame/Actor_Movement.cpp",
+      "before_sha256": "96277be16dc648f2222956faa010173595fbede065c32ee5cdbbe16cfb2811dd",
+      "after_sha256": "07983876ff39479a2cc8490eba7620a853689b9abb9f30991f8421bbe82aeb6b"
+    },
+    {
+      "patch": "op22-native-movement-restriction.patch",
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "5309650488bec0b0b4667f454c3771f1ebb153e894abf3300b4406d2b305b7af",
+      "after_sha256": "43f72fb34e29016003542db2ceb625d591cff0bb625c95bdb0544d5577e01679"
+    },
+    {
+      "patch": "op22-native-hud-icons.patch",
+      "file": "src/xrGame/ui/UIMainIngameWnd.h",
+      "canonical_git_file": "src/xrGame/ui/UIMainIngameWnd.h",
+      "before_sha256": "28e104df85f53726ab09518e31176649fa190d859ecf1d28e7adfb2df9eed4f7",
+      "after_sha256": "bca108b5be7efd9c6a89f0f81f904671a3132690289450cc93ccf9af7f191a00"
+    },
+    {
+      "patch": "op22-native-hud-icons.patch",
+      "file": "src/xrGame/ui/UIActorMenu_script.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIActorMenu_script.cpp",
+      "before_sha256": "9ceb10b73ade2bba6b47aaa95a765a10a6d0ba7acefa89e7bade807bc63e57d8",
+      "after_sha256": "08a1f39633576f1ddd82759730792e216687a5bab084f12ff16815312462077b"
+    },
+    {
+      "patch": "op22-native-addon-query.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "c01296e9af9a86e4586e7baf4eec99080f44c1074a36f6a448f3fac2739286ca",
+      "after_sha256": "59a261a23255c3b9d1651cb38ea897e8da521eaa29b5b17cdd8d8836b7943b11"
+    },
+    {
+      "patch": "op22-native-set-ini-lua-string.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_script.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_script.cpp",
+      "before_sha256": "36792690e7cf8e5607cd406dc9a72abc6d083200cb97a7457f98ac8de782ef28",
+      "after_sha256": "44206897290f7f99b1a0da5afb94f67790dac98bff88485a3f3b007edcf28e9e"
+    },
+    {
+      "patch": "op22-native-visual-name.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_script.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_script.cpp",
+      "before_sha256": "3f772b0ec3073c10a88c141295eb1a40d124fa4ec932ec9b271d763d63f59cba",
+      "after_sha256": "bd9f5fd51d247b1fd8ee22914a099e5113b44a7487f4ffc501e7a9798ade0112"
+    },
+    {
+      "patch": "op22-native-ini-table.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_script.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_script.cpp",
+      "before_sha256": "44206897290f7f99b1a0da5afb94f67790dac98bff88485a3f3b007edcf28e9e",
+      "after_sha256": "fbdd357feb088dfd2ef8639629b7811bbf5f9b6e974fa054c3f5594a4efefe3c"
+    },
+    {
+      "patch": "op22-native-npc-loot-unload.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "59a261a23255c3b9d1651cb38ea897e8da521eaa29b5b17cdd8d8836b7943b11",
+      "after_sha256": "98d7ee4172d8f636e0f6b10d9474d9717a515c9f4443ced542794f86d7226f2f"
+    },
+    {
+      "patch": "op22-native-addon-state.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "98d7ee4172d8f636e0f6b10d9474d9717a515c9f4443ced542794f86d7226f2f",
+      "after_sha256": "1ab989b124fea2b14d869ad7eca0b0c457a4fa186b1b2cd8c332879470c984bc"
+    },
+    {
+      "patch": "op22-native-empty-ruck.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "1ab989b124fea2b14d869ad7eca0b0c457a4fa186b1b2cd8c332879470c984bc",
+      "after_sha256": "468f4abe44880926c58b1dd6d45fcddf854125c1ba442d73f3d21441873eb06f"
+    },
+    {
+      "patch": "op22-native-gbox.patch",
+      "file": "src/xrServerEntities/clsid_game.h",
+      "canonical_git_file": "src/xrServerEntities/clsid_game.h",
+      "before_sha256": "d3f4f18a853075aa7b6f1daa028d70dc8ae480d6164dbe372ed7a1497d6558a8",
+      "after_sha256": "88d1c3dc37217657458602bf2ad5f524e33c9d1edd780596be13686f8e15fdad"
+    },
+    {
+      "patch": "op22-native-gbox.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items.h",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_Items.h",
+      "before_sha256": "3851696ba2d493540d7834448c4489fb07f4a30cd0023e2134e56486fc0e909a",
+      "after_sha256": "4e5bfec18b0e9d2a205e36f8d3a2a436853d131d1483a53c21dbea3d9b23e119"
+    },
+    {
+      "patch": "op22-native-gbox.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp",
+      "before_sha256": "133e35f014e8c56561717199aa0aa9623089bf50139e1f6a5e368446569c8fab",
+      "after_sha256": "1c5d47dc651df264638aa290378e6a8bce9a3dab91966f02d534f74268f0c18f"
+    },
+    {
+      "patch": "op22-native-gbox.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items_script.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_Items_script.cpp",
+      "before_sha256": "2841e011e161e5ec6d74554b1ffd1cb6afed97971bbbba8fa0ddb976e815d6e2",
+      "after_sha256": "0af2d38f2a7f93498ec94f0ec6460e844eac5f60495d6070d08d4afc9b509fda"
+    },
+    {
+      "patch": "op22-native-gbox.patch",
+      "file": "src/xrServerEntities/script_engine_export.cpp",
+      "canonical_git_file": "src/xrServerEntities/script_engine_export.cpp",
+      "before_sha256": "811a8a6ffc71770218fb7958714f3f50fccd2115796ebc13bc4cf33dea035d26",
+      "after_sha256": "187b7ede6f82da5d3c58afbd7cc1b1fd3c3e1da737c690c791dc0f104b221d26"
+    },
+    {
+      "patch": "op22-native-gbox.patch",
+      "file": "src/xrServerEntities/object_factory_register.cpp",
+      "canonical_git_file": "src/xrServerEntities/object_factory_register.cpp",
+      "before_sha256": "66bef49fc909d329725cac28ceb1f58fa88d10ef2e7c7275dbd0969b058dc49c",
+      "after_sha256": "299e6b8ffa8de5d65a316d78d192cf838b4037c8253ef3d44992de36b19f8e5f"
+    },
+    {
+      "patch": "op22-native-gbox.patch",
+      "file": "src/xrGame/inventory_item_object.h",
+      "canonical_git_file": "src/xrGame/inventory_item_object.h",
+      "before_sha256": "14233383db9123600e9a1d6eb542cca2f5d9d50d1f81d1552343d436338d2db6",
+      "after_sha256": "5393ab39c45e136ea1bc041c3d37b1b20ba2aa8eb74ede0f53a034ae11bed6e9"
+    },
+    {
+      "patch": "op22-native-gbox.patch",
+      "file": "src/xrGame/inventory_item_object.cpp",
+      "canonical_git_file": "src/xrGame/inventory_item_object.cpp",
+      "before_sha256": "2bcebb87555a59bf34bedc47afcb4f3d9b9bf3a97e9e3d1d463e3a367202f50f",
+      "after_sha256": "b98ceeb57758a395b4d97ddf529202f3124491aeaa75308b46600a99a0fda8e7"
+    },
+    {
+      "patch": "op22-native-gbox.patch",
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "43f72fb34e29016003542db2ceb625d591cff0bb625c95bdb0544d5577e01679",
+      "after_sha256": "1fa40952cf9f32e4d2367737568c60b269eb34132d19c20a9e745526c0571213"
+    },
+    {
+      "patch": "op22-native-net-packet-init.patch",
+      "file": "src/xrCore/net_utils.h",
+      "canonical_git_file": "src/xrCore/net_utils.h",
+      "before_sha256": "fb71fa86c00dbe76964386bf13065148d3f59dd29e678ebec1ff3aba03c7016b",
+      "after_sha256": "424c7b44acd5039ae926c2081edf4171a1293847fd36f32937016afc7f54d2dc"
+    },
+    {
+      "patch": "op22-native-alife-object-client.patch",
+      "file": "src/xrGame/alife_simulator_script.cpp",
+      "canonical_git_file": "src/xrGame/alife_simulator_script.cpp",
+      "before_sha256": "96bfff45e1853df0e868ef657fab95e8261f04578a02ca8e5b2e9031922d3521",
+      "after_sha256": "c12c5f2efa7e051655726ef6a8b438208fbcefa5281b9a3e87b352465b07c252"
+    },
+    {
+      "patch": "op22-native-gbox-offline-registry.patch",
+      "file": "src/xrGame/inventory_item_object.cpp",
+      "canonical_git_file": "src/xrGame/inventory_item_object.cpp",
+      "before_sha256": "b98ceeb57758a395b4d97ddf529202f3124491aeaa75308b46600a99a0fda8e7",
+      "after_sha256": "b9a68f9f858a298c76a76dd2729e08ad3f4ee75ea352904d37ac956dae262818"
+    },
+    {
+      "patch": "op22-native-dik-alt.patch",
+      "file": "src/xrGame/key_binding_registrator_script.cpp",
+      "canonical_git_file": "src/xrGame/key_binding_registrator_script.cpp",
+      "before_sha256": "e53eac32849d46cb11abf95d2ce1a1c96b485a6ce43bd1539fcd9409e2fd518a",
+      "after_sha256": "ef7dcd9d3338439a54db7418cb53d32fcba8b82050d7ba7fdf80660bc084432a"
+    },
+    {
+      "patch": "op22-native-is-artefact.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "468f4abe44880926c58b1dd6d45fcddf854125c1ba442d73f3d21441873eb06f",
+      "after_sha256": "80fe9b4acb0fd2c8a9d3ce399f8a7b93046a3eaf911a89be9d1b1fbfaacc4bd9"
+    },
+    {
+      "patch": "op22-native-infoportion-disable.patch",
+      "file": "src/xrGame/game_object_space.h",
+      "canonical_git_file": "src/xrGame/game_object_space.h",
+      "before_sha256": "0017b9634ffd10d3d48541f08e2e4d5246b72f9f721f1e0e5d6e7f249481fde0",
+      "after_sha256": "688b910675c1fa8c773fd603e4b87fa12c405ef468bce838154e53197b55db6e"
+    },
+    {
+      "patch": "op22-native-infoportion-disable.patch",
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "1fa40952cf9f32e4d2367737568c60b269eb34132d19c20a9e745526c0571213",
+      "after_sha256": "59280be288bc6f8c0c83b4c29f68d6df7496d0a7b7bacdbc6df7598faf75baab"
+    },
+    {
+      "patch": "op22-native-infoportion-disable.patch",
+      "file": "src/xrGame/actor_communication.cpp",
+      "canonical_git_file": "src/xrGame/actor_communication.cpp",
+      "before_sha256": "9217a60302a478fbf8a438232217975c5d741a89bb827b75a873efbae9c88fc8",
+      "after_sha256": "f54c74e82c0fb6edd787e5b95312249f9ba1b731735fc6f84879a24218776cc8"
+    },
+    {
+      "patch": "op22-native-visibility.patch",
+      "file": "src/xrGame/ui/UIMotionIcon.h",
+      "canonical_git_file": "src/xrGame/ui/UIMotionIcon.h",
+      "before_sha256": "c620e15dbc0c9154254b0e8af67dfc99908404166f7039b59c0cc26ee8cdb228",
+      "after_sha256": "dd29443d7b7e702dd21bf4820dbe4a477999c3eb24c2485a5734d0d2007b50a2"
+    },
+    {
+      "patch": "op22-native-visibility.patch",
+      "file": "src/xrGame/ui/UIMotionIcon.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIMotionIcon.cpp",
+      "before_sha256": "170e40decc8066e0676e94575529d88f2b3af8eae6259d620768c173f3b6102b",
+      "after_sha256": "6b8c48f7e779712b3ddb660ee3e34ade4838c54e0498680d82422d3821be88a7"
+    },
+    {
+      "patch": "op22-native-visibility.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "80fe9b4acb0fd2c8a9d3ce399f8a7b93046a3eaf911a89be9d1b1fbfaacc4bd9",
+      "after_sha256": "af45ffa9c1469844909a3fc34dd56d6a214a200b981c85e062ce06fd39eb892c"
+    },
+    {
+      "patch": "op22-native-level-callbacks.patch",
+      "file": "src/xrGame/game_object_space.h",
+      "canonical_git_file": "src/xrGame/game_object_space.h",
+      "before_sha256": "688b910675c1fa8c773fd603e4b87fa12c405ef468bce838154e53197b55db6e",
+      "after_sha256": "ff23ea52b96bc1be021c5345cec9044e0ee953c44b8ad9a1d287a500cb0d7647"
+    },
+    {
+      "patch": "op22-native-level-callbacks.patch",
+      "file": "src/xrGame/GameObject.h",
+      "canonical_git_file": "src/xrGame/GameObject.h",
+      "before_sha256": "0a86fa886238fe489db8879c1a30ef39e984fa0d078fd53b5b11646e8990f19e",
+      "after_sha256": "741c7844d0958672bdfd564be47dc60acae2c9214d3e6be7906af2ea5d104886"
+    },
+    {
+      "patch": "op22-native-level-callbacks.patch",
+      "file": "src/xrGame/GameObject.cpp",
+      "canonical_git_file": "src/xrGame/GameObject.cpp",
+      "before_sha256": "4368199248a0652973b04ca907baa66e5872d53135288f2a8d483d751675fe8e",
+      "after_sha256": "6627b7466da018785bb8e035eb9bcacb7e89b9f5c0a944c04b3cc58d06023a1c"
+    },
+    {
+      "patch": "op22-native-level-callbacks.patch",
+      "file": "src/xrGame/script_game_object.h",
+      "canonical_git_file": "src/xrGame/script_game_object.h",
+      "before_sha256": "fad64bfe98fc9a0272abdfede210fd6eb377ec6df872253b7059b96aa6a98391",
+      "after_sha256": "a32fa4a7e2c6fcba8fde554715569ff75e9e3370d363465d485f8690d02c2eb2"
+    },
+    {
+      "patch": "op22-native-level-callbacks.patch",
+      "file": "src/xrGame/script_game_object_use.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_use.cpp",
+      "before_sha256": "db9fc3d0f06cd87ce77ec0552f21b1f51ca3fce21945084c01e3f85fec723add",
+      "after_sha256": "99a2d46b10828cda3c1d86c49eb3d2f01acdf6bad7f3dcf9836b70afc08a60c2"
+    },
+    {
+      "patch": "op22-native-level-callbacks.patch",
+      "file": "src/xrGame/script_game_object_script2.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script2.cpp",
+      "before_sha256": "26148bebf0e64a2bb9748e1b005a87ea638b179b3aa30fcf603ced94bf225fb1",
+      "after_sha256": "2d2342cb0a2ada474775d7a8a82027c1b2381237bbccefb5a5630bb58f0d63f1"
+    },
+    {
+      "patch": "op22-native-level-callbacks.patch",
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "59280be288bc6f8c0c83b4c29f68d6df7496d0a7b7bacdbc6df7598faf75baab",
+      "after_sha256": "659b452ac6e6154e7789552009198c01aa3cd93420756482f8d5515aec1ec3ec"
+    },
+    {
+      "patch": "op22-native-level-callbacks.patch",
+      "file": "src/xrGame/ui/UIGameCustom.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIGameCustom.cpp",
+      "before_sha256": "fdb9a5a2d0931b76365436eb6d44ad227b558ee8888aa237347acd7b5bd78057",
+      "after_sha256": "98be3d5cf8d86fa4ef6cb96e6bcc3da21e620e7a94252317038ea6f71f2027a3"
+    },
+    {
+      "patch": "op22-native-current-ammo-section.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "af45ffa9c1469844909a3fc34dd56d6a214a200b981c85e062ce06fd39eb892c",
+      "after_sha256": "374e39159bbfe78fd0005b211d758a2e2e3609ce05c055696f528290b35c43b3"
+    },
+    {
+      "patch": "op22-native-legacy-nvp.patch",
+      "file": "src/xrGame/ActorInput.cpp",
+      "canonical_git_file": "src/xrGame/ActorInput.cpp",
+      "before_sha256": "60dfa08529052dbc89ebaf742beecb42ea51abfb3236f05d9ebd02b5724cd094",
+      "after_sha256": "fe2ba117831feabfb42291b69c41a197a1f62758a223802efbe4bdc3ad8f0ebd"
+    },
+    {
+      "patch": "op22-native-legacy-nvp.patch",
+      "file": "src/xrGame/EffectorNightVision.cpp",
+      "canonical_git_file": "src/xrGame/EffectorNightVision.cpp",
+      "before_sha256": "320353691e2a1f742dba063cda98a61d86784b480b9c2fdbdc45b5250ef44253",
+      "after_sha256": "adb2edec23e38a20e5cc6ad96bd1a417e2491fae826609b76a62e379109a170b"
+    },
+    {
+      "patch": "op22-native-legacy-nvp.patch",
+      "file": "src/xrGame/nvg.cpp",
+      "canonical_git_file": "src/xrGame/nvg.cpp",
+      "before_sha256": "12d1947aa99ea88b4b1ed656fc48feb355d6104de35b8169ec0e64d9e2d4cec6",
+      "after_sha256": "7daf283bed41336a11a9ec482bd8d2d0c37753ed1c0cb855d09f29015dc6fc4d"
+    },
+    {
+      "patch": "op22-native-legacy-nvp.patch",
+      "file": "src/xrGame/nvg.h",
+      "canonical_git_file": "src/xrGame/nvg.h",
+      "before_sha256": "455e17f523c546c0714ba7335af979036de95ca3a958d07e765d7fce957d4a39",
+      "after_sha256": "90e576a10cafd5c648a1400effd0f6f534a39a763443c800824f4bf4ff7f595e"
+    },
+    {
+      "patch": "op22-native-legacy-nvp.patch",
+      "file": "src/xrGame/ui/UIRadialMenuWeapon.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIRadialMenuWeapon.cpp",
+      "before_sha256": "3a5abe434e68a44d724f87d2480c9752f52ffe9208adbc89d34e4873c7b1190e",
+      "after_sha256": "59925f332fdf630ebb463cc51502a84f1b480edddb4fc3ad7cec8ca2f165bbd6"
+    },
+    {
+      "patch": "op22-native-legacy-nvp.patch",
+      "file": "src/xrServerEntities/clsid_game.h",
+      "canonical_git_file": "src/xrServerEntities/clsid_game.h",
+      "before_sha256": "88d1c3dc37217657458602bf2ad5f524e33c9d1edd780596be13686f8e15fdad",
+      "after_sha256": "e62d138fb9f78b7449c77a459b03a30d344921022db52c0d211bf63564bc9407"
+    },
+    {
+      "patch": "op22-native-legacy-nvp.patch",
+      "file": "src/xrServerEntities/object_factory_register.cpp",
+      "canonical_git_file": "src/xrServerEntities/object_factory_register.cpp",
+      "before_sha256": "299e6b8ffa8de5d65a316d78d192cf838b4037c8253ef3d44992de36b19f8e5f",
+      "after_sha256": "3effd430bfa21d0666034022c67d7811dd1d82104720509ebcba1c5f37854486"
+    },
+    {
+      "patch": "op22-native-legacy-nvp.patch",
+      "file": "src/xrServerEntities/script_engine_export.cpp",
+      "canonical_git_file": "src/xrServerEntities/script_engine_export.cpp",
+      "before_sha256": "187b7ede6f82da5d3c58afbd7cc1b1fd3c3e1da737c690c791dc0f104b221d26",
+      "after_sha256": "da6d088147e28b840462e76e0b3263836f75b4ab3ff1b30571005f50c7a2b7e3"
+    },
+    {
+      "patch": "op22-native-legacy-nvp.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp",
+      "before_sha256": "1c5d47dc651df264638aa290378e6a8bce9a3dab91966f02d534f74268f0c18f",
+      "after_sha256": "ccb4234deb032b52f344627fb5979b6cf616334b2a0dfc3fd00ae4a762436583"
+    },
+    {
+      "patch": "op22-native-legacy-nvp.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items.h",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_Items.h",
+      "before_sha256": "4e5bfec18b0e9d2a205e36f8d3a2a436853d131d1483a53c21dbea3d9b23e119",
+      "after_sha256": "175c40b179667da603cd41535f4117475d7b8c2fdacacba5a69b8d097684b5d4"
+    },
+    {
+      "patch": "op22-native-legacy-nvp.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items_script.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_Items_script.cpp",
+      "before_sha256": "0af2d38f2a7f93498ec94f0ec6460e844eac5f60495d6070d08d4afc9b509fda",
+      "after_sha256": "7e9b51a1231e991eb416ee4d67c156909ca02c822335fb1998809bee44be8f7a"
+    },
+    {
+      "patch": "op22-native-on-object-hit.patch",
+      "file": "src/xrGame/game_object_space.h",
+      "canonical_git_file": "src/xrGame/game_object_space.h",
+      "before_sha256": "ff23ea52b96bc1be021c5345cec9044e0ee953c44b8ad9a1d287a500cb0d7647",
+      "after_sha256": "7f051537b9794a5782b530acd8cec6f350e62a567cb9e2fc6968adf58bf1fc02"
+    },
+    {
+      "patch": "op22-native-on-object-hit.patch",
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "659b452ac6e6154e7789552009198c01aa3cd93420756482f8d5515aec1ec3ec",
+      "after_sha256": "26575c783b786424dd38c99a9d53492fc2d75e1263d905e12391ba9f4571dc39"
+    },
+    {
+      "patch": "op22-native-on-object-hit.patch",
+      "file": "src/xrGame/Hit.h",
+      "canonical_git_file": "src/xrGame/Hit.h",
+      "before_sha256": "f5fbfbd81240936cb54a86118efd25d42a6ea3c0404110ef553f03a1c64dc754",
+      "after_sha256": "1e73a1766892e406478ae066fe953c912595881c26dafdd3d8ffb4967c1b9e7a"
+    },
+    {
+      "patch": "op22-native-on-object-hit.patch",
+      "file": "src/xrGame/Hit.cpp",
+      "canonical_git_file": "src/xrGame/Hit.cpp",
+      "before_sha256": "d175951a1162b405fad4120c379f971eed9288fe4dab188e3101c244930e534d",
+      "after_sha256": "6f965f53389cbf6da47145460c7dec2d9fc678d9d95661dbc365bd02137826f6"
+    },
+    {
+      "patch": "op22-native-on-object-hit.patch",
+      "file": "src/xrGame/Level_Bullet_Manager.h",
+      "canonical_git_file": "src/xrGame/Level_Bullet_Manager.h",
+      "before_sha256": "1e4290e394184171d612f62f530edd34beddf74dc02b80f28bdf295124ad9e3b",
+      "after_sha256": "eda39e3bb9bd665b96f0ad6244f662e7d2611d9e206d25de2e4c2b75ca6f2a85"
+    },
+    {
+      "patch": "op22-native-on-object-hit.patch",
+      "file": "src/xrGame/Level_Bullet_Manager.cpp",
+      "canonical_git_file": "src/xrGame/Level_Bullet_Manager.cpp",
+      "before_sha256": "8bea54f5611fa7cf53fb73385ed2791a78c62246e88c396eabc60efaca46ba49",
+      "after_sha256": "8dec914f71d12dd3e9fb608be4b2b76dc8c17173a7733b2e15b43271b924a4e4"
+    },
+    {
+      "patch": "op22-native-on-object-hit.patch",
+      "file": "src/xrGame/Level_bullet_manager_firetrace.cpp",
+      "canonical_git_file": "src/xrGame/Level_bullet_manager_firetrace.cpp",
+      "before_sha256": "75d8c1d137a5d88e97a88de6880c5549d5b36d03128265e5f4371a7ac8ec1bdf",
+      "after_sha256": "28d11f3114cb54a14f71deabc2575750f2ed7bb2a11f1ffbcec0f651e2d7dda8"
+    },
+    {
+      "patch": "op22-native-on-object-hit.patch",
+      "file": "src/xrGame/GameObject.cpp",
+      "canonical_git_file": "src/xrGame/GameObject.cpp",
+      "before_sha256": "6627b7466da018785bb8e035eb9bcacb7e89b9f5c0a944c04b3cc58d06023a1c",
+      "after_sha256": "a9150386a1bdc51b513831e9c7994606f0bf437e63ee6d30ba93fe50330101a9"
+    },
+    {
+      "patch": "op22-native-nvp-const-getter.patch",
+      "file": "src/xrGame/nvg.h",
+      "canonical_git_file": "src/xrGame/nvg.h",
+      "before_sha256": "90e576a10cafd5c648a1400effd0f6f534a39a763443c800824f4bf4ff7f595e",
+      "after_sha256": "af2dcf9eee03d9359af282a458dd85ce667d5a66acc0bcc73fe6519fcf50156c"
+    },
+    {
+      "patch": "op22-native-id-to-action-name.patch",
+      "file": "src/xrGame/key_binding_registrator_script.cpp",
+      "canonical_git_file": "src/xrGame/key_binding_registrator_script.cpp",
+      "before_sha256": "ef7dcd9d3338439a54db7418cb53d32fcba8b82050d7ba7fdf80660bc084432a",
+      "after_sha256": "689e5570df2e02c662edb9d291c6f1e4c32457e19c5e8e9c0f59e57d8a727ead"
+    },
+    {
+      "patch": "op22-native-api-wave3.patch",
+      "file": "src/xrGame/game_graph_script.cpp",
+      "canonical_git_file": "src/xrGame/game_graph_script.cpp",
+      "before_sha256": "bcbf5ecef5caf051a2126d7bd2ad652d5f4fc7ffccd55ef3d758b8eec4e0fecb",
+      "after_sha256": "d751310c183193010e4a4519eb8f987ae615049927eaaa0a0888648d9807249a"
+    },
+    {
+      "patch": "op22-native-api-wave3.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "374e39159bbfe78fd0005b211d758a2e2e3609ce05c055696f528290b35c43b3",
+      "after_sha256": "c40b4970fc6420758b7f2fca83add646b1917394cb5ce7e47056286c731bef4c"
+    },
+    {
+      "patch": "op22-native-api-wave3.patch",
+      "file": "src/xrScripts/script_engine_script.cpp",
+      "canonical_git_file": "src/xrScripts/script_engine_script.cpp",
+      "before_sha256": "d1d8979a3d2e6cf13915589692a36e327f664bdb853cd67f80119f6ae37b280b",
+      "after_sha256": "3e00d0b60f8637fb3766f81a24b29420b4b2d82feca184e9c0c705f6e3f8d495"
+    },
+    {
+      "patch": "op22-native-api-wave3.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_script.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_script.cpp",
+      "before_sha256": "bd9f5fd51d247b1fd8ee22914a099e5113b44a7487f4ffc501e7a9798ade0112",
+      "after_sha256": "c8722096c4e6a99381c9859c55fe806e26c89cf61dc39709c6d396ada8c86359"
+    },
+    {
+      "patch": "op22-native-api-wave3.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_script.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_script.cpp",
+      "before_sha256": "fbdd357feb088dfd2ef8639629b7811bbf5f9b6e974fa054c3f5594a4efefe3c",
+      "after_sha256": "391329a054f0fff082437249c99da614b1df446156e830527769586f565ce916"
+    },
+    {
+      "patch": "op22-native-nvp-lua.patch",
+      "file": "src/xrGame/Actor.cpp",
+      "canonical_git_file": "src/xrGame/Actor.cpp",
+      "before_sha256": "a769223cebeb359773da347ee61d445d843e04a30b1809e400bf1eae5455d629",
+      "after_sha256": "b500bfeb19884ebf0d7a5cc4d6af83f284915097e976794b6539745921b3969a"
+    },
+    {
+      "patch": "op22-native-nvp-lua.patch",
+      "file": "src/xrGame/CustomOutfit.cpp",
+      "canonical_git_file": "src/xrGame/CustomOutfit.cpp",
+      "before_sha256": "6ec657f3df5b81720d6933f529aee142660ed9606e115ba4ce677f3aa35d2f47",
+      "after_sha256": "6df708e4eb0487d7d4eff850aa9cb4b26ade4c616b94962616757ffe2e61ad20"
+    },
+    {
+      "patch": "op22-native-nvp-lua.patch",
+      "file": "src/xrGame/CustomOutfit.h",
+      "canonical_git_file": "src/xrGame/CustomOutfit.h",
+      "before_sha256": "d236107ac441275533416895a71552bcd7b1b42ca8f343cc22ccab6a8b94073f",
+      "after_sha256": "b90e72f4dc8f0965bf90c9f4bd32cf86f7deaa4745878ac219f8af27eac43b27"
+    },
+    {
+      "patch": "op22-native-nvp-lua.patch",
+      "file": "src/xrGame/EffectorNightVision.cpp",
+      "canonical_git_file": "src/xrGame/EffectorNightVision.cpp",
+      "before_sha256": "adb2edec23e38a20e5cc6ad96bd1a417e2491fae826609b76a62e379109a170b",
+      "after_sha256": "3799bccdb03be5446e782fe99f977eb4f00b301e82c0e4584e7198ccaee5a24a"
+    },
+    {
+      "patch": "op22-native-nvp-lua.patch",
+      "file": "src/xrGame/EffectorNightVision.h",
+      "canonical_git_file": "src/xrGame/EffectorNightVision.h",
+      "before_sha256": "8eb2eb33b7026c4f1a355b6a0a37c56fabb7b351e8da7755b09c30b8aa3d6acd",
+      "after_sha256": "8541ec3d5adac7d3cb05b0816df8b6199d68d5a8312952079fa7f91b63fbccbc"
+    },
+    {
+      "patch": "op22-native-nvp-lua.patch",
+      "file": "src/xrGame/nvg.cpp",
+      "canonical_git_file": "src/xrGame/nvg.cpp",
+      "before_sha256": "7daf283bed41336a11a9ec482bd8d2d0c37753ed1c0cb855d09f29015dc6fc4d",
+      "after_sha256": "027e3632b6df4d56511018fb94672105fa9a14e198f7ce616f2e96c52414ae3b"
+    },
+    {
+      "patch": "op22-native-nvp-lua.patch",
+      "file": "src/xrGame/nvg.h",
+      "canonical_git_file": "src/xrGame/nvg.h",
+      "before_sha256": "af2dcf9eee03d9359af282a458dd85ce667d5a66acc0bcc73fe6519fcf50156c",
+      "after_sha256": "9f6cda7a3167a9085ae134047b999e346e2ce46d2b23d73c8b6553bae3b0b7a2"
+    },
+    {
+      "patch": "op22-native-nvp-lua.patch",
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "26575c783b786424dd38c99a9d53492fc2d75e1263d905e12391ba9f4571dc39",
+      "after_sha256": "c3eaefbb76bb5d93f0712e7f657e79d050e580ab030349b0e50764f28665ac72"
+    },
+    {
+      "patch": "op22-native-save-ui-metadata.patch",
+      "file": "src/xrEngine/AI/alife_space.h",
+      "canonical_git_file": "src/xrEngine/AI/alife_space.h",
+      "before_sha256": "7ebef5ad2c007a28e8dbedd25f2a496aec3d22b23993207bea607e803987f2ef",
+      "after_sha256": "0ae68632e3dc7f0485f31157cd94c3612060ba137807e597feb9284eca917240"
+    },
+    {
+      "patch": "op22-native-save-ui-metadata.patch",
+      "file": "src/xrGame/alife_storage_manager.h",
+      "canonical_git_file": "src/xrGame/alife_storage_manager.h",
+      "before_sha256": "6d85c8cdb3e66241cc0c902059322884c149a3e49323cde526edc2f7cd46144b",
+      "after_sha256": "5ad3ae8e0a4e307711d3143a74172c82d5d9d81065dcb01c279ba8d770a73c7a"
+    },
+    {
+      "patch": "op22-native-save-ui-metadata.patch",
+      "file": "src/xrGame/alife_storage_manager.cpp",
+      "canonical_git_file": "src/xrGame/alife_storage_manager.cpp",
+      "before_sha256": "59dd4a07d0187ba85ea6b877d94247c26d1ec347feb88f6271cf1ac129e0d029",
+      "after_sha256": "28e90d4d090df0c11c160da1214811dea0aeb57375b87aed1ae625a2e7d9f0e1"
+    },
+    {
+      "patch": "op22-native-save-ui-metadata.patch",
+      "file": "src/xrGame/alife_update_manager.cpp",
+      "canonical_git_file": "src/xrGame/alife_update_manager.cpp",
+      "before_sha256": "5cf0ad49540c58c773659f1ad03c1552296b172ee4e20344a28f7a186d848ef0",
+      "after_sha256": "187da969b7f3c6341110e87550be567075dd32af7db3f2a0101e7b0f6eed6c47"
+    },
+    {
+      "patch": "op22-native-save-ui-metadata.patch",
+      "file": "src/xrGame/saved_game_wrapper.h",
+      "canonical_git_file": "src/xrGame/saved_game_wrapper.h",
+      "before_sha256": "78c0a68c0966cd9998ed71ab602f3ea6c651bf9cd16f75441f93fea77302c835",
+      "after_sha256": "6b69b488c9b3b89ff081a2251aad3ae3c253ddd1d8062260055cdc66fb8e4bd8"
+    },
+    {
+      "patch": "op22-native-save-ui-metadata.patch",
+      "file": "src/xrGame/saved_game_wrapper.cpp",
+      "canonical_git_file": "src/xrGame/saved_game_wrapper.cpp",
+      "before_sha256": "de8809f1e38018c29d5c178aa09ecc079b1f5f0f5cd6cb549f0aa4dca270b922",
+      "after_sha256": "ccf56fc3c3f9793cf886228da0716b0fe6fdfb997f67174bf9ee9fd00373f73a"
+    },
+    {
+      "patch": "op22-native-save-ui-metadata.patch",
+      "file": "src/xrGame/saved_game_wrapper_script.cpp",
+      "canonical_git_file": "src/xrGame/saved_game_wrapper_script.cpp",
+      "before_sha256": "8f66094f4a864f09409afe5c158dc74fcf669f8b5b3d0d306469355c8d87a3e7",
+      "after_sha256": "62be293522116bece10379e2ec598604e40b58c6758b1b2672fa97325d7ab6b0"
+    },
+    {
+      "patch": "op22-native-generate-uuid.patch",
+      "file": "src/xrScripts/script_engine_script.cpp",
+      "canonical_git_file": "src/xrScripts/script_engine_script.cpp",
+      "before_sha256": "3e00d0b60f8637fb3766f81a24b29420b4b2d82feca184e9c0c705f6e3f8d495",
+      "after_sha256": "673af75fe3b7a10d4889b52fdec3c8a558537311173e577d3c112b547ddefe70"
+    },
+    {
+      "patch": "op22-native-custom-spin-text.patch",
+      "file": "src/xrUI/Widgets/UISpinText.h",
+      "canonical_git_file": "src/xrUI/Widgets/UISpinText.h",
+      "before_sha256": "cc331bb106e5489590be18768b8168f1a07ffeee2f28a51276a4e83c289bf3ed",
+      "after_sha256": "dc2447b9aa15f35e2c134b255c41398be5476574bbc60bf5f7853b76a2fb9f56"
+    },
+    {
+      "patch": "op22-native-custom-spin-text.patch",
+      "file": "src/xrUI/Widgets/UISpinText.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UISpinText.cpp",
+      "before_sha256": "b26af49c1029adbc19058ce9f80bf72ae7529028d8b44a7ea7265ba4e93cfa36",
+      "after_sha256": "32192dc87f785cc6bc00eb42baf6eaf99d436e0d4daeb012743926e6edb3aa11"
+    },
+    {
+      "patch": "op22-native-custom-spin-text.patch",
+      "file": "src/xrUI/Widgets/UIButton_script.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIButton_script.cpp",
+      "before_sha256": "8559cfdb853d745b89e8d442e13ea11c9914aa2c48ddccaa25e6685291449f4b",
+      "after_sha256": "32c7e143bbb20f2ec231e51596375704c9dfd6e01d09d2c6369703dd2058146c"
+    },
+    {
+      "patch": "op22-native-custom-spin-text.patch",
+      "file": "src/xrGame/ScriptXMLInit.h",
+      "canonical_git_file": "src/xrGame/ScriptXMLInit.h",
+      "before_sha256": "d00b78aa0e7fc2192f24d458eba9a8bfc90c237d09aea9ab867a0d6946bc9fc0",
+      "after_sha256": "967b6a2812b279130bbe3d668dad4241ae8a08e82b431b5d01eb1c5e22f39c96"
+    },
+    {
+      "patch": "op22-native-custom-spin-text.patch",
+      "file": "src/xrGame/ScriptXMLInit.cpp",
+      "canonical_git_file": "src/xrGame/ScriptXMLInit.cpp",
+      "before_sha256": "59b3fa4acb819284e3a4ee47857d73db691b84b3c83b565e83d0aae5d65e1277",
+      "after_sha256": "cbaa4dcf09e60d421093246c2952a3b1dc3f16cf5888133a90a9748622e04841"
+    },
+    {
+      "patch": "op22-native-enemy-see-actor.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "c40b4970fc6420758b7f2fca83add646b1917394cb5ce7e47056286c731bef4c",
+      "after_sha256": "ebf229620326626fab75943de730f6c4a0a7803647f161450f017a5b5d12e4bf"
+    },
+    {
+      "patch": "op22-native-tiny-bc-dx9.patch",
+      "file": "src/Layers/xrRenderDX9/TinyLegacyBC9.h",
+      "canonical_git_file": "src/Layers/xrRenderDX9/TinyLegacyBC9.h",
+      "before_sha256": null,
+      "after_sha256": "d17e2d78d619c8b10c54dac4f63e8b65500112643393d8e7765abdb129ff40b4"
+    },
+    {
+      "patch": "op22-native-tiny-bc-dx9.patch",
+      "file": "src/Layers/xrRenderDX9/dx9Texture.cpp",
+      "canonical_git_file": "src/Layers/xrRenderDX9/dx9Texture.cpp",
+      "before_sha256": "a5478a8e4188c8a0fc2d05d6ea4163fdf2bf1a0f67f69edb762b04922b2e9193",
+      "after_sha256": "3debd35ed848424bd2169dcc7ce530fd2bfc8c1461da83c805d85be91e128126"
+    },
+    {
+      "patch": "op22-native-nvp-mask.patch",
+      "file": "src/xrGame/EffectorNightVision.cpp",
+      "canonical_git_file": "src/xrGame/EffectorNightVision.cpp",
+      "before_sha256": "3799bccdb03be5446e782fe99f977eb4f00b301e82c0e4584e7198ccaee5a24a",
+      "after_sha256": "ccf0ef05c4d9b2e322921fcdc6ab55e87359f149f10c5ca460b9f8df48e08c8c"
+    },
+    {
+      "patch": "op22-native-netpacket-r-vec3.patch",
+      "file": "src/xrScripts/exports/script_net_packet_script.cpp",
+      "canonical_git_file": "src/xrScripts/exports/script_net_packet_script.cpp",
+      "before_sha256": "273f3a074ca19667f788d149a27a4fa8007eb0adfdf110286579878d2f01446b",
+      "after_sha256": "ff080f7c603e5783424b2597d24b8f16f2a21f2f03c47d36e6433bd93cc12a5c"
+    },
+    {
+      "patch": "op22-native-inventory-narrow.patch",
+      "file": "src/xrGame/Inventory.h",
+      "canonical_git_file": "src/xrGame/Inventory.h",
+      "before_sha256": "7d505ea253c3e10790e2f389d8eefa2ee8bf969db3845ddf6eea71d74881ecd8",
+      "after_sha256": "77c5efa46c88ca8c20b0589615f8e228339b910fd937e583e11085a3f9435a6d"
+    },
+    {
+      "patch": "op22-native-inventory-narrow.patch",
+      "file": "src/xrGame/Inventory.cpp",
+      "canonical_git_file": "src/xrGame/Inventory.cpp",
+      "before_sha256": "a4c53d6c9d22bbf2874ef6053caa96ca10a31778f2847f2082a33e2299200f7c",
+      "after_sha256": "93811dcf22bb7d778ebf203f1190566a3f2b41e439f732e7a96978a178cea88f"
+    },
+    {
+      "patch": "op22-native-inventory-narrow.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "ebf229620326626fab75943de730f6c4a0a7803647f161450f017a5b5d12e4bf",
+      "after_sha256": "b1b0abf335194a3b964786d5a3ce02554e0b26357440ec33712cd06ee374bd29"
+    },
+    {
+      "patch": "op22-native-inventory-narrow.patch",
+      "file": "src/xrGame/InventoryOwner_script.cpp",
+      "canonical_git_file": "src/xrGame/InventoryOwner_script.cpp",
+      "before_sha256": "cb451d410372393619e44ae73598a7962209e97d5208c6be85e02cf6d94b4f73",
+      "after_sha256": "eb23218ef598b06b93bc14215826fb9558ebd853a5381f8069e2b0ace83e62b9"
+    },
+    {
+      "patch": "op22-native-safe-autosave-archive.patch",
+      "file": "src/xrScripts/exports/fs_registrator_script.cpp",
+      "canonical_git_file": "src/xrScripts/exports/fs_registrator_script.cpp",
+      "before_sha256": "d347a617dfd0b8f54b079049557f6805028c0040364c6ce72406c3b2974541c8",
+      "after_sha256": "7eed52434c0fc68b95341e946b313f5c3b354642d7ec72483066931d6b3e9c48"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/encyclopedia_article_defs.h",
+      "canonical_git_file": "src/xrGame/encyclopedia_article_defs.h",
+      "before_sha256": "1682bfa699cc867437781fbeb63955813327bb0f484dc71a3333f042c5d9e696",
+      "after_sha256": "49e7abb4aca0b4fad9b50f69b6f2443c0345208c325da47449d96f09643038e0"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/encyclopedia_article.h",
+      "canonical_git_file": "src/xrGame/encyclopedia_article.h",
+      "before_sha256": "66dbb7869ea76fa4f41a64391332547f1709258a6a3cc25dee45b6f3160d985f",
+      "after_sha256": "95bf393bfe4a13ba23d7662aeea11e5b5e5718c92945723fc5aa777ce14aa4df"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/encyclopedia_article.cpp",
+      "canonical_git_file": "src/xrGame/encyclopedia_article.cpp",
+      "before_sha256": "9a2941582924cf94f46fdb944fb0e1c326b6f0b9e200ea0a3a5a79622c976e8f",
+      "after_sha256": "17b52fe4f4cd1c2f83e8e425a3a5c218d73cc05cf0d1520441daa8305b2e3e96"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/alife_registry_container.cpp",
+      "canonical_git_file": "src/xrGame/alife_registry_container.cpp",
+      "before_sha256": "8a9a2f18266ad32ab90d573cea5e150806aeec99e8da5cd377b6b3f9dab43c35",
+      "after_sha256": "80213bc99a9c5d716f3e76fac41f358dd435b0e94c4c67e1936e743767a4c0be"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/Actor.h",
+      "canonical_git_file": "src/xrGame/Actor.h",
+      "before_sha256": "f41be7874e14ad9207670bbeed982a5041125c337829cf8e414a4db4d81419f0",
+      "after_sha256": "ea489f507f971bd7c505f1c3a124bb9fc2fb4703b2d4ea7be394964b5e277f88"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/actor_communication.cpp",
+      "canonical_git_file": "src/xrGame/actor_communication.cpp",
+      "before_sha256": "f54c74e82c0fb6edd787e5b95312249f9ba1b731735fc6f84879a24218776cc8",
+      "after_sha256": "4b0255ed9954cc5de0e43e4fcf38baa7134a1c0328b240fd803f38795cf0c250"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "b1b0abf335194a3b964786d5a3ce02554e0b26357440ec33712cd06ee374bd29",
+      "after_sha256": "0e8214107833c977bef1c79111cfbb3551b3bb51070212594c6b456989cd5716"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/ui/UIEncyclopediaArticleWnd.h",
+      "canonical_git_file": "src/xrGame/ui/UIEncyclopediaArticleWnd.h",
+      "before_sha256": "db7d5a7caf08e0f39dc80092a38d34d3991bc241c4fecdd3ed1fe09327a30cc5",
+      "after_sha256": "99ebfac8ebb8f810b96f5353f20511d57a7fd72936010a8772551cf80b77711e"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/ui/UIEncyclopediaArticleWnd.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIEncyclopediaArticleWnd.cpp",
+      "before_sha256": "7359ffe57056b34d67b97af86400ba2270886f234895296fc852470ccf0ceae5",
+      "after_sha256": "46cf157020bd40408408324a75f1322fa10e938a7fa78e5201341c9547e4f5cf"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/ui/UITaskDescrWnd.h",
+      "canonical_git_file": "src/xrGame/ui/UITaskDescrWnd.h",
+      "before_sha256": "696424e704efb449fd535abb39db98ce9af8b865f2c7ad8835226b3e8af75046",
+      "after_sha256": "004cbb7e46e7a74d7e6f0e4d38c2a91eec980f04a29a8bb0864e1c84ebdf59ed"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/ui/UITaskDescrWnd.cpp",
+      "canonical_git_file": "src/xrGame/ui/UITaskDescrWnd.cpp",
+      "before_sha256": "6135b265a075a38e3879b9d8cd73ef4998a8698937fe2309013d2462fe6ad529",
+      "after_sha256": "a297ec8d2d2eba19eb079253ca60a0f63e2c3772e416ccd0948a813575ede725"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/ui/UIEventsWnd.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIEventsWnd.cpp",
+      "before_sha256": "a0ca5ffabedff3050daa93df02a5ce597a952c453671be9f168afdc138396248",
+      "after_sha256": "21ae7ebc6134b884dd0b864a9208d020a50165430f523cfe1079ac94ccc0bfb5"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/ui/UIDiaryWnd2.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIDiaryWnd2.cpp",
+      "before_sha256": "3eb4b881206a5d21f9dad8e745976cc56d36177330d55ce93f9289051f83dc61",
+      "after_sha256": "73c0aa6946804b5902e1371ca10d3025870a24a710a93dc4ec3e1e31c98d2ca1"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/EncyclopediaCatalog.h",
+      "canonical_git_file": "src/xrGame/EncyclopediaCatalog.h",
+      "before_sha256": "6a367426ba077efa6c51432c8fcd57fd38f242c509d2f4bcac1b4ae8eafd5df2",
+      "after_sha256": "67f87085bd912df35f8baa2935b124056a00042b915a7ebebf2636be0146a0ad"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/EncyclopediaCatalog.cpp",
+      "canonical_git_file": "src/xrGame/EncyclopediaCatalog.cpp",
+      "before_sha256": "6e6fd91c7cf439e1398952e483872fcdcd94f8e63552ccff2d7b13d0a33853aa",
+      "after_sha256": "a640f9bb47280f5d0f1e9cbbe5f953c7f80b52a8ae6473b3e79f579484b01dab"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/ui/UIEncyclopediaCatalogWnd.h",
+      "canonical_git_file": "src/xrGame/ui/UIEncyclopediaCatalogWnd.h",
+      "before_sha256": "3336484eafe9365d1a4ed86a16823f93efce080bb0208a29e9073c8c16fbf0d7",
+      "after_sha256": "27062bbb2194811824d56b164a93e92f146dab6e1bcf54d17d0da0636c151b7f"
+    },
+    {
+      "patch": "op22-native-article-family.patch",
+      "file": "src/xrGame/ui/UIEncyclopediaCatalogWnd.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIEncyclopediaCatalogWnd.cpp",
+      "before_sha256": "adf36d6e7d64f86f09d652f4578d8da2ec1576fe516d71263c631d4e9b9cb0e1",
+      "after_sha256": "08e3b8c8e639d326a3efad3f7c3e8b50766a2adb4bd28cbdb5b126024dbb0aa8"
+    },
+    {
+      "patch": "op22-native-inventory-snapshot.patch",
+      "file": "src/xrGame/script_game_object.h",
+      "canonical_git_file": "src/xrGame/script_game_object.h",
+      "before_sha256": "a32fa4a7e2c6fcba8fde554715569ff75e9e3370d363465d485f8690d02c2eb2",
+      "after_sha256": "e3dacf9116ffe8432429fcca02530e670b64ff92b3e35b6fcf279251eba072e1"
+    },
+    {
+      "patch": "op22-native-inventory-snapshot.patch",
+      "file": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "before_sha256": "676d7966e2b631f3540d1b843c0cefa04591f5bdf3195efe9dab88ce1282a213",
+      "after_sha256": "9095d08f73cfac3b812a2c5a40dc1eb717b0b390c109b5b0948c6f8cc6632f09"
+    },
+    {
+      "patch": "op22-native-inventory-snapshot.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "0e8214107833c977bef1c79111cfbb3551b3bb51070212594c6b456989cd5716",
+      "after_sha256": "33c9992f9de4910eb3e752e07170277fa47e23d856aee0e7bda70eb037fc65d4"
+    },
+    {
+      "patch": "op22-native-uuid-lua-string.patch",
+      "file": "src/xrScripts/script_engine_script.cpp",
+      "canonical_git_file": "src/xrScripts/script_engine_script.cpp",
+      "before_sha256": "673af75fe3b7a10d4889b52fdec3c8a558537311173e577d3c112b547ddefe70",
+      "after_sha256": "d69c4510bcd6564c660361c7f90677573692f29dca2118f643332380a6077d25"
+    },
+    {
+      "patch": "op22-native-after-objects-loaded.patch",
+      "file": "src/xrGame/alife_storage_manager.h",
+      "canonical_git_file": "src/xrGame/alife_storage_manager.h",
+      "before_sha256": "5ad3ae8e0a4e307711d3143a74172c82d5d9d81065dcb01c279ba8d770a73c7a",
+      "after_sha256": "074827e03a068ca3c349051f69fef71e2e749fcb989b0840b1bc35d1425ff8af"
+    },
+    {
+      "patch": "op22-native-after-objects-loaded.patch",
+      "file": "src/xrGame/alife_storage_manager.cpp",
+      "canonical_git_file": "src/xrGame/alife_storage_manager.cpp",
+      "before_sha256": "28e90d4d090df0c11c160da1214811dea0aeb57375b87aed1ae625a2e7d9f0e1",
+      "after_sha256": "448626f2efc08b7daac1c33840cc9d9887784b285abf3a11958e62e06e541962"
+    },
+    {
+      "patch": "op22-native-after-objects-loaded.patch",
+      "file": "src/xrGame/alife_update_manager.cpp",
+      "canonical_git_file": "src/xrGame/alife_update_manager.cpp",
+      "before_sha256": "187da969b7f3c6341110e87550be567075dd32af7db3f2a0101e7b0f6eed6c47",
+      "after_sha256": "556f9cae076a2151e4dcd8bf5c6a823892090a4d17457b96b68f9096898cdcef"
+    },
+    {
+      "patch": "op22-native-netpacket-r-vec3-exact-arity.patch",
+      "file": "src/xrScripts/exports/script_net_packet_script.cpp",
+      "canonical_git_file": "src/xrScripts/exports/script_net_packet_script.cpp",
+      "before_sha256": "ff080f7c603e5783424b2597d24b8f16f2a21f2f03c47d36e6433bd93cc12a5c",
+      "after_sha256": "9e5da86d4ceafd900cab69856e5f9ee0ca1e76c866b34a3ea78912866bc60ec7"
+    },
+    {
+      "patch": "op22-native-spawn-id-missing-sentinel.patch",
+      "file": "src/xrGame/alife_spawn_registry_inline.h",
+      "canonical_git_file": "src/xrGame/alife_spawn_registry_inline.h",
+      "before_sha256": "8e298a366f16c9a862a775c0e3259bf6b45af3dfabf9e73e2fb89cca5b1d94a5",
+      "after_sha256": "d2a00374da2ec989826e829af9a7db9c22e745c5e43668c37f767d1e92441d82"
+    },
+    {
+      "patch": "op22-native-personal-relation-server-id.patch",
+      "file": "src/xrGame/level_script.cpp",
+      "canonical_git_file": "src/xrGame/level_script.cpp",
+      "before_sha256": "c7ac33bda2ddcb8c297ae649a0d29b2588c8da97166c94f72cae308451614426",
+      "after_sha256": "1a605e890d0ef00341e3ac18f8218fdb37a90c878308fb5c921bc76b92f9d175"
+    },
+    {
+      "patch": "op22-native-fake-death-distance.patch",
+      "file": "src/xrGame/ai/monsters/zombie/zombie.h",
+      "canonical_git_file": "src/xrGame/ai/monsters/zombie/zombie.h",
+      "before_sha256": "96e05dae04213c2e0ae47387133b3be32695b9964b06ba1dd6372e59926a3af6",
+      "after_sha256": "1e303ae935a5355e7cb069cd1169d4684eb5fb7a7fd8fcd1a1037b44532a2f71"
+    },
+    {
+      "patch": "op22-native-fake-death-distance.patch",
+      "file": "src/xrGame/ai/monsters/zombie/zombie.cpp",
+      "canonical_git_file": "src/xrGame/ai/monsters/zombie/zombie.cpp",
+      "before_sha256": "dd2cdca55e3be814645afd087efd25917aba5756c9ebb8db9011ad44b64c3c46",
+      "after_sha256": "032ec9b5862b7c4bf5184110b358217ad24083b4b41548b7362a82dad2fd44e0"
+    },
+    {
+      "patch": "op22-native-fake-death-distance.patch",
+      "file": "src/xrGame/script_game_object_use2.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_use2.cpp",
+      "before_sha256": "98c969047a5684ef68f636c6cfd8df5c48c3acf9f26e666bee1b4c77da3b678f",
+      "after_sha256": "e48d835037357b9a29773ec55e2522884e4585bec75bd06e5f088b627f966b39"
+    },
+    {
+      "patch": "op22-native-fake-death-distance.patch",
+      "file": "src/xrGame/script_game_object_script2.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script2.cpp",
+      "before_sha256": "2d2342cb0a2ada474775d7a8a82027c1b2381237bbccefb5a5630bb58f0d63f1",
+      "after_sha256": "232e2f381f8e535837ac3d2a1e9ced38839fb6dc9f121ae18ad04591df60cc0b"
+    },
+    {
+      "patch": "op22-native-frameline-exact-vertex-count.patch",
+      "file": "src/xrUI/Widgets/UIFrameLineWnd.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIFrameLineWnd.cpp",
+      "before_sha256": "9ca304b723369b643d40760d59165e052271cc367cd9cc93f5281355aeef6d23",
+      "after_sha256": "93bc77689be68e9f17e4a4155f7044f0ca85e0da49a724e3a2e5423883be304c"
+    },
+    {
+      "patch": "op22-native-alife-level-name.patch",
+      "file": "src/xrGame/alife_simulator_script.cpp",
+      "canonical_git_file": "src/xrGame/alife_simulator_script.cpp",
+      "before_sha256": "c12c5f2efa7e051655726ef6a8b438208fbcefa5281b9a3e87b352465b07c252",
+      "after_sha256": "ff474e512d5806ed92d9ee4a5b2c895a34056630505d020f5f132a49728d185f"
+    },
+    {
+      "patch": "op22-native-level-death-time.patch",
+      "file": "src/xrGame/script_game_object_script2.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script2.cpp",
+      "before_sha256": "232e2f381f8e535837ac3d2a1e9ced38839fb6dc9f121ae18ad04591df60cc0b",
+      "after_sha256": "9dfd495b1a38d654cae5221230f879307d5f2b01a2b08bb00f126baea3a1921d"
+    },
+    {
+      "patch": "op22-native-ruck-condition-count.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "33c9992f9de4910eb3e752e07170277fa47e23d856aee0e7bda70eb037fc65d4",
+      "after_sha256": "e7ac9aaab8eb101dc696182c5141f41d0978e761234f620f36317130b9c40d02"
+    },
+    {
+      "patch": "op22-native-dialog-priority.patch",
+      "file": "src/xrGame/PhraseDialog_script.cpp",
+      "canonical_git_file": "src/xrGame/PhraseDialog_script.cpp",
+      "before_sha256": "cfa7bf0aa8cb25ac5ac34aff117af1f69d6b3ff0c69c66cb97bf5b0a32bd6657",
+      "after_sha256": "b0539cb06c890f3b698d27b5e9e9bca80a52e827a31057fa5afc5b0dcab1a67a"
+    },
+    {
+      "patch": "op22-native-ui-hint-custom-hud.patch",
+      "file": "src/xrUI/Widgets/UIStatic_script.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIStatic_script.cpp",
+      "before_sha256": "1f92b8df8af623d571aceac6f7722071b7d1111737a1b648486a67282eccbb91",
+      "after_sha256": "206801db97441503888dd39f61d31de225115e1272edaeadb249882dcbe87836"
+    },
+    {
+      "patch": "op22-native-ui-hint-custom-hud.patch",
+      "file": "src/xrEngine/GameFont.h",
+      "canonical_git_file": "src/xrEngine/GameFont.h",
+      "before_sha256": "c08f702a4da2967ae046eb2f350a005103ca15995892b2ece49c5e3321312149",
+      "after_sha256": "3f7b01a7d9b2b9e8cc2d594e60f90da56a3436df1267114e890445ff43ab6a82"
+    },
+    {
+      "patch": "op22-native-ui-hint-custom-hud.patch",
+      "file": "src/xrEngine/GameFont.cpp",
+      "canonical_git_file": "src/xrEngine/GameFont.cpp",
+      "before_sha256": "fbc92540fd836e10eb85777e502908b61f179dd185310b621d6e9278da7c3586",
+      "after_sha256": "5f0df899be1b98836895c7f274798364884fbee961ad120a54dc4dae149891e8"
+    },
+    {
+      "patch": "op22-native-ui-hint-custom-hud.patch",
+      "file": "src/xrGame/ui/UIGameCustom.h",
+      "canonical_git_file": "src/xrGame/ui/UIGameCustom.h",
+      "before_sha256": "f8b2907925c28852a8fd54d2033d633a8f178e06d8d02fd3cc5f39cbf7b76ee9",
+      "after_sha256": "9957c491df0a48ad80cc7ab04311e086f2e412e926072d77d769278d27174cd9"
+    },
+    {
+      "patch": "op22-native-ui-hint-custom-hud.patch",
+      "file": "src/xrGame/ui/UIGameCustom.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIGameCustom.cpp",
+      "before_sha256": "98be3d5cf8d86fa4ef6cb96e6bcc3da21e620e7a94252317038ea6f71f2027a3",
+      "after_sha256": "eadfa78f97e6751de9b258c7a620e7d9be6730f100a062a781b54bc49a502240"
+    },
+    {
+      "patch": "op22-native-ui-hint-custom-hud.patch",
+      "file": "src/xrGame/ui/UIGameCustom_script.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIGameCustom_script.cpp",
+      "before_sha256": "54c9da0eea92c87e9c712e2451ce5fff9417cdf445107aae0af1c51b57b0d1f8",
+      "after_sha256": "b25b97ec3ff8c5eba1584da73209979035d2fe08621b0b57d27242b87be77a26"
+    },
+    {
+      "patch": "op22-native-pda-plain-button.patch",
+      "file": "src/xrGame/ScriptXMLInit.h",
+      "canonical_git_file": "src/xrGame/ScriptXMLInit.h",
+      "before_sha256": "967b6a2812b279130bbe3d668dad4241ae8a08e82b431b5d01eb1c5e22f39c96",
+      "after_sha256": "2711c3eedc445bd77949039b8fa86a9a32a2abc268dce5b071707606531ed76e"
+    },
+    {
+      "patch": "op22-native-pda-plain-button.patch",
+      "file": "src/xrGame/ScriptXMLInit.cpp",
+      "canonical_git_file": "src/xrGame/ScriptXMLInit.cpp",
+      "before_sha256": "cbaa4dcf09e60d421093246c2952a3b1dc3f16cf5888133a90a9748622e04841",
+      "after_sha256": "a63848eb4da11465a4ac5e9e97740d87ff93c2a9ca7141f812e6278c07e7db8e"
+    },
+    {
+      "patch": "op22-native-pda-plain-button.patch",
+      "file": "src/xrUI/UIXmlInit.h",
+      "canonical_git_file": "src/xrUI/UIXmlInit.h",
+      "before_sha256": "c1275b5fa2d3a955aa63ff8cf675c16e2d4be3af0e6240f811399cc8ad717e66",
+      "after_sha256": "e1fcbb887a39a08d3f3cbc243eee20ef7de9e2edaabc4ef2689ed85e6f9ca85a"
+    },
+    {
+      "patch": "op22-native-pda-plain-button.patch",
+      "file": "src/xrUI/UIXmlInit.cpp",
+      "canonical_git_file": "src/xrUI/UIXmlInit.cpp",
+      "before_sha256": "6150a02b58256c68056b0d5486ae19f8f2b4de659e8d6cc8ee395bb123bb370c",
+      "after_sha256": "7c31189d8510ce27e8dd0e9d0cb0719af8e7e0832326b9e2d06cf32c54ebd360"
+    },
+    {
+      "patch": "op22-native-pda-plain-button.patch",
+      "file": "src/xrUI/Widgets/UIButton.h",
+      "canonical_git_file": "src/xrUI/Widgets/UIButton.h",
+      "before_sha256": "7597d1dac2d7f8cd57be3e7163c6cea30f47b59d880bb3274b520658de7f6e43",
+      "after_sha256": "8606b8c9374925f3ce137860738aec921226c4c048481b5a4601b4a6dc769223"
+    },
+    {
+      "patch": "op22-native-pda-plain-button.patch",
+      "file": "src/xrUI/Widgets/UIButton.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIButton.cpp",
+      "before_sha256": "90f660fa4cdd9bd19096eb5a70faf8ccd169c14cb9b14b4805c0b021322e862d",
+      "after_sha256": "ab2ec676e9a46df16f55483ff6dfe5bba15a71d1e9f7a1f31bd73ff0af8d50ba"
+    },
+    {
+      "patch": "op22-native-dialog-force-reload.patch",
+      "file": "src/xrGame/PhraseDialog.h",
+      "canonical_git_file": "src/xrGame/PhraseDialog.h",
+      "before_sha256": "681fc5a86879e1c59d9d7fd38b1fde6d1ccbf5d2a6c56abe239dfef0a03374e2",
+      "after_sha256": "17638081207b440b0cb37242d2409142903d8958ef037118d91ae90b1c4e0a77"
+    },
+    {
+      "patch": "op22-native-dialog-force-reload.patch",
+      "file": "src/xrGame/PhraseDialog.cpp",
+      "canonical_git_file": "src/xrGame/PhraseDialog.cpp",
+      "before_sha256": "700e2c694a9ad131b2e24ae1377103b2205b1b86d8299b6e97e817ee81ff8d83",
+      "after_sha256": "1beb8e5f142d562acd6656b6eddf0cfe14b73aed9ba7d9257f1cdede8e82c6e5"
+    },
+    {
+      "patch": "op22-native-dialog-public-xml-load.patch",
+      "file": "src/xrGame/PhraseDialog.cpp",
+      "canonical_git_file": "src/xrGame/PhraseDialog.cpp",
+      "before_sha256": "1beb8e5f142d562acd6656b6eddf0cfe14b73aed9ba7d9257f1cdede8e82c6e5",
+      "after_sha256": "ca5509b261142273fbcbc61c7fbce3dc9b0100856ae0970856c4b6384a5bc6a3"
+    },
+    {
+      "patch": "op22-native-options-list-row-selection.patch",
+      "file": "src/xrUI/Widgets/UIComboBox.h",
+      "canonical_git_file": "src/xrUI/Widgets/UIComboBox.h",
+      "before_sha256": "8d606df9c44b2992a3372c772cde3f581746eebb8cee5a37bbb5302b7bdfdfb2",
+      "after_sha256": "a2135ee7007ca157c0cac6c4610104b3f1b7eef84b90c15dba55406463001dfa"
+    },
+    {
+      "patch": "op22-native-options-list-row-selection.patch",
+      "file": "src/xrUI/Widgets/UIComboBox.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIComboBox.cpp",
+      "before_sha256": "83ab5f7b5c2f723a6d29641c9a27750060337c68716badf01bfa7cf37c064633",
+      "after_sha256": "3d672262b45336cf562f577b13530197f5ad59441169c25e980978dc18b21747"
+    },
+    {
+      "patch": "op22-native-options-list-row-selection.patch",
+      "file": "src/xrUI/Widgets/UIComboBox_script.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIComboBox_script.cpp",
+      "before_sha256": "8b44841dbe06cfa28c599434cdee87a2bc10360d27175cfec6ddc12fe5552988",
+      "after_sha256": "74f0fb6e5fa3ff12f63103f596d5ba80e8b8df7c00acacbaed3409ef98c313a5"
+    },
+    {
+      "patch": "op22-native-options-list-row-selection.patch",
+      "file": "src/xrUI/Widgets/UIListWnd_script.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIListWnd_script.cpp",
+      "before_sha256": "34f54dfb7968132b8a061e7ac53fac45da58c4d54d912719c809e50da1f89197",
+      "after_sha256": "d7688b1d6b78aaee7c9a216c4409d1386793e2775a32f6423cbb89d7b287c71b"
+    },
+    {
+      "patch": "op22-native-options-custom-trackbar.patch",
+      "file": "src/xrUI/Widgets/UITrackBar.h",
+      "canonical_git_file": "src/xrUI/Widgets/UITrackBar.h",
+      "before_sha256": "da083d45e80895588ca19c4af248ae693440994ba3abc67f62f9be855d7720bf",
+      "after_sha256": "632a8ba5483eac29e790c9c17923c53e2067f238875cd23bc8502dd660d66f8d"
+    },
+    {
+      "patch": "op22-native-options-custom-trackbar.patch",
+      "file": "src/xrUI/Widgets/UITrackBar.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UITrackBar.cpp",
+      "before_sha256": "ed3ab1a194b322435159648e70a8339a1bb54977835e2307c5d7dd764f0aebae",
+      "after_sha256": "89fdb3474f9355def3a1698b39f20e7d30885d8ed1d4b513c4ea2bc61fa75415"
+    },
+    {
+      "patch": "op22-native-options-custom-trackbar.patch",
+      "file": "src/xrGame/ScriptXMLInit.h",
+      "canonical_git_file": "src/xrGame/ScriptXMLInit.h",
+      "before_sha256": "2711c3eedc445bd77949039b8fa86a9a32a2abc268dce5b071707606531ed76e",
+      "after_sha256": "68d84f717684ad99e2a1bc66bc816726961192885cdefddd4defb58a0bddc9fd"
+    },
+    {
+      "patch": "op22-native-options-custom-trackbar.patch",
+      "file": "src/xrGame/ScriptXMLInit.cpp",
+      "canonical_git_file": "src/xrGame/ScriptXMLInit.cpp",
+      "before_sha256": "a63848eb4da11465a4ac5e9e97740d87ff93c2a9ca7141f812e6278c07e7db8e",
+      "after_sha256": "fd09897c496cd7df7c92799c4c05ff3d30a2ca4e01e364e7287c082451a7bd54"
+    },
+    {
+      "patch": "op22-native-options-custom-trackbar.patch",
+      "file": "src/xrUI/Widgets/UIButton_script.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIButton_script.cpp",
+      "before_sha256": "32c7e143bbb20f2ec231e51596375704c9dfd6e01d09d2c6369703dd2058146c",
+      "after_sha256": "0d10e9e42ab747d3a2ac351e9faa0f73b0713c24816b4281a16138a6c9247b81"
+    },
+    {
+      "patch": "op22-native-options-renderer-choices.patch",
+      "file": "src/xrGame/console_registrator_script.cpp",
+      "canonical_git_file": "src/xrGame/console_registrator_script.cpp",
+      "before_sha256": "26a5664bdbafd19d0cd59a3a5bf27195fe0a0290a9a104edeac4b510ed8b6047",
+      "after_sha256": "61a50eaac75e693ab3a59dacaa5312311d79201be29fcf0c0d3b502ede85552c"
+    },
+    {
+      "patch": "op22-native-pda-cycle-filter.patch",
+      "file": "src/xrGame/GameTask.h",
+      "canonical_git_file": "src/xrGame/GameTask.h",
+      "before_sha256": "038191464a3281df295961a1196a78bfc38df9b79f2a9abd7a2456b0c287c7c8",
+      "after_sha256": "397e0c8349153f5a94af61968aefdbb3b9a266a5cbff1a828acd7859bff58424"
+    },
+    {
+      "patch": "op22-native-pda-cycle-filter.patch",
+      "file": "src/xrGame/GameTask.cpp",
+      "canonical_git_file": "src/xrGame/GameTask.cpp",
+      "before_sha256": "9e287f070668c8149ff418ff73699d82aab214229b32cc70ff9225b1f6322832",
+      "after_sha256": "b106b4a81025055ce31a419320f5812cd494599f59b92e02ee74510f9acb0112"
+    },
+    {
+      "patch": "op22-native-pda-cycle-filter.patch",
+      "file": "src/xrGame/ui/UIEventsWnd.h",
+      "canonical_git_file": "src/xrGame/ui/UIEventsWnd.h",
+      "before_sha256": "03a9989bc3fe44547002f19e9a4d202e1b94ef6f1d7a1c11e8236b77058e5db1",
+      "after_sha256": "66231fbc87361ddfd8d8e085f25c556d22f54e2e582521d00c2669afdfeb3d23"
+    },
+    {
+      "patch": "op22-native-pda-cycle-filter.patch",
+      "file": "src/xrGame/ui/UIEventsWnd.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIEventsWnd.cpp",
+      "before_sha256": "21ae7ebc6134b884dd0b864a9208d020a50165430f523cfe1079ac94ccc0bfb5",
+      "after_sha256": "aabab0944b15d822f357e2f8fe779846ad9ff4c3e85b649b329f6622a44b9294"
+    },
+    {
+      "patch": "op22-native-current-language-lifetime.patch",
+      "file": "src/xrGame/level_script.cpp",
+      "canonical_git_file": "src/xrGame/level_script.cpp",
+      "before_sha256": "1a605e890d0ef00341e3ac18f8218fdb37a90c878308fb5c921bc76b92f9d175",
+      "after_sha256": "05e251cc13d11542979c2daebcea1f5672ea657079abf28841193ec9ed26b987"
+    },
+    {
+      "patch": "op22-native-ui-label.patch",
+      "file": "src/xrUI/Widgets/UIFrameLineWnd.h",
+      "canonical_git_file": "src/xrUI/Widgets/UIFrameLineWnd.h",
+      "before_sha256": "46c8f6d6d6c48bdf69d3194a684ba50b5f93908624cc620bd6dbe26b143a1566",
+      "after_sha256": "4bce96f6452c67d00640e9cf48b1861453b2483d845c5b9e478e5008a4cfb691"
+    },
+    {
+      "patch": "op22-native-ui-label.patch",
+      "file": "src/xrUI/Widgets/UIFrameLineWnd.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIFrameLineWnd.cpp",
+      "before_sha256": "93bc77689be68e9f17e4a4155f7044f0ca85e0da49a724e3a2e5423883be304c",
+      "after_sha256": "3bbe1baee770f8f110ecf7058b26cdc1cb99b5aec6fd7ca581a376c43984a211"
+    },
+    {
+      "patch": "op22-native-ui-label.patch",
+      "file": "src/xrGame/ScriptXMLInit.h",
+      "canonical_git_file": "src/xrGame/ScriptXMLInit.h",
+      "before_sha256": "68d84f717684ad99e2a1bc66bc816726961192885cdefddd4defb58a0bddc9fd",
+      "after_sha256": "b3255ef8d2fec968eca993eb8fb31e3713dffb30419d7972fa22182e3d1342f3"
+    },
+    {
+      "patch": "op22-native-ui-label.patch",
+      "file": "src/xrGame/ScriptXMLInit.cpp",
+      "canonical_git_file": "src/xrGame/ScriptXMLInit.cpp",
+      "before_sha256": "fd09897c496cd7df7c92799c4c05ff3d30a2ca4e01e364e7287c082451a7bd54",
+      "after_sha256": "9200eec5555a5bfd0c41c8a2853ad2ca77cdd3c86206cabd16ea631ffbe8c7c2"
+    },
+    {
+      "patch": "op22-native-ui-label.patch",
+      "file": "src/xrUI/Widgets/UIWindow_script.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIWindow_script.cpp",
+      "before_sha256": "497e344b94e137713d1854d15bbb20db3f7b21e3cc9b2f5bc7f2b8fa25887313",
+      "after_sha256": "4f8c11b85938af50b2e698519f55890bf630a2eea9b7afd4bee16a7af7c3a326"
+    },
+    {
+      "patch": "op22-native-npc-direction-compat.patch",
+      "file": "src/xrGame/script_game_object3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object3.cpp",
+      "before_sha256": "a0bfbc775addd441307e6519a3314588521ec966ac6ca7ca6ccc537c35f24907",
+      "after_sha256": "16c59f68d48caf3a9dc93bed1c2d52cdd9318d223612506a48953a9eb4d80a31"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/Actor_Movement.cpp",
+      "canonical_git_file": "src/xrGame/Actor_Movement.cpp",
+      "before_sha256": "07983876ff39479a2cc8490eba7620a853689b9abb9f30991f8421bbe82aeb6b",
+      "after_sha256": "9fe82509bea58cfe0834f06b009546bc15fefa3861af2937d90bbc52c15cdca6"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/alife_object_registry.cpp",
+      "canonical_git_file": "src/xrGame/alife_object_registry.cpp",
+      "before_sha256": "aa878c4474a17c0e9d2a433784b7dbc32e4ad7521fef298a683d4b38de26a22e",
+      "after_sha256": "13dad9dad01130dcfba6b3019f6251c7f478954ce28b886b77a681e33dda135a"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/ExoOutfit.cpp",
+      "canonical_git_file": "src/xrGame/ExoOutfit.cpp",
+      "before_sha256": "cc2f81b6ec4614410c60633007b80895c559db3820ce6b46150a86ddd5cc6b37",
+      "after_sha256": "0fcc25b7de4038d1a7eec2bb863e661a2281d6a59a61849ba34001e213ac29e1"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/ExoOutfit.h",
+      "canonical_git_file": "src/xrGame/ExoOutfit.h",
+      "before_sha256": "aaac6ff5c2de67782b87b77dd543eda5bef3bb743f5c370cdce0350699b90048",
+      "after_sha256": "7adb9fbe21635e4906d8889cee3503457690ac84984c09a59da21fcbc5b760eb"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/inventory_item.cpp",
+      "canonical_git_file": "src/xrGame/inventory_item.cpp",
+      "before_sha256": "44b7effad4c76a96f64cfb57f9d6c3068c2647db5ccee2221e22670ded076016",
+      "after_sha256": "bfeafd56ef844f06eb921ed291a42404761472eca496d92da1590bf11c159c0c"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/inventory_item.h",
+      "canonical_git_file": "src/xrGame/inventory_item.h",
+      "before_sha256": "51139260ce0c7a9dbda49fa833d46a62a412cb2537e015dccb3c97836b8138a1",
+      "after_sha256": "73dbdb428b0a374a7e190c47278d29320530a57c436d38726bd4cba2d1ada8b3"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/inventory_item_upgrade.cpp",
+      "canonical_git_file": "src/xrGame/inventory_item_upgrade.cpp",
+      "before_sha256": "c5fa7663afc25fe02da3aaa83912f545988d8819d22cdd46ce71e82e70d45807",
+      "after_sha256": "8697a6cd05d20cdb6e0b284307fcce620fb9d45dfeab19daa85933a1f34c3457"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "c3eaefbb76bb5d93f0712e7f657e79d050e580ab030349b0e50764f28665ac72",
+      "after_sha256": "a035026283fc23ea6607321f3e7f07d5ba15b7fe6522841bb348deb79a38d9a9"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/ui/UIActorMenuBase.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIActorMenuBase.cpp",
+      "before_sha256": "cc270f890bd260307f04b8374675304a0a520248bdf17017324a039bb1edd539",
+      "after_sha256": "d17b308420297867c35fc2c53613f9dabfe07b53f7e2aa90f23bad13c4ad4257"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/ui/UIActorMenuBase.h",
+      "canonical_git_file": "src/xrGame/ui/UIActorMenuBase.h",
+      "before_sha256": "01e88f2e738ac23c3bb06610cfe6debf8822c8f3b2628e5ab779aca24a3e168c",
+      "after_sha256": "c37a90b538b80c9f8907e369855dfb5c36fa553b7aff7e4a1d2db41131905d63"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/ui/UIActorMenuBase_callbacks.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIActorMenuBase_callbacks.cpp",
+      "before_sha256": "086a8c852d88ec49e7c745c1956c84815a07bed56e726c57170ea7d9ee64e7c6",
+      "after_sha256": "d3ac0c57b6dad0e50fe34a1dbafbf0f4161c18f5dd7c68b1631584c693c53d04"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/ui/UIActorMenuBase_props.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIActorMenuBase_props.cpp",
+      "before_sha256": "a1c559cd7e69124618f1740b1c9450f385e05c83f5b5b278cfe3bc858b7ed6ea",
+      "after_sha256": "f16c9e1db4fd4a4b71f3cd45f68c39fa4e70f712aed99b5188765eea4b39ff21"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/ui/UICellCustomItems.cpp",
+      "canonical_git_file": "src/xrGame/ui/UICellCustomItems.cpp",
+      "before_sha256": "ae0b9fcfc91ddc06039f6ef05a8f4aaac7653ef507bf356e3b835fa8c2ecf649",
+      "after_sha256": "1c044adca02509a072f05245b867ccab48b547fdb17923b7c494ff27d1f27a3d"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrGame/xrServer.cpp",
+      "canonical_git_file": "src/xrGame/xrServer.cpp",
+      "before_sha256": "20b262e9cf7bf9c72fc2c800227c075e3a923690071a06e68cc7b6f8db395c01",
+      "after_sha256": "4a5d54735c7c82f8ff1ca553e697c06eb9f44d07fae9d56c63ebfbf64073f2c8"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrServerEntities/object_factory.h",
+      "canonical_git_file": "src/xrServerEntities/object_factory.h",
+      "before_sha256": "263ea31047a42d64dabb1e3c616397d58dc61c85d56c2446907d57cf9236ebef",
+      "after_sha256": "8887bc57b09f93fd4e8051b9e6a2565bac0264bb257e6a194be5197c75ff110a"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrServerEntities/object_factory_register.cpp",
+      "canonical_git_file": "src/xrServerEntities/object_factory_register.cpp",
+      "before_sha256": "3effd430bfa21d0666034022c67d7811dd1d82104720509ebcba1c5f37854486",
+      "after_sha256": "5630ba469366591a29b984088a672bd26280aa4058dbd73086a9ac0270668bcc"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrServerEntities/script_engine_export.cpp",
+      "canonical_git_file": "src/xrServerEntities/script_engine_export.cpp",
+      "before_sha256": "da6d088147e28b840462e76e0b3263836f75b4ab3ff1b30571005f50c7a2b7e3",
+      "after_sha256": "22dbf82849c07070670d8dbfb27de98ebef3292753e31c145748a932a7787b46"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrServerEntities/xrServer_Object_Base.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Object_Base.cpp",
+      "before_sha256": "7c737cdf16d7b985dbb294238923c1f2da35c7af0a9187c2f3c7c2252ac78b5f",
+      "after_sha256": "54ea7722de71cada6beabc12b5a3918238e480bf8e1ece7d5a369c2316dca42e"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrServerEntities/xrServer_Objects.h",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects.h",
+      "before_sha256": "b5ed7d37e4f28f837f4d84d5a177563c3e193ed5df4658853e2f96684e65aa4a",
+      "after_sha256": "1e70446a0b885f29911fe7408f979c1f60909d31549afac24487c81200f24b33"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp",
+      "before_sha256": "ccb4234deb032b52f344627fb5979b6cf616334b2a0dfc3fd00ae4a762436583",
+      "after_sha256": "381cea77df969785b7dd5120eac7c89c839dc256e56ad64306162f85cec09fa0"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items.h",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_Items.h",
+      "before_sha256": "175c40b179667da603cd41535f4117475d7b8c2fdacacba5a69b8d097684b5d4",
+      "after_sha256": "df719a37252a58ae89edd8b45078ea4b3f604eb6bfae5c64be7bed02a7382078"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items_script2.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_Items_script2.cpp",
+      "before_sha256": "08e0d56c8aa34272024438d71909e9dfc0d367553de31d29d895d55442bd0756",
+      "after_sha256": "4b68f289be57901639f6361e1fc6c0313ef702babbbc14ccda184657abc439b5"
+    },
+    {
+      "patch": "op22-native-exo-runtime-mass.patch",
+      "file": "src/xrUI/Widgets/UIMessages.h",
+      "canonical_git_file": "src/xrUI/Widgets/UIMessages.h",
+      "before_sha256": "4cb974fc18afdacde403f15559de9c8afd72becfad416e4bb00ed778b2897bb8",
+      "after_sha256": "2e93cd15036b6a96f8d069827afb9e0ac1fe0984cf5ef6bd970e0cf958f7eb25"
+    },
+    {
+      "patch": "op22-native-keybinding-null-guards.patch",
+      "file": "src/xrGame/ui/UIKeyBinding.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIKeyBinding.cpp",
+      "before_sha256": "a7b18533603c151d93c9a82d071582d883755e2a6098394fc05bc2b42ac6bd6e",
+      "after_sha256": "9dbc7211b3c0be94fffcd2899bc3a36fd5ce7bc30a7bffe98e3ab872d2f96015"
+    },
+    {
+      "patch": "op22-native-keybinding-null-guards.patch",
+      "file": "src/xrUI/Widgets/UIEditKeyBind.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIEditKeyBind.cpp",
+      "before_sha256": "f78a246aa6daef72f68719a69ca55508d3bc9d529695e8c6e694f3098e9ae9e6",
+      "after_sha256": "449198f986ee43db10b15138eba0958f44edfcb1458ae619ec300bbc6d4fb9eb"
+    },
+    {
+      "patch": "op22-native-plain-checkbox-draw.patch",
+      "file": "src/xrUI/Widgets/UICheckButton.h",
+      "canonical_git_file": "src/xrUI/Widgets/UICheckButton.h",
+      "before_sha256": "2fecaf945e38bca0c4c33f8ac09c58f7ac91d61aa8f11913bcad28ecc21b9b07",
+      "after_sha256": "e467db9ab0264bb3689081dad13a1f0cf1e06ff667d549de5f4e575895674d8b"
+    },
+    {
+      "patch": "op22-native-plain-checkbox-draw.patch",
+      "file": "src/xrUI/Widgets/UICheckButton.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UICheckButton.cpp",
+      "before_sha256": "99c267407c51ce035b2121daa8c4f23716350eb808f2275563a769a12db0ef3b",
+      "after_sha256": "1973b325bb906a51dccdf5f3f750475f0120cbe37988112055a039a0f35dfd41"
+    },
+    {
+      "patch": "op22-native-map-authority.patch",
+      "file": "src/xrGame/ui/UIMap.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIMap.cpp",
+      "before_sha256": "a226a3a0415c91c7cfd967b75ebe7fcaa8a09a8cddb375cdc05b607f00ba16da",
+      "after_sha256": "91c44b0aa6f61366ce00d587be2ec44c15ede1268257cace872a52f06342c4bf"
+    },
+    {
+      "patch": "op22-native-weather-format.patch",
+      "file": "src/xrEngine/Environment_misc.cpp",
+      "canonical_git_file": "src/xrEngine/Environment_misc.cpp",
+      "before_sha256": "74057b9a0442d240903a8c33d77121aa204151b4a1039a409fa2ad9ceacf24e6",
+      "after_sha256": "ab9c972d277bd5e0b2b541d7d6b3979aab2bc5d5d7371a424ee7e05e1348c0e1"
+    },
+    {
+      "patch": "op22-native-r2-legacy-light.patch",
+      "file": "src/Layers/xrRenderPC_R2/r2_rendertarget_phase_combine.cpp",
+      "canonical_git_file": "src/Layers/xrRenderPC_R2/r2_rendertarget_phase_combine.cpp",
+      "before_sha256": "f78945baf1420399cfbd3d46487305660a412ba875a929d681c0a6e0d94905d3",
+      "after_sha256": "c45b589546577a4616e86e488382fe1ab11ea57f8fd75365df645b5e9b07d15a"
+    },
+    {
+      "patch": "op22-native-start-stop-menu-null.patch",
+      "file": "src/xrGame/level_script.cpp",
+      "canonical_git_file": "src/xrGame/level_script.cpp",
+      "before_sha256": "05e251cc13d11542979c2daebcea1f5672ea657079abf28841193ec9ed26b987",
+      "after_sha256": "e7088cb6fb0e3870b36271d300c95a67d6c3e18d13fbe7012fb3f8ec9f55894a"
+    },
+    {
+      "patch": "op22-native-start-stop-menu-null.patch",
+      "file": "src/xrUI/Widgets/UIDialogHolder.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIDialogHolder.cpp",
+      "before_sha256": "d2b0a50a22b4daef2a2603acb1485be69664c0592aad8ee168fca0e17ec79cfd",
+      "after_sha256": "593a3cd91f01ceb017ea32b99e04d2afa7ad48a5f78e4274b47e941a9a28cf05"
+    },
+    {
+      "patch": "op22-native-restrictor-missing-runtime-id.patch",
+      "file": "src/xrGame/restricted_object.cpp",
+      "canonical_git_file": "src/xrGame/restricted_object.cpp",
+      "before_sha256": "43a5ff3c3e593724cecece4d6d415729f6cb4d9cea46c791eae30267b750ea4a",
+      "after_sha256": "6be3d60cac43afb80bc82db0d647794a6ccd29cc944b2cf68c178fc71da17a56"
+    },
+    {
+      "patch": "op22-native-inventory-radiation.patch",
+      "file": "src/xrGame/inventory_item.h",
+      "canonical_git_file": "src/xrGame/inventory_item.h",
+      "before_sha256": "73dbdb428b0a374a7e190c47278d29320530a57c436d38726bd4cba2d1ada8b3",
+      "after_sha256": "2eb31dbacabf7420f9d00179954d88bf174695e2e97ae25915e1ff52885cfc25"
+    },
+    {
+      "patch": "op22-native-inventory-radiation.patch",
+      "file": "src/xrGame/inventory_item.cpp",
+      "canonical_git_file": "src/xrGame/inventory_item.cpp",
+      "before_sha256": "bfeafd56ef844f06eb921ed291a42404761472eca496d92da1590bf11c159c0c",
+      "after_sha256": "dd2f8af96939636a61f9b87039548cb4407bb3bdfc3ad5fd92f3f50a42d24e15"
+    },
+    {
+      "patch": "op22-native-inventory-radiation.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items.h",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_Items.h",
+      "before_sha256": "df719a37252a58ae89edd8b45078ea4b3f604eb6bfae5c64be7bed02a7382078",
+      "after_sha256": "ec532cafbf693820fbb9ca3ef32fbc08d80bb18551745cf681dc50d2b9c846ba"
+    },
+    {
+      "patch": "op22-native-inventory-radiation.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp",
+      "before_sha256": "381cea77df969785b7dd5120eac7c89c839dc256e56ad64306162f85cec09fa0",
+      "after_sha256": "738b7e6a86ac3f0cf836ef85d968f342d12b5e9e21ee107c840ce713025f3bb3"
+    },
+    {
+      "patch": "op22-native-inventory-radiation.patch",
+      "file": "src/xrServerEntities/xrServer_Objects.h",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects.h",
+      "before_sha256": "1e70446a0b885f29911fe7408f979c1f60909d31549afac24487c81200f24b33",
+      "after_sha256": "f5675fa0ceefcf3c2eb4c6a2a28429f08c2459534fb7f23c6e55b1a8a9961d67"
+    },
+    {
+      "patch": "op22-native-inventory-radiation.patch",
+      "file": "src/xrGame/script_game_object.h",
+      "canonical_git_file": "src/xrGame/script_game_object.h",
+      "before_sha256": "e3dacf9116ffe8432429fcca02530e670b64ff92b3e35b6fcf279251eba072e1",
+      "after_sha256": "56da794c730860baa017f875312bf7925fb0a1211685b809472878b60ba6ccbd"
+    },
+    {
+      "patch": "op22-native-inventory-radiation.patch",
+      "file": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "before_sha256": "9095d08f73cfac3b812a2c5a40dc1eb717b0b390c109b5b0948c6f8cc6632f09",
+      "after_sha256": "4f2b78e2eebd90055ac25c866d6b0a3f92f522c32055262415854388fc9f77a3"
+    },
+    {
+      "patch": "op22-native-inventory-radiation.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "e7ac9aaab8eb101dc696182c5141f41d0978e761234f620f36317130b9c40d02",
+      "after_sha256": "ac2a999602070cb93b809c03285a81f470c2024bc3f3099b39cd950aa921579f"
+    },
+    {
+      "patch": "op22-native-inventory-radiation.patch",
+      "file": "src/xrGame/Actor.cpp",
+      "canonical_git_file": "src/xrGame/Actor.cpp",
+      "before_sha256": "b500bfeb19884ebf0d7a5cc4d6af83f284915097e976794b6539745921b3969a",
+      "after_sha256": "af604e415cf3592d84d211a530503ed2fb18133d3807eabb4a530441e44135e5"
+    },
+    {
+      "patch": "op22-native-item-condition-sync.patch",
+      "file": "src/xrGame/inventory_item.cpp",
+      "canonical_git_file": "src/xrGame/inventory_item.cpp",
+      "before_sha256": "dd2f8af96939636a61f9b87039548cb4407bb3bdfc3ad5fd92f3f50a42d24e15",
+      "after_sha256": "ff83c8b78929e95ab20a88061fca73cd68774ae501712cf15b54ddbca3769342"
+    },
+    {
+      "patch": "op22-native-cse-set-health.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Monsters_script3.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrserver_objects_alife_monsters_script3.cpp",
+      "before_sha256": "3f71e22f5f5e6b7599bd94319106723a4cde339bc5d2dde33f6b48362431bdf8",
+      "after_sha256": "daa1106793e0803a212d21042dc56da6ba0413895ea5f372ab053131d7b87837"
+    },
+    {
+      "patch": "op22-native-monster-species.patch",
+      "file": "src/xrServerEntities/xrServer_Objects_ALife_Monsters_script4.cpp",
+      "canonical_git_file": "src/xrServerEntities/xrServer_Objects_ALife_Monsters_script4.cpp",
+      "before_sha256": "a88e9a6fd11d23e784ce8e23fcc49c8287b3ec21b3c69a573a3d12096959d977",
+      "after_sha256": "4d98a949da054d064b92823c4a50736926cc7b9022441df8983791be06977bc0"
+    },
+    {
+      "patch": "op22-native-monster-species.patch",
+      "file": "src/xrGame/script_game_object.h",
+      "canonical_git_file": "src/xrGame/script_game_object.h",
+      "before_sha256": "56da794c730860baa017f875312bf7925fb0a1211685b809472878b60ba6ccbd",
+      "after_sha256": "0f7df13ac9ea84c045ae5b795602b4dfc73f32a6b57e6dad005e577e33d48ba9"
+    },
+    {
+      "patch": "op22-native-monster-species.patch",
+      "file": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "before_sha256": "4f2b78e2eebd90055ac25c866d6b0a3f92f522c32055262415854388fc9f77a3",
+      "after_sha256": "3dc2531f8193348de8e7e704827af4652e16c2a9540aaac885242e83d3734445"
+    },
+    {
+      "patch": "op22-native-monster-species.patch",
+      "file": "src/xrGame/script_game_object_script3.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script3.cpp",
+      "before_sha256": "ac2a999602070cb93b809c03285a81f470c2024bc3f3099b39cd950aa921579f",
+      "after_sha256": "e06b103bf307a38c7081159cf1a5569366ed4d3432646736dadd3b2818a940ee"
+    },
+    {
+      "patch": "op22-native-item-use-only.patch",
+      "file": "src/xrGame/inventory_item.h",
+      "canonical_git_file": "src/xrGame/inventory_item.h",
+      "before_sha256": "2eb31dbacabf7420f9d00179954d88bf174695e2e97ae25915e1ff52885cfc25",
+      "after_sha256": "6f0dac7c6f37d44e666840fca76dc3c9a9066957157376bed385832e0e86e7ab"
+    },
+    {
+      "patch": "op22-native-item-use-only.patch",
+      "file": "src/xrGame/inventory_item.cpp",
+      "canonical_git_file": "src/xrGame/inventory_item.cpp",
+      "before_sha256": "ff83c8b78929e95ab20a88061fca73cd68774ae501712cf15b54ddbca3769342",
+      "after_sha256": "26ab8906457a9aba183c2fc2469c5d90db51261b08e3b4bafa023adc9d4baf97"
+    },
+    {
+      "patch": "op22-native-item-use-only.patch",
+      "file": "src/xrServerEntities/xrMessages.h",
+      "canonical_git_file": "src/xrServerEntities/xrMessages.h",
+      "before_sha256": "39d8c1b5e5eb642e1ef25d60298ea4267c6c912a393cfec75368d0c629daad48",
+      "after_sha256": "9f668bf1fe312ed153c879fa11116de4ef73ac1fc65d28e212686e4a643573c7"
+    },
+    {
+      "patch": "op22-native-item-use-only.patch",
+      "file": "src/xrGame/ui/UIActorMenuBase_events.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIActorMenuBase_events.cpp",
+      "before_sha256": "282ab942c808ab11228ec99861a11e16999016016825fc77a7fa429c01b49622",
+      "after_sha256": "8dec51a4d8f1512ea4d264218fd963bedbfc9c978e8ee9769df3bbc3a28f7f12"
+    },
+    {
+      "patch": "op22-native-item-use-only.patch",
+      "file": "src/xrGame/ui/UIActorMenuBase_props.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIActorMenuBase_props.cpp",
+      "before_sha256": "f16c9e1db4fd4a4b71f3cd45f68c39fa4e70f712aed99b5188765eea4b39ff21",
+      "after_sha256": "d71d38005366ade2230cb20e28dd5a065507c5d426089010ac8c8726976b899b"
+    },
+    {
+      "patch": "op22-native-item-use-only.patch",
+      "file": "src/xrGame/Actor_Events.cpp",
+      "canonical_git_file": "src/xrGame/Actor_Events.cpp",
+      "before_sha256": "c8989d9b43469edbeb93c8d2f321bf6f95e82a1bd428489248c004d12f27b0d5",
+      "after_sha256": "5bcb609f2c505da763b6dc97c6d76ece2654ce939f29b28ed32fdfbe4c827156"
+    },
+    {
+      "patch": "op22-native-item-use-only.patch",
+      "file": "src/xrGame/xrServer.cpp",
+      "canonical_git_file": "src/xrGame/xrServer.cpp",
+      "before_sha256": "4a5d54735c7c82f8ff1ca553e697c06eb9f44d07fae9d56c63ebfbf64073f2c8",
+      "after_sha256": "79ccba797396666d545298c67b56086a2c70ce08a920f7e1b4e4a986dc17fb77"
+    },
+    {
+      "patch": "op22-native-script-grid-core.patch",
+      "file": "src/xrGame/ScriptXMLInit.h",
+      "canonical_git_file": "src/xrGame/ScriptXMLInit.h",
+      "before_sha256": "b3255ef8d2fec968eca993eb8fb31e3713dffb30419d7972fa22182e3d1342f3",
+      "after_sha256": "63a7bf243f70ec05cb560c0dd7df03e657d82136dd37e8012c7269ce65847d0b"
+    },
+    {
+      "patch": "op22-native-script-grid-core.patch",
+      "file": "src/xrGame/ScriptXMLInit.cpp",
+      "canonical_git_file": "src/xrGame/ScriptXMLInit.cpp",
+      "before_sha256": "9200eec5555a5bfd0c41c8a2853ad2ca77cdd3c86206cabd16ea631ffbe8c7c2",
+      "after_sha256": "804dcacc6eabff34692bdaa4b70b75acf9a7120c50f0fd6740b4c8bbc37d26c1"
+    },
+    {
+      "patch": "op22-native-script-grid-core.patch",
+      "file": "src/xrGame/game_object_space.h",
+      "canonical_git_file": "src/xrGame/game_object_space.h",
+      "before_sha256": "7f051537b9794a5782b530acd8cec6f350e62a567cb9e2fc6968adf58bf1fc02",
+      "after_sha256": "712758d2a9a5effc758a169219c0d33b2070d22538a240b1019f4cc92a486de6"
+    },
+    {
+      "patch": "op22-native-script-grid-core.patch",
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "canonical_git_file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "a035026283fc23ea6607321f3e7f07d5ba15b7fe6522841bb348deb79a38d9a9",
+      "after_sha256": "d20c9a676c902794ec53ccf63d79d2560b6c9b5492ee824c3e95c364b6476d7f"
+    },
+    {
+      "patch": "op22-native-script-grid-core.patch",
+      "file": "src/xrGame/ui/UICellItem.h",
+      "canonical_git_file": "src/xrGame/ui/UICellItem.h",
+      "before_sha256": "e7c964690d151262def3664336b184f7061a3859ff0bc5f2c3396bf0ed4e6324",
+      "after_sha256": "39683bad98e6eecf9e44d455a87a1c7c11e7542cc77d500ebdd90861c319c078"
+    },
+    {
+      "patch": "op22-native-script-grid-core.patch",
+      "file": "src/xrGame/ui/UICellItem.cpp",
+      "canonical_git_file": "src/xrGame/ui/UICellItem.cpp",
+      "before_sha256": "437c2a8c5b701f21463e6f5f5ea001c8d48237613f9fc7eac7c45daac9c6e70b",
+      "after_sha256": "dda9cf7fa03c1b5f84cda42acea6bb1f946432012bc79f7e6db549815ead97e8"
+    },
+    {
+      "patch": "op22-native-script-grid-core.patch",
+      "file": "src/xrGame/inventory_item.cpp",
+      "canonical_git_file": "src/xrGame/inventory_item.cpp",
+      "before_sha256": "26ab8906457a9aba183c2fc2469c5d90db51261b08e3b4bafa023adc9d4baf97",
+      "after_sha256": "dfa270fe97b0afcae245f205fa9820b40362e1c3b7c43ee3f37d34e455a1c3ce"
+    },
+    {
+      "patch": "op22-native-script-grid-core.patch",
+      "file": "src/xrGame/ui/UIDragDropListEx.h",
+      "canonical_git_file": "src/xrGame/ui/UIDragDropListEx.h",
+      "before_sha256": "706316bea39c292faa3e79bcb32f87085d35c7b2355f99fc2cea2a260f293b98",
+      "after_sha256": "f6f51c9dd28d9482b459560eb66e56b7a56cfdcc936d8523bc162663fca72c89"
+    },
+    {
+      "patch": "op22-native-script-grid-core.patch",
+      "file": "src/xrGame/ui/UIDragDropListEx.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIDragDropListEx.cpp",
+      "before_sha256": "8d9d663dc4958d5768b52f9c79df090c8c1869f0a9c7fa3d745bec329e4f718b",
+      "after_sha256": "05d7792b9729720d1e15af6f1f9aa0c8625f3b9203547081f77147d45adef414"
+    },
+    {
+      "patch": "op22-native-script-grid-core.patch",
+      "file": "src/xrGame/inventory_item_script.cpp",
+      "canonical_git_file": "src/xrGame/inventory_item_script.cpp",
+      "before_sha256": "371e089ab4270febd7dac29280c55a56ba671ca2ca8f0c7729a7de64919f0164",
+      "after_sha256": "14d7c6f269dd1c16b41d52c0968f5634aff8153aa2a19ef367fe6c72035c658e"
+    },
+    {
+      "patch": "op22-native-script-grid-tombstone-guard.patch",
+      "file": "src/xrGame/ui/UICellCustomItems.cpp",
+      "canonical_git_file": "src/xrGame/ui/UICellCustomItems.cpp",
+      "before_sha256": "1c044adca02509a072f05245b867ccab48b547fdb17923b7c494ff27d1f27a3d",
+      "after_sha256": "6cdb029812a4705188c8300976c30bae8ef29394fd80d4cbbc3a5c43fc9099dc"
+    },
+    {
+      "patch": "op22-native-script-grid-legacy-layout.patch",
+      "file": "src/xrGame/ui/UICellItem.h",
+      "canonical_git_file": "src/xrGame/ui/UICellItem.h",
+      "before_sha256": "39683bad98e6eecf9e44d455a87a1c7c11e7542cc77d500ebdd90861c319c078",
+      "after_sha256": "5acd0d05579735da99a675bef080dcd3a2e4a26081c86833fd557ef1f0324c47"
+    },
+    {
+      "patch": "op22-native-script-grid-legacy-layout.patch",
+      "file": "src/xrGame/ScriptXMLInit.cpp",
+      "canonical_git_file": "src/xrGame/ScriptXMLInit.cpp",
+      "before_sha256": "804dcacc6eabff34692bdaa4b70b75acf9a7120c50f0fd6740b4c8bbc37d26c1",
+      "after_sha256": "ffd0f3ffd755c92d4a240a7441d151f1cd865555b2c2986d004330cb492b7f55"
+    },
+    {
+      "patch": "op22-native-restrictor-release-cleanup.patch",
+      "file": "src/xrGame/alife_simulator_base2.cpp",
+      "canonical_git_file": "src/xrGame/alife_simulator_base2.cpp",
+      "before_sha256": "6f01a0ddf63456715a8a8c780dc22868e8a63f8a586410207905a8b1377c57dd",
+      "after_sha256": "184f111fd7f4a75388e29b404160771a68f6ca3fcbb4de4dac239b5d81701f91"
+    },
+    {
+      "patch": "op22-native-pda-addon-lifecycle.patch",
+      "file": "src/xrUI/Widgets/UIDialogWnd.h",
+      "canonical_git_file": "src/xrUI/Widgets/UIDialogWnd.h",
+      "before_sha256": "369012e366fc3138e140c786a240554bac86fe1336b85df51c2b11ac8fb7d967",
+      "after_sha256": "b478ba4e438a33a0ab1ca24529ebfe66ae23e67c1e812bb1a06e140ffb8d7d2d"
+    },
+    {
+      "patch": "op22-native-pda-addon-lifecycle.patch",
+      "file": "src/xrUI/Widgets/UIDialogHolder.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIDialogHolder.cpp",
+      "before_sha256": "593a3cd91f01ceb017ea32b99e04d2afa7ad48a5f78e4274b47e941a9a28cf05",
+      "after_sha256": "ea05c7ec358f6c8f6a593fbb9bb7d38640f5c2c4ae0747165cd69df877d353c9"
+    },
+    {
+      "patch": "op22-native-pda-addon-lifecycle.patch",
+      "file": "src/xrGame/ui/UIPdaWnd.h",
+      "canonical_git_file": "src/xrGame/ui/UIPdaWnd.h",
+      "before_sha256": "7b385a5e8d164e2bace4df6b621c5b5b0c5c3da20e705841a647b94c5d971b0e",
+      "after_sha256": "971c21fc5e5cbc3f5e6361c0ab1387e1dd0678cc2b65bc381d6b1c6be6238bf9"
+    },
+    {
+      "patch": "op22-native-pda-addon-lifecycle.patch",
+      "file": "src/xrGame/ui/UIPdaWnd.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIPdaWnd.cpp",
+      "before_sha256": "6e7cd56b80e098c76fbc504f29b500b5c21062173c29da830d32eefe2602921e",
+      "after_sha256": "1cc3b50dd1acdf56c24e60d815b09e9ec64b03179043cbb318a3bde12e111aed"
+    },
+    {
+      "patch": "op22-native-pda-addon-lifecycle.patch",
+      "file": "src/xrGame/ui/UIGameCustom.h",
+      "canonical_git_file": "src/xrGame/ui/UIGameCustom.h",
+      "before_sha256": "9957c491df0a48ad80cc7ab04311e086f2e412e926072d77d769278d27174cd9",
+      "after_sha256": "99dcaf29851888e56506e4a36009127b7beafdd795fd56169150d8f81c18b371"
+    },
+    {
+      "patch": "op22-native-pda-addon-lifecycle.patch",
+      "file": "src/xrGame/ui/UIGameCustom.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIGameCustom.cpp",
+      "before_sha256": "eadfa78f97e6751de9b258c7a620e7d9be6730f100a062a781b54bc49a502240",
+      "after_sha256": "0ee8e5e5967f696405ae16c1ba150664ee3c8f13a0bf30e458d7af5fa5eb7ece"
+    },
+    {
+      "patch": "op22-native-pda-addon-lifecycle.patch",
+      "file": "src/xrGame/ui/UIGameCustom_script.cpp",
+      "canonical_git_file": "src/xrGame/ui/UIGameCustom_script.cpp",
+      "before_sha256": "b25b97ec3ff8c5eba1584da73209979035d2fe08621b0b57d27242b87be77a26",
+      "after_sha256": "b3035d2ac9614d7f0c8739895a7b14d697a42684ffe627a232f9ae49bcb5264d"
+    },
+    {
+      "patch": "op22-native-pda-addon-lifecycle.patch",
+      "file": "src/xrGame/key_binding_registrator_script.cpp",
+      "canonical_git_file": "src/xrGame/key_binding_registrator_script.cpp",
+      "before_sha256": "689e5570df2e02c662edb9d291c6f1e4c32457e19c5e8e9c0f59e57d8a727ead",
+      "after_sha256": "4b13360fa30562fa7603bb2a25948041c11ad2e9c7f57ef02d06dd961eb5497e"
+    },
+    {
+      "patch": "op22-native-default-controls-transaction.patch",
+      "file": "src/xrUI/Widgets/UIOptionsManager.h",
+      "canonical_git_file": "src/xrUI/Widgets/UIOptionsManager.h",
+      "before_sha256": "99c753cc7bf8d561cdd5dbc1869b5dbf0e8cb59708b171e31b7160931555f774",
+      "after_sha256": "7bc17325180a62233a375f4e05a6782b683fd56eb967b1452d05c85056280c54"
+    },
+    {
+      "patch": "op22-native-default-controls-transaction.patch",
+      "file": "src/xrUI/Widgets/UIOptionsManager.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIOptionsManager.cpp",
+      "before_sha256": "d6ebfb324d51ae1dabf8c41cba44fe036dfa05c8753d5d56ea9e90dc13b329e1",
+      "after_sha256": "315fe4bb369109590109129ef830af01ea2a539e38504e1323bc56e777ea99e3"
+    },
+    {
+      "patch": "op22-native-default-controls-transaction.patch",
+      "file": "src/xrUI/Widgets/UIEditKeyBind.h",
+      "canonical_git_file": "src/xrUI/Widgets/UIEditKeyBind.h",
+      "before_sha256": "bd881bf12fc4543a6119b1b02a07b9d687289af0d18f6eecaee22448dbc609fb",
+      "after_sha256": "e2fe81afd21d8315be2258d5c03e68f6088f1d5ebfb32e865644b8994a492263"
+    },
+    {
+      "patch": "op22-native-default-controls-transaction.patch",
+      "file": "src/xrUI/Widgets/UIEditKeyBind.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIEditKeyBind.cpp",
+      "before_sha256": "449198f986ee43db10b15138eba0958f44edfcb1458ae619ec300bbc6d4fb9eb",
+      "after_sha256": "e4800543df0d58bef64ab1ed2e721138a74894a7a49fcfc454edfc5216dc7d83"
+    },
+    {
+      "patch": "op22-native-default-controls-transaction.patch",
+      "file": "src/xrUI/Widgets/UIOptionsManagerScript.h",
+      "canonical_git_file": "src/xrUI/Widgets/UIOptionsManagerScript.h",
+      "before_sha256": "a00e374fe652ad7aa0bb6c2a4c63672f5359db6ab43050f7397a98a015833048",
+      "after_sha256": "8d3dc2c6f3e8ee69d82c9cd6869e2958e1b1462a76a782b01aa1a9a62b976acc"
+    },
+    {
+      "patch": "op22-native-default-controls-transaction.patch",
+      "file": "src/xrUI/Widgets/UIOptionsManagerScript.cpp",
+      "canonical_git_file": "src/xrUI/Widgets/UIOptionsManagerScript.cpp",
+      "before_sha256": "de3bca1e429585305a59cddbb308b52fb7cbd3cd6ccc44528f81ce9999b0eb2a",
+      "after_sha256": "55ab6860f37b41dde29800153fb8709f09b1e1206cd21e7b9b58ac8158e782e3"
+    },
+    {
+      "patch": "op22-native-actor-info-move-gate.patch",
+      "file": "src/xrGame/Actor_Movement.cpp",
+      "canonical_git_file": "src/xrGame/Actor_Movement.cpp",
+      "before_sha256": "9fe82509bea58cfe0834f06b009546bc15fefa3861af2937d90bbc52c15cdca6",
+      "after_sha256": "d78b4b938e8df19447a1b6d7019362893864d6f35a5d111fbc0c0b430241c514"
+    },
+    {
+      "patch": "op22-native-legacy-hud-condition.patch",
+      "file": "src/xrGame/Actor_Flags.h",
+      "canonical_git_file": "src/xrGame/Actor_Flags.h",
+      "before_sha256": "a02a66748e8f86915fb8c21e8353b26de80b6a029bdb29f94eb68130506ad4ec",
+      "after_sha256": "6cd1b55cab737bd95b90de011cf5624f05c268993d9bf5a8554bcc1175d3b44a"
+    },
+    {
+      "patch": "op22-native-legacy-hud-condition.patch",
+      "file": "src/xrGame/Actor.cpp",
+      "canonical_git_file": "src/xrGame/Actor.cpp",
+      "before_sha256": "af604e415cf3592d84d211a530503ed2fb18133d3807eabb4a530441e44135e5",
+      "after_sha256": "3ec634938f98804a0a1e66829cfa99a95f95351062335381032472df0e8f7fb1"
+    },
+    {
+      "patch": "op22-native-legacy-hud-condition.patch",
+      "file": "src/xrGame/Actor_Network.cpp",
+      "canonical_git_file": "src/xrGame/Actor_Network.cpp",
+      "before_sha256": "da5f99fe7a34e0e6fa74d4a13d45c6a4c6715d6fd82c33b37d39400b8ff5bd44",
+      "after_sha256": "5608b8bd29fa18c454862d75b3ef0434937c55e69876c7527231264fa56568c8"
+    },
+    {
+      "patch": "op22-native-legacy-hud-condition.patch",
+      "file": "src/xrGame/level_script.cpp",
+      "canonical_git_file": "src/xrGame/level_script.cpp",
+      "before_sha256": "e7088cb6fb0e3870b36271d300c95a67d6c3e18d13fbe7012fb3f8ec9f55894a",
+      "after_sha256": "4f3f309dbde76a458f73bebc89b73f5eb21b955d269b1a746341be656ef18d1f"
+    },
+    {
+      "patch": "op22-native-restrictor-authoritative-client-spawn.patch",
+      "file": "src/xrGame/restricted_object.cpp",
+      "canonical_git_file": "src/xrGame/restricted_object.cpp",
+      "before_sha256": "6be3d60cac43afb80bc82db0d647794a6ccd29cc944b2cf68c178fc71da17a56",
+      "after_sha256": "1f239b54586d637925f7704aafd1eeb63a855d1467e60a82381215e4e93e6a36"
+    },
+    {
+      "patch": "op22-native-nullable-text-font.patch",
+      "file": "src/xrUI/UIXmlInit.cpp",
+      "canonical_git_file": "src/xrUI/UIXmlInit.cpp",
+      "before_sha256": "7c31189d8510ce27e8dd0e9d0cb0719af8e7e0832326b9e2d06cf32c54ebd360",
+      "after_sha256": "a11d716c1afb772e0c501ad3dc42305e1b13166471a42754d6e902db5a11d17e"
+    },
+    {
+      "patch": "op22-native-legacy-food-psy-health.patch",
+      "file": "src/xrGame/EntityCondition.cpp",
+      "canonical_git_file": "src/xrGame/EntityCondition.cpp",
+      "before_sha256": "7fb1ec6e2ce091731ea1e24f52b77f2f3993707e5152946a159079f000015fd7",
+      "after_sha256": "a1904961250df9188420935012d8df56d0c442ed641b9c1f474896511b783cc9"
+    },
+    {
+      "patch": "op22-native-script-grid-callback-lifetime.patch",
+      "file": "src/xrGame/ScriptXMLInit.cpp",
+      "canonical_git_file": "src/xrGame/ScriptXMLInit.cpp",
+      "before_sha256": "ffd0f3ffd755c92d4a240a7441d151f1cd865555b2c2986d004330cb492b7f55",
+      "after_sha256": "9642230b88b84d672ee1850e8d298f020c9374e43895d3d2e3581537b4344fc0"
+    }
+  ]
+}

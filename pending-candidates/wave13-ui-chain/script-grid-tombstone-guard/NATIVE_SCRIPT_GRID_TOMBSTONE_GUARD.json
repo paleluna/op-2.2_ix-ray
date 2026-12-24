@@ -1,0 +1,14 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "c7f9dac9a4cf164435a128b3a4d168c793407cc5968bb15e69e1224ed859bb12",
+  "requires_previous_patch_sha256": "671c8f5b80ae0fcea5ebe3e1ef55d69e1ac58553ef9388c753697c19aa5256a4",
+  "files": [
+    {
+      "file": "src/xrGame/ui/UICellCustomItems.cpp",
+      "before_sha256": "1c044adca02509a072f05245b867ccab48b547fdb17923b7c494ff27d1f27a3d",
+      "after_sha256": "6cdb029812a4705188c8300976c30bae8ef29394fd80d4cbbc3a5c43fc9099dc"
+    }
+  ],
+  "scope": "Tracked scripted cell tombstones only; virtual inventory/stack ammo count must not access invalidated item pointer during PopChild/UpdateItemText. Ordinary cells unchanged.",
+  "validation": "Exact staged replay and git apply --check; MSVC19.44 Release asserts extracted native PopChild, IsHelper, UpdateItemText and CalculateAmmoCount with actual V4 list/lifetime class PASS root/multiple nonlast siblings invalidation, surviving count, all simultaneously invalidated and ClearAll before prune, generic/ammo stacks. Native engine build and actual runtime pending."
+}

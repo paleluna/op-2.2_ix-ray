@@ -1,0 +1,140 @@
+{
+  "test": "RUNTIME_TEST_78_POSTQUEST_NATIVE_LOAD_VERIFIED",
+  "status": "PASS actual native fresh-IX first quest reload, all seven raw CSE space restrictors and normal HUD; strict PARTIAL optional valid STATE-only m_netpk read defect",
+  "scope": "Fresh IX-generated Wave10 quest autosave loaded by Wave11 v136. Excludes original OP save migration, full campaign and general rendering parity.",
+  "input_origin": "Actual original native first quest autosave from RUNTIME_TEST_74; no synthetic fixture save or quest action",
+  "runner": {
+    "test": "wave11-postquest-load-pq01",
+    "bin": "bin_ixray_wave11",
+    "command": "-fsltx fsgame_postquest_pq01.ltx -silent_error_mode -start server(firstquest_native/single/alife/load) client(localhost)",
+    "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "natural_exit": true,
+    "ended_by_test": false,
+    "termination_reason": "natural_exit",
+    "elapsed_seconds": 117.1,
+    "exit_code": 0,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-19.02.07-paleluna.log",
+    "log_sha256": "9EDBF1252B92294E6D19FC8E7BD1AC033A19F3716F93DDF36C7B428ECB4D4A8C",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [],
+    "fatal_fields": [],
+    "stack": [],
+    "reached_new_game": false
+  },
+  "controlled_pid": 32624,
+  "closure": "CloseMainWindow, exact PID+path verified, natural exit0; exclusive slot released",
+  "fresh_input_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "isolated_appdata": "_appdata_ixray_postquest_pq01",
+  "isolated_scripts": "_op22_postquest_scripts_pq01",
+  "live_binder_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+  "fixture_manifest_sha256": "912b1a64201f40c08911b0c56b5fcd719ef623c676132c43925711abf059c54b",
+  "evidence_root": ".local/agent-staging/actor-events/wave11-postquest-pq01",
+  "actual_result": {
+    "status": "PARTIAL inspect actual evidence",
+    "tag": "pq01",
+    "source_save_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+    "source_and_copy_unchanged": true,
+    "native_bin": {
+      "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+      "xrGame.dll": "ca494fcdc3d5b34a48707ce5703bc6b93de0673619f9604dc46a6d25379313ba",
+      "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c"
+    },
+    "schema_sha256": "a756026e0b99db0284ae1eb53322c980dffe8eb7b77e267225bde72cc83744a5",
+    "schema_mode": "live_exact_v136",
+    "gate": {
+      "engine_log": "_appdata_ixray_postquest_pq01/logs/ixray-2026.12.23-19.02.07-paleluna.log",
+      "observed_log_sha256": "a3f4dbae78621a6a85700da8acc381459fd9c360daa284bf6ee1cfb9045e5357",
+      "sync_marker_lines": [
+        508,
+        714
+      ],
+      "released_epoch": 1798041765.6168404,
+      "gate_sha256": "6aa06ef66707ec2e0eb74e6ff3425c5a501a084af2f306b0c8a8a0f4a2658561"
+    },
+    "proof_sha256": "4e0c8052f807c5ad858a9468c458cebbe49221dc23e76d3550ccf264eeebd097",
+    "native_exact_restrictors": true,
+    "codec_exact_restrictors": false,
+    "rows": [
+      [
+        "buusty_dialog.koshmar_peshera",
+        "1",
+        "1",
+        "0",
+        "39452"
+      ],
+      [
+        "arhara_dialog.moroz_sms",
+        "1",
+        "1",
+        "0",
+        "39453"
+      ],
+      [
+        "arhara_dialog.kanal_sms",
+        "1",
+        "1",
+        "0",
+        "39454"
+      ],
+      [
+        "arhara_dialog.garbage_adren_sms",
+        "1",
+        "1",
+        "0",
+        "39455"
+      ],
+      [
+        "arhara_dialog.gar_naemn_grup1_sms",
+        "1",
+        "1",
+        "0",
+        "39456"
+      ],
+      [
+        "arhara_dialog.lysyi_sms",
+        "1",
+        "1",
+        "0",
+        "39457"
+      ],
+      [
+        "arhara_dialog.sidor_piyn_sms1",
+        "1",
+        "1",
+        "0",
+        "39680"
+      ]
+    ],
+    "quest_state": [
+      "QUEST_STATE level=l01_escape actor_id=0 alive=true zvez=true first_run=true global_dialogs=true story91_absent=true medkit=1 wpn_pm=1 task_objectives=3 states=0:in_progress,1:in_progress,2:in_progress"
+    ],
+    "hud": [
+      "HUD_NATIVE_READY ui=true paused=false top=false talking=false tutorial=nil paused_on_load=false"
+    ],
+    "terminal": [
+      "PARTIAL POSTQUEST_LOAD reason=native_raw_restrictors=true;codec_restrictors=false;quest=true;normal_hud=true;visual_inspection_required"
+    ],
+    "screenshot": {
+      "file": "_appdata_ixray_postquest_pq01/screenshots/ss_paleluna_12-23-26_19-03-43_(Кордон)_1.png",
+      "sha256": "f98ee535361e71bf0523e55974c08f45d117a12306db84d023ee69a416b0f6e8",
+      "bytes": 1190547,
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "frame": 8077,
+      "epoch": 1798041823,
+      "visual_inspection_required": false,
+      "visual_inspection": "Inspected actual native PNG: rendered Cordon sky, trees and terrain, center reticle, minimap, actor silhouette and ammo/HUD. No blocking intro/menu. Scene is very dark; not claiming render parity or lighting correctness.",
+      "evidence_copy": ".local/agent-staging/actor-events/wave11-postquest-pq01/postquest_HUD.png"
+    }
+  },
+  "codec_diagnosis": {
+    "actual": "All seven calls to valid STATE-only m_netpk.get(o,1) threw [string \"m_netpk\"]:1237: attempt to index local uppk (a nil value); caught by read-only probe; no native fatal",
+    "independent_review": "CSE agent confirmed unconditional diagnostic expression stpk:r_elapsed()~=0 or uppk:r_elapsed()~=0 dereferences absent packet; mode2 has symmetric nil stpk. State-only mode1 public contract valid. Native raw payloads all correct. Stage nil-safe diagnostic, preserve actual partial until rerun.",
+    "active_callsite_scope": "Independent CSE review reports current direct active call sites mode0 or default3; public state-only mode still broken; do not mask by changing test to mode3."
+  },
+  "gameplay_input": "Probe did not use any gameplay/menu inputs, spawn, quest, task, flag, STATE_Read, save or UI setters; gate write, native readback and screenshot only. Native UI/HUD observed naturally after actual sync."
+}

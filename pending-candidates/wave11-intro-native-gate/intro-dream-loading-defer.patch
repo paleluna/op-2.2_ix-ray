@@ -1,0 +1,79 @@
+--- a/gamedata/scripts/intro_dream.script
++++ b/gamedata/scripts/intro_dream.script
+@@ -1,8 +1,73 @@
+-function show()
++-- IX-Ray may silently reject native start_tutorial while its load screen is active.
++-- Start the actual original tutorial first; only then hide controls and add the
++-- original effector in the same Lua tick. Never synthesize on_stop or enable_ui.
++local intro_started = false
++local intro_retry_queued = false
++local intro_retry_name = "op22_intro_dream_retry"
++local intro_retry_logged = false
++
++local function queue_intro_retry()
++	if intro_started or intro_retry_queued then return end
++	intro_retry_queued = true
++	if not intro_retry_logged then
++		intro_retry_logged = true
++		if engine_log then engine_log("[OP22 INTRO] deferred until real native tutorial can start") end
++	end
++	-- The real Timer stores its named events with their callback strings.
++	-- Re-entrant show/reloaded module may see a retry already in that queue.
++	if not Timer:has(intro_retry_name) then
++		timer(intro_retry_name, 0.5, "intro_dream.retry_show()")
++	end
++end
++
++local function try_start_intro()
++	if intro_started then return end
++	if not db.actor or not level.present() or not db.actor:alive()
++		or level.name() ~= "l01_escape" then return end
++	if not app_ready() or device().precache_frame ~= 0 or device():is_paused()
++		or level.main_input_receiver() or has_info("paused_on_load") then
++		queue_intro_retry()
++		return
++	end
++
++	if game.has_active_tutorial() then
++		if game.active_tutorial_name() == "intro_dream2" then
++			intro_started = true
++			intro_retry_queued = false
++		else
++			queue_intro_retry()
++		end
++		return
++	end
++
++	-- This call can still be refused by the native loading renderer after
++	-- precache reaches zero. The actual tutorial identity is the success test.
++	game.start_tutorial("intro_dream2")
++	if not game.has_active_tutorial() or game.active_tutorial_name() ~= "intro_dream2" then
++		queue_intro_retry()
++		return
++	end
++
++	intro_started = true
++	intro_retry_queued = false
+ 	xr_effects.disable_ui()
+ 	level.add_pp_effector("deadcity_wake_old.ppe", 2001, false)
+-	--game.start_tutorial("intro_dream")
+-	game.start_tutorial("intro_dream2")
++	if engine_log then engine_log("[OP22 INTRO] native intro_dream2 registered; original HUD and PPE applied") end
++end
++
++function show()
++	if intro_retry_queued or Timer:has(intro_retry_name) then return end
++	try_start_intro()
++end
++
++-- Original condlist has already set intro_dream_done. A pending named timer
++-- can persist across a fresh IX-Ray save, so this exported retry deliberately
++-- does not require the transient local queue latch to have survived a load.
++function retry_show()
++	intro_retry_queued = false
++	if has_info("intro_dream_done") and not has_info("zvezdochet_talk_start") then
++		try_start_intro()
++	end
+ end
+ 
+ function on_stop()

@@ -1,0 +1,30 @@
+{
+  "status": "PASS exact native source replay + original contract + source-extracted control model; NOT compiled/runtime verified",
+  "source_sha": "7c31189d8510ce27e8dd0e9d0cb0719af8e7e0832326b9e2d06cf32c54ebd360",
+  "candidate_sha": "a11d716c1afb772e0c501ad3dc42305e1b13166471a42754d6e902db5a11d17e",
+  "patch_sha": "2e1e3a03329cfd9192ea3c84889fb65db7e7e984ab1b46645c51ff2eb682d098",
+  "uilines_sha": "3724f7d72ae6846c83d35a9048bb8a85b39b848bdf0414ed51a4fac9f33526b8",
+  "checks": [
+    "node_absent",
+    "explicit_new",
+    "explicit_replaces_existing",
+    "explicit_empty_text",
+    "missing_retains_existing",
+    "missing_without_prior_lazy",
+    "empty_text_remains_null",
+    "empty_text_later_lazy",
+    "existing_empty_later",
+    "invalid_named_not_hidden"
+  ],
+  "original": {
+    "decomp_file_sha256": "5925245a354098fe92a3f2d4ee57c9bfec131a22bf96c402b940a3169f0b39cb",
+    "source_functions": [
+      "FUN_180b042e0",
+      "FUN_180b04cf0",
+      "FUN_180b04670",
+      "FUN_180b40570"
+    ],
+    "original_contract_static_verified": true
+  },
+  "live_source_unchanged": true
+}

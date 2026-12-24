@@ -1,0 +1,621 @@
+-- Fresh disposable early quest UI observer. No spawn/teleport, direct camera movement,
+-- dialog model, task/flag writes, relationship changes, or quest-answer selection.
+-- This isolated variant optionally presses existing bound ordinary movement/look keys only.
+-- Optional explicitly authorized one native bound use down/up only if all actual gates pass.
+local TAG="__OP22_TAG__"
+local TOKEN="__OP22_TOKEN__"
+local DELAY=__OP22_DELAY__
+local HOLD=__OP22_HOLD__
+local CAPTURE=__OP22_CAPTURE__
+local ALLOW_USE=__OP22_ALLOW_USE__
+local ALLOW_APPROACH=__OP22_ALLOW_APPROACH__
+local ALLOW_QUEST_KEYS=__OP22_ALLOW_QUEST_KEYS__
+local FILE="_appdata_ixray_/op22_zvez_talk_"..TAG..".probe"
+local GATE="_appdata_ixray_/op22_zvez_talk_"..TAG..".gate"
+local HEADER="OP22_ZVEZ_TALK_SESSION="..TOKEN
+local NPC="esc_zvezdochet"
+local phase="waiting"
+local deadline,ready_at,next_report,stable_at,stable_frame,render_at,render_frame,next_at
+local stable_id,stable_dik
+local npc_id
+local pressed=false
+local manual=false
+local talk_pass=false
+local intro_diag_capture=false
+local function busy_reason(actor)
+ local top=level.main_input_receiver()
+ local topname="nil"
+ if top then local ok,n=pcall(function() return top:WindowName() end);topname=ok and tostring(n) or "present_no_name" end
+ local active=game.has_active_tutorial()
+ local tutorial_name=active and tostring(game.active_tutorial_name()) or "nil"
+ return "actor_input_or_ui_busy talking="..tostring(actor:is_talking()).." top="..topname.." ui_shown="..tostring(level.is_ui_shown()).." paused="..tostring(device():is_paused()).." tutorial_active="..tostring(active).." tutorial_name="..tutorial_name.." intro_dream_done="..tostring(has_info("intro_dream_done")).." paused_on_load="..tostring(has_info("paused_on_load"))
+end
+local nav_cleanup
+local function emit(message)
+ -- The actual localized prompt may be Windows-1251. Keep file ASCII and
+ -- escape exact nonprintable bytes rather than corrupting collector decoding.
+ message=tostring(message):gsub(".",function(c) local b=c:byte();if b<32 or b>126 then return string.format("\\x%02X",b) end;return c end)
+ local f=assert(io.open(FILE,"a+"));f:seek("set",0)
+ local header=f:read("*l")
+ if header and header~=HEADER then f:close();error("Zvezdochet probe tag collision") end
+ f:seek("end",0);if not header then f:write(HEADER.."\n") end
+ f:write("[OP22-ZVEZ-TALK] "..message.."\n");f:flush();f:close()
+ pcall(log,"[OP22-ZVEZ-TALK] "..message)
+end
+emit("MODULE_LOADED mode="..(ALLOW_USE and "allow_one_native_use" or "observe_only"))
+local function sync_gate()
+ local f=io.open(GATE,"r");if not f then return false end
+ local header=f:read("*l");f:close();return header==HEADER..":SYNC_OK"
+end
+local function done(ok,reason)
+ talk_pass=ok
+ if nav_cleanup then nav_cleanup("probe_done") end
+ emit((ok and "PASS" or "PARTIAL").." NATIVE_TALK_DONE reason="..reason.." native_use_attempted="..tostring(pressed).." manual="..tostring(manual).." probe_selected_answer=false")
+ phase="done"
+end
+local function translate_prompt()
+ local text=game.translate_string("character_use")
+ if not text or text=="" or text=="character_use" then return nil end
+ return text
+end
+local function prompt_matches(actual,expected)
+ if not actual or not expected or actual=="" then return false end
+ if actual==expected then return true end
+ -- Short-key formatting can differ from game's ordinary translation. Require
+ -- exact translated action text after stripping only one trailing key label.
+ local function base(t) return (t:gsub("%s*%b()%s*$","")) end
+ local a,e=base(actual),base(expected)
+ return e~="" and a==e
+end
+local function bound_use_key()
+ local action=key_bindings.kUSE
+ if level.is_block_action(action)~=false then return nil,"use_action_blocked_or_unknown" end
+ if any_binded_key_for_action_pressed_c(action)~=false then return nil,"use_physically_held_or_unknown" end
+ for slot=0,1 do
+  local dik=bind_to_dik(action,slot)
+  if type(dik)=="number" and dik>0 and dik_to_bind(dik)==action and key_state(dik)==false then return dik,nil end
+ end
+ return nil,"normal_use_binding_unavailable"
+end
+local function actual_npc()
+ local se=server_object(NPC)
+ if not se or not se.id then return nil,"original_npc_absent" end
+ local npc=level.object_by_id(se.id)
+ if not npc then return nil,"original_npc_offline_id_"..se.id end
+ if npc:id()~=se.id then return nil,"npc_id_mismatch" end
+ return npc,nil
+end
+local function eligible(actor)
+ if not level.present() or not actor or not db or not db.actor or not actor:alive() then return nil,"actor_or_level_unavailable" end
+ if level.name()~="l01_escape" then return nil,"not_original_early_level" end
+ if has_info("zvezdochet_talk_start") or has_info("zvezdochet_talk1_start") then return nil,"early_dialog_already_started" end
+ if actor:is_talking() or level.main_input_receiver() or not level.is_ui_shown() or not app_ready() or device().precache_frame~=0 or device():is_paused() or game.has_active_tutorial() then return nil,busy_reason(actor) end
+ local npc,reason=actual_npc();if not npc then return nil,reason end
+ if not npc:alive() or not npc:is_talk_enabled() or npc:is_talking() then return nil,"npc_not_ordinary_talk_eligible id="..npc:id() end
+ local ap,np=actor:position(),npc:position()
+ local center=math.sqrt((ap.x-np.x)^2+(ap.y-np.y)^2+(ap.z-np.z)^2)
+ if not (center==center and center>0 and center<2) then return nil,string.format("npc_center_outside_2m id=%d distance=%.3f",npc:id(),center) end
+ local hit=level.get_target_obj();local ray=level.get_target_dist()
+ if not hit or hit:id()~=npc:id() or type(ray)~="number" or ray<=0 or ray>=2 or ray~=ray then
+  return nil,string.format("no_exact_natural_ray id=%d center=%.3f target=%s ray=%s",npc:id(),center,hit and tostring(hit:id()) or "nil",tostring(ray))
+ end
+ local main=ActorMenu.get_maingame();local prompt=main and main.UIStaticQuickHelp
+ local actual=prompt and prompt:IsShown() and prompt:GetText() or nil
+ local expected=translate_prompt()
+ if not prompt_matches(actual,expected) then return nil,"normal_talk_prompt_absent actual="..tostring(actual).." expected="..tostring(expected) end
+ local dik,reason=bound_use_key();if not dik then return nil,reason end
+ return {id=npc:id(),center=center,ray=ray,dik=dik,prompt=actual},nil
+end
+-- Ordinary bound keyboard navigation only. No spatial state assignments, force-online,
+-- actor camera setters, quest/input-unblock calls or dialog actions.
+-- Scope is the fresh Cordon spawn within 8m of the exact source spawn.
+local nav={phase="idle",held=nil,pulses=0}
+local nav_names={"kLEFT","kRIGHT","kUP","kDOWN","kFWD","kBACK","kL_STRAFE","kR_STRAFE","kUSE","kJUMP","kACCEL","kCROUCH"}
+local function nfinite(x) return type(x)=="number" and x==x and math.abs(x)<10000 end
+local function nvec(v) return v and nfinite(v.x) and nfinite(v.y) and nfinite(v.z) end
+local function ndist(v,w) return math.sqrt((v.x-w.x)^2+(v.y-w.y)^2+(v.z-w.z)^2) end
+local function vcopy(v) return {x=v.x,y=v.y,z=v.z} end
+local function nav_release(reason)
+ if not nav.held then return end
+ local k=nav.held
+ nav.held=nil
+ local ok,err=pcall(level.release_action,k.dik)
+ emit("NAV_RELEASE action="..k.name.." dik="..k.dik.." reason="..reason.." ok="..tostring(ok))
+ if not ok then emit("NAV_RELEASE_ERROR "..tostring(err));nav.phase="stopped" end
+end
+local function nav_stop(reason)
+ nav_release(reason)
+ if nav.phase~="stopped" and nav.phase~="idle" then emit("NAV_STOP "..reason.." pulses="..nav.pulses) end
+ nav.phase="stopped"
+end
+local function nav_binding(name)
+ local action=key_bindings[name]
+ if type(action)~="number" or level.is_block_action(action)~=false or any_binded_key_for_action_pressed_c(action)~=false then return nil end
+ for slot=0,1 do
+  local dik=bind_to_dik(action,slot)
+  if type(dik)=="number" and dik>0 and dik_to_bind(dik)==action and key_state(dik)==false then return dik end
+ end
+ return nil
+end
+local function nav_facts(actor)
+ if not level.present() or not actor or not db or not db.actor or actor:id()~=db.actor:id() or not actor:alive() then return nil,"actor_unavailable" end
+ if level.name()~="l01_escape" or has_info("zvezdochet_talk_start") or has_info("zvezdochet_talk1_start") then return nil,"not_fresh_cordon" end
+ if not app_ready() or device().precache_frame~=0 or device():is_paused() or level.main_input_receiver() or not level.is_ui_shown() or actor:is_talking() or game.has_active_tutorial() then return nil,"normal_input_busy" end
+ local npc,reason=actual_npc()
+ if not npc then return nil,reason end
+ if not npc:alive() or not npc:is_talk_enabled() or npc:is_talking() then return nil,"npc_not_eligible" end
+ local ap,np,nc=actor:position(),npc:position(),npc:center()
+ local cp,cd,cr=device().cam_pos,device().cam_dir,device().cam_right
+ if not(nvec(ap) and nvec(np) and nvec(nc) and nvec(cp) and nvec(cd) and nvec(cr)) then return nil,"bad_readonly_positions" end
+ if ndist(ap,{x=79.3192,y=-.0741,z=462.9201})>8 or ndist(np,{x=77.9031,y=-.3102,z=467.3354})>8 or ndist(cp,ap)>2.6 or ndist(ap,np)>9 then return nil,"outside_original_spawn_envelope" end
+ if nav.id and npc:id()~=nav.id then return nil,"npc_identity_changed" end
+ for _,name in ipairs(nav_names) do
+  local action=key_bindings[name]
+  if type(action)~="number" or any_binded_key_for_action_pressed_c(action)~=false then return nil,"physical_input_or_unknown_"..name end
+ end
+ local ax,az=nc.x-cp.x,nc.z-cp.z
+ local planar=math.sqrt(ax*ax+az*az)
+ local dnorm=math.sqrt(cd.x*cd.x+cd.z*cd.z)
+ local rnorm=math.sqrt(cr.x*cr.x+cr.z*cr.z)
+ if planar<.1 or dnorm<.05 or rnorm<.05 then return nil,"camera_geometry_unusable" end
+ local front=(ax*cd.x+az*cd.z)/(planar*dnorm)
+ local right=(ax*cr.x+az*cr.z)/(planar*rnorm)
+ local yaw=math.atan2(right,front)
+ local pitch=math.atan2(nc.y-cp.y,planar)-math.atan2(cd.y,dnorm)
+ local ray=level.get_target_dist();local hit=level.get_target_obj()
+ if not nfinite(ray) or ray<=0 then return nil,"target_ray_unavailable" end
+ return {id=npc:id(),ap=vcopy(ap),np=vcopy(np),nc=vcopy(nc),cp=vcopy(cp),cd=vcopy(cd),
+  center=ndist(ap,np),yaw=yaw,pitch=pitch,ray=ray,hit=hit and hit:id() or -1},nil
+end
+local function nav_choose(f)
+ local ay,ap=math.abs(f.yaw),math.abs(f.pitch)
+ -- Once exact actual ray hits the NPC at an interactable distance, don't move.
+ if f.center<2 and f.hit==f.id and f.ray<2 then return nil,"exact_ray_waiting_normal_prompt" end
+ -- Orient camera with existing ordinary keyboard rotation before stepping.
+ if ay>(f.center>1.8 and .14 or .06) then
+  return ((f.yaw>0) ~= (nav.flip_yaw==true)) and "kRIGHT" or "kLEFT", math.min(180,math.max(35,ay*115))
+ end
+ if f.center>1.72 then
+  -- If view is pitched markedly away from the NPC, normal Up/Down first.
+  if ap>.20 then return ((f.pitch>0) ~= (nav.flip_pitch==true)) and "kUP" or "kDOWN",math.min(120,math.max(35,ap*120)) end
+  -- A close, different obstruction is an honest stop, not an attempt to walk through.
+  if f.hit~=f.id and f.ray<.65 then return nil,"different_close_obstruction" end
+  return "kFWD",f.center>2.7 and 160 or 65
+ end
+ if f.center<.75 then return "kBACK",65 end
+ if ap>.035 then return ((f.pitch>0) ~= (nav.flip_pitch==true)) and "kUP" or "kDOWN",math.min(110,math.max(35,ap*120)) end
+ return nil,"aligned_but_no_exact_ray_or_prompt"
+end
+local function nav_tick(actor,now,eligible_now)
+ if nav.phase=="stopped" then return false end
+ if eligible_now then
+  nav_release("natural_use_eligible")
+  if nav.phase~="idle" then emit("NAV_REACHED_ELIGIBLE native_only pulses="..nav.pulses) end
+  nav.phase="stopped";return false
+ end
+ local f,reason=nav_facts(actor)
+ if not f then
+  if nav.phase~="idle" then nav_stop(reason) end
+  return false
+ end
+ if nav.phase=="idle" then
+  nav.phase="choose";nav.id=f.id;nav.start=now;nav.origin=f.ap;nav.last_report=now
+  emit(string.format("NAV_START npc_id=%d center=%.3f actor=(%.3f,%.3f,%.3f) npc=(%.3f,%.3f,%.3f) mode=ordinary_bound_keys_only",f.id,f.center,f.ap.x,f.ap.y,f.ap.z,f.np.x,f.np.y,f.np.z))
+ end
+ if now-nav.start>45000 or nav.pulses>=120 or ndist(f.ap,nav.origin)>6.5 then nav_stop("bounded_navigation_limit");return false end
+ if nav.held then
+  local k=nav.held
+  if nav_binding(k.name)~=k.dik then nav_stop("binding_or_input_changed");return false end
+  if now>=k.until_ms and device().frame>k.frame then
+   nav_release("bounded_pulse")
+   nav.phase="settle";nav.settle_until=now+100;nav.settle_frame=device().frame+3
+   return true
+  end
+  if device().frame~=k.last_frame then
+   -- The native engine normally receives a Hold every active input frame.
+   k.last_frame=device().frame
+   local ok,err=pcall(level.hold_action,k.dik)
+   if not ok then emit("NAV_HOLD_ERROR "..tostring(err));nav_stop("native_hold_failed");return false end
+  end
+  return true
+ end
+ if nav.phase=="settle" then
+  if now<nav.settle_until or device().frame<nav.settle_frame then return true end
+  local old=nav.before;local name=nav.previous
+  local worse=false;local effect=0
+  if name=="kLEFT" or name=="kRIGHT" then
+   effect=math.abs(old.yaw)-math.abs(f.yaw)
+   worse=effect<-.025
+   if worse and not nav.did_flip_yaw then nav.did_flip_yaw=true;nav.flip_yaw=not nav.flip_yaw;emit("NAV_YAW_FEEDBACK_REVERSE measured_worse")
+   elseif worse and math.abs(f.yaw)>.2 then nav.bad=(nav.bad or 0)+1 end
+  elseif name=="kUP" or name=="kDOWN" then
+   effect=math.abs(old.pitch)-math.abs(f.pitch)
+   worse=effect<-.025
+   if worse and not nav.did_flip_pitch then nav.did_flip_pitch=true;nav.flip_pitch=not nav.flip_pitch;emit("NAV_PITCH_FEEDBACK_REVERSE measured_worse")
+   elseif worse and math.abs(f.pitch)>.2 then nav.bad=(nav.bad or 0)+1 end
+  else
+   effect=ndist(old.ap,f.ap)
+   if name=="kFWD" and f.center>old.center+.15 then nav.bad=(nav.bad or 0)+1 end
+  end
+  if math.abs(effect)<.005 then nav.stall=(nav.stall or 0)+1 else nav.stall=0 end
+  emit(string.format("NAV_RESULT action=%s center=%.3f yaw=%.4f pitch=%.4f effect=%.4f moved=%.4f ray=%.3f hit=%d",name,f.center,f.yaw,f.pitch,effect,ndist(old.ap,f.ap),f.ray,f.hit))
+  if (nav.stall or 0)>=8 or (nav.bad or 0)>=4 then nav_stop("native_input_stalled_or_diverged");return false end
+  nav.phase="choose"
+ end
+ local name,ms=nav_choose(f)
+ if not name then
+  if now-nav.last_report>=1500 then emit("NAV_AWAIT "..ms);nav.last_report=now end
+  return false
+ end
+ local dik=nav_binding(name)
+ if not dik then nav_stop("normal_binding_unavailable_"..name);return false end
+ nav.pulses=nav.pulses+1;nav.previous=name;nav.before=f
+ nav.held={name=name,dik=dik,frame=device().frame,last_frame=device().frame,until_ms=now+ms}
+ nav.phase="hold"
+ emit(string.format("NAV_PRESS action=%s dik=%d duration_ms=%d center=%.3f yaw=%.4f pitch=%.4f ray=%.3f",name,dik,ms,f.center,f.yaw,f.pitch,f.ray))
+ local ok,err=pcall(level.press_action,dik)
+ if not ok then emit("NAV_PRESS_ERROR "..tostring(err));nav_stop("native_press_failed");return false end
+ -- Press starts normal input, Hold handles ordinary movement or turning.
+ local hok,herr=pcall(level.hold_action,dik)
+ if not hok then emit("NAV_HOLD_ERROR "..tostring(herr));nav_stop("native_hold_failed");return false end
+ return true
+end
+
+nav_cleanup=nav_stop
+local function actual_talk(actor)
+ if has_info("zvezdochet_talk_start") or has_info("zvezdochet_talk1_start") then return false,"early_dialog_flag_changed" end
+ if not actor or not actor:alive() or not actor:is_talking() then return false,"actor_not_talking" end
+ local npc,reason=actual_npc();if not npc then return false,reason end
+ local partner=actor:get_talk_partner()
+ if not partner or partner:id()~=npc:id() then return false,"unexpected_talk_partner" end
+ local top=level.main_input_receiver();if not top or not top:IsShown() then return false,"native_talk_ui_not_top" end
+ local dialog=top:FindWindow("----CUITalkDialogWnd")
+ local questions=top:FindWindow("---UIQuestionsList")
+ local answers=top:FindWindow("---UIAnswersList")
+ if not dialog or not dialog:IsShown() or not questions or not questions:IsShown() or not answers or not answers:IsShown() then return false,"native_talk_widgets_not_ready" end
+ return true,npc:id()
+end
+local function observe_talk(actor,now)
+ local ok,id=actual_talk(actor)
+ if not ok then return false end
+ if nav_cleanup then nav_cleanup("actual_talk_opened") end
+ npc_id=id;phase="render";render_at=now+1000;render_frame=device().frame+3;next_at=now+HOLD;deadline=next_at+10000
+ emit("NATIVE_TALK_OPEN partner_id="..npc_id.." actor_is_talking=true top=CUITalkWnd named_dialog_questions_answers_present frame="..device().frame.." source="..(pressed and "single_native_use" or "physical_or_natural"))
+ return true
+end
+local function tick_inner(actor)
+ if phase=="done" then return end
+ local now=time_global()
+ if phase=="waiting" then
+  if not deadline then deadline=now+120000;emit("WAIT_ACTUAL_SECOND_SYNC_GATE") end
+  if not sync_gate() then if now>=deadline then done(false,"sync_gate_timeout") end;return end
+  if not ready_at then ready_at=now+DELAY;emit("SYNC_GATE_ACCEPTED matching_session_token") end
+  if now<ready_at then return end
+  if not level.present() or not actor or not actor:alive() then if now>=deadline then done(false,"actor_or_level_unavailable") end;return end
+  phase="observe";deadline=now+235000;next_report=now
+ end
+ if phase=="observe" then
+  if actor and actor:alive() and actor:is_talking() then manual=not pressed; if observe_talk(actor,now) then return end end
+  if now>=deadline then done(false,"naturally_eligible_target_not_observed; inspect detailed input gates and original intro timing");return end
+  local e,reason=eligible(actor)
+  if ALLOW_APPROACH then
+   -- If the native eligibility is true, nav releases before normal Use stability checks.
+   local active=nav_tick(actor,now,e~=nil)
+   if active then stable_id=nil;stable_dik=nil;stable_at=nil;stable_frame=nil;return end
+  end
+  if not e then
+   stable_id=nil;stable_dik=nil;stable_at=nil;stable_frame=nil
+   if now>=next_report then
+    emit("NATIVE_USE_GATE_WAIT "..tostring(reason))
+    if CAPTURE and not intro_diag_capture and string.find(tostring(reason),"actor_input_or_ui_busy",1,true) then
+     intro_diag_capture=true
+     local ok,err=pcall(function() get_console():execute("screenshot op22_zvez_talk_"..TAG.."_INTRO") end)
+     emit("DIAGNOSTIC_CAPTURE phase=INTRO epoch="..os.time().." frame="..device().frame.." ok="..tostring(ok).." err="..tostring(err))
+    end
+    next_report=now+5000
+   end
+   return
+  end
+  if stable_id~=e.id or stable_dik~=e.dik then
+   stable_id=e.id;stable_dik=e.dik;stable_at=now+500;stable_frame=device().frame+3
+   emit(string.format("NATIVE_USE_ELIGIBLE npc_id=%d center_m=%.3f ray_m=%.3f dik=%d prompt=%s",e.id,e.center,e.ray,e.dik,e.prompt))
+   return
+  end
+  if now<stable_at or device().frame<stable_frame then return end
+  -- Exact read-only gates just checked again. If observation-only, wait for real user use.
+  if not ALLOW_USE then
+   if now>=next_report then emit("NATIVE_USE_READY observe_only; physical bound Use required");next_report=now+5000 end
+   return
+  end
+  if pressed then done(false,"double_use_prevented");return end
+  pressed=true;npc_id=e.id;phase="await_talk";deadline=now+12000
+  emit(string.format("NATIVE_USE_PRESS_ONCE npc_id=%d dik=%d center_m=%.3f ray_m=%.3f",e.id,e.dik,e.center,e.ray))
+  local pok,perr=pcall(level.press_action,e.dik)
+  local rok,rerr=pcall(level.release_action,e.dik)
+  emit("NATIVE_USE_RELEASE_ONCE press_ok="..tostring(pok).." release_ok="..tostring(rok))
+  if not pok or not rok then emit("NATIVE_USE_API_ERROR "..tostring(perr or rerr));done(false,"single_use_call_failed") end
+  return
+ end
+ if phase=="await_talk" then
+  if observe_talk(actor,now) then return end
+  if now>=deadline then done(false,"native_use_not_accepted; no_retry") end;return
+ end
+ if phase=="render" then
+  local ok,id=actual_talk(actor)
+  if not ok or id~=npc_id then
+   if id=="native_talk_widgets_not_ready" and now<deadline then return end
+   done(false,"native_talk_closed_or_partner_changed_before_capture");return
+  end
+  if now<render_at or device().frame<render_frame then if now>=deadline then done(false,"render_frame_timeout") end;return end
+  if CAPTURE then
+   local ok,err=pcall(function() get_console():execute("screenshot op22_zvez_talk_"..TAG.."_OPEN") end)
+   if not ok then emit("PARTIAL CAPTURE_REQUEST_FAILED "..tostring(err));done(false,"screenshot_request_failed");return end
+   emit("CAPTURE_REQUEST phase=OPEN epoch="..os.time().." frame="..device().frame.." tag="..TAG)
+  end
+  phase="hold";next_at=math.max(next_at,now+2000);return
+ end
+ if phase=="hold" and now>=next_at then
+  -- No second press, no answer, no close, no PDA/read flags; leave legitimate talk open.
+  local ok,id=actual_talk(actor)
+  if ok and id==npc_id then done(true,"native_talk_visible_partner_proven; actual screenshot inspection required if captured")
+  else done(false,"native_talk_closed_before_end") end
+ end
+end
+-- Temporary read-only observer. No actor state or quest mutation.
+local __op22_qobs = {last=-10000,previous=nil,disabled=false}
+local __op22_qobs_flags={
+    "x_first_run","global_dialogs","zvezdochet_talk_start","helping_fox",
+    "kordon_doctor_dialog_start","peshera_go","arhara_shaxter_start","open_door_sidor",
+    "esc_trader_experienced","esc_trader_tutorial_chosen","esc_trader_can_leave",
+    "esc_trader_newbie","esc_trader_direct","tutorial_wounded_start",
+    "esc_kill_bandits_quest_have","esc_kill_bandits_quest_kill","esc_kill_bandits_quest_done",
+    "info_restriction","escape_trader_sidor","tutorial_wounded_give_info",
+    "esc_serious_talk","tutorial_end","agroprom_military_case",
+    "esc_find_railroad_passage_start","esc_find_railroad_passage_done","save_prohibited","teleport_started"
+}
+local __op22_qobs_tasks={"storyline_eliminate_gunslinger"}
+local __op22_qobs_items={
+    "device_pda","snp_pda1","medkit","wpn_pm","snotvornoe_tele","shaxter_tele","esc_wounded_flash",
+    "af_dik_1","af_part_monolit","af_power_3","wpn_usas20","exo_military_outfit","wpn_eagle_mark","af_vyvert_green","karta_peschera"
+}
+local __op22_qobs_story={1,3,4,6,9,17,91,9999}
+local __op22_qobs_named={"esc_zvezdochet","doktor1","escape_trader","esc_wolf","peshera_shaxter","l01_escape_inventory_box_0003"}
+local function __op22_qobs_write(lines)
+    local f=assert(io.open(("_appdata_ixray_/op22_zvez_quest_"..TAG..".observe"),"a"));for _,line in ipairs(lines) do f:write(line.."\n") end;f:close()
+end
+local function __op22_qobs_state(st)
+    if task then
+        if st==task.in_progress then return "in_progress" end
+        if st==task.completed then return "completed" end
+        if st==task.fail then return "fail" end
+    end
+    return tostring(st)
+end
+local function __op22_qobs_server(obj)
+    if not obj then return "absent" end
+    local live=level.object_by_id(obj.id)
+    return tostring(obj.id)..":"..obj:section_name()..":"..(live and "client_present" or "server_only")
+end
+local function __op22_qobs_sample(binder)
+    local actor=binder.object
+    local obs=__op22_qobs
+    local now=time_global()
+    if now>=obs.last and now-obs.last<1000 and obs.binder==binder then return end
+    obs.last=now
+    local lvl=level.name()
+    local epoch=obs.binder~=binder or obs.level~=lvl or not obs.previous
+    obs.binder=binder;obs.level=lvl
+    local kv={};local flags={};local present={};local counts={}
+    kv["world.level"]=lvl;kv["world.actor_id"]=tostring(actor:id());kv["world.alive"]=tostring(actor:alive())
+    kv["world.talking"]=tostring(actor:is_talking());kv["world.has_input_receiver"]=tostring(level.main_input_receiver()~=nil)
+    for _,id in ipairs(__op22_qobs_flags) do
+        flags[id]=actor:has_info(id);kv["info."..id]=tostring(flags[id])
+    end
+    for _,id in ipairs(__op22_qobs_tasks) do
+        local q=actor:get_task(id,false);present[id]=q~=nil
+        if q then
+            local n=q:get_objectives_cnt();local values={}
+            -- Root is counted. Never read beyond the actual objective count.
+            for i=0,n-1 do local obj=q:get_objective(i);values[#values+1]=tostring(i)..":"..(obj and __op22_qobs_state(obj:get_state()) or "missing") end
+            kv["task."..id]="present objectives="..n.." ["..table.concat(values,",").."]"
+        else kv["task."..id]="absent" end
+    end
+    for _,section in ipairs(__op22_qobs_items) do counts[section]=0 end
+    actor:iterate_inventory(function(dummy,item)
+        local section=item:section();if counts[section]~=nil then counts[section]=counts[section]+1 end
+        return false -- IX continues iteration on false; absolutely no mutation.
+    end,actor)
+    for _,section in ipairs(__op22_qobs_items) do kv["item."..section]=tostring(counts[section]) end
+    local stories={}
+    for _,id in ipairs(__op22_qobs_story) do
+        local obj=story_object(id);stories[id]=obj;kv["story."..id]=__op22_qobs_server(obj)
+    end
+    for _,name in ipairs(__op22_qobs_named) do kv["npc_or_object."..name]=__op22_qobs_server(server_object(name)) end
+    local function spot(sid,spot_type)
+        local obj=stories[sid];return obj and tostring(level.map_has_object_spot(obj.id,spot_type)) or "no_story_object"
+    end
+    kv["map.wolf_green"]=spot(6,"green_location")
+    kv["map.trader_blue"]=spot(3,"blue_location")
+    kv["map.garbage_transition"]=spot(91,"level_changer1")
+    -- Evidence milestones are observations, not proof of actual UI rendering.
+    kv["milestone.first_quest_snapshot"]=tostring(flags.zvezdochet_talk_start and present.storyline_eliminate_gunslinger)
+    kv["milestone.doctor_item_snapshot"]=tostring(flags.helping_fox and counts.snotvornoe_tele>0)
+    kv["milestone.peshera_entry_snapshot"]=tostring(flags.peshera_go and lvl=="peshera")
+    kv["milestone.miner_handin_snapshot"]=tostring(flags.arhara_shaxter_start)
+    kv["milestone.sidor_door_unlocked_snapshot"]=tostring(flags.open_door_sidor)
+    kv["milestone.wolf_quest_snapshot"]=tostring(flags.tutorial_wounded_start and present.esc_flash_task)
+    kv["milestone.garbage_gate_expected_closed"]=tostring(flags.x_first_run and not flags.agroprom_military_case and not stories[91])
+    kv["milestone.garbage_gate_unlocked_snapshot"]=tostring(flags.agroprom_military_case and stories[91]~=nil)
+    local keys={};for k in pairs(kv) do keys[#keys+1]=k end;table.sort(keys)
+    local lines={}
+    local prefix="t="..now.." level="..lvl.." "
+    if epoch then lines[#lines+1]=prefix.."EPOCH_START full snapshot (new binder or level)" end
+    for _,k in ipairs(keys) do
+        local old=obs.previous and obs.previous[k]
+        if epoch or old~=kv[k] then lines[#lines+1]=prefix..(epoch and "SNAPSHOT " or "CHANGE ")..k.."="..kv[k]..(not epoch and " old="..tostring(old) or "") end
+    end
+    obs.previous=kv
+    if #lines>0 then __op22_qobs_write(lines) end
+end
+local function __op22_qobs_tick(binder)
+    if __op22_qobs.disabled then return end
+    local ok,err=pcall(__op22_qobs_sample,binder)
+    if not ok then
+        -- Observer must not abort the real actor update or interfere with play.
+        __op22_qobs.disabled=true
+        pcall(__op22_qobs_write,{"OBSERVER_ERROR disabled: "..tostring(err)})
+    end
+end
+
+-- Separate phase driven only by root-reviewed screenshots and actual numbered
+-- native dialog accelerators, not direct phrase/action calls. Each one-time
+-- command is bound to this run token, observed step and inspected screenshot.
+-- Pure observation of the exact seven first-dialog restrictors. The native
+-- SPC_RS_S server factory uses CSE_ALifeSpaceRestrictor; STATE_Write only
+-- serializes into our private new packet. Never STATE_Read, set shapes or spawn.
+local restrictor_specs={
+ {marker="buusty_dialog.koshmar_peshera",x=-136.4626464,y=2.6658339,z=27.6743106,node=7033,graph=2866,radius=8.0,cond="on_actor_inside = {+zvezdochet_talk_start} nil %=buusty_dialog.koshmar_peshera%"},
+ {marker="arhara_dialog.moroz_sms",x=-225.412872314453,y=-20.2424755096436,z=-147.42,node=29122,graph=47,radius=10.35,cond="on_actor_inside = nil %=arhara_dialog.moroz_sms%"},
+ {marker="arhara_dialog.kanal_sms",x=88.9789886474609,y=-7.53719186782837,z=305.2,node=385782,graph=190,radius=20.05,cond="on_actor_inside = nil %=arhara_dialog.kanal_sms%"},
+ {marker="arhara_dialog.garbage_adren_sms",x=-159.426651000977,y=.0154429972171783,z=2.05,node=59896,graph=318,radius=12.05,cond="on_actor_inside = nil %=arhara_dialog.garbage_adren_sms%"},
+ {marker="arhara_dialog.gar_naemn_grup1_sms",x=144.31184387207,y=-3.50784492492676,z=146.11,node=301238,graph=374,radius=8.75,cond="on_actor_inside = nil %=arhara_dialog.gar_naemn_grup1_sms +sval_naem_grup1%"},
+ {marker="arhara_dialog.lysyi_sms",x=27.4400005340576,y=1.11000001430511,z=231.35,node=200762,graph=359,radius=20.05,cond="on_actor_inside = nil %=arhara_dialog.lysyi_sms%"},
+ {marker="arhara_dialog.sidor_piyn_sms1",x=-249.147430419922,y=-24.8009071350098,z=-134.543884277344,node=10444,graph=7,radius=2.2,cond="on_actor_inside = {-arhara_shaxter_start} nil %=arhara_dialog.sidor_piyn_sms1%"}
+}
+local function restr_packet(o,sp,ini)
+ local p=net_packet();p:w_begin(0);o:STATE_Write(p)
+ -- header(2), base prefix(18), stringZ, story IDs(8), count/type/sphere/restrictor(19).
+ local expected=2+18+#ini+1+8+19
+ local size=p:w_tell();if size~=expected then return false,"packet_size="..size.." expected="..expected end
+ p:r_seek(2)
+ local graph=p:r_u16();p:r_float();p:r_u32()
+ local node=p:r_u32();p:r_u32()
+ local read_ini=p:r_stringZ()
+ p:r_u32();p:r_u32()
+ local count=p:r_u8();local typ=p:r_u8()
+ if count~=1 or typ~=0 then return false,"shape_count="..count.." type="..typ end
+ local x,y,z,radius=p:r_float(),p:r_float(),p:r_float(),p:r_float()
+ local rt=p:r_u8()
+ local valid=p:r_eof() and graph==sp.graph and node==sp.node and ini==read_ini and math.abs(x)<.0001 and math.abs(y)<.0001 and math.abs(z)<.0001 and math.abs(radius-sp.radius)<.0001
+ return valid,string.format("graph=%d/%d node=%d/%d count=%d type=%d center=(%.4f,%.4f,%.4f) radius=%.4f/%.4f restrictor_type=%d eof=%s exact_ini=%s",graph,sp.graph,node,sp.node,count,typ,x,y,z,radius,sp.radius,rt,tostring(p:r_eof()),tostring(ini==read_ini))
+end
+local function restrictor_scan(label)
+ local scans={}
+ for i,sp in ipairs(restrictor_specs) do scans[i]={ids={},valid=0} end
+ local visited=0
+ alife():iterate_alife_objects(function(o)
+  if not o or o:section_name()~="space_restrictor" then return end
+  visited=visited+1
+  local ini=o:get_ini_lua_string()
+  if type(ini)~="string" then return end
+  for i,sp in ipairs(restrictor_specs) do
+   if string.find(ini,sp.marker,1,true) then
+    local expected="[logic]\nactive = sr_idle\n[sr_idle]\n"..sp.cond
+    local pos=o.position
+    local pos_ok=pos and math.abs(pos.x-sp.x)<.03 and math.abs(pos.y-sp.y)<.03 and math.abs(pos.z-sp.z)<.03
+    local exact_ini=ini==expected
+    local item=scans[i];item.ids[#item.ids+1]=o.id
+    local ok,details=false,"skip_packet_for_nonexact_source"
+    if pos_ok and exact_ini then ok,details=restr_packet(o,sp,ini) end
+    if ok then item.valid=item.valid+1 end
+    emit(string.format("QUEST_RESTRICTOR_READONLY phase=%s marker=%s id=%d exact_pos=%s exact_ini=%s native_shape=%s %s",label,sp.marker,o.id,tostring(pos_ok),tostring(exact_ini),tostring(ok),details))
+   end
+  end
+ end)
+ for i,sp in ipairs(restrictor_specs) do
+  local item=scans[i]
+  table.sort(item.ids)
+  emit("QUEST_RESTRICTOR_COUNT phase="..label.." marker="..sp.marker.." count="..#item.ids.." exact_native_shape_count="..item.valid.." ids="..table.concat(item.ids,","))
+ end
+ emit("QUEST_RESTRICTOR_SCAN_END phase="..label.." space_restrictors_visited="..visited)
+end
+local restr_before=false
+local restr_after_at
+local restr_after=false
+local function observe_restrictors()
+ if not talk_pass then return end
+ if not restr_before and not has_info("zvezdochet_talk_start") then
+  restr_before=true
+  local ok,err=pcall(restrictor_scan,"BEFORE")
+  if not ok then emit("QUEST_RESTRICTOR_OBSERVER_ERROR phase=BEFORE "..tostring(err)) end
+ end
+ if not restr_after and has_info("zvezdochet_talk_start") then
+  if not restr_after_at then restr_after_at=time_global()+3500 end
+  if time_global()>=restr_after_at then
+   restr_after=true
+   local ok,err=pcall(restrictor_scan,"AFTER")
+   if not ok then emit("QUEST_RESTRICTOR_OBSERVER_ERROR phase=AFTER "..tostring(err)) end
+  end
+ end
+end
+
+local qphase="wait_talk"
+local qstep=1
+local qdone=false
+local qtime,qframe,qdeadline
+local qpartner
+local function qfail(reason)
+ if not qdone then emit("QUEST_INPUT_STOP reason="..reason.." step="..qstep) end
+ qdone=true
+end
+local function qobserve(actor,binder)
+ -- This is a separate passive state observer. No writes to actor/task/inventory.
+ if binder and sync_gate() then __op22_qobs_tick(binder);observe_restrictors() end
+ if not ALLOW_QUEST_KEYS or qdone or not talk_pass then return end
+ if has_info("zvezdochet_talk_start") then
+  emit("QUEST_INPUT_FINISHED observed_original_flag=true step="..qstep.." passive_observer_file_required")
+  qdone=true;return
+ end
+ local now=time_global()
+ if qphase=="wait_talk" then
+  qtime=now+1000;qframe=device().frame+3;qdeadline=now+60000;qphase="settle"
+ end
+ if now>=qdeadline then qfail("step_timeout");return end
+ local ok,id=actual_talk(actor)
+ if not ok then
+  if qphase=="settle" and now<qtime+1500 then return end
+  qfail("native_talk_not_present_"..tostring(id));return
+ end
+ if not qpartner then qpartner=id elseif qpartner~=id then qfail("partner_changed");return end
+ if qstep>10 then qfail("maximum_reviewed_steps");return end
+ if qphase=="settle" then
+  if now<qtime or device().frame<qframe then return end
+  local shot,err=pcall(function() get_console():execute("screenshot op22_zvez_talk_"..TAG.."_QUEST_"..qstep) end)
+  if not shot then qfail("capture_request_failed_"..tostring(err));return end
+  emit("QUEST_UI_CAPTURE step="..qstep.." epoch="..os.time().." frame="..device().frame.." partner_id="..qpartner.." tag="..TAG)
+  qphase="await_reviewed_key";qtime=now+1300;qframe=device().frame+3;return
+ end
+ if qphase~="await_reviewed_key" or now<qtime or device().frame<qframe then return end
+ local path="_appdata_ixray_/op22_zvez_talk_"..TAG.."_quest_"..qstep..".cmd"
+ local f=io.open(path,"r");if not f then return end
+ local data=f:read("*a");f:close()
+ local h=HEADER..":QUEST_STEP="..qstep..":"
+ if data:sub(1,#h)~=h then qfail("command_session_step_mismatch");return end
+ local key,hash=data:sub(#h+1):match("^KEY=([1-9]):SHOT=([0-9a-f]+)%s*$")
+ if not key or #hash~=64 then qfail("command_malformed");return end
+ local dik=DIK_keys["DIK_"..key]
+ if type(dik)~="number" or key_state(dik)~=false or device().precache_frame~=0 or device():is_paused() or game.has_active_tutorial() then qfail("native_key_or_input_unavailable");return end
+ local bind=dik_to_bind(dik)
+ if type(bind)~="number" or level.is_block_action(bind)~=false then qfail("native_number_binding_blocked_or_unknown");return end
+ if any_binded_key_for_action_pressed_c(key_bindings.kUSE)~=false then qfail("ordinary_use_held");return end
+ local verified,partner=actual_talk(actor)
+ if not verified or partner~=qpartner then qfail("native_talk_changed_before_key");return end
+ -- Consume exactly one key command, before dispatch. No retry if native refuses.
+ local step=qstep;qstep=qstep+1;qphase="settle";qtime=now+1300;qframe=device().frame+3;qdeadline=now+60000
+ emit("QUEST_NUMBER_PRESS step="..step.." key="..key.." dik="..dik.." reviewed_shot_sha256="..hash.." partner_id="..qpartner)
+ local pok,perr=pcall(level.press_action,dik)
+ local rok,rerr=pcall(level.release_action,dik)
+ emit("QUEST_NUMBER_RELEASE step="..step.." press_ok="..tostring(pok).." release_ok="..tostring(rok))
+ if not pok or not rok then qfail("native_key_dispatch_failed_"..tostring(perr or rerr));return end
+end
+
+function tick(actor,binder)
+ local ok,err=pcall(tick_inner,actor)
+ if not ok and phase~="done" then emit("PROBE_ERROR "..tostring(err));done(false,"native_observer_error; no_retry") end
+ local qok,qerr=pcall(qobserve,actor,binder)
+ if not qok then qfail("quest_observer_error_"..tostring(qerr)) end
+end
+function stop(reason)
+ if not qdone and ALLOW_QUEST_KEYS then qfail("actor_teardown") end
+ if phase~="done" then emit("STOPPED "..tostring(reason));done(false,"actor_teardown") end
+end

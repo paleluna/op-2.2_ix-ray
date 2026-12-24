@@ -1,0 +1,47 @@
+--- a/src/xrGame/Actor_Movement.cpp
++++ b/src/xrGame/Actor_Movement.cpp
+@@ -219,6 +219,13 @@
+ 			mstate_wf &= ~mcAnyMove;
+ 			mstate_wf &= ~mcJump;
+ 		}
++        else if (IsGameTypeSingle() && (mstate_wf & mcJump))
++        {
++            // OP FUN_18080a260: a lone jump attempt must also obey CanMove.
++            mstate_wishful &= ~mcJump;
++            mstate_real &= ~mcJump;
++            mstate_wf &= ~mcJump;
++        }
+ 	}
+ 	else if (mstate_wf & mcAnyMove)
+ 	{
+@@ -796,7 +803,7 @@
+ {
+ 	if( conditions().IsCantWalk() )
+ 	{
+-		if(mstate_wishful&mcAnyMove)
++		if ((mstate_wishful & mcAnyMove) || (IsGameTypeSingle() && (mstate_wishful & mcJump)))
+ 		{
+ 			CurrentGameUI()->AddCustomStatic("cant_walk", true, 3.0f);
+ 		}
+@@ -804,7 +811,7 @@
+ 	}else
+ 	if( conditions().IsCantWalkWeight() )
+ 	{
+-		if(mstate_wishful&mcAnyMove)
++		if ((mstate_wishful & mcAnyMove) || (IsGameTypeSingle() && (mstate_wishful & mcJump)))
+ 		{
+ 			CurrentGameUI()->AddCustomStatic("cant_walk_weight", true, 3.0f);
+ 		}
+@@ -816,6 +823,12 @@
+ 	{
+ 		return false;
+ 	}
++
++    // Original OP FUN_180809240 checks this real SP quest info after
++    // existing stamina/weight/talk restrictions. Do not clear the flag or
++    // mutate movement settings; the original owning scripts release it.
++    if (IsGameTypeSingle() && HasInfo("actor_cant_move"))
++        return false;
+ 
+ 	return true;
+ }

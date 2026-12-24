@@ -1,0 +1,19 @@
+{
+  "scope": "Exact old NPC knife physical slot0 -> current physical slot1 via preexisting op22_compat.slots.KNIFE, six selected literal queries only. No NPC AI strategy, attack logic, spawn chance, money, or inventory algorithms changed. No xr_wounded edits; its best_pistol dependency is in separate physical-slot primary candidate. No actual gameplay/combat claim.",
+  "patch_sha256": "1bc13e803c029935b5a246ba336bded87ea41d0ca05dfe7d5d8e7f4b28b3fc4a",
+  "files": [
+    {
+      "file": "gamedata/scripts/ai/rx_knife.script",
+      "before_sha256": "909800fba7a435c40654cd3814669d349a3805df3892589cda635868915466fb",
+      "after_sha256": "fe962c02d18da77e412fbaacb9c1dbe22a5f366df7f7c5b51d5b57f59c7ebb81"
+    }
+  ],
+  "validation": {
+    "live_unchanged": true,
+    "native_engine_or_combat_run": false,
+    "verifier_sha": "2f6fa54e3f2a11cfb2ac410748c8680d573370414ab56e3228e6495f8ca660f5",
+    "lua_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "mock_checks": 21,
+    "status": "Exact byte replay, full candidate Lua syntax, CRC-verified original/archive + current flawed physical slot + corrected mock in actual Wave15 Lua DLL PASS; actual game untested"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "status": "HOLD_NO_PATCH_NO_RUNTIME",
+  "scope": "Fictional OP-2.2 game item binder callbacks and inventory selection API, static original engine versus IX-Ray review only",
+  "original_xrgame_sha256": "9ae0ad19a48aeab09e9f78b96dafe72cbbe4543bda2f2221c3f7a30dbfc5fe4d",
+  "original_pseudocode_sha256": "5925245a354098fe92a3f2d4ee57c9bfec131a22bf96c402b940a3169f0b39cb",
+  "source_commit_base": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "source_sha256": {
+    "src/xrGame/Inventory.cpp": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958",
+    "src/xrGame/Inventory.h": "77c5efa46c88ca8c20b0589615f8e228339b910fd937e583e11085a3f9435a6d",
+    "src/xrGame/script_game_object.h": "dd06cc1e1755166025a96f04bacc18dbabf308c3bd9bdcdb1a23c26004ada40b",
+    "src/xrGame/script_game_object_inventory_owner.cpp": "13bd54c692a8bc1b7ab3a085be9aef97ced27246e61455171ed72f0d3a98f746",
+    "src/xrGame/script_game_object_script2.cpp": "11b24e72d1a59cdbc6f6748d6ee3cf674b4cbb2be581b0e5229bdd1ae338d381",
+    "src/xrGame/HudItem.cpp": "6c8886d73a06f34def664eaa374f82ca2be66eca3e63ec11e43b619e42d982bb",
+    "src/xrGame/HudItem.h": "88eaf94b788631bd5b5b19790df885758b5c625c8c2aba0f18011f2db6c38e80",
+    "src/xrGame/script_binder.cpp": "bbc1dbcfdcebb3ef4d2fb371dc6ef4b5015edcf41333ff436cbc8e93a3399e2d",
+    "src/xrGame/script_binder.h": "05f56b657d7173d1d7667f9ca0adfde4f85c79dd01b77c4c4d7b85d23d1a38bb",
+    "src/xrGame/script_binder_object.cpp": "5695cfe20172c3ba20320239b931b3238e479194bed23f371f15e99dc842164f",
+    "src/xrGame/script_binder_object.h": "ece8b05772df8bfa1598bda4168887ec3e5d1ad65d3eb8ad33e192d001632cad",
+    "src/xrGame/GameObject.cpp": "a9150386a1bdc51b513831e9c7994606f0bf437e63ee6d30ba93fe50330101a9",
+    "src/xrGame/GameObject.h": "741c7844d0958672bdfd564be47dc60acae2c9214d3e6be7906af2ea5d104886",
+    "src/xrGame/Level.cpp": "74b2beafa94ce18531d1bfe3be7ed801a8eaf2e49021bdcefaca6347b09ecf53",
+    "src/xrGame/Level_network_messages.cpp": "1c5cd9cbb1997d0fce67ae69940380287dc9c9e4d5f8860c5c35edd3992849f5",
+    "src/xrGame/Weapon.cpp": "77049d3277a7fa3f8ded2c20460b0c5c0d86bd52bc958c30fc20650b1b618c58"
+  },
+  "authored_script_sha256": {
+    "gamedata/scripts/binders/bind_fot.script": "bd3051624cd504445b2dbe75aacf53a1b0338438849ae91a398ea9fa6bcf01f5",
+    "gamedata/scripts/binders/binder_detonator.script": "dbc62f5f80844ef679f6e82365408a656783ac9e5b2e1483fe562e7e1daf255f",
+    "gamedata/scripts/binders/binder_minigan.script": "08afa0b87eb6241d439d5189dfc63e33c5c5936cbeb188d49859005c31d07fd2",
+    "gamedata/scripts/hide_wpn.script": "e25588a44243e43da609fcd3998626c3f3f30fa7e007f19d508f0a87a4db6dbc",
+    "gamedata/scripts/buusty_dialog.script": "7eab8b8ffc2134fd32e703263aec4873e08981849aa7fb11d7481eb82a655910"
+  },
+  "on_state_change": {
+    "original_registration": {
+      "function": "FUN_180767730",
+      "pseudocode_lines": [
+        1036990,
+        1036993
+      ],
+      "virtual_thunk": "LAB1801ea660 -> mov rax,[rcx]; jmp [rax+60h]",
+      "base_vtable": "0x180bc94f8",
+      "base_slot_plus_0x60": "FUN_1807675b0 no-op, lines1036728-1036735",
+      "wrapper_vtable": "0x180bc9600",
+      "wrapper_slot_plus_0x60": "FUN_180767c70 calls Lua on_state_change with u32; lines1037004-1037024",
+      "static_fallback": "FUN_1807683c0 calls base, lines1037414-1037422"
+    },
+    "original_native_dispatch": {
+      "forwarder": "FUN_180671890, lines949581-949592, owned binder pointer +8 then slot+0x60",
+      "common_hook": "FUN_180907390, lines1193387-1193396",
+      "call_order": [
+        "FUN_180671890(param_1 - 0x108, param_2)",
+        "FUN_180907d20(param_1,param_2)"
+      ],
+      "setter": "FUN_180907d20, lines1193737-1193749 assigns state, substate/state timers and next state",
+      "derived_callers": [
+        "FUN_1808add70",
+        "FUN_1808bb240",
+        "FUN_1808ccdb0",
+        "FUN_1808d8010",
+        "FUN_1808edb20"
+      ],
+      "conclusion": "Synchronous callback before native state assignment; original derived classes may adjust value before common hook. No dedup proof, no polling equivalence."
+    },
+    "ix_path": [
+      "HudItem.cpp:230 packet request",
+      "HudItem.cpp:240-244 GE_WPN_STATE_CHANGE virtual delivery",
+      "HudItem.cpp:250-253 OnStateSwitch old-state capture then setter",
+      "Weapon.cpp:4493-4497 derived call to inherited",
+      "Level.cpp:424-454 event destination lookup and virtual delivery",
+      "Level.cpp:488-519 queue delivery",
+      "Level_input.cpp:537 non-event direct reapplication",
+      "script_binder_object.h:24-35 historical existing virtual sequence"
+    ],
+    "consumers": {
+      "camera": {
+        "file": "binders/bind_fot.script",
+        "lines": [
+          415,
+          434,
+          513,
+          524
+        ],
+        "legacy_states": [
+          "Fire",
+          "Showing",
+          "Hidden"
+        ],
+        "dependency": "success path gives info portions and callbacks may affect lifecycle; no safety proof for all dynamic info actions"
+      },
+      "detonator": {
+        "file": "binders/binder_detonator.script",
+        "lines": [
+          40,
+          55
+        ],
+        "legacy_states": [
+          "Idle",
+          "Fire"
+        ],
+        "dependency": "active missing activate_slot(slot,true) overload; additional authored callback lifetime not established"
+      },
+      "minigun_query_only": {
+        "file": "binders/binder_minigan.script",
+        "line": 77,
+        "dependency": "get_weapon_state equality comparison, no active on_state_change override"
+      }
+    },
+    "hold_reasons": [
+      "Original synchronous pre-set callback timing would run arbitrary Lua during native state mutation. Existing queue generally defers destroy, but current binder clear/net_Destroy deletes owned pointer and reentrant event paths still exist. Exact active-call lifetime is not proven.",
+      "Direct base hooks would additionally hit non-event reapplication, and callback must receive only proven legacy state values, never unmapped 255.",
+      "Detonator callback would exercise missing two-argument slot API."
+    ],
+    "next_review": "Use exact event-scoped delivery context and narrow authored consumers only after dependency and ownership/reentry proof; append binder virtuals only after ABI verification. Keep original state query candidate separate."
+  },
+  "activate_slot": {
+    "registration": {
+      "pseudocode_lines": [
+        1054958,
+        1054961
+      ],
+      "overloads": [
+        "FUN_18077d070 one arg",
+        "FUN_18077d160 two args"
+      ]
+    },
+    "original_wrappers": {
+      "one_arg": "FUN_18077d070 lines1049140-1049171 delegates FUN_18086fe20(inv,slot,0,0)",
+      "two_arg": "FUN_18077d160 lines1049177-1049208 delegates FUN_18086fe20(inv,slot,0,param_3)"
+    },
+    "original_implementation": {
+      "function": "FUN_18086fe20",
+      "lines": [
+        1139520,
+        1139626
+      ],
+      "blocked_predicate": "FUN_18086bcf0 lines1137986-1137990 returns m_blockCounter>0",
+      "bool_usage": "lines1139548-1139555 only bypasses initial selected physical slot block check; still honors slot activatable check lines1139563-1139566 and ordinary transition/hide lines1139609-1139618",
+      "delayed_updater": "FUN_18086af80 lines1137670-1137702 activates next when old hidden and assigns active=next WITHOUT block recheck; boolean not stored separately",
+      "original_block_change": "FUN_18086bfa0 lines1138095-1138133 modifies per-slot count; active/previous checks, not current IX pending-block path"
+    },
+    "current_implementation": {
+      "lua_decl": "script_game_object.h:743",
+      "lua_registration": "script_game_object_script2.cpp:366",
+      "wrapper": "script_game_object_inventory_owner.cpp:1635-1644 one u32, casts u16 and inventory().Activate(slot)",
+      "other_flags": "Inventory.h:71 Activate(slot,bForce=false,ForceHide=false)",
+      "force_mismatch": "Inventory.cpp:886 bypasses block but also 893 bypasses pending duplicate behavior; 919-944 bForce can skip ordinary deactivation and immediately activate. ForceHide is forwarded to animation deactivation, not original block flag.",
+      "delayed_mismatch": "Inventory.cpp:1193-1255 Update; lines1237-1241 explicitly cancel blocked next; lines2084-2088 TryDeactivateActiveSlot cancels blocked pending item as well.",
+      "next_slot_assignment_anchors": [
+        "Inventory.cpp:873",
+        "Inventory.cpp:895",
+        "Inventory.cpp:911",
+        "Inventory.cpp:929",
+        "Inventory.cpp:944",
+        "Inventory.cpp:1223",
+        "Inventory.cpp:2076",
+        "Inventory.h:125",
+        "Inventory.h:173 initialization only"
+      ]
+    },
+    "scan": {
+      "total": 15,
+      "one_arg": 7,
+      "two_arg_true": 8,
+      "two_arg_false": 0,
+      "two_arg_call_sites": {
+        "hide_wpn.script": [
+          7,
+          16,
+          25,
+          69,
+          73,
+          157
+        ],
+        "buusty_dialog.script": [
+          6097
+        ],
+        "binders/binder_detonator.script": [
+          40
+        ]
+      },
+      "one_arg_call_sites": {
+        "xr_effects.script": [
+          230,
+          1102,
+          1104,
+          1106,
+          1108,
+          1110,
+          1468
+        ]
+      }
+    },
+    "hold_reasons": [
+      "Do not alias original bool to IX bForce or ForceHide: native effects differ. Do not ignore bool or merely bypass first check: a blocked legacy target still cancels when deferred transition completes.",
+      "Faithful compatibility requires a pending-request-specific transient authorization through the delayed transition, exact physical-slot semantics, item/ownership identity and clearing on all overwrite/cancel/clear paths. Existing one-arg/modern native behavior must remain unchanged. No safe complete design independently verified; no partial patch staged."
+    ],
+    "next_review": "Review a distinct legacy pending-selection context with no persistent/save schema changes; prove all next-slot writers and item replacement/owner teardown, preserve existing gates and request/activation ordering before patching."
+  },
+  "verification": "Original PE/vtable/dispatch evidence and pseudocode signatures cross-checked, all Lua activate_slot call-sites counted in DEV, current source anchors and SHA256 collected. No game, build, source, save, production file, Git or remote changes."
+}

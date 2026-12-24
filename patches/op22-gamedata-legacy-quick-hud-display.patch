@@ -1,0 +1,34 @@
+--- a/gamedata/configs/ui/maingame.xml
++++ b/gamedata/configs/ui/maingame.xml
+@@ -103,4 +103,14 @@
+ 	<artefact_panel x="130" y="710" width="730" height="50" cell_width="50" cell_height="50" scale="0.75"/>
+ 	
+ 	<new_contact_snd>detectors\contact_1</new_contact_snd>	
++	<!-- OP22 original quick panel behavior; independent five references. -->
++	<op22_quickslots_panel x="0" y="600" width="1024" height="50" cell_width="50" cell_height="50" indent="0">
++		<slot x="0" y="0" width="50" height="50" stretch="1">
++			<texture>ui_frame_qs</texture>
++			<icon x="4" y="8" width="42" height="34" stretch="1"/>
++			<label_key x="1" y="1" width="48" height="14"><text font="small" r="0" g="255" b="0" x="1"/></label_key>
++			<label_count x="29" y="35" width="20" height="14"><text font="small" align="r"/></label_count>
++		</slot>
++	</op22_quickslots_panel>
++
+ </window>
+--- a/gamedata/configs/ui/maingame_16.xml
++++ b/gamedata/configs/ui/maingame_16.xml
+@@ -100,4 +100,14 @@
+ 	<artefact_panel x="130" y="710" width="730" height="50" cell_width="38" cell_height="50" scale="0.75"/>
+ 	
+ 	<new_contact_snd>detectors\contact_1</new_contact_snd>	
++	<!-- OP22 original quick panel behavior; independent five references. -->
++	<op22_quickslots_panel x="0" y="600" width="1024" height="50" cell_width="50" cell_height="50" indent="0">
++		<slot x="0" y="0" width="50" height="50" stretch="1">
++			<texture>ui_frame_qs</texture>
++			<icon x="4" y="8" width="42" height="34" stretch="1"/>
++			<label_key x="1" y="1" width="48" height="14"><text font="small" r="0" g="255" b="0" x="1"/></label_key>
++			<label_count x="29" y="35" width="20" height="14"><text font="small" align="r"/></label_count>
++		</slot>
++	</op22_quickslots_panel>
++
+ </w>

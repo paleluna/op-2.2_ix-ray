@@ -1,0 +1,84 @@
+{
+  "result": "EXACT_NATIVE_SELECTION_OWNER_REPLAY_ORIGINAL_PE_CONTRACT_AND_ACTUAL_LUA_NONWEAPON_MOCK_PASS",
+  "native_patch_sha": "f7599d7ae0d0904402b9b077e1334f39c98871733d9e572b376fe56f114e5bee",
+  "native_manifest_sha": "c82dcd59e04c24689cc8d64b2459132f4e8c8c69ec2dbf4149ddca4da7d84fb8",
+  "native_files": [
+    {
+      "file": "src/xrGame/ui/UIInventoryWnd.h",
+      "before_sha256": "abd191a83bf19bca8b00bdacfd60ffa67fcac84e2a0f6f5204ae4bf4727bf4ab",
+      "after_sha256": "77b87175e8b8a3eed32306936f7a197c75130b83fa4092ea8316299b89e56018"
+    },
+    {
+      "file": "src/xrGame/ui/uiinventorywnd2.cpp",
+      "before_sha256": "de171ee4dc7cd0c24e3cef30333528f70f6d42f5c6f20e03b8c1571df36d9612",
+      "after_sha256": "a6bcfc856d1e59ac59c5f7a9905ae191ebf29c41a8c8872d0c96efd06b8cdbc3"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenu_script.cpp",
+      "before_sha256": "08a1f39633576f1ddd82759730792e216687a5bab084f12ff16815312462077b",
+      "after_sha256": "dc9cc27c2f54a74061a054c18a228a875aced61c9126f13177264b9eea19d72b"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_callbacks.cpp",
+      "before_sha256": "15805f9397ffe3137914a1d3ed6a2e64461d7f9c4e845a1b8c166449b9fdcf69",
+      "after_sha256": "b602d3849baf9ad63e0e1331d5db3e836c5ea1d818f9f2c7bc350f0222cedcc0"
+    }
+  ],
+  "actual_original_pe_sha256": "9ae0ad19a48aeab09e9f78b96dafe72cbbe4543bda2f2221c3f7a30dbfc5fe4d",
+  "original_decompile_sha256": "5925245a354098fe92a3f2d4ee57c9bfec131a22bf96c402b940a3169f0b39cb",
+  "selection_source": "FUN_180aac0b0 changed real pointer, owner clear + native list OR then actual configured callback owner/cell/processed",
+  "owner_contract": {
+    "registration": "Owner clear -> FUN_1805efe40; exact section -> FUN_1805f0070; table string values -> FUN_1805eff40; original member-pointer registration PE addresses verified with offset 0x98.",
+    "enum_values": {
+      "WT_UNKNOWN": -1,
+      "WT_CARBODY": 2,
+      "WT_TRADE": 1,
+      "WT_INVENTORY": 0
+    },
+    "original_owner_lists": [
+      "dragdrop_bag",
+      "dragdrop_belt",
+      "dragdrop_outfit",
+      "dragdrop_knife",
+      "dragdrop_pistol",
+      "dragdrop_automatic",
+      "dragdrop_shotgun",
+      "dragdrop_detector_arts",
+      "dragdrop_detector_anoms",
+      "dragdrop_pnv",
+      "dragdrop_apparatus",
+      "dragdrop_biodev"
+    ],
+    "projected_wave15_16_slot_indices": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      9,
+      12,
+      13,
+      14,
+      15
+    ],
+    "projected_wave15_16_xml_sha256": "d1ebaa9a2dbe9c2b9784cba768f78d1507fce76ba70c0b5c455a4d29aec09250",
+    "quick_reference_excluded": true,
+    "missing_slot": "Native owner loops test nonnull before dereference; no GetSlotList fallback."
+  },
+  "lifetime": "Current actual native list reset notifies owner before destruction; base invalidation clears selected pointer before derived callbacks. Candidate derived override clears actual owner suitability without callback if pointer removed. No retained cell pointer beyond native existing selection and no Lua object adoption; callback synchronous, real actual owner/cell. Original callback unchanged and only uses owner methods synchronously. Constructor no actor/current unchanged pointer; base destructor virtual resolution not derived.",
+  "actual_original_callback_ui_sha256": "ac8a12e801966b5534a0c60b961410141295b55f6c7823c1a18870f92360aa8c",
+  "actual_extracted_callback_sha256": "4bde507639cd1d31ada359f0bba1ab1593f382c5d0584fc64c4d809efabf0915",
+  "native_lua_dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "mock_sha256": "77aab21be584a5cfb935e0a416bd68408ca49f9c26c32875e6cd943ce0f18533",
+  "mock_checks": [
+    "nil_selection_no_policy",
+    "noninventory_no_policy",
+    "ordinary_outfit_adds_original_repair_section",
+    "original_outfit_special_sections_additive",
+    "original_upgrade_backreferences",
+    "ordinary_unrelated_nonweapon_no_policy",
+    "reference_owner_table_string_values_only",
+    "reference_owner_clear"
+  ],
+  "limitations": "Native source exact replay + static type/lifetime review, original raw PE registration and decompile, actual Wave15 Lua DLL compile/mocked original nonweapon callback. Native C++ candidate not built or physical UI tested. Projected final _16 slot14 list not claimed actual runtime; absent slots skipped. No production deploy."
+}

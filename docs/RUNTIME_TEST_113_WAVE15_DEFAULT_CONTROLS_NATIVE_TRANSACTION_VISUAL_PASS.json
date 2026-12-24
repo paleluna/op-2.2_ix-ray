@@ -1,0 +1,306 @@
+{
+  "status": "ACTUAL_WAVE15_DEFAULT_CONTROLS_NATIVE_TRANSACTION_VISUAL_PASS",
+  "scope": "Standalone actual original Russian Controls tab, real registered callbacks invoked directly in original native dialog. Complete preview/cancel/reopen/second preview/Apply return, exact native key state and persisted stock defaults; visual inspection of seven actual renders. No physical input claim, loaded world, game save, or live deployment. Active Russian native label table 4/4 exact; English archive-backed XML targets exact but English rendering not independently tested.",
+  "prior_failure_report": "docs/RUNTIME_TEST_108_WAVE14_DEFAULT_CONTROLS_NATIVE_COMMIT_APPLY_PARTIAL.json",
+  "prior_failure_report_sha": "624891863fb02f422dc4868547a633afce487d80ab95944c11c972ada9edfa77",
+  "native_bin": "bin_ixray_wave15",
+  "schema": "disabled-bones-false-only",
+  "m_netpk_exact_sha": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+  "system_ltx_exact_sha": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+  "live_system_ltx_sha": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+  "stage_manifest_sha": "21af6860eb7b87c9041e1995c60111a791fcd2990f4d087b39550950a29fa3d4",
+  "verified_manifest_sha": "f305f513f404271c59acd33c199089e35ead67320fd778c81a09c35a8897ef52",
+  "modules": {
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "xrEngineCore.dll": "d127428f40b59d15c84f75d34bd65c0a97a8222c9ef7104fec05ffbfa6c9898d",
+    "xrGame.dll": "0a86a1a3098abc2bdfb567cb5af35f2e737b9d0d88056d66daf3e204a051eaa2",
+    "xrUI.dll": "9799b70e8b26ccabe9c974013577b373f840ff6cecd79ba7b453fc52ccdb86c7"
+  },
+  "run": {
+    "tag": "controls15tx01",
+    "bin": "bin_ixray_wave15",
+    "pid": 5088,
+    "command": "-fsltx fsgame_options_controls15tx01.ltx -silent_error_mode",
+    "reason": "probe_pass_request",
+    "forced_close": false,
+    "elapsed_seconds": 31.3,
+    "exit_code": 0
+  },
+  "actual_native_probe": [
+    "MAIN_READY actual receiver",
+    "NATIVE_ORIGINAL_WEAPON_LABELS locale=rus count=4 exact=true",
+    "DEFAULT_SNAPSHOT before",
+    "OPTIONS_CALLBACK_RETURNED first_open",
+    "OPTIONS_READY actual Controls tab",
+    "CAPTURE_REQUEST phase=CONTROLS_ORIGINAL epoch=1798055391 frame=349 tag=controls15tx01",
+    "NATIVE_ORIGINAL_CONTROL_BUTTON name=btn_keyb_default rect=865.000,412.000,976.000,441.000 callback_only=true",
+    "DEFAULT_SNAPSHOT preview",
+    "CAPTURE_REQUEST phase=CONTROLS_PREVIEW epoch=1798055394 frame=704 tag=controls15tx01",
+    "NATIVE_ORIGINAL_CONTROL_BUTTON name=btn_cancel rect=773.000,717.000,930.000,765.000 callback_only=true",
+    "DEFAULT_SNAPSHOT after_cancel",
+    "CANCEL_RETURNED",
+    "CAPTURE_REQUEST phase=MAIN_CANCEL epoch=1798055396 frame=1059 tag=controls15tx01",
+    "OPTIONS_CALLBACK_RETURNED second_open",
+    "CAPTURE_REQUEST phase=CONTROLS_REOPEN epoch=1798055399 frame=1417 tag=controls15tx01",
+    "NATIVE_ORIGINAL_CONTROL_BUTTON name=btn_keyb_default rect=865.000,412.000,976.000,441.000 callback_only=true",
+    "DEFAULT_SNAPSHOT preview_again",
+    "CAPTURE_REQUEST phase=CONTROLS_PREVIEW_AGAIN epoch=1798055401 frame=1773 tag=controls15tx01",
+    "NATIVE_ORIGINAL_CONTROL_BUTTON name=btn_accept rect=607.000,717.000,764.000,765.000 callback_only=true",
+    "DEFAULT_SNAPSHOT after_accept",
+    "ACCEPT_RETURNED",
+    "CAPTURE_REQUEST phase=MAIN_ACCEPT epoch=1798055404 frame=2112 tag=controls15tx01",
+    "CAPTURE_REQUEST phase=MAIN_RETURN epoch=1798055405 frame=2289 tag=controls15tx01",
+    "DEFAULT_TRANSACTION_PASS actual callbacks, check native config snapshot bytes",
+    "SETTINGS_UNCHANGED first Cancel only; native binding readback follows",
+    "NATIVE_OPTIONS_DRAW_REQUEST_PASS captures=7 visual inspection required"
+  ],
+  "candidate": {
+    "manifest_sha": "a45bd6e5bcb4830e811dce74f8e50503143abaace85c1b5d7d8a9a8c0fcc21a1",
+    "patch_sha": "3e31f35cc8f22d34bbeb178911649e64b8dc44957574987731dd0f57704d65ff",
+    "before_sha": "0d502018b36062641f49e4be4c546c45b6cb4396c6cc3fec1a34f0f1e027fae1",
+    "after_sha": "d6ef0a3aa734fec9e49cbed5afece39ff87d8f49bb55a410a87a24744b2457db"
+  },
+  "candidate_original_archive_manifest_sha": "9a3846f66ec58385a373844c91ecba10cebf636bf3e34039388235effe15ea8e",
+  "paired_groups": [
+    {
+      "manifest": "GAMEDATA_SHOTGUN_SLOT14_CONFIG.json",
+      "manifest_sha": "6025d09e4d508d98a9219160144be2e30eb9aff56ef690218a3493571f822f7f",
+      "patch_sha": "e2fb08a2e4365fa95dcee664ced0c47a43266c210c0ac60edd0d51b42c6de2fe",
+      "state": "clone_replayed_exact"
+    },
+    {
+      "manifest": "GAMEDATA_LEGACY_SATIETY_AFTER_SHOTGUN_SLOT14.json",
+      "manifest_sha": "28874222fb3b38bc08f74622ed8f94cbf7b8e052c567064d759a2eb119be0a40",
+      "patch_sha": "8f4adecf1b4ba97cdaefbab43e43c23bd2a9b93cd9f94c8757dd31f9c0e72c6a",
+      "state": "clone_replayed_exact"
+    },
+    {
+      "manifest": "GAMEDATA_SHOTGUN_SLOT14_LABELS.json",
+      "manifest_sha": "d79099f1c4b4708ee14d0dd7455299a76a1b4334dcd70d35cb3ee267c2e7432e",
+      "patch_sha": "f9a6aa5167e455f474d5f25f0004b6745a0f6f3c951f177a017db9a220deff07",
+      "state": "clone_replayed_exact"
+    },
+    {
+      "manifest": "GAMEDATA_SHOTGUN_SLOT14_UI.json",
+      "manifest_sha": "59cc31fbedce84dcd7e60dc1d38fc5b9cec927af8b723ec5b8ad9b1a8eb228bb",
+      "patch_sha": "4031034b6c3dfea60e5ecacc5e08ddc9be02ec17c38e012420561ffe1d6ee186",
+      "state": "clone_replayed_exact"
+    }
+  ],
+  "paired_config_live": {
+    "system.ltx": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+    "text/rus/ui_st_keybinding.xml": "0596b3dc7b2397a58409c048cdade7d7cddcafb4234db7575ffa62dcf73c83b3",
+    "text/rus/ui_st_ixray.xml": "42b0d8816f89ac9bf6f83a543ec5f4d68be9b67c6882fd61e41e1b0218d4b04f",
+    "text/eng/ui_st_keybinding.xml": "6ccb49dcbdce70e05bd9dea7147e3b43aac72f9cb9724cef14c34ab6faeec06b",
+    "text/eng/ui_st_ixray.xml": "17738f150e967bb6434bd2c1768f37563242e44a8d993964d223023a263f5cbf",
+    "ui/inventory_new_16.xml": "e070d64a2971b88698598b1c5f560d807daa0c30e509d812592d291eb62da402",
+    "ui/inventory_new.xml": "01f86ee0861dcac8085f7706ccbd36852b6a51cbec3cf07452b400be14bb6ab2"
+  },
+  "paired_config_targets": {
+    "system.ltx": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+    "text/rus/ui_st_keybinding.xml": "129d780856e0b9ea9c2dd65d24e806c2804a8d0eac4f475336d40cc93afd1958",
+    "text/rus/ui_st_ixray.xml": "b452a29c26acb6c893f2d63f1617d91f949ed4faef316a8dcabd1cd7f3a96d46",
+    "text/eng/ui_st_keybinding.xml": "e5e9c0aa9a8d8a55031d1ac6c2e1292bb111fb83cbe005968fad8e857f90d732",
+    "text/eng/ui_st_ixray.xml": "892571a565bea625f68a1a31d70819eda391dfd174912672688a0a82eca2939d",
+    "ui/inventory_new_16.xml": "d1ebaa9a2dbe9c2b9784cba768f78d1507fce76ba70c0b5c455a4d29aec09250",
+    "ui/inventory_new.xml": "e8f61fd7c12f51de088cf14f6f5e58e7f83214e9b24349591fd3013978dc4f4b"
+  },
+  "exact_original_labels_cp1251_hex": {
+    "rus": {
+      "kb_weapon4": "c4f0eee1eee2e8ea2fcfcf",
+      "kb_weapon5": "c3f0e0ede0f2e0",
+      "kb_weapon6": "c1e8edeeeaebfc",
+      "kb_weapon7": "c1eeebf2"
+    },
+    "eng": {
+      "kb_weapon4": "53686f7467756e2f534d47",
+      "kb_weapon5": "4772656e616465",
+      "kb_weapon6": "42696e6f63756c617273",
+      "kb_weapon7": "426f6c74"
+    }
+  },
+  "active_native_locale": "rus",
+  "native_binding_pass": {
+    "count": 5,
+    "rows_per_matrix": 153,
+    "slots_per_row": 4,
+    "first_four_equal": true,
+    "accepted_native_custom1_cleared": true,
+    "complete_snapshot_values": 612,
+    "first_four_cfg_bytes_equal": true,
+    "snapshots_sha256": {
+      "before": "761567e521d73a97f990005600ca26564c25fa4c3f48a48b9bd9824bd9df748b",
+      "preview": "761567e521d73a97f990005600ca26564c25fa4c3f48a48b9bd9824bd9df748b",
+      "after_cancel": "761567e521d73a97f990005600ca26564c25fa4c3f48a48b9bd9824bd9df748b",
+      "preview_again": "761567e521d73a97f990005600ca26564c25fa4c3f48a48b9bd9824bd9df748b",
+      "after_accept": "39f0a38038d4b142f1b2350e6c8e886e111faf958463ff61eb3f096c55a68e47"
+    },
+    "nonstock_sentinals_preserved_until_apply": {
+      "custom1_keyboard": [
+        "kF11",
+        "kF10"
+      ],
+      "custom1_gamepad": [
+        "cSTART",
+        "cBACK"
+      ],
+      "console": [
+        "rs_fps_limit",
+        "F8"
+      ],
+      "slot_0": "bandage"
+    }
+  },
+  "native_commit_persisted_after_complete_apply": {
+    "exact_stock_bindings": true,
+    "expected_count": 152,
+    "actual_count": 152,
+    "missing": [],
+    "extra": [],
+    "exact_stock_quickslots": true,
+    "actual_quickslots": {
+      "slot_0": "medkit",
+      "slot_1": "bandage",
+      "slot_2": "antirad",
+      "slot_3": "conserva"
+    },
+    "console_binder_after": [],
+    "custom1_after": [],
+    "native_after_accept_and_exit_user_ltx_byte_identical": true,
+    "isolated_user_ltx_sha": "39f0a38038d4b142f1b2350e6c8e886e111faf958463ff61eb3f096c55a68e47"
+  },
+  "native_stock_files": {
+    "default_controls.ltx": "1e52be75252ad8cff94171899bbbaf2977bd7d3f810456e60cb2c5127604d197",
+    "default_controls_soc.ltx": "6083817b6dafefea6b13bd346e925ccab4fc0c81edb286ff5b1d1a8a6d62d7a1"
+  },
+  "actual_full_tree_hashes_unchanged": {
+    "live_scripts": "23c0c073932341d7d84d4e8c2d9dfb74d208996b0f55cea3b704b740591a20ad",
+    "live_configs": "d206a11eff03415580d4dfc2a10ab0d1f24fbd67f9b1ff5bfd4a1ce113766b90",
+    "live_profile": {
+      "user.ltx": "39f0a38038d4b142f1b2350e6c8e886e111faf958463ff61eb3f096c55a68e47",
+      "ixr_options.ixr": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "live_profile_settings": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "isolated_scripts": "5fa644dd64e00ee076416d5e98674a74fa185e24d06410deddcbbf9076630030",
+    "isolated_configs": "8ee00b6462a725c52f8e53762946570a059b74f8f6ecb784f0c6e065ef22208a"
+  },
+  "clone_target_scripts": {
+    "ui/ui_mm_opt_creator.script": "d6ef0a3aa734fec9e49cbed5afece39ff87d8f49bb55a410a87a24744b2457db",
+    "ui/ui_main_menu.script": "2f7895c0a9ecd73bf2e1681ca3d1095642286d1c37375cb9a2c52246b267e3b7",
+    "ui/ui_mm_opt_main.script": "228ab7dc500ccfabb46ebc6c9ba87ff587094c4bf83847d531ffecfbabbbfa22",
+    "op22_visible_options_probe.script": "772917c002e00045072c0e89ba4cba0b6febb662041c94cde94e9f91ba4ab539"
+  },
+  "native_artifacts": {
+    "prepare_manifest_sha": "43af195a61820e2a049c0032c71dab9ed3c86f1788bb8a0f5e94c466b3cd82fc",
+    "run_manifest_sha": "6e0cf47cd23895a57dc75131cc9dde84346e253bc18cffddf38bae43790b61fb",
+    "checker_report_sha": "3f59a7b6b88e3fafa0e555725ac5106a731b9ca2e5516da0997c8542c468957f",
+    "probe_sha": "8743e1dcb147b022e63627dc88bd0532079e0be6e607192a8011c832dfbaea60",
+    "log_file": "_appdata_ixray_options_controls15tx01/logs/ixray-2026.12.23-22.49.38-paleluna.log",
+    "log_sha": "04ed6416e5453a08b1267d3966dc925c0cd37d7fba76b8ff6927d4ac92807e59",
+    "fixture_hashes": {
+      "WAVE15_CONTROLS_PAIRED_DRY_PLAN.json": "aed140252c53e8341c6697053db28964ed08c8fbf372a42b8d500a06205e5f63",
+      "visible_options_installer.py": "638051d58ee7ddcbc2b93d370c230f36ce1eb0a33350081cf5d18470432a0ffc",
+      "run_visible_options.ps1": "7c089cc53e69d697230307335b6b96db315940f333b68ed4b54bd6044814e10a",
+      "op22_visible_options_probe.script": "859d4f852f7915ca82b38e2d4635e3787d12ca0422efdfbfbf9fbaa4882cf4ab"
+    }
+  },
+  "visual_inspection": {
+    "all_7_actual_captures_individually_viewed": true,
+    "scope": "Visible Controls page and actual return to main menu; key list top shown, four weapon labels independently checked via native text lookup (not claimed simultaneously visible in scrollable list).",
+    "captures": [
+      {
+        "phase": "CONTROLS_ORIGINAL",
+        "file": "_appdata_ixray_options_controls15tx01/screenshots/ss_paleluna_12-23-26_22-49-51_(mainmenu)_1.png",
+        "size": 1657936,
+        "sha256": "6b88e254fa7a70ff1472df102629b2507c5baf87245d477cf34db15279e820ad",
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "request_epoch": 1798055391,
+        "frame": 349,
+        "visual_inspection": "Russian original Controls tab; mouse sensitivity/invert, Default, Apply and Cancel visible; native key list visible."
+      },
+      {
+        "phase": "CONTROLS_PREVIEW",
+        "file": "_appdata_ixray_options_controls15tx01/screenshots/ss_paleluna_12-23-26_22-49-54_(mainmenu)_2.png",
+        "size": 1658144,
+        "sha256": "3e21c800de5e296ee47d03ae994b78956e8426e13fbd2afaadb4fac5160da68f",
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "request_epoch": 1798055394,
+        "frame": 704,
+        "visual_inspection": "Same complete Controls tab remains displayed while preview is pending."
+      },
+      {
+        "phase": "MAIN_CANCEL",
+        "file": "_appdata_ixray_options_controls15tx01/screenshots/ss_paleluna_12-23-26_22-49-56_(mainmenu)_3.png",
+        "size": 3105732,
+        "sha256": "7c18d43fe8e8e37dee7d0bf3ab9fa58b13f8f1500b293db7fbb4d2881c2e57fd",
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "request_epoch": 1798055396,
+        "frame": 1059,
+        "visual_inspection": "Original main menu visible after Cancel; no options modal/overlay."
+      },
+      {
+        "phase": "CONTROLS_REOPEN",
+        "file": "_appdata_ixray_options_controls15tx01/screenshots/ss_paleluna_12-23-26_22-49-59_(mainmenu)_4.png",
+        "size": 1658138,
+        "sha256": "0fc4e415ea3c61b7975badbfb1fb9d90ec929238ca9de3ddeb680902645ebdb3",
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "request_epoch": 1798055399,
+        "frame": 1417,
+        "visual_inspection": "Original Russian Controls tab and all three controls visible after reopen."
+      },
+      {
+        "phase": "CONTROLS_PREVIEW_AGAIN",
+        "file": "_appdata_ixray_options_controls15tx01/screenshots/ss_paleluna_12-23-26_22-50-01_(mainmenu)_5.png",
+        "size": 1657936,
+        "sha256": "6b88e254fa7a70ff1472df102629b2507c5baf87245d477cf34db15279e820ad",
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "request_epoch": 1798055401,
+        "frame": 1773,
+        "visual_inspection": "Same complete Controls tab remains displayed after second Default callback."
+      },
+      {
+        "phase": "MAIN_ACCEPT",
+        "file": "_appdata_ixray_options_controls15tx01/screenshots/ss_paleluna_12-23-26_22-50-04_(mainmenu)_6.png",
+        "size": 3117116,
+        "sha256": "e99c2fa3fbfba79a351fb408994cb45dab8eadd0cef44499a455d3e46932373f",
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "request_epoch": 1798055404,
+        "frame": 2112,
+        "visual_inspection": "Original main menu visible after Apply; no modal/overlay or error screen."
+      },
+      {
+        "phase": "MAIN_RETURN",
+        "file": "_appdata_ixray_options_controls15tx01/screenshots/ss_paleluna_12-23-26_22-50-05_(mainmenu)_7.png",
+        "size": 3103546,
+        "sha256": "a9d7658f2af84069e85b05a3af4373fada5a7b18d7ca7c3bee0e58344669044c",
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "request_epoch": 1798055405,
+        "frame": 2289,
+        "visual_inspection": "Original main menu remains visible on subsequent captured frame."
+      }
+    ]
+  },
+  "remaining_scope": "Only standalone unloaded level branch tested in engine. Candidate preserves original live-world inventory behavior by explicit conditional and six extracted Lua-model controls; physical mouse clicks, changed in-world difficulty, full English UI drawing, and all unrelated settings require separate verification if claimed."
+}

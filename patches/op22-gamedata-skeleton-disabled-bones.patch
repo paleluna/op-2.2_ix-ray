@@ -1,0 +1,14 @@
+--- a/gamedata/scripts/m_netpk.script
++++ b/gamedata/scripts/m_netpk.script
+@@ -1835,7 +1835,10 @@
+ 		if data.bones then -- write 'bone' ...
+ 			for _,bone in ipairs(data.bones) do
+ 				for _,prop in ipairs(self.st_props_bone) do
+-					this["_w_"..prop.type](pk, bone[prop.name] or prop.default or 0)
++					local value = bone[prop.name]
++					if value == nil then value = prop.default end
++					if value == nil then value = 0 end
++					this["_w_"..prop.type](pk, value)
+ 				end
+ 			end
+ 		end

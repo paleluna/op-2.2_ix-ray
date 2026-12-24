@@ -1,0 +1,227 @@
+{
+  "result": "EXACT_WAVE16_SOURCE_AND_PAIRED_LUA_SEQUENTIAL_REPLAY_ACTUAL_LUA_DLL_44_GATED_MOCKS_200_ORIGINAL_QUEST_EQUIVALENCE_CASES_PASS",
+  "patch_groups": {
+    "legacy-belt-place-change": {
+      "name": "legacy-belt-place-change",
+      "patch_sha256": "6a46a69df879ce73652e9133d4174712f104e6e7b6dfe6e318cc8dc06a9ddfe7",
+      "manifest_sha256": "c636bdcfeec229f086dae134e582f5fab357252959497a51b0207d81faba2b81",
+      "files": [
+        {
+          "file": "src/xrGame/Inventory.cpp",
+          "before_sha256": "bae90ad6486288c8d59b1d73092fae176fae7bb0454aeb69ead77afec4e3b98f",
+          "after_sha256": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958"
+        },
+        {
+          "file": "src/xrGame/InventoryOwner_script.cpp",
+          "before_sha256": "eb23218ef598b06b93bc14215826fb9558ebd853a5381f8069e2b0ace83e62b9",
+          "after_sha256": "46ce9f3bb844854707983a48658e874277681823a430a2058bb0fa53507c9b73"
+        },
+        {
+          "file": "src/xrServerEntities/inventory_space.h",
+          "before_sha256": "d320b35fbd24a55a35e56100a59850510d3afa1ad058d76289f5c21dbfae32b6",
+          "after_sha256": "d515254913ca5a5305b0a04eed98c24b9705035d6349d5b65dd212dc1c43773a"
+        }
+      ]
+    },
+    "legacy-nano-suit-movement": {
+      "name": "legacy-nano-suit-movement",
+      "patch_sha256": "df5e987b7c26425eae9ffd39ce025b269ca72ed09096d67dc06c1d7899f8d832",
+      "manifest_sha256": "312370ccc865cab468802462d4aaf16394d313caa05170de79ef53487214b1e7",
+      "files": [
+        {
+          "file": "src/xrGame/script_game_object.h",
+          "before_sha256": "0f7df13ac9ea84c045ae5b795602b4dfc73f32a6b57e6dad005e577e33d48ba9",
+          "after_sha256": "dd06cc1e1755166025a96f04bacc18dbabf308c3bd9bdcdb1a23c26004ada40b"
+        },
+        {
+          "file": "src/xrGame/script_game_object_inventory_owner.cpp",
+          "before_sha256": "3dc2531f8193348de8e7e704827af4652e16c2a9540aaac885242e83d3734445",
+          "after_sha256": "13bd54c692a8bc1b7ab3a085be9aef97ced27246e61455171ed72f0d3a98f746"
+        },
+        {
+          "file": "src/xrGame/script_game_object_script2.cpp",
+          "before_sha256": "9dfd495b1a38d654cae5221230f879307d5f2b01a2b08bb00f126baea3a1921d",
+          "after_sha256": "11b24e72d1a59cdbc6f6748d6ee3cf674b4cbb2be581b0e5229bdd1ae338d381"
+        }
+      ]
+    },
+    "legacy-belt-place-change-gamedata": {
+      "name": "legacy-belt-place-change",
+      "patch_sha256": "856f7e9d964f6bd40490e14b137f426f629e65ad5e9ed834c85e179a5c6d4ef5",
+      "manifest_sha256": "64668e0f11862fc056de6b4449bde60f9b41fba2348467b027eff53d36a4d7cd",
+      "files": [
+        {
+          "file": "gamedata/scripts/callbacks/callback_ui.script",
+          "before_sha256": "ac8a12e801966b5534a0c60b961410141295b55f6c7823c1a18870f92360aa8c",
+          "after_sha256": "2739bf7cc13d191eb5c84967f4e239ba9c5eac53316e884934c9acdb16552891"
+        }
+      ]
+    },
+    "legacy-local-slot-callback": {
+      "name": "legacy-local-slot-callback",
+      "patch_sha256": "b92705411abda4028838559e2a4abbb022b370064db0e126e1c1eabf4f22f97b",
+      "manifest_sha256": "1e86b7fe94882101ab3bfe59489db55707cb91309487cb47b9573fa029c012fb",
+      "files": [
+        {
+          "file": "src/xrGame/Inventory.cpp",
+          "before_sha256": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958",
+          "after_sha256": "0e01bed0a570f08c9d846a30c89d780d8c3fdce5aada6379c39ee84d438c5acf"
+        },
+        {
+          "file": "src/xrGame/script_game_object_script.cpp",
+          "before_sha256": "d20c9a676c902794ec53ccf63d79d2560b6c9b5492ee824c3e95c364b6476d7f",
+          "after_sha256": "a3fd3146d66da608af706692cb544aebfe9610b447a4c86b7681483f5e4a94db"
+        }
+      ]
+    },
+    "legacy-local-slot-callback-gamedata": {
+      "name": "legacy-local-slot-callback",
+      "patch_sha256": "256f1e235664870735217dd06ebd27425f10ab1b9342f1c5a7e676c9a4ef4c56",
+      "manifest_sha256": "52670e60bbd3bdb78bcde7bb5056c64897fde8b53fb512355ed0ace509638e3f",
+      "files": [
+        {
+          "file": "gamedata/scripts/callbacks/callback_ui.script",
+          "before_sha256": "2739bf7cc13d191eb5c84967f4e239ba9c5eac53316e884934c9acdb16552891",
+          "after_sha256": "792aa45e6663cfcfc67497033fa19571bfa0697a60d0af476d0f15f97837fa49"
+        },
+        {
+          "file": "gamedata/scripts/binders/binder_nano_suit.script",
+          "before_sha256": "5d6e1391576bfbe97f32fd6945b9b7ee9c5615bb25671b9bcda957abdc67cf2a",
+          "after_sha256": "37a3649388592b38d6cc9b7b66bef4dd190000ca5bdbe11cf42954c9c3404c91"
+        },
+        {
+          "file": "gamedata/scripts/arhara_dialog.script",
+          "before_sha256": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe",
+          "after_sha256": "2498fd32272dd927dde853e0943bbb38cf8ff3ce17fed2700d6aa5493fc6f35f"
+        }
+      ]
+    },
+    "legacy-game-item-state-wave16": {
+      "name": "legacy-game-item-state-wave16",
+      "patch_sha256": "2ea9ef9f7f7f01abd86676ac7fd30fc0055a1adebcaf3780d09ad8e22a582fa7",
+      "manifest_sha256": "4ebb7382065aade3adca5bf74a35a3110a2063e00a649967d5df0ee168bf752f",
+      "files": [
+        {
+          "file": "src/xrGame/script_game_object_script.cpp",
+          "before_sha256": "d20c9a676c902794ec53ccf63d79d2560b6c9b5492ee824c3e95c364b6476d7f",
+          "after_sha256": "741a2f9e6ea0a17717261aa53bf0ef49af76dae42b6c087139567b3a1f29869c"
+        }
+      ]
+    }
+  },
+  "native_lua_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "native_luabind_sha256": "efc5d0b36bdd452167c7e6a1aff1729a01ee7e4614c6083091ce0b81c949081f",
+  "configured_callback": {
+    "path": "gamedata/configs/system.ltx",
+    "sha256": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+    "section": "maingame_ui",
+    "key": "on_item_place_change",
+    "value": "callback_ui.on_item_place_change"
+  },
+  "original_info_readers": {
+    "path": "gamedata/scripts/_g.script",
+    "sha256": "82f703aaec32582441c11fa4d034e048ab9a13b6ed2891dd804f04a98777729d",
+    "pure": "has_info -> ai:has_info(0,i), dont_has_info -> ai:dont_has_info(0,i)",
+    "mutation": "give_info -> db.actor:give_info_portion(i)"
+  },
+  "unique_original_declarations": {
+    "function check_weapons_for_zemlyak(": [
+      "gamedata/scripts/callbacks/callback_ui.script"
+    ],
+    "function on_item_place_change(": [
+      "gamedata/scripts/callbacks/callback_ui.script"
+    ],
+    "function is_killer_outfit(": [
+      "gamedata/scripts/arhara_dialog.script"
+    ],
+    "function binder_nano_suit:put_to_slot(": [
+      "gamedata/scripts/binders/binder_nano_suit.script"
+    ],
+    "function binder_nano_suit:remove_from_slot(": [
+      "gamedata/scripts/binders/binder_nano_suit.script"
+    ]
+  },
+  "narrow_native_alternative_after_queue": {
+    "patch_sha256": "9b8cee3abcd5364ed2e6203edad4286c351fa9bcf2f698dd9666d600aa833414",
+    "files": [
+      {
+        "file": "src/xrGame/Inventory.cpp",
+        "before_sha256": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958",
+        "after_sha256": "0e01bed0a570f08c9d846a30c89d780d8c3fdce5aada6379c39ee84d438c5acf"
+      },
+      {
+        "file": "src/xrGame/script_game_object_script.cpp",
+        "before_sha256": "741a2f9e6ea0a17717261aa53bf0ef49af76dae42b6c087139567b3a1f29869c",
+        "after_sha256": "6d0b697b40e916838333ac6499fff1dc239bee43db4fdf70b026cd69bdc9053a"
+      }
+    ],
+    "manifest_sha256": "28fcc6a758aa935d75e90836a5d9ac8a9d65cccfb604804622399fd57c73c8c1",
+    "paired_gamedata_manifest_sha256": "9dc7ca0b0d3f567f11d7404f6b1e8768d3f28e029391e9af7d9d769e9468ef31"
+  },
+  "lua_base_exact": "2739bf7cc13d191eb5c84967f4e239ba9c5eac53316e884934c9acdb16552891",
+  "original_active_callback_exact": true,
+  "lua_files_syntax_compiled": 3,
+  "actual_lua_gated_assertions": 44,
+  "actual_lua_quest_equivalence_cases": 200,
+  "quest_equivalence_order_checked": "Original and refactored public quest check: exact ordered has_info, item_in_slot, section lookups and original give_info outcomes including nil item/slot, all authored sets. No real flag mutation.",
+  "actual_luabind_class_identity": "Executed complete original staged nano Lua class source using actual luabind.dll and Lua DLL with synthetic Lua object_binder base and mocked actor/item/config recipients. Real userdata class/instance method accessors equal captured functions, instance/class replacements rejected; actual engine object_binder lifecycle remains runtime gate.",
+  "lua_assertion_labels": [
+    "ordinary real original put one PNV read",
+    "ordinary original no_pnv flag",
+    "ordinary original remove no mutation",
+    "ordinary no current PNV harmless",
+    "portable original exact PNV put",
+    "portable original disabled by no_pnv",
+    "portable original remove no mutation",
+    "ordinary local path while quest active but no restricted section",
+    "nano actual original +25 percent exact once",
+    "nano actual original remove restores exact defaults",
+    "non-owner rejected",
+    "nil owner/item rejected",
+    "Inventory readiness guard",
+    "actor readiness guard",
+    "nonlocal real type deferred",
+    "unsupported original semantic event is deferred",
+    "authored quest outfit excluded both directions",
+    "pure actual restricted quest effect deferred even type admitted",
+    "nano missing binder fail closed",
+    "nano replaced instance method fail closed",
+    "nano replaced class method fail closed",
+    "replaced original callback rejected",
+    "replaced original checker rejected",
+    "replaced pure outfit predicate rejected",
+    "exported inspector cannot bypass private classifier"
+  ],
+  "native_placement_scope_model_cases": 3072,
+  "scoped_native_event_order_model": {
+    "ruck->slot": [
+      3
+    ],
+    "belt->slot": [
+      2,
+      3
+    ],
+    "slot->belt": [
+      1,
+      4
+    ],
+    "ruck->belt": [
+      4
+    ],
+    "slot->ruck": [
+      1
+    ],
+    "belt->ruck": [
+      2
+    ],
+    "none->slot": [
+      3
+    ],
+    "none->ruck": [],
+    "none->belt": [
+      4
+    ]
+  },
+  "native_source_lifetime_review": "Registry level owner and item pointer/id/spawn checks before and after original dispatcher; real local actor, item, inventory parent; no generic callback. Local exact verified source branches only, same-item reentry guard. Queued destroy mark alone not treated as loss; no arbitrary UI/ownership/level teardown claim. Existing belt and Take/Drop unchanged. No native compile or runtime.",
+  "coverage_limit": "Actual Lua+luabind DLLs execute exact callback, full original nano class and actual killer/equipment predicates in mocked module/recipient environment. Real Lua class userdata method accessor equality proven on actual luabind with synthetic Lua base; engine native object_binder lifecycle not live proven (gate fails closed). Original quest effects separately deferred. No actual slot movement, source/DEV edits, game, build, Git."
+}

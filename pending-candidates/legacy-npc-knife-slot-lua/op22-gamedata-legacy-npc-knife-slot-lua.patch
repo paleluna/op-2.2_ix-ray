@@ -1,0 +1,44 @@
+--- a/gamedata/scripts/ai/rx_knife.script
++++ b/gamedata/scripts/ai/rx_knife.script
+@@ -120,5 +120,5 @@
+ 	end
+ 	local courage = st.eva.courage
+-	local knife_active = npc:active_slot() == 0
++	local knife_active = npc:active_slot() == op22_compat.slots.KNIFE
+ 	if knife_active then
+ 		courage = courage+15
+@@ -166,5 +166,5 @@
+ 		if dist > 4 and ( courage > 70
+ 			or not (be_wpn and isMagazinedWeapon(be_wpn) and npc_wpn
+-			and npc:active_slot() ~= 0 and npc_wpn:get_ammo_in_magazine() ~= 0
++			and npc:active_slot() ~= op22_compat.slots.KNIFE and npc_wpn:get_ammo_in_magazine() ~= 0
+ 			and be_wpn:get_ammo_in_magazine() ~= 0) )
+ 		then
+@@ -200,5 +200,5 @@
+ 	end
+ 	local npc = self.object
+-	if not npc:item_in_slot(0) then
++	if not npc:item_in_slot(op22_compat.slots.KNIFE) then
+ 		remove_target(npc:id(),self.st,spawn_knife(npc) and 3000 or 30000)
+ 		return false
+@@ -288,5 +288,5 @@
+ 	npc:movement_enabled(true)
+ 	targets[self.st.target] = npc:id()
+-	local knife = npc:item_in_slot(0)
++	local knife = npc:item_in_slot(op22_compat.slots.KNIFE)
+ 	npc:set_item(object.aim1,knife)
+ 	self.knp = get_knife_params(knife)
+@@ -352,5 +352,5 @@
+ 		return
+ 	end
+-	local acti = npc:active_item() and npc:active_slot() == 0
++	local acti = npc:active_item() and npc:active_slot() == op22_compat.slots.KNIFE
+ 	if acti and dist < self.attack_dist+(npc:path_completed() and 0.3 or 0) and npc:see(target) then
+ 		self:attack(target)
+@@ -502,5 +502,5 @@
+ 	if knife_sets.spawn_chance > 0 and not rx_ai.get_var(npc,"kn_spawn") then
+ 		rx_ai.save_var(npc,"kn_spawn",true)
+-		local knife = npc:item_in_slot(0)
++		local knife = npc:item_in_slot(op22_compat.slots.KNIFE)
+ 		if (not knife) and math.random() < knife_sets.spawn_chance then
+ 			local money = math.max(0,npc:money()-300)

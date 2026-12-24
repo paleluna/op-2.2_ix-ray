@@ -1,0 +1,11 @@
+--- a/gamedata/scripts/binders/bind_physic_object.script
++++ b/gamedata/scripts/binders/bind_physic_object.script
+@@ -36,7 +36,7 @@
+ 		local old_packet = m_netpk.get(old_obj)
+ 		local old_params = old_packet:get()
+ 		local new_obj = ai:create(obj:section(),old_obj.position,old_obj.m_level_vertex_id,old_obj.m_game_vertex_id)
+-		new_obj:set_direction(old_obj.direction.x,old_obj.direction.y,old_obj.direction.z)
++		new_obj:set_direction(old_obj.angle.x,old_obj.angle.y,old_obj.angle.z)
+ 
+ 		local new_packet=m_netpk.get(new_obj)
+ 		local new_params=new_packet:get()

@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_ORIGINAL_LUA_CALLER_ORDER_STANDALONE_MODEL_PASS",
+  "scope": "Original archive exact source plus actual Lua DLL executed original/candidate conversion and original packet setter control flow; simulated same native field assignment, no runtime, no game item manipulation, no save mutation. Separate codec exact packet offsets already verified.",
+  "patch": "c0638aa24a4a4bc66c3ac42bc8e8829ddae4fa29e9a788fac6ccb05f1aecd0ef",
+  "pre": "1be6f769babde036b2c47133407c3c4404ddd790c9cf79ea8672bcf2d7de40a1",
+  "post": "03209157ef00406c1b1b44123e5c493a120fbc0c9b607f58212be7b5f647eeb8",
+  "requires_codec_post": "870e34947daaf1b3a1b87b29362285c2a11e85405814789a937139192f42959d",
+  "actual_original_archive_members": {
+    "scripts/ai/rx_addons.script": [
+      52024331,
+      "b9cbe8c9",
+      "1be6f769babde036b2c47133407c3c4404ddd790c9cf79ea8672bcf2d7de40a1"
+    ],
+    "scripts/ai/rx_utils.script": [
+      52185509,
+      "fb55d4ae",
+      "90e4acb218fe260177fd49a4e6f40921407259a43e528c4220c2458880368d9c"
+    ],
+    "scripts/m_netpk.script": [
+      56433040,
+      "7ccfaaf1",
+      "a19982ba8ced462f25cafd3767ac91e974af08723555881c4d14b7f21be80ec8"
+    ],
+    "config/misc/rx_addons.ltx": [
+      8915732,
+      "55e38294",
+      "09952e7c9568e7a694c01418691caffaa9aeb979ac908b299b05e5e05fcf5b61"
+    ]
+  },
+  "model_cases": 128,
+  "changed_flag_cases_old_and_new": 112,
+  "equal_noop_cases_old_and_new": 16,
+  "native_state_update_same_field_original_decomp_sha": "5925245a354098fe92a3f2d4ee57c9bfec131a22bf96c402b940a3169f0b39cb",
+  "lua_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "no_game_or_live_or_save_mutation": true
+}

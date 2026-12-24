@@ -1,0 +1,23 @@
+{
+  "before_sha256": "56fb7fea88c131c7515458ca2730659650ba19391adb5b406d44e32385fbeff5",
+  "after_sha256": "a2dbb64d06a46e47716d60eb707e7f11590625af97c66a92fec1166e42179296",
+  "patch_sha256": "8bdcc247a6cbe88294b1a97b83d547f877d341a3de12741d034c8ef8fcddbeb5",
+  "file": "gamedata/scripts/op22_compat.script",
+  "changed_scope": "exact manager block only; all unrelated compatibility code byte-identical",
+  "old_block_sha": "26bae17f4ce7615572dfb0e6bfbef2f5e679d590ced54c04f01dbd044992df05",
+  "new_block_sha": "010864b5661416a42ab74dbcca3924eaaaf83559089d32440b82c52321b3993a",
+  "status": "OFFLINE_NATIVE_LUA_DLL_AND_ACTUAL_MARSHAL_SOURCE_HARNESS_ONLY_RUNTIME_UNTESTED",
+  "actual_wave14_lua_dll_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "actual_marshaled_source_sha": "66f05a5b25a93cb36ab7830b5288476be011d2bf8ecc9aa7ca7ff9d4c56dc7eb",
+  "isolated_marshaler_dll_sha": "b46abb49fc41c0eb78d50416c09e33ca56a513c1fb2ad4db820c1d2127391cca",
+  "actual_healthy_source_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2"
+}
+BASELINE_REPRODUCED shuffled_without_replacement numeric_id no_preview
+MT19937_REFERENCE_AND_SIGNED_LE_PACK_PASS
+FIXED_CIRCULAR_DUPLICATES_PREVIEW_OVERLOADS_PRIVATE_RNG_PASS
+ACTUAL_MARSHAL_BINARY_ROUNDTRIP_AND_REBOUND_WRAPPER_PASS bytes=21249
+LEGACY_PENDING_ORDER_ID_AND_MARSHAL_MIGRATION_PASS
+EXACT_ACTUAL_OLD_IX_882_QUEUE_TABLE_LAZY_ONE_RING_PASS
+MALFORMED_SAVED_QUEUE_WARNING_AND_NO_RESET_PASS rows=8
+ACTUAL_MARSHAL_882_NEW_QUEUE_COMPACT_PASS queue_bytes=3612672 marshal_bytes=3730959 gen_cpu_seconds=0.044
+ALL_NATIVE_LUA_DLL_AND_ACTUAL_MARSHAL_HARNESS_PASS

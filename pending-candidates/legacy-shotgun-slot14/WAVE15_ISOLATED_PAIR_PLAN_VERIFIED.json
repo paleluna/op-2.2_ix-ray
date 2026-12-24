@@ -1,0 +1,111 @@
+{
+  "status": "NATIVE97_ACTUAL_167_EXACT_SOURCE_AND_OLD_LIVE_PAIRED_CLONE_REPLAY_PASS",
+  "paired_context": {
+    "mode": "isolated-old",
+    "native_chain_sha": "0611b6fa4ba9a41207b15ed971877b91a0fc547b359b07bb2a7907b39f639ff7",
+    "native_chain_sources": 167,
+    "verified_lua_deployment_sha": "87f46652195e4f1fa2c5fe90f6f26ca6f6e938339c99f11d5075989ac39285e5",
+    "native_postimages": {
+      "src/xrGame/InventoryWeaponSlotLayout.h": "e581f931b25f07088b1a6998a01ae9f849720875762ad152d41f7b062dd3980c",
+      "src/xrGame/InventoryWeaponSlotLayout.cpp": "070afc920a1aef24b6da7bee66728e0cc7dc5ed305849bb4de7a22bc6df7beb7",
+      "src/xrGame/Inventory.cpp": "bae90ad6486288c8d59b1d73092fae176fae7bb0454aeb69ead77afec4e3b98f",
+      "src/xrGame/HudPdaAnimator.cpp": "56f731e2d087bed4b9a60c38aabb2e6f74e1f0eb8460c901af4bd3b14232e7ac",
+      "src/xrGame/PowerBank.cpp": "98f08d2c72572d7ddb8925cfe50a38d6aef41eab5ffe6ccd6d99c9478f96ca1b",
+      "src/xrGame/IPowerManager.cpp": "46e958e6f4406e64546c11c966182f568b026649bafd8e4c854b1d00b6ef55cc",
+      "src/xrGame/ActorCondition.cpp": "f6e0d55786e11f8c59ae1b99f01130691eca3f3759ef5353481aba10b910ed3b",
+      "src/xrGame/ui/UIActorMenuBase_callbacks.cpp": "15805f9397ffe3137914a1d3ed6a2e64461d7f9c4e845a1b8c166449b9fdcf69"
+    },
+    "verified_live_lua": {
+      "gamedata/scripts/m_netpk.script": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+      "gamedata/scripts/actor_menu.script": "fa0f8dcd95d3dce625ce32e8d8642578bb33b4cd88e2de7c5322d9cdc7c9cdb2",
+      "gamedata/scripts/pda_addons.script": "7d6731d16988e8541c4debbd2721cd50da81647260d926173c97b13ac17a98d1"
+    },
+    "live_data_preimages": {
+      "gamedata/configs/system.ltx": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+      "gamedata/configs/ui/inventory_new_16.xml": "e070d64a2971b88698598b1c5f560d807daa0c30e509d812592d291eb62da402",
+      "gamedata/configs/ui/inventory_new.xml": "01f86ee0861dcac8085f7706ccbd36852b6a51cbec3cf07452b400be14bb6ab2",
+      "gamedata/configs/text/rus/ui_st_keybinding.xml": "0596b3dc7b2397a58409c048cdade7d7cddcafb4234db7575ffa62dcf73c83b3",
+      "gamedata/configs/text/rus/ui_st_ixray.xml": "42b0d8816f89ac9bf6f83a543ec5f4d68be9b67c6882fd61e41e1b0218d4b04f",
+      "gamedata/configs/text/eng/ui_st_keybinding.xml": "6ccb49dcbdce70e05bd9dea7147e3b43aac72f9cb9724cef14c34ab6faeec06b",
+      "gamedata/configs/text/eng/ui_st_ixray.xml": "17738f150e967bb6434bd2c1768f37563242e44a8d993964d223023a263f5cbf",
+      "gamedata/scripts/repair_check.script": "74474937cb88cfdda2231f39a0dd4a0678b7bee6d52c3ab4581c098acc90b866"
+    },
+    "clone_final_data": {
+      "gamedata/configs/system.ltx": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+      "gamedata/configs/ui/inventory_new_16.xml": "d1ebaa9a2dbe9c2b9784cba768f78d1507fce76ba70c0b5c455a4d29aec09250",
+      "gamedata/configs/ui/inventory_new.xml": "e8f61fd7c12f51de088cf14f6f5e58e7f83214e9b24349591fd3013978dc4f4b",
+      "gamedata/configs/text/rus/ui_st_keybinding.xml": "129d780856e0b9ea9c2dd65d24e806c2804a8d0eac4f475336d40cc93afd1958",
+      "gamedata/configs/text/rus/ui_st_ixray.xml": "b452a29c26acb6c893f2d63f1617d91f949ed4faef316a8dcabd1cd7f3a96d46",
+      "gamedata/configs/text/eng/ui_st_keybinding.xml": "e5e9c0aa9a8d8a55031d1ac6c2e1292bb111fb83cbe005968fad8e857f90d732",
+      "gamedata/configs/text/eng/ui_st_ixray.xml": "892571a565bea625f68a1a31d70819eda391dfd174912672688a0a82eca2939d",
+      "gamedata/scripts/repair_check.script": "fa8df49ae001ec2e5893cf7d55ab8360a3d866d772e82566ad8d145c98e80184"
+    },
+    "delta_audit": {
+      "gamedata/configs/system.ltx": [
+        {
+          "patch_sha": "e2fb08a2e4365fa95dcee664ced0c47a43266c210c0ac60edd0d51b42c6de2fe",
+          "before": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+          "after": "11823733c7e9a135c02862794ab154d0cae6b1abc2bbab2e9eac36edaad21f8d"
+        },
+        {
+          "patch_sha": "8f4adecf1b4ba97cdaefbab43e43c23bd2a9b93cd9f94c8757dd31f9c0e72c6a",
+          "before": "11823733c7e9a135c02862794ab154d0cae6b1abc2bbab2e9eac36edaad21f8d",
+          "after": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848"
+        }
+      ],
+      "gamedata/configs/ui/inventory_new_16.xml": [
+        {
+          "patch_sha": "4031034b6c3dfea60e5ecacc5e08ddc9be02ec17c38e012420561ffe1d6ee186",
+          "before": "e070d64a2971b88698598b1c5f560d807daa0c30e509d812592d291eb62da402",
+          "after": "d1ebaa9a2dbe9c2b9784cba768f78d1507fce76ba70c0b5c455a4d29aec09250"
+        }
+      ],
+      "gamedata/configs/ui/inventory_new.xml": [
+        {
+          "patch_sha": "4031034b6c3dfea60e5ecacc5e08ddc9be02ec17c38e012420561ffe1d6ee186",
+          "before": "01f86ee0861dcac8085f7706ccbd36852b6a51cbec3cf07452b400be14bb6ab2",
+          "after": "e8f61fd7c12f51de088cf14f6f5e58e7f83214e9b24349591fd3013978dc4f4b"
+        }
+      ],
+      "gamedata/configs/text/rus/ui_st_keybinding.xml": [
+        {
+          "patch_sha": "f9a6aa5167e455f474d5f25f0004b6745a0f6f3c951f177a017db9a220deff07",
+          "before": "0596b3dc7b2397a58409c048cdade7d7cddcafb4234db7575ffa62dcf73c83b3",
+          "after": "129d780856e0b9ea9c2dd65d24e806c2804a8d0eac4f475336d40cc93afd1958"
+        }
+      ],
+      "gamedata/configs/text/rus/ui_st_ixray.xml": [
+        {
+          "patch_sha": "f9a6aa5167e455f474d5f25f0004b6745a0f6f3c951f177a017db9a220deff07",
+          "before": "42b0d8816f89ac9bf6f83a543ec5f4d68be9b67c6882fd61e41e1b0218d4b04f",
+          "after": "b452a29c26acb6c893f2d63f1617d91f949ed4faef316a8dcabd1cd7f3a96d46"
+        }
+      ],
+      "gamedata/configs/text/eng/ui_st_keybinding.xml": [
+        {
+          "patch_sha": "f9a6aa5167e455f474d5f25f0004b6745a0f6f3c951f177a017db9a220deff07",
+          "before": "6ccb49dcbdce70e05bd9dea7147e3b43aac72f9cb9724cef14c34ab6faeec06b",
+          "after": "e5e9c0aa9a8d8a55031d1ac6c2e1292bb111fb83cbe005968fad8e857f90d732"
+        }
+      ],
+      "gamedata/configs/text/eng/ui_st_ixray.xml": [
+        {
+          "patch_sha": "f9a6aa5167e455f474d5f25f0004b6745a0f6f3c951f177a017db9a220deff07",
+          "before": "17738f150e967bb6434bd2c1768f37563242e44a8d993964d223023a263f5cbf",
+          "after": "892571a565bea625f68a1a31d70819eda391dfd174912672688a0a82eca2939d"
+        }
+      ],
+      "gamedata/scripts/repair_check.script": [
+        {
+          "patch_sha": "6c3b40fc14b073879a55e6cf78e41bd35d1d1832894c8b15b565e5e9e8533f46",
+          "before": "74474937cb88cfdda2231f39a0dd4a0678b7bee6d52c3ab4581c098acc90b866",
+          "after": "fa8df49ae001ec2e5893cf7d55ab8360a3d866d772e82566ad8d145c98e80184"
+        }
+      ]
+    }
+  },
+  "overlay_count": 8,
+  "actual_wave15_repair_lua_syntax_pass": true,
+  "wrong_mode_rejected": true,
+  "no_live_changes": true
+}

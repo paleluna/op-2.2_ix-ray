@@ -1,0 +1,337 @@
+--- a/src/xrGame/ui/UIInventoryWnd.h
++++ b/src/xrGame/ui/UIInventoryWnd.h
+@@ -1,6 +1,8 @@
+ #pragma once
+ 
+ class CInventory;
++class CActor;
++#include <array>
+ 
+ #include "../../xrUI/Widgets/UIDialogWnd.h"
+ #include "../../xrUI/Widgets/UIStatic.h"
+@@ -30,7 +32,10 @@
+ 	typedef CUIActorMenuBase inherited;
+ public:
+ 							CUIInventoryWnd					();
+-	virtual ~CUIInventoryWnd() = default;
++	virtual ~CUIInventoryWnd();
++	// OP legacy quick entries are section references, never physical inventory slots.
++	bool Op22DropIntoQuickSlot(CUICellItem* item, CUIDragDropListEx* source, CUIDragDropListEx* target);
++	void Op22RefreshQuickSlots() { m_op22QuickDirty = true; }
+ 
+ 	virtual void			Init							();
+ 
+@@ -53,6 +58,19 @@
+     bool Op22SelectionSuitabilityActive();
+     void ClearAllSuitables();
+     void SetSuitableBySection(const char* section);
++private:
++	static constexpr int Op22QuickUiCount = 5;
++	std::array<CUIDragDropListEx*, Op22QuickUiCount> m_op22QuickLists{};
++	std::array<shared_str, Op22QuickUiCount> m_op22QuickShownSections{};
++	bool m_op22QuickDirty = true;
++	u32 m_op22QuickLastFrame = 0;
++	CActor* Op22QuickSlotActor();
++	int Op22QuickSlotIndex(const CUIDragDropListEx* list) const;
++	void Op22InitQuickSlots(CUIXml& uiXml);
++	void Op22ClearQuickVisuals();
++	void Op22UpdateQuickVisuals();
++	bool Op22OnQuickSourceDrop(CUICellItem* reference);
++	bool Op22OnQuickSourceDblClick(CUICellItem* reference);
+ protected:
+     std::array<CUIDragDropListEx*, 12> Op22SuitableLists();
+     void InvalidateDerivedCellRefsForList(CUIDragDropListEx* list) override;
+--- a/src/xrGame/ui/UIInventoryWnd.cpp
++++ b/src/xrGame/ui/UIInventoryWnd.cpp
+@@ -30,10 +30,73 @@
+ #include "../game_cl_base.h"
+ #include "../ActorCondition.h"
+ #include "UIDragDropListEx.h"
++#include "UICellItem.h"
++#include "../../xrUI/Widgets/UIItemStateDisplay.h"
++#include "../../xrUI/UICursor.h"
++#include <algorithm>
++#include <cmath>
+ #include "UIOutfitSlot.h"
+ #include "../../xrUI/Widgets/UI3tButton.h"
+ #include "ui_drop_amount.h"
+ #include "../WeaponMagazined.h"
++
++namespace
++{
++// Original FUN_180aaae10/180aaae60 builds a section-only icon. It enlarges
++// 1x1 to the quick grid and otherwise clamps each axis, without taking an item.
++// This native proxy deliberately has no PIItem and does not enter generic
++// inventory selection, editor/debug hover, item use or ownership callbacks.
++class CUIOp22QuickReferenceCell final : public CUICellItem
++{
++public:
++    CUIOp22QuickReferenceCell(const char* section, const Frect& uv, const Ivector2& grid)
++        : CUICellItem(nullptr)
++    {
++        m_grid_size = grid;
++        SetShader(InventoryUtilities::GetEquipmentIconsShader(
++            READ_IF_EXISTS(pSettings, r_string, section, "icons_texture", nullptr)));
++        SetTextureRect(uv);
++        SetStretchTexture(true);
++        TextureOn();
++        SetVisual(nullptr);
++        if (m_pConditionState) m_pConditionState->Show(false);
++    }
++    void Update() override
++    {
++        if (IsOwnerListValid()) CUI3dStatic::Update();
++    }
++    bool OnKeyboardAction(int dik, EUIMessages action) override
++    {
++        return CUI3dStatic::OnKeyboardAction(dik, action);
++    }
++};
++
++CUICellItem* Op22MakeQuickReference(const shared_str& section, const Ivector2& capacity)
++{
++    const char* name = section.c_str();
++    if (!name || !*name || !pSettings || !pSettings->section_exist(name)) return nullptr;
++    for (const char* key : {"inv_grid_x", "inv_grid_y", "inv_grid_width", "inv_grid_height"})
++        if (!pSettings->line_exist(name, key)) return nullptr;
++    const float x = pSettings->r_float(name, "inv_grid_x");
++    const float y = pSettings->r_float(name, "inv_grid_y");
++    const float width = pSettings->r_float(name, "inv_grid_width");
++    const float height = pSettings->r_float(name, "inv_grid_height");
++    const float scale = READ_IF_EXISTS(pSettings, r_float, name, "inv_scale", 1.f);
++    if (!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(width) ||
++        !std::isfinite(height) || !std::isfinite(scale) || x < 0.f || y < 0.f ||
++        width < 1.f || height < 1.f || scale <= 0.f || capacity.x < 1 || capacity.y < 1)
++        return nullptr;
++    Frect uv;
++    uv.lt.set(x * INV_GRID_WIDTH(scale), y * INV_GRID_HEIGHT(scale));
++    uv.rb.set(uv.lt.x + width * INV_GRID_WIDTH(scale), uv.lt.y + height * INV_GRID_HEIGHT(scale));
++    if (!std::isfinite(uv.x1) || !std::isfinite(uv.x2) || !std::isfinite(uv.y1) || !std::isfinite(uv.y2))
++        return nullptr;
++    Ivector2 size;
++    if (width == 1.f && height == 1.f) size = capacity;
++    else size.set(iFloor(std::min(width, float(capacity.x))), iFloor(std::min(height, float(capacity.y))));
++    return new CUIOp22QuickReferenceCell(name, uv, size);
++}
++}
+ 
+ #define				INVENTORY_ITEM_XML		"inventory_item.xml"
+ #define				INVENTORY_XML			"inventory_new.xml"
+@@ -51,6 +114,170 @@
+ 	m_currMenuMode						= mmInventory;
+ }
+ 
++CUIInventoryWnd::~CUIInventoryWnd()
++{
++    Op22ClearQuickVisuals();
++}
++
++CActor* CUIInventoryWnd::Op22QuickSlotActor()
++{
++    CObject* current = Level().CurrentEntity();
++    CActor* actor = current ? current->cast_actor() : nullptr;
++    if (!actor || actor->cast_inventory_owner() != m_pInvOwner || !actor->Local() || !actor->g_Alive() ||
++        !actor->Op22LegacyQuickSlotsEnabled()) return nullptr;
++    return actor;
++}
++
++int CUIInventoryWnd::Op22QuickSlotIndex(const CUIDragDropListEx* list) const
++{
++    if (!list) return -1;
++    for (int i = 0; i < Op22QuickUiCount; ++i)
++        if (m_op22QuickLists[i] == list) return i;
++    return -1;
++}
++
++void CUIInventoryWnd::Op22InitQuickSlots(CUIXml& uiXml)
++{
++    if (!::Op22LegacyQuickSlotsEnabled()) return;
++    // All five actual UI lists (original dragdrop_quick0..4) or none. Unknown
++    // legacy skins are not silently partially wired and never trigger XML fatal.
++    for (int i = 0; i < Op22QuickUiCount; ++i)
++    {
++        string64 path;
++        xr_sprintf(path, "dragdrop_quick%d", i);
++        if (!uiXml.NavigateToNode(path, 0) || uiXml.ReadAttribInt(path, 0, "rows_num", 0) != 2 ||
++            uiXml.ReadAttribInt(path, 0, "cols_num", 0) != 2 ||
++            uiXml.ReadAttribInt(path, 0, "cell_width", 0) <= 0 ||
++            uiXml.ReadAttribInt(path, 0, "cell_height", 0) <= 0)
++        {
++            Msg("! OP22 quick slots: this inventory layout lacks all five valid grids");
++            return;
++        }
++    }
++    for (int i = 0; i < Op22QuickUiCount; ++i)
++    {
++        string64 path;
++        xr_sprintf(path, "dragdrop_quick%d", i);
++        auto* list = new CUIDragDropListEx();
++        m_op22QuickLists[i] = list;
++        AttachChild(list);
++        list->SetAutoDelete(true);
++        CUIXmlInitGame::InitDragDropListEx(uiXml, path, 0, list);
++        list->SetGrouping(false);
++        list->SetAutoGrow(false);
++        list->SetCustomPlacement(false);
++        list->SetConditionProgBarVisibility(false);
++        // Unlike physical bag/slot lists, do NOT BindDragDropListEvents: section
++        // references have no PIItem and never go through normal item operations.
++        list->m_f_item_drop = CUIDragDropListEx::DRAG_CELL_EVENT(this, &CUIInventoryWnd::Op22OnQuickSourceDrop);
++        list->m_f_item_db_click = CUIDragDropListEx::DRAG_CELL_EVENT(this, &CUIInventoryWnd::Op22OnQuickSourceDblClick);
++    }
++}
++
++void CUIInventoryWnd::Op22ClearQuickVisuals()
++{
++    for (int i = 0; i < Op22QuickUiCount; ++i)
++    {
++        if (m_op22QuickLists[i]) m_op22QuickLists[i]->ClearAll(true);
++        m_op22QuickShownSections[i] = shared_str();
++    }
++    m_op22QuickDirty = true;
++}
++
++void CUIInventoryWnd::Op22UpdateQuickVisuals()
++{
++    // Never delete a selected/dragged proxy synchronously from its callback.
++    if (!m_op22QuickLists[0] || CUIDragDropListEx::m_drag_item || !IsShown()) return;
++    if (!m_op22QuickDirty && Device.dwFrame - m_op22QuickLastFrame < 15u) return;
++    CActor* actor = Op22QuickSlotActor();
++    if (!actor) return;
++    m_op22QuickLastFrame = Device.dwFrame;
++    m_op22QuickDirty = false;
++    for (int i = 0; i < Op22QuickUiCount; ++i)
++    {
++        auto* list = m_op22QuickLists[i];
++        const shared_str section = actor->Op22QuickSlotSection(u8(i));
++        if (section != m_op22QuickShownSections[i])
++        {
++            list->ClearAll(true);
++            m_op22QuickShownSections[i] = section;
++            if (section.size())
++            {
++                if (auto* cell = Op22MakeQuickReference(section, list->CellsCapacity()))
++                    list->SetItem(cell, Ivector2().set(0, 0));
++                else
++                    Msg("! OP22 quick slots: missing section icon [%s]", section.c_str());
++            }
++        }
++        if (list->ItemsCount() == 1)
++        {
++            // Persistent section reference remains visible when no actual
++            // eligible owned item exists. Dimmed: stock adapted UI convention.
++            const bool available = actor->Op22QuickSlotItem(u8(i)) != nullptr;
++            list->GetItemIdx(0)->SetTextureColor(color_rgba(255, 255, 255, available ? 255 : 100));
++        }
++    }
++}
++
++bool CUIInventoryWnd::Op22DropIntoQuickSlot(CUICellItem* cell, CUIDragDropListEx* source, CUIDragDropListEx* target)
++{
++    const int index = Op22QuickSlotIndex(target);
++    if (index < 0) return false; // ordinary inventory drop: unchanged original path
++    // Recognized target must consume the drop even if assignment fails. Never
++    // let the generic drag fallback move/remove a real owned inventory widget.
++    CActor* actor = Op22QuickSlotActor();
++    Frect targetRect;
++    target->GetAbsoluteRect(targetRect);
++    if (!actor || !IsShown() || !source || !cell || !cell->IsOwnerListValid() ||
++        cell->OwnerList() != source || !targetRect.in(GetUICursor().GetCursorPosition())) return true;
++    bool physicalSource = source == GetActorList() || source == GetBeltList();
++    for (u8 i = 1; i <= LAST_SLOT; ++i)
++        physicalSource = physicalSource || source == m_pInvList[i];
++    if (!physicalSource || !cell->HasValidInventoryBinding()) return true;
++    PIItem item = static_cast<PIItem>(cell->m_pData);
++    auto& inventory = actor->inventory();
++    // Pointer identity in authoritative native ownership before dereferencing.
++    if (std::find(inventory.m_all.begin(), inventory.m_all.end(), item) == inventory.m_all.end()) return true;
++    auto* object = item->cast_game_object();
++    if (!object || item->m_pInventory != &inventory || object->H_Parent() != actor ||
++        !object->Local() || object->getDestroy() || object->object_removed() || item->is_helper_item()) return true;
++    if (actor->Op22SetQuickSlot(u8(index), object->cNameSect())) Op22RefreshQuickSlots();
++    return true;
++}
++
++bool CUIInventoryWnd::Op22OnQuickSourceDrop(CUICellItem* reference)
++{
++    const int sourceIndex = reference ? Op22QuickSlotIndex(reference->OwnerList()) : -1;
++    CActor* actor = Op22QuickSlotActor();
++    if (!actor || sourceIndex < 0 || !reference->IsOwnerListValid() || !CUIDragDropListEx::m_drag_item ||
++        m_op22QuickLists[sourceIndex]->ItemsCount() != 1 ||
++        m_op22QuickLists[sourceIndex]->GetItemIdx(0) != reference || reference->m_pData) return true;
++    const int targetIndex = Op22QuickSlotIndex(CUIDragDropListEx::m_drag_item->BackList());
++    if (targetIndex >= 0)
++    {
++        Frect targetRect;
++        m_op22QuickLists[targetIndex]->GetAbsoluteRect(targetRect);
++        if (targetRect.in(GetUICursor().GetCursorPosition()))
++            actor->Op22MoveQuickSlot(u8(sourceIndex), u8(targetIndex));
++    }
++    else actor->Op22ClearQuickSlot(u8(sourceIndex)); // original drag outside quick area removes reference only
++    Op22RefreshQuickSlots();
++    return true;
++}
++
++bool CUIInventoryWnd::Op22OnQuickSourceDblClick(CUICellItem* reference)
++{
++    const int index = reference ? Op22QuickSlotIndex(reference->OwnerList()) : -1;
++    CActor* actor = Op22QuickSlotActor();
++    if (actor && index >= 0 && reference->IsOwnerListValid() && !reference->m_pData &&
++        m_op22QuickLists[index]->ItemsCount() == 1 && m_op22QuickLists[index]->GetItemIdx(0) == reference)
++    {
++        actor->Op22ClearQuickSlot(u8(index));
++        Op22RefreshQuickSlots();
++    }
++    return true;
++}
++
+ void CUIInventoryWnd::HideDialog()
+ {
+ 	if (!IsShown())
+@@ -154,6 +381,7 @@
+ 	BindDragDropListEvents				(m_pUIBeltList);
+ 
+ 	inherited::InitSlots				(uiXml);
++	Op22InitQuickSlots(uiXml);
+ 	
+ 	int cols = m_pUIBeltList->CellsCapacity().x;
+ 	int rows = m_pUIBeltList->CellsCapacity().y;
+@@ -241,6 +469,7 @@
+ 	UIStaticTimeString.SetText(*InventoryUtilities::GetGameTimeAsString(InventoryUtilities::etpTimeToMinutes));
+ 
+ 	inherited::Update					();
++	Op22UpdateQuickVisuals();
+ }
+ 
+ void CUIInventoryWnd::Show(bool status) 
+@@ -249,6 +478,7 @@
+ 	if (status)
+ 	{
+ 		InitInventory();
++        Op22RefreshQuickSlots();
+ 
+ 		if (!IsGameTypeSingle())
+ 		{
+@@ -287,6 +517,7 @@
+ 
+ 		SendInfoToActor("ui_inventory_hide");
+ 		ClearAllLists();
++        Op22ClearQuickVisuals();
+ 
+ 		//достать вещь в активный слот
+ 		CObject* current_entity = Level().CurrentEntity();
+--- a/src/xrGame/ui/UIActorMenuBase_callbacks.cpp
++++ b/src/xrGame/ui/UIActorMenuBase_callbacks.cpp
+@@ -28,6 +28,12 @@
+ 	{
+ 		return false;
+ 	}
++
++	// OP quick lists are reference-only. Recognize actual legacy target before
++    // GetListType and generic ownership-moving drop logic. Rejected assignment
++    // still consumes this drag (including disallowed groups/caps).
++    if (auto* legacy = dynamic_cast<CUIInventoryWnd*>(this))
++        if (legacy->Op22DropIntoQuickSlot(itm, old_owner, new_owner)) return true;
+ 
+ 	EDDListType t_new = GetListType(new_owner);
+ 	EDDListType t_old = GetListType(old_owner);

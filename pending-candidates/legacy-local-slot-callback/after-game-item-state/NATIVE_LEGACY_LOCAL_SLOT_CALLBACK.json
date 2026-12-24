@@ -1,0 +1,35 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "9b8cee3abcd5364ed2e6203edad4286c351fa9bcf2f698dd9666d600aa833414",
+  "requires_native_patches": [
+    {
+      "name": "legacy-belt-place-change",
+      "manifest_sha256": "c636bdcfeec229f086dae134e582f5fab357252959497a51b0207d81faba2b81",
+      "patch_sha256": "6a46a69df879ce73652e9133d4174712f104e6e7b6dfe6e318cc8dc06a9ddfe7"
+    },
+    {
+      "name": "legacy-nano-suit-movement",
+      "manifest_sha256": "312370ccc865cab468802462d4aaf16394d313caa05170de79ef53487214b1e7",
+      "patch_sha256": "df5e987b7c26425eae9ffd39ce025b269ca72ed09096d67dc06c1d7899f8d832"
+    },
+    {
+      "name": "legacy-game-item-state-wave16",
+      "manifest_sha256": "4ebb7382065aade3adca5bf74a35a3110a2063e00a649967d5df0ee168bf752f",
+      "patch_sha256": "2ea9ef9f7f7f01abd86676ac7fd30fc0055a1adebcaf3780d09ad8e22a582fa7"
+    }
+  ],
+  "files": [
+    {
+      "file": "src/xrGame/Inventory.cpp",
+      "before_sha256": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958",
+      "after_sha256": "0e01bed0a570f08c9d846a30c89d780d8c3fdce5aada6379c39ee84d438c5acf"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "741a2f9e6ea0a17717261aa53bf0ef49af76dae42b6c087139567b3a1f29869c",
+      "after_sha256": "6d0b697b40e916838333ac6499fff1dc239bee43db4fdf70b026cd69bdc9053a"
+    }
+  ],
+  "scope": "Local slot only original native RTTI is_outfit and exact real actor old slot erase 1 / new slot put 3 for real CCustomOutfit or portable legacy CNVG, current exact configured original callback path and Lua classifier. No generic event0/5, special quest, arbitrary callback or full V2 safety claim. Belt dispatch unchanged. No native build/runtime. Sequential rebase preserves exact prior queue getter/enum and registration; do not apply both alternatives.",
+  "alternative_for_patch_sha256": "b92705411abda4028838559e2a4abbb022b370064db0e126e1c1eabf4f22f97b"
+}

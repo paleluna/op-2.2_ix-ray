@@ -1,0 +1,549 @@
+{
+  "status": "READ_ONLY_FOCUSED_ROUTING_VERIFIED_NO_GRAPH_EDITS",
+  "focused_graph_sha256": "2f834b3e790b5e75796b1fde90dd6a1edbc0f7db21b6f3998416c786920d45e3",
+  "nodes": 7149,
+  "edges": 7494,
+  "main_graph_unchanged": true,
+  "exact_3_direct_edges_to_add": [
+    {
+      "source": "op22patch_wave15_quest_9110c1ddd2731d66a236",
+      "source_label": "sak.add_medkit (callback)",
+      "target": "op22patch_wave15_quest_e0e8eab4f48be1de5901",
+      "target_label": "snotvornoe_tele (item)",
+      "relation": "creates_item",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/scripts/sak.script:831\u2013834",
+      "rationale": "Original literal got(\"snotvornoe_tele\"); native creation verified twice synthetically, not Doctor dialogue/Use.",
+      "evidence": [
+        "live sak.script SHA2ea14a0f4352e61e557ed02c7f02cc7c82528b6831ed492aaca7032bd2561bf8",
+        "docs/RUNTIME_TEST_100_WAVE15_SYNDOC_ORIGINAL_PREREQUISITE_CLOSURE_RELOCATION_PARTIAL.json",
+        "docs/RUNTIME_TEST_103_WAVE15_SYNDOC_P2_ONLY_NATIVE_INVENTORY_SAFETY_PARTIAL.json"
+      ],
+      "already_exists": false
+    },
+    {
+      "source": "op22patch_wave15_quest_1f82ee55d34c42031de2",
+      "source_label": "arhara_dialog.af_part_monolit_spawn (callback)",
+      "target": "op22patch_wave15_quest_882562476c55687bcc99",
+      "target_label": "af_part_monolit (item)",
+      "relation": "creates_item",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/scripts/arhara_dialog.script:272\u2013277",
+      "rationale": "Original literal create(\"af_part_monolit\"); real CSE object and three restrictor side effects verified twice synthetically.",
+      "evidence": [
+        "live arhara_dialog.script SHA0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe",
+        "docs/RUNTIME_TEST_100_WAVE15_SYNDOC_ORIGINAL_PREREQUISITE_CLOSURE_RELOCATION_PARTIAL.json",
+        "docs/RUNTIME_TEST_103_WAVE15_SYNDOC_P2_ONLY_NATIVE_INVENTORY_SAFETY_PARTIAL.json"
+      ],
+      "already_exists": false
+    },
+    {
+      "source": "op22patch_wave15_quest_8c00d4e1be52c482929a",
+      "source_label": "arhara_dialog.arhara_shaxter_done (callback)",
+      "target": "op22patch_wave15_quest_6cb083bf575af0b99aee",
+      "target_label": "shaxter_tele (item)",
+      "relation": "creates_item",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/scripts/arhara_dialog.script:317\u2013319",
+      "rationale": "Original literal got(\"shaxter_tele\"); source only, not real Miner runtime or delivery-vs-strip ordering.",
+      "evidence": [
+        "live arhara_dialog.script SHA0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe",
+        "compatibility-audit/WAVE15_SYNTHETIC_QUEST_PREREQUISITE_GRAPH.json"
+      ],
+      "already_exists": false
+    }
+  ],
+  "existing_8_article_edges_do_not_duplicate": [
+    {
+      "source": "op22patch_wave15_quest_c79c0c49f0812f2baebe",
+      "source_label": "arhara_shaxter_start (info)",
+      "target": "op22patch_wave15_quest_ccafd37ef05f5da17a13",
+      "target_label": "emb1 (article)",
+      "relation": "grant_article",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/configs/gameplay/info_arhara.xml:4458",
+      "rationale": "Already linked source-proven static grant; no duplicate.",
+      "evidence": [
+        "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS.json"
+      ],
+      "already_exists": true
+    },
+    {
+      "source": "op22patch_wave15_quest_a5d37cbdf49f783701d4",
+      "source_label": "kordon_doctor_dialog_start (info)",
+      "target": "op22patch_wave15_quest_1337c0616ec8ef5ab798",
+      "target_label": "zone_anomalies_zhar (article)",
+      "relation": "grant_article",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/configs/gameplay/info_arhara.xml:4353",
+      "rationale": "Already linked source-proven static grant; no duplicate.",
+      "evidence": [
+        "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS.json"
+      ],
+      "already_exists": true
+    },
+    {
+      "source": "op22patch_wave15_quest_a5d37cbdf49f783701d4",
+      "source_label": "kordon_doctor_dialog_start (info)",
+      "target": "op22patch_wave15_quest_6a08ce6551c04ba54abf",
+      "target_label": "zone_anomalies_xvatalka (article)",
+      "relation": "grant_article",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/configs/gameplay/info_arhara.xml:4353",
+      "rationale": "Already linked source-proven static grant; no duplicate.",
+      "evidence": [
+        "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS.json"
+      ],
+      "already_exists": true
+    },
+    {
+      "source": "op22patch_wave15_quest_a5d37cbdf49f783701d4",
+      "source_label": "kordon_doctor_dialog_start (info)",
+      "target": "op22patch_wave15_quest_4d729254b0570e80997e",
+      "target_label": "zone_anomalies_zvezda (article)",
+      "relation": "grant_article",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/configs/gameplay/info_arhara.xml:4353",
+      "rationale": "Already linked source-proven static grant; no duplicate.",
+      "evidence": [
+        "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS.json"
+      ],
+      "already_exists": true
+    },
+    {
+      "source": "op22patch_wave15_quest_a5d37cbdf49f783701d4",
+      "source_label": "kordon_doctor_dialog_start (info)",
+      "target": "op22patch_wave15_quest_94318c8a783a5391066b",
+      "target_label": "zone_anomalies_smoke (article)",
+      "relation": "grant_article",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/configs/gameplay/info_arhara.xml:4353",
+      "rationale": "Already linked source-proven static grant; no duplicate.",
+      "evidence": [
+        "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS.json"
+      ],
+      "already_exists": true
+    },
+    {
+      "source": "op22patch_wave15_quest_a5d37cbdf49f783701d4",
+      "source_label": "kordon_doctor_dialog_start (info)",
+      "target": "op22patch_wave15_quest_944e200ad91b72eeeca7",
+      "target_label": "zone_anomalies_emi (article)",
+      "relation": "grant_article",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/configs/gameplay/info_arhara.xml:4353",
+      "rationale": "Already linked source-proven static grant; no duplicate.",
+      "evidence": [
+        "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS.json"
+      ],
+      "already_exists": true
+    },
+    {
+      "source": "op22patch_wave15_quest_a5d37cbdf49f783701d4",
+      "source_label": "kordon_doctor_dialog_start (info)",
+      "target": "op22patch_wave15_quest_ba2ab77fea76f849fe1d",
+      "target_label": "zone_anomalies_smallrain1 (article)",
+      "relation": "grant_article",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/configs/gameplay/info_arhara.xml:4353",
+      "rationale": "Already linked source-proven static grant; no duplicate.",
+      "evidence": [
+        "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS.json"
+      ],
+      "already_exists": true
+    },
+    {
+      "source": "op22patch_wave15_quest_a5d37cbdf49f783701d4",
+      "source_label": "kordon_doctor_dialog_start (info)",
+      "target": "op22patch_wave15_quest_5ff085278f0ae45e5904",
+      "target_label": "zone_anomalies_pulsar (article)",
+      "relation": "grant_article",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/configs/gameplay/info_arhara.xml:4353",
+      "rationale": "Already linked source-proven static grant; no duplicate.",
+      "evidence": [
+        "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS.json"
+      ],
+      "already_exists": true
+    }
+  ],
+  "main_only_pairs_no_exact_focus_endpoint": [
+    {
+      "from_label": "new_inventory16()",
+      "to_label": "OP-2.2 LTX [m_inventory_box16] (configs/creatures/spawn_sections.ltx)",
+      "from_main_id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_new_inventory16",
+      "to_main_id": "op22cfg_section_bb7006e4bfafb4a5fcfc",
+      "reason": "Exact endpoint(s) not present in focused graph. Main graph only; semantic DAG source anchors available, no duplicate raw nodes."
+    },
+    {
+      "from_label": "OP-2.2 LTX [m_inventory_box16] (configs/creatures/spawn_sections.ltx)",
+      "to_label": "OP-2.2 config: configs/scripts/treasure/m_inventory_box16.ltx",
+      "from_main_id": "op22cfg_section_bb7006e4bfafb4a5fcfc",
+      "to_main_id": "op22cfg_file_28d046cf09c62a12a7b9",
+      "reason": "Exact endpoint(s) not present in focused graph. Main graph only; semantic DAG source anchors available, no duplicate raw nodes."
+    },
+    {
+      "from_label": "callback_use.script",
+      "to_label": "OP-2.2 LTX [snotvornoe_tele] (configs/misc/arhara_items.ltx)",
+      "from_main_id": "graphify_op22_op22_dev_gamedata_scripts_callbacks_callback_use",
+      "to_main_id": "op22cfg_section_6c5dc5320a35ed17c3c4",
+      "reason": "Exact endpoint(s) not present in focused graph. Main graph only; semantic DAG source anchors available, no duplicate raw nodes."
+    },
+    {
+      "from_label": "peshera_start()",
+      "to_label": "OP-2.2 LTX [peshera_blok_tp] (configs/misc/zone_teleport.ltx)",
+      "from_main_id": "graphify_op22_op22_dev_gamedata_scripts_kostya_dialog_peshera_start",
+      "to_main_id": "op22cfg_section_8a93d645d13f171862a3",
+      "reason": "Exact endpoint(s) not present in focused graph. Main graph only; semantic DAG source anchors available, no duplicate raw nodes."
+    },
+    {
+      "from_label": "peshera_start()",
+      "to_label": "OP-2.2 XML info_portion peshera_go (configs/gameplay/info_arhara.xml)",
+      "from_main_id": "graphify_op22_op22_dev_gamedata_scripts_kostya_dialog_peshera_start",
+      "to_main_id": "op22cfg_xml_4d9307c7161c5c58a5c0",
+      "reason": "Exact endpoint(s) not present in focused graph. Main graph only; semantic DAG source anchors available, no duplicate raw nodes."
+    },
+    {
+      "from_label": "peshera_go()",
+      "to_label": "OP-2.2 XML info_portion peshera_go (configs/gameplay/info_arhara.xml)",
+      "from_main_id": "graphify_op22_op22_dev_gamedata_scripts_kostya_dialog_peshera_go",
+      "to_main_id": "op22cfg_xml_4d9307c7161c5c58a5c0",
+      "reason": "Exact endpoint(s) not present in focused graph. Main graph only; semantic DAG source anchors available, no duplicate raw nodes."
+    },
+    {
+      "from_label": "callback_use.script",
+      "to_label": "OP-2.2 LTX [shaxter_tele] (configs/misc/arhara_items.ltx)",
+      "from_main_id": "graphify_op22_op22_dev_gamedata_scripts_callbacks_callback_use",
+      "to_main_id": "op22cfg_section_15472b53a803d64844e5",
+      "reason": "Exact endpoint(s) not present in focused graph. Main graph only; semantic DAG source anchors available, no duplicate raw nodes."
+    },
+    {
+      "from_label": "esc_restrictor_sidor_sms_sr()",
+      "to_label": "sidor_piyn_sms()",
+      "from_main_id": "graphify_op22_op22_dev_gamedata_scripts_restr_spawn_esc_restrictor_sidor_sms_sr",
+      "to_main_id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_sidor_piyn_sms",
+      "reason": "Exact endpoint(s) not present in focused graph. Main graph only; semantic DAG source anchors available, no duplicate raw nodes."
+    },
+    {
+      "from_label": "sidor_piyn_sms()",
+      "to_label": "otkryvaem_door_sidora()",
+      "from_main_id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_sidor_piyn_sms",
+      "to_main_id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_otkryvaem_door_sidora",
+      "reason": "Exact endpoint(s) not present in focused graph. Main graph only; semantic DAG source anchors available, no duplicate raw nodes."
+    },
+    {
+      "from_label": "otkryvaem_door_sidora()",
+      "to_label": "OP-2.2 XML info_portion open_door_sidor (configs/gameplay/info_buusty.xml)",
+      "from_main_id": "graphify_op22_op22_dev_gamedata_scripts_arhara_dialog_otkryvaem_door_sidora",
+      "to_main_id": "op22cfg_xml_0b93ec9913710188f4f9",
+      "reason": "Exact endpoint(s) not present in focused graph. Main graph only; semantic DAG source anchors available, no duplicate raw nodes."
+    }
+  ],
+  "exact_2_new_community_text_nodes": [
+    {
+      "new_node": {
+        "id": "op22patch_wave15_quest_194f91e6c9d3f7768202",
+        "label": "stranger (text)",
+        "kind": "quest_text",
+        "file_type": "document",
+        "source_file": "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS.json",
+        "source_location": "RU: ui_st_op22_root_rus_049_f896fb3eaa06.xml; EN: ui_st_op22_root_eng_048_ad043a63178a.xml",
+        "status": "static_verified_not_played",
+        "status_note": "Exactly one current native RU and EN string; direct independent XML Unicode comparison with original root key PASS; no actual dialogue visual claim.",
+        "community": 21,
+        "community_name": "Doctor / Cave / Miner - real quest dependency anchors (static)"
+      },
+      "profile_edge": {
+        "source": "op22patch_wave15_quest_e4d26fa9b488814b0618",
+        "target": "op22patch_wave15_quest_194f91e6c9d3f7768202",
+        "relation": "community_key",
+        "confidence": "EXTRACTED",
+        "source_file": "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS.json",
+        "source_location": "gamedata/configs/gameplay/characters_storyline.xml:6499",
+        "rationale": "Original profile community string ID; active RU/EN same exact values, not generic translation."
+      },
+      "profile_live": {
+        "file": "gamedata/configs/gameplay/characters_storyline.xml",
+        "line": 6499,
+        "sha256": "1f0b21e34a61d299ec78729f905db8274b9eab818d6d89ccd12a36dc4c297610"
+      },
+      "original_multilingual": {
+        "file": "gamedata/configs/text/sak_strings.xml",
+        "line": 363,
+        "sha256": "d7a7d7f135f20c92df590d35f31f4bfdd087bf95a8bb69652124466fcc965945",
+        "main_graph_existing_node": "op22cfg_xml_266ea7612a0c00a851fe"
+      },
+      "active_native": {
+        "rus": {
+          "file": "gamedata/configs/text/rus/ui_st_op22_root_rus_049_f896fb3eaa06.xml",
+          "line": 30,
+          "sha256": "f896fb3eaa066acc2289e33fb468c1880cdacf6ccf9addbeb9913872e11e31f4"
+        },
+        "eng": {
+          "file": "gamedata/configs/text/eng/ui_st_op22_root_eng_048_ad043a63178a.xml",
+          "line": 190,
+          "sha256": "ad043a63178af62b538ddb8a52b9ab415704ebe3e4a87177738beb741e3dafc1"
+        }
+      },
+      "independent_actual_xml_comparison": "exact both languages, unique key each source and target; no translated values copied"
+    },
+    {
+      "new_node": {
+        "id": "op22patch_wave15_quest_2beb0ad2e944913aa858",
+        "label": "sin (text)",
+        "kind": "quest_text",
+        "file_type": "document",
+        "source_file": "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS.json",
+        "source_location": "RU: ui_st_op22_root_rus_036_ca3734b04a19.xml; EN: ui_st_op22_root_eng_036_91dc060d590c.xml",
+        "status": "static_verified_not_played",
+        "status_note": "Exactly one current native RU and EN string; direct independent XML Unicode comparison with original root key PASS; no actual dialogue visual claim.",
+        "community": 21,
+        "community_name": "Doctor / Cave / Miner - real quest dependency anchors (static)"
+      },
+      "profile_edge": {
+        "source": "op22patch_wave15_quest_260ccd305f373c0098f6",
+        "target": "op22patch_wave15_quest_2beb0ad2e944913aa858",
+        "relation": "community_key",
+        "confidence": "EXTRACTED",
+        "source_file": "compatibility-audit/WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS.json",
+        "source_location": "gamedata/configs/gameplay/characters_arhara.xml:141",
+        "rationale": "Original profile community string ID; active RU/EN same exact values, not generic translation."
+      },
+      "profile_live": {
+        "file": "gamedata/configs/gameplay/characters_arhara.xml",
+        "line": 141,
+        "sha256": "48d71d8d2ed02b8bc5486cb63b540a9ccb5e06493e193c86fe1231ee2561389a"
+      },
+      "original_multilingual": {
+        "file": "gamedata/configs/text/encyclopedia.xml",
+        "line": 2592,
+        "sha256": "0ba3dde862e9b8c19bdd6ab76f6f2df11fe04f40f70d0ee9a2d4203fb4ec5b49",
+        "main_graph_existing_node": "op22cfg_xml_cfa6ddd40e064b66f99d"
+      },
+      "active_native": {
+        "rus": {
+          "file": "gamedata/configs/text/rus/ui_st_op22_root_rus_036_ca3734b04a19.xml",
+          "line": 476,
+          "sha256": "ca3734b04a19f903e76fc667031e7f207b4b26adcf89cc26d32131a98d76d80b"
+        },
+        "eng": {
+          "file": "gamedata/configs/text/eng/ui_st_op22_root_eng_036_91dc060d590c.xml",
+          "line": 141,
+          "sha256": "91dc060d590cf0154fa2e949cc5f19fce870b49edaa752eda71be48ae3730be6"
+        }
+      },
+      "independent_actual_xml_comparison": "exact both languages, unique key each source and target; no translated values copied"
+    }
+  ],
+  "existing_active_ambiguity_already_resolved": [
+    {
+      "node": "op22patch_wave15_quest_5f647c6f4a7a11ba840e",
+      "source_location": "gamedata/configs/gameplay/dialogs.xml:754"
+    },
+    {
+      "node": "op22patch_wave15_quest_7a43f6ad4f5c7858563d",
+      "source_location": "gamedata/configs/gameplay/info_encyclopedia.xml:5"
+    }
+  ],
+  "optional_9_existing_node_bridges": [
+    {
+      "source": "op22patch_wave15_pilot_doctor_reward",
+      "source_label": "doctor_reward [C]",
+      "target": "op22patch_wave15_quest_9110c1ddd2731d66a236",
+      "target_label": "sak.add_medkit (callback)",
+      "relation": "source_anchor",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/scripts/sak.script:831; gamedata/configs/gameplay/dialogs_arhara.xml:1141",
+      "rationale": "Optional cross-link existing semantic DAG step to existing source anchor, no new entity or actual runtime claim.",
+      "evidence": [
+        "compatibility-audit/WAVE15_SYNTHETIC_QUEST_PREREQUISITE_GRAPH.json"
+      ],
+      "already_exists": false
+    },
+    {
+      "source": "op22patch_wave15_pilot_cave_box_spawn",
+      "source_label": "cave_box_spawn [C]",
+      "target": "op22patch_wave15_quest_4d90d287501bdb941256",
+      "target_label": "arhara_dialog.new_inventory16 (callback)",
+      "relation": "source_anchor",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/scripts/arhara_dialog.script:267; gamedata/configs/scripts/treasure/m_inventory_box16.ltx:1",
+      "rationale": "Optional cross-link existing semantic DAG step to existing source anchor, no new entity or actual runtime claim.",
+      "evidence": [
+        "compatibility-audit/WAVE15_SYNTHETIC_QUEST_PREREQUISITE_GRAPH.json"
+      ],
+      "already_exists": false
+    },
+    {
+      "source": "op22patch_wave15_pilot_cave_art_val_restrictors",
+      "source_label": "cave_art_val_restrictors [C]",
+      "target": "op22patch_wave15_quest_1f82ee55d34c42031de2",
+      "target_label": "arhara_dialog.af_part_monolit_spawn (callback)",
+      "relation": "source_anchor",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/scripts/arhara_dialog.script:272; gamedata/scripts/spawn_restrictor.script:1291; gamedata/configs/scripts/val/bandit_krisyk_done_sr.ltx:5",
+      "rationale": "Optional cross-link existing semantic DAG step to existing source anchor, no new entity or actual runtime claim.",
+      "evidence": [
+        "compatibility-audit/WAVE15_SYNTHETIC_QUEST_PREREQUISITE_GRAPH.json"
+      ],
+      "already_exists": false
+    },
+    {
+      "source": "op22patch_wave15_pilot_potion_use",
+      "source_label": "potion_use [C]",
+      "target": "op22patch_wave15_quest_e0e8eab4f48be1de5901",
+      "target_label": "snotvornoe_tele (item)",
+      "relation": "source_anchor",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/scripts/callbacks/callback_use.script:147; gamedata/scripts/spawn_level_changer.script:425",
+      "rationale": "Optional cross-link existing semantic DAG step to existing source anchor, no new entity or actual runtime claim.",
+      "evidence": [
+        "compatibility-audit/WAVE15_SYNTHETIC_QUEST_PREREQUISITE_GRAPH.json"
+      ],
+      "already_exists": false
+    },
+    {
+      "source": "op22patch_wave15_pilot_miner_inventory_gate",
+      "source_label": "miner_inventory_gate [C]",
+      "target": "op22patch_wave15_quest_30e77c5b09942ca0a1c6",
+      "target_label": "arhara_dialog.peshera_veshabar_have (callback)",
+      "relation": "source_anchor",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/scripts/arhara_dialog.script:280; gamedata/scripts/inventory.script:48",
+      "rationale": "Optional cross-link existing semantic DAG step to existing source anchor, no new entity or actual runtime claim.",
+      "evidence": [
+        "compatibility-audit/WAVE15_SYNTHETIC_QUEST_PREREQUISITE_GRAPH.json"
+      ],
+      "already_exists": false
+    },
+    {
+      "source": "op22patch_wave15_pilot_miner_return_reward_strip",
+      "source_label": "miner_return_reward_strip [C]",
+      "target": "op22patch_wave15_quest_8c00d4e1be52c482929a",
+      "target_label": "arhara_dialog.arhara_shaxter_done (callback)",
+      "relation": "source_anchor",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/scripts/arhara_dialog.script:317; gamedata/scripts/arhara_dialog.script:292",
+      "rationale": "Optional cross-link existing semantic DAG step to existing source anchor, no new entity or actual runtime claim.",
+      "evidence": [
+        "compatibility-audit/WAVE15_SYNTHETIC_QUEST_PREREQUISITE_GRAPH.json"
+      ],
+      "already_exists": false
+    },
+    {
+      "source": "op22patch_wave15_pilot_miner_return_reward_strip",
+      "source_label": "miner_return_reward_strip [C]",
+      "target": "op22patch_wave15_quest_b60b5713b42ff6a802df",
+      "target_label": "arhara_dialog.shaxter_izaytie_habara (callback)",
+      "relation": "source_anchor",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/scripts/arhara_dialog.script:317; gamedata/scripts/arhara_dialog.script:292",
+      "rationale": "Optional cross-link existing semantic DAG step to existing source anchor, no new entity or actual runtime claim.",
+      "evidence": [
+        "compatibility-audit/WAVE15_SYNTHETIC_QUEST_PREREQUISITE_GRAPH.json"
+      ],
+      "already_exists": false
+    },
+    {
+      "source": "op22patch_wave15_pilot_return_actual_use",
+      "source_label": "return_actual_use [C]",
+      "target": "op22patch_wave15_quest_6cb083bf575af0b99aee",
+      "target_label": "shaxter_tele (item)",
+      "relation": "source_anchor",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/scripts/callbacks/callback_use.script:152; gamedata/scripts/kostya_dialog.script:129; gamedata/scripts/spawn_level_changer.script:384",
+      "rationale": "Optional cross-link existing semantic DAG step to existing source anchor, no new entity or actual runtime claim.",
+      "evidence": [
+        "compatibility-audit/WAVE15_SYNTHETIC_QUEST_PREREQUISITE_GRAPH.json"
+      ],
+      "already_exists": false
+    },
+    {
+      "source": "op22patch_wave15_pilot_sidor_restrictor",
+      "source_label": "sidor_restrictor [C]",
+      "target": "op22patch_wave15_quest_acda1e6de30097e6dda8",
+      "target_label": "restr_spawn.esc_restrictor_sidor_sms_sr (callback)",
+      "relation": "source_anchor",
+      "confidence": "EXTRACTED",
+      "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+      "source_location": "gamedata/scripts/restr_spawn.script:665; gamedata/scripts/arhara_dialog.script:2471",
+      "rationale": "Optional cross-link existing semantic DAG step to existing source anchor, no new entity or actual runtime claim.",
+      "evidence": [
+        "compatibility-audit/WAVE15_SYNTHETIC_QUEST_PREREQUISITE_GRAPH.json"
+      ],
+      "already_exists": false
+    }
+  ],
+  "existing_document_evidence_do_not_duplicate": {
+    "RUNTIME_TEST_73": "op22patch_runtime_wave11_loc_rt",
+    "WAVE11_NATIVE_LOCALIZATION_DEPLOYED": "op22patch_runtime_wave11_localization",
+    "RUNTIME_TEST_100": "op22patch_runtime_wave15_synDoc100",
+    "RUNTIME_TEST_103": "op22patch_runtime_wave15_synDoc103",
+    "WAVE15_EARLY_ROUTE_DOCTOR_MINER_ANCHORS_AND_LOCALIZATION": "op22patch_wave15_quest_hub",
+    "WAVE15_SYNTHETIC_QUEST_PREREQUISITE_GRAPH": "op22patch_wave15_synthetic_pilot_hub"
+  },
+  "new_2_source_document_links_if_desired": [
+    {
+      "node": {
+        "id": "op22patch_wave15_quest_graph_link_plan",
+        "label": "Wave15 Quest / localization: main graph link plan",
+        "kind": "report",
+        "file_type": "document",
+        "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+        "source_sha256": "f4bd3931ad05ab280dfb456d4c35f0307053dc31403dc8d9f3c242f0c4425861",
+        "status": "read_only_documentation",
+        "community": 21,
+        "community_name": "Doctor / Cave / Miner - real quest dependency anchors (static)"
+      },
+      "edge": {
+        "source": "op22patch_wave15_quest_hub",
+        "target": "op22patch_wave15_quest_graph_link_plan",
+        "relation": "references",
+        "confidence": "EXTRACTED",
+        "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_LINKS.json",
+        "rationale": "Read-only source-backed plan/checklist; not a new game result."
+      }
+    },
+    {
+      "node": {
+        "id": "op22patch_wave15_quest_manual_handoff",
+        "label": "Wave15 Doctor / Cave / Miner: manual handoff",
+        "kind": "report",
+        "file_type": "document",
+        "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_HANDOFF.md",
+        "source_sha256": "944edd33fb68e922acae0fcea2363ca0f0c03b2db2f07f97e3fc16772bb3fef3",
+        "status": "read_only_documentation",
+        "community": 22,
+        "community_name": "Synthetic quest test prerequisites - R retain, S synthetic, C actual target, U unresolved"
+      },
+      "edge": {
+        "source": "op22patch_wave15_synthetic_pilot_hub",
+        "target": "op22patch_wave15_quest_manual_handoff",
+        "relation": "handoff",
+        "confidence": "EXTRACTED",
+        "source_file": "compatibility-audit/GRAPHIFY_WAVE15_QUEST_LOCALIZATION_HANDOFF.md",
+        "rationale": "Read-only source-backed plan/checklist; not a new game result."
+      }
+    }
+  ],
+  "limits": "Do not rerun or expand main graph from this focused table. Existing focused reports100/103 already linked scoped outcomes/not reached; no new runtime claim. Existing focused text count117 (sin/stranger only missing from targeted119); these are unique deterministic quest_node(text,key) IDs."
+}

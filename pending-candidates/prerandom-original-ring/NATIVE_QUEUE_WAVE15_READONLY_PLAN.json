@@ -1,0 +1,213 @@
+{
+  "scope": "isolated_native_queue_mechanics_only_no_story_or_actor_mutation",
+  "tag": "q1501",
+  "token": "f2b89289bef424d7e21c7cec",
+  "input": "op22_prerandom_q1501_seed",
+  "output": "op22_prerandom_q1501_out",
+  "appdata": "_appdata_ixray_prerandom_q1501",
+  "clone_scripts": "_op22_prerandom_scripts_q1501",
+  "clone_config": "_op22_prerandom_configs_q1501",
+  "fsltx": "fsgame_prerandom_q1501.ltx",
+  "fsltx_sha": "ddd09a39f9a2ac668f5d75e8c136f2eb295671ed44b03f3f142093276f04e3d4",
+  "live_compat_sha": "56fb7fea88c131c7515458ca2730659650ba19391adb5b406d44e32385fbeff5",
+  "candidate_compat_sha": "a2dbb64d06a46e47716d60eb707e7f11590625af97c66a92fec1166e42179296",
+  "source_save_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "source_raw_tables": {
+    "save_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+    "marshal_sha": "439235fde147f6a098187cccf992181c5c37db61a176c361572d560ef84a0d2c",
+    "queues_table_sha": "4232973bd713b2f55394c41a1d738d5c76dfa0384586b335e33d6041803e3275",
+    "references_table_sha": "4cdaf1946de74324dc9019557c6d72a8f95616141a41282cfea028f870a3a048",
+    "marshal_bytes": 1094992
+  },
+  "schema_sha": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+  "system_sha": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+  "native_stage": {
+    "bin": "bin_ixray_wave15",
+    "chain_sha": "0611b6fa4ba9a41207b15ed971877b91a0fc547b359b07bb2a7907b39f639ff7",
+    "stage_sha": "21af6860eb7b87c9041e1995c60111a791fcd2990f4d087b39550950a29fa3d4",
+    "verified_sha": "f305f513f404271c59acd33c199089e35ead67320fd778c81a09c35a8897ef52",
+    "build_patch": "wave15-frozen97-native-patch-groups-shotgun-slot14-satiety-outfit-repair",
+    "engine_sha": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "game_sha": "0a86a1a3098abc2bdfb567cb5af35f2e737b9d0d88056d66daf3e204a051eaa2",
+    "lua_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "pdbs": {
+      "xrEngine.pdb": "7416150a2f964b00cad6fe01e11b1c1b3655b86e48676cab41578648c385c762",
+      "xrGame.pdb": "93991f6b0427cd0968c0c56522dba84ca26cfa744d1c7a7bd3eba993892d8f99",
+      "xrScripts.pdb": "96f3e30c05149198edfb2a320afd33828ca36963dd1f108b4cfd70c6580fbc52",
+      "xrCore.pdb": "d0ea3f7ac8496329b7fe051c80cb2c1cf11553b88c4ed32c84eb33a0b95e5651",
+      "xrEngineCore.pdb": "a84c4efa0321b879674b2c0da7f736bda00e640a42c24c00e6bca2dfd83b2885",
+      "xrUI.pdb": "1161a36afac01bd37dc9e8c86892922ab92f0338366c939438de57a5c749015c",
+      "xrRender_R2.pdb": "38fd19b4c400eaf5a69c2406733adea56e73cdd02cd2217d6c7856822717c470"
+    },
+    "codeview": {
+      "xrEngine.exe": {
+        "pdb": "xrEngine.pdb",
+        "guid": "d07a1d8f-36b5-43ec-8f68-bb97daa96ec3",
+        "age": 3
+      },
+      "xrGame.dll": {
+        "pdb": "xrGame.pdb",
+        "guid": "d7bd2b4f-eac7-4d58-99ce-f7a46757d103",
+        "age": 1
+      },
+      "xrScripts.dll": {
+        "pdb": "xrScripts.pdb",
+        "guid": "9ee5c1be-cccc-4cd8-9d79-f9229d2d95cf",
+        "age": 8
+      },
+      "xrCore.dll": {
+        "pdb": "xrCore.pdb",
+        "guid": "b3cbb119-5d07-4921-8a53-69a02aab8d55",
+        "age": 2
+      },
+      "xrEngineCore.dll": {
+        "pdb": "xrEngineCore.pdb",
+        "guid": "22015da6-c523-4758-b8bc-b6a1093be760",
+        "age": 5
+      },
+      "xrUI.dll": {
+        "pdb": "xrUI.pdb",
+        "guid": "443aefdd-2377-4bfd-84b6-ac75e51eb019",
+        "age": 1
+      },
+      "xrRender_R2.dll": {
+        "pdb": "xrRender_R2.pdb",
+        "guid": "e75c411b-34fe-4086-b51e-6b2382aef11d",
+        "age": 6
+      }
+    },
+    "checked_files": {
+      "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+      "xrGame.dll": "0a86a1a3098abc2bdfb567cb5af35f2e737b9d0d88056d66daf3e204a051eaa2",
+      "xrScripts.dll": "bdc53bbc540193e2e38402375f5b69e77b978088baf129879c5416ea03148a59",
+      "xrCore.dll": "14a6136b8af4b2f9394af51ab8a9a37aaa7ff85b796f0646b05a647cf9a15e1b",
+      "xrEngineCore.dll": "d127428f40b59d15c84f75d34bd65c0a97a8222c9ef7104fec05ffbfa6c9898d",
+      "xrUI.dll": "9799b70e8b26ccabe9c974013577b373f840ff6cecd79ba7b453fc52ccdb86c7",
+      "xrRender_R2.dll": "ea546841cd73341fc72a3fdef5bfa769d09100089343724d36bd5aaa25e0e520",
+      "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+      "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+      "xrEngine.pdb": "7416150a2f964b00cad6fe01e11b1c1b3655b86e48676cab41578648c385c762",
+      "xrGame.pdb": "93991f6b0427cd0968c0c56522dba84ca26cfa744d1c7a7bd3eba993892d8f99",
+      "xrScripts.pdb": "96f3e30c05149198edfb2a320afd33828ca36963dd1f108b4cfd70c6580fbc52",
+      "xrCore.pdb": "d0ea3f7ac8496329b7fe051c80cb2c1cf11553b88c4ed32c84eb33a0b95e5651",
+      "xrEngineCore.pdb": "a84c4efa0321b879674b2c0da7f736bda00e640a42c24c00e6bca2dfd83b2885",
+      "xrUI.pdb": "1161a36afac01bd37dc9e8c86892922ab92f0338366c939438de57a5c749015c",
+      "xrRender_R2.pdb": "38fd19b4c400eaf5a69c2406733adea56e73cdd02cd2217d6c7856822717c470"
+    }
+  },
+  "payload_hashes": {
+    "binders/bind_actor.script": "d2f8a57feaa6fae2781c657e531b107e10425de4d462a6354af3f174f9d6ff76",
+    "op22_prerandom_runtime_probe.script": "1855f6cc59f5df6e9f4d2bcf80054b0cd45d98b9bce8c4e506109f064337983e",
+    "op22_compat.script": "a2dbb64d06a46e47716d60eb707e7f11590625af97c66a92fec1166e42179296",
+    "repair_check.script": "fa8df49ae001ec2e5893cf7d55ab8360a3d866d772e82566ad8d145c98e80184"
+  },
+  "pause_before_sha": "5eb4276bab0d05bd508cb7851f6cb917e66a0b0a260e1993e8afb730774dc7fe",
+  "pause_after_sha": "7d11e48b3538696582ebf122a0d332b726818849d30da803fc36aafc5755b12e",
+  "probe_expected_refs": 882,
+  "no_game_launch": true,
+  "wave15_exact_variant": true,
+  "paired_data_context": {
+    "mode": "clone-old-all",
+    "native_chain_sha": "0611b6fa4ba9a41207b15ed971877b91a0fc547b359b07bb2a7907b39f639ff7",
+    "verified_live_lua": {
+      "gamedata/scripts/m_netpk.script": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+      "gamedata/scripts/actor_menu.script": "fa0f8dcd95d3dce625ce32e8d8642578bb33b4cd88e2de7c5322d9cdc7c9cdb2",
+      "gamedata/scripts/pda_addons.script": "7d6731d16988e8541c4debbd2721cd50da81647260d926173c97b13ac17a98d1"
+    },
+    "verified_lua_deployment_sha": "87f46652195e4f1fa2c5fe90f6f26ca6f6e938339c99f11d5075989ac39285e5",
+    "live_data_preimages": {
+      "gamedata/configs/system.ltx": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+      "gamedata/configs/ui/inventory_new_16.xml": "e070d64a2971b88698598b1c5f560d807daa0c30e509d812592d291eb62da402",
+      "gamedata/configs/ui/inventory_new.xml": "01f86ee0861dcac8085f7706ccbd36852b6a51cbec3cf07452b400be14bb6ab2",
+      "gamedata/configs/text/rus/ui_st_keybinding.xml": "0596b3dc7b2397a58409c048cdade7d7cddcafb4234db7575ffa62dcf73c83b3",
+      "gamedata/configs/text/rus/ui_st_ixray.xml": "42b0d8816f89ac9bf6f83a543ec5f4d68be9b67c6882fd61e41e1b0218d4b04f",
+      "gamedata/configs/text/eng/ui_st_keybinding.xml": "6ccb49dcbdce70e05bd9dea7147e3b43aac72f9cb9724cef14c34ab6faeec06b",
+      "gamedata/configs/text/eng/ui_st_ixray.xml": "17738f150e967bb6434bd2c1768f37563242e44a8d993964d223023a263f5cbf",
+      "gamedata/scripts/repair_check.script": "74474937cb88cfdda2231f39a0dd4a0678b7bee6d52c3ab4581c098acc90b866"
+    },
+    "clone_final_data": {
+      "gamedata/configs/system.ltx": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+      "gamedata/configs/ui/inventory_new_16.xml": "d1ebaa9a2dbe9c2b9784cba768f78d1507fce76ba70c0b5c455a4d29aec09250",
+      "gamedata/configs/ui/inventory_new.xml": "e8f61fd7c12f51de088cf14f6f5e58e7f83214e9b24349591fd3013978dc4f4b",
+      "gamedata/configs/text/rus/ui_st_keybinding.xml": "129d780856e0b9ea9c2dd65d24e806c2804a8d0eac4f475336d40cc93afd1958",
+      "gamedata/configs/text/rus/ui_st_ixray.xml": "b452a29c26acb6c893f2d63f1617d91f949ed4faef316a8dcabd1cd7f3a96d46",
+      "gamedata/configs/text/eng/ui_st_keybinding.xml": "e5e9c0aa9a8d8a55031d1ac6c2e1292bb111fb83cbe005968fad8e857f90d732",
+      "gamedata/configs/text/eng/ui_st_ixray.xml": "892571a565bea625f68a1a31d70819eda391dfd174912672688a0a82eca2939d",
+      "gamedata/scripts/repair_check.script": "fa8df49ae001ec2e5893cf7d55ab8360a3d866d772e82566ad8d145c98e80184"
+    },
+    "delta_audit": {
+      "gamedata/configs/system.ltx": [
+        {
+          "before": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+          "after": "11823733c7e9a135c02862794ab154d0cae6b1abc2bbab2e9eac36edaad21f8d",
+          "patch_sha": "e2fb08a2e4365fa95dcee664ced0c47a43266c210c0ac60edd0d51b42c6de2fe"
+        },
+        {
+          "before": "11823733c7e9a135c02862794ab154d0cae6b1abc2bbab2e9eac36edaad21f8d",
+          "after": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+          "patch_sha": "8f4adecf1b4ba97cdaefbab43e43c23bd2a9b93cd9f94c8757dd31f9c0e72c6a"
+        }
+      ],
+      "gamedata/configs/ui/inventory_new_16.xml": [
+        {
+          "before": "e070d64a2971b88698598b1c5f560d807daa0c30e509d812592d291eb62da402",
+          "after": "d1ebaa9a2dbe9c2b9784cba768f78d1507fce76ba70c0b5c455a4d29aec09250",
+          "patch_sha": "4031034b6c3dfea60e5ecacc5e08ddc9be02ec17c38e012420561ffe1d6ee186"
+        }
+      ],
+      "gamedata/configs/ui/inventory_new.xml": [
+        {
+          "before": "01f86ee0861dcac8085f7706ccbd36852b6a51cbec3cf07452b400be14bb6ab2",
+          "after": "e8f61fd7c12f51de088cf14f6f5e58e7f83214e9b24349591fd3013978dc4f4b",
+          "patch_sha": "4031034b6c3dfea60e5ecacc5e08ddc9be02ec17c38e012420561ffe1d6ee186"
+        }
+      ],
+      "gamedata/configs/text/rus/ui_st_keybinding.xml": [
+        {
+          "before": "0596b3dc7b2397a58409c048cdade7d7cddcafb4234db7575ffa62dcf73c83b3",
+          "after": "129d780856e0b9ea9c2dd65d24e806c2804a8d0eac4f475336d40cc93afd1958",
+          "patch_sha": "f9a6aa5167e455f474d5f25f0004b6745a0f6f3c951f177a017db9a220deff07"
+        }
+      ],
+      "gamedata/configs/text/rus/ui_st_ixray.xml": [
+        {
+          "before": "42b0d8816f89ac9bf6f83a543ec5f4d68be9b67c6882fd61e41e1b0218d4b04f",
+          "after": "b452a29c26acb6c893f2d63f1617d91f949ed4faef316a8dcabd1cd7f3a96d46",
+          "patch_sha": "f9a6aa5167e455f474d5f25f0004b6745a0f6f3c951f177a017db9a220deff07"
+        }
+      ],
+      "gamedata/configs/text/eng/ui_st_keybinding.xml": [
+        {
+          "before": "6ccb49dcbdce70e05bd9dea7147e3b43aac72f9cb9724cef14c34ab6faeec06b",
+          "after": "e5e9c0aa9a8d8a55031d1ac6c2e1292bb111fb83cbe005968fad8e857f90d732",
+          "patch_sha": "f9a6aa5167e455f474d5f25f0004b6745a0f6f3c951f177a017db9a220deff07"
+        }
+      ],
+      "gamedata/configs/text/eng/ui_st_ixray.xml": [
+        {
+          "before": "17738f150e967bb6434bd2c1768f37563242e44a8d993964d223023a263f5cbf",
+          "after": "892571a565bea625f68a1a31d70819eda391dfd174912672688a0a82eca2939d",
+          "patch_sha": "f9a6aa5167e455f474d5f25f0004b6745a0f6f3c951f177a017db9a220deff07"
+        }
+      ],
+      "gamedata/scripts/repair_check.script": [
+        {
+          "before": "74474937cb88cfdda2231f39a0dd4a0678b7bee6d52c3ab4581c098acc90b866",
+          "after": "fa8df49ae001ec2e5893cf7d55ab8360a3d866d772e82566ad8d145c98e80184",
+          "patch_sha": "6c3b40fc14b073879a55e6cf78e41bd35d1d1832894c8b15b565e5e9e8533f46"
+        }
+      ]
+    }
+  },
+  "live_system_sha": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+  "clone_system_sha": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+  "paired_config_payload_hashes": {
+    "system.ltx": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+    "ui/inventory_new_16.xml": "d1ebaa9a2dbe9c2b9784cba768f78d1507fce76ba70c0b5c455a4d29aec09250",
+    "ui/inventory_new.xml": "e8f61fd7c12f51de088cf14f6f5e58e7f83214e9b24349591fd3013978dc4f4b",
+    "text/rus/ui_st_keybinding.xml": "129d780856e0b9ea9c2dd65d24e806c2804a8d0eac4f475336d40cc93afd1958",
+    "text/rus/ui_st_ixray.xml": "b452a29c26acb6c893f2d63f1617d91f949ed4faef316a8dcabd1cd7f3a96d46",
+    "text/eng/ui_st_keybinding.xml": "e5e9c0aa9a8d8a55031d1ac6c2e1292bb111fb83cbe005968fad8e857f90d732",
+    "text/eng/ui_st_ixray.xml": "892571a565bea625f68a1a31d70819eda391dfd174912672688a0a82eca2939d"
+  }
+}

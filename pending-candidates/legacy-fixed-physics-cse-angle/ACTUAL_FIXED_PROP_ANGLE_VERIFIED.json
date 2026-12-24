@@ -1,0 +1,137 @@
+{
+  "seed_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "objects": 32844,
+  "counts": {
+    "physic_object:total": 4894,
+    "physic_object:no_skeleton": 4838,
+    "physic_object:has_fixed_bones": 939,
+    "physic_object:fixed_nonzero_angle": 686,
+    "physic_destroyable_object:total": 3934,
+    "physic_destroyable_object:no_skeleton": 3804,
+    "physic_destroyable_object:has_fixed_bones": 691,
+    "physic_destroyable_object:fixed_nonzero_angle": 480,
+    "physic_object:fixed_mixed_sign_angle": 156,
+    "physic_destroyable_object:fixed_mixed_sign_angle": 137,
+    "physic_object:saved_skeleton_not_audited": 56,
+    "physic_destroyable_object:saved_skeleton_not_audited": 130
+  },
+  "selected_actual_mixed_poses": [
+    {
+      "id": 736,
+      "section": "physic_object",
+      "name": "av_peshera_physic_object_0006",
+      "state_sha": "efa217a561f8e2bf4f1e4c375b518a4dd47888847fbbd7523d8b709ef64b9fda",
+      "angle": [
+        -0.007199990563094616,
+        1.5750000476837158,
+        0.0
+      ],
+      "angle_hex": "e6edebbb9a99c93f00000000",
+      "mass": 10.0,
+      "physic_type": 3,
+      "fixed_bones": "link,korpus",
+      "flags": 0,
+      "native_version": 137
+    },
+    {
+      "id": 3997,
+      "section": "physic_destroyable_object",
+      "name": "wooden_board_01_0000",
+      "state_sha": "cf80d239a866d26eba6f6e2215a5f11e871a012498ddb5b71e613c919a49f5a3",
+      "angle": [
+        0.0,
+        -1.570796012878418,
+        0.027000000700354576
+      ],
+      "angle_hex": "00000000d80fc9bf1b2fdd3c",
+      "mass": 10.0,
+      "physic_type": 3,
+      "fixed_bones": "link",
+      "flags": 0,
+      "native_version": 137
+    },
+    {
+      "id": 4001,
+      "section": "physic_destroyable_object",
+      "name": "wooden_board_02_0001",
+      "state_sha": "cc964bec48f7e132a71346193e39bc1d5a55b372dacdc5fa520c3f474be07cce",
+      "angle": [
+        0.0,
+        1.5707789659500122,
+        -0.0872659981250763
+      ],
+      "angle_hex": "00000000490fc93f84b8b2bd",
+      "mass": 10.0,
+      "physic_type": 3,
+      "fixed_bones": "link",
+      "flags": 0,
+      "native_version": 137
+    },
+    {
+      "id": 4003,
+      "section": "physic_destroyable_object",
+      "name": "wooden_board_03_0001",
+      "state_sha": "b484d79b94d45cae3f4705895526a4b7408218d8618ecbcd944cf11eec7d289d",
+      "angle": [
+        0.0,
+        -1.570796012878418,
+        0.04859999939799309
+      ],
+      "angle_hex": "00000000d80fc9bfcb10473d",
+      "mass": 10.0,
+      "physic_type": 3,
+      "fixed_bones": "link",
+      "flags": 0,
+      "native_version": 137
+    },
+    {
+      "id": 4295,
+      "section": "physic_object",
+      "name": "jup_ventilator_02",
+      "state_sha": "127d9071c948150a01c8b0a02223defb5fc08d135f47e9bdfd6efa6e801ecd02",
+      "angle": [
+        0.0,
+        -1.570796012878418,
+        1.570796012878418
+      ],
+      "angle_hex": "00000000d80fc9bfd80fc93f",
+      "mass": 10.0,
+      "physic_type": 3,
+      "fixed_bones": "link",
+      "flags": 0,
+      "native_version": 137
+    }
+  ],
+  "status": "ACTUAL_FIXED_PROP_RAW_EULER_AND_STANDALONE_LUA_DLL_HELPER_MODEL_PASS",
+  "scope": "Actual report93 canonical v137 raw fixed-prop metadata and exact original/candidate Lua helper with bounded stand-ins using real Lua DLL; no actual native scene alteration, no real clone or save write.",
+  "original_archive": {
+    "archive": "gamedata.dbz_patch",
+    "offset": 46219819,
+    "crc": "40af4bd7",
+    "sha": "6dbda574037351bad6290bae613e865f9dd60c3bb7c5c052a90b0ad8390e7e5e",
+    "helper_sha": "5fd2dfffb35546c5aa272bc31352a0713e005a062832ef551a9b6d5f65293fcb"
+  },
+  "pre": "eebf342a011aed4e334fc039cab95021709e814f7ece78481aa48d69a7ce4c8b",
+  "post": "95ae56b2c0dd0bdb56e2b8f42d86c721338d40a5b1cbc903cb36977248d176a9",
+  "patch": "e024fa0ba428e8ce10e78416ee585bc32b3844ee44bd21917499be1e82c2382a",
+  "lua": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "source_hashes": {
+    "xrServerEntities/xrServer_Objects_script.cpp": "391329a054f0fff082437249c99da614b1df446156e830527769586f565ce916",
+    "xrServerEntities/xrServer_Objects_ALife_script.cpp": "c8722096c4e6a99381c9859c55fe806e26c89cf61dc39709c6d396ada8c86359",
+    "xrServerEntities/xrServer_Object_Base.cpp": "54ea7722de71cada6beabc12b5a3918238e480bf8e1ece7d5a369c2316dca42e",
+    "xrServerEntities/xrServer_Objects_ALife.cpp": "7222e35d4185cccb00a00dc68dcbd31a7a251c5c8c2527ba229bd447d7d93e3e",
+    "xrGame/physics_element_scripted.cpp": "3c501d9375155414d176a9d966597f76ef8fbde63bd09b744be14d76220de1d8",
+    "xrGame/physics_shell_scripted.cpp": "cbb48e8bbca9db89477984000b73ca4cfb2abd2e44bb19544cc4d4e3c777ef7f",
+    "xrGame/script_game_object_script3.cpp": "e06b103bf307a38c7081159cf1a5569366ed4d3432646736dadd3b2818a940ee"
+  },
+  "config_hashes": {
+    "gamedata/configs/misc/items.ltx": "4151dace6568a89e93018e1be7141aa1d2278d67afae72617882829e0f4b32c4",
+    "gamedata/configs/m_netpk.ltx": "f9d34780f23f022e2db937043c363b2b3bde32512e4f38efed9d623ccb14ab01",
+    "gamedata/scripts/cse/se_item.script": "d8dcb8f76c71861aa34f411466dffc60db183205cac730ce46ad0007e4ddfb6d"
+  },
+  "model_cases": 189,
+  "missing_property_repro_cases": 7,
+  "exact_angle_copy_cases": 14,
+  "guarded_noop_cases": 168,
+  "no_game_or_save_or_live_mutation": true
+}

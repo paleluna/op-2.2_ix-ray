@@ -1,0 +1,603 @@
+{
+  "status": "ACTUAL_WAVE15_NATIVE_REFERENCE_RELEASE_SAVE_RELOAD_SCOPED_PASS",
+  "scope": "actual immutable report93 canonical native seed and report116 exact Wave15 legitimate save/reload fixture. Native release 635 removed three matching owner references and target, saved raw unrelated rats retain valid 6090 exact target. On reload native release of 1763/1909 clears seven references in six matched client owners. Zero missing IDs in bounded raw corpus and logs. No new runtime or source/live change. Raw output is pre-reload, no post-reload save/client surviving valid vector readback/offline-online claim.",
+  "reports": {
+    "RUNTIME_TEST_93_WAVE14_LEGACY_HUD_CONDITION_NATIVE_HEAL_QUICKSAVE_PASS.json": "d11421a8386264033838afced507ff8e03570353692e774297460ea96df294df",
+    "RUNTIME_TEST_116_WAVE15_PRERANDOM_RING_NATIVE_SAVE_RELOAD_PASS.json": "f73a93237c1a3bbf13a6bfa225dca97b7054d2ed677663903fb8e04abf627a92"
+  },
+  "schema_sha": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+  "stage_sha": "21af6860eb7b87c9041e1995c60111a791fcd2990f4d087b39550950a29fa3d4",
+  "verified_sha": "f305f513f404271c59acd33c199089e35ead67320fd778c81a09c35a8897ef52",
+  "native_chain_sha": "0611b6fa4ba9a41207b15ed971877b91a0fc547b359b07bb2a7907b39f639ff7",
+  "before": {
+    "save_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+    "objects": 32844,
+    "bounded_creatures": 448,
+    "dynamic_ref_count": 6,
+    "dangle_count": 0,
+    "raw_refs": [
+      {
+        "owner": 38144,
+        "owner_name": "dog_weak38144",
+        "kind": "in",
+        "target": 635,
+        "target_section": "amk_zone_zavesa_average",
+        "target_name": "amk_zone_zavesa_average0635",
+        "target_state_sha": "5cab6af50563106a1d098e2947a879e7e26c18455e01d54d9c9af7aa2ab48c6e"
+      },
+      {
+        "owner": 38145,
+        "owner_name": "dog_weak38145",
+        "kind": "in",
+        "target": 635,
+        "target_section": "amk_zone_zavesa_average",
+        "target_name": "amk_zone_zavesa_average0635",
+        "target_state_sha": "5cab6af50563106a1d098e2947a879e7e26c18455e01d54d9c9af7aa2ab48c6e"
+      },
+      {
+        "owner": 38148,
+        "owner_name": "dog_weak38148",
+        "kind": "in",
+        "target": 635,
+        "target_section": "amk_zone_zavesa_average",
+        "target_name": "amk_zone_zavesa_average0635",
+        "target_state_sha": "5cab6af50563106a1d098e2947a879e7e26c18455e01d54d9c9af7aa2ab48c6e"
+      },
+      {
+        "owner": 38943,
+        "owner_name": "rat_strong38943",
+        "kind": "in",
+        "target": 6090,
+        "target_section": "zone_radioactive_average",
+        "target_name": "esc_zone_radioactive_weak",
+        "target_state_sha": "6de054b1a90f16fddcb9f8779f95dac274749e714a2bf9dc52ebb1812fab7562"
+      },
+      {
+        "owner": 38944,
+        "owner_name": "rat_normal38944",
+        "kind": "in",
+        "target": 6090,
+        "target_section": "zone_radioactive_average",
+        "target_name": "esc_zone_radioactive_weak",
+        "target_state_sha": "6de054b1a90f16fddcb9f8779f95dac274749e714a2bf9dc52ebb1812fab7562"
+      },
+      {
+        "owner": 38945,
+        "owner_name": "rat_weak38945",
+        "kind": "in",
+        "target": 6090,
+        "target_section": "zone_radioactive_average",
+        "target_name": "esc_zone_radioactive_weak",
+        "target_state_sha": "6de054b1a90f16fddcb9f8779f95dac274749e714a2bf9dc52ebb1812fab7562"
+      }
+    ],
+    "selected_owners": {
+      "38144": {
+        "id": 38144,
+        "section": "dog_weak",
+        "name": "dog_weak38144",
+        "health": 1.0,
+        "state_sha": "a9fa054b797dc5c20a0019e668e4e384417aa76fcebd62cecb8f9b0466c3dafc",
+        "out": [],
+        "in": [
+          635
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "38145": {
+        "id": 38145,
+        "section": "dog_weak",
+        "name": "dog_weak38145",
+        "health": 1.0,
+        "state_sha": "cdab9a31e0efedc99ccfab6ac0e7952aec25d0cb8ef205e6fd7a062a5bcd5613",
+        "out": [],
+        "in": [
+          635
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "38148": {
+        "id": 38148,
+        "section": "dog_weak",
+        "name": "dog_weak38148",
+        "health": 1.0,
+        "state_sha": "3dfa4954ae6cd3b05d7acf6743ff095a1d2691ff460af79d9870a0a46aa22846",
+        "out": [],
+        "in": [
+          635
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "38943": {
+        "id": 38943,
+        "section": "rat_strong",
+        "name": "rat_strong38943",
+        "health": 1.0,
+        "state_sha": "2ab86fc98b3bbefaef70db8836f3e7b7d383e54060317413750e3c6189c18804",
+        "out": [],
+        "in": [
+          6090
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "38944": {
+        "id": 38944,
+        "section": "rat_normal",
+        "name": "rat_normal38944",
+        "health": 1.0,
+        "state_sha": "1200a383ce7be796873df20b4a028390985e06d88974211555b80c4ff1df46c0",
+        "out": [],
+        "in": [
+          6090
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "38945": {
+        "id": 38945,
+        "section": "rat_weak",
+        "name": "rat_weak38945",
+        "health": 1.0,
+        "state_sha": "2b40ad94a22541e980794643c55fe3a2d4ef85a3930fc7691cba7c400d96df88",
+        "out": [],
+        "in": [
+          6090
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "6330": {
+        "id": 6330,
+        "section": "dog_weak",
+        "name": "esc_dog_weak_0019",
+        "health": 1.0,
+        "state_sha": "165251bcd62639e3c385fe68588c72618b829a134cb7da96d51af5d48c374205",
+        "out": [],
+        "in": [],
+        "static_out": "",
+        "static_in": ""
+      },
+      "6331": {
+        "id": 6331,
+        "section": "dog_weak",
+        "name": "esc_dog_weak_0020",
+        "health": 1.0,
+        "state_sha": "bcc659fc23fc4145f478cecf7cf39b10b78f95e6e17723ccfde50e9255f469d6",
+        "out": [],
+        "in": [],
+        "static_out": "",
+        "static_in": ""
+      },
+      "6332": {
+        "id": 6332,
+        "section": "dog_weak",
+        "name": "esc_dog_weak_0021",
+        "health": 1.0,
+        "state_sha": "debfa1eb132320587c125c14289386a87915791f93615e92792ff2cce1b5a4ee",
+        "out": [],
+        "in": [],
+        "static_out": "",
+        "static_in": ""
+      },
+      "6336": {
+        "id": 6336,
+        "section": "dog_weak",
+        "name": "esc_dog_weak_0023",
+        "health": 1.0,
+        "state_sha": "2ad005ac763f95f35fa226c898ee6412a44a4bd0fb323969c216e97c29a91a6c",
+        "out": [],
+        "in": [],
+        "static_out": "",
+        "static_in": ""
+      },
+      "6338": {
+        "id": 6338,
+        "section": "dog_weak",
+        "name": "esc_dog_weak_0024",
+        "health": 1.0,
+        "state_sha": "37423ff590a2233948e2e3c232c0ad2baad306352de68f791c45964f6d0f82d2",
+        "out": [],
+        "in": [],
+        "static_out": "",
+        "static_in": ""
+      },
+      "38946": {
+        "id": 38946,
+        "section": "tushkano_normal",
+        "name": "tushkano_normal38946",
+        "health": 1.0,
+        "state_sha": "c853c625897d2d824c8801758ec4212167cf2d8a1024d8a51ecbc51abbb1475d",
+        "out": [],
+        "in": [],
+        "static_out": "",
+        "static_in": ""
+      }
+    },
+    "targets": {
+      "635": {
+        "id": 635,
+        "section": "amk_zone_zavesa_average",
+        "name": "amk_zone_zavesa_average0635",
+        "state_sha": "5cab6af50563106a1d098e2947a879e7e26c18455e01d54d9c9af7aa2ab48c6e"
+      },
+      "6090": {
+        "id": 6090,
+        "section": "zone_radioactive_average",
+        "name": "esc_zone_radioactive_weak",
+        "state_sha": "6de054b1a90f16fddcb9f8779f95dac274749e714a2bf9dc52ebb1812fab7562"
+      },
+      "1763": null,
+      "1909": null
+    },
+    "saved_skeletons": 29,
+    "max_bones": 15,
+    "over64": []
+  },
+  "after": {
+    "save_sha": "513885d7ee0edd8daebfe52eebe46ba96ea25ebe7b8d98359d373c389293849a",
+    "objects": 32843,
+    "bounded_creatures": 448,
+    "dynamic_ref_count": 10,
+    "dangle_count": 0,
+    "raw_refs": [
+      {
+        "owner": 6330,
+        "owner_name": "esc_dog_weak_0019",
+        "kind": "in",
+        "target": 1909,
+        "target_section": "amk_zone_smallrain_strong",
+        "target_name": "amk_zone_smallrain_strong1909",
+        "target_state_sha": "ee0c5f0fe26c1e39077a487b95ffed76890eace3fe5759c05ae42ed717b9785d"
+      },
+      {
+        "owner": 6331,
+        "owner_name": "esc_dog_weak_0020",
+        "kind": "in",
+        "target": 1909,
+        "target_section": "amk_zone_smallrain_strong",
+        "target_name": "amk_zone_smallrain_strong1909",
+        "target_state_sha": "ee0c5f0fe26c1e39077a487b95ffed76890eace3fe5759c05ae42ed717b9785d"
+      },
+      {
+        "owner": 6332,
+        "owner_name": "esc_dog_weak_0021",
+        "kind": "in",
+        "target": 1909,
+        "target_section": "amk_zone_smallrain_strong",
+        "target_name": "amk_zone_smallrain_strong1909",
+        "target_state_sha": "ee0c5f0fe26c1e39077a487b95ffed76890eace3fe5759c05ae42ed717b9785d"
+      },
+      {
+        "owner": 6336,
+        "owner_name": "esc_dog_weak_0023",
+        "kind": "in",
+        "target": 1909,
+        "target_section": "amk_zone_smallrain_strong",
+        "target_name": "amk_zone_smallrain_strong1909",
+        "target_state_sha": "ee0c5f0fe26c1e39077a487b95ffed76890eace3fe5759c05ae42ed717b9785d"
+      },
+      {
+        "owner": 6338,
+        "owner_name": "esc_dog_weak_0024",
+        "kind": "in",
+        "target": 1909,
+        "target_section": "amk_zone_smallrain_strong",
+        "target_name": "amk_zone_smallrain_strong1909",
+        "target_state_sha": "ee0c5f0fe26c1e39077a487b95ffed76890eace3fe5759c05ae42ed717b9785d"
+      },
+      {
+        "owner": 38943,
+        "owner_name": "rat_strong38943",
+        "kind": "in",
+        "target": 6090,
+        "target_section": "zone_radioactive_average",
+        "target_name": "esc_zone_radioactive_weak",
+        "target_state_sha": "6de054b1a90f16fddcb9f8779f95dac274749e714a2bf9dc52ebb1812fab7562"
+      },
+      {
+        "owner": 38944,
+        "owner_name": "rat_normal38944",
+        "kind": "in",
+        "target": 6090,
+        "target_section": "zone_radioactive_average",
+        "target_name": "esc_zone_radioactive_weak",
+        "target_state_sha": "6de054b1a90f16fddcb9f8779f95dac274749e714a2bf9dc52ebb1812fab7562"
+      },
+      {
+        "owner": 38945,
+        "owner_name": "rat_weak38945",
+        "kind": "in",
+        "target": 6090,
+        "target_section": "zone_radioactive_average",
+        "target_name": "esc_zone_radioactive_weak",
+        "target_state_sha": "6de054b1a90f16fddcb9f8779f95dac274749e714a2bf9dc52ebb1812fab7562"
+      },
+      {
+        "owner": 38946,
+        "owner_name": "tushkano_normal38946",
+        "kind": "in",
+        "target": 1909,
+        "target_section": "amk_zone_smallrain_strong",
+        "target_name": "amk_zone_smallrain_strong1909",
+        "target_state_sha": "ee0c5f0fe26c1e39077a487b95ffed76890eace3fe5759c05ae42ed717b9785d"
+      },
+      {
+        "owner": 38946,
+        "owner_name": "tushkano_normal38946",
+        "kind": "in",
+        "target": 1763,
+        "target_section": "amk_zone_zavesa_strong",
+        "target_name": "amk_zone_zavesa_strong1763",
+        "target_state_sha": "b30812d7c30a24ebeb5fcd02657b26f8dbe6fff9f7adb48364474f6159187cdc"
+      }
+    ],
+    "selected_owners": {
+      "38144": {
+        "id": 38144,
+        "section": "dog_weak",
+        "name": "dog_weak38144",
+        "health": 1.0,
+        "state_sha": "73c69a2ff45c8209edd06378c457f27e581f644682f5afd85c1b58d51c110104",
+        "out": [],
+        "in": [],
+        "static_out": "",
+        "static_in": ""
+      },
+      "38145": {
+        "id": 38145,
+        "section": "dog_weak",
+        "name": "dog_weak38145",
+        "health": 1.0,
+        "state_sha": "7b089e0a3429bc3d4ec5380922a49d6b301e411dc55f979fd81aa9ce4b21ffe8",
+        "out": [],
+        "in": [],
+        "static_out": "",
+        "static_in": ""
+      },
+      "38148": {
+        "id": 38148,
+        "section": "dog_weak",
+        "name": "dog_weak38148",
+        "health": 1.0,
+        "state_sha": "4a808292edab83d23c8c5e7a1dc13accaaa57d02a926f273f59133ad44e1a5b6",
+        "out": [],
+        "in": [],
+        "static_out": "",
+        "static_in": ""
+      },
+      "38943": {
+        "id": 38943,
+        "section": "rat_strong",
+        "name": "rat_strong38943",
+        "health": 1.0,
+        "state_sha": "73e24f452606bd581ff4bc28fa53c135433b67f67c7fda656cb6749da7dc2437",
+        "out": [],
+        "in": [
+          6090
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "38944": {
+        "id": 38944,
+        "section": "rat_normal",
+        "name": "rat_normal38944",
+        "health": 1.0,
+        "state_sha": "d19c59ea2db09e9a45edf44469859de541df9e2612e961a8a8dced0adaf33b93",
+        "out": [],
+        "in": [
+          6090
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "38945": {
+        "id": 38945,
+        "section": "rat_weak",
+        "name": "rat_weak38945",
+        "health": 1.0,
+        "state_sha": "12eb9270c8d603e757d2f4303525446b9d530e51700521340f12ff2ea09389ed",
+        "out": [],
+        "in": [
+          6090
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "6330": {
+        "id": 6330,
+        "section": "dog_weak",
+        "name": "esc_dog_weak_0019",
+        "health": 1.0,
+        "state_sha": "21f32779d256b8dcf1c65a33ce871653574e4d939f8f27c1da4432fd50c1675e",
+        "out": [],
+        "in": [
+          1909
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "6331": {
+        "id": 6331,
+        "section": "dog_weak",
+        "name": "esc_dog_weak_0020",
+        "health": 1.0,
+        "state_sha": "0941a403f16711eda22bbb24a281629d3502c9e66707abb0f5071ac5fc91b478",
+        "out": [],
+        "in": [
+          1909
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "6332": {
+        "id": 6332,
+        "section": "dog_weak",
+        "name": "esc_dog_weak_0021",
+        "health": 1.0,
+        "state_sha": "4f2326872950c4fa5334596059911b012119a6c93d326b2c77aea4edbc055c75",
+        "out": [],
+        "in": [
+          1909
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "6336": {
+        "id": 6336,
+        "section": "dog_weak",
+        "name": "esc_dog_weak_0023",
+        "health": 1.0,
+        "state_sha": "0bd212b431b2e68497bcb165334b6842b53b8ca27ae274c5da4141725a55603a",
+        "out": [],
+        "in": [
+          1909
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "6338": {
+        "id": 6338,
+        "section": "dog_weak",
+        "name": "esc_dog_weak_0024",
+        "health": 1.0,
+        "state_sha": "5951df17345c8bbe598c7091163ed72d0f8d9d229883ce9ea19eb01187ece7cc",
+        "out": [],
+        "in": [
+          1909
+        ],
+        "static_out": "",
+        "static_in": ""
+      },
+      "38946": {
+        "id": 38946,
+        "section": "tushkano_normal",
+        "name": "tushkano_normal38946",
+        "health": 1.0,
+        "state_sha": "9e4dffe892a083df39b288324a713efbba1fd9be6fa73e98e30ae60b7bed1c2d",
+        "out": [],
+        "in": [
+          1909,
+          1763
+        ],
+        "static_out": "",
+        "static_in": ""
+      }
+    },
+    "targets": {
+      "635": null,
+      "6090": {
+        "id": 6090,
+        "section": "zone_radioactive_average",
+        "name": "esc_zone_radioactive_weak",
+        "state_sha": "6de054b1a90f16fddcb9f8779f95dac274749e714a2bf9dc52ebb1812fab7562"
+      },
+      "1763": {
+        "id": 1763,
+        "section": "amk_zone_zavesa_strong",
+        "name": "amk_zone_zavesa_strong1763",
+        "state_sha": "b30812d7c30a24ebeb5fcd02657b26f8dbe6fff9f7adb48364474f6159187cdc"
+      },
+      "1909": {
+        "id": 1909,
+        "section": "amk_zone_smallrain_strong",
+        "name": "amk_zone_smallrain_strong1909",
+        "state_sha": "ee0c5f0fe26c1e39077a487b95ffed76890eace3fe5759c05ae42ed717b9785d"
+      }
+    },
+    "saved_skeletons": 29,
+    "max_bones": 15,
+    "over64": []
+  },
+  "native_logs": {
+    "create": {
+      "sha": "18165cf9272edff8315700251b0e87761c8c0f99b35cdba577333204f32d080f",
+      "restriction_markers": [
+        {
+          "line": 570,
+          "text": "~ [OP22 RESTRICTOR] release id=635 name=amk_zone_zavesa_average0635 removed dynamic refs owners=3 out=0 in=3"
+        },
+        {
+          "line": 667,
+          "text": "~ [OP22 RESTRICTOR] creature=38148 name=dog_weak38148 authoritative online dynamic refs replace queued spawn snapshot out=0->0 in=1->0"
+        },
+        {
+          "line": 680,
+          "text": "~ [OP22 RESTRICTOR] creature=38144 name=dog_weak38144 authoritative online dynamic refs replace queued spawn snapshot out=0->0 in=1->0"
+        },
+        {
+          "line": 681,
+          "text": "~ [OP22 RESTRICTOR] creature=38145 name=dog_weak38145 authoritative online dynamic refs replace queued spawn snapshot out=0->0 in=1->0"
+        }
+      ],
+      "native_load_and_save_markers": [
+        {
+          "line": 486,
+          "text": "* Game op22_prerandom_q1501_seed is successfully loaded from file '_appdata_ixray_prerandom_q1501\\savedgames\\op22_prerandom_q1501_seed.scop' (1.683s)"
+        },
+        {
+          "line": 721,
+          "text": "* 32843 objects are successfully saved"
+        }
+      ],
+      "missing_dynamic_id_count": 0,
+      "runner_sha": "b0e9e8fef94a8d0ee18ad178d9b1fa904ad334435d327fd01b4b01648a7be9d5"
+    },
+    "reload": {
+      "sha": "a321cf8677f9fbeb5d7670a2f2cdf241dd30559bae04b23add73360c835e5f4d",
+      "restriction_markers": [
+        {
+          "line": 573,
+          "text": "~ [OP22 RESTRICTOR] release id=1763 name=amk_zone_zavesa_strong1763 removed dynamic refs owners=1 out=0 in=1"
+        },
+        {
+          "line": 574,
+          "text": "~ [OP22 RESTRICTOR] release id=1909 name=amk_zone_smallrain_strong1909 removed dynamic refs owners=6 out=0 in=6"
+        },
+        {
+          "line": 677,
+          "text": "~ [OP22 RESTRICTOR] creature=6332 name=esc_dog_weak_0021 authoritative online dynamic refs replace queued spawn snapshot out=0->0 in=1->0"
+        },
+        {
+          "line": 680,
+          "text": "~ [OP22 RESTRICTOR] creature=6336 name=esc_dog_weak_0023 authoritative online dynamic refs replace queued spawn snapshot out=0->0 in=1->0"
+        },
+        {
+          "line": 683,
+          "text": "~ [OP22 RESTRICTOR] creature=6338 name=esc_dog_weak_0024 authoritative online dynamic refs replace queued spawn snapshot out=0->0 in=1->0"
+        },
+        {
+          "line": 684,
+          "text": "~ [OP22 RESTRICTOR] creature=6330 name=esc_dog_weak_0019 authoritative online dynamic refs replace queued spawn snapshot out=0->0 in=1->0"
+        },
+        {
+          "line": 685,
+          "text": "~ [OP22 RESTRICTOR] creature=6331 name=esc_dog_weak_0020 authoritative online dynamic refs replace queued spawn snapshot out=0->0 in=1->0"
+        },
+        {
+          "line": 687,
+          "text": "~ [OP22 RESTRICTOR] creature=38946 name=tushkano_normal38946 authoritative online dynamic refs replace queued spawn snapshot out=0->0 in=2->0"
+        }
+      ],
+      "native_load_and_save_markers": [
+        {
+          "line": 486,
+          "text": "* Game op22_prerandom_q1501_out is successfully loaded from file '_appdata_ixray_prerandom_q1501\\savedgames\\op22_prerandom_q1501_out.scop' (1.737s)"
+        }
+      ],
+      "missing_dynamic_id_count": 0,
+      "runner_sha": "a37e85122dd25faca2824724f042c1e7947f8f68cdb75e1985736e4df5de8984"
+    }
+  },
+  "remaining_gaps": [
+    "actual valid client dynamic restriction readback on same surviving identity across natural offline then online transitions",
+    "actual 65+ bone native specimen not encountered in 29 saved skeletons from either seed",
+    "ordinary signed actor radiation strict safety >=30m still inconclusive after report107, use independent genuinely safe seed",
+    "unobserved native satiety power below cap/starvation/bleeding/harmfalse cases from report115"
+  ],
+  "no_game_launch_or_live_mutation": true
+}

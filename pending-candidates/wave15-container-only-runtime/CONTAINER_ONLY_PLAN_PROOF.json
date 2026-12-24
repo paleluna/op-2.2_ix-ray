@@ -1,0 +1,64 @@
+{
+  "result": "READ_ONLY_ACTUAL_NATIVE_LUA_COMPILE_AND_EXACT_FIXTURE_PLAN_PASS",
+  "scope": "No engine launch, no clone aliases, no live edits. Actual native Lua DLL compile only. Future container-only physical runtime needed. Existing original actor hit callback reverse instrumentation exact; original callback retained; all input/health/exposure guards inspected.",
+  "plan": {
+    "tag": "cont01",
+    "game_root": "D:\\2. Games\\2. InstalledGames\\\u041e\u041f-2.2. dev",
+    "bin": "bin_ixray_wave14",
+    "appdata": "_appdata_ixray_grid_cont01",
+    "scripts": "_op22_grid_scripts_cont01",
+    "fsgame": "fsgame_grid_cont01.ltx",
+    "config_sha": "c8162ce0d1738e6c89a8e0238c014dc47f7b5ef2e24b5694674f82ea9f4870cb",
+    "event_header_sha": "9f668bf1fe312ed153c879fa11116de4ef73ac1fc65d28e212686e4a643573c7",
+    "native_event_id": 72,
+    "seed_name": "op22_grid_cont01_seed",
+    "seed_source": "C:\\2. Git\\op-2.2_ix-ray\\.local\\agent-staging\\actor-events\\wave14-heal15\\healthy_firstquest.scop",
+    "seed_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+    "seed_size": 2150016,
+    "seed_proof": {
+      "proof_path": "C:\\2. Git\\op-2.2_ix-ray\\.local\\agent-staging\\actor-events\\wave14-heal15\\checkpoint_proof.json",
+      "proof_sha256": "a8250de2676c42843e0efffcc83f3597b24720cdcf0ee902edbd647c6c7b5f8e",
+      "report93_sha256": "d11421a8386264033838afced507ff8e03570353692e774297460ea96df294df",
+      "raw_actor_health": 0.39644449949264526,
+      "actor_owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "39450": "wpn_pm"
+      },
+      "raw_medkit_id_absent": 39451,
+      "original_source_sha": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0"
+    },
+    "config_clone_alias": "_op22_grid_configs_cont01",
+    "config_param_before_sha": "5eb4276bab0d05bd508cb7851f6cb917e66a0b0a260e1993e8afb730774dc7fe",
+    "config_param_after_sha": "7d11e48b3538696582ebf122a0d332b726818849d30da803fc36aafc5755b12e",
+    "payloads": {
+      "binders/bind_actor.script": {
+        "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+        "after": "221a83fafc35b9c7a9b37ff67adeaa69ffbe37afcfde1843e0d29bae746ba00f"
+      },
+      "ui/container_viewer.script": {
+        "before": "675fd0139ebcd486625a9ddc53a4a3a30207c38fb634002fbcdbd28c6d6f4a18",
+        "after": "251e6313ebca59b3f97a4a7a37b793cb0d3ee261a5f44c68fdf85f34d3f3e232"
+      },
+      "op22_container_only_probe.script": {
+        "before": null,
+        "after": "d74d9558591ef8455cf0e1f9462d34a6667266c57f954d7d31b2b4a5768fa92c"
+      }
+    },
+    "live_atlas_sha": {
+      "ui/textures_descr/op22_charger_atlas.xml": "893b80377c05d2da1edf317d9b5c5316d30f218910bc81f32becaad91158e0e2",
+      "ui/textures_descr/op22_charger_background.xml": "535a3de6ef76aa2bd22bf32a7678a598dcba33eaa886449ab5ee567c04916c11"
+    }
+  },
+  "source_probe_sha256": "5062f43c9eeca9eda5c67be5c24e210be897f2bcb5602c3300372eb513d892f1",
+  "installer_sha256": "8493153d0b1bd9cff6eb35307ac1bd346011fef10bb34b7795bd2b949be3d491",
+  "runner_sha256": "d4453d0db360f55276df82ffd1860d634e5a47d8f3974b6518cf2156613657b4",
+  "native_engine_sha256": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+  "native_game_sha256": "5e774e941ab49687635189aa1c530ee571e90bf5d0e410c70cb8929d03590c25",
+  "native_lua_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "reverse_actor_instrumentation_exact": true,
+  "actual_health_setter_absent": true,
+  "positive_exposure_limit_ms": 6000,
+  "hp_safety_threshold": 0.25,
+  "capture_checker": "Three actual CRC/dimensions; request epoch may equal previous, native frames and screenshot mtimes must strictly increase."
+}

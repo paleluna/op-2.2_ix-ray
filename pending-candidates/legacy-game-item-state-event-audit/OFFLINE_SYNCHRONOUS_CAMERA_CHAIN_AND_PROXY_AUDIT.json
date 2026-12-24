@@ -1,0 +1,102 @@
+{
+  "status": "HOLD_NO_EQUIVALENT_EXISTING_PROXY_STATIC_EVIDENCE_ONLY",
+  "previous_immutable_original_dispatch_evidence_sha256": "a7ce7972ead45c6adbddbdab516c2bbb7c2b88aa12b0dd32aeb4d2039dc21eda",
+  "related_wave19_slot_candidate_patch_sha256": "cd835fc1ad9fdc703132126f5fc5ad26a2be9be530260c0e36dc8b5dd77e6421",
+  "source_sha256": {
+    "src/xrGame/script_game_object_inventory_owner.cpp": "5e64e93d8180d37f840ab85761b114def58c3428986a486d59c14cf850310f30",
+    "src/xrGame/inventory_owner_info.cpp": "e36d2d089409b30eda990b3dd6be804f20319118797d3e37d990a7f2f76ef3d1",
+    "src/xrGame/actor_communication.cpp": "4b0255ed9954cc5de0e43e4fcf38baa7134a1c0328b240fd803f38795cf0c250",
+    "src/xrGame/HudItem.cpp": "6c8886d73a06f34def664eaa374f82ca2be66eca3e63ec11e43b619e42d982bb",
+    "src/xrGame/Weapon.cpp": "77049d3277a7fa3f8ded2c20460b0c5c0d86bd52bc958c30fc20650b1b618c58",
+    "src/xrGame/WeaponMagazined.cpp": "8a336095477ecdffda45597e037a36bb3cb595f732544154bc957ff61adb195c",
+    "src/xrGame/script_game_object_script.cpp": "6d0b697b40e916838333ac6499fff1dc239bee43db4fdf70b026cd69bdc9053a",
+    "src/xrGame/script_binder_object_script.cpp": "1640cad9fd4742fbbf01ea864df6d57a86b2a39989d1d13fa8ae792f738a1619",
+    "src/xrGame/script_binder.cpp": "bbc1dbcfdcebb3ef4d2fb371dc6ef4b5015edcf41333ff436cbc8e93a3399e2d",
+    "src/xrGame/InventoryOwner.cpp": "310beee87c7914b24b3172710a77d19891a55e53c7d92cd5f0b556fceed44dac",
+    "src/xrGame/GameObject.cpp": "a9150386a1bdc51b513831e9c7994606f0bf437e63ee6d30ba93fe50330101a9",
+    "src/xrGame/InfoPortion.h": "2232819c80cfdc55384faee7a4613d0afa97b14ae680d29849160cb27445d015",
+    "src/xrGame/InfoPortion.cpp": "3174ccdd278bc77a63e29893718d55edc2664eb945a8a10a06457905eb56e43f",
+    "src/xrGame/PhraseScript.cpp": "5e566785e1bb138d813af1d6e965698628639a95b4b3a959fac24caaae50bbf4"
+  },
+  "source_context": "Current source after central Wave19 slot candidate applied; this supplement is read-only and does not establish a native build/runtime result.",
+  "authored_sha256": {
+    "gamedata/scripts/_g.script": "82f703aaec32582441c11fa4d034e048ab9a13b6ed2891dd804f04a98777729d",
+    "gamedata/scripts/binders/bind_actor.script": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "gamedata/scripts/binders/bind_fot.script": "bd3051624cd504445b2dbe75aacf53a1b0338438849ae91a398ea9fa6bcf01f5",
+    "gamedata/scripts/binders/binder_detonator.script": "dbc62f5f80844ef679f6e82365408a656783ac9e5b2e1483fe562e7e1daf255f",
+    "gamedata/scripts/callbacks/callback_info.script": "a135a958b00ba68acd3c473a39ac256977b8eee5cd38b2fdc7eb91128b9391e4",
+    "gamedata/configs/gameplay/info_volazar.xml": "909ad812e8ee02b7b0a99322db9d1a15b5c13ab074c942a0a48b12a15f1c0645",
+    "gamedata/scripts/nano_suit_moduls.script": "9794ef3a7bd05b42e70d720acd04ee010bb8436e3a9f98f71c48d62615917d0c"
+  },
+  "synchronous_camera_chain": [
+    {
+      "anchor": "binders/bind_fot.script:415-434, 513-524",
+      "detail": "Legacy mapped Fire invokes make_foto only if query_result.state. make_foto calls give_info(info). Showing/Hidden clear HUD text."
+    },
+    {
+      "anchor": "_g.script:222-224",
+      "detail": "give_info(i) calls db.actor:give_info_portion(i) directly."
+    },
+    {
+      "anchor": "script_game_object_script3.cpp:402; script_game_object_inventory_owner.cpp:63-72",
+      "detail": "Lua give_info_portion bound to CScriptGameObject::GiveInfoPortion; native calls CInventoryOwner::TransferInfo(info,true)."
+    },
+    {
+      "anchor": "inventory_owner_info.cpp:144-171, 63-104; InfoPortion.h:65; PhraseScript.cpp:129-141",
+      "detail": "TransferInfo sends regular event but also synchronously OnReceiveInfo. OnReceiveInfo writes known info, loads authored CInfoPortion and runs RunScriptActions; CDialogScriptHelper invokes each Lua functor directly and transfers further info; DisableInfos recursively TransferInfo(false)."
+    },
+    {
+      "anchor": "binders/bind_fot.script:37; configs/gameplay/info_volazar.xml:159-161; nano_suit_moduls.script:734-736",
+      "detail": "Actual authored camera info value foto_strelok_done has XML action nano_suit_moduls.vol_sms. It calls vt message routine. This demonstrates real synchronous action, but not a proven destruction of camera itself."
+    },
+    {
+      "anchor": "actor_communication.cpp:219-242, 246-255",
+      "detail": "CActor::OnReceiveInfo synchronously calls eInventoryInfo after base receive; disabling also invokes eInfoPortionDisable for known info."
+    },
+    {
+      "anchor": "binders/bind_actor.script:33, 646-667; callbacks/callback_info.script:149-169",
+      "detail": "Actor binds inventory_info callback; info_callback calls callback_info info-specific table then broad level_tasks.proceed, achievements, Cycle_Task notify and process_info_portion. Exact info enable/disable dispatch invokes matching authored Lua callback directly."
+    }
+  ],
+  "original_requirement": "Original verified FUN_180907390 -> FUN_180671890 -> FUN_180907d20: synchronous item binder on_state_change before native state setter, after derived adjustment. Repeated deliveries not proved deduplicable. A deferred proxy after final native state would change semantics.",
+  "current_proxies": [
+    {
+      "name": "native GE_WPN_STATE_CHANGE",
+      "anchors": "HudItem.cpp:236-253, 258-366; Weapon.cpp:4493-4559; WeaponMagazined.cpp:1105-1145",
+      "reason": "Packet handler directly invokes virtual OnStateSwitch; common setter and derived effects, no Lua binder/event completion at current transition. Non-event reapplication exists Level_input.cpp:537 and ai/stalker/ai_stalker_debug.cpp:139."
+    },
+    {
+      "name": "object_binder.update",
+      "anchors": "script_binder_object_script.cpp:23-36, script_binder.cpp:154-168",
+      "reason": "Scheduled update callback, no state-event argument. Query polling would miss multiple/brief/repeated transitions and observes assigned state, not synchronous pre-set callback."
+    },
+    {
+      "name": "callback.hud_animation_end",
+      "anchors": "script_game_object_script.cpp:386; HudItem.cpp:377-400; WeaponAutomaticShotgun.cpp:80; WeaponShotgun.cpp:85",
+      "reason": "Actor animation-end callback includes prior animation state; native callback itself precedes possible SwitchState(eIdle). Not guaranteed for every state entry, different timing, no pre-state setter parity or safe completion guarantee."
+    },
+    {
+      "name": "callback.weapon_fired",
+      "anchors": "script_game_object_script.cpp:401; WeaponMagazined.cpp:1885-1902",
+      "reason": "Parent event after individual fictional item use effects, args owner/item and count/type, not every native item-state event. Does not provide Showing/Hidden/Idle state transitions; no raw legacy state argument."
+    },
+    {
+      "name": "callback.weapon_jammed, weapon_zoom_in/out, weapon_magazine_empty, weapon_no_ammo",
+      "anchors": "script_game_object_script.cpp:394,402-405; WeaponMagazined.cpp:645-658,710,762,857,3591,3624; Weapon.cpp:3608,5157",
+      "reason": "Individual native condition/interaction events, not general exact state pre-set or end-of-transition."
+    },
+    {
+      "name": "callback.item_to_belt, item_to_slot, item_to_ruck",
+      "anchors": "script_game_object_script.cpp:408-410; InventoryOwner.cpp:604,616,630",
+      "reason": "Inventory placement, not current HUD item-state lifecycle."
+    },
+    {
+      "name": "binder virtual exports",
+      "anchors": "script_binder_object_script.cpp:19-38; script_binder.cpp:123-151",
+      "reason": "Object binder exports lifecycle/update/save/load/net_Relcase, no state-change dispatch. Owned binder pointer deleted by net_Destroy, clear. Existing current Lua callback surface lacks equivalent API."
+    }
+  ],
+  "authored_existing_callback_literal_scan": "Current DEV all .script files scanned for callback.hud_animation_end, callback.weapon_fired, callback.weapon_jammed, callback.weapon_zoom_in, callback.weapon_zoom_out, callback.weapon_magazine_empty: no direct authored usages found in this scan; dynamic registrations not claimed absent.",
+  "hold_reason": "Original pre-set timing plus synchronous camera info actions and broad actor callback chain, or other authored item callback dependencies, can reenter game code before native state assignment. No proof that all relevant native object/binder lifetime, ownership and state-request reentry paths are safe. Wave19 selection overload is independent and not a lifecycle proof. No safe existing event proxy with equivalent timing/coverage found. Keep state query bridge separate; no synthetic 255 event, no polling replacement, no global hook or fabricated post-transition equivalence.",
+  "limits": "Source-only video-game compatibility review. Did not run game, execute quest actions, alter files/native, or claim actual originating camera destruction. No new patch."
+}

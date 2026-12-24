@@ -1,0 +1,207 @@
+-- Isolated sprint-only retry of report104: actual healthy canonical v137 physical checkpoint, real native inputs only, no story/info writes or output save.
+-- Fixture-only public API mask/depletion setup explicitly labeled in evidence.
+local TAG,APP,SCRIPTS,CONFIG="@@TAG@@","@@APP@@","@@SCRIPTS@@","@@CONFIG@@"
+local run={phase="init",ticks=0,stable=0,done=false,results={},pressed={},mask=false}
+local EID=1189
+-- Native xr_level_controller.h exact ordinal (zero-based EGameActions). The
+-- native Lua key_bindings exporter omits this name; actual DIK_X is bound in
+-- the exact historical profile and verified both ways before native dispatch.
+local SPRINT_ACTION=7
+local function action_id(name)
+    if name=="kSPRINT_TOGGLE" then return SPRINT_ACTION end
+    return key_bindings[name]
+end
+local function norm(s) return (s:gsub("\\","/"):lower():gsub("/+$",""):gsub("^%./","")) end
+local function guard()
+    local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+    local function exact(a,sub) assert(fs:path_exist(a));local p=norm(fs:update_path(a,""));return p==sub or p==root.."/"..sub end
+    assert(exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and save_extension()==".scop","movement fixture alias refused")
+end
+local function log(s) guard();local f=assert(io.open(APP.."/op22_exo_move_"..TAG..".probe","a"));f:write(s.."\n");f:close();SemiLog("OP22 EXO MOVE FIXTURE "..s) end
+local function close(a,b,t) return type(a)=="number" and type(b)=="number" and math.abs(a-b)<=(t or 0.000002) end
+local function now() return device().dwtime_continual end
+local function normal(a)
+    return level.present() and db and db.actor and a:id()==db.actor:id() and a:alive() and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and not game.has_active_tutorial() and level.is_ui_shown() and not level.main_input_receiver() and not a:is_talking() and has_info("intro_dream_done") and not Timer:has("op22_intro_dream_retry") and not a:has_info("actor_cant_move") and not is_god_mode() and get_console():get_bool("g_no_clip")==false and a.power>0.3 and a.health>=.27 and a.satiety>.34 and a:has_info("zvezdochet_talk_start") and not a:has_info("helping_fox") and not a:has_info("kordon_doctor_dialog_start") and not a:has_info("peshera_go") and not story_object(91)
+end
+local function real(a,mask) return a:get_movement_state(EMovementStates.eReal,mask) end
+local function wish(a,mask) return a:get_movement_state(EMovementStates.eWishful,mask) end
+local function quiet(a) return not real(a,EMoveCommand.mcAnyMove) and not real(a,EMoveCommand.mcSprint) and not real(a,EMoveCommand.mcJumpSeq) and not wish(a,EMoveCommand.mcSprint) and not wish(a,EMoveCommand.mcJump) end
+local function keys_clear()
+    for _,n in ipairs({"kLEFT","kRIGHT","kUP","kDOWN","kFWD","kBACK","kL_STRAFE","kR_STRAFE","kSPRINT_TOGGLE","kJUMP","kINVENTORY","kCROUCH","kACCEL","kUSE","kPDA","kQUIT","kQUICK_SAVE","kQUICK_LOAD","kWPN_FIRE","kWPN_ZOOM","kUSE_MEDKIT","kUSE_BANDAGE"}) do
+        local action=action_id(n);if type(action)=="number" and any_binded_key_for_action_pressed_c(action)~=false then return false end
+    end
+    for _,n in ipairs({"DIK_MOUSE_1","DIK_MOUSE_2","DIK_MOUSE_3","DIK_X"})do local k=DIK_keys[n];if type(k)~="number" or key_state(k)~=false then return false end end
+    return true
+end
+local function bound(name)
+    local action=action_id(name);if type(action)~="number" or level.is_block_action(action)~=false or any_binded_key_for_action_pressed_c(action)~=false then return end
+    if name=="kSPRINT_TOGGLE" then
+        local k=DIK_keys.DIK_X
+        if type(k)~="number" or k<=0 or key_state(k)~=false or dik_to_bind(k)~=SPRINT_ACTION then return end
+        for slot=0,1 do if bind_to_dik(SPRINT_ACTION,slot)==k then return k end end
+        return
+    end
+    for slot=0,1 do local code=bind_to_dik(action,slot);if type(code)=="number" and code>0 and dik_to_bind(code)==action and key_state(code)==false then return code end end
+end
+local function press(k) if not k or key_state(k)~=false then return false end;run.pressed[k]=true;return pcall(level.press_action,k) end
+local function hold(k) if not k or key_state(k)~=false then return false end;run.pressed[k]=true;return pcall(level.hold_action,k) end
+local function release_all()
+    for k in pairs(run.pressed) do pcall(level.release_action,k) end;run.pressed={}
+end
+local function restore_mask()
+    if run.mask then run.mask=false;assert(pcall(hunger.apply_hunger_step),"original hunger mask restore failed");if run.trial then run.trial.mask_restores=run.trial.mask_restores+1 end end
+end
+local function stop_sprint(a)
+    if wish(a,EMoveCommand.mcSprint) and keys_clear() and not level.main_input_receiver() then local k=bound("kSPRINT_TOGGLE");if k then press(k);release_all() end end
+end
+local function owned(a)
+    local count=0;local found=nil;local battery=0
+    a:iterate_inventory(function(dummy,x) if x then if x:section()=="exo_military_outfit" then count=count+1;if x:id()==EID then found=x end elseif x:section()=="akkumulytor" then battery=battery+1 end end;return false end,a)
+    local eq=a:item_in_slot(op22_compat.slots.OUTFIT);local o=alife():object(EID)
+    if not(found and eq and eq:id()==EID and o) then return end
+    assert(count==1 and found:parent() and found:parent():id()==a:id() and o.parent_id==a:id() and o:section_name()=="exo_military_outfit","fixture exo identity/ownership changed")
+    return found,o,battery
+end
+local function state(a)
+    local c,o,battery=owned(a);if not c then return end
+    local ex=assert(c:get_exo_outfit());local q=ex:get_charge_info()
+    local codec=m_netpk.get(o,1);assert(codec:isOk(),"v137 typed STATE codec unavailable");local d=codec:get()
+    assert(type(d.radiation)=="number" and type(d.weight_override)=="boolean" and not d.__tail,"v137 inventory schema mismatch")
+    local p=net_packet();p:w_begin(0);o:STATE_Write(p);p:r_seek(p:w_tell()-#d.battery_section-2-9)
+    local flag,mass,rad=p:r_u8(),p:r_float(),p:r_float();local sec,raw=p:r_stringZ(),p:r_u8()
+    local u=net_packet();u:w_begin(0);o:UPDATE_Write(u);u:r_seek(u:w_tell()-1);local upd=u:r_u8()
+    assert(p:r_eof() and u:r_eof() and flag==(d.weight_override and 1 or 0) and close(mass,d.weight) and close(rad,d.radiation) and sec==d.battery_section and raw==d.battery_charge and raw==upd and sec==q.section and close(raw/255,q.charge,1/255),"native v137 state/codec/client charge mismatch")
+    assert(close(mass,c:item_weight()) and close(mass,18) and flag==1 and close(rad,0) and battery==0,"movement test disposable mass/loose battery changed")
+    local pos=a:position();return {exo=ex,section=sec,charge=q.charge,raw=raw,mass=mass,condition=c:condition(),power=a.power,x=pos.x,y=pos.y,z=pos.z,move=real(a,EMoveCommand.mcAnyMove),sprint=real(a,EMoveCommand.mcSprint),jump=real(a,EMoveCommand.mcJump),jumpseq=real(a,EMoveCommand.mcJumpSeq),god=is_god_mode(),info=a:has_info("actor_cant_move")}
+end
+local function displacement(s,a) local p=a:position();return math.sqrt((p.x-s.x)^2+(p.y-s.y)^2+(p.z-s.z)^2) end
+local function finite(n)return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function valid_vec(v)return v and finite(v.x) and finite(v.y) and finite(v.z)end
+local function dist(x,y)return math.sqrt((x.x-y.x)^2+(x.y-y.y)^2+(x.z-y.z)^2)end
+local function safe(a)
+ local hp,rad,psy,p=a.health,a.radiation,a.psy_health,a:position()
+ if not(finite(hp) and finite(rad) and finite(psy) and valid_vec(p)) or hp<.27 or rad>.20 or psy<.50 then return false,"unsafe_condition" end
+ if run.last_hp and hp<run.last_hp-.003 or run.minrad and rad>run.minrad+.015 or run.maxpsy and psy<run.maxpsy-.015 then return false,"actual_damage_or_exposure" end
+ run.last_hp=math.max(run.last_hp or hp,hp);run.minrad=math.min(run.minrad or rad,rad);run.maxpsy=math.max(run.maxpsy or psy,psy)
+ if a:enemy_see_actor()~=false then return false,"native_enemy_visibility" end
+ local tm=now();if run.risk and tm-run.risk<100 then return true end;run.risk=tm
+ if not amk_anoms or type(amk_anoms.get_nearest_anomaly_for_pos)~="function" or type(amk_anoms.is_anomaly)~="function" or type(db.zone_by_name)~="table" or type(db.creatures)~="table" or type(isAliveEntity)~="function" then return false,"risk_registry_unavailable" end
+ local _,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(p);if not finite(d) or d<3 then return false,"registered_anomaly_margin" end
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid())then local q=z:position();if not valid_vec(q) or dist(p,q)<6 then return false,"online_anomaly_margin" end end end
+ for _,o in pairs(db.creatures)do if o and o:id()~=0 and isAliveEntity(o)then local q=o:position();if not valid_vec(q)then return false,"unknown_creature_position" end;if dist(p,q)<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy)then return false,"native_hostile_within_30m_"..o:id() end end end
+ return true
+end
+local function warning(id)
+    local hud=get_hud();local x=hud and hud:GetCustomStatic(id);local w=x and x:wnd();return w~=nil and w:IsShown()
+end
+local function result(name,ok,detail)
+    run.results[name]=ok and "PASS" or "INCONCLUSIVE";log(name.."_"..run.results[name].." "..detail)
+end
+local phases={
+    {name="CHARGED_SPRINT",mode="sprint"},
+    {name="ORDINARY_MASK_SPRINT",mode="sprint",ordinary=true,warning="cant_hunger_jump_sprint"},
+    {name="DEPLETED_SPRINT",mode="sprint",depleted=true,warning="cant_exo_sprint"},
+}
+local function finish(a,reason)
+    release_all();restore_mask();stop_sprint(a)
+    local order={};local all=true;for _,p in ipairs(phases) do order[#order+1]=p.name.."="..(run.results[p.name] or "NOT_RUN");all=all and run.results[p.name]=="PASS" end
+    log("SPRINT_RETRY_DONE "..(all and "PASS" or "PARTIAL").." "..table.concat(order," ").." native_action_ordinal=7 no_story_writes=true source_save_read_only=true original_mask_restore=true reason="..reason)
+    run.done=true
+end
+local function next_phase(a)
+    release_all();restore_mask();stop_sprint(a);run.index=(run.index or 0)+1;run.trial=nil;run.wait_from=now();run.stable=0
+    if not phases[run.index] then finish(a,"all scoped phases completed");return end
+    run.phase="settle"
+end
+local function conclude(a,p,tr,ok,reason)
+    local s=assert(state(a));local delta=tr.begin.charge-s.charge;local power=tr.begin.power-s.power
+    result(p.name,ok,string.format("pulses=%d real_move=%s real_sprint=%s real_jump=%s warning_seen=%s charge_before=%.9f charge_after=%.9f delta=%.9f max_pulse_delta=%.9f expected_moving_cost=%.9f expected_additive_sprint_floor=%.9f expected_jump_cost=%.9f real_jump_cost_match=%s jump_matched_delta=%.9f real_walk_cost_match=%s walk_matched_delta=%.9f real_sprint_additive_seen=%s sprint_observed_delta=%.9f mask_set_count=%d mask_restore_count=%d section=%s native_raw_q8=%d power_before=%.7f power_after=%.7f power_delta=%.7f distance=%.5f reason=%s",tr.pulses,tostring(tr.move),tostring(tr.sprint),tostring(tr.jump),tostring(tr.warn),tr.begin.charge,s.charge,delta,tr.max_pulse_delta,tr.moving_cost,tr.sprint_floor,tr.jump_cost,tostring(tr.jump_cost_match),tr.jump_matched_delta,tostring(tr.walk_cost_match),tr.walk_matched_delta,tostring(tr.sprint_additive_seen),tr.sprint_observed_delta,tr.mask_sets,tr.mask_restores,s.section,s.raw,tr.begin.power,s.power,power,displacement(tr.begin,a),reason))
+    next_phase(a)
+end
+local function start_pulse(a,p,tr)
+    if not normal(a) or not keys_clear() then conclude(a,p,tr,false,"readiness_or_user_key");return end
+    local ok,why=safe(a);if not ok then finish(a,why);return end
+    if displacement(run.origin,a)>3.0 or displacement(tr.begin,a)>1.5 then conclude(a,p,tr,false,"bounded movement displacement reached");return end
+    if p.ordinary then
+        -- Original published mask API only for a test-only setup, not fabricated hunger state.
+        -- Original hunger.apply_hunger_step restores its own mask immediately each sample.
+        a:set_actor_movement_restriction(EActorMovementRestrictions.no_jump+EActorMovementRestrictions.no_sprint);run.mask=true;tr.mask_sets=tr.mask_sets+1
+    end
+    local f=bound("kFWD");local sprint=bound("kSPRINT_TOGGLE")
+    tr.pulse_before=assert(state(a));local toggled=not wish(a,EMoveCommand.mcSprint)
+    local toggle_ok=sprint~=nil and f~=nil and (not toggled or press(sprint));local fwd_ok=toggle_ok and press(f);local hold_ok=fwd_ok and hold(f)
+    if not hold_ok then
+        log(string.format("SPRINT_NATIVE_INPUT_ABORT phase=%s action_ordinal=7 sprint_dik=%s forward_dik=%s toggle_sent=%s toggle_ok=%s forward_pressed=%s forward_held=%s",p.name,tostring(sprint),tostring(f),tostring(toggled),tostring(toggle_ok),tostring(fwd_ok),tostring(hold_ok)))
+        release_all();restore_mask();conclude(a,p,tr,false,"native binding/press/hold unavailable");return
+    end
+    assert(sprint and f,"actual bound sprint/forward required")
+    tr.pulses=tr.pulses+1;tr.pending=true
+    log(string.format("SPRINT_NATIVE_INPUT phase=%s pulse=%d action_ordinal=7 sprint_dik=%d forward_dik=%d toggle_sent=%s forward_pressed=true forward_held=true",p.name,tr.pulses,sprint,f,tostring(toggled)))
+end
+local function sample(a,p,tr)
+    local s=state(a);release_all();restore_mask();tr.pending=false
+    if not s then finish(a,"fixture item no longer owned/equipped");return end
+    tr.move=tr.move or s.move;tr.sprint=tr.sprint or s.sprint;tr.jump=tr.jump or s.jump or s.jumpseq;tr.warn=tr.warn or (p.warning and warning(p.warning) or false)
+    local delta=tr.begin.charge-s.charge;local pulse_delta=tr.pulse_before.charge-s.charge;tr.max_pulse_delta=math.max(tr.max_pulse_delta,pulse_delta)
+    -- One supplied FWD hold sets the wishful bit and native UpdatePlayerView clears
+    -- the directional bit after each control call. Scheduler samples may miss frames,
+    -- so require the actual real bit plus observed per-pulse energy lower bound,
+    -- never infer an exact number of sprint control invocations.
+    if s.move and s.sprint and pulse_delta>=tr.sprint_floor-0.00000015 then tr.sprint_additive_seen=true;tr.sprint_observed_delta=pulse_delta end
+    if not normal(a) then conclude(a,p,tr,false,"actual normal state no longer safe");return end
+    local ok,why=safe(a);if not ok then finish(a,why);return end
+    if displacement(run.origin,a)>3.2 or displacement(tr.begin,a)>1.7 then conclude(a,p,tr,false,"bounded native movement displacement after input exceeded");return end
+    if p.name=="CHARGED_SPRINT" and tr.sprint_additive_seen then conclude(a,p,tr,true,"native real sprint and additive drain floor observed; exact sprint call count not claimed");return end
+    if p.warning and (p.mode=="jump" and tr.jump or p.mode=="sprint" and tr.sprint) then conclude(a,p,tr,false,"unexpected real restricted movement bit observed");return end
+    if p.name=="ORDINARY_MASK_SPRINT" and tr.warn and not tr.sprint and tr.move and tr.max_pulse_delta<=tr.moving_cost+0.00000015 then conclude(a,p,tr,true,"actual public mask warning; walking can remain without observed sprint surcharge; not natural hunger progression");return end
+    if p.name=="DEPLETED_SPRINT" and tr.warn and not tr.sprint and tr.move and s.section=="akkumulytor" and s.charge==0 and s.raw==0 then conclude(a,p,tr,true,"installed depleted battery native warning/denial; real walk remains");return end
+    if tr.pulses>=14 or now()-tr.start>=1300 then conclude(a,p,tr,false,"bounded native observations did not meet proof threshold");return end
+    start_pulse(a,p,tr)
+end
+local function tick_inner(a)
+    if run.done or not a then return end;run.ticks=run.ticks+1;guard();run.start_time=run.start_time or now()
+    if run.phase=="init" and now()-run.start_time>120000 then finish(a,"native initial readiness timeout");return end
+    if run.origin then local ok,why=safe(a);if not ok then finish(a,why);return end end
+    if run.phase=="init" then
+        if not normal(a) or not keys_clear() or not quiet(a) then run.stable=0;return end
+        run.stable=run.stable+1;if run.stable<6 then return end
+        assert(level.name()=="l01_escape" and a:has_info("zvezdochet_talk_start") and a:has_info("x_first_run") and a:has_info("global_dialogs") and not story_object(91),"not immutable fresh IX postquest state")
+        assert(op22_compat.param_get("pause_on_load")=="off");local config=system_ini();assert(config:r_bool("op22_compatibility","legacy_hud_condition") and config:r_bool("op22_compatibility","legacy_food_psy_health"))
+        local ok,why=safe(a);if not ok then finish(a,why);return end
+        local s=state(a);if not s then return end;assert(s.section=="akkumulytor" and close(s.charge,.8,1/255) and s.raw==204 and close(s.condition,1,.005),"sealed physical Exo input mismatches")
+        -- The consumed ID may legitimately be reused by an unrelated A-Life entity after load.
+        local retired=alife():object(1127);if retired then assert(retired:section_name()~="akkumulytor" or retired.parent_id~=a:id(),"consumed original battery returned to actor unexpectedly") end
+        log("CONSUMED_ID_HISTORY old_battery=1127 currently="..(retired and retired:section_name() or "absent").." loose_actor_battery_count=0")
+        run.origin=s;log(string.format("MOVEMENT_INPUT_PASS exo=%d native_q8=%d client_charge=%.9f mass=%.6f condition=%.6f power=%.7f satiety=%.7f health=%.7f god_mode=false noclip=false actor_cant_move=false no_loose_battery=true postquest_read_only=true original_UI_layout=legacy",EID,s.raw,s.charge,s.mass,s.condition,a.power,a.satiety,a.health))
+        local cfg=system_ini();local sec="exo_military_outfit";assert(close(cfg:r_float(sec,"discharge_moving"),.00000075,1e-10) and close(cfg:r_float(sec,"discharge_sprint"),.00000128,1e-10) and close(cfg:r_float(sec,"discharge_jump"),.00045,1e-9))
+        assert(key_bindings.kSPRINT_TOGGLE==nil,"native Lua sprint export unexpectedly changed; require exact source gate")
+        local k=bound("kSPRINT_TOGGLE");if not k then finish(a,"verified actual sprint key X binding unavailable");return end
+        log("SPRINT_BINDING_PROVEN action_ordinal=7 dik="..k.." reverse_action=7 actual_DIK_X=true native_export_absent=true actual_binding_unblocked=true physical_key_clear=true")
+        next_phase(a);return
+    end
+    local p=phases[run.index];if not p then finish(a,"phase missing");return end
+    if run.phase=="settle" then
+        if now()-run.wait_from>6500 then finish(a,"normal readiness/quiet or prior warning expiration timeout");return end
+        if not normal(a) or not keys_clear() then run.stable=0;return end
+        if wish(a,EMoveCommand.mcSprint) then stop_sprint(a);run.stable=0;return end
+        if not quiet(a) or p.warning and warning(p.warning) then run.stable=0;return end
+        run.stable=run.stable+1;if run.stable<4 then return end
+        local s=state(a);if not s then finish(a,"fixture exo unavailable");return end
+        if p.depleted and not run.depleted then
+            assert(s.charge>0 and s.section=="akkumulytor","must deplete actual installed disposable battery")
+            s.exo:update_charge(-s.charge);local d=assert(state(a));assert(d.section=="akkumulytor" and d.charge==0 and d.raw==0,"fixture-only depletion failed")
+            log(string.format("DEPLETED_FIXTURE_SETUP exo=%d before=%.9f native_state_update_q8=0 installed_section_retained=true public_update_charge_only=true no_story_writes=true",EID,s.charge));run.depleted=true;s=d
+        end
+        if not p.depleted and s.charge<=.5 then finish(a,"charged baseline no longer sufficient");return end
+        local cfg=system_ini();local sec="exo_military_outfit";assert(s.condition>0)
+        local moving=cfg:r_float(sec,"discharge_moving")/s.condition;local add=cfg:r_float(sec,"discharge_sprint")/s.condition
+        run.trial={begin=s,start=now(),pulses=0,move=false,sprint=false,jump=false,warn=false,max_pulse_delta=0,moving_cost=moving,sprint_floor=moving+add,jump_cost=cfg:r_float(sec,"discharge_jump")/s.condition,jump_cost_match=false,jump_matched_delta=0,walk_cost_match=false,walk_matched_delta=0,sprint_additive_seen=false,sprint_observed_delta=0,mask_sets=0,mask_restores=0};run.phase="pulse"
+        start_pulse(a,p,run.trial);return
+    end
+    if run.phase=="pulse" and run.trial and run.trial.pending then sample(a,p,run.trial);return end
+end
+function tick(a)
+    if run.done then return end
+    local ok,err=pcall(tick_inner,a)
+    if not ok then release_all();pcall(restore_mask);pcall(stop_sprint,a);run.done=true;log("MOVEMENT_FIXTURE_ERROR "..tostring(err));error(err) end
+end

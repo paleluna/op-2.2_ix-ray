@@ -1,0 +1,98 @@
+{
+  "status": "PASS_OFFLINE_EXACT_PAIRED_WAVE15_PREIMAGE_AND_ALREADY_LIVE_BRANCHES",
+  "simulation": "The already-live branch was tested only on a separate home-located seven-file isolated simulated tree populated from exact approved postimages, never deployed to DEV.",
+  "preimage_system": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+  "target_system": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+  "schema": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+  "preimage_hashes": {
+    "system.ltx": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+    "text/rus/ui_st_keybinding.xml": "0596b3dc7b2397a58409c048cdade7d7cddcafb4234db7575ffa62dcf73c83b3",
+    "text/rus/ui_st_ixray.xml": "42b0d8816f89ac9bf6f83a543ec5f4d68be9b67c6882fd61e41e1b0218d4b04f",
+    "text/eng/ui_st_keybinding.xml": "6ccb49dcbdce70e05bd9dea7147e3b43aac72f9cb9724cef14c34ab6faeec06b",
+    "text/eng/ui_st_ixray.xml": "17738f150e967bb6434bd2c1768f37563242e44a8d993964d223023a263f5cbf",
+    "ui/inventory_new_16.xml": "e070d64a2971b88698598b1c5f560d807daa0c30e509d812592d291eb62da402",
+    "ui/inventory_new.xml": "01f86ee0861dcac8085f7706ccbd36852b6a51cbec3cf07452b400be14bb6ab2"
+  },
+  "target_hashes": {
+    "system.ltx": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+    "text/rus/ui_st_keybinding.xml": "129d780856e0b9ea9c2dd65d24e806c2804a8d0eac4f475336d40cc93afd1958",
+    "text/rus/ui_st_ixray.xml": "b452a29c26acb6c893f2d63f1617d91f949ed4faef316a8dcabd1cd7f3a96d46",
+    "text/eng/ui_st_keybinding.xml": "e5e9c0aa9a8d8a55031d1ac6c2e1292bb111fb83cbe005968fad8e857f90d732",
+    "text/eng/ui_st_ixray.xml": "892571a565bea625f68a1a31d70819eda391dfd174912672688a0a82eca2939d",
+    "ui/inventory_new_16.xml": "d1ebaa9a2dbe9c2b9784cba768f78d1507fce76ba70c0b5c455a4d29aec09250",
+    "ui/inventory_new.xml": "e8f61fd7c12f51de088cf14f6f5e58e7f83214e9b24349591fd3013978dc4f4b"
+  },
+  "exact_groups": [
+    {
+      "manifest": "GAMEDATA_SHOTGUN_SLOT14_CONFIG.json",
+      "manifest_sha": "6025d09e4d508d98a9219160144be2e30eb9aff56ef690218a3493571f822f7f",
+      "patch_sha": "e2fb08a2e4365fa95dcee664ced0c47a43266c210c0ac60edd0d51b42c6de2fe",
+      "state": "clone_replayed_exact"
+    },
+    {
+      "manifest": "GAMEDATA_LEGACY_SATIETY_AFTER_SHOTGUN_SLOT14.json",
+      "manifest_sha": "28874222fb3b38bc08f74622ed8f94cbf7b8e052c567064d759a2eb119be0a40",
+      "patch_sha": "8f4adecf1b4ba97cdaefbab43e43c23bd2a9b93cd9f94c8757dd31f9c0e72c6a",
+      "state": "clone_replayed_exact"
+    },
+    {
+      "manifest": "GAMEDATA_SHOTGUN_SLOT14_LABELS.json",
+      "manifest_sha": "d79099f1c4b4708ee14d0dd7455299a76a1b4334dcd70d35cb3ee267c2e7432e",
+      "patch_sha": "f9a6aa5167e455f474d5f25f0004b6745a0f6f3c951f177a017db9a220deff07",
+      "state": "clone_replayed_exact"
+    },
+    {
+      "manifest": "GAMEDATA_SHOTGUN_SLOT14_UI.json",
+      "manifest_sha": "59cc31fbedce84dcd7e60dc1d38fc5b9cec927af8b723ec5b8ad9b1a8eb228bb",
+      "patch_sha": "4031034b6c3dfea60e5ecacc5e08ddc9be02ec17c38e012420561ffe1d6ee186",
+      "state": "clone_replayed_exact"
+    }
+  ],
+  "matching_live_postimage_branch": [
+    {
+      "manifest": "GAMEDATA_SHOTGUN_SLOT14_CONFIG.json",
+      "manifest_sha": "6025d09e4d508d98a9219160144be2e30eb9aff56ef690218a3493571f822f7f",
+      "patch_sha": "e2fb08a2e4365fa95dcee664ced0c47a43266c210c0ac60edd0d51b42c6de2fe",
+      "state": "already_exact_final_live_pair"
+    },
+    {
+      "manifest": "GAMEDATA_LEGACY_SATIETY_AFTER_SHOTGUN_SLOT14.json",
+      "manifest_sha": "28874222fb3b38bc08f74622ed8f94cbf7b8e052c567064d759a2eb119be0a40",
+      "patch_sha": "8f4adecf1b4ba97cdaefbab43e43c23bd2a9b93cd9f94c8757dd31f9c0e72c6a",
+      "state": "already_exact_final_live_pair"
+    },
+    {
+      "manifest": "GAMEDATA_SHOTGUN_SLOT14_LABELS.json",
+      "manifest_sha": "d79099f1c4b4708ee14d0dd7455299a76a1b4334dcd70d35cb3ee267c2e7432e",
+      "patch_sha": "f9a6aa5167e455f474d5f25f0004b6745a0f6f3c951f177a017db9a220deff07",
+      "state": "already_exact_live"
+    },
+    {
+      "manifest": "GAMEDATA_SHOTGUN_SLOT14_UI.json",
+      "manifest_sha": "59cc31fbedce84dcd7e60dc1d38fc5b9cec927af8b723ec5b8ad9b1a8eb228bb",
+      "patch_sha": "4031034b6c3dfea60e5ecacc5e08ddc9be02ec17c38e012420561ffe1d6ee186",
+      "state": "already_exact_live"
+    }
+  ],
+  "negative_controls": [
+    "mixed RU/EN label group refused",
+    "unknown system hash refused",
+    "foreign inventory UI hash refused"
+  ],
+  "native_label_values_cp1251_hex": {
+    "rus": {
+      "kb_weapon4": "c4f0eee1eee2e8ea2fcfcf",
+      "kb_weapon5": "c3f0e0ede0f2e0",
+      "kb_weapon6": "c1e8edeeeaebfc",
+      "kb_weapon7": "c1eeebf2"
+    },
+    "eng": {
+      "kb_weapon4": "53686f7467756e2f534d47",
+      "kb_weapon5": "4772656e616465",
+      "kb_weapon6": "42696e6f63756c617273",
+      "kb_weapon7": "426f6c74"
+    }
+  },
+  "actual_Wave15_Lua_compiler": "PASS",
+  "actual_runtime": "not launched"
+}

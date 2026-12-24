@@ -1,0 +1,15 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "7ed3fe20352ed9e754cd0f058997f946bee9c0771549f47e367ca429c511d62c",
+  "files": [
+    {
+      "file": "src/Layers/xrRenderPC_R1/FStaticRender.cpp",
+      "before_sha256": "81d404148935ea2ad482d6c067c06606fc15d21ea01572600256a1ee37228b21",
+      "after_sha256": "b3c5d10cc797873337c8448a6c433ee15fd00743760b44bbc841a0ed5a0d9e2d"
+    }
+  ],
+  "scope": "R1 prevent ANY Calculate submission on the first frame after reset that existing Render deliberately skips; keep original flag consumption, GPU reset, normal render, HUD scope clearing and statistics. Single exact hunk.",
+  "status": "SOURCE_REPLAY_AND_DETERMINISTIC_LIFECYCLE_MODEL_PASS_UNBUILT_NOT_RUNTIME_VERIFIED",
+  "trigger_log": "* [OP22 R1 RESET] skip Calculate on first render frame",
+  "causation_limit": "Proven source-level stale graph path; exact fresh118 crash attribution remains hypothesis pending a fresh isolated R1 runtime retry; no blanket null/canonical pointer guard."
+}

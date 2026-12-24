@@ -1,0 +1,19 @@
+diff --git a/src/Layers/xrRenderPC_R1/FStaticRender.cpp b/src/Layers/xrRenderPC_R1/FStaticRender.cpp
+--- a/src/Layers/xrRenderPC_R1/FStaticRender.cpp
++++ b/src/Layers/xrRenderPC_R1/FStaticRender.cpp
+@@ -334,6 +334,15 @@
+ 
+ 	// Render can skip a frame after a device reset. Never reuse borrowed HUD pointers.
+ 	mapHUDScopeMask.clear();
++
++	// Render() intentionally skips the first frame after reset. Do not retain borrowed
++	// graph objects, visuals, lights or shadow/projector work from that skipped frame.
++	if (m_bFirstFrameAfterReset)
++	{
++		Msg("* [OP22 R1 RESET] skip Calculate on first render frame %u", Device.dwFrame);
++		Device.Statistic->RenderCALC.End();
++		return;
++	}
+ 
+ 	// Transfer to global space to avoid deep pointer access
+ 	IRender_Target* T				=	getTarget	();

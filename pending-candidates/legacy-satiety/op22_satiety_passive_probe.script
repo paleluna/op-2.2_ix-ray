@@ -1,0 +1,78 @@
+-- Test-only passive observation; never sends input, changes actor condition, items, or flags, or saves.
+local TAG,APP,SCRIPTS,CONFIG,PROFILE="@@TAG@@","@@APP@@","@@SCRIPTS@@","@@CONFIG@@","@@PROFILE@@"
+local S={stable=0,done=false,hit_count=0,samples=0,power_cap_seen=false}
+local function norm(s)return (s:gsub("\\","/"):lower():gsub("/+$",""):gsub("^%./",""))end
+local function guard()local fs=getFS();local root=norm(fs:update_path("$fs_root$",""));local function same(k,v)assert(fs:path_exist(k));local p=norm(fs:update_path(k,""));return p==v or p==root.."/"..v end;assert(same("$app_data_root$",APP) and same("$game_saves$",APP.."/savedgames") and same("$game_scripts$",SCRIPTS) and same("$game_config$",CONFIG) and save_extension()==".scop","satiety observation alias refused")end
+local function log(s)guard();local f=assert(io.open(APP.."/op22_satiety_"..TAG..".probe","a"));f:write(s.."\n");f:close();SemiLog("OP22 SATIETY PASSIVE "..s)end
+local function finite(x)return type(x)=="number" and x==x and math.abs(x)<math.huge end
+local function close(x,y,t)return finite(x) and finite(y) and math.abs(x-y)<=(t or .0000002)end
+local function vec(p)return p and finite(p.x) and finite(p.y) and finite(p.z)end
+local function dist(p,q)return math.sqrt((p.x-q.x)^2+(p.y-q.y)^2+(p.z-q.z)^2)end
+local function current(a)return a and db and db.actor and a:id()==db.actor:id() and a:id()==0 end
+local function normal(a)return current(a) and level.present() and level.name()=="l01_escape" and a:alive() and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and not game.has_active_tutorial() and level.is_ui_shown() and not level.main_input_receiver() and not a:is_talking() and has_info("intro_dream_done") and not Timer:has("op22_intro_dream_retry") and a:has_info("zvezdochet_talk_start") and a:has_info("global_dialogs")end
+local function action_valid(x)return type(x)=="number" and type(key_bindings.kNOTBINDED)=="number" and x>=0 and x<key_bindings.kNOTBINDED-1 and x==math.floor(x)end
+local function input_clear()
+ for _,name in ipairs({"kLEFT","kRIGHT","kUP","kDOWN","kFWD","kBACK","kL_STRAFE","kR_STRAFE","kUSE","kJUMP","kACCEL","kCROUCH","kSPRINT_TOGGLE","kINVENTORY","kPDA","kQUIT","kQUICK_SAVE","kQUICK_LOAD","kWPN_FIRE","kWPN_ZOOM","kUSE_MEDKIT","kUSE_BANDAGE"})do local a=key_bindings[name];if (name=="kUSE_MEDKIT" or name=="kQUICK_SAVE") and not action_valid(a) or action_valid(a) and any_binded_key_for_action_pressed_c(a)~=false then return false end end
+ for _,name in ipairs({"DIK_MOUSE_1","DIK_MOUSE_2","DIK_MOUSE_3"})do if type(DIK_keys[name])~="number" or key_state(DIK_keys[name])~=false then return false end end;return true
+end
+local function risk(a)
+ local p=a:position();if not vec(p) or type(db.creatures)~="table" or type(isAliveEntity)~="function" or a:enemy_see_actor()~=false then return "unknown_risk_or_visible_enemy" end
+ local nearest=math.huge;local tolerated={};for _,o in pairs(db.creatures)do if o and o:id()~=a:id() and isAliveEntity(o)then local q=o:position();if not vec(q)then return "unknown_creature_pos" end
+ if a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy then local d=dist(p,q);nearest=math.min(nearest,d);if d<30 then
+  local expected=(o:id()==38943 and o:name()=="rat_strong38943" and o:section()=="rat_strong") or (o:id()==38945 and o:name()=="rat_weak38945" and o:section()=="rat_weak");local st=db.storage and db.storage[o:id()];local active=st and st.active_section;local en=o:best_enemy();if PROFILE~="passive-home-rat25" or not expected or d<25 or active~="mob_home" or o:see(a)~=false or (en and en:id()==0)then return "imminent_or_unapproved_hostile_id_"..o:id() end
+  tolerated[#tolerated+1]=o:id()..":"..string.format("%.3f",d)
+ end end end end
+ if not amk_anoms or type(amk_anoms.get_nearest_anomaly_for_pos)~="function" or type(amk_anoms.is_anomaly)~="function" or type(db.zone_by_name)~="table" then return "anomaly_registry_unavailable" end
+ local id,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(p);if not finite(d) then return "anomaly_distance_unknown" end;if d<3 then return "anomaly_margin_id_"..tostring(id)end
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid())then local q=z:position();if not vec(q)then return "zone_position_unknown"end;if dist(p,q)<6 then return "anomaly_center_id_"..z:id()end end end
+ if not S.last_risk_log or device().dwtime_continual-S.last_risk_log>=500 then S.last_risk_log=device().dwtime_continual;log(string.format("PASSIVE_ONLY_RISK profile=%s nearest_hostile=%.3f tolerated_known_home_rats=%s no_vision_or_target=true no_input=true",PROFILE,nearest,#tolerated>0 and table.concat(tolerated,",") or "none"))end
+end
+local function native_condition(a)
+ local c=assert(a:cast_Actor()):conditions();assert(c and close(c:V_Satiety(),.00001) and close(c:V_SatietyPower(),.000055) and close(c:V_SatietyHealth(),.0001) and close(c:SatietyCritical(),0) and close(c.m_fStandPower,-.01) and close(c:GetSatiety(),a.satiety) and close(c:GetPower(),a.power),"actual native condition rates or getters mismatch")
+ local boosters,wounds=0,0;c:BoosterForEach(function(_,t,v)assert(finite(t) and finite(v),"unknown booster measurement");if t>0 then boosters=boosters+1 end;return false end);c:WoundForEach(function(w)if not w:GetDestroy() and w:TotalSize()>0.0000001 then wounds=wounds+1 end;return false end)
+ assert(boosters==0 and wounds==0,"active booster/wound confounds passive rate");return c:GetMaxPower(),c:V_Satiety(),c:V_SatietyHealth(),c:V_SatietyPower(),c.m_fStandPower
+end
+local function inventory_control(a)
+ local seen={};local count=0;a:iterate_inventory(function(dummy,x)assert(x);count=count+1;seen[x:section()]=(seen[x:section()] or 0)+1;return false end,a);if count~=3 or seen.device_torch~=1 or seen.device_pda~=1 or seen.wpn_pm~=1 then return false end
+ local belt=0;a:iterate_belt(function(x)belt=belt+1 end);return belt==0 and not a:item_in_slot(op22_compat.slots.OUTFIT)
+end
+local function safe(a)
+ if not normal(a) or not input_clear() or is_god_mode()~=false then return "non_normal_input_or_god" end
+ if not(finite(a.health) and finite(a.psy_health) and finite(a.radiation) and finite(a.bleeding) and finite(a.power) and finite(a.satiety))then return "unknown_condition"end
+ if a.health<=.30 or a.health>.95 or a.psy_health<.90 or math.abs(a.radiation)>.00001 or math.abs(a.bleeding)>.0000001 or S.hit_count~=0 then return "unsafe_actor_condition"end
+ if S.prev_hp and (a.health<S.prev_hp-.000002 or a.psy_health<S.prev_psy-.001 or a.satiety>S.prev_sat+.000002)then return "actual_damage_or_unexpected_condition_change"end;S.prev_hp=a.health;S.prev_psy=a.psy_health;S.prev_sat=a.satiety
+ if S.origin and dist(a:position(),S.origin)>.05 then return "actor_position_changed"end
+ if not EMovementStates or not EMoveCommand or a:get_movement_state(EMovementStates.eReal,EMoveCommand.mcAnyAction)~=false then return "native_movement_or_unknown"end
+ if not inventory_control(a)then return "inventory_changed_or_equipped_restore_source"end
+ local why=risk(a);if why then return why end
+end
+function observe_hit(a,who,amount,hittype)
+ if not S.started or S.done or not current(a)then return end;S.hit_count=S.hit_count+1;pcall(function()log(string.format("NATIVE_VICTIM_HIT count=%d who=%s section=%s type=%s power=%s",S.hit_count,who and tostring(who:id()) or "nil",who and tostring(who:section()) or "nil",tostring(hittype),tostring(amount)))end)
+end
+local function finish(a,ok,why)
+ if S.done then return end;S.done=true;log(string.format("SATIETY_PASSIVE_%s reason=%s hp=%.9f satiety=%.9f power=%.9f native_hits=%d samples=%d no_input=true no_actor_setters=true no_items=true no_save=true",ok and "HEALTH_SCOPED_PASS" or "PARTIAL",why,a.health,a.satiety,a.power,S.hit_count,S.samples))
+end
+local function measure(a,maxp)
+ local dt=game.get_game_time():diffSec(S.time);assert(finite(dt) and dt>=0 and dt<=35,"invalid game clock")
+ S.samples=S.samples+1;S.power_cap_seen=S.power_cap_seen or a.power>=maxp-.005;log(string.format("PASSIVE_SAMPLE index=%d game_dt=%.9f hp=%.9f satiety=%.9f power=%.9f max_power=%.9f rad=%.9f bleeding=%.9f psy=%.9f wall_ms=%d",S.samples,dt,a.health,a.satiety,a.power,maxp,a.radiation,a.bleeding,a.psy_health,device().dwtime_continual-S.wall))
+ if dt<20 then return end
+ local hp=a.health-S.hp;local sat=S.sat-a.satiety;local effective=sat/S.var;local pd=a.power-S.power;local pred=S.hp_rate*dt;local old=S.hp_rate*(S.sat+a.satiety)*.5*dt;local gap=pred-old
+ local clock_tol=math.max(.25,dt*.025);local hp_tol=math.min(.00003,gap*.20);local sat_tol=clock_tol*S.var
+ log(string.format("HEALTH_RATE_RESULT game_dt=%.9f satiety_derived_dt=%.9f satiety_delta=%.9f hp_delta=%.9f original_flat_positive=%.9f prior_ix_fraction=%.9f separation=%.9f hp_tol=%.9f",dt,effective,sat,hp,pred,old,gap,hp_tol))
+ local pass=dt<=25 and math.abs(sat-S.var*dt)<=sat_tol and math.abs(effective-dt)<=clock_tol and gap>=.00010 and hp_tol>0 and math.abs(hp-pred)<=hp_tol and math.abs(hp-old)>=gap*.65 and a.satiety>0
+ if S.power_cap_seen then log("FLAT_POWER_INCONCLUSIVE_SATURATED no_flat_power_runtime_claim=true")
+ else
+  local pnew=(-S.stand+S.power_rate)*dt;local pold=(-S.stand+S.power_rate*(S.sat+a.satiety)*.5)*dt;local precision=math.abs(S.stand)*clock_tol;log(string.format("FLAT_POWER_OBSERVED_UNSATURATED delta=%.9f predicted_original_net=%.9f predicted_prior_ix_net=%.9f clock_uncertainty=%.9f",pd,pnew,pold,precision));log("FLAT_POWER_INCONCLUSIVE_DOMINANT_STAND_CLOCK_ERROR no_flat_power_runtime_claim=true")
+ end
+ log("STARVATION_BLEEDING_HARM_FALSE_INCONCLUSIVE_NOT_NATURALLY_OBSERVED no_actor_setters=true")
+ finish(a,pass,pass and "positive_health_rate_discriminates_prior_fraction" or "health_rate_not_discriminated")
+end
+function tick(a)
+ if S.done or not a then return end
+ local ok,err=xpcall(function()
+  if not S.started then if not normal(a)then S.stable=0;return end;guard();S.stable=S.stable+1;if S.stable<4 then return end;local p=a:position();S.origin={x=p.x,y=p.y,z=p.z};S.started=true;local why=safe(a);if why then finish(a,false,why);return end
+   if a.satiety<.10 or a.satiety>.95 then finish(a,false,"satiety_positive_discrimination_unavailable");return end
+   local maxp,var,hp,pwr,stand=native_condition(a);assert(maxp>0);S.power_cap_seen=a.power>=maxp-.005;S.var=var;S.hp_rate=hp;S.power_rate=pwr;S.stand=stand;S.hp=a.health;S.sat=a.satiety;S.power=a.power;S.time=game.get_game_time();S.wall=device().dwtime_continual;log(string.format("NATIVE_RATE_GATE var=%.9f health=%.9f power=%.9f stand=%.9f satiety_critical=0 boosters=0 wounds=0 belt=0 outfit=false time_factor=%.4f",var,hp,pwr,stand,level.get_time_factor()));measure(a,maxp);return end
+  local why=safe(a);if why then finish(a,false,why);return end;local maxp=native_condition(a);measure(a,maxp)
+ end,function(e)return tostring(e)end);if not ok then S.done=true;log("SATIETY_PASSIVE_PARTIAL probe_error="..tostring(err).." no_input=true no_actor_setters=true no_items=true no_save=true")end
+end

@@ -1,0 +1,54 @@
+{
+  "result": "EXACT_STAGED_PATCH_REPLAY_ACTUAL_LUA_DLL_BELT_BRANCH_MOCK_PASS",
+  "native_patch_sha": "6a46a69df879ce73652e9133d4174712f104e6e7b6dfe6e318cc8dc06a9ddfe7",
+  "gamedata_patch_sha": "856f7e9d964f6bd40490e14b137f426f629e65ad5e9ed834c85e179a5c6d4ef5",
+  "native_manifest_sha": "c636bdcfeec229f086dae134e582f5fab357252959497a51b0207d81faba2b81",
+  "gamedata_manifest_sha": "64668e0f11862fc056de6b4449bde60f9b41fba2348467b027eff53d36a4d7cd",
+  "native_lua_dll_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "native_files": [
+    {
+      "file": "src/xrGame/Inventory.cpp",
+      "before_sha256": "bae90ad6486288c8d59b1d73092fae176fae7bb0454aeb69ead77afec4e3b98f",
+      "after_sha256": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958"
+    },
+    {
+      "file": "src/xrGame/InventoryOwner_script.cpp",
+      "before_sha256": "eb23218ef598b06b93bc14215826fb9558ebd853a5381f8069e2b0ace83e62b9",
+      "after_sha256": "46ce9f3bb844854707983a48658e874277681823a430a2058bb0fa53507c9b73"
+    },
+    {
+      "file": "src/xrServerEntities/inventory_space.h",
+      "before_sha256": "d320b35fbd24a55a35e56100a59850510d3afa1ad058d76289f5c21dbfae32b6",
+      "after_sha256": "d515254913ca5a5305b0a04eed98c24b9705035d6349d5b65dd212dc1c43773a"
+    }
+  ],
+  "gamedata_files": [
+    {
+      "file": "gamedata/scripts/callbacks/callback_ui.script",
+      "before_sha256": "ac8a12e801966b5534a0c60b961410141295b55f6c7823c1a18870f92360aa8c",
+      "after_sha256": "2739bf7cc13d191eb5c84967f4e239ba9c5eac53316e884934c9acdb16552891"
+    }
+  ],
+  "original_inventory_script_sha": "3279c67d5b4c4aa21f28e71a09f1dcb3a0b2a6c045b8a3546b2c629a32e0301d",
+  "original_callback_ui_sha": "ac8a12e801966b5534a0c60b961410141295b55f6c7823c1a18870f92360aa8c",
+  "active_op22_compat_sha": "a2dbb64d06a46e47716d60eb707e7f11590625af97c66a92fec1166e42179296",
+  "active_bind_actor_sha": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+  "active_system_sha": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+  "extracted_original_put_belt_sha": "3e9dbb72ad57a74f21bafe52a24a41f98bbcdafa467dfadd9e284074551a0cac",
+  "extracted_original_remove_belt_sha": "afc4ff3ac51827b67b29ad2c9e345b4f5aa70040703d5c9a0010adba61c80b40",
+  "mock_assertions": [
+    "real benign artefact belt add updates",
+    "real benign artefact belt removal updates",
+    "ordinary item add no art update",
+    "ordinary item removal no art update",
+    "original special art weather authored",
+    "special removal no weather override",
+    "other actual owner rejected",
+    "nil owner/item safe",
+    "db absent initialization safe",
+    "actor absent initialization safe",
+    "inventory absent initialization safe"
+  ],
+  "source_proof": "Only actual single-player real actor-owned item and true belt vector membership change; Slot/Ruck immediate after real erasure before stock destination callback, Belt after real native current placement and processing/reconciliation. No duplicate strict re-placement. Original configurable functor called with actual owner/item and exact enum 2/4. No Slot/Ruck notification path, no new ownership callback or script signal override. Lua guard only original actor/inventory readiness.",
+  "limitations": "Actual native Lua DLL full candidate syntax and exact original extracted Lua behavior executed with mocked item/actor/level; not a native C++ build or actual in-game belt notification. Original slot callback deferred until real nano-suit dependencies and quest state proven. No live/game/build/Git changes."
+}

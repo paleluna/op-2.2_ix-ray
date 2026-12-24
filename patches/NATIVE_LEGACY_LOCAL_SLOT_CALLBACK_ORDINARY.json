@@ -1,0 +1,30 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "040bcc6a4d3f9f5e1ee5f6fdbbcbd7f8881b7261b989b70fcddcf0d806477f97",
+  "requires_native_patches": [
+    {
+      "name": "legacy-belt-place-change",
+      "manifest_sha256": "c636bdcfeec229f086dae134e582f5fab357252959497a51b0207d81faba2b81",
+      "patch_sha256": "6a46a69df879ce73652e9133d4174712f104e6e7b6dfe6e318cc8dc06a9ddfe7"
+    },
+    {
+      "name": "legacy-game-item-state-wave16",
+      "manifest_sha256": "4ebb7382065aade3adca5bf74a35a3110a2063e00a649967d5df0ee168bf752f",
+      "patch_sha256": "2ea9ef9f7f7f01abd86676ac7fd30fc0055a1adebcaf3780d09ad8e22a582fa7"
+    }
+  ],
+  "files": [
+    {
+      "file": "src/xrGame/Inventory.cpp",
+      "before_sha256": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958",
+      "after_sha256": "7a0885ff8d0ae08d177a66c780ede1c974996516aadf2c7d5a01131ad980b631"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "741a2f9e6ea0a17717261aa53bf0ef49af76dae42b6c087139567b3a1f29869c",
+      "after_sha256": "6d0b697b40e916838333ac6499fff1dc239bee43db4fdf70b026cd69bdc9053a"
+    }
+  ],
+  "scope": "Original narrow local ordinary CCustomOutfit/portable legacy PNV event1/3 only. Nano exact original section nano_suit_upgr deferred in native and Lua (original ownership DropItem does not send event1; current additional UI drop/transfer can bypass remove). No binder_nano_suit edit, no quest/ruck/drop/forced ownership callback. Existing belt and native placement semantics unchanged; exact prior queue getter preserved. Native build/runtime not verified.",
+  "alternative_for_patch_sha256": "9b8cee3abcd5364ed2e6203edad4286c351fa9bcf2f698dd9666d600aa833414"
+}

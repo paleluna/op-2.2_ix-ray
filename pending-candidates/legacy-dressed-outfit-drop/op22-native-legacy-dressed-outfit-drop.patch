@@ -1,0 +1,125 @@
+--- a/src/xrGame/ui/UIActorMenuBase.h
++++ b/src/xrGame/ui/UIActorMenuBase.h
+@@ -96,6 +96,7 @@
+ 	void						PropertiesBoxForUsing		(PIItem item, bool& b_show);
+ 	void						PropertiesBoxForQuickSlots	(CUICellItem* cell_item, PIItem item, bool& b_show);
+ 	void						PropertiesBoxForPlaying		(PIItem item, bool& b_show);
++    bool Op22LegacyDressedOutfitDropBlocked(PIItem item);
+ 	void						PropertiesBoxForDrop		(CUICellItem* cell_item, PIItem item, bool& b_show);
+ 	void						PropertiesBoxForSlots		(CUICellItem* cell_item, PIItem item, bool& b_show);
+ 	void						PropertiesBoxForParse		(PIItem item, bool& b_show);
+--- a/src/xrGame/ui/UIActorMenuBase.cpp
++++ b/src/xrGame/ui/UIActorMenuBase.cpp
+@@ -31,6 +31,8 @@
+ #include "../../xrUI/Widgets/UIBtnHint.h"
+ #include "UIInventoryUpgradeWnd.h"
+ #include "UIInventoryInvalidation.h"
++#include "UIInventoryWnd.h"
++#include "../Actor.h"
+ #include "../../xrUI/UICursor.h"
+ #include "UIInvUpgradeInfo.h"
+ #include "UIMessageBoxEx.h"
+@@ -1737,6 +1739,32 @@
+ 	return true; // no click`s
+ }
+ 
++// OP original inventory property menu FUN_180aaed00 excludes a dressed,
++// ruck-movable nonpersistent outfit from Drop/DropAll. Unlike modern IX
++// shortcuts, original players must undress it first. Use actual membership,
++// not modern volume-based CanPutInRuck or displayed-cell metadata.
++bool CUIActorMenuBase::Op22LegacyDressedOutfitDropBlocked(PIItem item)
++{
++    if (!IsGameTypeSingle() || m_currMenuMode != mmInventory ||
++        !dynamic_cast<CUIInventoryWnd*>(this) || !item || !item->cast_outfit() || !item->Ruck())
++        return false;
++    auto* owner = GetInventoryOwner();
++    auto* actor = owner ? owner->cast_actor() : nullptr;
++    if (!actor || !actor->Local() || item->parent_id() != owner->object_id())
++        return false;
++    auto& inv = owner->inventory();
++    if (item->m_pInventory != &inv || item->CurrPlace() != eItemPlaceSlot)
++        return false;
++    const u16 base_slot = item->BaseSlot();
++    const u16 place_slot = item->CurrSlot();
++    if (base_slot != NO_ACTIVE_SLOT && (base_slot < inv.FirstSlot() || base_slot > inv.LastSlot() ||
++        inv.SlotIsPersistent(base_slot)))
++        return false;
++    if (place_slot < inv.FirstSlot() || place_slot > inv.LastSlot() || inv.ItemFromSlot(place_slot) != item)
++        return false;
++    return std::find(inv.m_ruck.begin(), inv.m_ruck.end(), item) == inv.m_ruck.end();
++}
++
+ bool CUIActorMenuBase::OnKeyboardAction(int dik, EUIMessages keyboard_action)
+ {
+ 	if (keyboard_action == WINDOW_KEY_PRESSED && (dik == SDL_SCANCODE_LCTRL || dik == SDL_SCANCODE_RCTRL))
+@@ -1747,6 +1775,7 @@
+ 	if ( is_binded(kDROP, dik) )
+ 	{
+ 		if ( WINDOW_KEY_PRESSED == keyboard_action && CurrentIItem() && !CurrentIItem()->IsQuestItem()
++			&& !Op22LegacyDressedOutfitDropBlocked(CurrentIItem())
+ 			&& CurrentIItem()->parent_id()==GetInventoryOwner()->object_id())
+ 		{
+ 
+--- a/src/xrGame/ui/UIActorMenuBase_props.cpp
++++ b/src/xrGame/ui/UIActorMenuBase_props.cpp
+@@ -390,6 +390,8 @@
+ 
+ void CUIActorMenuBase::PropertiesBoxForDrop(CUICellItem* cell_item, PIItem item, bool& b_show)
+ {
++    if (Op22LegacyDressedOutfitDropBlocked(item))
++        return;
+ 	if (!item->IsQuestItem())
+ 	{
+ 		if (m_currMenuMode != mmDeadBodySearch)
+@@ -906,6 +908,8 @@
+ 	}
+ 	case INVENTORY_DROP_ACTION:
+ 		{
++            if (Op22LegacyDressedOutfitDropBlocked(item))
++                break; // revalidate stale property action before native ownership send
+ 			void* d_ = m_UIPropertiesBox->GetClickedItem()->GetData();
+ 			if(m_currMenuMode != mmDeadBodySearch) 
+ 			{
+--- a/src/xrGame/ui/UIActorMenuBase_callbacks.cpp
++++ b/src/xrGame/ui/UIActorMenuBase_callbacks.cpp
+@@ -198,8 +198,8 @@
+ 		{
+ 		case iTrashSlot:
+ 			{
+-				if(CurrentIItem()->IsQuestItem())
+-					return true;
++				if(CurrentIItem()->IsQuestItem() || Op22LegacyDressedOutfitDropBlocked(CurrentIItem()))
++					return true; // consume denied trash drag, no generic cell transfer
+ 
+ 				if(t_old==iQuickSlot)
+ 				{
+--- a/src/xrGame/ui/UIActorMenuBase_events.cpp
++++ b/src/xrGame/ui/UIActorMenuBase_events.cpp
+@@ -182,6 +182,8 @@
+ 
+ void CUIActorMenuBase::SendEvent_Item_Drop(PIItem pItem, u16 recipient)
+ {
++    if (Op22LegacyDressedOutfitDropBlocked(pItem))
++        return;
+ 	R_ASSERT(pItem->parent_id()==recipient);
+ 	if (!IsGameTypeSingle())
+ 		pItem->DenyTrade();
+@@ -1227,9 +1229,17 @@
+ void CUIActorMenuBase::DropAllCurrentItem(u32 item_amount)
+ {
+ 	PIItem root_item = CurrentIItem();
++    if (Op22LegacyDressedOutfitDropBlocked(root_item))
++        return;
+ 	if (root_item && !root_item->IsQuestItem())
+ 	{
+-		for (PIItem item : UIItemStack::CollectItems(CurrentItem(), item_amount))
++        const auto items = UIItemStack::CollectItems(CurrentItem(), item_amount);
++        // If a stale amount dialog points at a newly dressed item, deny the
++        // entire UI action before the first ownership send.
++        for (PIItem item : items)
++            if (Op22LegacyDressedOutfitDropBlocked(item))
++                return;
++		for (PIItem item : items)
+ 		{
+ 			SendEvent_Item_Drop(item, GetInventoryOwner()->object_id());
+ 		}

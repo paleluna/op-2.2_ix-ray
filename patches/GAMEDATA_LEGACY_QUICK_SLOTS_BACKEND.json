@@ -1,0 +1,20 @@
+{
+  "scope": "Candidate explicit legacy quick-slot opt-in and four original default keys, fifth unbound; requires native backend and legacy UI.",
+  "patch_sha256": "036daf85f67b11f9ea8c7b214860a295f8a40670ac79567e6f232908c5b5b7cd",
+  "files": [
+    {
+      "file": "gamedata/configs/system.ltx",
+      "before_sha256": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+      "after_sha256": "e315f7955f866b9d96dabb2d1f396b2e26c17a0344727c71272bc1f115a92a43"
+    },
+    {
+      "file": "gamedata/configs/ixray_settings/default_controls_soc.ltx",
+      "before_sha256": "6083817b6dafefea6b13bd346e925ccab4fc0c81edb286ff5b1d1a8a6d62d7a1",
+      "after_sha256": "23f9abd142d5f3fd665ff8b09de635f01dd439d7bcc5779de1a4dafd6f4bd14f"
+    }
+  ],
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "verification": "Exact byte replay PASS; no C++ build or native runtime in this lane. Source candidate only, requires UI and runtime gate.",
+  "prerequisite_report": "WAVE15_QUICK_SLOT_CONTRACT_GAP.json",
+  "prerequisite_report_sha256": "ca740317ead2fdc26e37805ecad5c42196d48a4d87f8f16c3a20a33eb49b176b"
+}

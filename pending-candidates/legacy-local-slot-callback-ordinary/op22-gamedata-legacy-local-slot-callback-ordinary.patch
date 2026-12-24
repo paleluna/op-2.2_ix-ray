@@ -1,0 +1,110 @@
+--- a/gamedata/scripts/callbacks/callback_ui.script
++++ b/gamedata/scripts/callbacks/callback_ui.script
+@@ -291,22 +291,30 @@
+ 	end
+ end
+ 
+-function check_weapons_for_zemlyak(item)
++local zemlyak_restricted_sections={
++	["wpn_ptrd"]=true,
++	["wpn_ptrd_ves"]=true,
++	["wpn_m4_m1"]=true
++}
++
++local function zemlyak_equipment_would_fail(item)
+ 	if has_info("zemlyk_zadanie1_start") and not has_info("zemlyk_zadanie1_done") then
+-		local nvalidwpn={
+-			["wpn_ptrd"]=true,
+-			["wpn_ptrd_ves"]=true,
+-			["wpn_m4_m1"]=true
+-		}
+ 		if not has_info("vert_zadanie_proval_actor") then
+ 			if not item then
+ 				item=db.actor:item_in_slot(op22_compat.slots.RIFLE)
+ 			end
+-			if item and nvalidwpn[item:section()] then
+-				give_info("vert_zadanie_proval_actor")
+-			end
+-		end
+-	end
++			if item and zemlyak_restricted_sections[item:section()] then
++				return true
++			end
++		end
++	end
++    return false
++end
++
++function check_weapons_for_zemlyak(item)
++    if zemlyak_equipment_would_fail(item) then
++        give_info("vert_zadanie_proval_actor")
++    end
+ end
+ 
+ function on_item_place_change(owner,item,moveType)
+@@ -405,3 +413,50 @@
+ 		end
+ 	end	
+ end
++
++-- Wave17 local slot compatibility: only original audited local effects.
++-- Keep the generic original callback unchanged; no story/ruck events invented.
++local op22_original_place_change = on_item_place_change
++local op22_original_zemlyak_check = check_weapons_for_zemlyak
++
++local function classify_op22_local_slot(owner,item,moveType)
++    if on_item_place_change ~= op22_original_place_change or
++        check_weapons_for_zemlyak ~= op22_original_zemlyak_check then
++        return nil, "original_callback_replaced"
++    end
++    if not owner or not item or not db or not db.actor or not _G.Inventory or owner:id() ~= db.actor:id() then
++        return nil, "actor_not_ready_or_not_owner"
++    end
++    if moveType ~= item_place_change.REMOVE_FROM_SLOT and moveType ~= item_place_change.PUT_TO_SLOT then
++        return nil, "event_deferred"
++    end
++    local outfit, portable = item:is_outfit(), item:is_pnv()
++    if not outfit and not portable then return nil, "nonlocal_equipment_deferred" end
++    local section = item:section()
++    -- Direct ownership drop did not dispatch original REMOVE_FROM_SLOT.
++    if section == "nano_suit_upgr" then
++        return nil, "nano_lifecycle_deferred"
++    end
++    -- These original quest categories are deferred in both directions. The
++    -- authored killer-outfit predicate is shared, not a copied section list.
++    if not arhara_dialog.op22_original_killer_predicate() then return nil, "original_outfit_predicate_replaced" end
++    if arhara_dialog.is_killer_outfit(section) or section == "meceniy_outfit_new" or section == "monolit_exoskeleton" then
++        return nil, "quest_outfit_deferred"
++    end
++    if moveType == item_place_change.PUT_TO_SLOT and zemlyak_equipment_would_fail(item) then
++        return nil, "equipment_quest_deferred"
++    end
++    return outfit and "ordinary_outfit" or "portable_pnv"
++end
++
++function op22_local_slot_classification(owner,item,moveType)
++    return classify_op22_local_slot(owner,item,moveType)
++end
++
++function op22_dispatch_local_slot_place_change(owner,item,moveType)
++    local category = classify_op22_local_slot(owner,item,moveType)
++    if not category then return false end
++    -- Original native callback identity captured above; never duplicate its effects.
++    op22_original_place_change(owner,item,moveType)
++    return true
++end
+--- a/gamedata/scripts/arhara_dialog.script
++++ b/gamedata/scripts/arhara_dialog.script
+@@ -1946,6 +1946,12 @@
+ 
+ function is_killer_outfit(section)
+ 	return killers_outfits[section]
++end
++
++-- Verify this original pure outfit classifier was not replaced at runtime.
++local op22_original_is_killer_outfit = is_killer_outfit
++function op22_original_killer_predicate()
++    return is_killer_outfit == op22_original_is_killer_outfit
+ end
+ 
+ function is_killer_outfit_dressed()

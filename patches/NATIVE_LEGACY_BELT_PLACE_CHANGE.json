@@ -1,0 +1,23 @@
+{
+  "patch_sha256": "6a46a69df879ce73652e9133d4174712f104e6e7b6dfe6e318cc8dc06a9ddfe7",
+  "files": [
+    {
+      "file": "src/xrGame/Inventory.cpp",
+      "before_sha256": "bae90ad6486288c8d59b1d73092fae176fae7bb0454aeb69ead77afec4e3b98f",
+      "after_sha256": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958"
+    },
+    {
+      "file": "src/xrGame/InventoryOwner_script.cpp",
+      "before_sha256": "eb23218ef598b06b93bc14215826fb9558ebd853a5381f8069e2b0ace83e62b9",
+      "after_sha256": "46ce9f3bb844854707983a48658e874277681823a430a2058bb0fa53507c9b73"
+    },
+    {
+      "file": "src/xrServerEntities/inventory_space.h",
+      "before_sha256": "d320b35fbd24a55a35e56100a59850510d3afa1ad058d76289f5c21dbfae32b6",
+      "after_sha256": "d515254913ca5a5305b0a04eed98c24b9705035d6349d5b65dd212dc1c43773a"
+    }
+  ],
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "status": "REVIEW_ONLY_NOT_COMPILED_OR_RUNTIME_VERIFIED",
+  "scope": "Original configured on_item_place_change actual actor belt removal/insertion only (2 and 4); exact enum 0..5 registration. No slot/ruck callback claim; no generic fake events."
+}

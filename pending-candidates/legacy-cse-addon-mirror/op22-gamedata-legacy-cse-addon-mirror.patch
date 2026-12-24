@@ -1,0 +1,11 @@
+--- a/gamedata/scripts/ai/rx_addons.script
++++ b/gamedata/scripts/ai/rx_addons.script
+@@ -361,6 +361,8 @@
+ 			local pos = level.vertex_position(npc:level_vertex_id())
+ 			pos.x = pos.x+1
+ 			data.addon_flags = flags
++			-- STATE and UPDATE represent the same native addon field on clone conversion.
++			data.upd.addon_flags = flags
+ 			table.insert(cont,{pid = id,data = data,npc = npc:id(),sec = sect,pos = pos,lvid = npc:level_vertex_id(),gvid = npc:game_vertex_id(),at = at})
+ 		end
+ 	end	

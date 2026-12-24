@@ -1,0 +1,60 @@
+{
+  "status": "exact_combined_wave17_data_dryrun_against_isolated_wave16_no_writes",
+  "wave16_isolated_receipt_sha": "937cc28256a525cfad622fe8cb4c3783520cf04dd0e682c03da97da40d318d34",
+  "groups": [
+    {
+      "key": "legacy-quick-hud-display",
+      "ident": "LEGACY_QUICK_HUD_DISPLAY",
+      "folder": "wave17-legacy-quick-hud-display",
+      "patch_sha": "220f386fcb88d5d5610e223b0a49ffec658d1ae1dff5442dc685f5e205a154ad",
+      "manifest_sha": "3cb1148c4465045b571ec7ad5432024f041d6c907591af295f9952cfc3859e93",
+      "changes": [
+        {
+          "file": "gamedata/configs/ui/maingame.xml",
+          "before_sha256": "26580ab2181bde8a69cc82530221f8600b3c5fe6abff2ca7caf0ba8b46309597",
+          "after_sha256": "8800a9b4421f6badd5f5e94b0776beb2f3ef9fa69944a914000a86c4f46c9ca2"
+        },
+        {
+          "file": "gamedata/configs/ui/maingame_16.xml",
+          "before_sha256": "b47e46200954b961ab0a3acdd77f97fb622795532ab5e0f8e4ea4c1ff7ee3fd8",
+          "after_sha256": "5b2ffe95ec876a3873c491dff6561f8501467424df9114eea6811632bd30fabb"
+        }
+      ]
+    },
+    {
+      "key": "legacy-cse-weapon-v137",
+      "ident": "LEGACY_CSE_WEAPON_V137",
+      "folder": "legacy-cse-weapon-v137",
+      "patch_sha": "a12333bf74eab5f14f28ca9045ac65f888bf6dc6744255f7bd4a34a6cb498c7c",
+      "manifest_sha": "a57158666be1b905113488b781a5dd456c9caa99cf8bb676ea62ea111e90ab4c",
+      "changes": [
+        {
+          "file": "gamedata/scripts/m_netpk.script",
+          "before_sha256": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+          "after_sha256": "870e34947daaf1b3a1b87b29362285c2a11e85405814789a937139192f42959d"
+        }
+      ]
+    },
+    {
+      "key": "legacy-cse-addon-mirror",
+      "ident": "LEGACY_CSE_ADDON_MIRROR",
+      "folder": "legacy-cse-addon-mirror",
+      "patch_sha": "c0638aa24a4a4bc66c3ac42bc8e8829ddae4fa29e9a788fac6ccb05f1aecd0ef",
+      "manifest_sha": "fa132ae6a0f42215e0c4530a896c261abc2877dd45e1d02a55e644fb05752336",
+      "changes": [
+        {
+          "file": "gamedata/scripts/ai/rx_addons.script",
+          "before_sha256": "1be6f769babde036b2c47133407c3c4404ddd790c9cf79ea8672bcf2d7de40a1",
+          "after_sha256": "03209157ef00406c1b1b44123e5c493a120fbc0c9b607f58212be7b5f647eeb8"
+        }
+      ]
+    }
+  ],
+  "distinct_paths": 4,
+  "final_sha": {
+    "gamedata/configs/ui/maingame.xml": "8800a9b4421f6badd5f5e94b0776beb2f3ef9fa69944a914000a86c4f46c9ca2",
+    "gamedata/configs/ui/maingame_16.xml": "5b2ffe95ec876a3873c491dff6561f8501467424df9114eea6811632bd30fabb",
+    "gamedata/scripts/m_netpk.script": "870e34947daaf1b3a1b87b29362285c2a11e85405814789a937139192f42959d",
+    "gamedata/scripts/ai/rx_addons.script": "03209157ef00406c1b1b44123e5c493a120fbc0c9b607f58212be7b5f647eeb8"
+  }
+}

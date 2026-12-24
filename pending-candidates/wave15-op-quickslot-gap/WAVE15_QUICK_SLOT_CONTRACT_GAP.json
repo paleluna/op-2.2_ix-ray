@@ -1,0 +1,457 @@
+{
+  "status": "CONFIRMED_WAVE15_ORIGINAL_QUICK_SLOT_FEATURE_MISSING_NOT_SAFE_ALIAS_ONLY_FIX",
+  "scope": "Read-only exact current Wave15 source, configs, original extracted archive evidence, bounded decomp function evidence, and already observed native log. No new game/build/live/source edit. Prior report113 full Default transaction PASS refers to IX stock controls serialization only, not original OP quick-slot feature.",
+  "native_positive_prior": {
+    "report": "docs/RUNTIME_TEST_113_WAVE15_DEFAULT_CONTROLS_NATIVE_TRANSACTION_VISUAL_PASS.json",
+    "sha256": "09866ea2f6e91cec1947943d3fc6494c75271041423f79194ffb51869e3483ea",
+    "game_dll_sha256": "0a86a1a3098abc2bdfb567cb5af35f2e737b9d0d88056d66daf3e204a051eaa2",
+    "current_log_devid": "_appdata_ixray_options_controls15tx01/logs/ixray-2026.12.23-22.49.38-paleluna.log",
+    "log_sha256": "04ed6416e5453a08b1267d3966dc925c0cd37d7fba76b8ff6927d4ac92807e59",
+    "actual_missing_action_warning_lines": {
+      "use_quick_slot0": [
+        557,
+        893
+      ],
+      "use_quick_slot1": [
+        559,
+        895
+      ],
+      "use_quick_slot2": [
+        561,
+        897
+      ],
+      "use_quick_slot3": [
+        563,
+        899
+      ],
+      "use_quick_slot4": [
+        565,
+        901
+      ]
+    },
+    "legacy_mode_reports": {
+      "docs/RUNTIME_TEST_84_WAVE12_EXO_V136_PHYSICAL_ATTACH_MOVEMENT_RELOAD_EJECTION_VERIFIED.json": "9ff8b7dce7c51beda6d2daf71afbde0c6070deb027ca543e9b231f20ebbf4aab",
+      "docs/RUNTIME_TEST_114_WAVE15_SLOT14_NATIVE_AUTOPLACEMENT_VISIBLE_SAFETY_PARTIAL.json": "bf757b950bb8ede57260fd9153147bd7851aef8a9956d6fc364f691c97cb8e38"
+    }
+  },
+  "current_native_action_table": {
+    "rows": 153,
+    "actual_native_names": [
+      "quick_use_1",
+      "quick_use_2",
+      "quick_use_3",
+      "quick_use_4"
+    ],
+    "original_names_absent": [
+      "use_quick_slot0",
+      "use_quick_slot1",
+      "use_quick_slot2",
+      "use_quick_slot3",
+      "use_quick_slot4"
+    ],
+    "stock_ixray_keys": {
+      "quick_use_1": "kF1",
+      "quick_use_2": "kF2",
+      "quick_use_3": "kF3",
+      "quick_use_4": "kF4"
+    },
+    "stock_ixray_bind_file_sha": "1e52be75252ad8cff94171899bbbaf2977bd7d3f810456e60cb2c5127604d197"
+  },
+  "original_archive_inputs": {
+    "gamedata.dbz_patch_config_default_controls.ltx": {
+      "sha256": "c8d0bbd11f4747155dd476dde13454991fff8a2f38c8cb37ca95811d5e859e40",
+      "crc32": "eda1df80",
+      "size": 1268
+    },
+    "gamedata.dbz_patch_config_system.ltx": {
+      "sha256": "756136337856f079dd4849fcf049ee8c0165b7064b6e294037bed4ef2c8cbd6b",
+      "crc32": "7cabb984",
+      "size": 13662
+    },
+    "gamedata.db_bdata_0_config_ui_ui_keybinding.xml": {
+      "sha256": "c1ed3384d5eff4b3ffc5bbecc8adf7c292120c754f1853c932c4781ba55d4d87",
+      "crc32": "a3314915",
+      "size": 4519
+    },
+    "gamedata.dbz_patch_config_ui_inventory_new.xml": {
+      "sha256": "0048bab51ca85b139e5eafeeff6a07c0a09004116e5740eb29bbbcbc6e451196",
+      "crc32": "103816bc",
+      "size": 13087,
+      "original_cells": [
+        "dragdrop_quick0",
+        "dragdrop_quick1",
+        "dragdrop_quick2",
+        "dragdrop_quick3",
+        "dragdrop_quick4"
+      ]
+    },
+    "gamedata.dbz_patch_config_ui_inventory_new_16.xml": {
+      "sha256": "a0c25cfd7707a090c42e2b45dbdcc35ee16e1eb3a8e02c24f2a66baf29f2a3c8",
+      "crc32": "b81a1f7f",
+      "size": 12228,
+      "original_cells": [
+        "dragdrop_quick0",
+        "dragdrop_quick1",
+        "dragdrop_quick2",
+        "dragdrop_quick3",
+        "dragdrop_quick4"
+      ]
+    },
+    "gamedata.dbz_patch_config_ui_inventory_new_21.xml": {
+      "sha256": "d1f2824037d69ec6c39377414aa21219467b0e8c5d21f9ccba37eea637b44995",
+      "crc32": "66a281e3",
+      "size": 12958,
+      "original_cells": [
+        "dragdrop_quick0",
+        "dragdrop_quick1",
+        "dragdrop_quick2",
+        "dragdrop_quick3",
+        "dragdrop_quick4"
+      ]
+    }
+  },
+  "original_default_keys": {
+    "use_quick_slot0": "kINSERT",
+    "use_quick_slot1": "kHOME",
+    "use_quick_slot2": "kDELETE",
+    "use_quick_slot3": "kEND"
+  },
+  "original_fifth_action_default_unbound": true,
+  "current_ui_binding_file_sha": "600e53542120e2e6800d181779cab18e3f62923aaf9b1bc210a16814c8bf1ba9",
+  "current_ui_rows": [
+    "use_quick_slot0",
+    "use_quick_slot1",
+    "use_quick_slot2",
+    "use_quick_slot3",
+    "use_quick_slot4"
+  ],
+  "original_config_group_rules": {
+    "sha256": "a0232c21ff8de59bbf3a4a179d0ea9818d6dfec919e147577d6008a340b1adea",
+    "groups": {
+      "quick_slots_main": [
+        "groups=group0,group1,group2"
+      ],
+      "group0": [
+        "count=2",
+        "allow=steel_arms"
+      ],
+      "group1": [
+        "count=5",
+        "allow=medicine,food"
+      ],
+      "group2": [
+        "count=2",
+        "allow=other"
+      ]
+    },
+    "allowed_category_counts": {
+      "medicine": 9,
+      "food": 12,
+      "other": 9,
+      "steel_arms": 42
+    },
+    "note": "Counts 2/5/2 refer to config group capacities/limits read by original constructor; do not infer nine visible slots. Constructor explicitly creates five action-indexed entries independently."
+  },
+  "legacy_ui_layout": {
+    "inventory_new.xml": {
+      "sha256": "e8f61fd7c12f51de088cf14f6f5e58e7f83214e9b24349591fd3013978dc4f4b",
+      "cells": []
+    },
+    "inventory_new_16.xml": {
+      "sha256": "d1ebaa9a2dbe9c2b9784cba768f78d1507fce76ba70c0b5c455a4d29aec09250",
+      "cells": []
+    },
+    "inventory_new_21.xml": {
+      "sha256": "d1f2824037d69ec6c39377414aa21219467b0e8c5d21f9ccba37eea637b44995",
+      "cells": [
+        "dragdrop_quick0",
+        "dragdrop_quick1",
+        "dragdrop_quick2",
+        "dragdrop_quick3",
+        "dragdrop_quick4"
+      ]
+    }
+  },
+  "actor_menu_xml_absent": true,
+  "current_quickslots_panel_xml": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "native_source_evidence": [
+    {
+      "file": "xrEngine/xr_level_controller.cpp",
+      "sha256": "1f6ffdbaa8e668a7a696765160969a3153c36593e816d7e6ea6e7ac27b280995",
+      "anchors": {
+        "{ \"quick_use_1\"": [
+          92
+        ],
+        "{ \"quick_use_4\"": [
+          95
+        ]
+      }
+    },
+    {
+      "file": "xrEngine/xr_level_controller.h",
+      "sha256": "8f90580f82214e1a3a83851086387b02a61850029e92af500c899ad6b058dcce",
+      "anchors": {
+        "kQUICK_USE_1,": [
+          82
+        ],
+        "kQUICK_USE_4,": [
+          85
+        ]
+      }
+    },
+    {
+      "file": "xrGame/ActorInput.cpp",
+      "sha256": "fe2ba117831feabfb42291b69c41a197a1f62758a223802efbe4bdc3ad8f0ebd",
+      "anchors": {
+        "ActorQuickSlotUse(bind)": [
+          307,
+          1178
+        ],
+        "void CActor::ActorQuickSlotUse(int cmd)": [
+          2650
+        ],
+        "!CurrentGameUI()->ActorMenu() || !CurrentGameUI()->ActorMenu()->m_pQuickSlot": [
+          2663
+        ],
+        "g_quick_use_slots[cmd - kQUICK_USE_1]": [
+          2668
+        ],
+        "inventory().Eat(best_itm)": [
+          2688
+        ],
+        "m_pQuickSlot->ReloadReferences(this)": [
+          2696
+        ]
+      }
+    },
+    {
+      "file": "xrGame/ui/UIGameCustom.cpp",
+      "sha256": "0ee8e5e5967f696405ae16c1ba150664ee3c8f13a0bf30e458d7af5fa5eb7ece",
+      "anchors": {
+        "m_ActorMenu(nullptr)": [
+          51
+        ],
+        "inventoryXml.Load(CONFIG_PATH, UI_PATH, \"actor_menu.xml\")": [
+          623
+        ],
+        "m_ActorMenu\t\t\t\t= new CUIActorMenu": [
+          625
+        ],
+        "m_InventoryMenu\t\t\t= new CUIInventoryWnd": [
+          630
+        ]
+      }
+    },
+    {
+      "file": "xrGame/ui/UIGameCustom.h",
+      "sha256": "99dcaf29851888e56506e4a36009127b7beafdd795fd56169150d8f81c18b371",
+      "anchors": {
+        "const { return m_ActorMenu; }": [
+          168
+        ]
+      }
+    },
+    {
+      "file": "xrGame/ui/UIActorMenuInitialize.cpp",
+      "sha256": "f15f75d33c70143d5cce4465c368e3605390c748f81f26a844d2efc87dd8eb32",
+      "anchors": {
+        "uiXml.NavigateToNode(\"dragdrop_quick_slots\")": [
+          126
+        ],
+        "CreateDragDropReferenceList(uiXml, \"dragdrop_quick_slots\", this)": [
+          128
+        ]
+      }
+    },
+    {
+      "file": "xrGame/ui/UIActorMenuBase.h",
+      "sha256": "c37a90b538b80c9f8907e369855dfb5c36fa553b7aff7e4a1d2db41131905d63",
+      "anchors": {
+        "CUIDragDropReferenceList*\tm_pQuickSlot = nullptr": [
+          371
+        ]
+      }
+    },
+    {
+      "file": "xrGame/ui/UIActorMenuBase_props.cpp",
+      "sha256": "d71d38005366ade2230cb20e28dd5a065507c5d426089010ac8c8726976b899b",
+      "anchors": {
+        "PropertiesBoxForQuickSlots": [
+          57,
+          245
+        ],
+        "cell_item == nullptr || m_pQuickSlot == nullptr": [
+          247
+        ],
+        "INVENTORY_TO_QUICK_SLOT_4": [
+          276,
+          1179
+        ]
+      }
+    },
+    {
+      "file": "xrGame/ui/UIInventoryWnd.cpp",
+      "sha256": "c6419c0b30c0babec1812c71b42a82e65e177aee7f7f595e0e60410d6a689dc4",
+      "anchors": {
+        "#define\t\t\t\tINVENTORY_XML": [
+          39
+        ],
+        "inherited::InitSlots": [
+          156
+        ]
+      }
+    },
+    {
+      "file": "xrGame/Actor.cpp",
+      "sha256": "3ec634938f98804a0a1e66829cfa99a95f95351062335381032472df0e8f7fb1",
+      "anchors": {
+        "g_quick_use_slots[4]": [
+          106
+        ]
+      }
+    },
+    {
+      "file": "xrGame/Actor_Network.cpp",
+      "sha256": "5608b8bd29fa18c454862d75b3ef0434937c55e69876c7527231264fa56568c8",
+      "anchors": {
+        "output_packet.w_stringZ(g_quick_use_slots[0])": [
+          1640
+        ],
+        "output_packet.w_stringZ(g_quick_use_slots[3])": [
+          1643
+        ],
+        "input_packet.r_stringZ(g_quick_use_slots[0]": [
+          1687
+        ],
+        "input_packet.r_stringZ(g_quick_use_slots[3]": [
+          1690
+        ]
+      }
+    },
+    {
+      "file": "xrGame/console_commands.cpp",
+      "sha256": "b19944b99d8dc3dc4c9521ef66586ae1449f2a769e9c5f1e465c655e461c154e",
+      "anchors": {
+        "\"slot_0\", g_quick_use_slots[0]": [
+          3109
+        ],
+        "\"slot_3\", g_quick_use_slots[3]": [
+          3112
+        ]
+      }
+    },
+    {
+      "file": "xrGame/ui/UIMainIngameWnd.cpp",
+      "sha256": "78987b45777eb61f918572a0b1054c75eb9c5c7f36cc8256047931db8d3fc917",
+      "anchors": {
+        "const int quickSlotCount": [
+          584
+        ],
+        "QuickSlotFx.reserve(4)": [
+          588
+        ]
+      }
+    }
+  ],
+  "decompiled_original": {
+    "module": "xrGame.dll/pseudocode.c",
+    "sha256": "5925245a354098fe92a3f2d4ee57c9bfec131a22bf96c402b940a3169f0b39cb",
+    "functions": {
+      "FUN_1805d6330": {
+        "start_line": 889096,
+        "end_line": 889151,
+        "decomp_function_sha256": "b190d731906c5bfeaf6f5748e8e34cd382ce7eed499ad6d40fde7d5adfca9f5d",
+        "anchors": {
+          "FUN_1805d6ee0": [
+            889138
+          ],
+          "FUN_1805f8250": [
+            889144
+          ]
+        }
+      },
+      "FUN_1805d6710": {
+        "start_line": 889216,
+        "end_line": 889352,
+        "decomp_function_sha256": "147a85e88fe725d355cb1a96316fd8f0dac4f02f7c5d2ac8f0aeb9468d4792e7",
+        "anchors": {
+          "quick_slots_main": [
+            889275,
+            889286
+          ],
+          "\"groups\"": [
+            889286
+          ],
+          "\"count\"": [
+            889307
+          ],
+          "\"allow\"": [
+            889314
+          ],
+          "local_188 < 5": [
+            889341
+          ],
+          "local_188 + 0x52": [
+            889343
+          ]
+        }
+      },
+      "FUN_1805d6ee0": {
+        "start_line": 889408,
+        "end_line": 889450,
+        "decomp_function_sha256": "d21ce2f1aa8a473fcd9663299d947620636623e80a037916714d790731a17f66",
+        "anchors": {
+          "FUN_1805d6ee0": [
+            889408,
+            889410
+          ]
+        }
+      },
+      "FUN_1805f8250": {
+        "start_line": 904589,
+        "end_line": 904621,
+        "decomp_function_sha256": "1ad17a2830c3914c3dfcc7b73c992e8f1a3415b8d3653639d0521fa2feda7eb1",
+        "anchors": {
+          "FUN_1805f8250": [
+            904589,
+            904591
+          ],
+          "CUIQuickSlot::RTTI_Type_Descriptor": [
+            904611
+          ]
+        }
+      },
+      "FUN_180799140": {
+        "start_line": 1062688,
+        "end_line": 1063724,
+        "decomp_function_sha256": "da32508130b7c1487ff962f0f75d6f841b90687cf4893066c6dc1e510ab625ec",
+        "anchors": {
+          "kUSE_QUICK_SLOT4": [
+            1063523
+          ],
+          "kUSE_QUICK_SLOT0": [
+            1063531
+          ]
+        }
+      }
+    },
+    "observations": [
+      "FUN_180799140 registers five distinct action ordinals 0x52..0x56.",
+      "FUN_1805d6710 reads mandatory group list, counts and allow categories, populates group data then creates exactly five entries keyed by 0x52+i.",
+      "FUN_1805d6330 calls slot activation; on success and valid level/UI calls FUN_1805f8250 to notify CUIQuickSlot widget with matching ordinal.",
+      "Do not identify unproven original function names beyond explicit QuickSlots.cpp/CQuickSlots constructor fatal strings and RTTI; exact selector/item type behavior needs independent analysis."
+    ]
+  },
+  "static_negative_case": "Renaming even four original XML actions to existing quick_use_1..4 only removes missing-action diagnostics but runtime exits at CurrentGameUI()->ActorMenu() == nullptr because OP runs legacy CUIInventoryWnd. Even bypassing that guard cannot recover original fifth action, original groups/allow logic, or assignment/drop lifecycle and save data. Original five physical layout nodes absent in two active common-aspect XMLs; existing native current storage/console serialization is four names and modern-only UI references.",
+  "safe_next_candidate_requirements": [
+    "Use distinct appended native OP actions (do not reuse legacy numeric IDs as new native ordinals); keep all unrelated native bindings and 153 existing action IDs stable.",
+    "Recover source exact original group restriction, assignment/drop, selection/use, and HUD semantics from CQuickSlots decomp, original XML and original runtime baseline (read-only original if needed), not generic four-slot aliases.",
+    "Keep legacy CUIInventoryWnd path and modern CUIActorMenu behavior independent. Evaluate original five cells per aspect including 16/4:3 and 21; preserve slot14/restored inventory geometry.",
+    "Define storage persistence explicitly for five entries, version/gate native fresh IX save schema if needed, old OP saves out of scope; preserve unrelated current inventory state and defaults.",
+    "Runtime acceptance isolated with actual safe actor and original key/controller/assignment: all five available, actual same-section consumption/use or appropriate non-consumable behavior, denied incompatible assignment, clear/reassign, HUD/label, native save/reload; source reference ID/section inventory custody plus screenshot. No dummy binds, no forced story/actor state, no physical-input claim without actual native input."
+  ],
+  "candidate": "No deployable patch staged; alias-only fix disproved by source and actual native UI mode. A native compatibility lane is required to preserve original behavior; present audit is bounded proof and precise acceptance specification, not full implementation."
+}

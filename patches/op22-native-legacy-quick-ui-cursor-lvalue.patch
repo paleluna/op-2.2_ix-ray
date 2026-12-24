@@ -1,0 +1,23 @@
+--- a/src/xrGame/ui/UIInventoryWnd.cpp
++++ b/src/xrGame/ui/UIInventoryWnd.cpp
+@@ -229,7 +229,9 @@
+     Frect targetRect;
+     target->GetAbsoluteRect(targetRect);
+     if (!actor || !IsShown() || !source || !cell || !cell->IsOwnerListValid() ||
+-        cell->OwnerList() != source || !targetRect.in(GetUICursor().GetCursorPosition())) return true;
++        cell->OwnerList() != source) return true;
++    Fvector2 cursorPos = GetUICursor().GetCursorPosition();
++    if (!targetRect.in(cursorPos)) return true;
+     bool physicalSource = source == GetActorList() || source == GetBeltList();
+     for (u8 i = 1; i <= LAST_SLOT; ++i)
+         physicalSource = physicalSource || source == m_pInvList[i];
+@@ -257,7 +259,8 @@
+     {
+         Frect targetRect;
+         m_op22QuickLists[targetIndex]->GetAbsoluteRect(targetRect);
+-        if (targetRect.in(GetUICursor().GetCursorPosition()))
++        Fvector2 cursorPos = GetUICursor().GetCursorPosition();
++        if (targetRect.in(cursorPos))
+             actor->Op22MoveQuickSlot(u8(sourceIndex), u8(targetIndex));
+     }
+     else actor->Op22ClearQuickSlot(u8(sourceIndex)); // original drag outside quick area removes reference only

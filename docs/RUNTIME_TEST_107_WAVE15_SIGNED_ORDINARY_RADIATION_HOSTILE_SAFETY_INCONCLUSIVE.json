@@ -1,0 +1,95 @@
+{
+  "status": "ACTUAL_WAVE15_ORDINARY_SIGNED_ACTOR_RADIATION_INCONCLUSIVE_HOSTILE_PROXIMITY_SAFETY_ABORT",
+  "scope": "One bounded isolated Wave14 native fresh IX v137 mechanics fixture, optional synthetic medkit was authorized but not reached; actual normal HUD and read-only safety observation. Does not test active signed actor radiation or any synthetic consumption, no story claim. No ordinary route movement, no input dispatch, no item creation, no actor setters, no new save.",
+  "controlled_pid": 15300,
+  "clean_normal_close": true,
+  "native_runner_sha256": "87b28831fc0df7677dc7d7e2ae24de85d64f75896330b7f691a663a7568e539a",
+  "native_runner": {
+    "test": "wave14-ordinary-rad-radmed01",
+    "bin": "bin_ixray_wave14",
+    "command": "-fsltx fsgame_ordinary_rad_radmed01.ltx -silent_error_mode -start server(op22_ordinary_rad_radmed01_seed/single/alife/load) client(localhost)",
+    "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "natural_exit": true,
+    "ended_by_test": false,
+    "termination_reason": "natural_exit",
+    "elapsed_seconds": 55.9,
+    "exit_code": 0,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-22.20.41-paleluna.log",
+    "log_sha256": "1101258869F04CFE2AE0E235D4996928DF529DEF73F46012BD9ADF61A9C985AF",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [],
+    "fatal_fields": [],
+    "stack": [],
+    "reached_new_game": false
+  },
+  "manifest_sha256": "1fa5416409e88cea0210ca2559b06ac5c91465ed3dfb68582c9ed68009530940",
+  "probe_sha256": "a580ec1a4f589934ff8488e4973e9bba442268e0d97395b0c59ac19d0f5ce15b",
+  "runtime_log_sha256": "1101258869f04cfe2ae0e235d4996928df529def73f46012bd9adf61a9c985af",
+  "native_log_citations": [
+    {
+      "line": 717,
+      "text": "OP22 ORDINARY RADIATION FIXTURE TELEMETRY phase=waiting_natural_recovery hp=0.4024974 rad=0.0000000 bleed=0.0000000 psy=1.0000000 power=1.0000000 time_factor=5.0000 native_hits=0 wall_ms=36541"
+    },
+    {
+      "line": 718,
+      "text": "OP22 ORDINARY RADIATION FIXTURE TELEMETRY phase=terminal hp=0.4024974 rad=0.0000000 bleed=0.0000000 psy=1.0000000 power=1.0000000 time_factor=5.0000 native_hits=0 wall_ms=36541"
+    },
+    {
+      "line": 719,
+      "text": "OP22 ORDINARY RADIATION FIXTURE SIGNED_EXPOSURE_PARTIAL reason=hostile_within_30m_id_38943 sources_zeroed=true no_save=true no_actor_setters=true"
+    }
+  ],
+  "fixture_checker_exit0": true,
+  "actual_probe": [
+    "TELEMETRY phase=waiting_natural_recovery hp=0.4024974 rad=0.0000000 bleed=0.0000000 psy=1.0000000 power=1.0000000 time_factor=5.0000 native_hits=0 wall_ms=36541",
+    "TELEMETRY phase=terminal hp=0.4024974 rad=0.0000000 bleed=0.0000000 psy=1.0000000 power=1.0000000 time_factor=5.0000 native_hits=0 wall_ms=36541",
+    "SIGNED_EXPOSURE_PARTIAL reason=hostile_within_30m_id_38943 sources_zeroed=true no_save=true no_actor_setters=true"
+  ],
+  "actual_safety": {
+    "raw_input_hp": 0.39644449949264526,
+    "actual_hp": 0.4024974,
+    "radiation": 0,
+    "bleeding": 0,
+    "psy_health": 1,
+    "power": 1,
+    "native_game_time_factor": 5,
+    "native_hit_events": 0,
+    "physical_input_guard_passed_before_hostile_gate": true,
+    "actual_hostile_id": 38943,
+    "actual_hostile_distance_bound": "strictly less than 30m; precise live distance not logged",
+    "raw_seed_same_id_evidence": {
+      "id": 38943,
+      "section": "rat_strong",
+      "name": "rat_strong38943",
+      "state_sha256": "2ab86fc98b3bbefaef70db8836f3e7b7d383e54060317413750e3c6189c18804",
+      "out": [],
+      "in": [
+        6090
+      ],
+      "seed_position": [
+        97.70391845703125,
+        0.6978157758712769,
+        480.48553466796875
+      ],
+      "seed_distance_from_actor_m": 25.762063006456728
+    },
+    "raw_evidence_sha256": "d95e63abc8cc0aeaeaf336798db642e254bd8e8c070d10f40110ccae1c0ca950"
+  },
+  "medkit_creation_count": 0,
+  "native_input_dispatch_count": 0,
+  "ordinary_source_creation_count": 0,
+  "exposure_windows": 0,
+  "active_actor_exposure_claimed": false,
+  "sources_zeroed_marker_meaning": "no sources were created; cleanup vacuous",
+  "live_tree_unchanged_verified": true,
+  "native_stage_sha256": "326945eb68b1dbe47f3ea1e0b481b283103954718cab0bf1a4f484f1032cf1d1",
+  "native_build_verified_sha256": "df7ed2107db8bfc64d6564e9e6f05bf28b99c443fa997b04df620b7599e285dd",
+  "native_game_sha256": "5e774e941ab49687635189aa1c530ee571e90bf5d0e410c70cb8929d03590c25",
+  "live_schema_sha256": "ed00c47735ec6d62f46c8b513766305cfd4183c0f229bab5114585c53107aab8",
+  "paired_system_sha256": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+  "immutable_seed_sha256": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "no_new_save": true,
+  "next_fixture_plan": "No retry on this same hazardous seed or threshold lowering. Prefer a later genuinely verified safe Cordon checkpoint, stationary normal HUD, no hostile within30m/anomaly, health>.52 (or >.30 before one explicitly synthetic original bound medkit, same strict guard). Fresh exact .scop and SHA, no original story/position/health setters and no pre-owned controls. Separate synthetic repositioning only if legitimate exact native relocation to verified safe AI point is independently proven; prior synDoc relocation failure leaves this unverified. If neither source available, defer active actor exposure."
+}

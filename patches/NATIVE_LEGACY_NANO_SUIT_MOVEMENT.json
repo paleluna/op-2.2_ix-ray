@@ -1,0 +1,47 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "df5e987b7c26425eae9ffd39ce025b269ca72ed09096d67dc06c1d7899f8d832",
+  "files": [
+    {
+      "file": "src/xrGame/script_game_object.h",
+      "before_sha256": "0f7df13ac9ea84c045ae5b795602b4dfc73f32a6b57e6dad005e577e33d48ba9",
+      "after_sha256": "dd06cc1e1755166025a96f04bacc18dbabf308c3bd9bdcdb1a23c26004ada40b"
+    },
+    {
+      "file": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "before_sha256": "3dc2531f8193348de8e7e704827af4652e16c2a9540aaac885242e83d3734445",
+      "after_sha256": "13bd54c692a8bc1b7ab3a085be9aef97ced27246e61455171ed72f0d3a98f746"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script2.cpp",
+      "before_sha256": "9dfd495b1a38d654cae5221230f879307d5f2b01a2b08bb00f126baea3a1921d",
+      "after_sha256": "11b24e72d1a59cdbc6f6748d6ee3cf674b4cbb2be581b0e5229bdd1ae338d381"
+    }
+  ],
+  "scope": "Exact original game_object read/write run_factor and sprint_factor aliases onto existing IX actor movement fields. Actor-only crash threshold forwarding to existing native SetCrashSpeeds with valid finite ordered pair and movement guards. No movement equation, gameplay callback, config, binder, save, or legacy/generic method change. Native compile/runtime not yet tested.",
+  "validation": {
+    "status": "exact_native_patch_replay_actual_original_binder_lua_dll_mock_and_guard_model_PASS",
+    "native_build_or_runtime": false,
+    "native_exact_files": 3,
+    "mock_equip_remove_calls": 40,
+    "mock_property_or_threshold_writes": 120,
+    "independent_guard_cases": 968,
+    "guard_valid": 21,
+    "guard_blocked": 947,
+    "original_baseline": {
+      "run_coef": 2.1,
+      "sprint_koef": 2.6,
+      "ph_crash_speed_min": 14.0,
+      "ph_crash_speed_max": 30.0
+    },
+    "original_equipped": {
+      "run_coef": 2.625,
+      "sprint_koef": 3.25,
+      "ph_crash_speed_min": 17.5,
+      "ph_crash_speed_max": 37.5
+    },
+    "lua_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "source_binder_config_unchanged": true,
+    "scope": "Pure model not native registration/runtime proof; current actual original binder methods exercised against modeled alias recipient. No physics collision or game-state tests."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "status": "deployed_exact_wave15_pair_on_dev",
+  "scope": "Verified separate native Wave15 bin, isolated actual slot14 auto placement/visual and original labels, native satiety positive HP rate, controls Apply and queue native save/reload; physical outfit repair remains compiled, exact model and actual setup only, manually verify genuine drag; shotgun hand context/hotkeys/save remain partial. No old bin overwrite, original installation unchanged.",
+  "build_sha256": "f305f513f404271c59acd33c199089e35ead67320fd778c81a09c35a8897ef52",
+  "stage_sha256": "21af6860eb7b87c9041e1995c60111a791fcd2990f4d087b39550950a29fa3d4",
+  "groups": [
+    {
+      "operation": "apply",
+      "patch_sha256": "e2fb08a2e4365fa95dcee664ced0c47a43266c210c0ac60edd0d51b42c6de2fe",
+      "files": [
+        {
+          "file": "gamedata/configs/system.ltx",
+          "sha256": "11823733c7e9a135c02862794ab154d0cae6b1abc2bbab2e9eac36edaad21f8d"
+        }
+      ],
+      "patch": "op22-gamedata-shotgun-slot14-config.patch"
+    },
+    {
+      "operation": "apply",
+      "patch_sha256": "8f4adecf1b4ba97cdaefbab43e43c23bd2a9b93cd9f94c8757dd31f9c0e72c6a",
+      "files": [
+        {
+          "file": "gamedata/configs/system.ltx",
+          "sha256": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848"
+        }
+      ],
+      "patch": "op22-gamedata-legacy-satiety-after-shotgun-slot14.patch"
+    },
+    {
+      "operation": "apply",
+      "patch_sha256": "4031034b6c3dfea60e5ecacc5e08ddc9be02ec17c38e012420561ffe1d6ee186",
+      "files": [
+        {
+          "file": "gamedata/configs/ui/inventory_new_16.xml",
+          "sha256": "d1ebaa9a2dbe9c2b9784cba768f78d1507fce76ba70c0b5c455a4d29aec09250"
+        },
+        {
+          "file": "gamedata/configs/ui/inventory_new.xml",
+          "sha256": "e8f61fd7c12f51de088cf14f6f5e58e7f83214e9b24349591fd3013978dc4f4b"
+        }
+      ],
+      "patch": "op22-gamedata-shotgun-slot14-ui.patch"
+    },
+    {
+      "operation": "apply",
+      "patch_sha256": "f9a6aa5167e455f474d5f25f0004b6745a0f6f3c951f177a017db9a220deff07",
+      "files": [
+        {
+          "file": "gamedata/configs/text/rus/ui_st_keybinding.xml",
+          "sha256": "129d780856e0b9ea9c2dd65d24e806c2804a8d0eac4f475336d40cc93afd1958"
+        },
+        {
+          "file": "gamedata/configs/text/rus/ui_st_ixray.xml",
+          "sha256": "b452a29c26acb6c893f2d63f1617d91f949ed4faef316a8dcabd1cd7f3a96d46"
+        },
+        {
+          "file": "gamedata/configs/text/eng/ui_st_keybinding.xml",
+          "sha256": "e5e9c0aa9a8d8a55031d1ac6c2e1292bb111fb83cbe005968fad8e857f90d732"
+        },
+        {
+          "file": "gamedata/configs/text/eng/ui_st_ixray.xml",
+          "sha256": "892571a565bea625f68a1a31d70819eda391dfd174912672688a0a82eca2939d"
+        }
+      ],
+      "patch": "op22-gamedata-shotgun-slot14-labels.patch"
+    },
+    {
+      "operation": "apply",
+      "patch_sha256": "6c3b40fc14b073879a55e6cf78e41bd35d1d1832894c8b15b565e5e9e8533f46",
+      "files": [
+        {
+          "file": "gamedata/scripts/repair_check.script",
+          "sha256": "fa8df49ae001ec2e5893cf7d55ab8360a3d866d772e82566ad8d145c98e80184"
+        }
+      ],
+      "patch": "op22-gamedata-legacy-outfit-repair-drop.patch"
+    },
+    {
+      "operation": "apply",
+      "patch_sha256": "3e31f35cc8f22d34bbeb178911649e64b8dc44957574987731dd0f57704d65ff",
+      "files": [
+        {
+          "file": "gamedata/scripts/ui/ui_mm_opt_creator.script",
+          "sha256": "d6ef0a3aa734fec9e49cbed5afece39ff87d8f49bb55a410a87a24744b2457db"
+        }
+      ],
+      "patch": "op22-gamedata-wave15-menu-difficulty-inventory-guard.patch"
+    },
+    {
+      "operation": "apply",
+      "patch_sha256": "8bdcc247a6cbe88294b1a97b83d547f877d341a3de12741d034c8ef8fcddbeb5",
+      "files": [
+        {
+          "file": "gamedata/scripts/op22_compat.script",
+          "sha256": "a2dbb64d06a46e47716d60eb707e7f11590625af97c66a92fec1166e42179296"
+        }
+      ],
+      "patch": "op22-gamedata-prerandom-original-ring.patch"
+    }
+  ]
+}

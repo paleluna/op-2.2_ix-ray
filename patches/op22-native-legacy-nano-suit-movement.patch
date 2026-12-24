@@ -1,0 +1,69 @@
+--- a/src/xrGame/script_game_object.h
++++ b/src/xrGame/script_game_object.h
+@@ -1064,6 +1064,7 @@
+ 			void        SetActorSprintKoef(float sprint_koef);
+ 			float       GetActorRunCoef() const;
+ 			void        SetActorRunCoef(float run_coef);
++			void        SetActorCrashSpeeds(float min_speed, float max_speed);
+ 			float       GetActorRunBackCoef() const;
+ 			void        SetActorRunBackCoef(float run_back_coef);
+ 			void		SetCharacterIcon(const char* iconName);
+--- a/src/xrGame/script_game_object_inventory_owner.cpp
++++ b/src/xrGame/script_game_object_inventory_owner.cpp
+@@ -12,6 +12,9 @@
+ #include "character_info.h"
+ #include "GameTask.h"
+ #include "Actor.h"
++#include "CharacterPhysicsSupport.h"
++#include "PHMovementControl.h"
++#include <cmath>
+ #include "Level.h"
+ #include "../xrEngine/date_time.h"
+ #include "UIGameSP.h"
+@@ -2608,6 +2611,34 @@
+ 	}
+ }
+ 
++// OP22 nano-suit uses the same native crash-speed pair as CActor::Load.
++void CScriptGameObject::SetActorCrashSpeeds(float min_speed, float max_speed)
++{
++    CActor* actor = object().cast_actor();
++    if (!actor)
++    {
++        ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "CActor : cannot access class member SetActorCrashSpeeds!");
++        return;
++    }
++
++    // Both thresholds participate in native collision divisions. Refuse an
++    // invalid pair instead of altering either field or hiding a native error.
++    if (!std::isfinite(min_speed) || !std::isfinite(max_speed) || min_speed < 0.f || max_speed <= min_speed)
++    {
++        ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "SetActorCrashSpeeds: invalid crash speed thresholds!");
++        return;
++    }
++
++    auto* support = actor->character_physics_support();
++    auto* movement = support ? support->movement() : nullptr;
++    if (!movement)
++    {
++        ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "SetActorCrashSpeeds: actor movement is unavailable!");
++        return;
++    }
++    movement->SetCrashSpeeds(min_speed, max_speed);
++}
++
+ float CScriptGameObject::GetActorRunBackCoef() const
+ {
+ 	if (CActor* pActor = object().cast_actor())
+--- a/src/xrGame/script_game_object_script2.cpp
++++ b/src/xrGame/script_game_object_script2.cpp
+@@ -81,6 +81,9 @@
+ 		.property("radiation",				&CScriptGameObject::GetRadiation,		&CScriptGameObject::SetRadiation)
+ 		.property("morale",					&CScriptGameObject::GetMorale,			&CScriptGameObject::SetMorale)
+ 		.property("bleeding",				&CScriptGameObject::GetBleeding,		&CScriptGameObject::SetBleeding)
++		.property("run_factor", &CScriptGameObject::GetActorRunCoef, &CScriptGameObject::SetActorRunCoef)
++		.property("sprint_factor", &CScriptGameObject::GetActorSprintKoef, &CScriptGameObject::SetActorSprintKoef)
++		.def("set_crash_speeds", &CScriptGameObject::SetActorCrashSpeeds)
+ 		.property("thirst",					&CScriptGameObject::GetThirst,			&CScriptGameObject::SetThirst)
+ 		.property("sleepiness",				&CScriptGameObject::GetSleepiness,		&CScriptGameObject::SetSleepiness)
+ 		.property("intoxication",			&CScriptGameObject::GetIntoxication,	&CScriptGameObject::SetIntoxication)

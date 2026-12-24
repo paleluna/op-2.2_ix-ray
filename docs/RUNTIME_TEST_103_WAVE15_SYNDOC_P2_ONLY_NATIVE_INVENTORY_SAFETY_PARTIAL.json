@@ -1,0 +1,329 @@
+{
+  "status": "ACTUAL_SYNTHETIC_DOCTOR_PREREQUISITES_REPEAT_PASS_NATIVE_POTION_UI_OPEN_PASS_TARGET_NOT_REACHED_SAFETY_PARTIAL",
+  "scope": "Explicit synthetic original dialogue side effects; no fixture relocation; no actual Doctor dialogue, potion consumption, level change, or natural campaign claim.",
+  "actual_controlled_PID": 9764,
+  "actual_runner_elapsed_seconds": 99.8,
+  "native_runner_exit_code": 0,
+  "normal_controlled_exit": true,
+  "actual_no_new_save_files": true,
+  "source_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "actual_manifest_sha": "b43f8126e12bc261583503b68aded3f9e855de0b888610d958d36337a773afc6",
+  "probe_verifier_sha": "b1cf4a4ab50431fae65434992d79b12e9ca71e965883ec7d37fe54ffc86aae1c",
+  "actual_runner": {
+    "test": "wave15-syndoc02",
+    "bin": "bin_ixray_wave14",
+    "command": "-fsltx fsgame_early_syndoc02.ltx -silent_error_mode -start server(firstquest_native/single/alife/load) client(localhost)",
+    "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "natural_exit": true,
+    "ended_by_test": false,
+    "termination_reason": "natural_exit",
+    "elapsed_seconds": 99.8,
+    "exit_code": 0,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-22.04.43-paleluna.log",
+    "log_sha256": "4C995A8A75AE08131987075E0FA72198F92F2F3ADB46D7CF64BF45E81E1E0BA8",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [],
+    "fatal_fields": [],
+    "stack": [],
+    "reached_new_game": false
+  },
+  "native_stage_sha": "326945eb68b1dbe47f3ea1e0b481b283103954718cab0bf1a4f484f1032cf1d1",
+  "native_stage_verified": {
+    "bin": "bin_ixray_wave14",
+    "stage_sha": "326945eb68b1dbe47f3ea1e0b481b283103954718cab0bf1a4f484f1032cf1d1",
+    "verified_sha": "df7ed2107db8bfc64d6564e9e6f05bf28b99c443fa997b04df620b7599e285dd",
+    "files": {
+      "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+      "xrGame.dll": "5e774e941ab49687635189aa1c530ee571e90bf5d0e410c70cb8929d03590c25",
+      "xrScripts.dll": "bdc53bbc540193e2e38402375f5b69e77b978088baf129879c5416ea03148a59",
+      "xrCore.dll": "14a6136b8af4b2f9394af51ab8a9a37aaa7ff85b796f0646b05a647cf9a15e1b",
+      "xrEngineCore.dll": "d127428f40b59d15c84f75d34bd65c0a97a8222c9ef7104fec05ffbfa6c9898d",
+      "xrUI.dll": "9799b70e8b26ccabe9c974013577b373f840ff6cecd79ba7b453fc52ccdb86c7",
+      "xrRender_R2.dll": "ea546841cd73341fc72a3fdef5bfa769d09100089343724d36bd5aaa25e0e520",
+      "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+      "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+      "xrEngine.pdb": "7416150a2f964b00cad6fe01e11b1c1b3655b86e48676cab41578648c385c762",
+      "xrGame.pdb": "7ed055f58662c1207a4358bf55564260768b44296e1c89ebf04395851f62dc09",
+      "xrScripts.pdb": "96f3e30c05149198edfb2a320afd33828ca36963dd1f108b4cfd70c6580fbc52",
+      "xrCore.pdb": "d0ea3f7ac8496329b7fe051c80cb2c1cf11553b88c4ed32c84eb33a0b95e5651",
+      "xrEngineCore.pdb": "a84c4efa0321b879674b2c0da7f736bda00e640a42c24c00e6bca2dfd83b2885",
+      "xrUI.pdb": "1161a36afac01bd37dc9e8c86892922ab92f0338366c939438de57a5c749015c",
+      "xrRender_R2.pdb": "38fd19b4c400eaf5a69c2406733adea56e73cdd02cd2217d6c7856822717c470"
+    },
+    "file_stamps": {
+      "xrEngine.exe": {
+        "size": 9019904,
+        "mtime_ns": 1798032132000000000
+      },
+      "xrGame.dll": {
+        "size": 28871680,
+        "mtime_ns": 1798048948000000000
+      },
+      "xrScripts.dll": {
+        "size": 2194944,
+        "mtime_ns": 1798031766000000000
+      },
+      "xrCore.dll": {
+        "size": 3061248,
+        "mtime_ns": 1798023434000000000
+      },
+      "xrEngineCore.dll": {
+        "size": 2905088,
+        "mtime_ns": 1798043222000000000
+      },
+      "xrUI.dll": {
+        "size": 2695680,
+        "mtime_ns": 1798048750000000000
+      },
+      "xrRender_R2.dll": {
+        "size": 3807744,
+        "mtime_ns": 1798043312000000000
+      },
+      "lua51.dll": {
+        "size": 552960,
+        "mtime_ns": 1798011956000000000
+      },
+      "lzo2.dll": {
+        "size": 182784,
+        "mtime_ns": 1798011956000000000
+      },
+      "xrEngine.pdb": {
+        "size": 11218944,
+        "mtime_ns": 1798032132000000000
+      },
+      "xrGame.pdb": {
+        "size": 308490240,
+        "mtime_ns": 1798048948000000000
+      },
+      "xrScripts.pdb": {
+        "size": 29102080,
+        "mtime_ns": 1798031766000000000
+      },
+      "xrCore.pdb": {
+        "size": 29716480,
+        "mtime_ns": 1798023434000000000
+      },
+      "xrEngineCore.pdb": {
+        "size": 29396992,
+        "mtime_ns": 1798043222000000000
+      },
+      "xrUI.pdb": {
+        "size": 33255424,
+        "mtime_ns": 1798048750000000000
+      },
+      "xrRender_R2.pdb": {
+        "size": 42979328,
+        "mtime_ns": 1798043312000000000
+      }
+    },
+    "codeview": {
+      "xrEngine.exe": {
+        "pdb": "xrEngine.pdb",
+        "guid": "d07a1d8f-36b5-43ec-8f68-bb97daa96ec3",
+        "age": 3
+      },
+      "xrGame.dll": {
+        "pdb": "xrGame.pdb",
+        "guid": "2243534b-1040-414b-b51d-3302412b049b",
+        "age": 1
+      },
+      "xrScripts.dll": {
+        "pdb": "xrScripts.pdb",
+        "guid": "9ee5c1be-cccc-4cd8-9d79-f9229d2d95cf",
+        "age": 8
+      },
+      "xrCore.dll": {
+        "pdb": "xrCore.pdb",
+        "guid": "b3cbb119-5d07-4921-8a53-69a02aab8d55",
+        "age": 2
+      },
+      "xrEngineCore.dll": {
+        "pdb": "xrEngineCore.pdb",
+        "guid": "22015da6-c523-4758-b8bc-b6a1093be760",
+        "age": 5
+      },
+      "xrUI.dll": {
+        "pdb": "xrUI.pdb",
+        "guid": "443aefdd-2377-4bfd-84b6-ac75e51eb019",
+        "age": 1
+      },
+      "xrRender_R2.dll": {
+        "pdb": "xrRender_R2.pdb",
+        "guid": "e75c411b-34fe-4086-b51e-6b2382aef11d",
+        "age": 6
+      }
+    },
+    "patch": "wave14-frozen94-native-patch-groups-legacy-hud-condition-grid-callback"
+  },
+  "source_live_schema_sha": "ed00c47735ec6d62f46c8b513766305cfd4183c0f229bab5114585c53107aab8",
+  "source_live_system_sha": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+  "live_binder_sha": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+  "previous_partial_report": "docs/RUNTIME_TEST_100_WAVE15_SYNDOC_ORIGINAL_PREREQUISITE_CLOSURE_RELOCATION_PARTIAL.json",
+  "previous_partial_report_sha": "c5530deac27b76c09b8759597d0924f155befa900d559080960ca938a1da7034",
+  "actual_synthetic_proof": {
+    "status": "PARTIAL bounded synthetic test; no actual natural campaign assertion",
+    "synthetic_scope": "Synthetic Doctor phrase prerequisites only, no fixture relocation; actual original potion use/Cave transition target under test",
+    "source_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+    "source_unchanged": true,
+    "native_stage_sha": "326945eb68b1dbe47f3ea1e0b481b283103954718cab0bf1a4f484f1032cf1d1",
+    "synthetic_exact_source_contract": {
+      "gamedata": {
+        "gamedata/configs/gameplay/dialogs_arhara.xml": "274dca5b9d9313c3c7a24d6fd4dfe80a685466ce01eeb55b26e958e5de210b39",
+        "gamedata/scripts/sak.script": "2ea14a0f4352e61e557ed02c7f02cc7c82528b6831ed492aaca7032bd2561bf8",
+        "gamedata/scripts/arhara_dialog.script": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe",
+        "gamedata/scripts/spawn_restrictor.script": "5eee7fc74809f27e48bf4970c3eaa0ddee2cddd8c76b02d34a89c7ef22a98377",
+        "gamedata/scripts/kostya_dialog.script": "715ef93d2a65e232f07846258e100d15ec774e0ec1c4098d585569f7e12c1201",
+        "gamedata/scripts/spawn_level_changer.script": "2f2a1de07c9903e21d22e3e831c9b731c935aa3b8733c5298ff11cba08187cc3",
+        "gamedata/scripts/callbacks/callback_use.script": "385683c22e81cf5acc6c20d4493e85997e2516385d879d10837a7eab0909332f",
+        "gamedata/scripts/protected_items.script": "cd6b7f6ce91c5a225cce40236d06d5c17e6d6b3c4d1e6a4115b1e864730daf62",
+        "gamedata/configs/scripts/treasure/m_inventory_box16.ltx": "19d10c239307fb3db2f87a028c95058e14ffd03d98eb5fd3da42b97f838b49c6",
+        "gamedata/configs/scripts/val/bandit_krisyk_done_sr.ltx": "3efbd061b3fa2b9b5cd1fc8aa9448345796ffc869ae31f4e38eef81bdc7c5edd",
+        "gamedata/scripts/hide_wpn.script": "e25588a44243e43da609fcd3998626c3f3f30fa7e007f19d508f0a87a4db6dbc",
+        "gamedata/scripts/_g.script": "82f703aaec32582441c11fa4d034e048ab9a13b6ed2891dd804f04a98777729d",
+        "gamedata/scripts/snp.script": "f8b058bb110c29bcb283486056b639e816423385ba55c010c6ec751d8c949b6f"
+      },
+      "native": {
+        "src/xrGame/PhraseScript.cpp": "5e566785e1bb138d813af1d6e965698628639a95b4b3a959fac24caaae50bbf4",
+        "src/xrGame/PhraseDialog.cpp": "ca5509b261142273fbcbc61c7fbce3dc9b0100856ae0970856c4b6384a5bc6a3",
+        "src/xrGame/script_game_object2.cpp": "11d1b64f574ac7b81a1bfc10d0c620ce1c39612e404404f28b123f40c0509ffc",
+        "src/xrEngine/xr_level_controller.cpp": "1f6ffdbaa8e668a7a696765160969a3153c36593e816d7e6ea6e7ac27b280995",
+        "src/xrGame/level_script.cpp": "4f3f309dbde76a458f73bebc89b73f5eb21b955d269b1a746341be656ef18d1f",
+        "src/xrGame/xrServer.cpp": "79ccba797396666d545298c67b56086a2c70ce08a920f7e1b4e4a986dc17fb77",
+        "src/xrGame/game_sv_single.cpp": "16d16f10226b6f05b4abf63be4e8ad5fcb7b6bf055a04c8a8f0d546d6b8429bf",
+        "src/xrGame/script_game_object_inventory_owner.cpp": "3dc2531f8193348de8e7e704827af4652e16c2a9540aaac885242e83d3734445",
+        "src/xrGame/InventoryBox.cpp": "06e7840da1d99c6574ebc42415346b83dccac142b45a6ba84b0a62fff036d4c3"
+      },
+      "two_speaker_native_order": "TransferInfo before Actions, PhraseScript.cpp",
+      "synthetic_scope": "phrase0 helping_fox; phrase3 kordon_doctor_dialog_start and exact XML actions once; original potion callback target under test"
+    },
+    "actual_native_gate": {
+      "native_condition_spawn": {
+        "line": 597,
+        "prior_disable": 1,
+        "after_disable": 0,
+        "god": 0,
+        "text": "~ [OP22 CONDITION] actor=0 legacy HUD independent condition-disable=1->0 god=0"
+      },
+      "r2_active_cache": [
+        {
+          "file": "shaders_cache/r2/combine_1_3810905296.ps/20481111100001000001102111",
+          "sha256": "e4cba2f5d184abb09d24d39c6ed7b320c05f9d2c3a7d01015cb43cbac31518ac",
+          "legacy_uniform": true,
+          "native_ps_bytecode": true
+        }
+      ],
+      "engine_log": "_appdata_ixray_early_syndoc02/logs/ixray-2026.12.23-22.04.43-paleluna.log",
+      "observed_log_sha256": "2020ee8175dbe74ade3a9442176b4afd0197522b842d3562922cae8ae48a8abe",
+      "sync_marker_lines": [
+        504,
+        716
+      ],
+      "gate_sha256": "e5df9c1c5209240683ac26e35bbfa2a075be66b459a0b1dae94506cef1592565",
+      "released_epoch": 1798052720.8361847
+    },
+    "actual_native_conditions": [
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "actual_stage_markers": {
+      "SYNTHETIC_SETUP_BEGIN": [
+        "SYNTHETIC_SETUP_BEGIN explicit_original_Doctor_dialogue_side_effects_only_no_natural_dialog_claim"
+      ],
+      "SYNTHETIC_PHRASE0_HELPING_FOX": [
+        "SYNTHETIC_PHRASE0_HELPING_FOX actual_info=true"
+      ],
+      "SYNTHETIC_PHRASE3_DOCTOR_START": [
+        "SYNTHETIC_PHRASE3_DOCTOR_START actual_info=true"
+      ],
+      "SYNTHETIC_ORIGINAL_ACTION": [
+        "SYNTHETIC_ORIGINAL_ACTION sak.add_medkit invoked_once speaker_independent=true native_CSE_actor_medkit_id=2470 native_CSE_actor_potion_id=2471",
+        "SYNTHETIC_ORIGINAL_ACTION arhara_dialog.new_inventory16 invoked_once actual_box_id=2472",
+        "SYNTHETIC_ORIGINAL_ACTION arhara_dialog.af_part_monolit_spawn invoked_once actual_artifact_id=3880 actual_raw_codec_restrictors=3853,3882,3883"
+      ],
+      "SYNTHETIC_PREP_DONE": [
+        "SYNTHETIC_PREP_DONE actual_medkit_id=2470 actual_potion_id=2471 actual_box_artifact_restrictors_ids=2472,3880,3853,3882,3883 actual_native_raw_codec_restrictors=3 original_uniform_items_exact=true"
+      ],
+      "SYNTHETIC_P2_CUSTODY_CLIENT_READY": [
+        "SYNTHETIC_P2_CUSTODY_CLIENT_READY actual_level=l01_escape actual_actor_vertex=373155 actual_actor_pos=(79.1732,-0.0822,462.6057) original_stash_id=6138 actual_stash_client=true actual_stash_pos=(-247.5039,-24.7945,-135.6845) actual_distance=682.114 original_callback_does_not_require_distance=true no_fixture_relocation=true"
+      ],
+      "ACTUAL_POTION_NATIVE_USE_REQUEST": [],
+      "ACTUAL_CAVE_NATIVE_REACHED": [],
+      "ACTUAL_CAVE_NORMAL_QUICKSAVE_REQUESTED": []
+    },
+    "terminal": [
+      "SYNTHETIC_PILOT_PARTIAL reason=native_actor_or_physical_input_unsafe phase=review no_ordinary_campaign_claim=true"
+    ],
+    "actual_runner_sha": "6a82ec421a6eccaa5ee6a1c6f6a457fc3fc43f9edacfb4856d25228a3178b9fc",
+    "actual_log_sha": "4c995a8a75ae08131987075e0fa72198f92f2f3adb46d7cf64bf45e81e1e0ba8",
+    "actual_probe_sha": "993ea65901c2b4ad239a0eab0fe5d15d52331be66b197d40fd6fcb2fc0d38548",
+    "actual_native_weather": [],
+    "actual_screenshots": [
+      {
+        "type": "PASSIVE",
+        "label": "SYNTHETIC_BASELINE",
+        "epoch": 1798052720,
+        "frame": 189,
+        "path": "_appdata_ixray_early_syndoc02/screenshots/ss_paleluna_12-23-26_22-05-20_(Кордон)_1.png",
+        "sha256": "f823cca6c8809ab3a262e8a6f84a9c16a0dc9eda897cc1172e03938b839a25ee",
+        "bytes": 4586795,
+        "visual_review_required": true,
+        "preserved": ".local/agent-staging/actor-events/wave15-syndoc02/01_SYNTHETIC_BASELINE.png"
+      },
+      {
+        "type": "PASSIVE",
+        "label": "SYNTHETIC_STASH_CLIENT_READY",
+        "epoch": 1798052722,
+        "frame": 253,
+        "path": "_appdata_ixray_early_syndoc02/screenshots/ss_paleluna_12-23-26_22-05-22_(Кордон)_2.png",
+        "sha256": "291676cb61650c3b62d089d40eb9ffb01acc15fe9e7215164539f5167d1d7117",
+        "bytes": 4636187,
+        "visual_review_required": true,
+        "preserved": ".local/agent-staging/actor-events/wave15-syndoc02/02_SYNTHETIC_STASH_CLIENT_READY.png"
+      },
+      {
+        "type": "INTENDED",
+        "step": 1,
+        "label": "POTION_UI",
+        "epoch": 1798052725,
+        "frame": 425,
+        "path": "_appdata_ixray_early_syndoc02/screenshots/ss_paleluna_12-23-26_22-05-25_(Кордон)_3.png",
+        "sha256": "799e67129f60775da8cf9e4472e3ca99cdb94e224fad6bf1ebdcd7d55b1ce65c",
+        "bytes": 4171059,
+        "visual_review_required": true,
+        "preserved": ".local/agent-staging/actor-events/wave15-syndoc02/03_POTION_UI.png"
+      }
+    ],
+    "normal_native_exit": true,
+    "raw_checkpoint_verified": false
+  },
+  "actual_review": {
+    "review_command_result": "Rejected before any stored reviewed command or generated click because actual controller already terminal. No context UI opened.",
+    "native_inventory_screenshot_sha": "799e67129f60775da8cf9e4472e3ca99cdb94e224fad6bf1ebdcd7d55b1ce65c",
+    "reviewed_ui": "Native 1920x1200 legacy inventory at source Cordon. Visible PM, medkit and unique green bottle; on-screen reward text identifies Doctor sleeping potion. The visually intended point was physical (429,466), native UI (229,298)."
+  },
+  "guard": {
+    "source": "pending-candidates/wave15-synthetic-doctor-cave-p2-only/op22_syndoc_p2_probe.script:142",
+    "details": "Combined actor_ok and clear_input. Actor identity0, db.actor identity0, alive, present/app_ready, precache0, not paused, no active tutorial, finite health > .10, enemy_see_actor false; bound action and mouse physical state clear. Exact failed subcondition not logged. Cannot ascribe to a specific engine defect, actual enemy or user action.",
+    "terminal": [
+      "SYNTHETIC_PILOT_PARTIAL reason=native_actor_or_physical_input_unsafe phase=review no_ordinary_campaign_claim=true"
+    ]
+  },
+  "manual_handoff": {
+    "do_not_use_synthetic_alias_saves": true,
+    "original_stage": "New IX-Ray game after authentic Zvezdochet first quest and actual successful medkit healing, raw actor HP .3964444995, original PM/PDA/torch only; no Doctor flags or synthetic rewards persisted.",
+    "genuine_checkpoint": ".local/agent-staging/actor-events/wave14-heal15/healthy_firstquest.scop",
+    "next_steps": [
+      "Play the genuine fresh campaign from the saved stage (or start new). Obtain ordinary supplies, optionally loot the existing dead stalker near farm if needed; reach the Doctor via normal Cordon route.",
+      "Take the Doctor dialogue reward normally. Keep original quest prerequisites and use the Doctor sleeping potion at its intended stash/quest point. Verify transition and inventory custody in Cave.",
+      "Continue normal Cave treasure and Miner quest; confirm required gear/inventory and return progression."
+    ],
+    "source_alias": "_appdata_ixray_early_heal15/savedgames",
+    "checkpoint_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+    "no_more_automatic_quest_attempts": true
+  },
+  "result": "Actual original synthetic closure proved twice independently with original native CSE objects and raw/Lua restrictor shape matches. Native inventory UI and reward display proved here. Potion/Cave/Miner remain manual and unverified. No production/source changes, no Git."
+}

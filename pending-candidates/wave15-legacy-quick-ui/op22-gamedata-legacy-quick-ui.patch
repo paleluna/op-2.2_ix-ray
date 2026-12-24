@@ -1,0 +1,32 @@
+--- a/gamedata/configs/ui/inventory_new.xml
++++ b/gamedata/configs/ui/inventory_new.xml
+@@ -98,6 +98,13 @@
+ 			<slot_dragdrop x="264" y="9" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2"/>
+ 		</slot>
+ 	</inventory_slot_wnd>
++
++	<!-- OP22 original five reference slots: safe adapted positions above belt. -->
++	<dragdrop_quick0 x="560" y="84" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" custom_placement="0" group_similar="0"/>
++	<dragdrop_quick1 x="621" y="84" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" custom_placement="0" group_similar="0"/>
++	<dragdrop_quick2 x="682" y="84" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" custom_placement="0" group_similar="0"/>
++	<dragdrop_quick3 x="743" y="84" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" custom_placement="0" group_similar="0"/>
++	<dragdrop_quick4 x="804" y="84" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" custom_placement="0" group_similar="0"/>
+ 	
+     <dragdrop_bag x="22" y="33" width="310" height="442"
+             cell_width = "41" cell_height="41" rows_num="10" cols_num="7" 
+--- a/gamedata/configs/ui/inventory_new_16.xml
++++ b/gamedata/configs/ui/inventory_new_16.xml
+@@ -100,6 +100,13 @@
+             cell_width="18" cell_height="24" rows_num="2" cols_num="2"/>
+ 		</slot>
+ 	</inventory_slot_wnd>
++
++	<!-- OP22 original five reference slots: safe adapted positions above belt. -->
++	<dragdrop_quick0 x="550" y="84" width="36" height="48" cell_width="18" cell_height="24" rows_num="2" cols_num="2" custom_placement="0" group_similar="0"/>
++	<dragdrop_quick1 x="591" y="84" width="36" height="48" cell_width="18" cell_height="24" rows_num="2" cols_num="2" custom_placement="0" group_similar="0"/>
++	<dragdrop_quick2 x="632" y="84" width="36" height="48" cell_width="18" cell_height="24" rows_num="2" cols_num="2" custom_placement="0" group_similar="0"/>
++	<dragdrop_quick3 x="673" y="84" width="36" height="48" cell_width="18" cell_height="24" rows_num="2" cols_num="2" custom_placement="0" group_similar="0"/>
++	<dragdrop_quick4 x="714" y="84" width="36" height="48" cell_width="18" cell_height="24" rows_num="2" cols_num="2" custom_placement="0" group_similar="0"/>
+ 	
+     <dragdrop_bag x="22" y="34" width="237" height="440"
+             cell_width="32" cell_height="42" rows_num="10" cols_num="7" 

@@ -1,0 +1,48 @@
+"""Read exact native source, generate a one-hunk home-only patch, replay, and prove source control-flow plus a deterministic lifecycle counterexample. No live/source edits or engine launch."""
+from pathlib import Path
+import hashlib, json, difflib, sys, importlib.util, re, subprocess
+R=Path(sys.argv[1]).resolve(); S=R/'.local/ixray-source'; HOME=Path(__file__).resolve().parent
+REL='src/Layers/xrRenderPC_R1/FStaticRender.cpp'; COMMIT='ebfe2458295a73b4e3e1c011576a5f621f629ce4'; BEFORE='81d404148935ea2ad482d6c067c06606fc15d21ea01572600256a1ee37228b21'; H=lambda b:hashlib.sha256(b).hexdigest(); hf=lambda p:H(p.read_bytes())
+def req(c,msg):
+ if not c:raise AssertionError(msg)
+def put(path,blob):
+ if path.exists():req(path.read_bytes()==blob,'foreign existing output: '+path.name)
+ else:path.write_bytes(blob)
+ req(path.read_bytes()==blob,'output mismatch '+path.name)
+def jb(x):return (json.dumps(x,indent=2,ensure_ascii=True)+'\n').encode()
+def fn(t,sig):
+ i=t.index(sig);i=t.index('{',i);n=1;j=i+1
+ while n:
+  if t[j]=='{':n+=1
+  elif t[j]=='}':n-=1
+  j+=1
+ return t[i:j]
+def compact(t):return re.sub(r'\s+','',t)
+req(subprocess.check_output(['git','-C',str(S),'rev-parse','HEAD']).decode().strip()==COMMIT,'pinned native source moved');orig=(S/REL).read_bytes();req(H(orig)==BEFORE and subprocess.check_output(['git','-C',str(S),'show',COMMIT+':'+REL])==orig,'actual R1 source not exact pinned bytes');req(orig.count(b'\r\n')==orig.count(b'\n'),'unexpected line endings')
+anchor=b'\tmapHUDScopeMask.clear();\r\n\r\n\t// Transfer to global space to avoid deep pointer access\r\n';insert=b'\tmapHUDScopeMask.clear();\r\n\r\n\t// Render() intentionally skips the first frame after reset. Do not retain borrowed\r\n\t// graph objects, visuals, lights or shadow/projector work from that skipped frame.\r\n\tif (m_bFirstFrameAfterReset)\r\n\t{\r\n\t\tMsg("* [OP22 R1 RESET] skip Calculate on first render frame %u", Device.dwFrame);\r\n\t\tDevice.Statistic->RenderCALC.End();\r\n\t\treturn;\r\n\t}\r\n\r\n\t// Transfer to global space to avoid deep pointer access\r\n';req(orig.count(anchor)==1,'exact R1 source anchor missing');post=orig.replace(anchor,insert,1);req(post.replace(insert,anchor,1)==orig,'unrelated bytes changed');patch=b'diff --git a/'+REL.encode()+b' b/'+REL.encode()+b'\n'+b''.join(difflib.diff_bytes(difflib.unified_diff,orig.splitlines(True),post.splitlines(True),fromfile=('a/'+REL).encode(),tofile=('b/'+REL).encode(),n=3));
+sp=importlib.util.spec_from_file_location('delta',R/'tools/verify_native_patch_chain.py');delta=importlib.util.module_from_spec(sp);sp.loader.exec_module(delta);sec=patch.split(b'--- a/',1)[1];req(delta.apply_delta(orig,sec)==post,'exact source delta replay mismatch')
+old=orig.decode('latin1');new=post.decode('latin1');c0=fn(old,'void CRender::Calculate');c1=fn(new,'void CRender::Calculate');r0=fn(old,'void CRender::Render()');r1=fn(new,'void CRender::Render()');reset=fn(old,'void CRender::reset_end()');req(r0==r1 and fn(new,'void CRender::reset_end()')==reset,'Render or reset lifecycle changed');req('m_bFirstFrameAfterReset=true;' in compact(reset),'actual reset flag is not set');guard=fn(c1,'if (m_bFirstFrameAfterReset)');req('Device.Statistic->RenderCALC.End();' in guard and 'return;' in guard and 'm_bFirstFrameAfterReset' not in guard,'early return must leave flag for Render and balance stats');req('m_bFirstFrameAfterReset' not in c0,'baseline now guarded');rg=fn(r0,'if( m_bFirstFrameAfterReset )');req(compact(rg)=='{m_bFirstFrameAfterReset=false;return;}','actual Render skip not exact');req(c1.index('mapHUDScopeMask.clear();')<c1.index('if (m_bFirstFrameAfterReset)'), 'preserve scope queue clearing before guard');req(r0.index('if( m_bFirstFrameAfterReset )')<r0.index('r_dsgraph_render_graph'),'render not skipping graph consumption');
+for effect in ('getTarget','HOM.MT_RENDER','PortalTraverser.traverse','CameraGraphDX9 Graph','q_frustum','g_hud->Render_Last','renderable_Render','L_Glows->add','L_DB->add_light','Graph.Finish','L_Shadows->calculate','L_Projector->calculate'):
+ req(effect in c0 and c1.index('if (m_bFirstFrameAfterReset)')<c1.index(effect),'guard not before full submission effect '+effect)
+req('r_dsgraph_render_graph' in r0 and 'L_Projector->finalize' in r0 and 'L_Shadows->render' in r0 and 'r_dsgraph_render_sorted' in r0,'normal Render consumers missing');
+paths={'graph_insert':'src/Layers/xrRender/r__dsgraph_build.cpp','graph_draw':'src/Layers/xrRender/r__dsgraph_render.cpp','graph_types':'src/Layers/xrRender/r__dsgraph_types.h','camera_graph':'src/Layers/xrRender/CameraGraphDX9.h','level_render':'src/xrEngine/IGame_Level.cpp','r1_unload':'src/Layers/xrRenderPC_R1/FStaticRender_Loader.cpp','r2_calculate':'src/Layers/xrRender/R_calculate.cpp','r2_render':'src/Layers/xrRenderPC_R2/r2_R_render.cpp','shadow':'src/Layers/xrRenderPC_R1/LightShadows.cpp','projector':'src/Layers/xrRenderPC_R1/LightProjector.h','object_lifecycle':'src/xrEngine/IRenderable.cpp','game_thread':'src/xrEngine/device.cpp','mainmenu':'src/xrGame/MainMenu.cpp'};src={k:(S/n).read_text(encoding='latin1') for k,n in paths.items()};hashes={v:hf(S/v) for v in paths.values()}
+req('IRenderable* Object = RI.val_pObject' in src['graph_insert'] and 'Ntex->val.visuals.push_back(Item)' in src['graph_insert'] and 'IRenderable* pObject;' in src['graph_types'],'raw matrix borrowed reference missing');req('RImplementation.apply_object(Ni.pObject)' in src['graph_draw'] and 'if (Clear)items.visuals.clear()' in src['graph_draw'],'actual matrix borrow/consumer changed');req('Destination.swap(Source)' in src['camera_graph'] and 'Tasks.wait()' in src['camera_graph'],'actual static publish/join changed');lc=fn(src['level_render'],'void\tIGame_Level::OnRender');req(lc.index('Render->Calculate()')<lc.index('Render->Render()'),'level render order changed');unload=fn(src['r1_unload'],'void CRender::level_Unload');req('r_dsgraph_destroy' not in unload and 'Visuals.clear()' in unload,'R1 unload assumptions changed');req('CameraGraphDX9' not in src['r2_calculate'] and 'r_dsgraph_insert' not in src['r2_calculate'] and 'm_bFirstFrameAfterReset' in src['r2_render'],'R2 Calculate/Render structure differs');req('casters.clear' in src['shadow'] and 'shadows.clear' in src['shadow'] and 'receivers.clear(); taskid.clear();' in src['projector'],'R1 shadow/projector consumer changed');
+queues=('matrix_priority0','matrix_priority1','normal_static','sorted','hud','hud_sorted','hud_scope_mask','distort','hud_distort','lod','shadow_receivers','projector_receivers','light/glow_work')
+def simulate(has_guard):
+ reset_pending=True;pending={name:[] for name in queues};events=[];retired=set();normal_render_count=0
+ for frame in (1,2,3):
+  pending['hud_scope_mask'].clear()
+  if not (has_guard and reset_pending):
+   for name in queues:pending[name].append((frame,'borrowed_'+str(frame)))
+   events.append({'frame':frame,'calculate':'submits_all_model_queues'})
+  else:events.append({'frame':frame,'calculate':'skip_no_borrowed_work'})
+  if reset_pending:
+   reset_pending=False;events.append({'frame':frame,'render':'existing first reset skip','retained_queues':[n for n,v in pending.items() if v]});retired.add('borrowed_1');continue
+  stale=[name for name,v in pending.items() if any(obj in retired for _,obj in v)];events.append({'frame':frame,'render':'normal','stale_borrowed_queues':stale});normal_render_count+=1
+  for v in pending.values():v.clear()
+ return events,normal_render_count
+baseline,n0=simulate(False);candidate,n1=simulate(True);req(len(baseline[1]['retained_queues'])==len(queues) and len(baseline[3]['stale_borrowed_queues'])==len(queues)-1,'baseline model no longer reproduces stale work');req(candidate[1]['retained_queues']==[] and candidate[3]['stale_borrowed_queues']==[] and n0==n1==2,'candidate model misbehaves on normal frames')
+manifest={'source_commit':COMMIT,'patch_sha256':H(patch),'files':[{'file':REL,'before_sha256':H(orig),'after_sha256':H(post)}],'scope':'R1 prevent ANY Calculate submission on the first frame after reset that existing Render deliberately skips; keep original flag consumption, GPU reset, normal render, HUD scope clearing and statistics. Single exact hunk.','status':'SOURCE_REPLAY_AND_DETERMINISTIC_LIFECYCLE_MODEL_PASS_UNBUILT_NOT_RUNTIME_VERIFIED','trigger_log':'* [OP22 R1 RESET] skip Calculate on first render frame','causation_limit':'Proven source-level stale graph path; exact fresh118 crash attribution remains hypothesis pending a fresh isolated R1 runtime retry; no blanket null/canonical pointer guard.'}
+proof={'source_control_flow_verified':True,'exact_patch_replayed':True,'related_verified_source_hashes':hashes,'baseline_model':baseline,'candidate_model':candidate,'both_normal_frames_after_reset_count':n1,'model_limits':'Reference state-machine derived from verified source, not native renderer test. It models collections submitted before skipped Render and demonstrates lifetime hazard; exact crash object identity remains unknown.'}
+put(HOME/'op22-native-r1-reset-lifetime.patch',patch);put(HOME/'NATIVE_R1_RESET_LIFETIME.json',jb(manifest));put(HOME/'SOURCE_REPLAY_REGRESSION.json',jb(proof));req(hf(S/REL)==BEFORE,'live native source changed');print(json.dumps({'status':manifest['status'],'before':H(orig),'after':H(post),'patch':H(patch),'verification_sha':hf(HOME/'SOURCE_REPLAY_REGRESSION.json'),'manifest_sha':hf(HOME/'NATIVE_R1_RESET_LIFETIME.json'),'retained_baseline_queues':len(baseline[1]['retained_queues']),'stale_baseline_next_frame_queues':len(baseline[3]['stale_borrowed_queues']),'candidate_stale':len(candidate[3]['stale_borrowed_queues'])},indent=2))
+

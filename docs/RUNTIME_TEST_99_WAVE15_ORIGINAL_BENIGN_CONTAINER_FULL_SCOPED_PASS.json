@@ -1,0 +1,353 @@
+{
+  "result": "ACTUAL_WAVE15_ORIGINAL_BENIGN_CONTAINER_FULL_SCOPED_PASS",
+  "run": {
+    "tag": "cont03",
+    "bin": "bin_ixray_wave14",
+    "pid": 8572,
+    "command": "-fsltx fsgame_grid_cont03.ltx -silent_error_mode -start server(op22_grid_cont03_seed/single/alife/load) client(localhost)",
+    "reason": "probe_pass_request",
+    "elapsed_seconds": 46.5,
+    "exit_code": 0,
+    "engine_sha": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "game_sha": "5E774E941AB49687635189AA1C530EE571E90BF5D0E410C70CB8929D03590C25",
+    "log": "_appdata_ixray_grid_cont03/logs/ixray-2026.12.23-21.49.59-paleluna.log",
+    "proof": "_appdata_ixray_grid_cont03/op22_container_only_cont03.probe"
+  },
+  "external_checker": {
+    "result": "ACTUAL_NATIVE_CONTAINER_ONLY_PASS_VISUAL_INSPECTION_REQUIRED",
+    "probe_sha": "d7e9e04a21534e838682d1f23d33d1fc64d8f408e720ce51fa8bb30c99ad6d31",
+    "log_sha": "9ec33dbbeee212dc930bfb886e99489dcec05b3090825e8b4210c5f585246b7a",
+    "engine_sha": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "game_sha": "5e774e941ab49687635189aa1c530ee571e90bf5d0e410c70cb8929d03590c25",
+    "native_event_id": 72,
+    "immutable_ix_seed_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+    "seed_proof": {
+      "proof_path": ".local/agent-staging/actor-events/wave14-heal15/checkpoint_proof.json",
+      "proof_sha256": "a8250de2676c42843e0efffcc83f3597b24720cdcf0ee902edbd647c6c7b5f8e",
+      "report93_sha256": "d11421a8386264033838afced507ff8e03570353692e774297460ea96df294df",
+      "raw_actor_health": 0.39644449949264526,
+      "actor_owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "39450": "wpn_pm"
+      },
+      "raw_medkit_id_absent": 39451,
+      "original_source_sha": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0"
+    },
+    "isolated_pause_off": "verified actual config only",
+    "live_atlas_sha": {
+      "ui/textures_descr/op22_charger_atlas.xml": "893b80377c05d2da1edf317d9b5c5316d30f218910bc81f32becaad91158e0e2",
+      "ui/textures_descr/op22_charger_background.xml": "535a3de6ef76aa2bd22bf32a7678a598dcba33eaa886449ab5ee567c04916c11"
+    },
+    "screenshots": [
+      {
+        "phase": "CONTAINER_BEFORE",
+        "file": "ss_paleluna_12-23-26_21-50-37_(\u041a\u043e\u0440\u0434\u043e\u043d)_1.png",
+        "sha256": "c5fbaacf87c603c3e6311c5cd1a5250a3a0e06d8684714959b7434893675568d",
+        "bytes": 3188543,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "request_epoch": 1798051837,
+        "frame": 185,
+        "creation_ns": 1798051837760000000,
+        "mtime_ns": 1798051838000000000
+      },
+      {
+        "phase": "CONTAINER_INSERTED",
+        "file": "ss_paleluna_12-23-26_21-50-37_(\u041a\u043e\u0440\u0434\u043e\u043d)_2.png",
+        "sha256": "e7cc5062c23251a81b8917a8836948977e64f3176c1e8257ca7044e605569531",
+        "bytes": 3203520,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "request_epoch": 1798051837,
+        "frame": 199,
+        "creation_ns": 1798051838060000000,
+        "mtime_ns": 1798051840000000000
+      },
+      {
+        "phase": "CONTAINER_EJECTED",
+        "file": "ss_paleluna_12-23-26_21-50-38_(\u041a\u043e\u0440\u0434\u043e\u043d)_3.png",
+        "sha256": "aaf1c57fd10556e49e0db3b689e4031f6d5e914d943f6dbdd6999ae307152039",
+        "bytes": 3192017,
+        "dimensions": [
+          1920,
+          1200
+        ],
+        "request_epoch": 1798051838,
+        "frame": 222,
+        "creation_ns": 1798051838560000000,
+        "mtime_ns": 1798051840000000000
+      }
+    ],
+    "condition_samples": [
+      {
+        "hp": 0.40213275,
+        "radiation": 0.0,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40225086,
+        "radiation": 0.0,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40225086,
+        "radiation": 0.0,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40236634,
+        "radiation": 0.0,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40236634,
+        "radiation": 0.0,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40248621,
+        "radiation": 5.15e-05,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40248621,
+        "radiation": 5.15e-05,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40260187,
+        "radiation": 0.0001095,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40269285,
+        "radiation": 7.498e-05,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40270042,
+        "radiation": 6.648e-05,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40277302,
+        "radiation": 5e-07,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40282029,
+        "radiation": 5e-07,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40283501,
+        "radiation": 0.0,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40291163,
+        "radiation": 2.85e-05,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40294954,
+        "radiation": 7.6e-05,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.4030607,
+        "radiation": 8.7e-05,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40311316,
+        "radiation": 4.9e-05,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40317419,
+        "radiation": 0.0,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40328959,
+        "radiation": 0.0,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40340185,
+        "radiation": 9.8e-07,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40352082,
+        "radiation": 0.0,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40363845,
+        "radiation": 0.0,
+        "bleeding": 0.0
+      },
+      {
+        "hp": 0.40363845,
+        "radiation": 0.0,
+        "bleeding": 0.0
+      }
+    ],
+    "native_actual_hits": [],
+    "actual_positive_exposure_ms": [
+      732,
+      670
+    ],
+    "distinct_pair_gap_ms": [
+      383,
+      353
+    ],
+    "original_benign_sample": {
+      "section": "af_gnilec",
+      "mass": 0.6700000166893,
+      "radiation": 0.00019999999494758,
+      "art_hit_excluded": true
+    },
+    "scope": "Physical native mouse double-click original container insert/eject/reseal and focused Quit, native use event bypasses only inventory popup click. Positive sample just-in-time, each exposure <=6s and final shielded; actual condition and original damage callback observed, no actor health setter/no new save. No charger/storage/drag/campaign claims."
+  },
+  "external_checker_sha256": "c2495290e705b12cbcf279c7f9597a3361c83fbea618b236e7aa06795189f82a",
+  "proof": [
+    "SEED_POSTQUEST_CONFIRMED actual zvez/first_run/global_dialogs flags and absent story91 read-only",
+    "INTRO_NORMAL_READY actual flag=true tutorial=false HUD=true four_stable_ticks=true",
+    "CONTAINER_CONDITION label=healed_seed phase=intro time_ms=36713 frame=138 hp=0.40213275 radiation=0.00000000 bleeding=0.00000000 satiety=0.89237022 power=1.00000000 psy=1.00000000",
+    "HEALED_NATIVE_SEED_RESTORED actual_actor_health=0.4021327495575 no_health_setter",
+    "SPAWN_DISPOSABLE_EMPTY_CONTAINER id=2395 no_positive_art_spawned",
+    "CONTAINER_CONDITION label=tick250 phase=spawn_wait time_ms=36978 frame=152 hp=0.40225086 radiation=0.00000000 bleeding=0.00000000 satiety=0.89235693 power=1.00000000 psy=1.00000000",
+    "CONTAINER_CONDITION label=native_inventory_open phase=spawn_wait time_ms=36978 frame=152 hp=0.40225086 radiation=0.00000000 bleeding=0.00000000 satiety=0.89235693 power=1.00000000 psy=1.00000000",
+    "EMPTY_CONTAINER_ACTUAL_READY mass=4 rad=0 slots=3",
+    "NATIVE_INVENTORY_KEY_OPEN current_bound_dik=12",
+    "CONTAINER_CONDITION label=tick250 phase=inventory_wait time_ms=37237 frame=163 hp=0.40236634 radiation=0.00000000 bleeding=0.00000000 satiety=0.89234394 power=1.00000000 psy=1.00000000",
+    "ACTUAL_NATIVE_INVENTORY_RECEIVER tagged actual native receiver, no CoP-only getter",
+    "CONTAINER_CONDITION label=before_positive_spawn phase=inventory_wait time_ms=37237 frame=163 hp=0.40236634 radiation=0.00000000 bleeding=0.00000000 satiety=0.89234394 power=1.00000000 psy=1.00000000",
+    "ARTIFACT_JUST_IN_TIME_SPAWN id=2467 actual_actor_health=0.40236634016037",
+    "CONTAINER_CONDITION label=tick250 phase=container_spawn_wait time_ms=37506 frame=177 hp=0.40248621 radiation=0.00005150 bleeding=0.00000000 satiety=0.89233041 power=1.00000000 psy=1.00000000",
+    "CONTAINER_CONDITION label=native_positive_present phase=container_spawn_wait time_ms=37506 frame=177 hp=0.40248621 radiation=0.00005150 bleeding=0.00000000 satiety=0.89233041 power=1.00000000 psy=1.00000000",
+    "ARTIFACT_ACTUAL_LOW_RADIATION_READY original=0.00019999999494758 section=af_gnilec mass=0.6700000166893 original_art_hit_excluded=true",
+    "NATIVE_USE_EVENT id=2395 section=arc_art_box_basic event=72 real_actor_callback_expected",
+    "ACTUAL_VIEWER_CONSTRUCTED kind=container",
+    "ACTUAL_VIEWER_TOP kind=container",
+    "CAPTURE_REQUEST phase=CONTAINER_BEFORE epoch=1798051837 frame=185 tag=cont03",
+    "NATIVE_PAIR_GAP first",
+    "NATIVE_CLICK point=349.000,464.000 rect=329.000,444.000,369.000,484.000",
+    "CONTAINER_CONDITION label=tick250 phase=double_second time_ms=37766 frame=190 hp=0.40260187 radiation=0.00010950 bleeding=0.00000000 satiety=0.89231747 power=1.00000000 psy=1.00000000",
+    "NATIVE_CLICK point=349.000,464.000 rect=329.000,444.000,369.000,484.000",
+    "NATIVE_DOUBLE_CLICK exact_cell=af_gnilec id=2467 elapsed_ms=96",
+    "CONTAINER_NATIVE_INSERT_PASS old actual ID gone, section-only cell, exact mass/radiation exposure_ms=732",
+    "CONTAINER_CONDITION label=initial_stored phase=container_inserted time_ms=37969 frame=199 hp=0.40269285 radiation=0.00007498 bleeding=0.00000000 satiety=0.89230722 power=1.00000000 psy=1.00000000",
+    "CAPTURE_REQUEST phase=CONTAINER_INSERTED epoch=1798051837 frame=199 tag=cont03",
+    "CONTAINER_CONDITION label=tick250 phase=container_eject time_ms=38021 frame=200 hp=0.40270042 radiation=0.00006648 bleeding=0.00000000 satiety=0.89230639 power=1.00000000 psy=1.00000000",
+    "CONTAINER_CONDITION label=before_eject phase=container_eject time_ms=38150 frame=208 hp=0.40277302 radiation=0.00000050 bleeding=0.00000000 satiety=0.89229816 power=1.00000000 psy=1.00000000",
+    "CONTAINER_CONDITION label=before_eject phase=container_eject time_ms=38245 frame=210 hp=0.40282029 radiation=0.00000050 bleeding=0.00000000 satiety=0.89229286 power=1.00000000 psy=1.00000000",
+    "NATIVE_PAIR_GAP distinct_ms=383 prior_frame=195 frame=210",
+    "NATIVE_CLICK point=441.000,225.500 rect=417.000,204.000,465.000,247.000",
+    "CONTAINER_CONDITION label=tick250 phase=double_second time_ms=38290 frame=213 hp=0.40283501 radiation=0.00000000 bleeding=0.00000000 satiety=0.89229125 power=1.00000000 psy=1.00000000",
+    "NATIVE_CLICK point=441.000,225.500 rect=417.000,204.000,465.000,247.000",
+    "NATIVE_DOUBLE_CLICK exact_cell=af_gnilec id=synthetic_section elapsed_ms=103",
+    "CONTAINER_NATIVE_EJECT_PASS new actual ID=2810 exact mass/radiation restored",
+    "CONTAINER_CONDITION label=native_ejected phase=container_ejected time_ms=38462 frame=222 hp=0.40291163 radiation=0.00002850 bleeding=0.00000000 satiety=0.89228261 power=1.00000000 psy=1.00000000",
+    "CAPTURE_REQUEST phase=CONTAINER_EJECTED epoch=1798051838 frame=222 tag=cont03",
+    "CONTAINER_CONDITION label=tick250 phase=container_reseal time_ms=38547 frame=226 hp=0.40294954 radiation=0.00007600 bleeding=0.00000000 satiety=0.89227831 power=1.00000000 psy=1.00000000",
+    "NATIVE_PAIR_GAP distinct_ms=353 prior_frame=216 frame=234",
+    "NATIVE_CLICK point=349.000,464.000 rect=329.000,444.000,369.000,484.000",
+    "NATIVE_CLICK point=349.000,464.000 rect=329.000,444.000,369.000,484.000",
+    "NATIVE_DOUBLE_CLICK exact_cell=af_gnilec id=2810 elapsed_ms=97",
+    "CONTAINER_CONDITION label=tick250 phase=container_resealed time_ms=38798 frame=239 hp=0.40306070 radiation=0.00008700 bleeding=0.00000000 satiety=0.89226574 power=1.00000000 psy=1.00000000",
+    "CONTAINER_NATIVE_RESEAL_PASS exact actual stored artefact, actor exposure_ms=670 health=0.40311315655708",
+    "CONTAINER_CONDITION label=resealed phase=container_resealed time_ms=38915 frame=245 hp=0.40311316 radiation=0.00004900 bleeding=0.00000000 satiety=0.89225978 power=1.00000000 psy=1.00000000",
+    "CONTAINER_CONDITION label=tick250 phase=container_quit time_ms=39053 frame=252 hp=0.40317419 radiation=0.00000000 bleeding=0.00000000 satiety=0.89225286 power=1.00000000 psy=1.00000000",
+    "NATIVE_QUIT_FOCUS kind=container frame=258 distinct_frame_wait=180",
+    "CONTAINER_CONDITION label=tick250 phase=container_quit_focused time_ms=39311 frame=265 hp=0.40328959 radiation=0.00000000 bleeding=0.00000000 satiety=0.89223975 power=1.00000000 psy=1.00000000",
+    "NATIVE_QUIT_CALLBACK kind=container side=entry top=op22_container_only_cont03_container,shown=true,enabled=true,holder=true viewer=op22_container_only_cont03_container,shown=true,enabled=true,holder=true prior=op22_container_inv_cont03,shown=true,enabled=true,holder=true",
+    "NATIVE_QUIT_CALLBACK kind=container side=exit top=op22_container_inv_cont03,shown=true,enabled=true,holder=true viewer=op22_container_only_cont03_container,shown=false,enabled=false,holder=false prior=op22_container_inv_cont03,shown=true,enabled=true,holder=true",
+    "NATIVE_CLICK point=512.000,629.000 rect=452.000,614.000,572.000,644.000",
+    "CONTAINER_CONDITION label=tick250 phase=container_closed_wait time_ms=39562 frame=278 hp=0.40340185 radiation=0.00000098 bleeding=0.00000000 satiety=0.89222705 power=1.00000000 psy=1.00000000",
+    "CONTAINER_CONDITION label=tick250 phase=container_closed_wait time_ms=39830 frame=292 hp=0.40352082 radiation=0.00000000 bleeding=0.00000000 satiety=0.89221364 power=1.00000000 psy=1.00000000",
+    "NATIVE_QUIT_AFTER kind=container top=op22_container_inv_cont03,shown=true,enabled=true,holder=true viewer=op22_container_only_cont03_container,shown=false,enabled=false,holder=false prior=op22_container_inv_cont03,shown=true,enabled=true,holder=true",
+    "CONTAINER_NATIVE_CLOSE_PASS actual prior inventory top",
+    "NATIVE_INVENTORY_KEY_CLOSE current_bound_dik=12",
+    "CONTAINER_CONDITION label=tick250 phase=final_wait time_ms=40093 frame=306 hp=0.40363845 radiation=0.00000000 bleeding=0.00000000 satiety=0.89220047 power=1.00000000 psy=1.00000000",
+    "CONTAINER_CONDITION label=final_stored_no_positive_ruck phase=final_wait time_ms=40093 frame=306 hp=0.40363845 radiation=0.00000000 bleeding=0.00000000 satiety=0.89220047 power=1.00000000 psy=1.00000000",
+    "FINAL_ACTOR_POSITION_DELTA_M measured=0 no_movement_input",
+    "CONTAINER_ONLY_ACTUAL_PASS actual native physical insert/eject/reseal/Quit and prior inventory close, no health setter/no new save"
+  ],
+  "immutable_original_seed_sha256": "e0eb03872fe4f7b68c698bffb47e37078323078d627719b3af87ee634e79c2c0",
+  "live_config_sha_verified_external": "d206a11eff03415580d4dfc2a10ab0d1f24fbd67f9b1ff5bfd4a1ce113766b90",
+  "clone_config_sha_verified_external": "51ebfd250c1806bda847bbcaf7be467ea4ace4e997f19731ce41978e99457901",
+  "live_scripts_sha_verified_external": "e05a1815b5ee5359c9eeab5e8c37e737cbe82bd2454cc35ab695d916628fc196",
+  "clone_scripts_sha_verified_external": "7c5832635f5bb45e59e2d20c896b6cc3b5f4e982905e34c252727da779176572",
+  "source_sample": {
+    "section": "af_gnilec",
+    "mass": 0.67,
+    "radiation": 0.0002,
+    "original_report96_sha": "50b3c105bdae50d6d8ebbf84d2c711986d3eb99e2d40a724c55178e61ca0e056"
+  },
+  "actual_inventory": {
+    "container_id": 2395,
+    "initial_sample_id": 2467,
+    "new_ejected_sample_id": 2810,
+    "final_sample_id_status": "2810 removed from actual client and CSE; stored section-only cell, binder exact mass and shielded radiation, no positive item in actor ruck",
+    "native_double_click_intervals_ms": [
+      96,
+      103,
+      97
+    ],
+    "between_pairs_ms": [
+      383,
+      353
+    ],
+    "positive_exposure_ms": [
+      732,
+      670
+    ],
+    "final_original_quit": "actual callback entry/exit, prior inventory shown/enabled/holder true, child hidden disabled holder nil; actual bound kINVENTORY key DIK12 close."
+  },
+  "actual_health": {
+    "start": 0.40213275,
+    "final": 0.40363845,
+    "final_radiation": 0,
+    "final_bleeding": 0,
+    "no_movement_delta_m": 0,
+    "native_hits": 0,
+    "original_art_hit_excluded": true
+  },
+  "visual_review": "All actual PNGs inspected as ordered contact sheet. Container three-slot original instrument/metal frame and lower inventory grid visible; orange benign artifact in actor bag and lower list before, correctly stored middle frame top slot with white Cyrillic mass/information and green shielded reading, red 2Ki item radiation when focused, ejected third frame visibly back in lower list; readable Quit. No missing texture warnings, no red damage effect, no clipped major controls. Original container background black (actual XML-style backdrop, not asserted visual parity beyond observed).",
+  "scope": "Actual original dynamic CAViewer native physical insert/eject/reseal and actual focused Quit, bounded exposure/healthy condition, exact item mass/radiation and binder state. No new save, no movement, no direct health setter, no live deployment needed. Original no-outfit hazardous medusa behavior from report96 remains intentional and unchanged. Not full storage/drag/campaign/long exposure parity.",
+  "artifacts": {
+    "_appdata_ixray_grid_cont03/op22_container_only_cont03.probe": {
+      "sha256": "d7e9e04a21534e838682d1f23d33d1fc64d8f408e720ce51fa8bb30c99ad6d31",
+      "bytes": 7826
+    },
+    "_appdata_ixray_grid_cont03/logs/ixray-2026.12.23-21.49.59-paleluna.log": {
+      "sha256": "9ec33dbbeee212dc930bfb886e99489dcec05b3090825e8b4210c5f585246b7a",
+      "bytes": 43097
+    },
+    "_appdata_ixray_grid_cont03/op22_grid_run.json": {
+      "sha256": "af6ab429180435aa73b78ebefe776bac2f30b50beeec29e62d41774a8924e40f",
+      "bytes": 718
+    },
+    "_appdata_ixray_grid_cont03/op22_grid_manifest.json": {
+      "sha256": "3b9f0caeb1abe05c4aca4ca7b26e556a02901389136cbd6a22e9e46b58929174",
+      "bytes": 3295
+    },
+    "_appdata_ixray_grid_cont03/op22_grid_evidence.json": {
+      "sha256": "c2495290e705b12cbcf279c7f9597a3361c83fbea618b236e7aa06795189f82a",
+      "bytes": 5646
+    },
+    "_appdata_ixray_grid_cont03/savedgames/op22_grid_cont03_seed.scop": {
+      "sha256": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+      "bytes": 2150016
+    }
+  }
+}

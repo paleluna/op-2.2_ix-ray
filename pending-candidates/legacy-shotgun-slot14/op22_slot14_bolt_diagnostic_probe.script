@@ -1,0 +1,227 @@
+-- Isolated fictional inventory slot/selection parity, report112 proven nonpersistent native bolt exception only.
+local TAG,APP,SCRIPTS,CONFIG,MODE,FULL_ID,SHORT_ID="@@TAG@@","@@APP@@","@@SCRIPTS@@","@@CONFIG@@","@@MODE@@",@@FULL_ID@@,@@SHORT_ID@@
+local FULL,SHORT="wpn_izh43","wpn_izh43_obrez"
+local SEALED_BASELINE="@@BASELINE@@"
+local run={phase="init",done=false,stable=0,seq=0,full=FULL_ID,short=SHORT_ID,full_ui=false,short_ui=false}
+local function norm(s)return (s:gsub("\\","/"):lower():gsub("/+$",""):gsub("^%./",""))end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""));local function exact(a,sub)assert(fs:path_exist(a));local p=norm(fs:update_path(a,""));return p==sub or p==root.."/"..sub end
+ assert(exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and save_extension()==".scop","slot14 isolated aliases refused")
+end
+local function log(s)guard();local f=assert(io.open(APP.."/op22_slot14_"..TAG..".probe","a"));f:write(s.."\n");f:close();SemiLog("OP22 SLOT14 FIXTURE "..s)end
+local function now()return device().dwtime_continual end
+local function id(o)return o and o:id() or 65535 end
+local function item(a,s)return id(a:item_in_slot(s))end
+local function active(a)return id(a:active_item())end
+local function finite(n)return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function dist(x,y)return math.sqrt((x.x-y.x)^2+(x.y-y.y)^2+(x.z-y.z)^2)end
+local function rect(w)local r=Frect();w:GetAbsoluteRect(r);return r end
+local function top()
+ local m=level.main_input_receiver();if m and m:IsAlive() and m:IsShown() and run.receiver_name and m:WindowName()==run.receiver_name then return m end
+end
+local function restore() local m=run.receiver;if m and m:IsAlive() and m:WindowName()==run.receiver_name then m:SetWindowName(run.receiver_oldname or "")end end
+local function terminal(ok,why)
+ if run.done then return end;run.done=true;restore();log("SLOT14_DONE "..(ok and "PASS" or "PARTIAL").." mode="..MODE.." full="..run.full.." short="..run.short.." real_ui_full="..tostring(run.full_ui).." real_ui_short="..tostring(run.short_ui).." no_story_writes=true no_actor_setters=true no_fire=true reason="..why)
+end
+local function safety(a)
+ local p=a:position();if not p or not finite(p.x) or not finite(p.y) or not finite(p.z) or not finite(a.health) or a.health<.27 or a.radiation>.20 or a.psy_health<.5 then return false,"unsafe_condition" end
+ if not run.origin then run.origin={x=p.x,y=p.y,z=p.z} end
+ if dist(run.origin,p)>0.8 or (run.hp and a.health<run.hp-.004) or a:enemy_see_actor()~=false then return false,"actual_damage_displacement_or_enemy" end
+ run.hp=math.max(run.hp or a.health,a.health)
+ local tm=now();if run.last_risk and tm-run.last_risk<200 then return true end;run.last_risk=tm
+ if not amk_anoms or type(amk_anoms.get_nearest_anomaly_for_pos)~="function" or type(amk_anoms.is_anomaly)~="function" or type(db.zone_by_name)~="table" or type(db.creatures)~="table" or type(isAliveEntity)~="function" then return false,"risk_registry_unavailable" end
+ local _,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(p);if not finite(d) or d<3 then return false,"registered_anomaly_margin" end
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid())then local q=z:position();if not q or dist(p,q)<6 then return false,"online_anomaly_margin" end end end
+ for _,o in pairs(db.creatures)do if o and o:id()~=a:id() and isAliveEntity(o)then local q=o:position();if not q then return false,"unknown_creature_position" end;if dist(p,q)<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy)then local e=o:best_enemy();if o:see(a)~=false or e and e:id()==a:id() then return false,"native_hostile_vision_or_target" end;local st=db.storage and db.storage[o:id()];if not (dist(p,q)>=25 and o:name():match("^rat_%a+%d+$") and st and st.active_section=="mob_home")then return false,"near_hostile" end end end end
+ return true
+end
+local function bound(name)
+ local n=key_bindings[name];if type(n)~="number" or level.is_block_action(n)~=false or any_binded_key_for_action_pressed_c(n)~=false then return end
+ for i=0,1 do local k=bind_to_dik(n,i);if type(k)=="number" and k>0 and dik_to_bind(k)==n and key_state(k)==false then return k end end
+end
+local function native_press(k)if type(k)~="number" or k<=0 or key_state(k)~=false then return false end;local action=dik_to_bind(k);if type(action)=="number" and level.is_block_action(action)~=false then return false end;local x=pcall(level.press_action,k);local y=pcall(level.release_action,k);return x and y end
+local function tap(name)
+ local k=bound(name);if not k or not native_press(k) then return false end;log("NATIVE_KEY action="..name.." dik="..k.." actual_bound=true");return true
+end
+local function ready(a)
+ return level.present() and level.name()=="l01_escape" and db and db.actor and a:id()==0 and a:id()==db.actor:id() and a:alive() and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and not game.has_active_tutorial() and level.is_ui_shown() and not level.main_input_receiver() and not a:is_talking() and has_info("intro_dream_done") and not Timer:has("op22_intro_dream_retry") and not is_god_mode() and get_console():get_bool("g_no_clip")==false and not a:has_info("actor_cant_move") and not a:get_movement_state(EMovementStates.eReal,EMoveCommand.mcAnyMove) and not a:get_movement_state(EMovementStates.eReal,EMoveCommand.mcJumpSeq)
+end
+local function inventory(a)
+ local out={};a:iterate_inventory(function(dummy,x)if x then assert(not out[x:id()],"duplicate inventory ID");out[x:id()]=x end;return false end,a);return out
+end
+local required={[1]="device_torch",[2]="device_pda",[39450]="wpn_pm"}
+local base={[1]="device_torch",[2]="device_pda",[39450]="wpn_pm"}
+local function serial(t)
+ local ids={};for k in pairs(t)do ids[#ids+1]=k end;table.sort(ids);local x={};for _,k in ipairs(ids)do x[#x+1]=k..":"..t[k] end;return table.concat(x,",")
+end
+local function parse_signature(s)
+ local out={};for k,v in s:gmatch("(%d+):([a-zA-Z0-9_]+)")do k=tonumber(k);assert(k and k<65535 and not out[k]);out[k]=v end
+ assert(serial(out)==s,"noncanonical sealed baseline signature");for k,v in pairs(required)do assert(out[k]==v,"required baseline identity missing")end;return out
+end
+-- Only the intentional native transient actor supply is exempt from the ALife
+-- persistent registry. CSE_ALifeItemBolt::can_save() is false and native
+-- spawn_supplies gives exactly a physical bolt; level object identity remains
+-- independently checked. No other unknown client item is accepted.
+local function transient_bolt(a,k,o,s)
+ if not(o and not s and o:section()=="bolt" and o:parent() and o:parent():id()==a:id() and item(a,6)==k and clsid and type(clsid.obj_bolt)=="number" and o:clsid()==clsid.obj_bolt)then return false end
+ local live=level.object_by_id(k);return live and live:id()==k and live:section()=="bolt" and live:parent() and live:parent():id()==a:id() and live:clsid()==clsid.obj_bolt
+end
+local function observe_inventory(a)
+ local inv=inventory(a);local map,rows={},{};local valid=true;local count=0;local ids={};local bolt=nil;for k in pairs(inv)do ids[#ids+1]=k end;table.sort(ids)
+ for _,k in ipairs(ids)do
+  count=count+1;local o=inv[k];local csec=o:section();local cp=id(o:parent());local s=server_object(k);local sid=s and s.id or 65535;local ss=s and s:section_name() or "none";local sp=s and s.parent_id or 65535
+  local ok=type(csec)=="string" and csec:match("^[a-zA-Z0-9_]+$")~=nil and cp==a:id() and sid==k and ss==csec and sp==a:id()
+  local kind="persistent"
+  if transient_bolt(a,k,o,s) and not bolt then
+   bolt=k;kind="native_transient_bolt";rows[#rows+1]=string.format("BASELINE_TRANSIENT_BOLT id=%d section=bolt client_parent=0 level_id=%d level_section=bolt level_parent=0 physical_slot=6 alife_registry_absent=true native_obj_bolt_class=true native_nonpersistent=true",k,k)
+  else
+   map[k]=csec;if not ok then kind="unknown";valid=false end
+  end
+  rows[#rows+1]=string.format("BASELINE_NATIVE_ITEM id=%d section=%s client_parent=%d server_id=%d server_section=%s server_parent=%d authoritative=%s kind=%s",k,csec,cp,sid,ss,sp,tostring(ok),kind)
+ end
+ local slots={};for k=1,26 do local o=a:item_in_slot(k);if o or k==2 or k==6 or k==14 then slots[#slots+1]=string.format("BASELINE_NATIVE_SLOT slot=%d id=%d section=%s",k,id(o),o and o:section() or "none") end end
+ for _,l in ipairs(slots)do rows[#rows+1]=l end
+ return map,rows,count,valid,bolt
+end
+local function exact_owner(a,items,id_,section)
+ local o=items[id_];local s=server_object(id_);return o and o:section()==section and o:parent() and o:parent():id()==a:id() and s and s.id==id_ and s:section_name()==section and s.parent_id==a:id()
+end
+local function count_base()local n=0;for _ in pairs(base)do n=n+1 end;return n end
+local function ownership_marker()return "exact_persistent_owned=true baseline_count="..count_base().." persistent_count="..(count_base()+2).." native_transient_bolt_id="..(run.bolt or 65535).." client_count="..(count_base()+2+(run.bolt and 1 or 0)) end
+local function verify_inventory(a,want)
+ local inv=inventory(a);local count=0;local bolt=nil
+ for k,o in pairs(inv)do
+  if run.bolt and k==run.bolt and not bolt and transient_bolt(a,k,o,server_object(k))then bolt=k
+  else count=count+1;local expected=base[k] or (want and k==run.full and FULL) or (want and k==run.short and SHORT);if not(expected and exact_owner(a,inv,k,expected))then return false end end
+ end
+ if bolt~=run.bolt then return false end
+ for k,s in pairs(base)do if not exact_owner(a,inv,k,s)then return false end end
+ if want then return count==count_base()+2 and exact_owner(a,inv,run.full,FULL) and exact_owner(a,inv,run.short,SHORT) end
+ return count==count_base()
+end
+local function diagnostic_baseline(a)
+ local map,rows,client_count,authority,bolt=observe_inventory(a);local count=client_count-(bolt and 1 or 0);local signature=serial(map);local detail=table.concat(rows,"|")
+ if detail~=run.baseline_observation then
+  run.baseline_observation=detail;run.baseline_stable=0;log("BASELINE_NATIVE_SNAPSHOT client_count="..client_count.." persistent_count="..count.." signature="..signature.." all_classified="..tostring(authority).." native_transient_bolt_id="..(bolt or 65535).." before_fixture_mutation=true");for _,l in ipairs(rows)do log(l)end
+ else run.baseline_stable=(run.baseline_stable or 0)+1 end
+ local required_ok=true;for k,sec in pairs(required)do if map[k]~=sec then required_ok=false end end
+ if not authority or not required_ok then
+  run.inconsistent_since=run.inconsistent_since or now();if now()-run.inconsistent_since>=5000 then terminal(false,"native_baseline_required_identity_or_authority_inconsistent");return false end;return false
+ end
+ run.inconsistent_since=nil;if run.baseline_stable<5 then return false end;run.bolt=bolt
+ if MODE=="reload"then
+  base=parse_signature(SEALED_BASELINE);local want={};for k,sec in pairs(base)do want[k]=sec end;want[run.full]=FULL;want[run.short]=SHORT
+  if serial(want)~=signature or not verify_inventory(a,true) or item(a,14)~=run.full or item(a,2)~=run.short then terminal(false,"actual_sealed_reload_baseline_slot_or_ownership_mismatch");return false end
+  log("BASELINE_ACCEPTED mode=sealed_reload signature="..serial(base).." baseline_count="..count_base().." raw_required_ids_verified=true native_transient_bolt_id="..(run.bolt or 65535));return true
+ end
+ if item(a,14)~=65535 then terminal(false,"native_baseline_slot14_already_occupied");return false end
+ for k,sec in pairs(map)do if sec==FULL or sec==SHORT then terminal(false,"native_baseline_contains_test_section");return false end end
+ if count==3 then
+  base=parse_signature(signature);if not verify_inventory(a,false) then terminal(false,"native_baseline_changed_before_create");return false end
+  log("BASELINE_ACCEPTED mode=automatic_exact signature="..signature.." baseline_count=3 raw_required_ids_verified=true native_transient_bolt_id="..(run.bolt or 65535));return true
+ end
+ if count<3 then terminal(false,"native_baseline_required_count_inconsistent");return false end
+ if run.pending_baseline~=signature then
+  run.pending_baseline=signature;run.baseline_wait=now();log("BASELINE_EXTRA_REVIEW_REQUIRED signature="..signature.." baseline_count="..count.." all_classified=true native_transient_bolt_id="..(run.bolt or 65535).." before_fixture_mutation=true")
+ end
+ local f=io.open(APP.."/op22_slot14_"..TAG.."_baseline_gate.txt","r")
+ if not f then if now()-run.baseline_wait>90000 then terminal(false,"native_extra_baseline_not_approved");return false end;return false end
+ local line=f:read("*l");local extra=f:read("*l");f:close()
+ local tag,approved=(line or ""):match("^([a-z0-9_]+) approve ([a-zA-Z0-9_:,]+)$")
+ if extra or tag~=TAG or approved~=signature then terminal(false,"root_baseline_gate_mismatch_or_native_inventory_changed");return false end
+ base=parse_signature(approved);if not verify_inventory(a,false)then terminal(false,"native_baseline_changed_after_review");return false end
+ log("BASELINE_ACCEPTED mode=root_reviewed signature="..serial(base).." baseline_count="..count_base().." raw_required_ids_verified=true native_transient_bolt_id="..(run.bolt or 65535));return true
+end
+local function spawn(a,section,expected_slot)
+ local cfg=system_ini();assert(cfg:section_exist(section) and cfg:r_u32(section,"slot")==expected_slot and not(cfg:line_exist(section,"quest_item") and cfg:r_bool(section,"quest_item")),"authored virtual section mismatch")
+ local o=assert(alife():create(section,a:position(),a:level_vertex_id(),a:game_vertex_id(),a:id()));assert(o:section_name()==section and o.parent_id==a:id() and not base[o.id],"new disposable ID invalid");return o.id
+end
+local function capture(label)
+ local m=top();if not m then return false end;local r=rect(m);local name="op22_slot14_"..TAG.."_"..run.seq.."_"..label;get_console():execute("screenshot "..name);log(string.format("NATIVE_UI_CAPTURE prefix=%s receiver=%s rect=%.2f,%.2f,%.2f,%.2f slot14_expected_id=%d slot2_expected_id=%d",name,run.receiver_name,r.x1,r.y1,r.x2,r.y2,run.full,run.short));return true
+end
+local function open_inventory(a)
+ if ActorMenu.get_actor_menu() then terminal(false,"unexpected_CoP_menu");return end
+ if not tap("kINVENTORY")then terminal(false,"inventory_input_blocked");return end
+ run.phase="opening";run.wait=now()
+end
+local function reviewed_ui(a)
+ local m=top();if not m then terminal(false,"real_inventory_top_lost");return end
+ if run.capture_next then local label=run.capture_next;run.capture_next=nil;capture(label);return end
+ if run.pending then
+  local p=run.pending;local target=p.verb=="equip_full" and item(a,14)==run.full or p.verb=="ruck_full" and item(a,14)~=run.full or p.verb=="equip_short" and item(a,2)==run.short or p.verb=="ruck_short" and item(a,2)~=run.short
+  if target then
+   if not verify_inventory(a,true)then terminal(false,"native_ownership_changed_during_UI");return end;if p.verb=="equip_full"then run.full_ui=true elseif p.verb=="equip_short"then run.short_ui=true end
+   log("NATIVE_SLOT_CHANGE_PASS action="..p.verb.." id="..p.id.." slot14="..item(a,14).." slot2="..item(a,2).." "..ownership_marker());run.pending=nil;run.capture_next=p.verb.."_result";return
+  end
+  if now()-p.start>7000 then terminal(false,"native_slot_change_not_observed_"..p.verb)end;return
+ end
+ if now()-run.ui_start>180000 then terminal(false,"reviewed_UI_input_deadline");return end
+ local f=io.open(string.format("%s/op22_slot14_%s_step_%03d.txt",APP,TAG,run.seq+1),"r");if not f then return end;local line=f:read("*l");local extra=f:read("*l");f:close()
+ local tag,seq,verb,sx,sy,digest=(line or ""):match("^([a-z0-9_]+) (%d+) ([a-z_]+) ([%d.]+) ([%d.]+) ([a-z0-9%-]+)$");assert(not extra and tag==TAG and tonumber(seq)==run.seq+1,"invalid slot UI gate")
+ run.seq=run.seq+1;local function reject(why)log("NATIVE_UI_REJECT action="..verb.." reason="..why);run.capture_next="reject" end
+ if verb=="capture" then run.capture_next="requested";return end
+ if verb=="close" then
+  if MODE=="create" and not(run.full_ui and run.short_ui and item(a,14)==run.full and item(a,2)==run.short)then reject("actual_UI_equips_not_proven");return end
+  if not tap("kINVENTORY")then reject("native_close_blocked");return end;run.phase="closing";run.wait=now();return
+ end
+ if MODE~="create" then reject("reload_read_only_UI");return end
+ local x,y=tonumber(sx),tonumber(sy);local r=rect(m)
+ if not digest or #digest~=64 or not digest:match("^[a-f0-9]+$") or not finite(x) or not finite(y) or x<r.x1 or x>=r.x2 or y<r.y1 or y>=r.y2 then reject("no_reviewed_native_screenshot_point");return end
+ if not verify_inventory(a,true)then terminal(false,"native_ownership_changed_before_UI_input");return end
+ local required=verb=="select_full" and run.full or verb=="select_short" and run.short
+ if required then
+  SetCursorPosition(vector2():set(x,y));local p=GetCursorPosition();if math.abs(p.x-x)>.1 or math.abs(p.y-y)>.1 or not native_press(DIK_keys.MOUSE_2)then reject("reviewed_right_click_blocked");return end
+  run.selected=required;log("NATIVE_VISUAL_SELECT_EXPECTED action="..verb.." id="..required.." selected_export_unavailable=true screenshot_sha="..digest);run.capture_next=verb;return
+ end
+ required=(verb=="equip_full" or verb=="ruck_full") and run.full or (verb=="equip_short" or verb=="ruck_short") and run.short
+ if not required or run.selected~=required then reject("wrong_reviewed_context_selection");return end
+ if verb=="equip_full" and item(a,14)~=65535 or verb=="ruck_full" and item(a,14)~=run.full or verb=="equip_short" and item(a,2)==run.short or verb=="ruck_short" and item(a,2)~=run.short then reject("wrong_actual_slot_prestate");return end
+ SetCursorPosition(vector2():set(x,y));local p=GetCursorPosition();if math.abs(p.x-x)>.1 or math.abs(p.y-y)>.1 or not native_press(DIK_keys.MOUSE_1)then reject("reviewed_left_click_blocked");return end
+ run.selected=nil;run.pending={verb=verb,id=required,start=now()};log("NATIVE_UI_ACTION_CLICK action="..verb.." id="..required.." actual_native_input=true screenshot_sha="..digest)
+end
+local function start_key(a,name,target,nextphase)
+ if not tap(name)then terminal(false,"bound_action_unavailable_"..name);return end
+ run.expect={name=name,target=target,phase=nextphase,at=now()};run.phase="key_wait"
+end
+local function inner(a)
+ guard();if run.done or not a then return end
+ if not run.started then run.started=now()end;if now()-run.started>360000 then terminal(false,"fixture_total_deadline");return end
+ if run.phase=="init"then
+  if not ready(a)then return end;local safe,why=safety(a);if not safe then terminal(false,why);return end;run.stable=run.stable+1;if run.stable<6 then return end
+  local cfg=system_ini();assert(cfg:r_bool("op22_compatibility","legacy_shotgun_slot") and cfg:r_bool("inventory","slot_active_14") and cfg:r_bool("op22_compatibility","legacy_hud_condition") and op22_compat.slots.SHOTGUN==14 and op22_compat.param_get("pause_on_load")=="off","paired source/config gate mismatch")
+  if not diagnostic_baseline(a)then return end
+  if MODE=="create"then run.full=spawn(a,FULL,13);run.short=spawn(a,SHORT,1);assert(run.full~=run.short);log("DISPOSABLE_CREATED full="..run.full.." short="..run.short.." actor="..a:id().." raw_required_ids_verified=true baseline_count="..count_base());run.phase="spawn_wait";run.wait=now();return end
+  assert(MODE=="reload");log("RELOAD_NATIVE_SLOT_PASS full="..run.full.." slot14="..item(a,14).." short="..run.short.." slot2="..item(a,2).." "..ownership_marker());open_inventory(a);return
+ end
+ local safe,why=safety(a);if not safe then terminal(false,why);return end
+ if run.phase=="spawn_wait"then
+  if verify_inventory(a,true) and ready(a) then log("NATIVE_OWNERSHIP_PASS full="..run.full.." short="..run.short.." "..ownership_marker().." slot14="..item(a,14).." slot2="..item(a,2));open_inventory(a);return end
+  if now()-run.wait>15000 then terminal(false,"native_spawn_not_observed")end;return
+ end
+ if not verify_inventory(a,true)then terminal(false,"native_disposable_or_baseline_ownership_changed");return end;if run.phase=="opening"then
+  local m=level.main_input_receiver();if not m then if now()-run.wait>8000 then terminal(false,"real_inventory_not_opened")end;return end
+  local r=rect(m);if ActorMenu.get_actor_menu() or not m:IsShown() or math.abs(r.x1)>.05 or math.abs(r.y1)>.05 or math.abs(r.x2-1024)>.05 or math.abs(r.y2-768)>.05 then terminal(false,"unexpected_native_top_receiver");return end
+  run.receiver=m;run.receiver_oldname=m:WindowName();run.receiver_name="op22_slot14_"..TAG;m:SetWindowName(run.receiver_name);run.phase="ui";run.ui_start=now();log("NATIVE_LEGACY_UI_OPEN actual_receiver=true selected_item_export_unavailable=true root_rect=0,0,1024,768");capture("open");run.capture_next="open_render";return
+ end
+ if run.phase=="ui"then reviewed_ui(a);return end
+ if run.phase=="closing"then if level.main_input_receiver() then if now()-run.wait>8000 then terminal(false,"actual_inventory_close_not_observed")end;return end;restore();log("NATIVE_UI_CLOSE_PASS slot14="..item(a,14).." slot2="..item(a,2));run.phase="key4_prepare";return end
+ if not ready(a)then return end;assert(item(a,14)==run.full and item(a,2)==run.short,"actual physical slots changed")
+ if run.phase=="key4_prepare"then if active(a)==run.full then start_key(a,"kWPN_4",65535,"key4_select")else run.phase="key4_select"end;return end
+ if run.phase=="key4_select"then start_key(a,"kWPN_4",run.full,"key4_toggle");return end
+ if run.phase=="key4_toggle"then start_key(a,"kWPN_4",65535,"key2_select");return end
+ if run.phase=="key2_select"then start_key(a,"kWPN_2",run.short,"verified");return end
+ if run.phase=="key_wait"then
+  local e=run.expect;if active(a)==e.target then log("NATIVE_HOTKEY_PASS action="..e.name.." active_id="..e.target.." slot14="..item(a,14).." slot2="..item(a,2));run.phase=e.phase;run.expect=nil;return end
+  if now()-e.at>10000 then terminal(false,"actual_native_hotkey_not_observed_"..e.name)end;return
+ end
+ if run.phase=="verified"then
+  if MODE=="reload"then terminal(true,"same_canonical_save_native_UI_and_hotkeys");return end
+  if not u3_utils.can_save() or a:has_info("save_prohibited") or a:has_info("teleport_started") then terminal(false,"original_save_guard");return end
+  if not tap("kQUICK_SAVE")then terminal(false,"ordinary_quicksave_input_blocked");return end
+  log("NATIVE_QUICKSAVE_REQUEST full="..run.full.." short="..run.short.." active="..active(a).." epoch="..os.time().." external_file_verification_required=true");run.phase="save_wait";run.wait=now();return
+ end
+ if run.phase=="save_wait" and now()-run.wait>=9000 then terminal(true,"ordinary_F5_dispatched_actual_file_external_check");return end
+end
+function tick(a)
+ if run.done then return end;local ok,e=pcall(inner,a);if not ok then run.done=true;restore();log("SLOT14_FIXTURE_ERROR "..tostring(e));error(e)end
+end

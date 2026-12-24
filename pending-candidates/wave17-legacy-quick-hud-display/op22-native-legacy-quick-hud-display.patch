@@ -1,0 +1,293 @@
+--- a/src/xrGame/ui/UIMainIngameWnd.h
++++ b/src/xrGame/ui/UIMainIngameWnd.h
+@@ -9,6 +9,13 @@
+ 
+ #include "UINavigationHudTypes.h"
+ #include "UIHudQuickSlotFx.h"
++#include <array>
++
++// Original OP flags 0x8000/0x10000 collide with IX modern HUD options. Keep
++// independent state under original console command names, not shared bit masks.
++inline constexpr u32 Op22QuickHudVisible = 1u << 0;
++inline constexpr u32 Op22QuickHudEmptyVisible = 1u << 1;
++extern Flags32 g_op22QuickHudFlags;
+ 
+ class	CUIPdaMsgListItem;
+ class	CLAItem;
+@@ -112,11 +119,30 @@
+ 	xr_vector<CUI3dStatic* > m_quick_slots_icons;
+ 	xr_vector<u32> m_quick_slots_counter_base_color;
+ 	xr_vector<CUIHudQuickSlotFx> QuickSlotFx;
+-	CUIStatic* m_QuickSlotText1;
+-	CUIStatic* m_QuickSlotText2;
+-	CUIStatic* m_QuickSlotText3;
+-	CUIStatic* m_QuickSlotText4;
+-
++	CUIStatic* m_QuickSlotText1 = nullptr;
++	CUIStatic* m_QuickSlotText2 = nullptr;
++	CUIStatic* m_QuickSlotText3 = nullptr;
++	CUIStatic* m_QuickSlotText4 = nullptr;
++
++private:
++    static constexpr int Op22QuickHudCount = 5;
++    struct Op22QuickHudSlot
++    {
++        CUIWindow* frame = nullptr;
++        CUIStatic* icon = nullptr;
++        CUIStatic* key = nullptr;
++        CUIStatic* count = nullptr;
++        shared_str section;
++        bool iconReady = false;
++    };
++    std::array<Op22QuickHudSlot, Op22QuickHudCount> m_op22QuickHudSlots{};
++    CUIWindow* m_op22QuickHudPanel = nullptr;
++    bool m_op22QuickHudReady = false;
++    float m_op22QuickHudCellWidth = 0.f;
++    float m_op22QuickHudCellHeight = 0.f;
++    float m_op22QuickHudIndent = 0.f;
++    void InitOp22QuickHud(CUIXml& uiXml);
++    void UpdateOp22QuickHud();
+ protected:
+ // Panel fade state
+ 	bool				m_quick_slots_visible = false;                 // Temporary visibility (auto-hides after delay)
+--- a/src/xrGame/ui/UIMainIngameWnd.cpp
++++ b/src/xrGame/ui/UIMainIngameWnd.cpp
+@@ -49,6 +49,10 @@
+ 
+ #include "../../xrEngine/string_table.h"
+ #include "../../xrEngine/CustomHUD.h"
++#include "../../xrEngine/xr_level_controller.h"
++#include "../../xrUI/Widgets/UIFrameWindow.h"
++#include <cmath>
++#include <algorithm>
+ 
+ #ifdef DEBUG
+ #	include "../attachable_item.h"
+@@ -64,6 +68,10 @@
+ #include "game_cl_capture_the_artefact.h"
+ #include "UIHudStatesWnd.h"
+ #include "UIActorMenu.h"
++
++// Exact original XR_3DA PE data defaults: psHUD_Flags 0x1fefd has both
++// original quick panel and show-unassigned bits enabled (separate IX state).
++Flags32 g_op22QuickHudFlags = {Op22QuickHudVisible | Op22QuickHudEmptyVisible};
+ 
+ void test_draw	();
+ void test_key	(int dik);
+@@ -580,6 +588,12 @@
+ 	initSvgForStaticLambda(m_ind_radiation, uiXml, m_ind_radiation_svg_inited);
+ 	initSvgForStaticLambda(m_ind_starvation, uiXml, m_ind_starvation_svg_inited);
+ 
++	if (::Op22LegacyQuickSlotsEnabled())
++    {
++        InitOp22QuickHud(uiXml);
++    }
++    else
++    {
+ 	const bool isQuickSlotTemplate = uiXml.NavigateToNode("quick_slots", 0) != nullptr;
+ 	const int quickSlotCount = isQuickSlotTemplate ? clampr(uiXml.ReadAttribInt("quick_slots", 0, "count", 4), 0, 4) : 4;
+ 	const float quickSlotSpacing = isQuickSlotTemplate ? uiXml.ReadAttribFlt("quick_slots", 0, "spacing", 34.0f) : 0.0f;
+@@ -640,6 +654,7 @@
+ 		m_QuickSlotText3 = UIHelper::CreateStatic(uiXml, "quick_slot2_text", this);
+ 	if (uiXml.NavigateToNode("quick_slot3_text", 0))
+ 		m_QuickSlotText4 = UIHelper::CreateStatic(uiXml, "quick_slot3_text", this);
++    } // preserve modern no-opt-in initialization unchanged
+ 
+ 	HUD_SOUND_ITEM::LoadSound("maingame_ui", "snd_new_contact", m_contactSnd, SOUND_TYPE_IDLE);
+ 
+@@ -1875,8 +1890,183 @@
+ 	}
+ }
+ 
++namespace
++{
++// Original CUIQuickSlot FUN_1805f6660: first actual keyboard binding,
++// secondary fallback, red N/B for unbound. Never use modern slot action IDs.
++const _keyboard* Op22QuickHudKeyboard(int index)
++{
++    static constexpr EGameActions actions[] = {kOP22_USE_QUICK_SLOT0, kOP22_USE_QUICK_SLOT1,
++        kOP22_USE_QUICK_SLOT2, kOP22_USE_QUICK_SLOT3, kOP22_USE_QUICK_SLOT4};
++    if (index < 0 || index >= int(std::size(actions))) return nullptr;
++    const auto& binding = g_key_bindings[actions[index]];
++    return binding.m_keyboard[0] ? binding.m_keyboard[0] : binding.m_keyboard[1];
++}
++
++bool Op22QuickHudLoadIcon(CUIStatic& icon, const shared_str& section, float maxWidth, float maxHeight)
++{
++    const char* name = section.c_str();
++    if (!name || !*name || !pSettings || !pSettings->section_exist(name)) return false;
++    for (const char* key : {"inv_grid_x", "inv_grid_y", "inv_grid_width", "inv_grid_height"})
++        if (!pSettings->line_exist(name, key)) return false;
++    const float x = pSettings->r_float(name, "inv_grid_x");
++    const float y = pSettings->r_float(name, "inv_grid_y");
++    const float w = pSettings->r_float(name, "inv_grid_width");
++    const float h = pSettings->r_float(name, "inv_grid_height");
++    const float scale = READ_IF_EXISTS(pSettings, r_float, name, "inv_scale", 1.f);
++    if (!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(w) || !std::isfinite(h) ||
++        !std::isfinite(scale) || x < 0.f || y < 0.f || w < 1.f || h < 1.f || scale <= 0.f ||
++        maxWidth <= 0.f || maxHeight <= 0.f) return false;
++    Frect uv;
++    uv.lt.set(x * INV_GRID_WIDTH(scale), y * INV_GRID_HEIGHT(scale));
++    uv.rb.set(uv.lt.x + w * INV_GRID_WIDTH(scale), uv.lt.y + h * INV_GRID_HEIGHT(scale));
++    if (!std::isfinite(uv.x1) || !std::isfinite(uv.x2) || !std::isfinite(uv.y1) ||
++        !std::isfinite(uv.y2) || uv.width() <= 0.f || uv.height() <= 0.f) return false;
++    const float factor = std::min(maxWidth / uv.width(), maxHeight / uv.height());
++    const Fvector2 size = Fvector2().set(uv.width() * factor, uv.height() * factor);
++    icon.SetWndSize(size);
++    icon.SetShader(GetEquipmentIconsShader(READ_IF_EXISTS(pSettings, r_string, name, "icons_texture", nullptr)));
++    icon.SetTextureRect(uv);
++    icon.SetStretchTexture(true);
++    icon.TextureOn();
++    return true;
++}
++}
++
++void CUIMainIngameWnd::InitOp22QuickHud(CUIXml& uiXml)
++{
++    static_assert(Op22QuickHudCount == CActor::Op22QuickSlotCount);
++    constexpr const char* panelPath = "op22_quickslots_panel";
++    if (m_op22QuickHudPanel || !uiXml.NavigateToNode(panelPath, 0) ||
++        !uiXml.NavigateToNode("op22_quickslots_panel:slot", 0) ||
++        !uiXml.NavigateToNode("op22_quickslots_panel:slot:icon", 0) ||
++        !uiXml.NavigateToNode("op22_quickslots_panel:slot:label_key", 0) ||
++        !uiXml.NavigateToNode("op22_quickslots_panel:slot:label_count", 0)) return;
++    m_op22QuickHudCellWidth = uiXml.ReadAttribFlt(panelPath, 0, "cell_width", 0.f);
++    m_op22QuickHudCellHeight = uiXml.ReadAttribFlt(panelPath, 0, "cell_height", 0.f);
++    m_op22QuickHudIndent = uiXml.ReadAttribFlt(panelPath, 0, "indent", 0.f);
++    if (m_op22QuickHudCellWidth < 16.f || m_op22QuickHudCellHeight < 16.f || m_op22QuickHudIndent < 0.f ||
++        m_op22QuickHudCellWidth * Op22QuickHudCount + m_op22QuickHudIndent * (Op22QuickHudCount - 1) >
++            uiXml.ReadAttribFlt(panelPath, 0, "width", 0.f)) return;
++    auto* panel = new CUIWindow();
++    if (!CUIXmlInit::InitWindow(uiXml, panelPath, 0, panel, false)) { xr_delete(panel); return; }
++    AttachChild(panel);
++    panel->SetAutoDelete(true);
++    panel->Show(false);
++    m_op22QuickHudPanel = panel;
++    // Original frame texture is registered in OP ui_common.xml. Missing skin
++    // frame in another texture set must not prevent functional icons/labels.
++    bool frameTextureAvailable = true;
++    for (const char* suffix : {"back", "l", "r", "t", "b", "lt", "rt", "lb", "rb"})
++    {
++        string64 id;
++        xr_sprintf(id, "ui_frame_qs_%s", suffix);
++        frameTextureAvailable = frameTextureAvailable && CUITextureMaster::ItemExist(shared_str(id));
++    }
++    for (auto& entry : m_op22QuickHudSlots)
++    {
++        if (frameTextureAvailable)
++            entry.frame = UIHelper::CreateFrameWindow(uiXml, "op22_quickslots_panel:slot", panel, false);
++        if (!entry.frame)
++        {
++            auto* frame = new CUIWindow();
++            if (!CUIXmlInit::InitWindow(uiXml, "op22_quickslots_panel:slot", 0, frame, false))
++            { xr_delete(frame); return; }
++            panel->AttachChild(frame);
++            frame->SetAutoDelete(true);
++            entry.frame = frame;
++        }
++        entry.icon = UIHelper::CreateStatic(uiXml, "op22_quickslots_panel:slot:icon", entry.frame, false);
++        entry.key = UIHelper::CreateStatic(uiXml, "op22_quickslots_panel:slot:label_key", entry.frame, false);
++        entry.count = UIHelper::CreateStatic(uiXml, "op22_quickslots_panel:slot:label_count", entry.frame, false);
++        if (!entry.icon || !entry.key || !entry.count) return; // panel still hidden; no partial display
++        entry.frame->SetWndSize(Fvector2().set(m_op22QuickHudCellWidth, m_op22QuickHudCellHeight));
++        entry.icon->Show(false);
++        entry.count->Show(false);
++        entry.frame->Show(false);
++    }
++    m_op22QuickHudReady = true;
++}
++
++void CUIMainIngameWnd::UpdateOp22QuickHud()
++{
++    if (!m_op22QuickHudReady || !m_op22QuickHudPanel) return;
++    CObject* current = Level().CurrentViewEntity();
++    CActor* actor = current ? current->cast_actor() : nullptr;
++    if (!actor || !actor->g_Alive() || !actor->Op22LegacyQuickSlotsEnabled() ||
++        !g_op22QuickHudFlags.test(Op22QuickHudVisible))
++    { m_op22QuickHudPanel->Show(false); return; }
++    std::array<shared_str, Op22QuickHudCount> sections{};
++    std::array<u32, Op22QuickHudCount> counts{};
++    const bool showUnassigned = g_op22QuickHudFlags.test(Op22QuickHudEmptyVisible);
++    int visible = 0;
++    for (int i = 0; i < Op22QuickHudCount; ++i)
++    {
++        sections[i] = actor->Op22QuickSlotSection(u8(i));
++        if (sections[i].size() || showUnassigned) ++visible;
++    }
++    if (!visible) { m_op22QuickHudPanel->Show(false); return; }
++    // Original FUN_1805f67e0 counts matching ruck objects regardless of
++    // usefulness (distinct from the backend selecting a useful one for use).
++    // Inspect only actual native owned items; never count section proxies.
++    auto& inventory = actor->inventory();
++    for (PIItem item : inventory.m_ruck)
++    {
++        if (!item || item->m_pInventory != &inventory || item->is_helper_item()) continue;
++        auto* object = item->cast_game_object();
++        if (!object || object->H_Parent() != actor || object->getDestroy() || object->object_removed()) continue;
++        for (int i = 0; i < Op22QuickHudCount; ++i)
++            if (sections[i].size() && object->cNameSect() == sections[i]) ++counts[i];
++    }
++    // Original panel rebuild reflows only shown references; root XML center
++    // alignment, horizontal. Existing unrelated HUD controls stay fixed.
++    float x = (m_op22QuickHudPanel->GetWidth() - visible * m_op22QuickHudCellWidth -
++               (visible - 1) * m_op22QuickHudIndent) * .5f;
++    for (int i = 0; i < Op22QuickHudCount; ++i)
++    {
++        auto& entry = m_op22QuickHudSlots[i];
++        const bool assigned = sections[i].size() != 0;
++        const bool show = assigned || showUnassigned;
++        entry.frame->Show(show);
++        if (!show) continue;
++        entry.frame->SetWndPos(Fvector2().set(x, 0.f));
++        x += m_op22QuickHudCellWidth + m_op22QuickHudIndent;
++        if (entry.section != sections[i])
++        {
++            entry.section = sections[i];
++            entry.iconReady = assigned && Op22QuickHudLoadIcon(*entry.icon, sections[i],
++                m_op22QuickHudCellWidth - 8.f, m_op22QuickHudCellHeight - 14.f);
++            if (entry.iconReady)
++                entry.icon->SetWndPos(Fvector2().set((m_op22QuickHudCellWidth - entry.icon->GetWidth()) * .5f,
++                    (m_op22QuickHudCellHeight - entry.icon->GetHeight()) * .5f));
++        }
++        const _keyboard* keyboard = Op22QuickHudKeyboard(i);
++        const char* caption = keyboard ? keyboard->GetDisplayName() : nullptr;
++        const bool bound = caption && *caption;
++        entry.key->SetText(bound ? caption : "N/B");
++        entry.key->SetTextColor(bound ? color_rgba(0,255,0,255) : color_rgba(255,0,0,255));
++        entry.icon->Show(assigned && entry.iconReady);
++        if (assigned && entry.iconReady)
++            entry.icon->SetTextureColor(counts[i] ? color_rgba(255,255,255,255) : color_rgba(255,100,100,255));
++        entry.count->Show(assigned);
++        if (assigned)
++        {
++            string32 count;
++            xr_sprintf(count, "%u", counts[i]);
++            entry.count->SetText(count);
++        }
++    }
++    m_op22QuickHudPanel->Show(true);
++}
++
+ void CUIMainIngameWnd::UpdateQuickSlots()
+ {
++    if (::Op22LegacyQuickSlotsEnabled())
++    {
++        UpdateOp22QuickHud();
++        return;
++    }
++    if (m_op22QuickHudPanel) m_op22QuickHudPanel->Show(false);
+ 	string32 tmp{};
+ 	const char* str = g_pStringTable->translate("quick_use_str_1").c_str();
+ 	xr_strcpy(tmp, sizeof(tmp), str);
+--- a/src/xrGame/console_commands.cpp
++++ b/src/xrGame/console_commands.cpp
+@@ -2725,6 +2725,9 @@
+ 	CMD3(CCC_Mask32, "hud_draw", &psHUD_Flags, HUD_DRAW);
+ 	CMD3(CCC_Mask32, "hud_minimap", &psHUD_Flags, HUD_MINIMAP);
+ 	CMD3(CCC_Mask32, "hud_hide_quick_slots", &psHUD_Flags, HUD_HIDE_QUICK_SLOTS);
++    // Original OP HUD options use independent state (old masks collide with IX).
++    CMD3(CCC_Mask32, "hud_qs_panel_visible", &g_op22QuickHudFlags, Op22QuickHudVisible);
++    CMD3(CCC_Mask32, "hud_qsp_empty_slot_visible", &g_op22QuickHudFlags, Op22QuickHudEmptyVisible);
+ 	CMD3(CCC_Mask32, "hud_contextual_status", &psHUD_Flags, HUD_CONTEXTUAL_STATUS);
+ 	CMD3(CCC_Token, "hud_wpn_badge", &g_HudWeaponBadgeMode, hud_weapon_badge_token);
+ 	CMD3(CCC_Token, "hud_wpn_firemode", &g_HudWeaponFireModeView, hud_weapon_fire_mode_token);

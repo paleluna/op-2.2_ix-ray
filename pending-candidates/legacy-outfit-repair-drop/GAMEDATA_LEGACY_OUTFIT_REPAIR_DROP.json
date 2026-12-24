@@ -1,0 +1,13 @@
+{
+  "patch_sha256": "6c3b40fc14b073879a55e6cf78e41bd35d1d1832894c8b15b565e5e9e8533f46",
+  "files": [
+    {
+      "file": "gamedata/scripts/repair_check.script",
+      "before_sha256": "74474937cb88cfdda2231f39a0dd4a0678b7bee6d52c3ab4581c098acc90b866",
+      "after_sha256": "fa8df49ae001ec2e5893cf7d55ab8360a3d866d772e82566ad8d145c98e80184"
+    }
+  ],
+  "scope": "Only append actual actor/CSE identity and queued-release duplicate guard for original nonweapon outfit repair routine. Original repair/condition/enemy/notification/release semantics unchanged. Paired native branch only.",
+  "status": "REVIEW_ONLY_NOT_COMPILED_OR_RUNTIME_VERIFIED",
+  "requires_native_patch_sha256": "983d89d98665f37b5b03d56849039c1cb899c49b73a10949a74f55b93a686acc"
+}

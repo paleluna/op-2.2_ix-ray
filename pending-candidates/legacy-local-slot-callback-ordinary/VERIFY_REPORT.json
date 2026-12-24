@@ -1,0 +1,39 @@
+{
+  "result": "EXACT_CURRENT_WAVE17_ORDINARY_ONLY_NATIVE_LUA_REPLAY_ACTUAL_LUA_44_GATED_MOCKS_200_ORDERED_QUEST_EQUIVALENCE_PASS",
+  "held_source_candidate": "9b8cee3abcd5364ed2e6203edad4286c351fa9bcf2f698dd9666d600aa833414",
+  "native_patch_sha256": "040bcc6a4d3f9f5e1ee5f6fdbbcbd7f8881b7261b989b70fcddcf0d806477f97",
+  "paired_lua_patch_sha256": "7ec163438104920825126e7663975f4f0dab651da10dcec87bf6167056f89814",
+  "native_files": [
+    {
+      "file": "src/xrGame/Inventory.cpp",
+      "before_sha256": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958",
+      "after_sha256": "7a0885ff8d0ae08d177a66c780ede1c974996516aadf2c7d5a01131ad980b631"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "741a2f9e6ea0a17717261aa53bf0ef49af76dae42b6c087139567b3a1f29869c",
+      "after_sha256": "6d0b697b40e916838333ac6499fff1dc239bee43db4fdf70b026cd69bdc9053a"
+    }
+  ],
+  "paired_files": [
+    {
+      "file": "gamedata/scripts/callbacks/callback_ui.script",
+      "before_sha256": "2739bf7cc13d191eb5c84967f4e239ba9c5eac53316e884934c9acdb16552891",
+      "after_sha256": "cceaac65c6d03fedbbb49f820a9e616e96110c8062e0e868a67a10310000e359"
+    },
+    {
+      "file": "gamedata/scripts/arhara_dialog.script",
+      "before_sha256": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe",
+      "after_sha256": "2498fd32272dd927dde853e0943bbb38cf8ff3ce17fed2700d6aa5493fc6f35f"
+    }
+  ],
+  "lua_base": "2739bf7cc13d191eb5c84967f4e239ba9c5eac53316e884934c9acdb16552891",
+  "original_active_callback_body_unchanged": true,
+  "lua_syntax_files": 2,
+  "actual_lua_ordinary_portable_gated_assertions": 44,
+  "original_public_quest_ordered_eval_equivalence": 200,
+  "original_nano_direct_drop": "Original FUN_18086d890 clears slot and continues direct owner removal without configured event1 (1138848\u20131138864/1138956\u20131139007); ordinary patch excludes nano_suit_upgr in native before Lua and Lua before any binder, exact no binder changes. Original inventory UI suppresses dressed movable outfit drop, separate future UI parity candidate. Script/forced ownership paths remain native/untouched.",
+  "limits": "Source-only, no native build/runtime; uses exact original callback and real Lua DLL mocked recipients. No arbitrary quest/owner/UI mutation claims.",
+  "native_manifest_sha256": "98d5440c5e821af3143943cb045bd30fb5489a040d9a0caf0064ffc831f7bf51",
+  "paired_lua_manifest_sha256": "4e22c7068abc967db811ea71012a1c2e07527f1865cceffcf669e1dd172e5858"
+}

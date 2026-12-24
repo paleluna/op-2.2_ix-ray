@@ -1,0 +1,132 @@
+bool CUIInventoryWnd::Op22SelectionSuitabilityActive()
+{
+    return IsGameTypeSingle() && m_currMenuMode == mmInventory &&
+        GetInventoryOwner() && GetInventoryOwner()->cast_actor() &&
+        pSettings->line_exist("maingame_ui", "on_cell_after_select");
+}
+
+std::array<CUIDragDropListEx*, 12> CUIInventoryWnd::Op22SuitableLists()
+{
+    // Original CUIInventoryWnd::Init registers bag/belt and exactly ten
+    // real physical slot lists; the quick-reference loop is NOT registered.
+    // The original slot ids are shifted by one in the current IX layout.
+    return {GetActorList(), GetBeltList(), m_pInvList[OUTFIT_SLOT],
+        m_pInvList[KNIFE_SLOT], m_pInvList[INV_SLOT_2], m_pInvList[INV_SLOT_3],
+        m_pInvList[OP22_LEGACY_SHOTGUN_SLOT], m_pInvList[DEVICE_SLOT],
+        m_pInvList[HELMET_SLOT], m_pInvList[BACKPACK_SLOT],
+        m_pInvList[BINOCULAR_SLOT], m_pInvList[NVG_SLOT]};
+}
+
+void CUIInventoryWnd::ClearAllSuitables()
+{
+    // Original owner FUN_1805efe40 clears suitability on every registered
+    // list. Do not clear unrelated quick refs or stock placement overlays.
+    for (auto* list : Op22SuitableLists())
+        if (list)
+            list->clear_select_armament();
+}
+
+void CUIInventoryWnd::SetSuitableBySection(const char* section)
+{
+    if (!section)
+        return;
+
+    // Original FUN_1805f0070/180b55c00 is additive, exact string compare,
+    // no clear, across actual native lists. The legacy inventory scope
+    // contains real inventory items (separate script grids keep their API).
+    for (auto* list : Op22SuitableLists())
+        if (list)
+            for (u32 i=0; i<list->ItemsCount(); ++i)
+            {
+                auto* cell=list->GetItemIdx(i);
+                if (!cell || !cell->HasValidInventoryBinding() ||
+                    !cell->IsOwnerListValid() || cell->OwnerList()!=list)
+                    continue;
+                auto* item=static_cast<PIItem>(cell->m_pData);
+                if (item && xr_strcmp(item->object().cNameSect().c_str(), section)==0)
+                    cell->m_select_armament=true;
+            }
+}
+
+void CUIInventoryWnd::InvalidateDerivedCellRefsForList(CUIDragDropListEx* list)
+{
+    inherited::InvalidateDerivedCellRefsForList(list);
+    // Base invalidation clears the selected native pointer before this hook.
+    // Do not retain highlights for a removed selection or re-invoke callback.
+    if (!CurrentItem() && Op22SelectionSuitabilityActive())
+    {
+        clear_highlight_lists();
+        ClearAllSuitables();
+    }
+}
+
+void CUIInventoryWnd::InvalidateDerivedCellRefsForCell(CUICellItem* cell)
+{
+    inherited::InvalidateDerivedCellRefsForCell(cell);
+    if (!CurrentItem() && Op22SelectionSuitabilityActive())
+    {
+        clear_highlight_lists();
+        ClearAllSuitables();
+    }
+}
+
+void CUIInventoryWnd::SetCurrentItem(CUICellItem* itm)
+{
+    const bool op22_changed=m_pCurrentCellItem!=itm && Op22SelectionSuitabilityActive();
+	m_pCurrentCellItem				= itm;
+	m_ItemInfo->InitItem			(CurrentItem(), nullptr, CurrentIItem() ? CurrentIItem()->Cost() : u32(-1));
+	TryHidePropertiesBox();
+
+    // Original CUIInventoryWnd::SetCurrentItem FUN_180aac0b0 invokes
+    // configured callback only after the actual selected pointer changes.
+    // Keep the existing native info/property behavior even on repeat calls.
+    if (!op22_changed)
+        return;
+
+    clear_highlight_lists();
+    ClearAllSuitables();
+
+    if (!itm || !itm->HasValidInventoryBinding() || !itm->IsOwnerListValid())
+        return;
+
+    const auto lists=Op22SuitableLists();
+    if (std::find(lists.begin(), lists.end(), itm->OwnerList())==lists.end())
+        return;
+
+    auto* item=CurrentIItem();
+    auto* owner=GetInventoryOwner();
+    auto* actor=owner ? owner->cast_actor() : nullptr;
+    auto* game_object=item ? item->cast_game_object() : nullptr;
+    if (!actor || !actor->Local() || !actor->g_Alive() || !item ||
+        item->m_pInventory!=GetInventory() || !game_object ||
+        game_object->H_Parent()!=actor || game_object->getDestroy() ||
+        game_object->object_removed() || !game_object->Local())
+        return;
+
+    // Preserve native stock fitting/placement markers and base matching,
+    // now computed on real selection for this legacy owner only.
+    set_highlight_item(itm);
+    if (auto* belt=GetBeltList())
+        highlight_armament(item, belt);
+
+    bool processed=false;
+    for (auto* list : lists)
+        if (list)
+            for (u32 i=0; i<list->ItemsCount(); ++i)
+            {
+                auto* cell=list->GetItemIdx(i);
+                if (cell && cell->m_select_armament)
+                    processed=true;
+            }
+
+    const char* name=pSettings->r_string("maingame_ui", "on_cell_after_select");
+    luabind::functor<void> callback;
+    if (!ai().script_engine().functor(name, callback))
+    {
+        Msg("! ERROR function [%s] not exist for on_cell_after_select callback", name);
+        return;
+    }
+    // Real native owner and cell; no fake Lua owner or copied policy.
+    callback(this, itm, processed);
+}
+

@@ -1,0 +1,257 @@
+-- Isolated money context probe: real native input + readonly fill/click observations.
+-- The exact production candidate is deployed only in this clone. No direct callbacks,
+-- wallet setters, health setters, story changes, movement, or save requests.
+local TAG,APP,SCRIPTS,CONFIG="@@TAG@@","@@APP@@","@@SCRIPTS@@","@@CONFIG@@"
+local run={phase="intro",stable=0,done=false,ids={},captures=0,scan=0}
+local function norm(p)
+ if type(p)~="string" then return "" end
+ p=p:gsub("\\","/"):lower():gsub("/+$","")
+ while p:sub(1,2)=="./" do p=p:sub(3) end
+ return p
+end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+ local function exact(a,rel)
+  if not fs:path_exist(a)then return false end
+  local p=norm(fs:update_path(a,""));return p==rel or(root~=""and p==root.."/"..rel)
+ end
+ return exact("$app_data_root$",APP)and exact("$game_saves$",APP.."/savedgames")and exact("$game_scripts$",SCRIPTS)and exact("$game_config$",CONFIG)and save_extension()==".scop"
+end
+local function emit(s)
+ assert(guard(),"money fixture alias refused")
+ local f=assert(io.open(APP.."/op22_money_context_"..TAG..".probe","a"));f:write(s.."\n");f:close()
+ SemiLog("OP22 MONEY CONTEXT FIXTURE "..s)
+end
+local function clock()return device().dwtime_continual,device().frame end
+local function wait(n)local t,f=clock();run.due=t+n;run.frame=f+2 end
+local function ready()local t,f=clock();return run.due and t>=run.due and f>=run.frame end
+local function deadline(n)local t=clock();run.deadline=t+n end
+local function expired()local t=clock();return run.deadline and t>=run.deadline end
+local function inventory(actor)
+ local items={};actor:iterate_inventory(function(dummy,item)if item then assert(not items[item:id()],"duplicate client inventory ID");items[item:id()]=item end return false end,actor);return items
+end
+local function actual(actor,id,section)
+ local c=inventory(actor)[id];if not c then return nil end
+ local s=assert(alife():object(id),"actual client has no server item")
+ assert(s.online==true and c:section()==section and s:section_name()==section and s.parent_id==actor:id()and c:parent()and c:parent():id()==actor:id(),"actual item identity/ownership changed")
+ return c
+end
+local function gone(actor,id)return not inventory(actor)[id]and not alife():object(id)end
+local function pack_count(actor,section)
+ local n=0;for id,item in pairs(inventory(actor))do if item:section()==section then assert(run.ids[id]==section and actual(actor,id,section),"unexpected/mismatched pack");n=n+1 end end;return n
+end
+local function spawn(actor,section)
+ local cfg=system_ini();assert(cfg:section_exist(section),"missing actual section "..section)
+ for _,key in ipairs({"quest_item","cheat_item"})do assert(not(cfg:line_exist(section,key)and cfg:r_bool(section,key)),"fixture refuses "..key.." "..section)end
+ local o=assert(alife():create(section,actor:position(),actor:level_vertex_id(),actor:game_vertex_id(),actor:id()))
+ assert(o:section_name()==section and o.parent_id==actor:id()and not run.ids[o.id],"spawn not unique actor owned")
+ run.ids[o.id]=section;emit("DISPOSABLE_PACK id="..o.id.." section="..section);return o.id
+end
+local function bound_key(name)
+ local action=key_bindings[name]
+ if type(action)~="number"or level.is_block_action(action)~=false or any_binded_key_for_action_pressed_c(action)~=false then return nil end
+ for slot=0,1 do local dik=bind_to_dik(action,slot)
+  if type(dik)=="number"and dik>0 and dik_to_bind(dik)==action and key_state(dik)==false then return dik end
+ end
+end
+local function eligible(actor)
+ return actor and actor:alive()and level.present()and db and db.actor and db.actor:id()==actor:id()and game_is_running()and app_ready()and device().precache_frame==0 and level.is_ui_shown()and not level.main_input_receiver()and not actor:is_talking()and not device():is_paused()and not game.has_active_tutorial()and has_info("intro_dream_done")and not Timer:has("op22_intro_dream_retry")and bound_key("kINVENTORY")~=nil
+end
+local function top_inv()
+ local top=level.main_input_receiver()
+ return top and top:IsAlive()and top:IsShown()and top:IsEnabled()and top:WindowName()==run.inv_name
+end
+local function capture(label)
+ assert(top_inv(),"capture not actual inventory top")
+ local _,f=clock();get_console():execute("screenshot op22_money_context_"..TAG.."_"..label)
+ run.captures=run.captures+1;emit("CAPTURE_REQUEST phase="..label.." epoch="..os.time().." frame="..f.." tag="..TAG)
+end
+local function native_press(dik)
+ assert(type(dik)=="number"and dik>0 and key_state(dik)==false,"native input held or invalid")
+ local action=dik_to_bind(dik);assert(type(action)~="number"or level.is_block_action(action)==false,"native input blocked")
+ local ok=pcall(level.press_action,dik);local release_ok=pcall(level.release_action,dik);assert(ok and release_ok,"native press/release failed")
+end
+local function rect(w)
+ assert(w and w:IsAlive()and w:IsShown()and w:IsEnabled(),"real native UI missing")
+ local r=Frect();w:GetAbsoluteRect(r);assert(r.x2>r.x1 and r.y2>r.y1 and r.x1>=0 and r.y1>=0 and r.x2<=1024.01 and r.y2<=768.01,"native UI rect outside logical viewport");return r
+end
+local function contains(r,x,y)return x>r.x1 and x<r.x2 and y>r.y1 and y<r.y2 end
+local function cursor(x,y)
+ SetCursorPosition(vector2():set(x,y));local p=GetCursorPosition()
+ assert(math.abs(p.x-x)<.11 and math.abs(p.y-y)<.11,"native cursor mismatch")
+ run.cursor_x=x;run.cursor_y=y;run.focus_frame=device().frame
+end
+local function click(dik,label)
+ assert(top_inv()and device().frame>run.focus_frame,"native inventory focus not advanced")
+ local p=GetCursorPosition();assert(math.abs(p.x-run.cursor_x)<.11 and math.abs(p.y-run.cursor_y)<.11,"unexpected native cursor input")
+ local t,f=clock()
+ if run.last_click then assert(t-run.last_click>=350,"native distinct click gap <350ms")end
+ run.last_click=t;emit(string.format("NATIVE_INPUT label=%s dik=%d x=%.3f y=%.3f frame=%d",label,dik,p.x,p.y,f))
+ native_press(dik)
+end
+local function safe_actor(actor,label)
+ assert(actor and actor:alive()and type(actor.health)=="number"and actor.health>.25,"actual actor below safety threshold")
+ emit("ACTOR_SAMPLE label="..label.." hp="..actor.health.." radiation="..actor.radiation.." bleeding="..actor.bleeding.." wallet="..actor:money())
+end
+local function fail(err)
+ if run.done then return end
+ if guard()then emit("INCONCLUSIVE MONEY_CONTEXT "..tostring(err):gsub("[\r\n]+"," | "))end;run.done=true
+end
+-- Instrument exact native callback bridge, without calling it from the test.
+function observe_fill(box,item,mode,context)
+ if run.done or not guard()then return end
+ local ok,err=pcall(function()
+  assert(run.phase=="right_wait","unsolicited native context fill")
+  assert(not run.observed,"duplicate native fill")
+  local tags={};local drop,eat=0,0
+  for i=0,box:GetItemsCount()-1 do local t=box:GetItemTagByIdx(i);tags[#tags+1]=t
+   if t==ui_events.INVENTORY_DROP_ACTION then drop=drop+1 end
+   if t==ui_events.INVENTORY_EAT_ACTION then eat=eat+1 end
+  end
+  local single,all=nil,nil
+  if context then for t,a in pairs(context.actions)do if a=="single"then single=t elseif a=="all"then all=t end end end
+  run.observed={box=box,id=item:id(),section=item:section(),mode=mode,tags=tags,single=single,all=all,drop=drop,eat=eat}
+  emit("ACTUAL_NATIVE_FILL id="..item:id().." section="..item:section().." mode="..mode.." tags="..table.concat(tags,",").." single="..tostring(single).." all="..tostring(all).." drop_count="..drop.." eat_count="..eat.." intention="..run.intent)
+ end);if not ok then fail(err)end
+end
+function observe_click(id,section,mode,tag)
+ if run.done or not guard()then return end
+ local ok,err=pcall(function()
+  assert(run.phase=="payout_wait"and not run.clicked,"unexpected or duplicate actual native click")
+  assert(run.observed and id==run.observed.id and section=="money_loot"and mode==1 and tag==run.expected_tag,"actual callback selected wrong item/tag")
+  run.clicked={id=id,tag=tag};emit("ACTUAL_NATIVE_CLICK id="..id.." section="..section.." mode="..mode.." tag="..tag.." action="..run.intent)
+ end);if not ok then fail(err)end
+end
+local function start_right(intent,reset)
+ assert(top_inv(),"inventory not actual top")
+ if reset then run.scan=0 end
+ assert(run.scan<7,"no actual target found in verified first bag row; stop without blind click")
+ run.intent=intent;run.observed=nil;run.clicked=nil
+ -- Exact active inventory_new_16 bag_static+dragdrop_bag location, original 32x42 cells.
+ -- The callback confirms actual target; wrong section is cancelled without selection.
+ cursor(169+32*run.scan,295);run.phase="right_focus";wait(400)
+end
+local function start_cancel(next)
+ local o=assert(run.observed);local r=rect(o.box)
+ local x,y=20,20
+ assert(not contains(r,x,y),"blank cancel point overlaps actual box")
+ cursor(x,y);run.cancel_next=next;run.phase="cancel_focus";wait(400)
+end
+local function prep_action(action)
+ local o=assert(run.observed);local r=rect(o.box)
+ assert(o.mode==1 and o.section=="money_loot"and run.ids[o.id]=="money_loot"and o.single and o.all and o.single~=o.all and o.tags[1]==o.single and o.tags[2]==o.all and o.eat==0 and o.drop>=1,"actual native money rows or preserved drop mismatch")
+ local idx=action=="single"and 0 or 1
+ run.expected_tag=action=="single"and o.single or o.all
+ -- Actual native list offset=(5,5), item_height=18, top_indent=0.
+ local x,y=(r.x1+r.x2)/2,r.y1+5+18*(idx+.5)
+ assert(contains(r,x,y),"expected action row outside actual native box")
+ cursor(x,y);run.phase="action_focus";wait(400)
+end
+local function distinct_ids(actor,expect_count)
+ local remain={};local disappeared={}
+ for id,section in pairs(run.ids)do
+  if section=="money_loot"then
+   if actual(actor,id,section)then remain[#remain+1]=id elseif gone(actor,id)then disappeared[#disappeared+1]=id else return nil end
+  else assert(actual(actor,id,section),"foreign currency affected")end
+ end
+ table.sort(remain);table.sort(disappeared)
+ assert(pack_count(actor,"money_usa")==1 and pack_count(actor,"money_loot")==#remain,"unexpected pack count")
+ if #remain~=expect_count then return nil end
+ return remain,disappeared
+end
+local function actor_inner(actor)
+ if run.done then return end
+ if not guard()then run.done=true;return end
+ assert(actor and actor:alive()and level.present(),"fixture actor disappeared")
+ if run.phase=="intro"then
+  local seeded=level.name()=="l01_escape"and actor:has_info("zvezdochet_talk_start")and actor:has_info("x_first_run")and actor:has_info("global_dialogs")and not story_object(91)
+  if eligible(actor)and seeded then run.stable=run.stable+1 else run.stable=0 end
+  if run.stable>=4 then
+   assert(op22_compat.param_get("pause_on_load")=="off"and actor.health>=.35,"actual genuine healed seed not ready")
+   for _,i in pairs(inventory(actor))do assert(i:section()~="money_loot"and i:section()~="money_usa"and i:section()~="money_euro","already contains currency packs")end
+   safe_actor(actor,"healed_seed");emit("SEED_POSTQUEST_CONFIRMED actual flags genuine IX healed seed no actor setter")
+   local p=actor:position();run.start={x=p.x,y=p.y,z=p.z}
+   for i=1,3 do spawn(actor,"money_loot")end;run.other=spawn(actor,"money_usa")
+   run.phase="spawn_wait";deadline(5000);wait(250)
+  end;return
+ end
+ assert(actor.health>.25,"actor below safety threshold")
+ if not ready()then return end
+ if run.phase=="spawn_wait"then
+  for id,section in pairs(run.ids)do if not actual(actor,id,section)then assert(not expired(),"actual native pack spawn not ready");return end end
+  assert(distinct_ids(actor,3),"baseline exact owned packs mismatch");run.wallet=actor:money();run.initial_wallet=run.wallet
+  emit("BASELINE wallet="..run.wallet.." loot_count=3 other_id="..run.other)
+  run.key=assert(bound_key("kINVENTORY"),"actual bound inventory key unavailable")
+  run.phase="inventory_wait";deadline(5000);wait(250);native_press(run.key);emit("NATIVE_INVENTORY_KEY_OPEN dik="..run.key);return
+ end
+ if run.phase=="inventory_wait"then
+  local top=level.main_input_receiver()
+  if not(top and top:IsAlive()and top:IsShown()and top:IsEnabled()and top:GetHolder())then assert(not expired(),"actual native inventory not available");return end
+  run.inv_name="op22_money_inv_"..TAG;top:SetWindowName(run.inv_name);assert(top_inv(),"actual native inventory tag refused")
+  emit("ACTUAL_NATIVE_INVENTORY_RECEIVER");capture("INVENTORY_BEFORE");start_right("single",true);return
+ end
+ if run.phase=="right_focus"then 
+  run.phase="right_wait";deadline(1500);wait(350);click(DIK_keys.MOUSE_2,"right_"..run.intent);return
+ end
+ if run.phase=="right_wait"then
+  local o=run.observed
+  if not o then
+   if expired()then run.scan=run.scan+1;start_right(run.intent,false)end;return
+  end
+  if not(o.box:IsAlive()and o.box:IsShown()and o.box:IsEnabled())then assert(not expired(),"actual filled box not visible");return end
+  if o.section~="money_loot"then
+   start_cancel("scan");return
+  end
+  assert(o.mode==1 and actual(actor,o.id,"money_loot")and run.ids[o.id]=="money_loot","native wrong money item")
+  assert(o.single and o.all and o.single~=o.all and o.tags[1]==o.single and o.tags[2]==o.all and o.eat==0 and o.drop>=1,"actual native assigned tags/stock entries mismatch")
+  if run.intent=="cancel"then start_cancel("all");return end
+  capture(run.intent=="single"and "SINGLE_CONTEXT"or "ALL_CONTEXT");prep_action(run.intent);return
+ end
+ if run.phase=="cancel_focus"then
+  run.phase="cancel_wait";deadline(2000);wait(350);click(DIK_keys.MOUSE_1,"cancel_"..run.cancel_next);return
+ end
+ if run.phase=="cancel_wait"then
+  assert(top_inv(),"native outside cancel closed prior inventory")
+  if run.observed.box:IsShown()then assert(not expired(),"native outside click failed to close box");return end
+  assert(actor:money()==run.wallet and not run.clicked,"cancel affected wallet or clicked an action")
+  assert(distinct_ids(actor,run.intent=="single"and 3 or 2),"cancel changed ownership")
+  if run.cancel_next=="scan"then run.scan=run.scan+1;start_right(run.intent,false)
+  else emit("CANCEL_PASS wallet="..run.wallet.." loot_count=2 other_id="..run.other);start_right("all",true)end;return
+ end
+ if run.phase=="action_focus"then
+  local o=assert(run.observed);assert(top_inv()and o.box:IsShown()and actual(actor,o.id,"money_loot"),"actual action item or box stale")
+  local sel=assert(o.box:GetSelectedItem(),"native hover has no selected item")
+  assert(sel:GetTAG()==run.expected_tag and contains(rect(sel),run.cursor_x,run.cursor_y),"native focused tag/row rect mismatch; refuse click")
+  emit("NATIVE_ROW_FOCUS action="..run.intent.." tag="..run.expected_tag.." frame="..device().frame)
+  run.phase="payout_wait";deadline(5000);wait(350);click(DIK_keys.MOUSE_1,run.intent);return
+ end
+ if run.phase=="payout_wait"then
+  local remaining,gone_ids=distinct_ids(actor,run.intent=="single"and 2 or 0)
+  if not(run.clicked and remaining and not run.observed.box:IsShown())then assert(not expired(),"actual native payout/release/close not completed");return end
+  local money=actor:money();local delta=money-run.wallet
+  if run.intent=="single"then
+   assert(#gone_ids==1 and gone_ids[1]==run.clicked.id and delta>=100 and delta<=400,"single original payout/ID mismatch")
+   emit("SINGLE_PASS wallet="..money.." delta="..delta.." gone="..gone_ids[1].." remain="..table.concat(remaining,",").." other_id="..run.other)
+   run.wallet=money;run.single_id=gone_ids[1];start_right("cancel",true);return
+  end
+  assert(#gone_ids==3 and delta>=200 and delta<=800,"all original payout/IDs mismatch")
+  emit("ALL_PASS wallet="..money.." delta="..delta.." all_gone="..table.concat(gone_ids,",").." other_id="..run.other)
+  run.wallet=money;capture("INVENTORY_AFTER");run.phase="close";wait(400);return
+ end
+ if run.phase=="close"then
+  assert(top_inv()and bound_key("kINVENTORY")==run.key,"actual close inventory unavailable")
+  run.phase="closed_wait";deadline(5000);wait(250);native_press(run.key);emit("NATIVE_INVENTORY_KEY_CLOSE dik="..run.key);return
+ end
+ if run.phase=="closed_wait"then
+  if level.main_input_receiver()or not level.is_ui_shown()then assert(not expired(),"normal native HUD not restored");return end
+  local p=actor:position();local dx,dy,dz=p.x-run.start.x,p.y-run.start.y,p.z-run.start.z;local distance=math.sqrt(dx*dx+dy*dy+dz*dz)
+  assert(distance<.05 and distinct_ids(actor,0)and actor:money()==run.wallet and run.captures==4,"final stationary ownership/wallet/screenshots mismatch")
+  safe_actor(actor,"final");emit("FINAL_POSITION_DELTA measured="..distance.." no_movement_input")
+  emit("MONEY_CONTEXT_ACTUAL_PASS actual native physical single cancel all, exact client/CSE IDs and original payout ranges, no new save");run.done=true
+ end
+end
+function tick(actor)
+ if run.done then return end
+ local ok,err=pcall(actor_inner,actor);if not ok then fail(err)end
+end
+

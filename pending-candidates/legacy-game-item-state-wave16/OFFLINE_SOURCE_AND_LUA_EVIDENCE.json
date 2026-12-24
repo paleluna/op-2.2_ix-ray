@@ -1,0 +1,244 @@
+{
+  "original_pseudocode_sha256": "5925245a354098fe92a3f2d4ee57c9bfec131a22bf96c402b940a3169f0b39cb",
+  "original_client_registration": "FUN_1805d9830, lines891500\u2013891501 -> FUN_1805dc910, client returns CWeapon state/nonweapon logs+0 (lines892330\u2013892362)",
+  "original_separate_CSE_registration": "FUN_1809c24ec, original CSE getter byte +0x201 FUN_1809bd200, no live CSE call; not restored",
+  "original_enum_registration": "FUN_1807837d8, lines1053291\u20131053338",
+  "legacy_enum": {
+    "eIdle": 0,
+    "eFire": 1,
+    "eFire2": 2,
+    "eReload": 3,
+    "eShowing": 4,
+    "eHiding": 5,
+    "eHidden": 6,
+    "eMisfire": 7,
+    "eMagEmpty": 8,
+    "eSwitch": 9,
+    "eDetachScope": 10,
+    "eAttachScope": 11,
+    "eDetachGL": 12,
+    "eAttachGL": 13,
+    "eProcessScope": 16,
+    "eProcessGL": 17
+  },
+  "current_state_enum_source_sha": {
+    "src/xrGame/HudItem.h": "88eaf94b788631bd5b5b19790df885758b5c625c8c2aba0f18011f2db6c38e80",
+    "src/xrGame/Weapon.h": "6dc0c094ec38757fda36a915caa0dfe5ca67fdfbcc87023097a227f87494b586"
+  },
+  "current_native_all_named_states": {
+    "eIdle": 0,
+    "eShowing": 1,
+    "eHiding": 2,
+    "eHidden": 3,
+    "eBore": 4,
+    "eSprintStart": 5,
+    "eSprintEnd": 6,
+    "eDeviceSwitch": 7,
+    "ePrepareDetector": 8,
+    "eFinishDetector": 9,
+    "eLastBaseState": 9,
+    "eFire": 10,
+    "eFire2": 11,
+    "eReload": 12,
+    "eMisfire": 13,
+    "eSwitch": 14,
+    "eSwitchMode": 15,
+    "eEmptyClick": 16,
+    "eDevice": 17,
+    "eLightMis": 18,
+    "eKick": 19,
+    "eMagCheck": 20,
+    "eFiremodeCheck": 21,
+    "eLoadChamber": 22,
+    "eUnloadChamber": 23,
+    "eChamberCheck": 24,
+    "ePump": 25,
+    "eSafemodeSwitch": 26,
+    "eSuicide": 27,
+    "eSuicideStop": 28
+  },
+  "exact_shared_mapping": {
+    "eIdle": {
+      "native": 0,
+      "legacy": 0
+    },
+    "eFire": {
+      "native": 10,
+      "legacy": 1
+    },
+    "eFire2": {
+      "native": 11,
+      "legacy": 2
+    },
+    "eReload": {
+      "native": 12,
+      "legacy": 3
+    },
+    "eShowing": {
+      "native": 1,
+      "legacy": 4
+    },
+    "eHiding": {
+      "native": 2,
+      "legacy": 5
+    },
+    "eHidden": {
+      "native": 3,
+      "legacy": 6
+    },
+    "eMisfire": {
+      "native": 13,
+      "legacy": 7
+    },
+    "eSwitch": {
+      "native": 14,
+      "legacy": 9
+    }
+  },
+  "legacy_states_without_exact_native_equivalent": [
+    "eMagEmpty",
+    "eDetachScope",
+    "eAttachScope",
+    "eDetachGL",
+    "eAttachGL",
+    "eProcessScope",
+    "eProcessGL"
+  ],
+  "unmapped_native_result": 255,
+  "nonweapon_original_result": 0,
+  "active_getter_calls": [
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      77,
+      "local state=active_item:get_weapon_state()"
+    ]
+  ],
+  "active_binder_sha": "08afa0b87eb6241d439d5189dfc63e33c5c5936cbeb188d49859005c31d07fd2",
+  "active_config_refs": [
+    [
+      "gamedata/configs/weapons/w_m_134.ltx",
+      3,
+      "1a83ddef9a44aa3966ca893c95d49ebe1fb58e7f6a58a6fabc8942526f9f08a5"
+    ],
+    [
+      "gamedata/configs/weapons/arsenal_mod/lmg/w_kord.ltx",
+      3,
+      "742d4e7ab5664818ea3eb9ba0f43e53fb277cce085b7e667fa45a681801b9273"
+    ],
+    [
+      "gamedata/configs/weapons/arsenal_mod/lmg/w_kord.ltx",
+      183,
+      "742d4e7ab5664818ea3eb9ba0f43e53fb277cce085b7e667fa45a681801b9273"
+    ],
+    [
+      "gamedata/configs/weapons/arsenal_mod/lmg/w_m134.ltx",
+      3,
+      "8a47e4a1925a380cebf72dcd3879ed84c8d5a373c6498c1065e740fe44975efd"
+    ]
+  ],
+  "actual_legacy_enum_consumer_sites": [
+    [
+      "gamedata/scripts/binders/binder_detonator.script",
+      23
+    ],
+    [
+      "gamedata/scripts/binders/binder_detonator.script",
+      28
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      36
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      37
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      38
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      39
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      40
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      41
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      42
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      43
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      44
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      45
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      46
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      47
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      48
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      49
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      50
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      51
+    ],
+    [
+      "gamedata/scripts/binders/binder_minigan.script",
+      79
+    ],
+    [
+      "gamedata/scripts/binders/bind_fot.script",
+      416
+    ],
+    [
+      "gamedata/scripts/binders/bind_fot.script",
+      421
+    ],
+    [
+      "gamedata/scripts/binders/bind_fot.script",
+      424
+    ]
+  ],
+  "current_native_missing_literals": {
+    "EWeaponStates_lua_global": [],
+    "get_weapon_state_literal": [],
+    "on_state_change_script_callback": []
+  },
+  "actual_wave16_lua_dll_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "offline_lua_model": {
+    "legacy_top_level_table_entries": 16,
+    "shared_states_exact": 9,
+    "all_native_byte_inputs_tested": 256,
+    "active_fire_equality_only": true,
+    "unknowns_never_map_to_legacy_fire": true,
+    "no_live_game_objects_or_transitions": true
+  },
+  "separate_gap": "bind_fot and binder_detonator use same globals for on_state_change binder callbacks. Current source lacks literal on_state_change dispatch. Candidate only restores query and enum, not missing event callbacks or original attach/process states."
+}

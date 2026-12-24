@@ -1,0 +1,67 @@
+{
+  "status": "STATIC_BINDING_MISMATCH_PROVEN_NARROW_LUA_CANDIDATE_ACTUAL_RUNTIME_PENDING",
+  "file": "gamedata/scripts/pda_addons.script",
+  "before_sha256": "7e7a8a1d4d44f86de342797e057c39576527615afcf1176faa5280c59740cb1d",
+  "after_sha256": "7d6731d16988e8541c4debbd2721cd50da81647260d926173c97b13ac17a98d1",
+  "patch_sha256": "f671d252fe1037e0daf935b500d5e84fc8134993528b5afa90cf56a6c2fdd241",
+  "native_sources": {
+    "xrUI/Widgets/UIStatic_script.cpp": {
+      "sha256": "206801db97441503888dd39f61d31de225115e1272edaeadb249882dcbe87836",
+      "anchors": {
+        ".def(\"SetOriginalRect\",": [
+          65
+        ],
+        "&CUIStatic::SetTextureRect_script)": [
+          62,
+          65
+        ]
+      }
+    },
+    "xrUI/Widgets/UIStatic.h": {
+      "sha256": "5567b2c91b5ce3e353bb15d6346e110a73e7081b8d3303e96b55b55bb39e99bf",
+      "anchors": {
+        "SetTextureRect_script\t(Frect* pr)": [
+          95
+        ],
+        "m_UIStaticItem.SetTextureRect(*pr);": [
+          95
+        ]
+      }
+    },
+    "xrScripts/exports/script_fvector_script.cpp": {
+      "sha256": "9977ea42b08a60669deee670804a9d6b450aa0b110b1ca610bc797136fac2d77",
+      "anchors": {
+        "class_<Frect>(\"Frect\")": [
+          138
+        ],
+        "(Frect & (Frect::*)(float,float,float,float))(&Frect::set)": [
+          140
+        ]
+      }
+    },
+    "xrCore/_rect.h": {
+      "sha256": "cda060ce470d9484c660188b7e2dd9e0c4b883ecef6f94040f8759dd1bb5fb51",
+      "anchors": {
+        "SelfRef\tset(const T _x1, const T _y1, const T _x2, const T _y2)": [
+          42
+        ]
+      }
+    }
+  },
+  "prior_original_formula_patch_sha256": "cb229cc03b4a0c393c802d0548058b0816c90522315ef63da693e9460d0d7983",
+  "original_report": "RUNTIME_TEST_102_WAVE14_BROKEN_PDA_NATIVE_OPEN_FATAL.json",
+  "actual_fatal_value": 1143.3264887064,
+  "actual_calculation": {
+    "width": 1920,
+    "height": 1200,
+    "computed_original_height": 1143.3264887063654,
+    "float32_native_height": 1143.3265380859375
+  },
+  "model": {
+    "old_expected_shape_rejected": 4,
+    "new_rect_shape_accepted": 4,
+    "actual_game_lua_compiler": "PASS",
+    "actual_native_UI_execution": "not run"
+  },
+  "scope": "Single PDA broken branch passes native Frect pointer; retains original aspect formula, rectangle boundaries, native original normal branch and lifecycle behavior. No generic binding change, rounding, texture replacement or story flags."
+}

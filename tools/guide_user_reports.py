@@ -116,7 +116,7 @@ def checked_id(value: Any) -> str:
         canonical = str(uuid.UUID(ident[3:]))
     except ValueError as exc:
         raise ReportError("id: некорректный UUID") from exc
-    reject(ident != "UR-" + canonical, "id: неканонический UUID")
+    reject(value != ident or ident != "UR-" + canonical, "id: неканонический UUID")
     return ident
 
 
@@ -255,23 +255,26 @@ def checked_attachment(value: Any, i: int) -> dict[str, Any]:
             "sha256": hashlib.sha256(data).hexdigest(), "ext": ALLOWED_MIME[mime]}
 
 
-def read_report(path: Path) -> dict[str, Any]:
-    reject(path.is_symlink(), "символическая ссылка вместо JSON")
-    reject(path.stat().st_size > MAX_JSON, "JSON превышает максимальный размер")
-    with path.open("rb") as f:
-        raw = f.read(MAX_JSON+1)
+def parse_report_bytes(raw: bytes, filename: str | None = None) -> dict[str, Any]:
+    """Validate complete report bytes before any write (shared HTTP/import parser).
+
+    If filename is given it must match the canonical validated record ID. The
+    server derives its only permissible filename from the resulting ``id``.
+    Returns validated text and decoded attachment metadata; never writes files.
+    """
+    reject(not isinstance(raw,bytes), "JSON: ожидаются байты UTF-8")
     reject(len(raw)>MAX_JSON, "JSON превышает максимальный размер")
     try:
         obj = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=strict_pairs,
                          parse_constant=invalid_constant)
-    except (ValueError, UnicodeError) as exc:
+    except (ValueError, UnicodeError, RecursionError) as exc:
         raise ReportError("некорректный JSON: " + str(exc)[:180]) from exc
     reject(not isinstance(obj, dict), "корневое значение должно быть объектом JSON")
     reject(not REQUIRED.issubset(obj), "отсутствуют обязательные поля: " + ", ".join(sorted(REQUIRED-set(obj))))
     reject(not set(obj).issubset(KNOWN), "неизвестные поля: " + ", ".join(sorted(set(obj)-KNOWN))[:180])
     reject(obj["schema"] != SCHEMA, "неподдерживаемая схема")
     ident = checked_id(obj["id"])
-    reject(path.name != ident + ".json", "имя JSON должно совпадать с id")
+    reject(filename is not None and filename != ident + ".json", "имя JSON должно совпадать с id")
     typ = checked_text(obj["type"], "type", 20, required=True)
     reject(typ not in REPORT_TYPES, "неизвестный тип записи")
     created, dt_created = checked_datetime(obj["created_at"], "created_at")
@@ -293,6 +296,15 @@ def read_report(path: Path) -> dict[str, Any]:
         checked.append(out)
     result["attachments"] = checked
     return result
+
+
+
+def read_report(path: Path) -> dict[str, Any]:
+    reject(path.is_symlink(), "символическая ссылка вместо JSON")
+    reject(path.stat().st_size > MAX_JSON, "JSON превышает максимальный размер")
+    with path.open("rb") as f:
+        raw = f.read(MAX_JSON+1)
+    return parse_report_bytes(raw, path.name)
 
 
 def file_link(rel: str, label: str) -> dict[str, str]:
@@ -519,4 +531,3 @@ def build_user_reports(repo_root: Path, output_dir: Path) -> list[dict[str,Any]]
                          "paths":[{"label":"Журнал игрока","path":JOURNAL_REL,"scope":"repo"}],
                          "related":[other],"tags":["журнал","игрок","баг","отчёт","импорт"]})
     return rows
-

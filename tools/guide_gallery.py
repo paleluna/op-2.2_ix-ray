@@ -86,20 +86,27 @@ def tag(el):
     return str(el.tag).rsplit("}",1)[-1].lower()
 
 def parse_descriptors(raw):
-    """Return exact XML IDs + atlas relative path + rectangle; no guessed values."""
+    """Return exact XML IDs + atlas relative path + rectangle; legacy and new schema."""
     root=xml_tree(raw)
     rows=[]
-    for fe in root.iter():
-        if tag(fe)!="file" or not fe.get("name"): continue
-        rel=norm_rel(fe.get("name"))
-        if not rel: continue
+    def add(source, name):
+        rel=norm_rel(name)
+        if not rel: return
         if not rel.lower().endswith(".dds"): rel+=".dds"
         if rel.lower().startswith("textures/"): rel=rel[9:]
-        for el in fe.iter():
+        for el in source.iter():
             if tag(el)!="texture" or not el.get("id"): continue
             try: rect=tuple(attr_int(el.get(k)) for k in ("x","y","width","height"))
             except ValueError: continue
             rows.append({"id":el.get("id"),"atlas":rel,"rect":rect})
+    for fe in root.iter():
+        if tag(fe)=="file" and fe.get("name"):
+            add(fe,fe.get("name"))
+        elif tag(fe)=="ui_texture":
+            # Original OP descriptor: sibling <file_name> and <texture> nodes.
+            names=[ch.text.strip() for ch in fe if tag(ch)=="file_name" and ch.text and ch.text.strip()]
+            if len(names)==1:
+                add(fe,names[0])
     return rows
 
 def rgb565(v):
@@ -547,11 +554,10 @@ def _selftest():
     assert png_bytes(*out)[:8]==b"\x89PNG\r\n\x1a\n"
     x=parse_descriptors(b'<w><file name="ui\\ui_mainmenu"><texture id="ui_menu_ramka" x="8" y="1257" width="264" height="420"/></file></w>')
     assert x==[{"id":"ui_menu_ramka","atlas":"ui/ui_mainmenu.dds","rect":(8,1257,264,420)}]
+    old=parse_descriptors(br'<ui_texture><file_name>ui\ui_mainmenu</file_name><texture id="ui_menu_move" x="4" y="1134" width="277" height="61"/></ui_texture>')
+    assert old==[{"id":"ui_menu_move","atlas":"ui/ui_mainmenu.dds","rect":(4,1134,277,61)}]
     assert not inside_rect((0,0,0,3),4,4)
     print("guide_gallery selftest: PASS")
 
 if __name__=="__main__":
     _selftest()
-
-
-

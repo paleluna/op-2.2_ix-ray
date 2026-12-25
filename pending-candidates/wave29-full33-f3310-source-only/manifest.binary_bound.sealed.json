@@ -1,0 +1,703 @@
+{
+  "status": "SEALED_ACTUAL_NATIVE_FULL33_BIN_BOUND_PENDING_ROOT_GO_NO_STAGE_NO_LAUNCH",
+  "case": "F33-10",
+  "target_pair": [
+    "modern",
+    "homyak_medium"
+  ],
+  "baseline_pair": [
+    "default_hud",
+    "default_medium"
+  ],
+  "mode": [
+    "warm",
+    "cold_restore"
+  ],
+  "source_exact_full33_seal_sha256": "b90fc1fceea388446f5d4babfffd3d06b457fe0013aeb727c18ad5e3ad91411d",
+  "source_P1_seal_sha256": "574710b4c5f62d82b7d496a6100de9f3afdc7841356a06051b36ff3ea2cfabc8",
+  "source_V5_fixture_seal_sha256": "7ea08a6509d36f80641fcb57390932bde60fd0530a9ec8899c6c98e30fd41a48",
+  "matrix_sha256": "a2b544c1149d51fd3f0bc06517b44fddadb4ebf971c96d299b498d959cd70a8c",
+  "case_machine_sha256": "584d37306661eb08cb11cad660030f86093e0f861a086fb1b163e5f83f170709",
+  "future_actual_full33_bin": "bin_ixray_wave29_full33_ui_profiles_v2_candidate_a01",
+  "future_actual_full33_stage_receipt_sha256": "40e2f6685cfb10d7333b6c7bd4b861f08c4bf0057b6d64dff506dba7cd94b515",
+  "future_actual_P1_qualification_receipt": {
+    "path": "C:\\git\\op-2.2_ix-ray\\docs\\WAVE29_P1_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json",
+    "sha256": "69122988dbe61da8c034fa9e93df72922c173f6fdba176d8ffb7cac45903d093"
+  },
+  "aliases": {
+    "app": "_appdata_ixray_wave29_uiprofile_f3310a01",
+    "scripts": "_op22_wave29_uiprofile_scripts_f3310a01",
+    "configs": "_op22_wave29_uiprofile_configs_f3310a01",
+    "fsgame": "fsgame_wave29_uiprofile_f3310a01.ltx"
+  },
+  "source_actual_scripts": {
+    "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave29_p0_ui_normal_scripts_a01",
+    "count": 704,
+    "canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068"
+  },
+  "source_full33_config_expected": {
+    "count": 5675,
+    "canonical_sha256": "5ed6e8f1b6ee39dde58eb5d156d4f273a5d3549b592a678faaf80de2f1358f9b",
+    "actual_full33_stage_required": true
+  },
+  "target_scripts": {
+    "count": 706,
+    "canonical_sha256": "8eb05618a4716937fd47fd438ba31b649b7b041ddb3c8df32e2bea8babc4d28a"
+  },
+  "target_config": {
+    "count": 5675,
+    "canonical_sha256": "1565e72d35c36055b28b5407de00fe739c4d8ef21650eb665e3ad7938feb423d"
+  },
+  "script_delta": [
+    {
+      "target": "ui/ui_main_menu.script",
+      "pre_sha256": "42888961f4e1d1b9ea9c7fe12faebd2311dcfc5f91682a25a4ee4b234c37f0b3",
+      "post_sha256": "65a8fd90eee6e46e97114bda9c99da2a1df5eb7834d0534fa4e699dea8579966",
+      "payload": "ui_ui_main_menu.postimage.script"
+    },
+    {
+      "target": "ui/ui_mm_opt_main.script",
+      "pre_sha256": "dc0e21f800664cba343cb0fbd6bd316c884ea1ff9dfae4e296edd242cf06cbae",
+      "post_sha256": "42a32eaab5552593ce91151575ef662c73149f0c3d1ef51fc899a1ce3d07cd05",
+      "payload": "ui_ui_mm_opt_main.postimage.script"
+    },
+    {
+      "target": "ui/ui_mm_opt_creator.script",
+      "pre_sha256": "fa06497f1937760b77a31ac33dd7be787513764b9074033ba11ccc57bfede2f7",
+      "post_sha256": "3e3fabbdfab925aaf30f7288c1c7adec9567bb7273c0f414477277a0b82f11d8",
+      "payload": "ui_ui_mm_opt_creator.postimage.script"
+    },
+    {
+      "target": "ui/ui_mm_opt_huds.script",
+      "pre_sha256": "953297dd468c1cd57cf2bcdeadea788c07b289dfc7aba6789ee6043b45fdd0a3",
+      "post_sha256": "8d992cac8a1e9e5984f6384598d1444f56ca3564be8c8afb5136f14c087eee31",
+      "payload": "ui_ui_mm_opt_huds.postimage.script"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "pre_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "post_sha256": "049ce76397279e03bc34575b6647091df02e7f35dd6a5a6bbb4aa7e08c84fa7a",
+      "payload": "binders_bind_actor.postimage.script"
+    },
+    {
+      "target": "autopause.script",
+      "pre_sha256": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "post_sha256": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+      "payload": "autopause.postimage.script"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "pre_sha256": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "post_sha256": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+      "payload": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "op22_a24b_autopause.script",
+      "pre_sha256": null,
+      "post_sha256": "f1aa54e1bc2fdebfa205433a8e3d90aec7e21d445de41d2352dcb82b04e34fb4",
+      "payload": "op22_a24b_autopause.script"
+    },
+    {
+      "target": "op22_uiprofile_p0.script",
+      "pre_sha256": null,
+      "post_sha256": "a21b6e02e5144c2a053dada6de317f1c28bc47e1da9f13d22a8a4ac2389ca463",
+      "payload": "op22_uiprofile_p0.script"
+    }
+  ],
+  "metadata_delta": [
+    {
+      "target": "ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+      "pre_sha256": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+      "post_sha256": "29e242c807191b4254f126120873ec613120628a203652b0c43560dbd920d594",
+      "payload": "ui_default_medium_inventory_new.xml.postimage.xml",
+      "name_only": true
+    },
+    {
+      "target": "ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+      "pre_sha256": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+      "post_sha256": "b2d3c14c382f0804e57907c1d195bcafe4decb8ff9f86fdc4bbf30a6781bd000",
+      "payload": "ui_default_medium_inventory_new_16.xml.postimage.xml",
+      "name_only": true
+    },
+    {
+      "target": "ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+      "pre_sha256": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+      "post_sha256": "b7f6d69f15f1ce8d4039225636f285b9fd5af6fc8ddbab55bb8ddd8355fd0ad7",
+      "payload": "ui_default_medium_inventory_new_21.xml.postimage.xml",
+      "name_only": true
+    },
+    {
+      "target": "ui/op22_profiles/inventory/homyak_medium/inventory_new.xml",
+      "pre_sha256": "17b7628d62a22d429eb51268c72db656f0d15480dbb73da671e3ecede0fc57e1",
+      "post_sha256": "9cdc275f2465d7ec5b467876081eb635066ba85174d8ee4331caa38c05d94d36",
+      "payload": "ui_homyak_medium_inventory_new.xml.postimage.xml",
+      "name_only": true
+    },
+    {
+      "target": "ui/op22_profiles/inventory/homyak_medium/inventory_new_16.xml",
+      "pre_sha256": "ba4c2b88ce0119bab8a8f4f628dda4620bc70802af107874499f74a831c68621",
+      "post_sha256": "ec8f32feb970e721eb09c99fc4228ca35ac01bc1450cbc1c1adb42acb4c9e7df",
+      "payload": "ui_homyak_medium_inventory_new_16.xml.postimage.xml",
+      "name_only": true
+    },
+    {
+      "target": "ui/op22_profiles/inventory/homyak_medium/inventory_new_21.xml",
+      "pre_sha256": "ea5f9acb57148870b3f55e64bcbd7895c43d9557d50738d56188b5f3616f000b",
+      "post_sha256": "93de0c8bedcc708d4e3942dae1bb6858833c9184adfe95c400c7a944eefb6cb9",
+      "payload": "ui_homyak_medium_inventory_new_21.xml.postimage.xml",
+      "name_only": true
+    }
+  ],
+  "actual_lua_syntax_initial_V5_DLL": {
+    "path": "C:\\project\\\u041e\u041f-2.2. dev\\bin_ixray_wave29_p0_ui_profiles_v5_candidate_a01\\lua51.dll",
+    "sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "chunks": 9,
+    "extracted_models": 8,
+    "repeat_with_actual_full33_bin": true
+  },
+  "native_prior_parser_real_seed": {
+    "status": "PASS_GENUINE_SEED_CUSTODY_QUICK_REFERENCE_READONLY",
+    "models": 8,
+    "seed": {
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "bytes": 3933410,
+      "object_count": 33252,
+      "owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "45821": "wpn_pm",
+        "46346": "bandage",
+        "46344": "medkit",
+        "6099": "ammo_9x18_fmj",
+        "6098": "ammo_20x76_buck",
+        "46345": "bandage",
+        "46343": "ammo_12x70_buck",
+        "46848": "medkit",
+        "6034": "wpn_toz34_short",
+        "6033": "wpn_pm",
+        "39194": "ammo_12x76_dart",
+        "39193": "ammo_9x18_pmm",
+        "39195": "bandage",
+        "39196": "energy_drink",
+        "39198": "beer_a"
+      },
+      "placement": {
+        "1": {
+          "raw_hex": "28a1",
+          "type": 1,
+          "slot": 10,
+          "base": 10,
+          "client_data_bytes": 28
+        },
+        "2": {
+          "raw_hex": "2081",
+          "type": 1,
+          "slot": 8,
+          "base": 8,
+          "client_data_bytes": 40
+        },
+        "45821": {
+          "raw_hex": "0823",
+          "type": 3,
+          "slot": 2,
+          "base": 2,
+          "client_data_bytes": 45
+        },
+        "46346": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "46344": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "6099": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "6098": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "46345": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "46343": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "46848": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "6034": {
+          "raw_hex": "0821",
+          "type": 1,
+          "slot": 2,
+          "base": 2,
+          "client_data_bytes": 45
+        },
+        "6033": {
+          "raw_hex": "0803",
+          "type": 3,
+          "slot": 0,
+          "base": 2,
+          "client_data_bytes": 45
+        },
+        "39194": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "39193": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "39195": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "39196": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "39198": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        }
+      },
+      "quick": {
+        "chunk_present": false,
+        "refs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "raw_hex": null
+      }
+    }
+  },
+  "seed": {
+    "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+    "name": "ui_profile_seed.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "bytes": 3933410
+  },
+  "native_visual_protocol": {
+    "warm": [
+      "baseline_hud",
+      "baseline_inventory",
+      "cancel_hud_preview",
+      "cancel_inventory_preview",
+      "cancel_hud",
+      "cancel_inventory",
+      "apply_hud_preview",
+      "apply_inventory_preview",
+      "apply_hud",
+      "apply_inventory"
+    ],
+    "cold": [
+      "baseline_hud",
+      "baseline_inventory",
+      "apply_hud_preview",
+      "apply_inventory_preview",
+      "apply_hud",
+      "apply_inventory"
+    ],
+    "atlas_count": {
+      "default_hud": 84,
+      "modern": 81
+    },
+    "atlas_readback": "All actual native registered rows via two distinct exact registry fallback anchors; direct map getter only after proof. Native background rect via real CUIStatic; filename not exported.",
+    "physical_mouse_proven": false,
+    "inventory_hot_apply_expected": true,
+    "cold_message_window_expected": null,
+    "cold_message_window_actual_native_readback": null
+  },
+  "payloads": {
+    "op22_uiprofile_p0.script": {
+      "sha256": "a21b6e02e5144c2a053dada6de317f1c28bc47e1da9f13d22a8a4ac2389ca463",
+      "bytes": 33219
+    },
+    "op22_a24b_autopause.script": {
+      "sha256": "f1aa54e1bc2fdebfa205433a8e3d90aec7e21d445de41d2352dcb82b04e34fb4",
+      "bytes": 7077
+    },
+    "ui_ui_main_menu.postimage.script": {
+      "sha256": "65a8fd90eee6e46e97114bda9c99da2a1df5eb7834d0534fa4e699dea8579966",
+      "bytes": 7838
+    },
+    "ui_ui_mm_opt_main.postimage.script": {
+      "sha256": "42a32eaab5552593ce91151575ef662c73149f0c3d1ef51fc899a1ce3d07cd05",
+      "bytes": 11593
+    },
+    "ui_ui_mm_opt_creator.postimage.script": {
+      "sha256": "3e3fabbdfab925aaf30f7288c1c7adec9567bb7273c0f414477277a0b82f11d8",
+      "bytes": 45309
+    },
+    "ui_ui_mm_opt_huds.postimage.script": {
+      "sha256": "8d992cac8a1e9e5984f6384598d1444f56ca3564be8c8afb5136f14c087eee31",
+      "bytes": 4688
+    },
+    "binders_bind_actor.postimage.script": {
+      "sha256": "049ce76397279e03bc34575b6647091df02e7f35dd6a5a6bbb4aa7e08c84fa7a",
+      "bytes": 30129
+    },
+    "autopause.postimage.script": {
+      "sha256": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+      "bytes": 5990
+    },
+    "___ixr_engine_callbacks.postimage.script": {
+      "sha256": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+      "bytes": 6596
+    },
+    "ui_default_medium_inventory_new.xml.postimage.xml": {
+      "sha256": "29e242c807191b4254f126120873ec613120628a203652b0c43560dbd920d594",
+      "bytes": 21687
+    },
+    "ui_default_medium_inventory_new_16.xml.postimage.xml": {
+      "sha256": "b2d3c14c382f0804e57907c1d195bcafe4decb8ff9f86fdc4bbf30a6781bd000",
+      "bytes": 21766
+    },
+    "ui_default_medium_inventory_new_21.xml.postimage.xml": {
+      "sha256": "b7f6d69f15f1ce8d4039225636f285b9fd5af6fc8ddbab55bb8ddd8355fd0ad7",
+      "bytes": 21777
+    },
+    "ui_homyak_medium_inventory_new.xml.postimage.xml": {
+      "sha256": "9cdc275f2465d7ec5b467876081eb635066ba85174d8ee4331caa38c05d94d36",
+      "bytes": 21695
+    },
+    "ui_homyak_medium_inventory_new_16.xml.postimage.xml": {
+      "sha256": "ec8f32feb970e721eb09c99fc4228ca35ac01bc1450cbc1c1adb42acb4c9e7df",
+      "bytes": 21776
+    },
+    "ui_homyak_medium_inventory_new_21.xml.postimage.xml": {
+      "sha256": "93de0c8bedcc708d4e3942dae1bb6858833c9184adfe95c400c7a944eefb6cb9",
+      "bytes": 21790
+    },
+    "fsgame_wave29_uiprofile_f3310a01.ltx": {
+      "sha256": "8e370c0610129662c113966b0b8149aa8bc7ea90cba3fd313efa0aed698c13c1",
+      "bytes": 2609
+    },
+    "user.ltx.seed": {
+      "sha256": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64",
+      "bytes": 193
+    },
+    "op22_uiprofile_mode.warm.txt": {
+      "sha256": "855fe6882de49825c98850b11d8e573f0485ac8c48c2e0c2ba2fa4459ead2365",
+      "bytes": 5
+    },
+    "op22_uiprofile_mode.cold_restore.txt": {
+      "sha256": "ab9dff8ac79c84ef80f9e4651bf3cbe30e619783509ad18a20e8e5570d7022da",
+      "bytes": 13
+    },
+    "verify_f3310_native_custody.py": {
+      "sha256": "43608e0da462ac868822768fc1ccc80915ee329cf9a4b2ab4f4b857edb98792f",
+      "bytes": 5518
+    },
+    "verify_f3310_user_ltx.py": {
+      "sha256": "38bd242b5484569ae39869ef2280e3d106dc5d3bc55e827ed62dc099f78ac9b2",
+      "bytes": 1805
+    },
+    "f3310_native_atlas_extracted_model.lua": {
+      "sha256": "db5dabdbf9beb5d69afa480d3ae70ddaaf432cc05d164496376088d9a63c1187",
+      "bytes": 13211
+    }
+  },
+  "source_limits": [
+    "Source only; actual P1 qualification, full33 exact native build/seal, stock gate-off and actual roster readback before warm GO",
+    "Exact original V5 registered menu callback/custody/can_save guard retained; no fake state",
+    "Warm same isolated profile exact original Cancel/Apply, actual native visual/cfg/raw; cold real process same exact committed cfg; no software-generated visuals",
+    "No active source, production, original or DEV writes or game launch",
+    "After first actual qualification later batch plan not yet implemented",
+    "Cold message-window native constructor evidence pending where applicable; exact source geometry, no synthetic message/hot recreation"
+  ],
+  "source_only_manifest_sha256": "b6867c4a26ae10c3919d36a19263f8e5d30123daef815bc61e2f40eae1d58940",
+  "all16_source_index_sha256": "d6772545b9371e351f337fd4224888472e0cbd07bffc7a909dd22ed736a04a0f",
+  "actual_full33_native_stage": {
+    "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-full33-v2-bin-stage-verified.json",
+    "sha256": "40e2f6685cfb10d7333b6c7bd4b861f08c4bf0057b6d64dff506dba7cd94b515",
+    "file_count": 58,
+    "bytes": 801164779,
+    "all58_rehashed": true,
+    "exact_source_manifest_sha256": "b90fc1fceea388446f5d4babfffd3d06b457fe0013aeb727c18ad5e3ad91411d",
+    "exact_patch_sha256": "df7add6e2a4803a0e67da3f4b47edce88020b38d20edc93350aeefcfd719f100",
+    "PE": {
+      "xrEngine.exe": {
+        "sha256": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+        "bytes": 9019904,
+        "machine": "AMD64"
+      },
+      "xrGame.dll": {
+        "sha256": "e233d7364ffc3b89a23697519f0fde39cb22782450832b937d04a3985f8984f0",
+        "bytes": 29009408,
+        "machine": "AMD64"
+      },
+      "xrUI.dll": {
+        "sha256": "f1b9fa7aa5211ba784fc5a0d49904133ee92d542ec7dcddbbd7982d6e91fcedd",
+        "bytes": 2789888,
+        "machine": "AMD64"
+      },
+      "lua51.dll": {
+        "sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+        "bytes": 552960,
+        "machine": "AMD64"
+      }
+    }
+  },
+  "actual_full33_gateoff_receipt": {
+    "path": "C:\\git\\op-2.2_ix-ray\\docs\\WAVE29_FULL33_GATE_OFF_MENU_NATIVE_VERIFIED.json",
+    "sha256": "735d8c4d8ad617e5680dcbd978e1d54656d4b01b239cb2ce64ba439fbe8bf8dc"
+  },
+  "actual_full33_Lua_syntax_and_model": {
+    "op22_uiprofile_p0.script": {
+      "sha256": "a21b6e02e5144c2a053dada6de317f1c28bc47e1da9f13d22a8a4ac2389ca463",
+      "syntax": true,
+      "executed_model": false
+    },
+    "op22_a24b_autopause.script": {
+      "sha256": "f1aa54e1bc2fdebfa205433a8e3d90aec7e21d445de41d2352dcb82b04e34fb4",
+      "syntax": true,
+      "executed_model": false
+    },
+    "ui_ui_main_menu.postimage.script": {
+      "sha256": "65a8fd90eee6e46e97114bda9c99da2a1df5eb7834d0534fa4e699dea8579966",
+      "syntax": true,
+      "executed_model": false
+    },
+    "ui_ui_mm_opt_main.postimage.script": {
+      "sha256": "42a32eaab5552593ce91151575ef662c73149f0c3d1ef51fc899a1ce3d07cd05",
+      "syntax": true,
+      "executed_model": false
+    },
+    "ui_ui_mm_opt_creator.postimage.script": {
+      "sha256": "3e3fabbdfab925aaf30f7288c1c7adec9567bb7273c0f414477277a0b82f11d8",
+      "syntax": true,
+      "executed_model": false
+    },
+    "ui_ui_mm_opt_huds.postimage.script": {
+      "sha256": "8d992cac8a1e9e5984f6384598d1444f56ca3564be8c8afb5136f14c087eee31",
+      "syntax": true,
+      "executed_model": false
+    },
+    "binders_bind_actor.postimage.script": {
+      "sha256": "049ce76397279e03bc34575b6647091df02e7f35dd6a5a6bbb4aa7e08c84fa7a",
+      "syntax": true,
+      "executed_model": false
+    },
+    "autopause.postimage.script": {
+      "sha256": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+      "syntax": true,
+      "executed_model": false
+    },
+    "___ixr_engine_callbacks.postimage.script": {
+      "sha256": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+      "syntax": true,
+      "executed_model": false
+    },
+    "f3310_native_atlas_extracted_model.lua": {
+      "sha256": "db5dabdbf9beb5d69afa480d3ae70ddaaf432cc05d164496376088d9a63c1187",
+      "syntax": true,
+      "executed_model": true
+    }
+  },
+  "actual_full33_native_raw_seed": {
+    "status": "PASS_GENUINE_SEED_CUSTODY_QUICK_REFERENCE_READONLY",
+    "models": 8,
+    "seed": {
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "bytes": 3933410,
+      "object_count": 33252,
+      "owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "45821": "wpn_pm",
+        "46346": "bandage",
+        "46344": "medkit",
+        "6099": "ammo_9x18_fmj",
+        "6098": "ammo_20x76_buck",
+        "46345": "bandage",
+        "46343": "ammo_12x70_buck",
+        "46848": "medkit",
+        "6034": "wpn_toz34_short",
+        "6033": "wpn_pm",
+        "39194": "ammo_12x76_dart",
+        "39193": "ammo_9x18_pmm",
+        "39195": "bandage",
+        "39196": "energy_drink",
+        "39198": "beer_a"
+      },
+      "placement": {
+        "1": {
+          "raw_hex": "28a1",
+          "type": 1,
+          "slot": 10,
+          "base": 10,
+          "client_data_bytes": 28
+        },
+        "2": {
+          "raw_hex": "2081",
+          "type": 1,
+          "slot": 8,
+          "base": 8,
+          "client_data_bytes": 40
+        },
+        "45821": {
+          "raw_hex": "0823",
+          "type": 3,
+          "slot": 2,
+          "base": 2,
+          "client_data_bytes": 45
+        },
+        "46346": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "46344": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "6099": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "6098": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "46345": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "46343": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "46848": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "6034": {
+          "raw_hex": "0821",
+          "type": 1,
+          "slot": 2,
+          "base": 2,
+          "client_data_bytes": 45
+        },
+        "6033": {
+          "raw_hex": "0803",
+          "type": 3,
+          "slot": 0,
+          "base": 2,
+          "client_data_bytes": 45
+        },
+        "39194": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "39193": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "39195": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "39196": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "39198": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        }
+      },
+      "quick": {
+        "chunk_present": false,
+        "refs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "raw_hex": null
+      }
+    }
+  },
+  "stage_limits": "Only source/actual binary prerequisites bound. Exact target config tree and test metadata must be independently preflighted at new fixture stage; no stage/launch or runtime PASS."
+}

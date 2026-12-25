@@ -1,0 +1,8 @@
+--- a/gamedata/configs/system.ltx
++++ b/gamedata/configs/system.ltx
+@@ -430,3 +430,5 @@
+ legacy_loading_pause = true ; Original OP loading pause and intro flow, no extra IX game_loaded tutorial.
+ legacy_actor_death = true ; Original OP actor death uses native GE_DIE without an AVO continuation.
+ save_menu_health_diagnostics = true ; Isolated Wave22 deathprobe only; preview health diagnostics.
++legacy_frame_window_logical_tiles = true ; Wave24 isolated A19: original OP logical frame tiling before screen scaling.
++legacy_safe_progress_d3dx = true ; Wave24 isolated A19: original narrow D3DX conversion for ui/safe_progress on INVALIDCALL.

@@ -1,0 +1,163 @@
+{
+  "status": "PENDING_P1_READONLY_ACTUAL_FIXTURE_SOURCE_ONLY_WAIT_QUALIFIED_P0_NORMAL_AND_P1_OBSERVER_BIN",
+  "source_p0_scripts_path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave29_p0_normal_scripts_a01",
+  "source_p0_scripts_count": 704,
+  "source_p0_scripts_canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+  "source_p0_config_path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave29_p0_normal_configs_a01",
+  "source_p0_config_count": 5318,
+  "source_p0_config_canonical_sha256": "0a82e77568b66f0a87a1f08f91fe0e4067a312dee5a65674064ac29d50dec7dd",
+  "source_pure_p1_config_count": 5319,
+  "source_pure_p1_config_canonical_sha256": "bf55b455b022314966078274877dffe1d60e7ab7c5e638fdfa58ae31569d4d2a",
+  "source_config_verified": false,
+  "target_config_count": 5319,
+  "target_config_canonical_sha256": null,
+  "target_scripts_count": 706,
+  "target_scripts_canonical_sha256": "5dbddbd89c802417eef0093c3c771c1e014217a4d6be1a9ab7f223897f31646b",
+  "aliases": {
+    "app": "_appdata_ixray_wave29_p1_widgetprobe_a01",
+    "scripts": "_op22_wave29_p1_widgetprobe_scripts_a01",
+    "config": "_op22_wave29_p1_widgetprobe_configs_a01",
+    "fsgame": "fsgame_wave29_p1_widgetprobe_a01.ltx"
+  },
+  "files": [
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "2f5a1507b3225206fb265f6ed2bd0656ec317dbef52f314874055a53bdd95e6c",
+      "postimage": "autopause.postimage.script"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "74ec3b2aeed059adec94967ad1d15e21a46af66b4bd0efd3f474293e7144b0ff",
+      "postimage": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "7f24e4c3c2310d6a418fb30c723914a982940486c2d83e190a6e703315cec524",
+      "postimage": "binders_bind_actor.postimage.script"
+    },
+    {
+      "target": "op22_p1_widget_autopause.script",
+      "before": null,
+      "after": "93d7a67054db63985026ed6f5f02c63fff94a669cc744ad056e4e6a8408e4522",
+      "postimage": "op22_p1_widget_autopause.script"
+    },
+    {
+      "target": "op22_p1_widget_readback.script",
+      "before": null,
+      "after": "676c160a40f5faa1e11eba6a26394ffec5e187c1fa003d90e85c8235dd0dd1fa",
+      "postimage": "op22_p1_widget_readback.script"
+    }
+  ],
+  "config_delta": [
+    {
+      "target": "system.ltx",
+      "before": "ca5143c447b5ab5f7b8f495b4800ca26c0c2460645e89cf2e78a8f925aeb8f87",
+      "pure_p1": "3efabaccd19c243a581dfee969b89c4f5127c856977a91ecb65f47a7ac6b594c",
+      "after": "6b4cba4701399d4d0509ece461bdf3ebfb7c970b030a2178f633d56347096333",
+      "postimage": "system.ltx.postimage.ltx",
+      "scope": "exact combined P1 production two flags plus one test-only observer gate true; reverse to combined exact"
+    },
+    {
+      "target": "ui/op22_profiles/inventory/op22_scale_atlas.xml",
+      "before": null,
+      "after": "8749346f089b4b19093d64b0b7ea0ec965d7779cc9712de37fd833a5ef04dfb1",
+      "postimage": "op22_scale_atlas.xml"
+    }
+  ],
+  "seed_inputs": [
+    {
+      "mode": "cordon",
+      "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+      "target": "p1_cordon_seed.scop",
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "bytes": 3933410,
+      "objects": 33252,
+      "owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "45821": "wpn_pm",
+        "46346": "bandage",
+        "46344": "medkit",
+        "6099": "ammo_9x18_fmj",
+        "6098": "ammo_20x76_buck",
+        "46345": "bandage",
+        "46343": "ammo_12x70_buck",
+        "46848": "medkit",
+        "6034": "wpn_toz34_short",
+        "6033": "wpn_pm",
+        "39194": "ammo_12x76_dart",
+        "39193": "ammo_9x18_pmm",
+        "39195": "bandage",
+        "39196": "energy_drink",
+        "39198": "beer_a"
+      },
+      "actor_hp": 0.46146851778030396,
+      "scope": "genuine Cordon actor baseline, no detector/outfit/belt"
+    },
+    {
+      "mode": "exo",
+      "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_exo_mv14_mv1401_run\\savedgames\\op22_exo_mv14_mv1401_run_input.scop",
+      "target": "p1_exo_seed.scop",
+      "sha256": "6d63bfbf98193b8227c500e8e4fea0433874245a6d0834a17053da052853c54c",
+      "bytes": 2189883,
+      "objects": 33251,
+      "owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "1189": "exo_military_outfit",
+        "1227": "bread",
+        "39450": "wpn_pm"
+      },
+      "actor_hp": 0.36878955364227295,
+      "exo": {
+        "id": 1189,
+        "section": "exo_military_outfit",
+        "condition": 0.9999995827674866,
+        "upgrades": [],
+        "mass_flag": 1,
+        "weight": 18.0,
+        "radiation": 0.0,
+        "state_sha": "7e49a956bab0ea35bd326113ff9733b3743848d10681f5472f8a7bf392c51fc2",
+        "battery_section": "akkumulytor",
+        "q8": 204
+      },
+      "scope": "prior actual scoped synthetic authored origin, not natural acquisition"
+    }
+  ],
+  "observer_manifest_sha256": "c1a8e9441705c617d8166f74b5d1eba0ccbfdaa220f627656bcc1d7c375f18bb",
+  "combined_manifest_sha256": "574710b4c5f62d82b7d496a6100de9f3afdc7841356a06051b36ff3ea2cfabc8",
+  "evidence_design_sha256": "11d73e5031cc75730190bc62aa2b9a46792a09963bbfead89a1408b33362af80",
+  "actual_lua_syntax": {
+    "autopause.postimage.script": "2f5a1507b3225206fb265f6ed2bd0656ec317dbef52f314874055a53bdd95e6c",
+    "___ixr_engine_callbacks.postimage.script": "74ec3b2aeed059adec94967ad1d15e21a46af66b4bd0efd3f474293e7144b0ff",
+    "binders_bind_actor.postimage.script": "7f24e4c3c2310d6a418fb30c723914a982940486c2d83e190a6e703315cec524",
+    "op22_p1_widget_autopause.script": "93d7a67054db63985026ed6f5f02c63fff94a669cc744ad056e4e6a8408e4522",
+    "op22_p1_widget_readback.script": "676c160a40f5faa1e11eba6a26394ffec5e187c1fa003d90e85c8235dd0dd1fa"
+  },
+  "syntax_dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "payloads": {
+    "autopause.postimage.script": "2f5a1507b3225206fb265f6ed2bd0656ec317dbef52f314874055a53bdd95e6c",
+    "___ixr_engine_callbacks.postimage.script": "74ec3b2aeed059adec94967ad1d15e21a46af66b4bd0efd3f474293e7144b0ff",
+    "binders_bind_actor.postimage.script": "7f24e4c3c2310d6a418fb30c723914a982940486c2d83e190a6e703315cec524",
+    "op22_p1_widget_autopause.script": "93d7a67054db63985026ed6f5f02c63fff94a669cc744ad056e4e6a8408e4522",
+    "op22_p1_widget_readback.script": "676c160a40f5faa1e11eba6a26394ffec5e187c1fa003d90e85c8235dd0dd1fa",
+    "fsgame_wave29_p1_widgetprobe_a01.ltx": "355de278ac755b4e01dd4fcd7f922320f74186f14b93e87223707696fec359c9",
+    "system.ltx.postimage.ltx": "6b4cba4701399d4d0509ece461bdf3ebfb7c970b030a2178f633d56347096333",
+    "op22_scale_atlas.xml": "8749346f089b4b19093d64b0b7ea0ec965d7779cc9712de37fd833a5ef04dfb1",
+    "user.ltx.seed": "8c805aad97aa87bbed145072ae318803a6dc8e822fe65ab509226ebaab6c7274",
+    "op22_p1_mode.cordon.txt": "113a42033bcea0263b67f4df179db24250a160adb6544c49a1c896dd62ed33c1",
+    "op22_p1_mode.exo.txt": "f6e21e70c098d9c804b189b3136b876ff2a5287e09f224ee6d9e18bdebfcbcb8"
+  },
+  "native_observer_bin": null,
+  "native_observer_actual_receipt": null,
+  "profile_source": "prior P0 V5 user.ltx exact except initial g_current_hud cop; original native selection on boot, no direct in-game selector, default_medium inventory, 1920x1080",
+  "runtime": "Two separate fresh native processes, same immutable isolated source aliases. Copy both seeds once; exact mode and user.ltx seed before each. Archive prior native logs/CSV/TGA/probe and verify no stale output before next; no named saves or actor state setters. Official native R2 360 measured 0 warmup @30 FPS, TGA every1 exact device_frame join only. ~2.99 GB TGA each; confirm free>=10 GB per run, preserve selected/raw logs; no performance claim. If original gameplay takes >measurement or exact same-frame readbacks absent, partial, root controls reviewed retry.",
+  "launch_commands": {
+    "cordon": "-r2 -fsltx fsgame_wave29_p1_widgetprobe_a01.ltx -autotest -autotest_frames 360 -autotest_warmup 0 -autotest_timeout 180 -autotest_shot 1 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(p1_cordon_seed/single/alife/load) client(localhost)",
+    "exo": "-r2 -fsltx fsgame_wave29_p1_widgetprobe_a01.ltx -autotest -autotest_frames 360 -autotest_warmup 0 -autotest_timeout 180 -autotest_shot 1 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(p1_exo_seed/single/alife/load) client(localhost)"
+  },
+  "hold": "No native stage/launch. Bind exact qualified P0 normal and combined actual P1/observer build/stage receipt, recheck source aliases all hashes and actual new Lua DLL. Independent exact screenshot/custody verifier pending. No synthetic detector, no actor health/rad/condition/charge setters or natural acquisition claim."
+}

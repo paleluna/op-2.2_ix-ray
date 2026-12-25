@@ -1,0 +1,32 @@
+{
+  "status": "PASS_EXACT_A38_BEHAVIOR_REPLAY_NATIVE_LUA_SYNTAX_AND_13_SIMULATED_CONTRACTS_NO_RUNTIME",
+  "manifest": "3f8f1bfe168b241b63bcffdea825a1136eb2606fc62bb02eabc792f984627259",
+  "verifier": "56e012cd7ed0549462e4b4aa9fbe86291a9d2b2a3a2af0e7ef4673c42f9a805c",
+  "source_A38_model_receipt_sha256": "e7d20974181937f4bd6c44c7e3fc3743f87355f15ece2be5a6d18a18bd59da55",
+  "cases": [
+    "missing",
+    "handler",
+    "mixed",
+    "wrong_alias",
+    "existing",
+    "occupied",
+    "quest",
+    "no_binder",
+    "skip_show",
+    "flag_change",
+    "task_missing",
+    "transient",
+    "intro_never_done"
+  ],
+  "actual_syntax_count": 3,
+  "target_scripts_count": 705,
+  "target_scripts_canonical_sha256": "45da5c840a50d7198dba413463247f3cf1d89556592a466abe65288c964c958a",
+  "target_configs_count": 5270,
+  "target_configs_canonical_sha256": "c6b0297550cfacd99c4ec8b5fda557ba6de5422e88cbdd020a39edc496d607d0",
+  "pure_v2_unchanged": {
+    "binders/bind_restrictor.script": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+    "xr_logic.script": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b"
+  },
+  "active_files_modified": false,
+  "game_launched": false
+}

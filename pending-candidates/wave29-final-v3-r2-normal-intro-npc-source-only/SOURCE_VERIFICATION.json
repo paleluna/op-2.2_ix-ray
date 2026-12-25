@@ -1,0 +1,20 @@
+{
+  "status": "EXISTING_ACTUAL_PRIOR_A13_RAW_PASS_CURRENT_V3_LZO_AND_PRIOR_FULL_INTRO_LOG_MODEL_NO_NEW_RUN",
+  "prior_raw_receipt_sha256": "1d1d678aed9b97f438d7157db2d257148e034c80a43a6f0329a3761b2156c45f",
+  "prior_full_intro_log_sha256": "286b1af0a3ef405996b1e4ab14c6ac672dd4946a9d6bf72f9c002dc1dfbe31a0",
+  "prior_full_intro_log_model": {
+    "native_slot_block_frame": 125,
+    "native_slot_restore_frame": 4655,
+    "delta_frames": 4530,
+    "duration_corroboration_30fps": 151.0,
+    "scope": "authored full config + native observed interval and actual post-intro screenshots; no direct per-video on_stop claim"
+  },
+  "invalid_intro_cases_rejected": {
+    "short_intro": "actual block frame interval insufficient to corroborate full original movie+wakeup at30fps (partial until independently resolved)",
+    "global_wnd": "native intro sequencing/error",
+    "duplicate_handoff": "missing/duplicate original intro marker [OP22 LOADING] native renderer handoff, OP input lifecycle preserved",
+    "missing_logo": "missing/duplicate original intro marker intro_start intro_logo"
+  },
+  "source_pure_P1_fsgame_reverse_exact": true,
+  "native_stage_build_launch": false
+}

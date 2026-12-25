@@ -1,0 +1,44 @@
+{
+  "case": "F33-02",
+  "mode": "cold_restore",
+  "reviewer": "max_trade_native",
+  "scope": "Actual cold same-profile persistence and original callback restore. No physical SDL click; authored hidden Asket widgets correct. Nonempty quick refs, positive radiation, direct native inventory DDS filename getter and full roster remain separately limited.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "5cef3d50c0e2c17d6bb2c45c0a099ef6d2b42c999361c0c41cad43bd8e868e8b",
+      "visual_reviewed": true,
+      "visual_observation": "Cold new process actual Asket authored minimal HUD: five quick slots lower-left and ornate ammo panel lower-right, no offscreen map/time/health/radiation, as original. Native 2/15."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "83bf5402df4027d3735a37ba496240bc7b0f1f0690e4dca43e83cf0d369bc291",
+      "visual_reviewed": true,
+      "visual_observation": "Cold persisted Alternative Light: bright large character pane, weapon cards right, wide bottom bag, same items, condition/vertical red and green bars and empty radiation, 7.5/80 and40RU."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "17faa9cb2741c96e8db31611f7e98700fa719f13147fac685284ae0ae06e723f",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original default HUD preview and caption, native selected row index17 exact though offscreen list, no physical mouse claim."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "80a9e10ca8845b94aa31d52440ad32e1e3e9da427dca5ea43854c19ed7bdd956",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Default Medium selected row with authored center weapon preview; no direct replacement asset."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "a509a497f143d867d744d0aaf63acca107ee8f3bfbfac0d03f8ea3b831e81ccb",
+      "visual_reviewed": true,
+      "visual_observation": "After Apply actual original Default HUD rectangular upper-left frame, yellow08:23, five quicks underneath, original weapon/health corners and real named save note."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "128d0defe88dc952c4bc6273ccfaab190059e6dac7e1a4a3790a4df9e519406b",
+      "visual_reviewed": true,
+      "visual_observation": "After Apply actual default inventory center weapon cards and right panel, broad bottom bag, same visible cold item order and quantities, condition bars and 7.5/80/40RU."
+    }
+  ]
+}

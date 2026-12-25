@@ -1,0 +1,310 @@
+{
+  "status": "SEALED_P1_READONLY_ACTUAL_FIXTURE_EXACT_NATIVE_OBSERVER_BIN_PENDING_INDEPENDENT_FINAL_REVIEW_ROOT_GO_NO_STAGE_NO_LAUNCH",
+  "source_p0_scripts_path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave29_p0_ui_normal_scripts_a01",
+  "source_p0_scripts_count": 704,
+  "source_p0_scripts_canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+  "source_p0_config_path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave29_p0_ui_normal_configs_a01",
+  "source_p0_config_count": 5318,
+  "source_p0_config_canonical_sha256": "0a82e77568b66f0a87a1f08f91fe0e4067a312dee5a65674064ac29d50dec7dd",
+  "source_pure_p1_config_count": 5319,
+  "source_pure_p1_config_canonical_sha256": "bf55b455b022314966078274877dffe1d60e7ab7c5e638fdfa58ae31569d4d2a",
+  "source_config_verified": true,
+  "target_config_count": 5319,
+  "target_config_canonical_sha256": "d3a113b8a809dd6be5a99245122b5b45442a7d167c367116dad69873e0a4a26c",
+  "target_scripts_count": 706,
+  "target_scripts_canonical_sha256": "756a4248c1c623d5897d37ceb7cc5774dc62fd8cbfad8d731ff772155e284899",
+  "aliases": {
+    "app": "_appdata_ixray_wave29_p1_widgetprobe_a01",
+    "scripts": "_op22_wave29_p1_widgetprobe_scripts_a01",
+    "config": "_op22_wave29_p1_widgetprobe_configs_a01",
+    "fsgame": "fsgame_wave29_p1_widgetprobe_a01.ltx"
+  },
+  "files": [
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "2f5a1507b3225206fb265f6ed2bd0656ec317dbef52f314874055a53bdd95e6c",
+      "postimage": "autopause.postimage.script"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "74ec3b2aeed059adec94967ad1d15e21a46af66b4bd0efd3f474293e7144b0ff",
+      "postimage": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "7f24e4c3c2310d6a418fb30c723914a982940486c2d83e190a6e703315cec524",
+      "postimage": "binders_bind_actor.postimage.script"
+    },
+    {
+      "target": "op22_p1_widget_autopause.script",
+      "before": null,
+      "after": "93d7a67054db63985026ed6f5f02c63fff94a669cc744ad056e4e6a8408e4522",
+      "postimage": "op22_p1_widget_autopause.script"
+    },
+    {
+      "target": "op22_p1_widget_readback.script",
+      "before": null,
+      "after": "66d139d15c380ec93b3be2b6cdc4ab827d3631ac878cdb5d9125b0cfa8407cce",
+      "postimage": "op22_p1_widget_readback.v2.script"
+    }
+  ],
+  "config_delta": [
+    {
+      "target": "system.ltx",
+      "before": "ca5143c447b5ab5f7b8f495b4800ca26c0c2460645e89cf2e78a8f925aeb8f87",
+      "pure_p1": "3efabaccd19c243a581dfee969b89c4f5127c856977a91ecb65f47a7ac6b594c",
+      "after": "6b4cba4701399d4d0509ece461bdf3ebfb7c970b030a2178f633d56347096333",
+      "postimage": "system.ltx.postimage.ltx",
+      "scope": "exact combined P1 production two flags plus one test-only observer gate true; reverse to combined exact"
+    },
+    {
+      "target": "ui/op22_profiles/inventory/op22_scale_atlas.xml",
+      "before": null,
+      "after": "8749346f089b4b19093d64b0b7ea0ec965d7779cc9712de37fd833a5ef04dfb1",
+      "postimage": "op22_scale_atlas.xml"
+    }
+  ],
+  "seed_inputs": [
+    {
+      "mode": "cordon",
+      "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+      "target": "p1_cordon_seed.scop",
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "bytes": 3933410,
+      "objects": 33252,
+      "owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "45821": "wpn_pm",
+        "46346": "bandage",
+        "46344": "medkit",
+        "6099": "ammo_9x18_fmj",
+        "6098": "ammo_20x76_buck",
+        "46345": "bandage",
+        "46343": "ammo_12x70_buck",
+        "46848": "medkit",
+        "6034": "wpn_toz34_short",
+        "6033": "wpn_pm",
+        "39194": "ammo_12x76_dart",
+        "39193": "ammo_9x18_pmm",
+        "39195": "bandage",
+        "39196": "energy_drink",
+        "39198": "beer_a"
+      },
+      "actor_hp": 0.46146851778030396,
+      "scope": "genuine Cordon actor baseline, no detector/outfit/belt"
+    },
+    {
+      "mode": "exo",
+      "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_exo_mv14_mv1401_run\\savedgames\\op22_exo_mv14_mv1401_run_input.scop",
+      "target": "p1_exo_seed.scop",
+      "sha256": "6d63bfbf98193b8227c500e8e4fea0433874245a6d0834a17053da052853c54c",
+      "bytes": 2189883,
+      "objects": 33251,
+      "owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "1189": "exo_military_outfit",
+        "1227": "bread",
+        "39450": "wpn_pm"
+      },
+      "actor_hp": 0.36878955364227295,
+      "exo": {
+        "id": 1189,
+        "section": "exo_military_outfit",
+        "condition": 0.9999995827674866,
+        "upgrades": [],
+        "mass_flag": 1,
+        "weight": 18.0,
+        "radiation": 0.0,
+        "state_sha": "7e49a956bab0ea35bd326113ff9733b3743848d10681f5472f8a7bf392c51fc2",
+        "battery_section": "akkumulytor",
+        "q8": 204
+      },
+      "scope": "prior actual scoped synthetic authored origin, not natural acquisition"
+    }
+  ],
+  "observer_manifest_sha256": "c1a8e9441705c617d8166f74b5d1eba0ccbfdaa220f627656bcc1d7c375f18bb",
+  "combined_manifest_sha256": "574710b4c5f62d82b7d496a6100de9f3afdc7841356a06051b36ff3ea2cfabc8",
+  "evidence_design_sha256": "11d73e5031cc75730190bc62aa2b9a46792a09963bbfead89a1408b33362af80",
+  "actual_lua_syntax": {
+    "autopause.postimage.script": "2f5a1507b3225206fb265f6ed2bd0656ec317dbef52f314874055a53bdd95e6c",
+    "___ixr_engine_callbacks.postimage.script": "74ec3b2aeed059adec94967ad1d15e21a46af66b4bd0efd3f474293e7144b0ff",
+    "binders_bind_actor.postimage.script": "7f24e4c3c2310d6a418fb30c723914a982940486c2d83e190a6e703315cec524",
+    "op22_p1_widget_autopause.script": "93d7a67054db63985026ed6f5f02c63fff94a669cc744ad056e4e6a8408e4522",
+    "op22_p1_widget_readback.script": "676c160a40f5faa1e11eba6a26394ffec5e187c1fa003d90e85c8235dd0dd1fa",
+    "op22_p1_widget_readback.v2.script": "66d139d15c380ec93b3be2b6cdc4ab827d3631ac878cdb5d9125b0cfa8407cce"
+  },
+  "syntax_dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "payloads": {
+    "autopause.postimage.script": "2f5a1507b3225206fb265f6ed2bd0656ec317dbef52f314874055a53bdd95e6c",
+    "___ixr_engine_callbacks.postimage.script": "74ec3b2aeed059adec94967ad1d15e21a46af66b4bd0efd3f474293e7144b0ff",
+    "binders_bind_actor.postimage.script": "7f24e4c3c2310d6a418fb30c723914a982940486c2d83e190a6e703315cec524",
+    "op22_p1_widget_autopause.script": "93d7a67054db63985026ed6f5f02c63fff94a669cc744ad056e4e6a8408e4522",
+    "op22_p1_widget_readback.script": "676c160a40f5faa1e11eba6a26394ffec5e187c1fa003d90e85c8235dd0dd1fa",
+    "fsgame_wave29_p1_widgetprobe_a01.ltx": "355de278ac755b4e01dd4fcd7f922320f74186f14b93e87223707696fec359c9",
+    "system.ltx.postimage.ltx": "6b4cba4701399d4d0509ece461bdf3ebfb7c970b030a2178f633d56347096333",
+    "op22_scale_atlas.xml": "8749346f089b4b19093d64b0b7ea0ec965d7779cc9712de37fd833a5ef04dfb1",
+    "user.ltx.seed": "8c805aad97aa87bbed145072ae318803a6dc8e822fe65ab509226ebaab6c7274",
+    "op22_p1_mode.cordon.txt": "113a42033bcea0263b67f4df179db24250a160adb6544c49a1c896dd62ed33c1",
+    "op22_p1_mode.exo.txt": "f6e21e70c098d9c804b189b3136b876ff2a5287e09f224ee6d9e18bdebfcbcb8",
+    "op22_p1_widget_readback.v2.script": "66d139d15c380ec93b3be2b6cdc4ab827d3631ac878cdb5d9125b0cfa8407cce",
+    "verify_p1_native_widgets.py": "f7218911c6bdde8bd46baafd5e879578dd7babfb295da902387279c33f115b05",
+    "verify_p1_native_widgets.v2.py": "84711cd8c55cb255305980642e789f0d4688e716c9ec2841f1967f1571a18b16"
+  },
+  "native_observer_bin": "bin_ixray_wave29_p1_ui_widgets_scale_observer_candidate_a01",
+  "native_observer_actual_receipt": {
+    "path": ".local\\reports\\runtime\\wave29-p1-ui-observer-bin-stage-verified.json",
+    "sha256": "e8c6dcddd6c4ce7364cca25bbadb12cb77d35ec113b3663f88ab7cc47adc1260",
+    "build_status_sha256": "3d3e1a91ecd718700b363bbd653d0cd5161fe9d336a789a83aeba96f2a0c3b2c",
+    "build_verification_sha256": "66b90d369e84b153f4522132243125eef75335dfdf738755faf3b9ed64f04e78",
+    "files": 58,
+    "bytes": 801149931,
+    "actual_bin_all58_sha256": {
+      "alsoft.ini": "ef595b0e5a62a584098c1347c579a12c337bd09998d4ce12ca212ea079ae9b1b",
+      "amd_ags_x64.dll": "68190fb5fcea4e8f1d39f90109e7c496f90395df682216901e180517f8503320",
+      "d3dcompiler_47.dll": "5c9b1848cf5bf5c9c0e31390b495bed9da865e26aa4d0480c01ea7f6cd489884",
+      "discord_game_sdk.dll": "a6b6d7df00a58dc50248d91048578d0fe52182286b487ef89a961fd10467dbd1",
+      "DLSS-LICENSE.txt": "d4216e39ebef5f9b50a6712ebb37beeb5379862a67733a9999c651f21592aaf0",
+      "ffx_backend_dx11_x64.dll": "b9eea14fe0444236a0d493d1ff5b965d3da88f9e38256ca2ebe24ab46c0a6dbb",
+      "ffx_fsr3upscaler_x64.dll": "d2a08178c8f3217d58ca06156e0788ce8fedb4a9ff552c611cb287333aeaa20b",
+      "imgui.dll": "e1114112c4ced038d72325ac1207d471c8792a1837f052d09fb3509a26c7156a",
+      "imgui.pdb": "2420cac1b8000d24faca857c3cb6c16b0b7acf5dc3d0a51ece369c53dcc4eac4",
+      "libogg.dll": "8887b8c05c0c71aa5b649d3afcc6961ac6b0d994926284b026ee6c29212ee969",
+      "libtheora.dll": "939424b0098e52ae400906cb6f7576734e4504a8fa0ba0d29b7e7d637251a9bf",
+      "libvorbis.dll": "35ce658b9c1f2951948ec20a55525f6cf89f34d4f6361ca939c9edac01ea821a",
+      "libvorbisfile.dll": "bb388a65b2cad6e401a823b1f0d38ae09ef011b9a22a5220aa1207e91f0587a6",
+      "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+      "luabind.dll": "c0fa4633dd311ea88bfc5dc0ae84161d4b45e6be3a6202d8df925bb1de50edfe",
+      "luabind.pdb": "28c1c990d18bd2b53940fefae707cafa628c964910e7a53d634140c2a2302e46",
+      "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+      "nvngx_dlss.dll": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e",
+      "nvtt.dll": "6250f933f35a93e949bc5968d170bca9062b868defb7e0704312cbe6c1039449",
+      "OpenAL32.dll": "131f9641cd1d5ea9a5f460785d4a30c021a78eb223b35d65cae467a8c658ad96",
+      "OptickCore.dll": "22bd8071a1d6c69b9c75fb172db3afc96c0f7fd865710d6ad61249b3e4879d73",
+      "RedImageTool.dll": "489de06c05fa84d9bb03584aa5d1b113501dc53bb57fd147195b7b01b6c0e320",
+      "SDL3.dll": "8a533748829b50ced9c9cb4a1e6fe141bd67e851665abd0e5cee47002ca7b9f3",
+      "SDL3.pdb": "3e8808b92e5ffdbc11745f67580e6b6f2744ed7dae3f7b6be0898624aae73c29",
+      "soft_oal.dll": "333d1a8b34192405934229c5a50b3636d56e10b88ff3b871b1138822e770ac4f",
+      "steam_api64.dll": "eb17909a76668cf9ae0b92a618a34a50f6c73d3a6787cb4dd8ce36a8b10bfb75",
+      "tbb12.dll": "fcd2547972bc2960fcf850b0319f0cd4f8fb38527f888f263a20989f1cdfc89e",
+      "xrCompress.exe": "c3eea1b9b18e50b1d6abd44c1072f2674ab9db45ee8f37954a7356c6d4b6ae6e",
+      "xrCompress.pdb": "d00244ef512ce441771d9e559353708b7d18713cd6f2746c7b5a579011928898",
+      "xrCore.dll": "ed5a1521dd25213d1b7d2273fef75336457d795969f8bbf6f1afc0432586e1cc",
+      "xrCore.pdb": "ab6379dd2f3da86786372a013eaac704e32408d8e452b0f8440473bf8a17820f",
+      "xrCrashDumpHelper.exe": "53dae778a8eda969434c1a705927bc840e9e509c0d234bbf8637798e0f86ab0d",
+      "xrCrashDumpHelper.pdb": "e1de22d53eb58f07a1eea5a2a75dc762280ca543e8838e50987592592dfddd6c",
+      "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+      "xrEngine.pdb": "e9cf914e3177e258767c7b5193591d0386f1445af39795bb3ef2c9232e3b31d6",
+      "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+      "xrEngineCore.pdb": "6d21f8ab4772d79b3c0d78e21cbac77b51f935c650f6e695607be86fe28baab2",
+      "xrGame.dll": "5b5a683cd3fd012d4bc191d666dc982388608ee09fc19f0b3f2b11dec7694c90",
+      "xrGame.pdb": "3eb6a1d8c24f7f49b6fcdbe21b9a823d03ed364f27170dc011bb0a383d1636f5",
+      "xrNetServer.dll": "b6a4cb538db5d6116f4e2be2efa47d61868d65e7160d436be14349909fbf6cc3",
+      "xrNetServer.pdb": "5beb9658017204df17af08c15373f28211e46aac70086ebd41e9dd9e8c1b31c2",
+      "xrPhysics.dll": "da22726cf8c7045336d431ceeaadb8d9ea81fa10ac324003a458ad6d59d5fa22",
+      "xrPhysics.pdb": "e1409c58041ff26d212284326e03f1ebcf3865b96883f4c7907e4a2077acdd7a",
+      "xrRender_R1.dll": "40a6e86642a9cb193a16bc998c30f37b8dd3f363c07dac90e9df8b622185d274",
+      "xrRender_R1.pdb": "a27cc4cb282ad791f95ca3f10783b34288c446480851bcccf3e77331efec1619",
+      "xrRender_R2.dll": "47ab8d39bf010ac73902d2f7ac0b69f562bb18a275ce5ff2c0dc74bafc760efe",
+      "xrRender_R2.pdb": "934333105adb9da2db9176a2cb28dda4726c29e5943cd8028cdac42567afadbe",
+      "xrRender_R4.dll": "ef0d3e074b44aea3fa96faf7557bedb79fd97e72be67b4d83eff0c6fcf18d522",
+      "xrRender_R4.pdb": "eb74b171fa7aa48f81bc9f9f9f9415ea0da7b770fbb3c1b2def5143281892ee3",
+      "xrRHI.dll": "aa44123d3c9455d55aba0103e03a1a2f290b13a4c57f02bd1233c8debeff3779",
+      "xrRHI.pdb": "3b296ad4787f078b82ff9f6f340d1e4e43cdb4752961442956111b41c86a81b1",
+      "xrScripts.dll": "9b096237cdae6e7dd2015a99fa3315286b1cef51154eae560d19b6a912998dbf",
+      "xrScripts.pdb": "efbb8a5c77b1153a864e778bfc285d07c602151ad4174767931e7ca56891611e",
+      "xrSound.dll": "4dc295a8e19ebdf66032363212b71b84fc70da9f218c3e175e8fc5d58e22d0f8",
+      "xrSound.pdb": "bc143daf1db8cb259ad945586c68ce69c073a62f6d1db0e647bace03a06e6080",
+      "xrUI.dll": "f71bf2f7db1eef9d15a50a7f1c5cc382c89a5fd085c5c782df6bde6f676a94f2",
+      "xrUI.pdb": "241e588578d4e0af38dae525d9195bb2bf55a56256e244fb47c84afa2501e1c4",
+      "yaml-cpp.dll": "8b0d7aa32a11e14b342f8e71f96acc2631348294eecae29da581c361980b168f"
+    }
+  },
+  "profile_source": "prior P0 V5 user.ltx exact except initial g_current_hud cop; original native selection on boot, no direct in-game selector, default_medium inventory, 1920x1080",
+  "runtime": "Two separate fresh native processes, same immutable isolated source aliases. Copy both seeds once; exact mode and user.ltx seed before each. Archive prior native logs/CSV/TGA/probe and verify no stale output before next; no named saves or actor state setters. Official native R2 360 measured 0 warmup @30 FPS, TGA every1 exact device_frame join only. ~2.99 GB TGA each; confirm free>=10 GB per run, preserve selected/raw logs; no performance claim. If original gameplay takes >measurement or exact same-frame readbacks absent, partial, root controls reviewed retry.",
+  "launch_commands": {
+    "cordon": "-r2 -fsltx fsgame_wave29_p1_widgetprobe_a01.ltx -autotest -autotest_frames 360 -autotest_warmup 0 -autotest_timeout 180 -autotest_shot 1 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(p1_cordon_seed/single/alife/load) client(localhost)",
+    "exo": "-r2 -fsltx fsgame_wave29_p1_widgetprobe_a01.ltx -autotest -autotest_frames 360 -autotest_warmup 0 -autotest_timeout 180 -autotest_shot 1 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(p1_exo_seed/single/alife/load) client(localhost)"
+  },
+  "hold": "Immutable actual source/binary exact, independent final review and root GO required; no stage/launch performed. Two serial fresh processes only, mode/user/log archive exact, no game state setters. Capture count360 \u00d71920x1080 32bpp \u22482.986GB/run; preflight free>=10GB/run. Actual visual independent review mandatory, no natural detector/positive detector effect or full campaign claim.",
+  "supersedes_payload_for_target": {
+    "op22_p1_widget_readback.script": "op22_p1_widget_readback.v2.script",
+    "old_payload_sha256": "676c160a40f5faa1e11eba6a26394ffec5e187c1fa003d90e85c8235dd0dd1fa",
+    "delta": "One read-only safe GetTextureInfo actual atlas lookup for exact nine IDs; pcall records separate PARTIAL, no arbitrary UI or gameplay states."
+  },
+  "independent_verifier": {
+    "path": "verify_p1_native_widgets.v2.py",
+    "sha256": "84711cd8c55cb255305980642e789f0d4688e716c9ec2841f1967f1571a18b16",
+    "scope": "Strict actual readback and matching official 360 CSV device_frame + actual TGA header/hash, two post-readiness samples minimum, exact all9 scale readbacks native, actual visual independent review still needed. Hash-bound actual official receipt; no process/state changes.",
+    "previous_path": "verify_p1_native_widgets.py",
+    "previous_sha256": "f7218911c6bdde8bd46baafd5e879578dd7babfb295da902387279c33f115b05",
+    "strengthening": "Actual hash-bound native completion JSON parse natural exit0, reported frames/errors if present, remaining engine absent when recorded, exact input hashes when recorded. Actual native log must independently official360/0. With complete actual counted inventory, mass cache vs independent sum >=.02 kg classifies separate PARTIAL, never claim independent mass parity."
+  },
+  "prior_pending_sha256": "201c6ab00882455a8e812302e95e1bb4f32ea9b886fcc29ef0f97e80db5b2c39",
+  "source_p0_normal_receipt_sha256": "3711409f5b7c4c6fad4afe6ac9b0f8878b86e3dbc93137d14e6411b21ed009ff",
+  "source_p0_normal_manifest_sha256": "88c1637ae70522aab6530725ebaba476d4e657a83a1adc3816021211f840615a",
+  "pure_source_fsgame_reverse_exact": true,
+  "source_manifest_sha256": "ec3f1eb49962c736813d61f0cb503c8d7f019aa1b14d599bdf1096d0d2d7467c",
+  "independent_verifier_model": "Six pure expected warning/parser cases PASS, not actual runtime.",
+  "native_bin_hashes": {
+    "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+    "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+    "xrGame.dll": "5b5a683cd3fd012d4bc191d666dc982388608ee09fc19f0b3f2b11dec7694c90",
+    "xrUI.dll": "f71bf2f7db1eef9d15a50a7f1c5cc382c89a5fd085c5c782df6bde6f676a94f2",
+    "xrRender_R2.dll": "47ab8d39bf010ac73902d2f7ac0b69f562bb18a275ce5ff2c0dc74bafc760efe",
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b"
+  },
+  "actual_new_lua_syntax": {
+    "autopause.postimage.script": "2f5a1507b3225206fb265f6ed2bd0656ec317dbef52f314874055a53bdd95e6c",
+    "___ixr_engine_callbacks.postimage.script": "74ec3b2aeed059adec94967ad1d15e21a46af66b4bd0efd3f474293e7144b0ff",
+    "binders_bind_actor.postimage.script": "7f24e4c3c2310d6a418fb30c723914a982940486c2d83e190a6e703315cec524",
+    "op22_p1_widget_autopause.script": "93d7a67054db63985026ed6f5f02c63fff94a669cc744ad056e4e6a8408e4522",
+    "op22_p1_widget_readback.v2.script": "66d139d15c380ec93b3be2b6cdc4ab827d3631ac878cdb5d9125b0cfa8407cce"
+  },
+  "actual_new_lzo_seed_proof": [
+    {
+      "mode": "cordon",
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "objects": 33252,
+      "owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "45821": "wpn_pm",
+        "46346": "bandage",
+        "46344": "medkit",
+        "6099": "ammo_9x18_fmj",
+        "6098": "ammo_20x76_buck",
+        "46345": "bandage",
+        "46343": "ammo_12x70_buck",
+        "46848": "medkit",
+        "6034": "wpn_toz34_short",
+        "6033": "wpn_pm",
+        "39194": "ammo_12x76_dart",
+        "39193": "ammo_9x18_pmm",
+        "39195": "bandage",
+        "39196": "energy_drink",
+        "39198": "beer_a"
+      },
+      "actor_hp": 0.46146851778030396
+    },
+    {
+      "mode": "exo",
+      "sha256": "6d63bfbf98193b8227c500e8e4fea0433874245a6d0834a17053da052853c54c",
+      "objects": 33251,
+      "owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "1189": "exo_military_outfit",
+        "1227": "bread",
+        "39450": "wpn_pm"
+      },
+      "actor_hp": 0.36878955364227295
+    }
+  ],
+  "source_sealed_sha256": "85b03e0a2971d0a3022899bc5527b573e9414602b10f977c9960fc5a39287265"
+}

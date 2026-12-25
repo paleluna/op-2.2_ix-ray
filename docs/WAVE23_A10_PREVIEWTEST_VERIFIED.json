@@ -1,0 +1,108 @@
+{
+  "test": "Wave23 a10 isolated official autotest, cold read-only saved-game health preview regression",
+  "date": "2026-12-24",
+  "timezone": "+03:00",
+  "launch": "2026-12-24T12:46:07.1184965+03:00",
+  "pid": 21584,
+  "elapsed_seconds": 25.8498303,
+  "exit_code": 0,
+  "native_verdict": "PASS",
+  "preview_regression": "PASS",
+  "baseline_receipt": "docs/WAVE22_A09_PREVIEWTEST_VERIFIED.json",
+  "baseline_receipt_sha256": "6D2A004CCB20E70924733952558468D445F3EE892AC78B61B3D4B9CCB7DB68A9",
+  "engine": "C:\\project\\ОП-2.2. dev\\bin_ixray_wave23_candidate_a10\\xrEngine.exe",
+  "xrgame_sha256": "25C920542B5AA9EBA9791D13C86DAE1824ED654E65DD3965D0E1F24543554FF3",
+  "fsgame": "C:\\project\\ОП-2.2. dev\\fsgame_wave23_previewtest_a10.ltx",
+  "fsgame_sha256": "55AF610587B48DC1EB3B149B9AE3110E8B8FC0BB750518249EDDA3955BE5E87C",
+  "appdata": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave23_previewtest_a10",
+  "arguments": "-r2 -fsltx fsgame_wave23_previewtest_a10.ltx -autotest -autotest_frames 120 -autotest_warmup 150 -autotest_timeout 120 -autotest_cmd run_string print(getfenv()[string.char(67,83,97,118,101,100,71,97,109,101,87,114,97,112,112,101,114)]('cave_probe'):actor_health());start server(cave_probe/single/alife/load) client(localhost)",
+  "profile_start": "fresh only savedgames/cave_probe.scop, no DDS/user.ltx",
+  "seed": {
+    "file": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave23_previewtest_a10\\savedgames\\cave_probe.scop",
+    "comparison_a09": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave22_previewtest_a09\\savedgames\\cave_probe.scop",
+    "bytes": 3939958,
+    "sha256_before": "B87201BC93A21386109E525D2EE365C5F40676B21AF4B07AE16F3BE3FB890634",
+    "sha256_after": "B87201BC93A21386109E525D2EE365C5F40676B21AF4B07AE16F3BE3FB890634",
+    "comparison_sha256_after": "B87201BC93A21386109E525D2EE365C5F40676B21AF4B07AE16F3BE3FB890634"
+  },
+  "log": {
+    "name": "ixray-2026.12.24-12.46.09-denis.log",
+    "bytes": 30823,
+    "sha256": "E84F5207992B60DF1296395DB04597EDDAA772A5D372F06165B49B25C56D2E5C",
+    "last_write": "2026-12-24T12:46:32.6742463+03:00",
+    "lines": 678,
+    "marker_lines": [
+      367,
+      371,
+      372,
+      373,
+      481,
+      674,
+      675,
+      678
+    ],
+    "marker_text": [
+      "~ [autotest] frames=120 warmup=150",
+      "~ [autotest] run_string print(getfenv()[string.char(67,83,97,118,101,100,71,97,109,101,87,114,97,112,112,101,114)]('cave_probe'):actor_health())",
+      "~ [OP22 SAVE HEALTH] native save=cave_probe id=0 cse=0.602753878 wrapper=0.602753878",
+      "~ [autotest] start server(cave_probe/single/alife/load) client(localhost)",
+      "* Game cave_probe is successfully loaded from file '_appdata_ixray_wave23_previewtest_a10\\savedgames\\cave_probe.scop' (2.139s)",
+      "* Game Loading Timer: Finished for 10426 ms",
+      "~ [autotest] frames=120 errors=0 out=_appdata_ixray_wave23_previewtest_a10\\logs\\autotest.csv",
+      "~ [autotest] RESULT: PASS"
+    ]
+  },
+  "cold_preview": {
+    "position": "before real start, native wrapper only",
+    "id": 0,
+    "cse": 0.602753878,
+    "wrapper": 0.602753878,
+    "expected_warm_a07": 0.602753878,
+    "baseline_cold_a09": 0,
+    "value_line": 372,
+    "actual_start_line": 373,
+    "count": 1
+  },
+  "actual_load": {
+    "file_seconds": 2.139,
+    "total_ms": 10426
+  },
+  "csv": {
+    "bytes": 7059,
+    "sha256": "D4CB7A5BF4F40D307C0056D4D552D67EE83A28E7B7678289E6BC5C8CF207B42D",
+    "rows": 120,
+    "first": {
+      "frame": "0",
+      "calc_ms": "0.0000",
+      "dump_ms": "0.0000",
+      "total_ms": "0.0060",
+      "calls": "19",
+      "verts": "910",
+      "polys": "448",
+      "static_dips": "0",
+      "hash": "00000000",
+      "frame_ms": "2.9850",
+      "device_frame": "261"
+    },
+    "last": {
+      "frame": "119",
+      "calc_ms": "0.0000",
+      "dump_ms": "0.0000",
+      "total_ms": "0.0050",
+      "calls": "19",
+      "verts": "910",
+      "polys": "448",
+      "static_dips": "0",
+      "hash": "00000000",
+      "frame_ms": "1.2120",
+      "device_frame": "380"
+    }
+  },
+  "limits": [
+    "Autotest suppresses pause by native keypress_on_start 0 and hides SDL window; this is not visual UI proof or full renderer gameplay acceptance.",
+    "No state mutation in run_string: existing save wrapper construction and read of actor_health only; native start loads same save normally.",
+    "Native diagnostic proves corrected cold preview for authentic B872 save; not actual visual UI or all save versions.",
+    "No rerun, no UI action, no permissions changes. Native process naturally exits via official autotest.",
+    "No death or campaign proof; zero harness errors does not imply absence of warnings."
+  ]
+}

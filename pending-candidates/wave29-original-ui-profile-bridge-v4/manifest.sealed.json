@@ -1,0 +1,744 @@
+{
+  "status": "SEALED PENDING one-file CAS/build correction after actual C2248 failure; no active source change in this task",
+  "scope": "P0 2 HUD + 3 inventory profiles (48 strict files): original asset appearance, authentic selector/default/Apply/Cancel/cold; other 28 pending extension not qualified",
+  "native_manifest": {
+    "path": "pending-candidates/wave29-original-ui-profile-bridge-v4/manifest.pending.json",
+    "sha256": "74b065db6c0144decf6ea970f664bfd387146b2ce87171344c2bbc13394bf567"
+  },
+  "native_patch": {
+    "path": "pending-candidates/wave29-original-ui-profile-bridge-v4/candidate.patch",
+    "sha256": "089122618d99dfd87527d858d0d6ed8457003407a7ae21c08c1538321d719acf",
+    "source_files": {
+      "src/Layers/xrRenderDX10/dx11Texture.cpp": {
+        "pre_sha256": "22d120de70e7ceda635e10eb6a2afc5abb1c3408a77bdebd89c3b6bac365329a",
+        "post_sha256": "de022560455f7785c0fbf9e1c3f36817f5f5250f37e804690fd4258337cfff74",
+        "bytes": 11977
+      },
+      "src/Layers/xrRenderDX9/dx9Texture.cpp": {
+        "pre_sha256": "02b47e5f25b9c34555efe31d81f7ebc8446f95295651792ed9440038b3541a1c",
+        "post_sha256": "4b013b245bcf79a4f5265ea824144a6a35de9384d5f8a63857e6a1dfde9dbb76",
+        "bytes": 22917
+      },
+      "src/xrCore/Op22ProfileTexturePath.h": {
+        "pre_sha256": null,
+        "post_sha256": "ff8c1ec2736fb30ad9d07fe16b70de8b20b0711d194cbff6f2ae01a467d61804",
+        "bytes": 2052
+      },
+      "src/xrGame/MainMenu.cpp": {
+        "pre_sha256": "52de7d6c61b30e4cbbb5bcb635aef102638b808b5e1a45c0a18f10b1a44d05c8",
+        "post_sha256": "7481fb283a37fa2e94554132d00d81e9f99227c00151c8d9ee3b6dbef5f513f4",
+        "bytes": 23137
+      },
+      "src/xrGame/console_commands.cpp": {
+        "pre_sha256": "bb90af0934122ba75b3d71e43b7137c46bee6d78573a1a0357387cdf94623358",
+        "post_sha256": "0643e6b7abccf9c9d54b179caa2ac63723d1bbfdd54b550a1f705184004fafeb",
+        "bytes": 91437
+      },
+      "src/xrGame/ui/UIArtefactPanel.cpp": {
+        "pre_sha256": "edae520a879d99a8ec0c811c4f2d1c275511c91032fa5078730e78e34207b2e6",
+        "post_sha256": "4b1efbb950ee9a5aa83cf9143d00020553a74dd2639e7a5ec44d8599669c1d02",
+        "bytes": 3113
+      },
+      "src/xrGame/ui/UIArtefactPanel.h": {
+        "pre_sha256": "afda23d0c6e5da442960ceccc8cfc5d48f40ae17074caf7ab5a3c1eeb5475be2",
+        "post_sha256": "e63a230fc17ba7b4e5066c34706ecc20aec5d8e6b0b92bb172878311bd18bf19",
+        "bytes": 546
+      },
+      "src/xrGame/ui/UIGameCustom.cpp": {
+        "pre_sha256": "0ee8e5e5967f696405ae16c1ba150664ee3c8f13a0bf30e458d7af5fa5eb7ece",
+        "post_sha256": "509e9386943d98f6d89945c523475e9ba56c160595a96e4211b8599063de515f",
+        "bytes": 33624
+      },
+      "src/xrGame/ui/UIGameCustom.h": {
+        "pre_sha256": "99dcaf29851888e56506e4a36009127b7beafdd795fd56169150d8f81c18b371",
+        "post_sha256": "23da085bad0d0926b18b0abfd1e214746a680764bfe363f30684e421d4d4fd07",
+        "bytes": 9511
+      },
+      "src/xrGame/ui/UIGameCustom_script.cpp": {
+        "pre_sha256": "b3035d2ac9614d7f0c8739895a7b14d697a42684ffe627a232f9ae49bcb5264d",
+        "post_sha256": "4385f9203dee3693129bb04343c96ca654585afb04956fe7f10ee0e3618df215",
+        "bytes": 10861
+      },
+      "src/xrGame/ui/UIMainIngameWnd.cpp": {
+        "pre_sha256": "cd893d3bcdf151c06b09164d1d7f6d5b248e70659af203fd5a246a5e7f62d980",
+        "post_sha256": "b65385820a5653569d1f3c881d50228d11042df9bea35e7c04fe5820072a98fc",
+        "bytes": 85855
+      },
+      "src/xrGame/ui/UIMainIngameWnd.h": {
+        "pre_sha256": "0b4e1f56c5d15229d221701fc9dd9175ace47b73f78b63447325abea2ed292a6",
+        "post_sha256": "136f10dcee42643603a32080c051ac0be53a0b3048726a0bc8b92d2cd6c78298",
+        "bytes": 10383
+      },
+      "src/xrUI/Op22UIProfiles.cpp": {
+        "pre_sha256": null,
+        "post_sha256": "4a6c1df426fd0b97b786c82e3ca0720b68d8ba06a9c33ae23cb1037bcbb345a4",
+        "bytes": 7264
+      },
+      "src/xrUI/Op22UIProfiles.h": {
+        "pre_sha256": null,
+        "post_sha256": "486e5da4877232cdfcd2993fe5bc7db489ee2bc47ac20edde8618b2926703eb0",
+        "bytes": 2122
+      },
+      "src/xrUI/UITextureMaster.cpp": {
+        "pre_sha256": "5c4e5446595b972bfaf2874fb470541e55f6f84e8143fa862ddeb35c4b14ca87",
+        "post_sha256": "c0e2460e5b8bf2afc552c85d576724b55c36c487fc27d38aed5c10a7a32918db",
+        "bytes": 9917
+      },
+      "src/xrUI/UITextureMaster.h": {
+        "pre_sha256": "107e624a863be0be62281f8203c1fb03694eb14efc119daa979000caa6e37568",
+        "post_sha256": "a2e9d4fd2a0c05c27c52b86e99c2311de74983a1d1ab7571ea4bed3ff49e4469",
+        "bytes": 2512
+      },
+      "src/xrUI/xrUIXmlParser.cpp": {
+        "pre_sha256": "faaf06d85d48448f438176be379ba2788ad8065ae37d888f8c16d7615e69478b",
+        "post_sha256": "db30087e7cac30ceffa1ae6a0e5e43bbd9f9603e09550ff03dcd0d1102603979",
+        "bytes": 1699
+      }
+    },
+    "current_canonical_chain": "124/196",
+    "pending_source_delta": "17 paths incl 3 new; incremental current v3 one file; no canonical changes"
+  },
+  "source_model": {
+    "path": "pending-candidates/wave29-original-ui-profile-bridge-v4/profile_model_receipt.json",
+    "sha256": "3b6bd75705eea6165b8916fb6f1559d22ecc65e15a8b4ea3c602c109b5bba45d",
+    "model_sha256": "432579a8f09a87ff4c498280168cfcfea163d2e553bc9bfcecea13bf2e70ecf6",
+    "compile_exit": 0,
+    "run_exit": 0
+  },
+  "base": {
+    "path": "_op22_wave28_normal_configs_a01",
+    "config_count": 5270,
+    "config_tree_sha256": "136183e7153c8f0c7eb23a5579bf710c59317e6d2506796c15d98019709f7c23",
+    "scripts_path": "_op22_wave28_normal_scripts_a01",
+    "scripts_count": 704,
+    "scripts_tree_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "fsgame_path": "fsgame_wave28_normal_a01.ltx",
+    "fsgame_sha256": "e6e4be4e6a1c8f127ea228330b488322bedc92a900fdb0a1d69349f9846f3e72"
+  },
+  "data_manifests": {
+    "first_four": "057d57b299fba42e1518094d7ef0b294dc64c96d91b520a866ae304ca0a7e344",
+    "extension_all_unqualified": "6e2a68cd15ad4d20ae33792b5d26d342dc810414c0c82e459e67dfbbb18f7625",
+    "extension_subset": "inventory/default only: 3 XML"
+  },
+  "roster": {
+    "huds": [
+      "default_hud",
+      "cop"
+    ],
+    "inventory": [
+      "default",
+      "default_medium",
+      "project_x_medium"
+    ]
+  },
+  "added_config_files": {
+    "ui/op22_profiles/huds/default_hud/car_panel.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/car_panel.xml",
+      "sha256": "92346876be61acd708b76330f6cdde48f7cf1d0baf3aa198fc94562ff46d21d8",
+      "bytes": 1969,
+      "original_source_sha256": "1de44c516fba4a68caf6b03918d196d6fa3b073244fcf6588617ae0506f39b6c"
+    },
+    "ui/op22_profiles/huds/default_hud/car_panel_16.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/car_panel_16.xml",
+      "sha256": "5e953ae50d8ff5fa4bdc32c8fc79c47193ec4ba97b91b809b42d5121a37197b6",
+      "bytes": 1968,
+      "original_source_sha256": "b3b95a5550c2db39cc29d0d9d8401c810238dbebec3b3080f32580ab096e1290"
+    },
+    "ui/op22_profiles/huds/default_hud/car_panel_21.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/car_panel_21.xml",
+      "sha256": "34da3afa53cd0a6afe19e3e077154864f608920a9660bc8d88f23051ea5aaeec",
+      "bytes": 1966,
+      "original_source_sha256": "8fb89d7dab96a48a42766d2a33923d3f8aed97f8efc90ad0b55a134e474e37ca"
+    },
+    "ui/op22_profiles/huds/default_hud/maingame.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame.xml",
+      "sha256": "67811379cbe593d5551eab7845116d86a4bcc80ade5611db34896bac54a86d62",
+      "bytes": 5919,
+      "original_source_sha256": "01b22b2c215e1fb6923557e6f02750c5ed55979df8bbb775e7cdfd3cea806b19"
+    },
+    "ui/op22_profiles/huds/default_hud/maingame_1024x768.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_1024x768.xml",
+      "sha256": "597c47b8ed4f6559df97f5549b9734fe36907be6075b940429918e2121fa3f27",
+      "bytes": 5919,
+      "original_source_sha256": "a595cba852d678241388c80d09f7915b6cae24de40372a09875481131427eb96"
+    },
+    "ui/op22_profiles/huds/default_hud/maingame_16.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_16.xml",
+      "sha256": "2bd8b36f205dbd1c76db916e1d7dfa4c6b8285eff846256badd8236b819b820b",
+      "bytes": 5753,
+      "original_source_sha256": "6d95af1e0c9bc38a486e2fbce224ade54b0ef7405cb83d61aaa43363c0816604"
+    },
+    "ui/op22_profiles/huds/default_hud/maingame_16x10.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_16x10.xml",
+      "sha256": "240fc1e7fe003d87f5b3d6e30b0b4d59a12b1abc8a592cb60e2d6fa8d46e29c0",
+      "bytes": 5753,
+      "original_source_sha256": "5e3f1fe0893065251b0dfca40eb2150a656d34654ecf65b93feff33f5f375be2"
+    },
+    "ui/op22_profiles/huds/default_hud/maingame_21.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_21.xml",
+      "sha256": "8055c5203303415651b3779baaac61cbfb2231245f9ef9c55be891f89322d01c",
+      "bytes": 5758,
+      "original_source_sha256": "1efa8e98a77ac6b65a61504e3d346793fd5fbb7d94586ab23ddd0dc1927f7527"
+    },
+    "ui/op22_profiles/huds/default_hud/maingame_pda_msg.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_pda_msg.xml",
+      "sha256": "4ba0436e22a9c194132fa902206a82732b7ce843db8af33954850cd85a7824a0",
+      "bytes": 284,
+      "original_source_sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+    },
+    "ui/op22_profiles/huds/default_hud/maingame_pda_msg_16.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_pda_msg_16.xml",
+      "sha256": "ec7cec28acc6c198fbf5595db008056262e863eda94d3081e487fbd8f9b32b4e",
+      "bytes": 284,
+      "original_source_sha256": "6fb8f48e8220a26063ada99ee47587e8978afe28f04ff6b14f463a6539e6f270"
+    },
+    "ui/op22_profiles/huds/default_hud/maingame_pda_msg_21.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_pda_msg_21.xml",
+      "sha256": "dce84bddcc898fb61b51e0ae25b394a8423c16d762f859514732558c2473bd7f",
+      "bytes": 284,
+      "original_source_sha256": "7ee77c394b8fccbc44ea0f5208cc81ecc5d8449665c3d9c833fd36b3c4e48f34"
+    },
+    "ui/op22_profiles/huds/default_hud/motion_icon.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/motion_icon.xml",
+      "sha256": "31b1e4f75b41de123eba0f35b95d0369865013b902ca918957bf28ba2bab9fee",
+      "bytes": 1578,
+      "original_source_sha256": "6a171f0198b00a975409f8e8b94cde0c33fc51a732a5765315dd5bfa71d48645"
+    },
+    "ui/op22_profiles/huds/default_hud/motion_icon_16.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/motion_icon_16.xml",
+      "sha256": "51a361834dc3b2b94decc7ac8697051f4fb8ee7d790ada85121569a352d79614",
+      "bytes": 1578,
+      "original_source_sha256": "2b101d3b857c3d408fc10cc0f835dfa610a12b0bbfa93c422df533a15a2051e0"
+    },
+    "ui/op22_profiles/huds/default_hud/motion_icon_21.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/motion_icon_21.xml",
+      "sha256": "cb6525f5db502a3c1a9d9c5d02e7b23102bc2be7de2cb61fb06cd4c67cf823d9",
+      "bytes": 1577,
+      "original_source_sha256": "05b733f87a2a7366859a30fd421ace16f5f3baae8b1c979efd2af5f3d8ed160b"
+    },
+    "ui/op22_profiles/huds/default_hud/ui_hud.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/ui_hud.xml",
+      "sha256": "5fd9b6fd504b6d099f870e71927439cf448b7d2181fdb062c313aa19b33245e9",
+      "bytes": 6668,
+      "original_source_sha256": "a5dd1cea7e8259ef988001faadaabcae0c4d6b110064935c4a045779550aa24c"
+    },
+    "ui/op22_profiles/huds/default_hud/zone_map.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/zone_map.xml",
+      "sha256": "e5822c1d46bd1cfe93ca4e575944dc1714a02cfe7b15f22e7732b6ac85745bb1",
+      "bytes": 641,
+      "original_source_sha256": "1412c502f9eff7dbea8ca7d4b792bed7320dd652fa04de9edf0beb5c291021c0"
+    },
+    "ui/op22_profiles/huds/default_hud/zone_map_16.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/zone_map_16.xml",
+      "sha256": "e5822c1d46bd1cfe93ca4e575944dc1714a02cfe7b15f22e7732b6ac85745bb1",
+      "bytes": 641,
+      "original_source_sha256": "55f8026b2b2c22a3be13dbafd2569dc4518cf38bf794bc857fcc311a5ec126d3"
+    },
+    "ui/op22_profiles/huds/default_hud/zone_map_21.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/zone_map_21.xml",
+      "sha256": "4c012d2d1b13a6db0d79978df855d8e5f7e6fc1bc94419293d3a43877732148e",
+      "bytes": 677,
+      "original_source_sha256": "126819f4dbbddebe6525b0137f3612173de5ad5cf7a73e9e140dc96e45ef5666"
+    },
+    "ui/op22_profiles/huds/cop/car_panel.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/car_panel.xml",
+      "sha256": "323659cdb9fddcadd45493346b7cefc14a5aad3dc17c62424ce2b2cde7a823ad",
+      "bytes": 1957,
+      "original_source_sha256": "791adf9ec01c27d0acaafd30de26af57d5e1aecaa0bd08d66393dcde3d5fe4f9"
+    },
+    "ui/op22_profiles/huds/cop/car_panel_16.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/car_panel_16.xml",
+      "sha256": "c1ccfc55c8c55ae8c6677a16b3cbf3156442a74a25beda85fa51bc7d974cb625",
+      "bytes": 1956,
+      "original_source_sha256": "89d6690f094b9dfa81846d02284a10ee002e90c45b8515bb456566cfa815bdc3"
+    },
+    "ui/op22_profiles/huds/cop/car_panel_21.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/car_panel_21.xml",
+      "sha256": "9de710b13e6e88322e26a0664f5efeb7de62ec6676a810d17b50b402f4ac1766",
+      "bytes": 1960,
+      "original_source_sha256": "0835fe9e9c8303a318fd35b29f34e915e4855d5be57dbaaae468a4a7e21d316e"
+    },
+    "ui/op22_profiles/huds/cop/maingame.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame.xml",
+      "sha256": "313fa29f9ebe723b1ab0295a0c7be320b865e65b58c1e8faec184ce9775b6767",
+      "bytes": 6059,
+      "original_source_sha256": "24c17d7c44bb8649b12f72cf60dab2e8dd0f1bf8c6a2ddb8be219aabf539eb90"
+    },
+    "ui/op22_profiles/huds/cop/maingame_1024x768.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_1024x768.xml",
+      "sha256": "05c9b30a0d43ddf05d4c9258847dd058d4ebd1a10306fab5a4bd0189243120e1",
+      "bytes": 6066,
+      "original_source_sha256": "d656b8125c9778a4c8e1ce285ec48970e387c65bbffdc220387717e521771e53"
+    },
+    "ui/op22_profiles/huds/cop/maingame_1280x720.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_1280x720.xml",
+      "sha256": "01ca5d60a0f095a625ddf3aa1aba92b95b6a51c21271be42abfaff2c4c1cd774",
+      "bytes": 6061,
+      "original_source_sha256": "ac5b216fb8cc24e63cfaf511faa6de4dcef70273839be8685727852535f9ae2c"
+    },
+    "ui/op22_profiles/huds/cop/maingame_1366x768.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_1366x768.xml",
+      "sha256": "df063b06308134cd1e5d4c1b96f5adce5fbcc07b05e3b04d09e2f3bdb1321c79",
+      "bytes": 6061,
+      "original_source_sha256": "e6064a222bf8185f89f8a291b77daa2efd0a68cc05fc53d4fac758fbefad6faf"
+    },
+    "ui/op22_profiles/huds/cop/maingame_16.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_16.xml",
+      "sha256": "ef4835513a2f7d70b47ae1dc61c828731a5a6f65c6ee6b4bdf63b15fe2de75b9",
+      "bytes": 6059,
+      "original_source_sha256": "31070075ddf6b3ea25a40550e369efab94e4a4e91108ff5b627f12be0e31b1e3"
+    },
+    "ui/op22_profiles/huds/cop/maingame_16x10.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_16x10.xml",
+      "sha256": "43d1d246337660001dd0fbbf6477ae3bf54348c0999e09b4854371de8b927d5e",
+      "bytes": 6059,
+      "original_source_sha256": "665d8ce12fb0e9374e2d3e274871924d19e051d5de66ee0ed2aa6ff0b09aab0e"
+    },
+    "ui/op22_profiles/huds/cop/maingame_21.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_21.xml",
+      "sha256": "d834394c4e430c407bef480d3812692bf884db8bc510b2d3c3f20f3d2a4d7bf2",
+      "bytes": 6063,
+      "original_source_sha256": "1964755e394dd8ab4060106f21b644e37a6b7319f63f0625e57fb5f079e2ed5b"
+    },
+    "ui/op22_profiles/huds/cop/maingame_pda_msg.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_pda_msg.xml",
+      "sha256": "484193f524e507da8087dfe77177753c8ee847f7ae02cb816830d31be6e74c1a",
+      "bytes": 284,
+      "original_source_sha256": "bb14733f5bddbf6b24ac5cc8b2c4ca2dfe1100fcb73203d6b1f46a829ab10e06"
+    },
+    "ui/op22_profiles/huds/cop/maingame_pda_msg_16.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_pda_msg_16.xml",
+      "sha256": "f003250d6340a2dcc6cafd388c72ca91b2d20043fc0b36199148e5fbcf05bb62",
+      "bytes": 284,
+      "original_source_sha256": "94bd257c7345443bd298bb0f41c2bec84caaf26471a1f6f75cc332f6c07d6acd"
+    },
+    "ui/op22_profiles/huds/cop/maingame_pda_msg_21.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_pda_msg_21.xml",
+      "sha256": "6884f0a5389ce0039727bdf911eaf1b1b8a873293f8b0c8d443bd7ad626bf3b4",
+      "bytes": 284,
+      "original_source_sha256": "2fb9bcd718becc18a368a77e3d8a4bc1626a4515e8c9abd5b029f6793883cbe4"
+    },
+    "ui/op22_profiles/huds/cop/motion_icon.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/motion_icon.xml",
+      "sha256": "a1e1042078f2fefad2363d3f0ccd5d06e60c6bf669e34399fa25d7a6dc2dfb0c",
+      "bytes": 1490,
+      "original_source_sha256": "dd376f293a77ee6ef81b5b37e9c730cbf72337d7ef0578ffc203f50516eb1f7a"
+    },
+    "ui/op22_profiles/huds/cop/motion_icon_16.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/motion_icon_16.xml",
+      "sha256": "eb6dd556c4267db2ad93dd0c338978c574f25d84fd10fb99084c6786ff45114d",
+      "bytes": 1487,
+      "original_source_sha256": "110b4ff13109c7ff1637f496fd072f92630169f6f331eb2a27bf1db713e7eccf"
+    },
+    "ui/op22_profiles/huds/cop/motion_icon_21.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/motion_icon_21.xml",
+      "sha256": "7de4e28b84a68cefa9b58a0a602a030cf03bf40bbabcb776e01d60b9e8ff0466",
+      "bytes": 1569,
+      "original_source_sha256": "b3e7ac0b1e9373a435081c0dbd1efeaec5a45534cc4e64b9d32934724e9cf828"
+    },
+    "ui/op22_profiles/huds/cop/ui_hud.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/ui_hud.xml",
+      "sha256": "f6c0765ca64df07dccb843b8184ee98507dd869bdc6f7e434b2c737b5292d254",
+      "bytes": 8062,
+      "original_source_sha256": "08dd4c5edc4af89d5ebc01fff7cbcbb3cc7a429bcdda8d44cfc772c8bb933fd6"
+    },
+    "ui/op22_profiles/huds/cop/zone_map.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/zone_map.xml",
+      "sha256": "de1f8921657210767c950d499d63f5ddf1e4b148d8b16dffe3049ca14f543410",
+      "bytes": 650,
+      "original_source_sha256": "dcac8d1abc6fe5123f12defbaa150d2fa56a21ad83659ad6dc91ba06f2ac6b06"
+    },
+    "ui/op22_profiles/huds/cop/zone_map_16.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/zone_map_16.xml",
+      "sha256": "3a826c5a9acd26e6023b7511a5c18f93713319b392abac8700b162a9bff33175",
+      "bytes": 650,
+      "original_source_sha256": "492f77341304a9e7faf5f19b735732857ed3cd9f06372146279164f7292be5c3"
+    },
+    "ui/op22_profiles/huds/cop/zone_map_16x10.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/zone_map_16x10.xml",
+      "sha256": "a4641efddf2a9d5389b3723d65eecc4dacf30bb20ba908f7367017cdcbc90f2f",
+      "bytes": 650,
+      "original_source_sha256": "a97dd040b619df5948b8e4336a8a00286baa9d0867880c6baf2abef20ef8e2be"
+    },
+    "ui/op22_profiles/huds/cop/zone_map_21.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/zone_map_21.xml",
+      "sha256": "aba86d9f5b102443d1202486af20a202f46be74e2c22b184c155d438744730fc",
+      "bytes": 650,
+      "original_source_sha256": "5e445e52d8bd1b0dbf929a3c2d3fd06f0fe8c76d5cf7ef2080e1cb1a3119615d"
+    },
+    "ui/op22_profiles/inventory/default_medium/inventory_new.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+      "sha256": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+      "bytes": 21520,
+      "original_source_sha256": "9239b7ea7f543415c6affb3a0dd6652e7e97db6740e5e06772dcb4abdccf39f6"
+    },
+    "ui/op22_profiles/inventory/default_medium/inventory_new_16.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+      "sha256": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+      "bytes": 21599,
+      "original_source_sha256": "5fa0bbf63f4b1a83da7f531ae4281cd7951c87b52f36affc293670a0e3a9770e"
+    },
+    "ui/op22_profiles/inventory/default_medium/inventory_new_21.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+      "sha256": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+      "bytes": 21610,
+      "original_source_sha256": "0bde5090c77e742279c1c7178ee464622fd6eca0847c28e1a756a50a78c92d68"
+    },
+    "ui/op22_profiles/inventory/project_x_medium/inventory_new.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/project_x_medium/inventory_new.xml",
+      "sha256": "29ca535615db613300c859a121c2148a74ad11f538aa1aaedd6960bf44798035",
+      "bytes": 21530,
+      "original_source_sha256": "aa1fc0072171a86fd753c9fbb247a5bf889b7b1c776ef87d7c3dce8bc0265f18"
+    },
+    "ui/op22_profiles/inventory/project_x_medium/inventory_new_16.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/project_x_medium/inventory_new_16.xml",
+      "sha256": "af51fa3a746829ff13bc2cf3fcffe3b77b5c5967445b4db62fb7882b8a368c9f",
+      "bytes": 21637,
+      "original_source_sha256": "53f8c3816078a91562bc2abcc74ef23384fe6d247b288c9bf3d5648d8b9967fb"
+    },
+    "ui/op22_profiles/inventory/project_x_medium/inventory_new_21.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/project_x_medium/inventory_new_21.xml",
+      "sha256": "c606b5014f7ab1752876e50d066f9d58751b5f6d6f171a4f1c1737ee743c1fdc",
+      "bytes": 21631,
+      "original_source_sha256": "c209889410e339acc51acdf7226fbbd452c5ee3c5db52a78b6c4903a2049cf19"
+    },
+    "ui/op22_profiles/inventory/default/inventory_new.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default/inventory_new.xml",
+      "sha256": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+      "bytes": 21520,
+      "original_source_sha256": "9239b7ea7f543415c6affb3a0dd6652e7e97db6740e5e06772dcb4abdccf39f6"
+    },
+    "ui/op22_profiles/inventory/default/inventory_new_16.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default/inventory_new_16.xml",
+      "sha256": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+      "bytes": 21599,
+      "original_source_sha256": "5fa0bbf63f4b1a83da7f531ae4281cd7951c87b52f36affc293670a0e3a9770e"
+    },
+    "ui/op22_profiles/inventory/default/inventory_new_21.xml": {
+      "payload": "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default/inventory_new_21.xml",
+      "sha256": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+      "bytes": 21610,
+      "original_source_sha256": "0bde5090c77e742279c1c7178ee464622fd6eca0847c28e1a756a50a78c92d68"
+    }
+  },
+  "original_asset_files_read_only": {
+    "gamedata/skins_ui/huds/default_hud/config/ui/car_panel.xml": {
+      "sha256": "1de44c516fba4a68caf6b03918d196d6fa3b073244fcf6588617ae0506f39b6c",
+      "bytes": 495
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/car_panel_16.xml": {
+      "sha256": "b3b95a5550c2db39cc29d0d9d8401c810238dbebec3b3080f32580ab096e1290",
+      "bytes": 495
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/car_panel_21.xml": {
+      "sha256": "8fb89d7dab96a48a42766d2a33923d3f8aed97f8efc90ad0b55a134e474e37ca",
+      "bytes": 494
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/maingame.xml": {
+      "sha256": "01b22b2c215e1fb6923557e6f02750c5ed55979df8bbb775e7cdfd3cea806b19",
+      "bytes": 6136
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/maingame_1024x768.xml": {
+      "sha256": "a595cba852d678241388c80d09f7915b6cae24de40372a09875481131427eb96",
+      "bytes": 6136
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/maingame_16.xml": {
+      "sha256": "6d95af1e0c9bc38a486e2fbce224ade54b0ef7405cb83d61aaa43363c0816604",
+      "bytes": 5974
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/maingame_16x10.xml": {
+      "sha256": "5e3f1fe0893065251b0dfca40eb2150a656d34654ecf65b93feff33f5f375be2",
+      "bytes": 5974
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/maingame_21.xml": {
+      "sha256": "1efa8e98a77ac6b65a61504e3d346793fd5fbb7d94586ab23ddd0dc1927f7527",
+      "bytes": 5976
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/maingame_pda_msg.xml": {
+      "sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889",
+      "bytes": 376
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/maingame_pda_msg_16.xml": {
+      "sha256": "6fb8f48e8220a26063ada99ee47587e8978afe28f04ff6b14f463a6539e6f270",
+      "bytes": 376
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/maingame_pda_msg_21.xml": {
+      "sha256": "7ee77c394b8fccbc44ea0f5208cc81ecc5d8449665c3d9c833fd36b3c4e48f34",
+      "bytes": 376
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/motion_icon.xml": {
+      "sha256": "6a171f0198b00a975409f8e8b94cde0c33fc51a732a5765315dd5bfa71d48645",
+      "bytes": 1593
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/motion_icon_16.xml": {
+      "sha256": "2b101d3b857c3d408fc10cc0f835dfa610a12b0bbfa93c422df533a15a2051e0",
+      "bytes": 1593
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/motion_icon_21.xml": {
+      "sha256": "05b733f87a2a7366859a30fd421ace16f5f3baae8b1c979efd2af5f3d8ed160b",
+      "bytes": 1592
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/ui_hud.xml": {
+      "sha256": "a5dd1cea7e8259ef988001faadaabcae0c4d6b110064935c4a045779550aa24c",
+      "bytes": 7441
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/zone_map.xml": {
+      "sha256": "1412c502f9eff7dbea8ca7d4b792bed7320dd652fa04de9edf0beb5c291021c0",
+      "bytes": 652
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/zone_map_16.xml": {
+      "sha256": "55f8026b2b2c22a3be13dbafd2569dc4518cf38bf794bc857fcc311a5ec126d3",
+      "bytes": 731
+    },
+    "gamedata/skins_ui/huds/default_hud/config/ui/zone_map_21.xml": {
+      "sha256": "126819f4dbbddebe6525b0137f3612173de5ad5cf7a73e9e140dc96e45ef5666",
+      "bytes": 767
+    },
+    "gamedata/skins_ui/huds/default_hud/default.dds": {
+      "sha256": "22794188e0271d9c8984ec55ae29e15f9f933cff603d2c67b459d010d1c9d6c9",
+      "bytes": 589952
+    },
+    "gamedata/skins_ui/huds/default_hud/description.txt": {
+      "sha256": "edc2acba9df6fb7d26d4d4b2d99027c3ffa8cbb59a2a83c1ba7564b12e8c8dbd",
+      "bytes": 202
+    },
+    "gamedata/skins_ui/huds/default_hud/preview.seq": {
+      "sha256": "04a12c9dafebedc063b9970200462ec17f612ae8bb9290ff4e5925d9204ceb36",
+      "bytes": 14
+    },
+    "gamedata/skins_ui/huds/default_hud/textures/ui/ui_hud.dds": {
+      "sha256": "0488dd92071b54396ae18cc7e8c32bd1e760b00c23ff3ad5d2a1d963ab937c15",
+      "bytes": 2097280
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/car_panel.xml": {
+      "sha256": "791adf9ec01c27d0acaafd30de26af57d5e1aecaa0bd08d66393dcde3d5fe4f9",
+      "bytes": 489
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/car_panel_16.xml": {
+      "sha256": "89d6690f094b9dfa81846d02284a10ee002e90c45b8515bb456566cfa815bdc3",
+      "bytes": 489
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/car_panel_21.xml": {
+      "sha256": "0835fe9e9c8303a318fd35b29f34e915e4855d5be57dbaaae468a4a7e21d316e",
+      "bytes": 491
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/maingame.xml": {
+      "sha256": "24c17d7c44bb8649b12f72cf60dab2e8dd0f1bf8c6a2ddb8be219aabf539eb90",
+      "bytes": 6072
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/maingame_1024x768.xml": {
+      "sha256": "d656b8125c9778a4c8e1ce285ec48970e387c65bbffdc220387717e521771e53",
+      "bytes": 6079
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/maingame_1280x720.xml": {
+      "sha256": "ac5b216fb8cc24e63cfaf511faa6de4dcef70273839be8685727852535f9ae2c",
+      "bytes": 6073
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/maingame_1366x768.xml": {
+      "sha256": "e6064a222bf8185f89f8a291b77daa2efd0a68cc05fc53d4fac758fbefad6faf",
+      "bytes": 6072
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/maingame_16.xml": {
+      "sha256": "31070075ddf6b3ea25a40550e369efab94e4a4e91108ff5b627f12be0e31b1e3",
+      "bytes": 6071
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/maingame_16x10.xml": {
+      "sha256": "665d8ce12fb0e9374e2d3e274871924d19e051d5de66ee0ed2aa6ff0b09aab0e",
+      "bytes": 6071
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/maingame_21.xml": {
+      "sha256": "1964755e394dd8ab4060106f21b644e37a6b7319f63f0625e57fb5f079e2ed5b",
+      "bytes": 6073
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/maingame_pda_msg.xml": {
+      "sha256": "bb14733f5bddbf6b24ac5cc8b2c4ca2dfe1100fcb73203d6b1f46a829ab10e06",
+      "bytes": 376
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/maingame_pda_msg_16.xml": {
+      "sha256": "94bd257c7345443bd298bb0f41c2bec84caaf26471a1f6f75cc332f6c07d6acd",
+      "bytes": 376
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/maingame_pda_msg_21.xml": {
+      "sha256": "2fb9bcd718becc18a368a77e3d8a4bc1626a4515e8c9abd5b029f6793883cbe4",
+      "bytes": 376
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/motion_icon.xml": {
+      "sha256": "dd376f293a77ee6ef81b5b37e9c730cbf72337d7ef0578ffc203f50516eb1f7a",
+      "bytes": 1499
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/motion_icon_16.xml": {
+      "sha256": "110b4ff13109c7ff1637f496fd072f92630169f6f331eb2a27bf1db713e7eccf",
+      "bytes": 1496
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/motion_icon_21.xml": {
+      "sha256": "b3e7ac0b1e9373a435081c0dbd1efeaec5a45534cc4e64b9d32934724e9cf828",
+      "bytes": 1593
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/ui_hud.xml": {
+      "sha256": "08dd4c5edc4af89d5ebc01fff7cbcbb3cc7a429bcdda8d44cfc772c8bb933fd6",
+      "bytes": 7810
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/zone_map.xml": {
+      "sha256": "dcac8d1abc6fe5123f12defbaa150d2fa56a21ad83659ad6dc91ba06f2ac6b06",
+      "bytes": 660
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/zone_map_16.xml": {
+      "sha256": "492f77341304a9e7faf5f19b735732857ed3cd9f06372146279164f7292be5c3",
+      "bytes": 660
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/zone_map_16x10.xml": {
+      "sha256": "a97dd040b619df5948b8e4336a8a00286baa9d0867880c6baf2abef20ef8e2be",
+      "bytes": 660
+    },
+    "gamedata/skins_ui/huds/cop/config/ui/zone_map_21.xml": {
+      "sha256": "5e445e52d8bd1b0dbf929a3c2d3fd06f0fe8c76d5cf7ef2080e1cb1a3119615d",
+      "bytes": 660
+    },
+    "gamedata/skins_ui/huds/cop/cop.dds": {
+      "sha256": "9cbed1866d6ea61a6354dc6b0d07c532158011751b578c8247944437cc7aa8a9",
+      "bytes": 589952
+    },
+    "gamedata/skins_ui/huds/cop/description.txt": {
+      "sha256": "00e04c00140c002493c02df8b0272ef8a9f0c197035c4f8491e87ab0fd4491ba",
+      "bytes": 253
+    },
+    "gamedata/skins_ui/huds/cop/preview.seq": {
+      "sha256": "7205d779d1690bde082c1d592fd6f51ab4080c490123f7d252f03f94ab6832b9",
+      "bytes": 10
+    },
+    "gamedata/skins_ui/huds/cop/textures/ui/ui_hud.dds": {
+      "sha256": "4e2e0f13496a5df382d73b337411b489f59020baa63f252a7ffba1d34e45d831",
+      "bytes": 1048704
+    },
+    "gamedata/skins_ui/inventory/default/config/ui/inventory_new.xml": {
+      "sha256": "9239b7ea7f543415c6affb3a0dd6652e7e97db6740e5e06772dcb4abdccf39f6",
+      "bytes": 12933
+    },
+    "gamedata/skins_ui/inventory/default/config/ui/inventory_new_16.xml": {
+      "sha256": "5fa0bbf63f4b1a83da7f531ae4281cd7951c87b52f36affc293670a0e3a9770e",
+      "bytes": 12937
+    },
+    "gamedata/skins_ui/inventory/default/config/ui/inventory_new_21.xml": {
+      "sha256": "0bde5090c77e742279c1c7178ee464622fd6eca0847c28e1a756a50a78c92d68",
+      "bytes": 12944
+    },
+    "gamedata/skins_ui/inventory/default/description.txt": {
+      "sha256": "6247fd132345dc6f9a58b4e3a19e74e0067a39f1ec46d7bb51b0b47a60530877",
+      "bytes": 221
+    },
+    "gamedata/skins_ui/inventory/default/preview.dds": {
+      "sha256": "8cfb22af375b71e22e0a9d2b6d81dcf7534bb6571c14b98fb0f1683aaad0bab6",
+      "bytes": 589952
+    },
+    "gamedata/skins_ui/inventory/default/textures/ui/amk_ui_base_texture.dds": {
+      "sha256": "6f0404c5248000464f28e71d7a593f6ab2e3bdb0cc06e6be047204626334b207",
+      "bytes": 1048704
+    },
+    "gamedata/skins_ui/inventory/default/textures/ui/amk_ui_base_texture_16.dds": {
+      "sha256": "69204fd4f8f51167313fc78922e25816c77d0b5d4b9dcfecd46bd8544ffffda3",
+      "bytes": 1048704
+    },
+    "gamedata/skins_ui/inventory/default/textures/ui/amk_ui_base_texture_21.dds": {
+      "sha256": "df15dfbaa08898ef2ebef71f1890dc59f5254b62bff663a8e07081bb86351ddc",
+      "bytes": 1048704
+    },
+    "gamedata/skins_ui/inventory/default_medium/config/ui/inventory_new.xml": {
+      "sha256": "9239b7ea7f543415c6affb3a0dd6652e7e97db6740e5e06772dcb4abdccf39f6",
+      "bytes": 12933
+    },
+    "gamedata/skins_ui/inventory/default_medium/config/ui/inventory_new_16.xml": {
+      "sha256": "5fa0bbf63f4b1a83da7f531ae4281cd7951c87b52f36affc293670a0e3a9770e",
+      "bytes": 12937
+    },
+    "gamedata/skins_ui/inventory/default_medium/config/ui/inventory_new_21.xml": {
+      "sha256": "0bde5090c77e742279c1c7178ee464622fd6eca0847c28e1a756a50a78c92d68",
+      "bytes": 12944
+    },
+    "gamedata/skins_ui/inventory/default_medium/description.txt": {
+      "sha256": "dcb5fb8aa6c7ab2afe9ece81dbb5ee4d539f9265e2941c45786869d189734b64",
+      "bytes": 217
+    },
+    "gamedata/skins_ui/inventory/default_medium/preview.dds": {
+      "sha256": "bca41ca0094f2e6121cbebdfa7a87e10860f5c16c7c06149962d0fb116642793",
+      "bytes": 589952
+    },
+    "gamedata/skins_ui/inventory/default_medium/textures/ui/amk_ui_base_texture.dds": {
+      "sha256": "42da233a71a535f18d0fd4528954db7cfdcb3142a4bab6525d864d899d30eec7",
+      "bytes": 1048704
+    },
+    "gamedata/skins_ui/inventory/default_medium/textures/ui/amk_ui_base_texture_16.dds": {
+      "sha256": "8c9da829c33a4c7959a7dc47142a4070dfe9bc4dd9eec3dbfaeac6cfed7fa4f5",
+      "bytes": 1048704
+    },
+    "gamedata/skins_ui/inventory/default_medium/textures/ui/amk_ui_base_texture_21.dds": {
+      "sha256": "ccdb380f194e2793d282319998d37e6a6cb6e0a1d96b0a5bb9af5f739d852f95",
+      "bytes": 1048704
+    },
+    "gamedata/skins_ui/inventory/project_x_medium/config/ui/inventory_new.xml": {
+      "sha256": "aa1fc0072171a86fd753c9fbb247a5bf889b7b1c776ef87d7c3dce8bc0265f18",
+      "bytes": 13006
+    },
+    "gamedata/skins_ui/inventory/project_x_medium/config/ui/inventory_new_16.xml": {
+      "sha256": "53f8c3816078a91562bc2abcc74ef23384fe6d247b288c9bf3d5648d8b9967fb",
+      "bytes": 13019
+    },
+    "gamedata/skins_ui/inventory/project_x_medium/config/ui/inventory_new_21.xml": {
+      "sha256": "c209889410e339acc51acdf7226fbbd452c5ee3c5db52a78b6c4903a2049cf19",
+      "bytes": 13015
+    },
+    "gamedata/skins_ui/inventory/project_x_medium/description.txt": {
+      "sha256": "6086de22b06e968758db91417154a584ac8800d77bd562d20fd3fca25ee07460",
+      "bytes": 219
+    },
+    "gamedata/skins_ui/inventory/project_x_medium/preview.dds": {
+      "sha256": "b10c6c0f5ef56c3511941bb2c77b7dba1dda9be217287afba30d37a4d0e42826",
+      "bytes": 589952
+    },
+    "gamedata/skins_ui/inventory/project_x_medium/textures/ui/amk_ui_base_texture.dds": {
+      "sha256": "b71c18084fb75f843e3305c48beef49f8ff9a10329a2e28a47cf002a59208e62",
+      "bytes": 1048704
+    },
+    "gamedata/skins_ui/inventory/project_x_medium/textures/ui/amk_ui_base_texture_16.dds": {
+      "sha256": "f2807f4a730a45c715d9f8d62db9b0e6bcc109263c84d100f3f484ed34ffd6d5",
+      "bytes": 1048704
+    },
+    "gamedata/skins_ui/inventory/project_x_medium/textures/ui/amk_ui_base_texture_21.dds": {
+      "sha256": "2b01b3c35551caab476cafd37f26a8f0f6d2a5133ca7df6ad8826d47159fb3b9",
+      "bytes": 1048704
+    },
+    "gamedata/skins_ui/huds/default_profile.ltx": {
+      "sha256": "aaafe196442e5b5b56f720d155ef2db3bab92a5d2b08d961c1eda2eba092c04f",
+      "bytes": 35
+    },
+    "gamedata/skins_ui/inventory/default_profile.ltx": {
+      "sha256": "00eaeb6d204b8a38b062092818ccda282c32ea3b2334410c7dc93347a4dc196d",
+      "bytes": 31
+    }
+  },
+  "sole_config_modified_existing_file": {
+    "path": "system.ltx",
+    "pre_sha256": "86e47d90911183a96ed823e3a72e6578d2089f1197bc84f7f4e0a4d3f2f8d70b",
+    "post_sha256": "ca5143c447b5ab5f7b8f495b4800ca26c0c2460645e89cf2e78a8f925aeb8f87",
+    "payload": "pending-candidates/wave29-original-ui-profile-bridge-v3/isolated-config-payload/system.ltx",
+    "exact_delta": "legacy_ui_profiles = true only; all prior gates unchanged"
+  },
+  "target_normal_config_count": 5318,
+  "target_normal_config_tree_sha256": "0a82e77568b66f0a87a1f08f91fe0e4067a312dee5a65674064ac29d50dec7dd",
+  "isolated_user_seed": {
+    "path": "pending-candidates/wave29-original-ui-profile-bridge-v3/isolated-config-payload/user.ltx",
+    "sha256": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64",
+    "actual_original_selection": "default_hud/default_medium",
+    "declared_fallback": "default_hud/default_dark named default",
+    "cold_persistence": "later actual cfg_save, no overwrite previous source"
+  },
+  "review": "Original parity v3 GO, v4 only native public API compile correction, independent v4 review pending. Real build and runtime not yet PASS.",
+  "incremental_from_v3": {
+    "path": "pending-candidates/wave29-original-ui-profile-bridge-v4/incremental-from-v3.patch",
+    "sha256": "c76c59e8586f2aacb59694189535fb58ef964c213900c03d9517581706274fcc",
+    "changed_path": "src/xrUI/UITextureMaster.cpp",
+    "pre_sha256": "99c24221b3a2de9c9f47e8078a7013c493b0bc80c1d43016312a5373f46a35bc",
+    "post_sha256": "c0e2460e5b8bf2afc552c85d576724b55c36c487fc27d38aed5c10a7a32918db",
+    "apply_check": 0
+  },
+  "supersedes_combined_sha256": "d5bb07711d7e7380d5af1c5f5bec72af2a9308de455efea45dce083c1aa3a3be"
+}

@@ -1,0 +1,78 @@
+{
+  "status": "ACTUAL_V3_PASSIVE_GAME_PID_MONITOR_SCOPED_PASS_NO_LEAK_CONCLUSION",
+  "tool_sha256": "416c5a65505c226def0d0a560757902eaba4e32ef1fbb86214cf4b25d49f78a8",
+  "session": ".local\\reports\\runtime\\gameplay-monitor\\ixray-monitor-20261224T201904Z-pid12560-3e6e1296",
+  "session_files": {
+    "session.json": "079597a4d0c5ffd182a510e1951eab858d6553483f0ecf11b2da05810ad8a5bf",
+    "samples.csv": "01e1e73897d5ea910525791c91d87816ff913bbf8918e2a6f4a0052feda9e6a9",
+    "events.jsonl": "a9f5ab76afa6ea47f9f083666899f83bcd572164960d656dba41df4c76250a18",
+    "summary.json": "a2b73797edd7815f096acb915e62a7d67d16057a978dd9cfd6faf0e0d5d59b48"
+  },
+  "native_run_status_sha256": "2ea55d2c634530dc323a7fc7adea8ab74c95ef1ce2ac8c9a50f395400de0d8bf",
+  "pid": 12560,
+  "exit_code": 0,
+  "natural_exit": true,
+  "samples": 25,
+  "elapsed_s": 120.008,
+  "ranges": {
+    "private_bytes": {
+      "min": 3560271872,
+      "max": 3577696256,
+      "first": 3563274240,
+      "last": 3577696256
+    },
+    "working_set_bytes": {
+      "min": 3314950144,
+      "max": 3324133376,
+      "first": 3317805056,
+      "last": 3324129280
+    },
+    "handles": {
+      "min": 583,
+      "max": 591,
+      "first": 589,
+      "last": 583
+    },
+    "threads": {
+      "min": 75,
+      "max": 82,
+      "first": 82,
+      "last": 75
+    }
+  },
+  "event_counts": {
+    "monitor_started": 1,
+    "log_found": 1,
+    "error": 9,
+    "error_context": 192,
+    "resource": 32,
+    "save_load": 1,
+    "lua": 1,
+    "monitor_stopped": 1
+  },
+  "authored_abort": {
+    "count": 0,
+    "first": null,
+    "last": null,
+    "observed_rate_per_min": 0.0,
+    "interpretation": "Critical authored crash-command indication, not native FATAL/crash proof. UTC is monitor observation time; source lines have no event clock. Startup/backfill inflates rate; use live per-sample deltas for comparable windows."
+  },
+  "selected_actual_findings": [
+    {
+      "category": "lua",
+      "line": "OP22 ORDINARY RADIATION FIXTURE SIGNED_EXPOSURE_PARTIAL reason=probe_error_[string \"op22_a37_radiation\"]:165: attempt to call method 'story_id' (a nil value) sources_zeroed=true no_save=true no_actor_setters=true",
+      "byte_offset": 33989
+    }
+  ],
+  "raw_log_sha256": "51cd57365f5e4dbacf59af59796eca912df4931d502063749400e54701d48086",
+  "raw_log_bytes": 34629,
+  "final_offset": 34629,
+  "unread_bytes": {
+    "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave28_radiationprobe_a65\\logs\\ixray-2026.12.24-23.18.39-denis.log": 0
+  },
+  "dumps": [],
+  "limitations": [
+    "A65 official renderer PASS and genuine medkit PASS but signed radiation fixture story_id nil partial; monitor captured actual Lua fixture error despite native exit0.",
+    "No repeated same-route same-render baselines, no leak conclusion."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "status": "PENDING_EXACT_BINDER_REPLAY_ACTUAL_LUA_DLL_SYNTAX_AND_10_MOCK_CONTRACTS_PASS_RUNTIME_NOT_RUN",
+  "scope": "isolate exact a13 FAST config/scripts, add static native action probe module and two binder hooks only; no direct quest/health/item/position writes, no OS input; inventory and bounded FWD only, fixed screenshot names; no arbitrary commands/network/eval Revised alive-positive finite baseline observed over 90 frames; no arbitrary fixed HP/rad/psy threshold; significant actual damage/exposure aborts.",
+  "source_aliases": {
+    "app": "_appdata_ixray_wave23_npcprobe_a13",
+    "scripts": "_op22_wave23_npcprobe_scripts_a13",
+    "config": "_op22_wave23_npcprobe_configs_a13",
+    "fsgame_sha256": "00957d1ea1eeb0a31e9de4ff09624772c5853804235292274480bc5fb4168ed9",
+    "system_sha256": "07bf263c58114c4f0d6bdfe7db983d27421802ded6049a99a0f3d59905fd471a"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave23_actionprobe_a18",
+    "scripts": "_op22_wave23_actionprobe_scripts_a18",
+    "config": "_op22_wave23_actionprobe_configs_a18",
+    "fsgame": "fsgame_wave23_actionprobe_a18.ltx",
+    "fsgame_sha256": "9755fe0941a2518e8b0eb623cb2767e8d3d8fd68e36975f736de2c4a755b12d0"
+  },
+  "binder": {
+    "path": "binders/bind_actor.script",
+    "before_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "after_sha256": "56aef3ad6b4bdf191f5c77f620de6eb85d91815bdd672896b1dd5adc1ac6c1ce",
+    "patch": "op22-gamedata-a18-native-actionprobe-binder.patch",
+    "patch_sha256": "c8de6a300146c0bdc4b92c100de86a260003c2fc28aed016a352465101227981"
+  },
+  "module": {
+    "path": "op22_native_actionprobe_a18.script",
+    "sha256": "a142b37a12e5fd800d0200a80ede6d36496158ec8a77288ad5a6917016a49e71"
+  },
+  "bin": "bin_ixray_wave23_candidate_a10",
+  "expected_core_sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+  "a16_actual_evidence": {
+    "receipt_sha256": "83c5212ad24b39c4bfca2823878d8e7cf34909a37bb68d6ac5f8123178c0facf",
+    "genuine_initial_save_sha256": "edbd8ffb5847e1c029a294df0a38064be7b13010008d3a0b4097292158cc12a5",
+    "actor_HP": 0.05000000074505806,
+    "rad_psy_not_inferred": true
+  },
+  "verification": {
+    "script": "verify_actionprobe.py",
+    "sha256": "79d75c0e3b16392c0d9b03f4b6b362d9afc13b18e25db57e70e79f7bf7a7152f",
+    "cases": [
+      "success_low_hp_.05_stable_rad_.3_psy_.4",
+      "wrong_alias",
+      "blocked",
+      "paused",
+      "near",
+      "nomove",
+      "hold_error",
+      "dead",
+      "damage_baseline",
+      "damage_move"
+    ],
+    "actual_lua_dll_syntax": [
+      "module",
+      "binder postimage"
+    ],
+    "game_launched": false
+  }
+}

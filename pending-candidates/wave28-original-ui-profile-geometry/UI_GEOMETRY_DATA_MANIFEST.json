@@ -1,0 +1,4347 @@
+{
+  "status": "PENDING_DATA_ONLY_STRICT_ORIGINAL_PROFILE_GEOMETRY_NATIVE_VFS_BRIDGE_REQUIRED_NO_STAGE_LAUNCH",
+  "source_reference_sha256": "d3e861c8d7f1e2c7bf9d552591d085160552e188c34a41581104318546da8106",
+  "source_normal_configs": "_op22_wave28_normal_configs_a01",
+  "effective_original_default": {
+    "huds": "default_hud",
+    "inventory": "default_medium"
+  },
+  "validated_profiles": {
+    "huds": [
+      "default_hud",
+      "cop"
+    ],
+    "inventory": [
+      "default_medium",
+      "project_x_medium"
+    ]
+  },
+  "strict_xml_count": 45,
+  "files": [
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/car_panel.xml",
+      "source_sha256": "1de44c516fba4a68caf6b03918d196d6fa3b073244fcf6588617ae0506f39b6c",
+      "source_bytes": 495,
+      "target": "ui/op22_profiles/huds/default_hud/car_panel.xml",
+      "target_sha256": "92346876be61acd708b76330f6cdde48f7cf1d0baf3aa198fc94562ff46d21d8",
+      "target_bytes": 1969,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [
+        "native car_panel wrapper with authored health base+bar geometry exactly copied; native-only fuel/lamp/speed fallbacks retained from current compatible XML, no exact vehicle visual parity claim"
+      ],
+      "native_fallbacks": [
+        {
+          "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_configs_a01\\ui\\car_panel.xml",
+          "sha256": "7ac51973ae7e3f96020dcc2efd1c272c70c41a313ee4b6e61bc8850bd3010de9"
+        }
+      ],
+      "required_paths_verified": [
+        "car_panel/car_static",
+        "car_panel/car_health_progress_bar",
+        "car_panel/car_fuel_progress_bar",
+        "car_panel/car_speed_mode",
+        "car_panel/car_engine_lamp/on",
+        "car_panel/car_engine_lamp/off",
+        "car_panel/car_light_lamp/on",
+        "car_panel/car_light_lamp/off"
+      ],
+      "geometry": {
+        "car_health_static": {
+          "x": "780",
+          "y": "650",
+          "width": "230",
+          "height": "20",
+          "stretch": "1"
+        },
+        "car_health_progress_bar": {
+          "x": "72",
+          "y": "4",
+          "width": "149",
+          "height": "9"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/car_panel_16.xml",
+      "source_sha256": "b3b95a5550c2db39cc29d0d9d8401c810238dbebec3b3080f32580ab096e1290",
+      "source_bytes": 495,
+      "target": "ui/op22_profiles/huds/default_hud/car_panel_16.xml",
+      "target_sha256": "5e953ae50d8ff5fa4bdc32c8fc79c47193ec4ba97b91b809b42d5121a37197b6",
+      "target_bytes": 1968,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [
+        "native car_panel wrapper with authored health base+bar geometry exactly copied; native-only fuel/lamp/speed fallbacks retained from current compatible XML, no exact vehicle visual parity claim"
+      ],
+      "native_fallbacks": [
+        {
+          "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_configs_a01\\ui\\car_panel_16.xml",
+          "sha256": "46d3f633fe037a14f7d2044740ea78ef58e7d9b533daed1941243630c5c1607e"
+        }
+      ],
+      "required_paths_verified": [
+        "car_panel/car_static",
+        "car_panel/car_health_progress_bar",
+        "car_panel/car_fuel_progress_bar",
+        "car_panel/car_speed_mode",
+        "car_panel/car_engine_lamp/on",
+        "car_panel/car_engine_lamp/off",
+        "car_panel/car_light_lamp/on",
+        "car_panel/car_light_lamp/off"
+      ],
+      "geometry": {
+        "car_health_static": {
+          "x": "807",
+          "y": "650",
+          "width": "200",
+          "height": "20",
+          "stretch": "1"
+        },
+        "car_health_progress_bar": {
+          "x": "64",
+          "y": "4",
+          "width": "128",
+          "height": "9"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/car_panel_21.xml",
+      "source_sha256": "8fb89d7dab96a48a42766d2a33923d3f8aed97f8efc90ad0b55a134e474e37ca",
+      "source_bytes": 494,
+      "target": "ui/op22_profiles/huds/default_hud/car_panel_21.xml",
+      "target_sha256": "34da3afa53cd0a6afe19e3e077154864f608920a9660bc8d88f23051ea5aaeec",
+      "target_bytes": 1966,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [
+        "native car_panel wrapper with authored health base+bar geometry exactly copied; native-only fuel/lamp/speed fallbacks retained from current compatible XML, no exact vehicle visual parity claim"
+      ],
+      "native_fallbacks": [
+        {
+          "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_configs_a01\\ui\\car_panel_16.xml",
+          "sha256": "46d3f633fe037a14f7d2044740ea78ef58e7d9b533daed1941243630c5c1607e"
+        }
+      ],
+      "required_paths_verified": [
+        "car_panel/car_static",
+        "car_panel/car_health_progress_bar",
+        "car_panel/car_fuel_progress_bar",
+        "car_panel/car_speed_mode",
+        "car_panel/car_engine_lamp/on",
+        "car_panel/car_engine_lamp/off",
+        "car_panel/car_light_lamp/on",
+        "car_panel/car_light_lamp/off"
+      ],
+      "geometry": {
+        "car_health_static": {
+          "x": "878",
+          "y": "648",
+          "width": "136",
+          "height": "20",
+          "stretch": "1"
+        },
+        "car_health_progress_bar": {
+          "x": "44",
+          "y": "4",
+          "width": "86",
+          "height": "9"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/maingame.xml",
+      "source_sha256": "01b22b2c215e1fb6923557e6f02750c5ed55979df8bbb775e7cdfd3cea806b19",
+      "source_bytes": 6136,
+      "target": "ui/op22_profiles/huds/default_hud/maingame.xml",
+      "target_sha256": "67811379cbe593d5551eab7845116d86a4bcc80ade5611db34896bac54a86d62",
+      "target_bytes": 5919,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 2
+      },
+      "native_schema_adaptations": [
+        "quickslots_panel renamed op22_quickslots_panel; preserve exact original origin, width, height, indent, cell sizes and label geometry. Explicit native icon child, frame initial size cell size (original dummy1); 8px total center overflow preserved; native profile-gated renderer acceptance required, no widened artificial layout."
+      ],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "speech_menu",
+        "static_health",
+        "static_armor",
+        "static_weapon",
+        "static_ammo",
+        "static_wpn_icon",
+        "car_panel",
+        "static_pda_online",
+        "quick_info",
+        "icons_scroll_view",
+        "weapon_jammed_static",
+        "radiation_static",
+        "wound_static",
+        "starvation_static",
+        "psy_health_static",
+        "invincible_static",
+        "can_sleep_static",
+        "artefact_static",
+        "flashing_icons",
+        "pick_up_item",
+        "artefact_panel",
+        "new_contact_snd",
+        "op22_quickslots_panel/slot/icon",
+        "op22_quickslots_panel/slot/label_key",
+        "op22_quickslots_panel/slot/label_count"
+      ],
+      "geometry": {
+        "quick_panel": {
+          "x": "20",
+          "y": "180",
+          "width": "240",
+          "height": "48",
+          "cell_width": "48",
+          "cell_height": "48",
+          "indent": "2",
+          "stretch": "1",
+          "vertical": "false"
+        },
+        "required_total_width": 248,
+        "authored_width": 240,
+        "required_native_center_offset_when_all5": -4.0,
+        "labels": {
+          "label_key": {
+            "x": "1",
+            "y": "1",
+            "width": "20",
+            "height": "17"
+          },
+          "label_count": {
+            "x": "36",
+            "y": "38",
+            "width": "8",
+            "height": "6"
+          }
+        },
+        "hud_time": {
+          "x": "36",
+          "y": "160",
+          "width": "100",
+          "height": "16"
+        },
+        "radiation": {
+          "x": "46",
+          "y": "684",
+          "width": "122",
+          "height": "5"
+        },
+        "weapon_panel": {
+          "x": "760",
+          "y": "670",
+          "width": "268",
+          "height": "98",
+          "stretch": "1"
+        },
+        "pda": {
+          "x": "32",
+          "y": "28",
+          "width": "44",
+          "height": "25"
+        },
+        "artefact_panel": {
+          "x": "0",
+          "y": "730",
+          "width": "1024",
+          "height": "50",
+          "cell_width": "50",
+          "cell_height": "50"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/maingame_1024x768.xml",
+      "source_sha256": "a595cba852d678241388c80d09f7915b6cae24de40372a09875481131427eb96",
+      "source_bytes": 6136,
+      "target": "ui/op22_profiles/huds/default_hud/maingame_1024x768.xml",
+      "target_sha256": "597c47b8ed4f6559df97f5549b9734fe36907be6075b940429918e2121fa3f27",
+      "target_bytes": 5919,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 2
+      },
+      "native_schema_adaptations": [
+        "quickslots_panel renamed op22_quickslots_panel; preserve exact original origin, width, height, indent, cell sizes and label geometry. Explicit native icon child, frame initial size cell size (original dummy1); 8px total center overflow preserved; native profile-gated renderer acceptance required, no widened artificial layout."
+      ],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "speech_menu",
+        "static_health",
+        "static_armor",
+        "static_weapon",
+        "static_ammo",
+        "static_wpn_icon",
+        "car_panel",
+        "static_pda_online",
+        "quick_info",
+        "icons_scroll_view",
+        "weapon_jammed_static",
+        "radiation_static",
+        "wound_static",
+        "starvation_static",
+        "psy_health_static",
+        "invincible_static",
+        "can_sleep_static",
+        "artefact_static",
+        "flashing_icons",
+        "pick_up_item",
+        "artefact_panel",
+        "new_contact_snd",
+        "op22_quickslots_panel/slot/icon",
+        "op22_quickslots_panel/slot/label_key",
+        "op22_quickslots_panel/slot/label_count"
+      ],
+      "geometry": {
+        "quick_panel": {
+          "x": "20",
+          "y": "180",
+          "width": "240",
+          "height": "48",
+          "cell_width": "48",
+          "cell_height": "48",
+          "indent": "2",
+          "stretch": "1",
+          "vertical": "false"
+        },
+        "required_total_width": 248,
+        "authored_width": 240,
+        "required_native_center_offset_when_all5": -4.0,
+        "labels": {
+          "label_key": {
+            "x": "1",
+            "y": "1",
+            "width": "20",
+            "height": "17"
+          },
+          "label_count": {
+            "x": "36",
+            "y": "38",
+            "width": "8",
+            "height": "6"
+          }
+        },
+        "hud_time": {
+          "x": "36",
+          "y": "160",
+          "width": "100",
+          "height": "16"
+        },
+        "radiation": {
+          "x": "46",
+          "y": "684",
+          "width": "122",
+          "height": "5"
+        },
+        "weapon_panel": {
+          "x": "760",
+          "y": "670",
+          "width": "268",
+          "height": "98",
+          "stretch": "1"
+        },
+        "pda": {
+          "x": "32",
+          "y": "28",
+          "width": "44",
+          "height": "25"
+        },
+        "artefact_panel": {
+          "x": "0",
+          "y": "730",
+          "width": "1024",
+          "height": "50",
+          "cell_width": "50",
+          "cell_height": "50"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/maingame_16.xml",
+      "source_sha256": "6d95af1e0c9bc38a486e2fbce224ade54b0ef7405cb83d61aaa43363c0816604",
+      "source_bytes": 5974,
+      "target": "ui/op22_profiles/huds/default_hud/maingame_16.xml",
+      "target_sha256": "2bd8b36f205dbd1c76db916e1d7dfa4c6b8285eff846256badd8236b819b820b",
+      "target_bytes": 5753,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 2
+      },
+      "native_schema_adaptations": [
+        "quickslots_panel renamed op22_quickslots_panel; preserve exact original origin, width, height, indent, cell sizes and label geometry. Explicit native icon child, frame initial size cell size (original dummy1); 8px total center overflow preserved; native profile-gated renderer acceptance required, no widened artificial layout."
+      ],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "speech_menu",
+        "static_health",
+        "static_armor",
+        "static_weapon",
+        "static_ammo",
+        "static_wpn_icon",
+        "car_panel",
+        "static_pda_online",
+        "quick_info",
+        "icons_scroll_view",
+        "weapon_jammed_static",
+        "radiation_static",
+        "wound_static",
+        "starvation_static",
+        "psy_health_static",
+        "invincible_static",
+        "can_sleep_static",
+        "artefact_static",
+        "flashing_icons",
+        "pick_up_item",
+        "artefact_panel",
+        "new_contact_snd",
+        "op22_quickslots_panel/slot/icon",
+        "op22_quickslots_panel/slot/label_key",
+        "op22_quickslots_panel/slot/label_count"
+      ],
+      "geometry": {
+        "quick_panel": {
+          "x": "40",
+          "y": "180",
+          "width": "200",
+          "height": "48",
+          "cell_width": "40",
+          "cell_height": "48",
+          "indent": "2",
+          "stretch": "1",
+          "vertical": "false"
+        },
+        "required_total_width": 208,
+        "authored_width": 200,
+        "required_native_center_offset_when_all5": -4.0,
+        "labels": {
+          "label_key": {
+            "x": "1",
+            "y": "1",
+            "width": "20",
+            "height": "17"
+          },
+          "label_count": {
+            "x": "28",
+            "y": "38",
+            "width": "8",
+            "height": "6"
+          }
+        },
+        "hud_time": {
+          "x": "36",
+          "y": "156",
+          "width": "100",
+          "height": "16"
+        },
+        "radiation": {
+          "x": "46",
+          "y": "684",
+          "width": "122",
+          "height": "5"
+        },
+        "weapon_panel": {
+          "x": "790",
+          "y": "670",
+          "width": "238",
+          "height": "98",
+          "stretch": "1"
+        },
+        "pda": {
+          "x": "32",
+          "y": "28",
+          "width": "44",
+          "height": "25"
+        },
+        "artefact_panel": {
+          "x": "0",
+          "y": "730",
+          "width": "1024",
+          "height": "50",
+          "cell_width": "44",
+          "cell_height": "50"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/maingame_16x10.xml",
+      "source_sha256": "5e3f1fe0893065251b0dfca40eb2150a656d34654ecf65b93feff33f5f375be2",
+      "source_bytes": 5974,
+      "target": "ui/op22_profiles/huds/default_hud/maingame_16x10.xml",
+      "target_sha256": "240fc1e7fe003d87f5b3d6e30b0b4d59a12b1abc8a592cb60e2d6fa8d46e29c0",
+      "target_bytes": 5753,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 2
+      },
+      "native_schema_adaptations": [
+        "quickslots_panel renamed op22_quickslots_panel; preserve exact original origin, width, height, indent, cell sizes and label geometry. Explicit native icon child, frame initial size cell size (original dummy1); 8px total center overflow preserved; native profile-gated renderer acceptance required, no widened artificial layout."
+      ],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "speech_menu",
+        "static_health",
+        "static_armor",
+        "static_weapon",
+        "static_ammo",
+        "static_wpn_icon",
+        "car_panel",
+        "static_pda_online",
+        "quick_info",
+        "icons_scroll_view",
+        "weapon_jammed_static",
+        "radiation_static",
+        "wound_static",
+        "starvation_static",
+        "psy_health_static",
+        "invincible_static",
+        "can_sleep_static",
+        "artefact_static",
+        "flashing_icons",
+        "pick_up_item",
+        "artefact_panel",
+        "new_contact_snd",
+        "op22_quickslots_panel/slot/icon",
+        "op22_quickslots_panel/slot/label_key",
+        "op22_quickslots_panel/slot/label_count"
+      ],
+      "geometry": {
+        "quick_panel": {
+          "x": "40",
+          "y": "180",
+          "width": "200",
+          "height": "48",
+          "cell_width": "40",
+          "cell_height": "48",
+          "indent": "2",
+          "stretch": "1",
+          "vertical": "false"
+        },
+        "required_total_width": 208,
+        "authored_width": 200,
+        "required_native_center_offset_when_all5": -4.0,
+        "labels": {
+          "label_key": {
+            "x": "1",
+            "y": "1",
+            "width": "20",
+            "height": "17"
+          },
+          "label_count": {
+            "x": "28",
+            "y": "38",
+            "width": "8",
+            "height": "6"
+          }
+        },
+        "hud_time": {
+          "x": "48",
+          "y": "156",
+          "width": "100",
+          "height": "16"
+        },
+        "radiation": {
+          "x": "46",
+          "y": "684",
+          "width": "122",
+          "height": "5"
+        },
+        "weapon_panel": {
+          "x": "790",
+          "y": "670",
+          "width": "238",
+          "height": "98",
+          "stretch": "1"
+        },
+        "pda": {
+          "x": "32",
+          "y": "28",
+          "width": "44",
+          "height": "25"
+        },
+        "artefact_panel": {
+          "x": "0",
+          "y": "730",
+          "width": "1024",
+          "height": "50",
+          "cell_width": "44",
+          "cell_height": "50"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/maingame_21.xml",
+      "source_sha256": "1efa8e98a77ac6b65a61504e3d346793fd5fbb7d94586ab23ddd0dc1927f7527",
+      "source_bytes": 5976,
+      "target": "ui/op22_profiles/huds/default_hud/maingame_21.xml",
+      "target_sha256": "8055c5203303415651b3779baaac61cbfb2231245f9ef9c55be891f89322d01c",
+      "target_bytes": 5758,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 2
+      },
+      "native_schema_adaptations": [
+        "quickslots_panel renamed op22_quickslots_panel; preserve exact original origin, width, height, indent, cell sizes and label geometry. Explicit native icon child, frame initial size cell size (original dummy1); 8px total center overflow preserved; native profile-gated renderer acceptance required, no widened artificial layout."
+      ],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "speech_menu",
+        "static_health",
+        "static_armor",
+        "static_weapon",
+        "static_ammo",
+        "static_wpn_icon",
+        "car_panel",
+        "static_pda_online",
+        "quick_info",
+        "icons_scroll_view",
+        "weapon_jammed_static",
+        "radiation_static",
+        "wound_static",
+        "starvation_static",
+        "psy_health_static",
+        "invincible_static",
+        "can_sleep_static",
+        "artefact_static",
+        "flashing_icons",
+        "pick_up_item",
+        "artefact_panel",
+        "new_contact_snd",
+        "op22_quickslots_panel/slot/icon",
+        "op22_quickslots_panel/slot/label_key",
+        "op22_quickslots_panel/slot/label_count"
+      ],
+      "geometry": {
+        "quick_panel": {
+          "x": "22",
+          "y": "180",
+          "width": "140",
+          "height": "48",
+          "cell_width": "28",
+          "cell_height": "48",
+          "indent": "2",
+          "stretch": "1",
+          "vertical": "false"
+        },
+        "required_total_width": 148,
+        "authored_width": 140,
+        "required_native_center_offset_when_all5": -4.0,
+        "labels": {
+          "label_key": {
+            "x": "1",
+            "y": "1",
+            "width": "20",
+            "height": "17"
+          },
+          "label_count": {
+            "x": "18",
+            "y": "38",
+            "width": "8",
+            "height": "6"
+          }
+        },
+        "hud_time": {
+          "x": "32",
+          "y": "156",
+          "width": "100",
+          "height": "16"
+        },
+        "radiation": {
+          "x": "32",
+          "y": "681",
+          "width": "120",
+          "height": "12"
+        },
+        "weapon_panel": {
+          "x": "866",
+          "y": "670",
+          "width": "160",
+          "height": "98",
+          "stretch": "1"
+        },
+        "pda": {
+          "x": "22",
+          "y": "28",
+          "width": "44",
+          "height": "25"
+        },
+        "artefact_panel": {
+          "x": "0",
+          "y": "730",
+          "width": "1024",
+          "height": "50",
+          "cell_width": "38",
+          "cell_height": "50"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/maingame_pda_msg.xml",
+      "source_sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889",
+      "source_bytes": 376,
+      "target": "ui/op22_profiles/huds/default_hud/maingame_pda_msg.xml",
+      "target_sha256": "4ba0436e22a9c194132fa902206a82732b7ce843db8af33954850cd85a7824a0",
+      "target_bytes": 284,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 3
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [],
+      "geometry": {}
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/maingame_pda_msg_16.xml",
+      "source_sha256": "6fb8f48e8220a26063ada99ee47587e8978afe28f04ff6b14f463a6539e6f270",
+      "source_bytes": 376,
+      "target": "ui/op22_profiles/huds/default_hud/maingame_pda_msg_16.xml",
+      "target_sha256": "ec7cec28acc6c198fbf5595db008056262e863eda94d3081e487fbd8f9b32b4e",
+      "target_bytes": 284,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 3
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [],
+      "geometry": {}
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/maingame_pda_msg_21.xml",
+      "source_sha256": "7ee77c394b8fccbc44ea0f5208cc81ecc5d8449665c3d9c833fd36b3c4e48f34",
+      "source_bytes": 376,
+      "target": "ui/op22_profiles/huds/default_hud/maingame_pda_msg_21.xml",
+      "target_sha256": "dce84bddcc898fb61b51e0ae25b394a8423c16d762f859514732558c2473bd7f",
+      "target_bytes": 284,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 3
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [],
+      "geometry": {}
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/motion_icon.xml",
+      "source_sha256": "6a171f0198b00a975409f8e8b94cde0c33fc51a732a5765315dd5bfa71d48645",
+      "source_bytes": 1593,
+      "target": "ui/op22_profiles/huds/default_hud/motion_icon.xml",
+      "target_sha256": "31b1e4f75b41de123eba0f35b95d0369865013b902ca918957bf28ba2bab9fee",
+      "target_bytes": 1578,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [],
+      "geometry": {}
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/motion_icon_16.xml",
+      "source_sha256": "2b101d3b857c3d408fc10cc0f835dfa610a12b0bbfa93c422df533a15a2051e0",
+      "source_bytes": 1593,
+      "target": "ui/op22_profiles/huds/default_hud/motion_icon_16.xml",
+      "target_sha256": "51a361834dc3b2b94decc7ac8697051f4fb8ee7d790ada85121569a352d79614",
+      "target_bytes": 1578,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [],
+      "geometry": {}
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/motion_icon_21.xml",
+      "source_sha256": "05b733f87a2a7366859a30fd421ace16f5f3baae8b1c979efd2af5f3d8ed160b",
+      "source_bytes": 1592,
+      "target": "ui/op22_profiles/huds/default_hud/motion_icon_21.xml",
+      "target_sha256": "cb6525f5db502a3c1a9d9c5d02e7b23102bc2be7de2cb61fb06cd4c67cf823d9",
+      "target_bytes": 1577,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [],
+      "geometry": {}
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/ui_hud.xml",
+      "source_sha256": "a5dd1cea7e8259ef988001faadaabcae0c4d6b110064935c4a045779550aa24c",
+      "source_bytes": 7441,
+      "target": "ui/op22_profiles/huds/default_hud/ui_hud.xml",
+      "target_sha256": "5fd9b6fd504b6d099f870e71927439cf448b7d2181fdb062c313aa19b33245e9",
+      "target_bytes": 6668,
+      "normalization": {
+        "input_encoding": "cp1251",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 9
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "file_name"
+      ],
+      "geometry": {
+        "logical_file_name": "ui\\ui_hud",
+        "texture_count": 84
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/zone_map.xml",
+      "source_sha256": "1412c502f9eff7dbea8ca7d4b792bed7320dd652fa04de9edf0beb5c291021c0",
+      "source_bytes": 652,
+      "target": "ui/op22_profiles/huds/default_hud/zone_map.xml",
+      "target_sha256": "e5822c1d46bd1cfe93ca4e575944dc1714a02cfe7b15f22e7732b6ac85745bb1",
+      "target_bytes": 641,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "minimap/level_frame",
+        "minimap/background",
+        "minimap/background/dist_text",
+        "minimap/compass",
+        "minimap/center"
+      ],
+      "geometry": {
+        "minimap/level_frame": {
+          "x": "17",
+          "y": "15",
+          "width": "248",
+          "height": "154"
+        },
+        "minimap/background": {
+          "x": "-15",
+          "y": "-15",
+          "width": "349",
+          "height": "241"
+        },
+        "minimap/background/dist_text": {
+          "x": "2000",
+          "y": "163",
+          "width": "150",
+          "height": "020"
+        },
+        "minimap/compass": {
+          "x": "43",
+          "y": "13",
+          "width": "032",
+          "height": "032"
+        },
+        "minimap/center": {
+          "width": "004",
+          "height": "004",
+          "stretch": "1"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/zone_map_16.xml",
+      "source_sha256": "55f8026b2b2c22a3be13dbafd2569dc4518cf38bf794bc857fcc311a5ec126d3",
+      "source_bytes": 731,
+      "target": "ui/op22_profiles/huds/default_hud/zone_map_16.xml",
+      "target_sha256": "e5822c1d46bd1cfe93ca4e575944dc1714a02cfe7b15f22e7732b6ac85745bb1",
+      "target_bytes": 641,
+      "normalization": {
+        "input_encoding": "cp1251",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 2,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "minimap/level_frame",
+        "minimap/background",
+        "minimap/background/dist_text",
+        "minimap/compass",
+        "minimap/center"
+      ],
+      "geometry": {
+        "minimap/level_frame": {
+          "x": "17",
+          "y": "15",
+          "width": "248",
+          "height": "154"
+        },
+        "minimap/background": {
+          "x": "-15",
+          "y": "-15",
+          "width": "349",
+          "height": "241"
+        },
+        "minimap/background/dist_text": {
+          "x": "2000",
+          "y": "163",
+          "width": "150",
+          "height": "020"
+        },
+        "minimap/compass": {
+          "x": "43",
+          "y": "13",
+          "width": "032",
+          "height": "032"
+        },
+        "minimap/center": {
+          "width": "004",
+          "height": "004",
+          "stretch": "1"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "default_hud",
+      "source": "gamedata/skins_ui/huds/default_hud/config/ui/zone_map_21.xml",
+      "source_sha256": "126819f4dbbddebe6525b0137f3612173de5ad5cf7a73e9e140dc96e45ef5666",
+      "source_bytes": 767,
+      "target": "ui/op22_profiles/huds/default_hud/zone_map_21.xml",
+      "target_sha256": "4c012d2d1b13a6db0d79978df855d8e5f7e6fc1bc94419293d3a43877732148e",
+      "target_bytes": 677,
+      "normalization": {
+        "input_encoding": "cp1251",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 2,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "minimap/level_frame",
+        "minimap/background",
+        "minimap/background/dist_text",
+        "minimap/compass",
+        "minimap/center"
+      ],
+      "geometry": {
+        "minimap/level_frame": {
+          "x": "11",
+          "y": "15",
+          "width": "166",
+          "height": "154",
+          "stretch": "1"
+        },
+        "minimap/background": {
+          "x": "-11",
+          "y": "-15",
+          "width": "232",
+          "height": "241",
+          "stretch": "1"
+        },
+        "minimap/background/dist_text": {
+          "x": "2000",
+          "y": "163",
+          "width": "150",
+          "height": "020"
+        },
+        "minimap/compass": {
+          "x": "36",
+          "y": "13",
+          "width": "032",
+          "height": "032",
+          "stretch": "1"
+        },
+        "minimap/center": {
+          "width": "004",
+          "height": "004",
+          "stretch": "1"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/car_panel.xml",
+      "source_sha256": "791adf9ec01c27d0acaafd30de26af57d5e1aecaa0bd08d66393dcde3d5fe4f9",
+      "source_bytes": 489,
+      "target": "ui/op22_profiles/huds/cop/car_panel.xml",
+      "target_sha256": "323659cdb9fddcadd45493346b7cefc14a5aad3dc17c62424ce2b2cde7a823ad",
+      "target_bytes": 1957,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [
+        "native car_panel wrapper with authored health base+bar geometry exactly copied; native-only fuel/lamp/speed fallbacks retained from current compatible XML, no exact vehicle visual parity claim"
+      ],
+      "native_fallbacks": [
+        {
+          "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_configs_a01\\ui\\car_panel.xml",
+          "sha256": "7ac51973ae7e3f96020dcc2efd1c272c70c41a313ee4b6e61bc8850bd3010de9"
+        }
+      ],
+      "required_paths_verified": [
+        "car_panel/car_static",
+        "car_panel/car_health_progress_bar",
+        "car_panel/car_fuel_progress_bar",
+        "car_panel/car_speed_mode",
+        "car_panel/car_engine_lamp/on",
+        "car_panel/car_engine_lamp/off",
+        "car_panel/car_light_lamp/on",
+        "car_panel/car_light_lamp/off"
+      ],
+      "geometry": {
+        "car_health_static": {
+          "x": "0",
+          "y": "0",
+          "width": "220",
+          "height": "28",
+          "stretch": "1"
+        },
+        "car_health_progress_bar": {
+          "x": "41",
+          "y": "9",
+          "width": "166",
+          "height": "9"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/car_panel_16.xml",
+      "source_sha256": "89d6690f094b9dfa81846d02284a10ee002e90c45b8515bb456566cfa815bdc3",
+      "source_bytes": 489,
+      "target": "ui/op22_profiles/huds/cop/car_panel_16.xml",
+      "target_sha256": "c1ccfc55c8c55ae8c6677a16b3cbf3156442a74a25beda85fa51bc7d974cb625",
+      "target_bytes": 1956,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [
+        "native car_panel wrapper with authored health base+bar geometry exactly copied; native-only fuel/lamp/speed fallbacks retained from current compatible XML, no exact vehicle visual parity claim"
+      ],
+      "native_fallbacks": [
+        {
+          "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_configs_a01\\ui\\car_panel_16.xml",
+          "sha256": "46d3f633fe037a14f7d2044740ea78ef58e7d9b533daed1941243630c5c1607e"
+        }
+      ],
+      "required_paths_verified": [
+        "car_panel/car_static",
+        "car_panel/car_health_progress_bar",
+        "car_panel/car_fuel_progress_bar",
+        "car_panel/car_speed_mode",
+        "car_panel/car_engine_lamp/on",
+        "car_panel/car_engine_lamp/off",
+        "car_panel/car_light_lamp/on",
+        "car_panel/car_light_lamp/off"
+      ],
+      "geometry": {
+        "car_health_static": {
+          "x": "0",
+          "y": "0",
+          "width": "160",
+          "height": "28",
+          "stretch": "1"
+        },
+        "car_health_progress_bar": {
+          "x": "28",
+          "y": "9",
+          "width": "127",
+          "height": "9"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/car_panel_21.xml",
+      "source_sha256": "0835fe9e9c8303a318fd35b29f34e915e4855d5be57dbaaae468a4a7e21d316e",
+      "source_bytes": 491,
+      "target": "ui/op22_profiles/huds/cop/car_panel_21.xml",
+      "target_sha256": "9de710b13e6e88322e26a0664f5efeb7de62ec6676a810d17b50b402f4ac1766",
+      "target_bytes": 1960,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [
+        "native car_panel wrapper with authored health base+bar geometry exactly copied; native-only fuel/lamp/speed fallbacks retained from current compatible XML, no exact vehicle visual parity claim"
+      ],
+      "native_fallbacks": [
+        {
+          "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_configs_a01\\ui\\car_panel_16.xml",
+          "sha256": "46d3f633fe037a14f7d2044740ea78ef58e7d9b533daed1941243630c5c1607e"
+        }
+      ],
+      "required_paths_verified": [
+        "car_panel/car_static",
+        "car_panel/car_health_progress_bar",
+        "car_panel/car_fuel_progress_bar",
+        "car_panel/car_speed_mode",
+        "car_panel/car_engine_lamp/on",
+        "car_panel/car_engine_lamp/off",
+        "car_panel/car_light_lamp/on",
+        "car_panel/car_light_lamp/off"
+      ],
+      "geometry": {
+        "car_health_static": {
+          "x": "0",
+          "y": "0",
+          "width": "112",
+          "height": "28",
+          "stretch": "1"
+        },
+        "car_health_progress_bar": {
+          "x": "20",
+          "y": "9",
+          "width": "87",
+          "height": "9"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/maingame.xml",
+      "source_sha256": "24c17d7c44bb8649b12f72cf60dab2e8dd0f1bf8c6a2ddb8be219aabf539eb90",
+      "source_bytes": 6072,
+      "target": "ui/op22_profiles/huds/cop/maingame.xml",
+      "target_sha256": "313fa29f9ebe723b1ab0295a0c7be320b865e65b58c1e8faec184ce9775b6767",
+      "target_bytes": 6059,
+      "normalization": {
+        "input_encoding": "cp1251",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 2
+      },
+      "native_schema_adaptations": [
+        "quickslots_panel renamed op22_quickslots_panel; preserve exact original origin, width, height, indent, cell sizes and label geometry. Explicit native icon child, frame initial size cell size (original dummy1); 8px total center overflow preserved; native profile-gated renderer acceptance required, no widened artificial layout."
+      ],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "speech_menu",
+        "static_health",
+        "static_armor",
+        "static_weapon",
+        "static_ammo",
+        "static_wpn_icon",
+        "car_panel",
+        "static_pda_online",
+        "quick_info",
+        "icons_scroll_view",
+        "weapon_jammed_static",
+        "radiation_static",
+        "wound_static",
+        "starvation_static",
+        "psy_health_static",
+        "invincible_static",
+        "can_sleep_static",
+        "artefact_static",
+        "flashing_icons",
+        "pick_up_item",
+        "artefact_panel",
+        "new_contact_snd",
+        "op22_quickslots_panel/slot/icon",
+        "op22_quickslots_panel/slot/label_key",
+        "op22_quickslots_panel/slot/label_count"
+      ],
+      "geometry": {
+        "quick_panel": {
+          "x": "148",
+          "y": "710",
+          "width": "240",
+          "height": "48",
+          "cell_width": "48",
+          "cell_height": "48",
+          "indent": "2",
+          "stretch": "1",
+          "vertical": "false"
+        },
+        "required_total_width": 248,
+        "authored_width": 240,
+        "required_native_center_offset_when_all5": -4.0,
+        "labels": {
+          "label_key": {
+            "x": "1",
+            "y": "1",
+            "width": "20",
+            "height": "17"
+          },
+          "label_count": {
+            "x": "36",
+            "y": "38",
+            "width": "8",
+            "height": "6"
+          }
+        },
+        "hud_time": {
+          "x": "7",
+          "y": "176",
+          "width": "46",
+          "height": "16"
+        },
+        "radiation": {
+          "x": "42",
+          "y": "144",
+          "width": "120",
+          "height": "9"
+        },
+        "weapon_panel": {
+          "x": "800",
+          "y": "644",
+          "width": "220",
+          "height": "120",
+          "stretch": "1"
+        },
+        "pda": {
+          "x": "190",
+          "y": "101",
+          "width": "35",
+          "height": "30"
+        },
+        "artefact_panel": {
+          "x": "400",
+          "y": "730",
+          "width": "388",
+          "height": "50",
+          "cell_width": "50",
+          "cell_height": "50"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/maingame_1024x768.xml",
+      "source_sha256": "d656b8125c9778a4c8e1ce285ec48970e387c65bbffdc220387717e521771e53",
+      "source_bytes": 6079,
+      "target": "ui/op22_profiles/huds/cop/maingame_1024x768.xml",
+      "target_sha256": "05c9b30a0d43ddf05d4c9258847dd058d4ebd1a10306fab5a4bd0189243120e1",
+      "target_bytes": 6066,
+      "normalization": {
+        "input_encoding": "cp1251",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 2
+      },
+      "native_schema_adaptations": [
+        "quickslots_panel renamed op22_quickslots_panel; preserve exact original origin, width, height, indent, cell sizes and label geometry. Explicit native icon child, frame initial size cell size (original dummy1); 8px total center overflow preserved; native profile-gated renderer acceptance required, no widened artificial layout."
+      ],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "speech_menu",
+        "static_health",
+        "static_armor",
+        "static_weapon",
+        "static_ammo",
+        "static_wpn_icon",
+        "car_panel",
+        "static_pda_online",
+        "quick_info",
+        "icons_scroll_view",
+        "weapon_jammed_static",
+        "radiation_static",
+        "wound_static",
+        "starvation_static",
+        "psy_health_static",
+        "invincible_static",
+        "can_sleep_static",
+        "artefact_static",
+        "flashing_icons",
+        "pick_up_item",
+        "artefact_panel",
+        "new_contact_snd",
+        "op22_quickslots_panel/slot/icon",
+        "op22_quickslots_panel/slot/label_key",
+        "op22_quickslots_panel/slot/label_count"
+      ],
+      "geometry": {
+        "quick_panel": {
+          "x": "148",
+          "y": "710",
+          "width": "240",
+          "height": "48",
+          "cell_width": "48",
+          "cell_height": "48",
+          "indent": "2",
+          "stretch": "1",
+          "vertical": "false"
+        },
+        "required_total_width": 248,
+        "authored_width": 240,
+        "required_native_center_offset_when_all5": -4.0,
+        "labels": {
+          "label_key": {
+            "x": "1",
+            "y": "1",
+            "width": "20",
+            "height": "17"
+          },
+          "label_count": {
+            "x": "36",
+            "y": "38",
+            "width": "8",
+            "height": "6"
+          }
+        },
+        "hud_time": {
+          "x": "7",
+          "y": "177",
+          "width": "46",
+          "height": "16"
+        },
+        "radiation": {
+          "x": "42",
+          "y": "144",
+          "width": "120",
+          "height": "9"
+        },
+        "weapon_panel": {
+          "x": "800",
+          "y": "644",
+          "width": "220",
+          "height": "120",
+          "stretch": "1"
+        },
+        "pda": {
+          "x": "191",
+          "y": "95",
+          "width": "35",
+          "height": "30"
+        },
+        "artefact_panel": {
+          "x": "400",
+          "y": "730",
+          "width": "388",
+          "height": "50",
+          "cell_width": "50",
+          "cell_height": "50"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/maingame_1280x720.xml",
+      "source_sha256": "ac5b216fb8cc24e63cfaf511faa6de4dcef70273839be8685727852535f9ae2c",
+      "source_bytes": 6073,
+      "target": "ui/op22_profiles/huds/cop/maingame_1280x720.xml",
+      "target_sha256": "01ca5d60a0f095a625ddf3aa1aba92b95b6a51c21271be42abfaff2c4c1cd774",
+      "target_bytes": 6061,
+      "normalization": {
+        "input_encoding": "cp1251",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 2
+      },
+      "native_schema_adaptations": [
+        "quickslots_panel renamed op22_quickslots_panel; preserve exact original origin, width, height, indent, cell sizes and label geometry. Explicit native icon child, frame initial size cell size (original dummy1); 8px total center overflow preserved; native profile-gated renderer acceptance required, no widened artificial layout."
+      ],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "speech_menu",
+        "static_health",
+        "static_armor",
+        "static_weapon",
+        "static_ammo",
+        "static_wpn_icon",
+        "car_panel",
+        "static_pda_online",
+        "quick_info",
+        "icons_scroll_view",
+        "weapon_jammed_static",
+        "radiation_static",
+        "wound_static",
+        "starvation_static",
+        "psy_health_static",
+        "invincible_static",
+        "can_sleep_static",
+        "artefact_static",
+        "flashing_icons",
+        "pick_up_item",
+        "artefact_panel",
+        "new_contact_snd",
+        "op22_quickslots_panel/slot/icon",
+        "op22_quickslots_panel/slot/label_key",
+        "op22_quickslots_panel/slot/label_count"
+      ],
+      "geometry": {
+        "quick_panel": {
+          "x": "148",
+          "y": "710",
+          "width": "200",
+          "height": "48",
+          "cell_width": "40",
+          "cell_height": "48",
+          "indent": "2",
+          "stretch": "1",
+          "vertical": "false"
+        },
+        "required_total_width": 208,
+        "authored_width": 200,
+        "required_native_center_offset_when_all5": -4.0,
+        "labels": {
+          "label_key": {
+            "x": "1",
+            "y": "1",
+            "width": "20",
+            "height": "17"
+          },
+          "label_count": {
+            "x": "28",
+            "y": "38",
+            "width": "8",
+            "height": "6"
+          }
+        },
+        "hud_time": {
+          "x": "7",
+          "y": "176",
+          "width": "30",
+          "height": "16"
+        },
+        "radiation": {
+          "x": "42",
+          "y": "144",
+          "width": "120",
+          "height": "9"
+        },
+        "weapon_panel": {
+          "x": "860",
+          "y": "644",
+          "width": "160",
+          "height": "120",
+          "stretch": "1"
+        },
+        "pda": {
+          "x": "134",
+          "y": "100",
+          "width": "35",
+          "height": "30"
+        },
+        "artefact_panel": {
+          "x": "370",
+          "y": "730",
+          "width": "470",
+          "height": "50",
+          "cell_width": "44",
+          "cell_height": "50"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/maingame_1366x768.xml",
+      "source_sha256": "e6064a222bf8185f89f8a291b77daa2efd0a68cc05fc53d4fac758fbefad6faf",
+      "source_bytes": 6072,
+      "target": "ui/op22_profiles/huds/cop/maingame_1366x768.xml",
+      "target_sha256": "df063b06308134cd1e5d4c1b96f5adce5fbcc07b05e3b04d09e2f3bdb1321c79",
+      "target_bytes": 6061,
+      "normalization": {
+        "input_encoding": "cp1251",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 2
+      },
+      "native_schema_adaptations": [
+        "quickslots_panel renamed op22_quickslots_panel; preserve exact original origin, width, height, indent, cell sizes and label geometry. Explicit native icon child, frame initial size cell size (original dummy1); 8px total center overflow preserved; native profile-gated renderer acceptance required, no widened artificial layout."
+      ],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "speech_menu",
+        "static_health",
+        "static_armor",
+        "static_weapon",
+        "static_ammo",
+        "static_wpn_icon",
+        "car_panel",
+        "static_pda_online",
+        "quick_info",
+        "icons_scroll_view",
+        "weapon_jammed_static",
+        "radiation_static",
+        "wound_static",
+        "starvation_static",
+        "psy_health_static",
+        "invincible_static",
+        "can_sleep_static",
+        "artefact_static",
+        "flashing_icons",
+        "pick_up_item",
+        "artefact_panel",
+        "new_contact_snd",
+        "op22_quickslots_panel/slot/icon",
+        "op22_quickslots_panel/slot/label_key",
+        "op22_quickslots_panel/slot/label_count"
+      ],
+      "geometry": {
+        "quick_panel": {
+          "x": "148",
+          "y": "710",
+          "width": "200",
+          "height": "48",
+          "cell_width": "40",
+          "cell_height": "48",
+          "indent": "2",
+          "stretch": "1",
+          "vertical": "false"
+        },
+        "required_total_width": 208,
+        "authored_width": 200,
+        "required_native_center_offset_when_all5": -4.0,
+        "labels": {
+          "label_key": {
+            "x": "1",
+            "y": "1",
+            "width": "20",
+            "height": "17"
+          },
+          "label_count": {
+            "x": "28",
+            "y": "38",
+            "width": "8",
+            "height": "6"
+          }
+        },
+        "hud_time": {
+          "x": "7",
+          "y": "177",
+          "width": "30",
+          "height": "16"
+        },
+        "radiation": {
+          "x": "42",
+          "y": "144",
+          "width": "120",
+          "height": "9"
+        },
+        "weapon_panel": {
+          "x": "860",
+          "y": "644",
+          "width": "160",
+          "height": "120",
+          "stretch": "1"
+        },
+        "pda": {
+          "x": "133",
+          "y": "101",
+          "width": "34",
+          "height": "30"
+        },
+        "artefact_panel": {
+          "x": "370",
+          "y": "730",
+          "width": "470",
+          "height": "50",
+          "cell_width": "44",
+          "cell_height": "50"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/maingame_16.xml",
+      "source_sha256": "31070075ddf6b3ea25a40550e369efab94e4a4e91108ff5b627f12be0e31b1e3",
+      "source_bytes": 6071,
+      "target": "ui/op22_profiles/huds/cop/maingame_16.xml",
+      "target_sha256": "ef4835513a2f7d70b47ae1dc61c828731a5a6f65c6ee6b4bdf63b15fe2de75b9",
+      "target_bytes": 6059,
+      "normalization": {
+        "input_encoding": "cp1251",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 2
+      },
+      "native_schema_adaptations": [
+        "quickslots_panel renamed op22_quickslots_panel; preserve exact original origin, width, height, indent, cell sizes and label geometry. Explicit native icon child, frame initial size cell size (original dummy1); 8px total center overflow preserved; native profile-gated renderer acceptance required, no widened artificial layout."
+      ],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "speech_menu",
+        "static_health",
+        "static_armor",
+        "static_weapon",
+        "static_ammo",
+        "static_wpn_icon",
+        "car_panel",
+        "static_pda_online",
+        "quick_info",
+        "icons_scroll_view",
+        "weapon_jammed_static",
+        "radiation_static",
+        "wound_static",
+        "starvation_static",
+        "psy_health_static",
+        "invincible_static",
+        "can_sleep_static",
+        "artefact_static",
+        "flashing_icons",
+        "pick_up_item",
+        "artefact_panel",
+        "new_contact_snd",
+        "op22_quickslots_panel/slot/icon",
+        "op22_quickslots_panel/slot/label_key",
+        "op22_quickslots_panel/slot/label_count"
+      ],
+      "geometry": {
+        "quick_panel": {
+          "x": "148",
+          "y": "710",
+          "width": "200",
+          "height": "48",
+          "cell_width": "40",
+          "cell_height": "48",
+          "indent": "2",
+          "stretch": "1",
+          "vertical": "false"
+        },
+        "required_total_width": 208,
+        "authored_width": 200,
+        "required_native_center_offset_when_all5": -4.0,
+        "labels": {
+          "label_key": {
+            "x": "1",
+            "y": "1",
+            "width": "20",
+            "height": "17"
+          },
+          "label_count": {
+            "x": "28",
+            "y": "38",
+            "width": "8",
+            "height": "6"
+          }
+        },
+        "hud_time": {
+          "x": "7",
+          "y": "177",
+          "width": "30",
+          "height": "16"
+        },
+        "radiation": {
+          "x": "42",
+          "y": "144",
+          "width": "120",
+          "height": "9"
+        },
+        "weapon_panel": {
+          "x": "860",
+          "y": "644",
+          "width": "160",
+          "height": "120",
+          "stretch": "1"
+        },
+        "pda": {
+          "x": "133",
+          "y": "100",
+          "width": "35",
+          "height": "30"
+        },
+        "artefact_panel": {
+          "x": "370",
+          "y": "730",
+          "width": "470",
+          "height": "50",
+          "cell_width": "44",
+          "cell_height": "50"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/maingame_16x10.xml",
+      "source_sha256": "665d8ce12fb0e9374e2d3e274871924d19e051d5de66ee0ed2aa6ff0b09aab0e",
+      "source_bytes": 6071,
+      "target": "ui/op22_profiles/huds/cop/maingame_16x10.xml",
+      "target_sha256": "43d1d246337660001dd0fbbf6477ae3bf54348c0999e09b4854371de8b927d5e",
+      "target_bytes": 6059,
+      "normalization": {
+        "input_encoding": "cp1251",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 2
+      },
+      "native_schema_adaptations": [
+        "quickslots_panel renamed op22_quickslots_panel; preserve exact original origin, width, height, indent, cell sizes and label geometry. Explicit native icon child, frame initial size cell size (original dummy1); 8px total center overflow preserved; native profile-gated renderer acceptance required, no widened artificial layout."
+      ],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "speech_menu",
+        "static_health",
+        "static_armor",
+        "static_weapon",
+        "static_ammo",
+        "static_wpn_icon",
+        "car_panel",
+        "static_pda_online",
+        "quick_info",
+        "icons_scroll_view",
+        "weapon_jammed_static",
+        "radiation_static",
+        "wound_static",
+        "starvation_static",
+        "psy_health_static",
+        "invincible_static",
+        "can_sleep_static",
+        "artefact_static",
+        "flashing_icons",
+        "pick_up_item",
+        "artefact_panel",
+        "new_contact_snd",
+        "op22_quickslots_panel/slot/icon",
+        "op22_quickslots_panel/slot/label_key",
+        "op22_quickslots_panel/slot/label_count"
+      ],
+      "geometry": {
+        "quick_panel": {
+          "x": "148",
+          "y": "710",
+          "width": "200",
+          "height": "48",
+          "cell_width": "40",
+          "cell_height": "48",
+          "indent": "2",
+          "stretch": "1",
+          "vertical": "false"
+        },
+        "required_total_width": 208,
+        "authored_width": 200,
+        "required_native_center_offset_when_all5": -4.0,
+        "labels": {
+          "label_key": {
+            "x": "1",
+            "y": "1",
+            "width": "20",
+            "height": "17"
+          },
+          "label_count": {
+            "x": "28",
+            "y": "38",
+            "width": "8",
+            "height": "6"
+          }
+        },
+        "hud_time": {
+          "x": "7",
+          "y": "176",
+          "width": "32",
+          "height": "16"
+        },
+        "radiation": {
+          "x": "42",
+          "y": "144",
+          "width": "120",
+          "height": "9"
+        },
+        "weapon_panel": {
+          "x": "860",
+          "y": "644",
+          "width": "160",
+          "height": "120",
+          "stretch": "1"
+        },
+        "pda": {
+          "x": "142",
+          "y": "100",
+          "width": "36",
+          "height": "30"
+        },
+        "artefact_panel": {
+          "x": "370",
+          "y": "730",
+          "width": "470",
+          "height": "50",
+          "cell_width": "44",
+          "cell_height": "50"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/maingame_21.xml",
+      "source_sha256": "1964755e394dd8ab4060106f21b644e37a6b7319f63f0625e57fb5f079e2ed5b",
+      "source_bytes": 6073,
+      "target": "ui/op22_profiles/huds/cop/maingame_21.xml",
+      "target_sha256": "d834394c4e430c407bef480d3812692bf884db8bc510b2d3c3f20f3d2a4d7bf2",
+      "target_bytes": 6063,
+      "normalization": {
+        "input_encoding": "cp1251",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 2
+      },
+      "native_schema_adaptations": [
+        "quickslots_panel renamed op22_quickslots_panel; preserve exact original origin, width, height, indent, cell sizes and label geometry. Explicit native icon child, frame initial size cell size (original dummy1); 8px total center overflow preserved; native profile-gated renderer acceptance required, no widened artificial layout."
+      ],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "speech_menu",
+        "static_health",
+        "static_armor",
+        "static_weapon",
+        "static_ammo",
+        "static_wpn_icon",
+        "car_panel",
+        "static_pda_online",
+        "quick_info",
+        "icons_scroll_view",
+        "weapon_jammed_static",
+        "radiation_static",
+        "wound_static",
+        "starvation_static",
+        "psy_health_static",
+        "invincible_static",
+        "can_sleep_static",
+        "artefact_static",
+        "flashing_icons",
+        "pick_up_item",
+        "artefact_panel",
+        "new_contact_snd",
+        "op22_quickslots_panel/slot/icon",
+        "op22_quickslots_panel/slot/label_key",
+        "op22_quickslots_panel/slot/label_count"
+      ],
+      "geometry": {
+        "quick_panel": {
+          "x": "100",
+          "y": "710",
+          "width": "140",
+          "height": "48",
+          "cell_width": "28",
+          "cell_height": "48",
+          "indent": "2",
+          "stretch": "1",
+          "vertical": "false"
+        },
+        "required_total_width": 148,
+        "authored_width": 140,
+        "required_native_center_offset_when_all5": -4.0,
+        "labels": {
+          "label_key": {
+            "x": "1",
+            "y": "1",
+            "width": "20",
+            "height": "17"
+          },
+          "label_count": {
+            "x": "18",
+            "y": "38",
+            "width": "8",
+            "height": "6"
+          }
+        },
+        "hud_time": {
+          "x": "1",
+          "y": "177",
+          "width": "30",
+          "height": "16"
+        },
+        "radiation": {
+          "x": "42",
+          "y": "144",
+          "width": "120",
+          "height": "9"
+        },
+        "weapon_panel": {
+          "x": "908",
+          "y": "658",
+          "width": "112",
+          "height": "108",
+          "stretch": "1"
+        },
+        "pda": {
+          "x": "94",
+          "y": "95",
+          "width": "35",
+          "height": "30"
+        },
+        "artefact_panel": {
+          "x": "0",
+          "y": "730",
+          "width": "1024",
+          "height": "50",
+          "cell_width": "38",
+          "cell_height": "50"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/maingame_pda_msg.xml",
+      "source_sha256": "bb14733f5bddbf6b24ac5cc8b2c4ca2dfe1100fcb73203d6b1f46a829ab10e06",
+      "source_bytes": 376,
+      "target": "ui/op22_profiles/huds/cop/maingame_pda_msg.xml",
+      "target_sha256": "484193f524e507da8087dfe77177753c8ee847f7ae02cb816830d31be6e74c1a",
+      "target_bytes": 284,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 3
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [],
+      "geometry": {}
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/maingame_pda_msg_16.xml",
+      "source_sha256": "94bd257c7345443bd298bb0f41c2bec84caaf26471a1f6f75cc332f6c07d6acd",
+      "source_bytes": 376,
+      "target": "ui/op22_profiles/huds/cop/maingame_pda_msg_16.xml",
+      "target_sha256": "f003250d6340a2dcc6cafd388c72ca91b2d20043fc0b36199148e5fbcf05bb62",
+      "target_bytes": 284,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 3
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [],
+      "geometry": {}
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/maingame_pda_msg_21.xml",
+      "source_sha256": "2fb9bcd718becc18a368a77e3d8a4bc1626a4515e8c9abd5b029f6793883cbe4",
+      "source_bytes": 376,
+      "target": "ui/op22_profiles/huds/cop/maingame_pda_msg_21.xml",
+      "target_sha256": "6884f0a5389ce0039727bdf911eaf1b1b8a873293f8b0c8d443bd7ad626bf3b4",
+      "target_bytes": 284,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 3
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [],
+      "geometry": {}
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/motion_icon.xml",
+      "source_sha256": "dd376f293a77ee6ef81b5b37e9c730cbf72337d7ef0578ffc203f50516eb1f7a",
+      "source_bytes": 1499,
+      "target": "ui/op22_profiles/huds/cop/motion_icon.xml",
+      "target_sha256": "a1e1042078f2fefad2363d3f0ccd5d06e60c6bf669e34399fa25d7a6dc2dfb0c",
+      "target_bytes": 1490,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [],
+      "geometry": {}
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/motion_icon_16.xml",
+      "source_sha256": "110b4ff13109c7ff1637f496fd072f92630169f6f331eb2a27bf1db713e7eccf",
+      "source_bytes": 1496,
+      "target": "ui/op22_profiles/huds/cop/motion_icon_16.xml",
+      "target_sha256": "eb6dd556c4267db2ad93dd0c338978c574f25d84fd10fb99084c6786ff45114d",
+      "target_bytes": 1487,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [],
+      "geometry": {}
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/motion_icon_21.xml",
+      "source_sha256": "b3e7ac0b1e9373a435081c0dbd1efeaec5a45534cc4e64b9d32934724e9cf828",
+      "source_bytes": 1593,
+      "target": "ui/op22_profiles/huds/cop/motion_icon_21.xml",
+      "target_sha256": "7de4e28b84a68cefa9b58a0a602a030cf03bf40bbabcb776e01d60b9e8ff0466",
+      "target_bytes": 1569,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [],
+      "geometry": {}
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/ui_hud.xml",
+      "source_sha256": "08dd4c5edc4af89d5ebc01fff7cbcbb3cc7a429bcdda8d44cfc772c8bb933fd6",
+      "source_bytes": 7810,
+      "target": "ui/op22_profiles/huds/cop/ui_hud.xml",
+      "target_sha256": "f6c0765ca64df07dccb843b8184ee98507dd869bdc6f7e434b2c737b5292d254",
+      "target_bytes": 8062,
+      "normalization": {
+        "input_encoding": "cp1251",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "file_name"
+      ],
+      "geometry": {
+        "logical_file_name": "ui\\ui_hud",
+        "texture_count": 86
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/zone_map.xml",
+      "source_sha256": "dcac8d1abc6fe5123f12defbaa150d2fa56a21ad83659ad6dc91ba06f2ac6b06",
+      "source_bytes": 660,
+      "target": "ui/op22_profiles/huds/cop/zone_map.xml",
+      "target_sha256": "de1f8921657210767c950d499d63f5ddf1e4b148d8b16dffe3049ca14f543410",
+      "target_bytes": 650,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "minimap/level_frame",
+        "minimap/background",
+        "minimap/background/dist_text",
+        "minimap/compass",
+        "minimap/center"
+      ],
+      "geometry": {
+        "minimap/level_frame": {
+          "x": "32",
+          "y": "43",
+          "width": "148",
+          "height": "138"
+        },
+        "minimap/background": {
+          "x": "2",
+          "y": "2",
+          "width": "220",
+          "height": "200",
+          "stretch": "1"
+        },
+        "minimap/background/dist_text": {
+          "x": "2000",
+          "y": "3",
+          "width": "150",
+          "height": "20"
+        },
+        "minimap/compass": {
+          "x": "9",
+          "y": "7",
+          "width": "40",
+          "height": "40",
+          "stretch": "1"
+        },
+        "minimap/center": {
+          "width": "4",
+          "height": "4",
+          "stretch": "1"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/zone_map_16.xml",
+      "source_sha256": "492f77341304a9e7faf5f19b735732857ed3cd9f06372146279164f7292be5c3",
+      "source_bytes": 660,
+      "target": "ui/op22_profiles/huds/cop/zone_map_16.xml",
+      "target_sha256": "3a826c5a9acd26e6023b7511a5c18f93713319b392abac8700b162a9bff33175",
+      "target_bytes": 650,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "minimap/level_frame",
+        "minimap/background",
+        "minimap/background/dist_text",
+        "minimap/compass",
+        "minimap/center"
+      ],
+      "geometry": {
+        "minimap/level_frame": {
+          "x": "26",
+          "y": "43",
+          "width": "104",
+          "height": "138"
+        },
+        "minimap/background": {
+          "x": "2",
+          "y": "2",
+          "width": "160",
+          "height": "200",
+          "stretch": "1"
+        },
+        "minimap/background/dist_text": {
+          "x": "2000",
+          "y": "3",
+          "width": "150",
+          "height": "20"
+        },
+        "minimap/compass": {
+          "x": "2",
+          "y": "7",
+          "width": "40",
+          "height": "40",
+          "stretch": "1"
+        },
+        "minimap/center": {
+          "width": "4",
+          "height": "4",
+          "stretch": "1"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/zone_map_16x10.xml",
+      "source_sha256": "a97dd040b619df5948b8e4336a8a00286baa9d0867880c6baf2abef20ef8e2be",
+      "source_bytes": 660,
+      "target": "ui/op22_profiles/huds/cop/zone_map_16x10.xml",
+      "target_sha256": "a4641efddf2a9d5389b3723d65eecc4dacf30bb20ba908f7367017cdcbc90f2f",
+      "target_bytes": 650,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "minimap/level_frame",
+        "minimap/background",
+        "minimap/background/dist_text",
+        "minimap/compass",
+        "minimap/center"
+      ],
+      "geometry": {
+        "minimap/level_frame": {
+          "x": "26",
+          "y": "43",
+          "width": "110",
+          "height": "138"
+        },
+        "minimap/background": {
+          "x": "2",
+          "y": "2",
+          "width": "170",
+          "height": "200",
+          "stretch": "1"
+        },
+        "minimap/background/dist_text": {
+          "x": "2000",
+          "y": "3",
+          "width": "150",
+          "height": "20"
+        },
+        "minimap/compass": {
+          "x": "2",
+          "y": "7",
+          "width": "40",
+          "height": "40",
+          "stretch": "1"
+        },
+        "minimap/center": {
+          "width": "4",
+          "height": "4",
+          "stretch": "1"
+        }
+      }
+    },
+    {
+      "kind": "huds",
+      "profile": "cop",
+      "source": "gamedata/skins_ui/huds/cop/config/ui/zone_map_21.xml",
+      "source_sha256": "5e445e52d8bd1b0dbf929a3c2d3fd06f0fe8c76d5cf7ef2080e1cb1a3119615d",
+      "source_bytes": 660,
+      "target": "ui/op22_profiles/huds/cop/zone_map_21.xml",
+      "target_sha256": "aba86d9f5b102443d1202486af20a202f46be74e2c22b184c155d438744730fc",
+      "target_bytes": 650,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 0,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 0
+      },
+      "native_schema_adaptations": [],
+      "native_fallbacks": [],
+      "required_paths_verified": [
+        "minimap/level_frame",
+        "minimap/background",
+        "minimap/background/dist_text",
+        "minimap/compass",
+        "minimap/center"
+      ],
+      "geometry": {
+        "minimap/level_frame": {
+          "x": "20",
+          "y": "43",
+          "width": "78",
+          "height": "134"
+        },
+        "minimap/background": {
+          "x": "2",
+          "y": "2",
+          "width": "118",
+          "height": "200",
+          "stretch": "1"
+        },
+        "minimap/background/dist_text": {
+          "x": "2000",
+          "y": "3",
+          "width": "150",
+          "height": "20"
+        },
+        "minimap/compass": {
+          "x": "1",
+          "y": "12",
+          "width": "32",
+          "height": "28",
+          "stretch": "1"
+        },
+        "minimap/center": {
+          "width": "3",
+          "height": "4",
+          "stretch": "1"
+        }
+      }
+    },
+    {
+      "kind": "inventory",
+      "profile": "default_medium",
+      "source": "gamedata/skins_ui/inventory/default_medium/config/ui/inventory_new.xml",
+      "source_sha256": "9239b7ea7f543415c6affb3a0dd6652e7e97db6740e5e06772dcb4abdccf39f6",
+      "source_bytes": 12933,
+      "target": "ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+      "target_sha256": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+      "target_bytes": 21520,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 12,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 9
+      },
+      "native_schema_adaptations": [
+        "native indexed 15 physical slots; 10 cloned authored named geometry, 5 empty; physical ID order preserved, original named controls unchanged",
+        "native-required structural fallback item_colors",
+        "native-required structural fallback gamepad_legend",
+        "native-required structural fallback ui_c_navi_inventory",
+        "bag condition_progress_bar alias of authored show_condition_bar",
+        "five original quick reference grids with existing native no-custom-placement/no-grouping flags, 14 belt cells",
+        "native-only outfit scroll_view from original list bounds; nine existing native plain rows mapped original icon/label geometry. Does not recreate original four independent value/modifier columns or exact legacy outfit subimage; explicit runtime limitation."
+      ],
+      "native_fallbacks": [
+        {
+          "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_configs_a01\\ui\\inventory_new.xml",
+          "sha256": "439d7c5845df7117a5f4ab6a6531c3045b24c2453df305ae16682a6b2df86850"
+        }
+      ],
+      "required_paths_verified": [
+        "item_colors",
+        "properties_box",
+        "main",
+        "gamepad_legend",
+        "belt_slots",
+        "back",
+        "bottom_static",
+        "inventory_slot_wnd",
+        "dragdrop_bag",
+        "dragdrop_belt",
+        "bag_static",
+        "money_static",
+        "descr_static",
+        "character_frame_window",
+        "progress_background",
+        "progress_back_rank",
+        "progress_bar_health",
+        "progress_bar_psy",
+        "progress_bar_radiation",
+        "progress_bar_rank",
+        "static_personal",
+        "outfit_info",
+        "outfit_info/scroll_view",
+        "rank",
+        "rank/pic",
+        "time_static",
+        "time_static_str",
+        "exit_button",
+        "ui_c_navi_inventory",
+        "dragdrop_quick0",
+        "dragdrop_quick1",
+        "dragdrop_quick2",
+        "dragdrop_quick3",
+        "dragdrop_quick4"
+      ],
+      "geometry": {
+        "physical_slot_mapping": {
+          "1": {
+            "source_name": "dragdrop_knife",
+            "geometry": {
+              "x": "370",
+              "y": "16",
+              "width": "126",
+              "height": "80",
+              "cell_width": "41",
+              "cell_height": "37",
+              "rows_num": "2",
+              "cols_num": "3"
+            }
+          },
+          "2": {
+            "source_name": "dragdrop_pistol",
+            "geometry": {
+              "x": "530",
+              "y": "16",
+              "width": "126",
+              "height": "80",
+              "cell_width": "41",
+              "cell_height": "37",
+              "rows_num": "2",
+              "cols_num": "3"
+            }
+          },
+          "3": {
+            "source_name": "dragdrop_automatic",
+            "geometry": {
+              "x": "370",
+              "y": "232",
+              "width": "313",
+              "height": "96",
+              "cell_width": "47",
+              "cell_height": "44",
+              "rows_num": "2",
+              "cols_num": "6"
+            }
+          },
+          "5": {
+            "source_name": "dragdrop_apparatus",
+            "geometry": {
+              "x": "203",
+              "y": "10",
+              "width": "48",
+              "height": "48",
+              "cell_width": "24",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "7": {
+            "source_name": "dragdrop_outfit",
+            "geometry": {
+              "x": "10",
+              "y": "60",
+              "width": "300",
+              "height": "250",
+              "cell_width": "150",
+              "cell_height": "83",
+              "rows_num": "3",
+              "cols_num": "2"
+            }
+          },
+          "9": {
+            "source_name": "dragdrop_detector_arts",
+            "geometry": {
+              "x": "20",
+              "y": "10",
+              "width": "48",
+              "height": "48",
+              "cell_width": "24",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "12": {
+            "source_name": "dragdrop_detector_anoms",
+            "geometry": {
+              "x": "81",
+              "y": "10",
+              "width": "48",
+              "height": "48",
+              "cell_width": "24",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "13": {
+            "source_name": "dragdrop_pnv",
+            "geometry": {
+              "x": "142",
+              "y": "10",
+              "width": "48",
+              "height": "48",
+              "cell_width": "24",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "14": {
+            "source_name": "dragdrop_shotgun",
+            "geometry": {
+              "x": "370",
+              "y": "114",
+              "width": "313",
+              "height": "96",
+              "cell_width": "47",
+              "cell_height": "44",
+              "rows_num": "2",
+              "cols_num": "6"
+            }
+          },
+          "15": {
+            "source_name": "dragdrop_biodev",
+            "geometry": {
+              "x": "264",
+              "y": "10",
+              "width": "48",
+              "height": "48",
+              "cell_width": "24",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          }
+        },
+        "native_container_count": 15,
+        "active_physical_slot_count": 10,
+        "empty_physical_slots": [
+          4,
+          6,
+          8,
+          10,
+          11
+        ],
+        "bag_parent": {
+          "x": "0",
+          "y": "355",
+          "width": "1024",
+          "height": "412"
+        },
+        "bag_local": {
+          "x": "8",
+          "y": "34",
+          "width": "1010",
+          "height": "382",
+          "cell_width": "32",
+          "cell_height": "28",
+          "rows_num": "13",
+          "cols_num": "31"
+        },
+        "bag_absolute": {
+          "x": 8.0,
+          "y": 389.0
+        },
+        "belt": {
+          "x": "708",
+          "y": "286",
+          "width": "306",
+          "height": "100",
+          "cell_width": "43",
+          "cell_height": "35",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "20",
+            "y": "307",
+            "width": "48",
+            "height": "48",
+            "cell_width": "24",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "81",
+            "y": "307",
+            "width": "48",
+            "height": "48",
+            "cell_width": "24",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "142",
+            "y": "307",
+            "width": "48",
+            "height": "48",
+            "cell_width": "24",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "203",
+            "y": "307",
+            "width": "48",
+            "height": "48",
+            "cell_width": "24",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "264",
+            "y": "307",
+            "width": "48",
+            "height": "48",
+            "cell_width": "24",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ],
+        "back_geometry": {
+          "x": "0",
+          "y": "0",
+          "width": "1024",
+          "height": "768",
+          "stretch": "1"
+        },
+        "back_logical_texture": "ui\\amk_ui_base_texture",
+        "back_texture_rect": {
+          "x": "0",
+          "y": "234",
+          "width": "1024",
+          "height": "790"
+        },
+        "outfit_immunity_list": {
+          "x": "0",
+          "y": "0",
+          "width": "210",
+          "height": "272"
+        },
+        "outfit_native_scroll": {
+          "x": "0",
+          "y": "0",
+          "width": "210",
+          "height": "272"
+        }
+      }
+    },
+    {
+      "kind": "inventory",
+      "profile": "default_medium",
+      "source": "gamedata/skins_ui/inventory/default_medium/config/ui/inventory_new_16.xml",
+      "source_sha256": "5fa0bbf63f4b1a83da7f531ae4281cd7951c87b52f36affc293670a0e3a9770e",
+      "source_bytes": 12937,
+      "target": "ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+      "target_sha256": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+      "target_bytes": 21599,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 12,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 9
+      },
+      "native_schema_adaptations": [
+        "native indexed 15 physical slots; 10 cloned authored named geometry, 5 empty; physical ID order preserved, original named controls unchanged",
+        "native-required structural fallback item_colors",
+        "native-required structural fallback gamepad_legend",
+        "native-required structural fallback ui_c_navi_inventory",
+        "bag condition_progress_bar alias of authored show_condition_bar",
+        "five original quick reference grids with existing native no-custom-placement/no-grouping flags, 14 belt cells",
+        "native-only outfit scroll_view from original list bounds; nine existing native plain rows mapped original icon/label geometry. Does not recreate original four independent value/modifier columns or exact legacy outfit subimage; explicit runtime limitation."
+      ],
+      "native_fallbacks": [
+        {
+          "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_configs_a01\\ui\\inventory_new_16.xml",
+          "sha256": "6b376989b60dbb9214226fe6c78814a6f08a2472525a0cf15c0d86bceaa1c938"
+        }
+      ],
+      "required_paths_verified": [
+        "item_colors",
+        "properties_box",
+        "main",
+        "gamepad_legend",
+        "belt_slots",
+        "back",
+        "bottom_static",
+        "inventory_slot_wnd",
+        "dragdrop_bag",
+        "dragdrop_belt",
+        "bag_static",
+        "money_static",
+        "descr_static",
+        "character_frame_window",
+        "progress_background",
+        "progress_back_rank",
+        "progress_bar_health",
+        "progress_bar_psy",
+        "progress_bar_radiation",
+        "progress_bar_rank",
+        "static_personal",
+        "outfit_info",
+        "outfit_info/scroll_view",
+        "rank",
+        "rank/pic",
+        "time_static",
+        "time_static_str",
+        "exit_button",
+        "ui_c_navi_inventory",
+        "dragdrop_quick0",
+        "dragdrop_quick1",
+        "dragdrop_quick2",
+        "dragdrop_quick3",
+        "dragdrop_quick4"
+      ],
+      "geometry": {
+        "physical_slot_mapping": {
+          "1": {
+            "source_name": "dragdrop_knife",
+            "geometry": {
+              "x": "400",
+              "y": "15",
+              "width": "126",
+              "height": "80",
+              "cell_width": "30",
+              "cell_height": "38",
+              "rows_num": "2",
+              "cols_num": "3"
+            }
+          },
+          "2": {
+            "source_name": "dragdrop_pistol",
+            "geometry": {
+              "x": "532",
+              "y": "15",
+              "width": "126",
+              "height": "80",
+              "cell_width": "30",
+              "cell_height": "38",
+              "rows_num": "2",
+              "cols_num": "3"
+            }
+          },
+          "3": {
+            "source_name": "dragdrop_automatic",
+            "geometry": {
+              "x": "394",
+              "y": "228",
+              "width": "234",
+              "height": "94",
+              "cell_width": "39",
+              "cell_height": "47",
+              "rows_num": "2",
+              "cols_num": "6"
+            }
+          },
+          "5": {
+            "source_name": "dragdrop_apparatus",
+            "geometry": {
+              "x": "244",
+              "y": "9",
+              "width": "36",
+              "height": "48",
+              "cell_width": "18",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "7": {
+            "source_name": "dragdrop_outfit",
+            "geometry": {
+              "x": "120",
+              "y": "60",
+              "width": "200",
+              "height": "250",
+              "cell_width": "100",
+              "cell_height": "83",
+              "rows_num": "3",
+              "cols_num": "2"
+            }
+          },
+          "9": {
+            "source_name": "dragdrop_detector_arts",
+            "geometry": {
+              "x": "123",
+              "y": "9",
+              "width": "36",
+              "height": "48",
+              "cell_width": "18",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "12": {
+            "source_name": "dragdrop_detector_anoms",
+            "geometry": {
+              "x": "164",
+              "y": "9",
+              "width": "36",
+              "height": "48",
+              "cell_width": "18",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "13": {
+            "source_name": "dragdrop_pnv",
+            "geometry": {
+              "x": "204",
+              "y": "9",
+              "width": "36",
+              "height": "48",
+              "cell_width": "18",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "14": {
+            "source_name": "dragdrop_shotgun",
+            "geometry": {
+              "x": "394",
+              "y": "110",
+              "width": "234",
+              "height": "94",
+              "cell_width": "39",
+              "cell_height": "47",
+              "rows_num": "2",
+              "cols_num": "6"
+            }
+          },
+          "15": {
+            "source_name": "dragdrop_biodev",
+            "geometry": {
+              "x": "284",
+              "y": "9",
+              "width": "36",
+              "height": "48",
+              "cell_width": "18",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          }
+        },
+        "native_container_count": 15,
+        "active_physical_slot_count": 10,
+        "empty_physical_slots": [
+          4,
+          6,
+          8,
+          10,
+          11
+        ],
+        "bag_parent": {
+          "x": "0",
+          "y": "355",
+          "width": "1024",
+          "height": "412"
+        },
+        "bag_local": {
+          "x": "8",
+          "y": "30",
+          "width": "1010",
+          "height": "382",
+          "cell_width": "26",
+          "cell_height": "34",
+          "rows_num": "11",
+          "cols_num": "38"
+        },
+        "bag_absolute": {
+          "x": 8.0,
+          "y": 385.0
+        },
+        "belt": {
+          "x": "697",
+          "y": "286",
+          "width": "306",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "38",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "123",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "164",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "204",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "244",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "284",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ],
+        "back_geometry": {
+          "x": "0",
+          "y": "0",
+          "width": "1024",
+          "height": "768",
+          "stretch": "1"
+        },
+        "back_logical_texture": "ui\\amk_ui_base_texture_16",
+        "back_texture_rect": {
+          "x": "0",
+          "y": "234",
+          "width": "1024",
+          "height": "790"
+        },
+        "outfit_immunity_list": {
+          "x": "0",
+          "y": "0",
+          "width": "210",
+          "height": "272"
+        },
+        "outfit_native_scroll": {
+          "x": "0",
+          "y": "0",
+          "width": "210",
+          "height": "272"
+        }
+      }
+    },
+    {
+      "kind": "inventory",
+      "profile": "default_medium",
+      "source": "gamedata/skins_ui/inventory/default_medium/config/ui/inventory_new_21.xml",
+      "source_sha256": "0bde5090c77e742279c1c7178ee464622fd6eca0847c28e1a756a50a78c92d68",
+      "source_bytes": 12944,
+      "target": "ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+      "target_sha256": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+      "target_bytes": 21610,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 12,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 9
+      },
+      "native_schema_adaptations": [
+        "native indexed 15 physical slots; 10 cloned authored named geometry, 5 empty; physical ID order preserved, original named controls unchanged",
+        "native-required structural fallback item_colors",
+        "native-required structural fallback gamepad_legend",
+        "native-required structural fallback ui_c_navi_inventory",
+        "bag condition_progress_bar alias of authored show_condition_bar",
+        "five original quick reference grids with existing native no-custom-placement/no-grouping flags, 14 belt cells",
+        "native-only outfit scroll_view from original list bounds; nine existing native plain rows mapped original icon/label geometry. Does not recreate original four independent value/modifier columns or exact legacy outfit subimage; explicit runtime limitation."
+      ],
+      "native_fallbacks": [
+        {
+          "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_configs_a01\\ui\\inventory_new_16.xml",
+          "sha256": "6b376989b60dbb9214226fe6c78814a6f08a2472525a0cf15c0d86bceaa1c938"
+        }
+      ],
+      "required_paths_verified": [
+        "item_colors",
+        "properties_box",
+        "main",
+        "gamepad_legend",
+        "belt_slots",
+        "back",
+        "bottom_static",
+        "inventory_slot_wnd",
+        "dragdrop_bag",
+        "dragdrop_belt",
+        "bag_static",
+        "money_static",
+        "descr_static",
+        "character_frame_window",
+        "progress_background",
+        "progress_back_rank",
+        "progress_bar_health",
+        "progress_bar_psy",
+        "progress_bar_radiation",
+        "progress_bar_rank",
+        "static_personal",
+        "outfit_info",
+        "outfit_info/scroll_view",
+        "rank",
+        "rank/pic",
+        "time_static",
+        "time_static_str",
+        "exit_button",
+        "ui_c_navi_inventory",
+        "dragdrop_quick0",
+        "dragdrop_quick1",
+        "dragdrop_quick2",
+        "dragdrop_quick3",
+        "dragdrop_quick4"
+      ],
+      "geometry": {
+        "physical_slot_mapping": {
+          "1": {
+            "source_name": "dragdrop_knife",
+            "geometry": {
+              "x": "428",
+              "y": "17",
+              "width": "126",
+              "height": "80",
+              "cell_width": "24",
+              "cell_height": "36",
+              "rows_num": "2",
+              "cols_num": "3"
+            }
+          },
+          "2": {
+            "source_name": "dragdrop_pistol",
+            "geometry": {
+              "x": "524",
+              "y": "17",
+              "width": "126",
+              "height": "80",
+              "cell_width": "24",
+              "cell_height": "36",
+              "rows_num": "2",
+              "cols_num": "3"
+            }
+          },
+          "3": {
+            "source_name": "dragdrop_automatic",
+            "geometry": {
+              "x": "428",
+              "y": "227",
+              "width": "313",
+              "height": "96",
+              "cell_width": "28",
+              "cell_height": "48",
+              "rows_num": "2",
+              "cols_num": "6"
+            }
+          },
+          "5": {
+            "source_name": "dragdrop_apparatus",
+            "geometry": {
+              "x": "257",
+              "y": "10",
+              "width": "28",
+              "height": "48",
+              "cell_width": "14",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "7": {
+            "source_name": "dragdrop_outfit",
+            "geometry": {
+              "x": "150",
+              "y": "60",
+              "width": "170",
+              "height": "240",
+              "cell_width": "85",
+              "cell_height": "80",
+              "rows_num": "3",
+              "cols_num": "2"
+            }
+          },
+          "9": {
+            "source_name": "dragdrop_detector_arts",
+            "geometry": {
+              "x": "152",
+              "y": "10",
+              "width": "28",
+              "height": "48",
+              "cell_width": "14",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "12": {
+            "source_name": "dragdrop_detector_anoms",
+            "geometry": {
+              "x": "187",
+              "y": "10",
+              "width": "28",
+              "height": "48",
+              "cell_width": "14",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "13": {
+            "source_name": "dragdrop_pnv",
+            "geometry": {
+              "x": "222",
+              "y": "10",
+              "width": "28",
+              "height": "48",
+              "cell_width": "14",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "14": {
+            "source_name": "dragdrop_shotgun",
+            "geometry": {
+              "x": "428",
+              "y": "110",
+              "width": "313",
+              "height": "96",
+              "cell_width": "28",
+              "cell_height": "48",
+              "rows_num": "2",
+              "cols_num": "6"
+            }
+          },
+          "15": {
+            "source_name": "dragdrop_biodev",
+            "geometry": {
+              "x": "292",
+              "y": "10",
+              "width": "28",
+              "height": "48",
+              "cell_width": "14",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          }
+        },
+        "native_container_count": 15,
+        "active_physical_slot_count": 10,
+        "empty_physical_slots": [
+          4,
+          6,
+          8,
+          10,
+          11
+        ],
+        "bag_parent": {
+          "x": "0",
+          "y": "352",
+          "width": "1024",
+          "height": "412"
+        },
+        "bag_local": {
+          "x": "143",
+          "y": "28",
+          "width": "739",
+          "height": "384",
+          "cell_width": "19",
+          "cell_height": "32",
+          "rows_num": "12",
+          "cols_num": "38"
+        },
+        "bag_absolute": {
+          "x": 143.0,
+          "y": 380.0
+        },
+        "belt": {
+          "x": "697",
+          "y": "282",
+          "width": "306",
+          "height": "100",
+          "cell_width": "26",
+          "cell_height": "40",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "152",
+            "y": "307",
+            "width": "28",
+            "height": "48",
+            "cell_width": "14",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "187",
+            "y": "307",
+            "width": "28",
+            "height": "48",
+            "cell_width": "14",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "222",
+            "y": "307",
+            "width": "28",
+            "height": "48",
+            "cell_width": "14",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "257",
+            "y": "307",
+            "width": "28",
+            "height": "48",
+            "cell_width": "14",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "292",
+            "y": "307",
+            "width": "28",
+            "height": "48",
+            "cell_width": "14",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ],
+        "back_geometry": {
+          "x": "0",
+          "y": "0",
+          "width": "1024",
+          "height": "768",
+          "stretch": "1"
+        },
+        "back_logical_texture": "ui\\amk_ui_base_texture_21",
+        "back_texture_rect": {
+          "x": "0",
+          "y": "234",
+          "width": "1024",
+          "height": "790"
+        },
+        "outfit_immunity_list": {
+          "x": "0",
+          "y": "0",
+          "width": "210",
+          "height": "272"
+        },
+        "outfit_native_scroll": {
+          "x": "0",
+          "y": "0",
+          "width": "210",
+          "height": "272"
+        }
+      }
+    },
+    {
+      "kind": "inventory",
+      "profile": "project_x_medium",
+      "source": "gamedata/skins_ui/inventory/project_x_medium/config/ui/inventory_new.xml",
+      "source_sha256": "aa1fc0072171a86fd753c9fbb247a5bf889b7b1c776ef87d7c3dce8bc0265f18",
+      "source_bytes": 13006,
+      "target": "ui/op22_profiles/inventory/project_x_medium/inventory_new.xml",
+      "target_sha256": "29ca535615db613300c859a121c2148a74ad11f538aa1aaedd6960bf44798035",
+      "target_bytes": 21530,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 12,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 9
+      },
+      "native_schema_adaptations": [
+        "native indexed 15 physical slots; 10 cloned authored named geometry, 5 empty; physical ID order preserved, original named controls unchanged",
+        "native-required structural fallback item_colors",
+        "native-required structural fallback gamepad_legend",
+        "native-required structural fallback ui_c_navi_inventory",
+        "bag condition_progress_bar alias of authored show_condition_bar",
+        "five original quick reference grids with existing native no-custom-placement/no-grouping flags, 14 belt cells",
+        "native-only outfit scroll_view from original list bounds; nine existing native plain rows mapped original icon/label geometry. Does not recreate original four independent value/modifier columns or exact legacy outfit subimage; explicit runtime limitation."
+      ],
+      "native_fallbacks": [
+        {
+          "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_configs_a01\\ui\\inventory_new.xml",
+          "sha256": "439d7c5845df7117a5f4ab6a6531c3045b24c2453df305ae16682a6b2df86850"
+        }
+      ],
+      "required_paths_verified": [
+        "item_colors",
+        "properties_box",
+        "main",
+        "gamepad_legend",
+        "belt_slots",
+        "back",
+        "bottom_static",
+        "inventory_slot_wnd",
+        "dragdrop_bag",
+        "dragdrop_belt",
+        "bag_static",
+        "money_static",
+        "descr_static",
+        "character_frame_window",
+        "progress_background",
+        "progress_back_rank",
+        "progress_bar_health",
+        "progress_bar_psy",
+        "progress_bar_radiation",
+        "progress_bar_rank",
+        "static_personal",
+        "outfit_info",
+        "outfit_info/scroll_view",
+        "rank",
+        "rank/pic",
+        "time_static",
+        "time_static_str",
+        "exit_button",
+        "ui_c_navi_inventory",
+        "dragdrop_quick0",
+        "dragdrop_quick1",
+        "dragdrop_quick2",
+        "dragdrop_quick3",
+        "dragdrop_quick4"
+      ],
+      "geometry": {
+        "physical_slot_mapping": {
+          "1": {
+            "source_name": "dragdrop_knife",
+            "geometry": {
+              "x": "13",
+              "y": "32",
+              "width": "120",
+              "height": "80",
+              "cell_width": "40",
+              "cell_height": "40",
+              "rows_num": "2",
+              "cols_num": "3"
+            }
+          },
+          "2": {
+            "source_name": "dragdrop_pistol",
+            "geometry": {
+              "x": "148",
+              "y": "32",
+              "width": "120",
+              "height": "80",
+              "cell_width": "40",
+              "cell_height": "40",
+              "rows_num": "2",
+              "cols_num": "3"
+            }
+          },
+          "3": {
+            "source_name": "dragdrop_automatic",
+            "geometry": {
+              "x": "12",
+              "y": "260",
+              "width": "264",
+              "height": "88",
+              "cell_width": "43",
+              "cell_height": "44",
+              "rows_num": "2",
+              "cols_num": "6"
+            }
+          },
+          "5": {
+            "source_name": "dragdrop_apparatus",
+            "geometry": {
+              "x": "451",
+              "y": "113",
+              "width": "44",
+              "height": "44",
+              "cell_width": "22",
+              "cell_height": "22",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "7": {
+            "source_name": "dragdrop_outfit",
+            "geometry": {
+              "x": "300",
+              "y": "200",
+              "width": "240",
+              "height": "456",
+              "cell_width": "120",
+              "cell_height": "152",
+              "rows_num": "3",
+              "cols_num": "2"
+            }
+          },
+          "9": {
+            "source_name": "dragdrop_detector_arts",
+            "geometry": {
+              "x": "298",
+              "y": "139",
+              "width": "44",
+              "height": "44",
+              "cell_width": "22",
+              "cell_height": "22",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "12": {
+            "source_name": "dragdrop_detector_anoms",
+            "geometry": {
+              "x": "349",
+              "y": "113",
+              "width": "44",
+              "height": "44",
+              "cell_width": "22",
+              "cell_height": "22",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "13": {
+            "source_name": "dragdrop_pnv",
+            "geometry": {
+              "x": "400",
+              "y": "86",
+              "width": "44",
+              "height": "44",
+              "cell_width": "22",
+              "cell_height": "22",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "14": {
+            "source_name": "dragdrop_shotgun",
+            "geometry": {
+              "x": "12",
+              "y": "136",
+              "width": "264",
+              "height": "88",
+              "cell_width": "43",
+              "cell_height": "44",
+              "rows_num": "2",
+              "cols_num": "6"
+            }
+          },
+          "15": {
+            "source_name": "dragdrop_biodev",
+            "geometry": {
+              "x": "502",
+              "y": "139",
+              "width": "44",
+              "height": "44",
+              "cell_width": "22",
+              "cell_height": "22",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          }
+        },
+        "native_container_count": 15,
+        "active_physical_slot_count": 10,
+        "empty_physical_slots": [
+          4,
+          6,
+          8,
+          10,
+          11
+        ],
+        "bag_parent": {
+          "x": "572",
+          "y": "8",
+          "width": "440",
+          "height": "760"
+        },
+        "bag_local": {
+          "x": "10",
+          "y": "20",
+          "width": "434",
+          "height": "736",
+          "cell_width": "32",
+          "cell_height": "32",
+          "rows_num": "23",
+          "cols_num": "13"
+        },
+        "bag_absolute": {
+          "x": 582.0,
+          "y": 28.0
+        },
+        "belt": {
+          "x": "7",
+          "y": "394",
+          "width": "294",
+          "height": "100",
+          "cell_width": "38",
+          "cell_height": "38",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "297",
+            "y": "660",
+            "width": "44",
+            "height": "44",
+            "cell_width": "22",
+            "cell_height": "22",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "349",
+            "y": "687",
+            "width": "44",
+            "height": "44",
+            "cell_width": "22",
+            "cell_height": "22",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "400",
+            "y": "713",
+            "width": "44",
+            "height": "44",
+            "cell_width": "22",
+            "cell_height": "22",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "451",
+            "y": "687",
+            "width": "44",
+            "height": "44",
+            "cell_width": "22",
+            "cell_height": "22",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "502",
+            "y": "660",
+            "width": "44",
+            "height": "44",
+            "cell_width": "22",
+            "cell_height": "22",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ],
+        "back_geometry": {
+          "x": "0",
+          "y": "0",
+          "width": "1024",
+          "height": "768",
+          "stretch": "1"
+        },
+        "back_logical_texture": "ui\\amk_ui_base_texture",
+        "back_texture_rect": {
+          "x": "0",
+          "y": "234",
+          "width": "1024",
+          "height": "790"
+        },
+        "outfit_immunity_list": {
+          "x": "0",
+          "y": "0",
+          "width": "210",
+          "height": "272"
+        },
+        "outfit_native_scroll": {
+          "x": "0",
+          "y": "0",
+          "width": "210",
+          "height": "272"
+        }
+      }
+    },
+    {
+      "kind": "inventory",
+      "profile": "project_x_medium",
+      "source": "gamedata/skins_ui/inventory/project_x_medium/config/ui/inventory_new_16.xml",
+      "source_sha256": "53f8c3816078a91562bc2abcc74ef23384fe6d247b288c9bf3d5648d8b9967fb",
+      "source_bytes": 13019,
+      "target": "ui/op22_profiles/inventory/project_x_medium/inventory_new_16.xml",
+      "target_sha256": "af51fa3a746829ff13bc2cf3fcffe3b77b5c5967445b4db62fb7882b8a368c9f",
+      "target_bytes": 21637,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 12,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 9
+      },
+      "native_schema_adaptations": [
+        "native indexed 15 physical slots; 10 cloned authored named geometry, 5 empty; physical ID order preserved, original named controls unchanged",
+        "native-required structural fallback item_colors",
+        "native-required structural fallback gamepad_legend",
+        "native-required structural fallback ui_c_navi_inventory",
+        "bag condition_progress_bar alias of authored show_condition_bar",
+        "five original quick reference grids with existing native no-custom-placement/no-grouping flags, 14 belt cells",
+        "native-only outfit scroll_view from original list bounds; nine existing native plain rows mapped original icon/label geometry. Does not recreate original four independent value/modifier columns or exact legacy outfit subimage; explicit runtime limitation."
+      ],
+      "native_fallbacks": [
+        {
+          "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_configs_a01\\ui\\inventory_new_16.xml",
+          "sha256": "6b376989b60dbb9214226fe6c78814a6f08a2472525a0cf15c0d86bceaa1c938"
+        }
+      ],
+      "required_paths_verified": [
+        "item_colors",
+        "properties_box",
+        "main",
+        "gamepad_legend",
+        "belt_slots",
+        "back",
+        "bottom_static",
+        "inventory_slot_wnd",
+        "dragdrop_bag",
+        "dragdrop_belt",
+        "bag_static",
+        "money_static",
+        "descr_static",
+        "character_frame_window",
+        "progress_background",
+        "progress_back_rank",
+        "progress_bar_health",
+        "progress_bar_psy",
+        "progress_bar_radiation",
+        "progress_bar_rank",
+        "static_personal",
+        "outfit_info",
+        "outfit_info/scroll_view",
+        "rank",
+        "rank/pic",
+        "time_static",
+        "time_static_str",
+        "exit_button",
+        "ui_c_navi_inventory",
+        "dragdrop_quick0",
+        "dragdrop_quick1",
+        "dragdrop_quick2",
+        "dragdrop_quick3",
+        "dragdrop_quick4"
+      ],
+      "geometry": {
+        "physical_slot_mapping": {
+          "1": {
+            "source_name": "dragdrop_knife",
+            "geometry": {
+              "x": "13",
+              "y": "32",
+              "width": "96",
+              "height": "88",
+              "cell_width": "31",
+              "cell_height": "40",
+              "rows_num": "2",
+              "cols_num": "3"
+            }
+          },
+          "2": {
+            "source_name": "dragdrop_pistol",
+            "geometry": {
+              "x": "125",
+              "y": "32",
+              "width": "96",
+              "height": "80",
+              "cell_width": "31",
+              "cell_height": "40",
+              "rows_num": "2",
+              "cols_num": "3"
+            }
+          },
+          "3": {
+            "source_name": "dragdrop_automatic",
+            "geometry": {
+              "x": "14",
+              "y": "260",
+              "width": "216",
+              "height": "88",
+              "cell_width": "34",
+              "cell_height": "43",
+              "rows_num": "2",
+              "cols_num": "6"
+            }
+          },
+          "5": {
+            "source_name": "dragdrop_apparatus",
+            "geometry": {
+              "x": "407",
+              "y": "114",
+              "width": "36",
+              "height": "48",
+              "cell_width": "18",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "7": {
+            "source_name": "dragdrop_outfit",
+            "geometry": {
+              "x": "254",
+              "y": "200",
+              "width": "240",
+              "height": "456",
+              "cell_width": "120",
+              "cell_height": "152",
+              "rows_num": "3",
+              "cols_num": "2"
+            }
+          },
+          "9": {
+            "source_name": "dragdrop_detector_arts",
+            "geometry": {
+              "x": "254",
+              "y": "140",
+              "width": "36",
+              "height": "48",
+              "cell_width": "18",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "12": {
+            "source_name": "dragdrop_detector_anoms",
+            "geometry": {
+              "x": "305",
+              "y": "114",
+              "width": "36",
+              "height": "48",
+              "cell_width": "18",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "13": {
+            "source_name": "dragdrop_pnv",
+            "geometry": {
+              "x": "356",
+              "y": "87",
+              "width": "36",
+              "height": "48",
+              "cell_width": "18",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "14": {
+            "source_name": "dragdrop_shotgun",
+            "geometry": {
+              "x": "14",
+              "y": "136",
+              "width": "216",
+              "height": "88",
+              "cell_width": "34",
+              "cell_height": "43",
+              "rows_num": "2",
+              "cols_num": "6"
+            }
+          },
+          "15": {
+            "source_name": "dragdrop_biodev",
+            "geometry": {
+              "x": "458",
+              "y": "140",
+              "width": "36",
+              "height": "48",
+              "cell_width": "18",
+              "cell_height": "24",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          }
+        },
+        "native_container_count": 15,
+        "active_physical_slot_count": 10,
+        "empty_physical_slots": [
+          4,
+          6,
+          8,
+          10,
+          11
+        ],
+        "bag_parent": {
+          "x": "523",
+          "y": "8",
+          "width": "490",
+          "height": "760"
+        },
+        "bag_local": {
+          "x": "0",
+          "y": "21",
+          "width": "496",
+          "height": "736",
+          "cell_width": "24",
+          "cell_height": "32",
+          "rows_num": "23",
+          "cols_num": "20"
+        },
+        "bag_absolute": {
+          "x": 523.0,
+          "y": 29.0
+        },
+        "belt": {
+          "x": "10",
+          "y": "391",
+          "width": "210",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "42",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "254",
+            "y": "655",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "305",
+            "y": "680",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "356",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "407",
+            "y": "680",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "458",
+            "y": "655",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ],
+        "back_geometry": {
+          "x": "0",
+          "y": "0",
+          "width": "1024",
+          "height": "768",
+          "stretch": "1"
+        },
+        "back_logical_texture": "ui\\amk_ui_base_texture_16",
+        "back_texture_rect": {
+          "x": "0",
+          "y": "234",
+          "width": "1024",
+          "height": "790"
+        },
+        "outfit_immunity_list": {
+          "x": "0",
+          "y": "0",
+          "width": "210",
+          "height": "272"
+        },
+        "outfit_native_scroll": {
+          "x": "0",
+          "y": "0",
+          "width": "210",
+          "height": "272"
+        }
+      }
+    },
+    {
+      "kind": "inventory",
+      "profile": "project_x_medium",
+      "source": "gamedata/skins_ui/inventory/project_x_medium/config/ui/inventory_new_21.xml",
+      "source_sha256": "c209889410e339acc51acdf7226fbbd452c5ee3c5db52a78b6c4903a2049cf19",
+      "source_bytes": 13015,
+      "target": "ui/op22_profiles/inventory/project_x_medium/inventory_new_21.xml",
+      "target_sha256": "c606b5014f7ab1752876e50d066f9d58751b5f6d6f171a4f1c1737ee743c1fdc",
+      "target_bytes": 21631,
+      "normalization": {
+        "input_encoding": "utf8",
+        "legacy_unquoted_attrs_quoted": 12,
+        "pseudo_comments_removed": 0,
+        "comments_omitted": 9
+      },
+      "native_schema_adaptations": [
+        "native indexed 15 physical slots; 10 cloned authored named geometry, 5 empty; physical ID order preserved, original named controls unchanged",
+        "native-required structural fallback item_colors",
+        "native-required structural fallback gamepad_legend",
+        "native-required structural fallback ui_c_navi_inventory",
+        "bag condition_progress_bar alias of authored show_condition_bar",
+        "five original quick reference grids with existing native no-custom-placement/no-grouping flags, 14 belt cells",
+        "native-only outfit scroll_view from original list bounds; nine existing native plain rows mapped original icon/label geometry. Does not recreate original four independent value/modifier columns or exact legacy outfit subimage; explicit runtime limitation."
+      ],
+      "native_fallbacks": [
+        {
+          "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_configs_a01\\ui\\inventory_new_16.xml",
+          "sha256": "6b376989b60dbb9214226fe6c78814a6f08a2472525a0cf15c0d86bceaa1c938"
+        }
+      ],
+      "required_paths_verified": [
+        "item_colors",
+        "properties_box",
+        "main",
+        "gamepad_legend",
+        "belt_slots",
+        "back",
+        "bottom_static",
+        "inventory_slot_wnd",
+        "dragdrop_bag",
+        "dragdrop_belt",
+        "bag_static",
+        "money_static",
+        "descr_static",
+        "character_frame_window",
+        "progress_background",
+        "progress_back_rank",
+        "progress_bar_health",
+        "progress_bar_psy",
+        "progress_bar_radiation",
+        "progress_bar_rank",
+        "static_personal",
+        "outfit_info",
+        "outfit_info/scroll_view",
+        "rank",
+        "rank/pic",
+        "time_static",
+        "time_static_str",
+        "exit_button",
+        "ui_c_navi_inventory",
+        "dragdrop_quick0",
+        "dragdrop_quick1",
+        "dragdrop_quick2",
+        "dragdrop_quick3",
+        "dragdrop_quick4"
+      ],
+      "geometry": {
+        "physical_slot_mapping": {
+          "1": {
+            "source_name": "dragdrop_knife",
+            "geometry": {
+              "x": "27",
+              "y": "15",
+              "width": "72",
+              "height": "84",
+              "cell_width": "24",
+              "cell_height": "42",
+              "rows_num": "2",
+              "cols_num": "3"
+            }
+          },
+          "2": {
+            "source_name": "dragdrop_pistol",
+            "geometry": {
+              "x": "132",
+              "y": "15",
+              "width": "72",
+              "height": "84",
+              "cell_width": "24",
+              "cell_height": "42",
+              "rows_num": "2",
+              "cols_num": "3"
+            }
+          },
+          "3": {
+            "source_name": "dragdrop_automatic",
+            "geometry": {
+              "x": "34",
+              "y": "248",
+              "width": "162",
+              "height": "96",
+              "cell_width": "27",
+              "cell_height": "48",
+              "rows_num": "2",
+              "cols_num": "6"
+            }
+          },
+          "5": {
+            "source_name": "dragdrop_apparatus",
+            "geometry": {
+              "x": "403",
+              "y": "119",
+              "width": "32",
+              "height": "60",
+              "cell_width": "16",
+              "cell_height": "30",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "7": {
+            "source_name": "dragdrop_outfit",
+            "geometry": {
+              "x": "254",
+              "y": "200",
+              "width": "240",
+              "height": "456",
+              "cell_width": "120",
+              "cell_height": "152",
+              "rows_num": "3",
+              "cols_num": "2"
+            }
+          },
+          "9": {
+            "source_name": "dragdrop_detector_arts",
+            "geometry": {
+              "x": "268",
+              "y": "151",
+              "width": "32",
+              "height": "60",
+              "cell_width": "16",
+              "cell_height": "30",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "12": {
+            "source_name": "dragdrop_detector_anoms",
+            "geometry": {
+              "x": "313",
+              "y": "119",
+              "width": "32",
+              "height": "60",
+              "cell_width": "16",
+              "cell_height": "30",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "13": {
+            "source_name": "dragdrop_pnv",
+            "geometry": {
+              "x": "358",
+              "y": "87",
+              "width": "32",
+              "height": "60",
+              "cell_width": "16",
+              "cell_height": "30",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          },
+          "14": {
+            "source_name": "dragdrop_shotgun",
+            "geometry": {
+              "x": "34",
+              "y": "124",
+              "width": "162",
+              "height": "96",
+              "cell_width": "27",
+              "cell_height": "48",
+              "rows_num": "2",
+              "cols_num": "6"
+            }
+          },
+          "15": {
+            "source_name": "dragdrop_biodev",
+            "geometry": {
+              "x": "448",
+              "y": "151",
+              "width": "32",
+              "height": "60",
+              "cell_width": "16",
+              "cell_height": "30",
+              "rows_num": "2",
+              "cols_num": "2"
+            }
+          }
+        },
+        "native_container_count": 15,
+        "active_physical_slot_count": 10,
+        "empty_physical_slots": [
+          4,
+          6,
+          8,
+          10,
+          11
+        ],
+        "bag_parent": {
+          "x": "523",
+          "y": "8",
+          "width": "490",
+          "height": "760"
+        },
+        "bag_local": {
+          "x": "0",
+          "y": "25",
+          "width": "496",
+          "height": "722",
+          "cell_width": "24",
+          "cell_height": "38",
+          "rows_num": "19",
+          "cols_num": "20"
+        },
+        "bag_absolute": {
+          "x": 523.0,
+          "y": 33.0
+        },
+        "belt": {
+          "x": "7",
+          "y": "363",
+          "width": "217",
+          "height": "112",
+          "cell_width": "31",
+          "cell_height": "56",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "268",
+            "y": "632",
+            "width": "32",
+            "height": "60",
+            "cell_width": "16",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "313",
+            "y": "664",
+            "width": "32",
+            "height": "60",
+            "cell_width": "16",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "358",
+            "y": "696",
+            "width": "32",
+            "height": "60",
+            "cell_width": "16",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "403",
+            "y": "664",
+            "width": "32",
+            "height": "60",
+            "cell_width": "16",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "448",
+            "y": "632",
+            "width": "32",
+            "height": "60",
+            "cell_width": "16",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ],
+        "back_geometry": {
+          "x": "0",
+          "y": "0",
+          "width": "1024",
+          "height": "768",
+          "stretch": "1"
+        },
+        "back_logical_texture": "ui\\amk_ui_base_texture_21",
+        "back_texture_rect": {
+          "x": "0",
+          "y": "234",
+          "width": "1024",
+          "height": "790"
+        },
+        "outfit_immunity_list": {
+          "x": "0",
+          "y": "0",
+          "width": "210",
+          "height": "272"
+        },
+        "outfit_native_scroll": {
+          "x": "0",
+          "y": "0",
+          "width": "210",
+          "height": "272"
+        }
+      }
+    }
+  ],
+  "critical_native_requirements": {
+    "quick_hud_original_width_exact": "all profiles preserve exact original width; native renderer must allow total width+8 centered overflow only under original profile gate. Existing width guard otherwise rejects. No geometry widening.",
+    "native_ui_texture_descriptor": "logical file_name and descriptor rectangles remain authored; manager/VFS must map matching original profile DDS, not base atlas. Original inventory direct texture references preserved; profile-aware mapping necessary.",
+    "native_inventory_slots": "15 actual indexes, 10 lists (1/2/3/5/7/9/12/13/14/15), five empty, 14 belt, five quick refs; original geometry and bag parent local semantics preserved. Existing native required structural nodes/condition attrs only.",
+    "native_outfit_info": "original list bounds preserved, compatibility rows use native combined text rather than exact four original columns. Do not claim exact outfit data rendering/subimage.",
+    "native_car_panel": "native-only extra widgets copied from current compatible XML; original health geometry exact, vehicle full visual parity not tested.",
+    "legacy_hud_widgets": "raw authored clock/radiation/exo/etc geometry present; current native consumer support is separate; do not claim all rendered from data-only."
+  },
+  "asset_texture_expected": {
+    "huds/default_hud": {
+      "textures/ui/ui_hud.dds": {
+        "bytes": 2097280,
+        "crc32": "bbe13801",
+        "dds_wh": [
+          2048,
+          1024
+        ],
+        "sha256": "0488dd92071b54396ae18cc7e8c32bd1e760b00c23ff3ad5d2a1d963ab937c15"
+      }
+    },
+    "huds/cop": {
+      "textures/ui/ui_hud.dds": {
+        "bytes": 1048704,
+        "crc32": "0980924a",
+        "dds_wh": [
+          1024,
+          1024
+        ],
+        "sha256": "4e2e0f13496a5df382d73b337411b489f59020baa63f252a7ffba1d34e45d831"
+      }
+    },
+    "inventory/default_medium": {
+      "textures/ui/amk_ui_base_texture.dds": {
+        "bytes": 1048704,
+        "crc32": "4e1c338a",
+        "dds_wh": [
+          1024,
+          1024
+        ],
+        "sha256": "42da233a71a535f18d0fd4528954db7cfdcb3142a4bab6525d864d899d30eec7"
+      },
+      "textures/ui/amk_ui_base_texture_16.dds": {
+        "bytes": 1048704,
+        "crc32": "4270f0ea",
+        "dds_wh": [
+          1024,
+          1024
+        ],
+        "sha256": "8c9da829c33a4c7959a7dc47142a4070dfe9bc4dd9eec3dbfaeac6cfed7fa4f5"
+      },
+      "textures/ui/amk_ui_base_texture_21.dds": {
+        "bytes": 1048704,
+        "crc32": "f1809060",
+        "dds_wh": [
+          1024,
+          1024
+        ],
+        "sha256": "ccdb380f194e2793d282319998d37e6a6cb6e0a1d96b0a5bb9af5f739d852f95"
+      }
+    },
+    "inventory/project_x_medium": {
+      "textures/ui/amk_ui_base_texture.dds": {
+        "bytes": 1048704,
+        "crc32": "c3669360",
+        "dds_wh": [
+          1024,
+          1024
+        ],
+        "sha256": "b71c18084fb75f843e3305c48beef49f8ff9a10329a2e28a47cf002a59208e62"
+      },
+      "textures/ui/amk_ui_base_texture_16.dds": {
+        "bytes": 1048704,
+        "crc32": "c3713d1e",
+        "dds_wh": [
+          1024,
+          1024
+        ],
+        "sha256": "f2807f4a730a45c715d9f8d62db9b0e6bcc109263c84d100f3f484ed34ffd6d5"
+      },
+      "textures/ui/amk_ui_base_texture_21.dds": {
+        "bytes": 1048704,
+        "crc32": "0d036929",
+        "dds_wh": [
+          1024,
+          1024
+        ],
+        "sha256": "2b01b3c35551caab476cafd37f26a8f0f6d2a5133ca7df6ad8826d47159fb3b9"
+      }
+    }
+  },
+  "native_source_anchors": [
+    "UIInventoryWnd.cpp: UI bag attach parent/InitSlots/Op22InitQuickSlots",
+    "UIActorMenuBase.cpp:131-210, physical slot index i-1 maps native i",
+    "UIHelperGame.cpp:31-88, condition_progress_bar/actual bag/belt/grid flags",
+    "UIOutfitInfo.cpp:186-228 required native scroll and plain rows",
+    "UIMainIngameWnd.cpp:1952-1998 required quick panel, 5 entries size/cell/indent",
+    "UIMainIngameWnd.cpp:2020-2086 center reflow; original width+8 conflict requires native bridge gate",
+    "UICarPanel.cpp:12-39 mandatory wrapper/health/fuel/lamp/speed"
+  ],
+  "limits": [
+    "No native binaries, scripts, original files, normal profile or game runtime changed.",
+    "No claim original full UI functionality or exact runtime appearance before native profile bridge and visible actual tests.",
+    "Current project_x and default medium exact authored source geometry, no pretend profile API or asset discovery."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "patch_sha256": "ed59fa8bcba6034523b1816f084adacad32917aab76afab13e387c089d39496c",
+  "requires_native_patch_sha256": "8e31ba04ba06bf3628db949e8b219652173ea4bc73eb7ed59ff9a9224c5a1a3c",
+  "files": [
+    {
+      "file": "gamedata/configs/system.ltx",
+      "before_sha256": "fdf26bc3a8ffb3ac667d4033e1a6d2a377394744b4d603b397740bc70fad2864",
+      "after_sha256": "e0aa95ff13a052a1649b1cc369a5bae1cf5b8ded844491eceb548c1583cb4975"
+    }
+  ],
+  "scope": "Append one explicit OP loading pause compatibility opt-in to exact Wave18/19 isolated config. Stage only in separate candidate configuration; never apply to shared Wave18/19 or original install. Default false when absent."
+}

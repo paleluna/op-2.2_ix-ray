@@ -1,0 +1,159 @@
+namespace
+{
+bool Op22ProfileWidgetsEnabled()
+{
+    if (!LegacyUIProfilesEnabled() || !Op22HudProfiles().Enabled() || !pSettings ||
+        !pSettings->line_exist("op22_compatibility", "legacy_ui_profile_widgets")) return false;
+    const char* gate = pSettings->r_string("op22_compatibility","legacy_ui_profile_widgets");
+    return gate && xr_strcmp(gate,"true") == 0;
+}
+// OP 1.0 detector-anomaly physical slot 11, IX OP layout +1 = 12.
+// The stock enum calls 12 a helmet slot; do not use modern DEVICE_SLOT 9.
+constexpr u16 Op22RadiationDetectorSlot = HELMET_SLOT;
+static_assert(Op22RadiationDetectorSlot == 12);
+bool Op22HasRadiationDetector(const CActor& actor)
+{
+    return actor.inventory().ItemFromSlot(Op22RadiationDetectorSlot) != nullptr;
+}
+bool Op22ReadHudThresholds(const char* key, xr_vector<float>& out)
+{
+    out.clear();
+    constexpr const char* section = "main_ingame_indicators_thresholds";
+    if (!pSettings || !pSettings->line_exist(section,key)) return false;
+    const char* text = pSettings->r_string(section,key);
+    if (!text || !*text) return false;
+    const int count = _GetItemCount(text);
+    if (count < 2 || count > 32) return false;
+    xr_vector<float> tmp;
+    for (int i=0; i<count; ++i)
+    {
+        string32 item;
+        _GetItem(text,i,item);
+        char* end = nullptr;
+        const float v = std::strtof(item,&end);
+        if (end == item || !std::isfinite(v)) return false;
+        while (*end && std::isspace(static_cast<unsigned char>(*end))) ++end;
+        if (*end || (!tmp.empty() && v <= tmp.back())) return false;
+        tmp.push_back(v);
+    }
+    out = std::move(tmp); return true;
+}
+u32 Op22HudWarningColor(const xr_vector<float>& thresholds,float value)
+{
+    if (thresholds.size()<2 || !std::isfinite(value) || value<thresholds.front() ||
+        !(thresholds.back()>thresholds.front())) return 0x00ffffff;
+    // Original highest threshold <= value; color uses that threshold, not raw value.
+    const auto it = std::upper_bound(thresholds.begin(),thresholds.end(),value);
+    const float t = *(it-1);
+    const float f = 2.f*(t-thresholds.front())/(thresholds.back()-thresholds.front());
+    return color_argb(0xff,static_cast<u32>(std::clamp(255.f*f,0.f,255.f)),
+        static_cast<u32>(std::clamp(255.f*(2.f-f),0.f,255.f)),0);
+}
+bool Op22HudDangerNext(bool shown,float radiation,bool detector,const xr_vector<float>& thresholds)
+{
+    if (!std::isfinite(radiation) || thresholds.empty() || radiation < thresholds.front()) return false;
+    // Original hysteresis: >= .7 resolves detector state, middle band retains previous visibility.
+    if (radiation >= .7f) return detector;
+    return shown;
+}
+float Op22HudWeightCapacity(const CActor& actor)
+{
+    const CInventory& inventory = actor.inventory();
+    float v = inventory.GetMaxWeight();
+    if (const auto* outfit = actor.GetOutfit())
+        v += outfit->m_additional_weight2 * outfit->GetCondition();
+    // Display-only parity of old CActor capacity: authored belt artifact
+    // additional_weight, unscaled; NOT modern additional_inventory_weight,
+    // condition-scaling, backpack contribution, or gameplay carry changes.
+    for (const PIItem item : inventory.m_belt)
+    {
+        const auto* artefact = item ? item->cast_artefact() : nullptr;
+        if (artefact)
+        {
+            const char* sect = artefact->cNameSect().c_str();
+            v += READ_IF_EXISTS(pSettings,r_float,sect,"additional_weight",0.f);
+        }
+    }
+    return v;
+}
+}
+void CUIMainIngameWnd::InitOp22ProfileWidgets(CUIXml& xml)
+{
+    m_op22LegacyProfileWidgets = Op22ProfileWidgetsEnabled() && IsGameTypeSingle();
+    if (!m_op22LegacyProfileWidgets) return;
+    if (UIZoneMap && !IsCompassBarMode())
+        m_op22HudClock = UIHelper::CreateStatic(xml,"static_hud_time",&UIZoneMap->Background(),false);
+    m_op22RadiationRoot = UIHelper::CreateStatic(xml,"static_radiation",this,false);
+    if (m_op22RadiationRoot)
+        m_op22RadiationBar = UIHelper::CreateProgressBar(xml,"progress_bar_radiation",m_op22RadiationRoot,false);
+    m_op22RadiationDanger = UIHelper::CreateStatic(xml,"static_radiation_danger",this,false);
+    if (m_op22RadiationDanger)
+    {
+        m_op22RadiationDanger->SetTextST("st_radiation_danger");
+        m_op22RadiationDanger->Show(false);
+    }
+    if (m_UIIcons)
+    {
+        m_op22WeightWarning = UIHelper::CreateStatic(xml,"weight_current_static",nullptr,false);
+        if (m_op22WeightWarning) m_op22WeightWarning->Show(false);
+        m_op22ExoWarning = UIHelper::CreateStatic(xml,"exo_charge_static",nullptr,false);
+        if (m_op22ExoWarning) m_op22ExoWarning->Show(false);
+    }
+    Op22ReadHudThresholds("weight",m_op22WeightThresholds);
+    Op22ReadHudThresholds("exo_charge",m_op22ExoThresholds);
+}
+void CUIMainIngameWnd::UpdateOp22ProfileWidgets(CActor* actor)
+{
+    if (!m_op22LegacyProfileWidgets) return;
+    if (!actor)
+    {
+        ResetOp22ProfileWidgets(); return;
+    }
+    if (m_op22HudClock)
+        m_op22HudClock->SetText(InventoryUtilities::GetGameTimeAsString(InventoryUtilities::etpTimeToMinutes).c_str());
+    const float radiation = actor->conditions().GetRadiation();
+    const bool detector = Op22HasRadiationDetector(*actor);
+    if (m_op22RadiationBar)
+        m_op22RadiationBar->SetProgressPos(detector && std::isfinite(radiation) ? 100.f*radiation : 0.f);
+    if (Device.dwFrame % 5) return;
+    const auto found = m_Thresholds.find(ewiRadiation);
+    const xr_vector<float> empty;
+    const auto& radThresholds = found != m_Thresholds.end() ? found->second : empty;
+    if (UIRadiaitionIcon)
+        SetWarningIconColorUI(UIRadiaitionIcon,detector ? Op22HudWarningColor(radThresholds,radiation) : 0x00ffffff);
+    if (m_op22RadiationDanger)
+        m_op22RadiationDanger->Show(Op22HudDangerNext(m_op22RadiationDanger->IsShown(),radiation,detector,radThresholds));
+    if (m_op22WeightWarning)
+    {
+        const float capacity=Op22HudWeightCapacity(*actor);
+        const float total=actor->inventory().TotalWeight();
+        const u32 color = std::isfinite(capacity) && capacity>0.f && std::isfinite(total) ?
+            Op22HudWarningColor(m_op22WeightThresholds,total*100.f/capacity) : 0x00ffffff;
+        SetWarningIconColorUI(m_op22WeightWarning,color);
+    }
+    if (m_op22ExoWarning)
+    {
+        // Original checks equipped typed exoskeleton only, including zero/absent battery.
+        const auto* exo=dynamic_cast<const CExoOutfit*>(actor->GetOutfit());
+        const u32 color=exo ? Op22HudWarningColor(m_op22ExoThresholds,1.f-exo->BatteryCharge()) : 0x00ffffff;
+        SetWarningIconColorUI(m_op22ExoWarning,color);
+    }
+}
+void CUIMainIngameWnd::ResetOp22ProfileWidgets()
+{
+    if (!m_op22LegacyProfileWidgets) return;
+    if (m_op22RadiationBar) m_op22RadiationBar->SetProgressPos(0.f);
+    if (m_op22RadiationDanger) m_op22RadiationDanger->Show(false);
+    if (UIRadiaitionIcon) SetWarningIconColorUI(UIRadiaitionIcon,0x00ffffff);
+    if (m_op22WeightWarning) SetWarningIconColorUI(m_op22WeightWarning,0x00ffffff);
+    if (m_op22ExoWarning) SetWarningIconColorUI(m_op22ExoWarning,0x00ffffff);
+}
+void CUIMainIngameWnd::DestroyOp22ProfileWarnings()
+{
+    for (CUIStatic** ptr : {&m_op22WeightWarning,&m_op22ExoWarning})
+    {
+        if (!*ptr) continue;
+        if ((*ptr)->GetParent() && m_UIIcons) m_UIIcons->RemoveWindow(*ptr);
+        xr_delete(*ptr);
+    }
+}

@@ -1,0 +1,369 @@
+{
+  "status": "SEALED PENDING COMBINED P1 native HUD widgets plus common scale atlas, no apply/build/stage until P0 V5 actual full qualified and root GO. Never mix with V5 repeat. Existing 28 additional profiles unqualified, not included.",
+  "P0_V5_source_manifest_sha256": "60f3952f61f9e18f274e437b163146aa215ee0cdd37ae7d7c5a20185cd1ea728",
+  "P1_widget_source_model": {
+    "path": "pending-candidates/wave29-original-hud-widgets-p1-source/manifest.sealed.json",
+    "sha256": "01494f9d7c6071a6509af66b17ba5a80974aaccd0dccf6c6eb2d10fd4801787e"
+  },
+  "P1_scale_source_data_model": {
+    "path": "pending-candidates/wave29-original-inventory-scale-atlas-p1/manifest.sealed.json",
+    "sha256": "21004ebe83d21aaa421a3c05f43b237a8167d18f3a8da130f2fe2682937e8cb4"
+  },
+  "native_patch": {
+    "path": "pending-candidates/wave29-original-ui-p1-combined/candidate.patch",
+    "sha256": "a9dde5a9c2804f351e1039c28fc0dbc2c1f32f4cc1635aec447f130ac28396b9",
+    "source_files": {
+      "src/xrGame/ui/UIMainIngameWnd.cpp": {
+        "pre_sha256": "b65385820a5653569d1f3c881d50228d11042df9bea35e7c04fe5820072a98fc",
+        "post_sha256": "b8c076a491bde6ce6cd27f4d787b459031065da7e47ac4a9e48f89224c96a017",
+        "bytes": 93948
+      },
+      "src/xrGame/ui/UIMainIngameWnd.h": {
+        "pre_sha256": "136f10dcee42643603a32080c051ac0be53a0b3048726a0bc8b92d2cd6c78298",
+        "post_sha256": "13cd2c5b7b8bda6517b03468a1e6e7f4b6c1814ee8e5852adb2a9f181e17e29f",
+        "bytes": 11400
+      },
+      "src/xrGame/MainMenu.cpp": {
+        "pre_sha256": "7481fb283a37fa2e94554132d00d81e9f99227c00151c8d9ee3b6dbef5f513f4",
+        "post_sha256": "03309693dcfa8d516bf4e30d9d94f14c5c6581b4334386154f468099d06bd4b1",
+        "bytes": 23291
+      },
+      "src/xrUI/UITextureMaster.cpp": {
+        "pre_sha256": "c0e2460e5b8bf2afc552c85d576724b55c36c487fc27d38aed5c10a7a32918db",
+        "post_sha256": "57c8c7b2fd3d79e0a81dbfe447a0f5606db31000455c79823f74c0bd721101ab",
+        "bytes": 12925
+      },
+      "src/xrUI/UITextureMaster.h": {
+        "pre_sha256": "a2e9d4fd2a0c05c27c52b86e99c2311de74983a1d1ab7571ea4bed3ff49e4469",
+        "post_sha256": "c2f3016b46e934ef18b14515cea13c04e9a7e9bde7be07fb7918d48a7f8195d3",
+        "bytes": 2561
+      }
+    },
+    "apply_check_on_actual_V5_source": 0
+  },
+  "config": {
+    "source_P0_count": 5318,
+    "source_P0_tree_sha256": "0a82e77568b66f0a87a1f08f91fe0e4067a312dee5a65674064ac29d50dec7dd",
+    "sole_existing_file_modified": {
+      "target": "system.ltx",
+      "pre_sha256": "ca5143c447b5ab5f7b8f495b4800ca26c0c2460645e89cf2e78a8f925aeb8f87",
+      "post_sha256": "3efabaccd19c243a581dfee969b89c4f5127c856977a91ecb65f47a7ac6b594c",
+      "payload": "pending-candidates/wave29-original-ui-p1-combined/system.ltx",
+      "exact_delta": "two new P1 gates true, all prior flags untouched"
+    },
+    "one_new_file": {
+      "source_payload": "pending-candidates/wave29-original-inventory-scale-atlas-p1/op22_scale_atlas.xml",
+      "target": "ui/op22_profiles/inventory/op22_scale_atlas.xml",
+      "sha256": "8749346f089b4b19093d64b0b7ea0ec965d7779cc9712de37fd833a5ef04dfb1",
+      "bytes": 822,
+      "exact_common_original_xml_sha256": "1c4676af561c23ede07dee57bfa6ae56dbf3f5ac72ded3780564a77abadfe774",
+      "existing_base_xml_sha256": "cd94519235c38344dfb0433c99dfe401e7f70ae7f67a79ecf15db351f3e803a1",
+      "all9_absent_from_current_registry_config": true,
+      "exact_original_common_dds": {
+        "path": "gamedata/textures/ui/ui_inventory2.dds",
+        "sha256": "c624d7d724359cfd78839ce08161f6ae355538b5216568091906d61604fa7fab",
+        "bytes": 2097280,
+        "width": 2048,
+        "height": 1024,
+        "DXT5": true,
+        "original_archive_crc32": "39381d9f"
+      },
+      "regions": [
+        {
+          "id": "ui_scale_red_2",
+          "x": 1035,
+          "y": 965,
+          "width": 197,
+          "height": 14
+        },
+        {
+          "id": "ui_scale_green_2",
+          "x": 1035,
+          "y": 986,
+          "width": 197,
+          "height": 14
+        },
+        {
+          "id": "ui_scale_yellow_2",
+          "x": 1035,
+          "y": 1007,
+          "width": 197,
+          "height": 14
+        },
+        {
+          "id": "ui_scale_red_3",
+          "x": 1119,
+          "y": 697,
+          "width": 14,
+          "height": 197
+        },
+        {
+          "id": "ui_scale_green_3",
+          "x": 1140,
+          "y": 697,
+          "width": 14,
+          "height": 197
+        },
+        {
+          "id": "ui_scale_yellow_3",
+          "x": 1161,
+          "y": 697,
+          "width": 14,
+          "height": 197
+        },
+        {
+          "id": "ui_scale_red_21",
+          "x": 1035,
+          "y": 902,
+          "width": 189,
+          "height": 13
+        },
+        {
+          "id": "ui_scale_green_21",
+          "x": 1035,
+          "y": 923,
+          "width": 189,
+          "height": 13
+        },
+        {
+          "id": "ui_scale_yellow_21",
+          "x": 1035,
+          "y": 944,
+          "width": 189,
+          "height": 13
+        }
+      ],
+      "all45_profile_variant_references": {
+        "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/default_medium/inventory_new.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/default_medium/inventory_new_16.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/default_medium/inventory_new_21.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/project_x_medium/inventory_new.xml": {
+          "ui_scale_red_2": 1,
+          "ui_scale_green_2": 1,
+          "ui_scale_yellow_2": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/project_x_medium/inventory_new_16.xml": {
+          "ui_scale_red_2": 1,
+          "ui_scale_green_2": 1,
+          "ui_scale_yellow_2": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/project_x_medium/inventory_new_21.xml": {
+          "ui_scale_red_21": 1,
+          "ui_scale_green_21": 1,
+          "ui_scale_yellow_21": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/alter_dark/inventory_new.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/alter_dark/inventory_new_16.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/alter_dark/inventory_new_21.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/alter_light/inventory_new.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/alter_light/inventory_new_16.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/alter_light/inventory_new_21.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/alter_medium/inventory_new.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/alter_medium/inventory_new_16.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/alter_medium/inventory_new_21.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/classic_fly_dark/inventory_new.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/classic_fly_dark/inventory_new_16.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/classic_fly_dark/inventory_new_21.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/classic_fly_light/inventory_new.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/classic_fly_light/inventory_new_16.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/classic_fly_light/inventory_new_21.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/classic_fly_medium/inventory_new.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/classic_fly_medium/inventory_new_16.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/classic_fly_medium/inventory_new_21.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default/inventory_new.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default/inventory_new_16.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default/inventory_new_21.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default_light/inventory_new.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default_light/inventory_new_16.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default_light/inventory_new_21.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/homyak_dark/inventory_new.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/homyak_dark/inventory_new_16.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/homyak_dark/inventory_new_21.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/homyak_light/inventory_new.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/homyak_light/inventory_new_16.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/homyak_light/inventory_new_21.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/homyak_medium/inventory_new.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/homyak_medium/inventory_new_16.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/homyak_medium/inventory_new_21.xml": {
+          "ui_scale_red_3": 1,
+          "ui_scale_green_3": 1,
+          "ui_scale_yellow_3": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/project_x_dark/inventory_new.xml": {
+          "ui_scale_red_2": 1,
+          "ui_scale_green_2": 1,
+          "ui_scale_yellow_2": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/project_x_dark/inventory_new_16.xml": {
+          "ui_scale_red_2": 1,
+          "ui_scale_green_2": 1,
+          "ui_scale_yellow_2": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/project_x_dark/inventory_new_21.xml": {
+          "ui_scale_red_21": 1,
+          "ui_scale_green_21": 1,
+          "ui_scale_yellow_21": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/project_x_light/inventory_new.xml": {
+          "ui_scale_red_2": 1,
+          "ui_scale_green_2": 1,
+          "ui_scale_yellow_2": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/project_x_light/inventory_new_16.xml": {
+          "ui_scale_red_2": 1,
+          "ui_scale_green_2": 1,
+          "ui_scale_yellow_2": 1
+        },
+        "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/project_x_light/inventory_new_21.xml": {
+          "ui_scale_red_21": 1,
+          "ui_scale_green_21": 1,
+          "ui_scale_yellow_21": 1
+        }
+      }
+    },
+    "target_count": 5319,
+    "target_tree_sha256": "bf55b455b022314966078274877dffe1d60e7ab7c5e638fdfa58ae31569d4d2a"
+  },
+  "original_assets": "P0 73 source assets same; shared original common atlas DDS byte verified c624d7d724359cfd78839ce08161f6ae355538b5216568091906d61604fa7fab. No shared base/original writes.",
+  "runtime_required": "P1 genuine widget values + visible actual bars and exact native atlas IDs, original geometry screenshots; no unsupported full global warning order or all33 profile claim."
+}

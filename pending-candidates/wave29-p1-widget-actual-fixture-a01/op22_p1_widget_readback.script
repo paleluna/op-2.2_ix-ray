@@ -1,0 +1,89 @@
+-- Isolated read-only P1 HUD observation, two exact source checkpoints, no new game state.
+local APP="_appdata_ixray_wave29_p1_widgetprobe_a01"
+local BASE={cordon={[1]="device_torch",[2]="device_pda",[45821]="wpn_pm",[46346]="bandage",[46344]="medkit",[6099]="ammo_9x18_fmj",[6098]="ammo_20x76_buck",[46345]="bandage",[46343]="ammo_12x70_buck",[46848]="medkit",[6034]="wpn_toz34_short",[6033]="wpn_pm",[39194]="ammo_12x76_dart",[39193]="ammo_9x18_pmm",[39195]="bandage",[39196]="energy_drink",[39198]="beer_a"},exo={[1]="device_torch",[2]="device_pda",[1189]="exo_military_outfit",[1227]="bread",[39450]="wpn_pm"}}
+local S={done=false,failed=false}
+local function guard() return op22_p1_widget_autopause.guard() end
+local function emit(s)assert(guard(),"P1 fixture alias mismatch");local f=assert(io.open(APP.."/op22_p1_widget.probe","a"));f:write(s.."\n");f:close();if type(SemiLog)=="function" then SemiLog("OP22 P1 READONLY "..s)end end
+local function now()return device().dwtime_continual end
+local function id(o)return o and o:id() or 65535 end
+local function finite(n)return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function dist(x,y)return math.sqrt((x.x-y.x)^2+(x.y-y.y)^2+(x.z-y.z)^2)end
+local function size(p)local f=io.open(p,"rb");if not f then return end;local n=f:seek("end");f:close();return n end
+local function p1_dead_hostile_allowed(o)
+ local ok,alive,hp=pcall(function()return o:alive(),o.health end)
+ return ok and type(alive)=="boolean" and finite(hp) and alive==false and hp<=0,alive,hp
+end
+local function safety(a)
+ local p=a:position();assert(a:id()==0 and a:alive() and level.name()=="l01_escape" and p and finite(p.x) and finite(p.y) and finite(p.z) and finite(a.health) and a.health>=.27 and a.radiation<=.2 and a.psy_health>=.5 and not is_god_mode() and not get_console():get_bool("g_no_clip") and a:enemy_see_actor()==false,"unsafe actual actor condition/level")
+ if not S.origin then S.origin={x=p.x,y=p.y,z=p.z};S.hp=a.health end
+ assert(dist(p,S.origin)<.8 and a.health>=S.hp-.004,"native damage or displacement");S.hp=math.max(S.hp,a.health)
+ if S.risk and now()-S.risk<200 then return end;S.risk=now()
+ assert(amk_anoms and type(amk_anoms.get_nearest_anomaly_for_pos)=="function" and type(amk_anoms.is_anomaly)=="function" and type(db.zone_by_name)=="table" and type(db.creatures)=="table" and type(isAliveEntity)=="function","actual risk registry unavailable")
+ local _,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(p);assert(finite(d) and d>=3,"registered anomaly margin")
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid())then local q=z:position();assert(q and dist(p,q)>=6,"actual online anomaly margin")end end
+ for _,o in pairs(db.creatures)do if o and o:id()~=a:id() and isAliveEntity(o)then
+  local q=o:position();assert(q and finite(q.x) and finite(q.y) and finite(q.z),"actual creature position unavailable")
+  local d=dist(p,q);assert(finite(d) and d>=1,"actual collision margin id="..o:id())
+  if d<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy) then
+   local safe,alive,hp=p1_dead_hostile_allowed(o);assert(safe,"near actual hostile or unknown/inconsistent native life state id="..o:id())
+   S.dead_hostile=S.dead_hostile or {};if not S.dead_hostile[o:id()] then S.dead_hostile[o:id()]=true;emit(string.format("P1_NATIVE_HOSTILE_CORPSE_NOT_THREAT id=%d alive=false hp=%.9f distance=%.6f",o:id(),hp,d))end
+  end
+ end end
+end
+local function mode()
+ local f=assert(io.open(APP.."/op22_p1_mode.txt","r"));local t=f:read("*l");local extra=f:read("*l");f:close()
+ assert(not extra and BASE[t],"exact fixture mode absent/invalid")
+ assert(size(APP.."/savedgames/p1_cordon_seed.scop")==3933410 and size(APP.."/savedgames/p1_exo_seed.scop")==2189883,"exact source copy lengths differ")
+ return t
+end
+local function read_inventory(a)
+ local expected=BASE[S.mode];local got,bolt,n={},0,0;local err=nil;local mass=0
+ a:iterate_inventory(function(_,o)
+  local ok,why=pcall(function()
+   local i=o:id();local s=server_object(i)
+   assert(not got[i],"duplicate actual inventory ID")
+   if not s and o:section()=="bolt" and id(o:parent())==0 and id(a:item_in_slot(6))==i and o:clsid()==clsid.obj_bolt then
+    local q=level.object_by_id(i);assert(q and q:id()==i and q:clsid()==clsid.obj_bolt and id(q:parent())==0,"actual transient native bolt mismatch");bolt=bolt+1;assert(bolt<=1,"duplicate transient bolt")
+   else
+    assert(expected[i] and o:section()==expected[i] and s and s.id==i and s:section_name()==expected[i] and s.parent_id==0 and id(o:parent())==0,"actual custody mismatch id="..i)
+    assert(not a:item_in_belt(i),"unexpected native belt item");got[i]=o;n=n+1
+   end
+   local w=o:item_weight();assert(finite(w) and w>=0,"native item weight unavailable");mass=mass+w
+  end)
+  if not ok and not err then err=tostring(why)end;return false
+ end,a)
+ assert(not err,"actual native iterator callback error: "..tostring(err));assert(n==(S.mode=="cordon" and 17 or 5),"actual persistent inventory count differs")
+ for i in pairs(expected)do assert(got[i],"actual original owned item missing "..i)end
+ return got,n,mass,bolt
+end
+local function snapshot(a)
+ local got,n,mass,bolt=read_inventory(a);assert(not a:item_in_slot(12),"unexpected actual detector")
+ local outfit=a:item_in_slot(7);local charge,outfitId,condition=-1,65535,0
+ if S.mode=="exo" then
+  assert(id(outfit)==1189 and got[1189],"actual prior scoped Exo slot7 changed");local ex=assert(outfit:get_exo_outfit());local q=ex:get_charge_info()
+  assert(ex:is_charged() and type(q)=="table" and q.section=="akkumulytor" and finite(q.charge) and math.abs(q.charge-.8)<.004 and math.abs(outfit:item_weight()-18)<.0001,"actual scoped Exo restored state differs")
+  charge=q.charge;outfitId=1189;condition=outfit:condition()
+ else assert(not outfit,"unexpected original outfit")end
+ local hour,minute=level.get_time_hours(),level.get_time_minutes()
+ local rad,total,cap=a.radiation,a:get_total_weight(),a:get_actor_max_weight()
+ assert(finite(hour) and finite(minute) and hour>=0 and hour<24 and minute>=0 and minute<60 and finite(rad) and finite(total) and total>=0 and finite(cap) and cap>0,"actual native source values unavailable")
+ emit(string.format("P1_LUA_READBACK mode=%s seq=%d frame=%d clock=%02d:%02d actor=%d hp=%.9g radiation=%.9g detector=65535 outfit=%d outfit_condition=%.9g exo_charge=%.9g inventory_base=%.9g total_weight=%.9g sum_item_weight=%.9g persistent=%d transient_bolt=%d belt=0",S.mode,S.samples,device().frame,hour,minute,a:id(),a.health,rad,outfitId,condition,charge,cap,total,mass,n,bolt))
+ local min=hour*60+minute;if not S.firstMinute then S.firstMinute=min elseif min~=S.firstMinute then S.minuteChanged=true end
+end
+local function step(a)
+ if not op22_p1_widget_autopause.completed() then op22_p1_widget_autopause.gameplay_ready(a);return end
+ if not op22_p1_widget_autopause.gameplay_ready(a) then return end
+ safety(a)
+ if not S.mode then S.mode=mode();S.samples=0;S.start=now();S.last=0;emit("P1_LUA_READY mode="..S.mode.." frame="..device().frame.." read_only_no_state_setters=true")
+ end
+ if now()-S.start>30000 then S.done=true;emit("P1_LUA_DONE samples="..S.samples.." minute_changed="..tostring(S.minuteChanged==true));return end
+ if S.samples>0 and now()-S.last<1500 then return end
+ S.samples=S.samples+1;S.last=now();snapshot(a)
+ if S.samples>=8 or S.samples>=3 and S.minuteChanged then S.done=true;emit("P1_LUA_DONE samples="..S.samples.." minute_changed="..tostring(S.minuteChanged==true))end
+end
+function tick(a)
+ if not guard() or S.done or S.failed then return end
+ if op22_p1_widget_autopause.failed()then S.failed=true;emit("INCONCLUSIVE original autopause failed");return end
+ local ok,err=xpcall(function()step(a)end,(debug and debug.traceback) or tostring)
+ if not ok then S.failed=true;emit("INCONCLUSIVE "..tostring(err):gsub("[\r\n]+"," | "))end
+end

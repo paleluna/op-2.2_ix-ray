@@ -1,0 +1,78 @@
+{
+  "status": "PENDING_SOURCE_ONLY_MECHANICS_V3_BASE_PROJECTION_NO_STAGE_OR_LAUNCH",
+  "prior_plan": {
+    "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave29-mechanics-latest-default-ui-rebase-plan\\MECHANICS_LATEST_DEFAULT_UI_REBASE_PLAN.json",
+    "sha256": "b5fc0fc30e8b3fef0521bffb503c86cfe5a01d0225e37dc2185f3f6d984ab30f",
+    "bytes": 30188
+  },
+  "v3_source": {
+    "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave29-full33-original-weapon-layer-order-v3-source\\manifest.sealed.json",
+    "sha256": "411fd0817ff8331f38805e40a73789464ca7b218b472af79917a7dd8e84c10c6",
+    "bytes": 2455
+  },
+  "v3_config_overlay": {
+    "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave29-full33-original-weapon-layer-order-v3-source\\config.overlay.sealed.json",
+    "sha256": "0b7ad0a9aab3f4b5bc6bff1bca43e36f71bfa62550d392930ac13c8906a6c7c4",
+    "bytes": 8805
+  },
+  "actual_v3_native_stage": {
+    "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-full33-v3-bin-stage-verified.json",
+    "sha256": "b6752266431a93b00ddfd0314bd282ae2d3fcb8d4b6dadc063355f1d52ed7ec0",
+    "bytes": 20725
+  },
+  "actual_v3_gateoff": {
+    "path": "C:\\git\\op-2.2_ix-ray\\docs\\WAVE29_FULL33_V3_GATE_OFF_MENU_NATIVE_VERIFIED.json",
+    "sha256": "a7079981c6b258cdcc3ddb2a7b53dabb89886826ab3a85489b192c2cb63943cd",
+    "bytes": 1989
+  },
+  "actual_bin": "bin_ixray_wave29_full33_ui_profiles_v3_candidate_a01",
+  "pure_v3_configs_canonical": "55ee5544384cbb5f29ce216774243722cfe2fdaf31f563578e8e07b25c15be2f",
+  "case_projection": [
+    {
+      "case": "A61d",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_slot14probe_a61d",
+        "scripts": "_op22_wave29_slot14probe_scripts_a61d",
+        "config": "_op22_wave29_slot14probe_configs_a61d",
+        "fsgame": "fsgame_wave29_slot14probe_a61d.ltx"
+      },
+      "scripts_count": 706,
+      "scripts_canonical_sha256": "868cf1526ebfad75aba515592c5eca3fefe36e5e05b66dedef0fb6d2f760bd75",
+      "configs_count": 5675,
+      "configs_canonical_sha256": "e7592dbbf8c907a4b66bc6dcccd746f37891c8e9cd445f525fee1904bc9f0206",
+      "prior_v2_projection": "6bcb9d6ae113ef5b7b3dc455702b7632f02667cb36caada52ca0ff67a6451406",
+      "same_fixture_metadata_reverse_exact": true
+    },
+    {
+      "case": "A64c",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_weaponprobe_a64c",
+        "scripts": "_op22_wave29_weaponprobe_scripts_a64c",
+        "config": "_op22_wave29_weaponprobe_configs_a64c",
+        "fsgame": "fsgame_wave29_weaponprobe_a64c.ltx"
+      },
+      "scripts_count": 706,
+      "scripts_canonical_sha256": "be172f6ca71a05da1eb8a461175ba0c9c48bf0b5307d89e8bd89b0cf6850cf89",
+      "configs_count": 5675,
+      "configs_canonical_sha256": "1e800fc10d3f4d51a1a3044bbf08b684af35acd87ccf5463c9ec1f033cf739c2",
+      "prior_v2_projection": "dead99af21bbc9e1a14005800f2b0fd7c904c4418cab0d8f862fa85f13f50517",
+      "same_fixture_metadata_reverse_exact": true
+    },
+    {
+      "case": "A60c",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_tradeprobe_a60c",
+        "scripts": "_op22_wave29_tradeprobe_scripts_a60c",
+        "config": "_op22_wave29_tradeprobe_configs_a60c",
+        "fsgame": "fsgame_wave29_tradeprobe_a60c.ltx"
+      },
+      "scripts_count": 706,
+      "scripts_canonical_sha256": "d4855b7b53083cdaea7fa7a624d6fb4a79e7a12beb78482645b0c37d227dce05",
+      "configs_count": 5675,
+      "configs_canonical_sha256": "88f898b2144d2af75ef4dca3fcacf68b3d6a1bd648d50b3f4b4b06c4f7c6799b",
+      "prior_v2_projection": "be3146da32db3cb85a37a3e38e331fba9052a8cf69bcaeddd66242bdb7612239",
+      "same_fixture_metadata_reverse_exact": true
+    }
+  ],
+  "scope": "Future actual accepted normal V3 or successor still mandatory. No production promotion/stage by this plan. No source changes and no metadata beyond prior proven names. Current actual V3 native build and gateoff known; actual broader qualification ongoing. Reverify any new normal source/bin before final fixture seal."
+}

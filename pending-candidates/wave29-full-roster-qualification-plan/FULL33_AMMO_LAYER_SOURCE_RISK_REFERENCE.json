@@ -1,0 +1,2429 @@
+{
+  "status": "SOURCE_ONLY_EXACT_GEOMETRY_DXT5_ALPHA_RISK_NOT_ACTUAL_RUNTIME",
+  "original_matrix_sha256": "a2b544c1149d51fd3f0bc06517b44fddadb4ebf971c96d299b498d959cd70a8c",
+  "actual_partial_receipt_sha256": "abdcbaa05027350ea19033518c66e922645c6442d9dd7558e8c75f0406f73e86",
+  "native_source_sha256": "57d27a47a44049996dcae1476c701ed50ab2d0adcdc1f83c2ecd0a32bb4af69c",
+  "source_scope": "Current weapon child attached before textured health sibling; sign/icon children under weapon. Exact original normalized authored geometry and direct original DDS DXT5 alpha decoding for stretched health texture overlapping those child rectangles, not measured renderer pixels or actual weapon resized icon. Root original parity proof pending. Do not global opacity/change geometry.",
+  "total_original_maingame_variants_checked": 98,
+  "profiles_with_ammo_child_overlap": {
+    "advancer": 7,
+    "cop": 7,
+    "cop_v2": 7,
+    "cop_v3": 7,
+    "oracle_new": 8
+  },
+  "overlap_layouts": [
+    {
+      "profile": "advancer",
+      "variant": "maingame.xml",
+      "normalized_xml_sha256": "d65becf9709de60b59615c3dbf647287f257b608e9e0ad83263e374a17bb8ec1",
+      "actual_dds_sha256": "b43d4a713de86724f73ab2e9978c80f1f49d0af4590c921be0ef66cabbb05609",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        850.0,
+        663.0,
+        170.0,
+        97.0
+      ],
+      "weapon_authored_rect": [
+        850.0,
+        663.0,
+        170.0,
+        97.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            850.0,
+            727.0,
+            167.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            191,
+            103,
+            335,
+            133
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 55.25,
+            "fraction_at_least_192": 0.020833,
+            "min_alpha": 51,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            853.0,
+            716.0,
+            72.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            193,
+            92,
+            256,
+            132
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 54.238,
+            "fraction_at_least_192": 0.015873,
+            "min_alpha": 51,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "advancer",
+      "variant": "maingame_1024x768.xml",
+      "normalized_xml_sha256": "d2e5ff4ec7b17a17f2fac555899b2adf76fa19ab851a6cba2ebafea29ef1cb48",
+      "actual_dds_sha256": "b43d4a713de86724f73ab2e9978c80f1f49d0af4590c921be0ef66cabbb05609",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        850.0,
+        663.0,
+        170.0,
+        97.0
+      ],
+      "weapon_authored_rect": [
+        850.0,
+        661.0,
+        170.0,
+        97.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            850.0,
+            725.0,
+            167.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            191,
+            101,
+            335,
+            131
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 55.25,
+            "fraction_at_least_192": 0.020833,
+            "min_alpha": 51,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            853.0,
+            714.0,
+            72.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            193,
+            90,
+            256,
+            130
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 54.238,
+            "fraction_at_least_192": 0.015873,
+            "min_alpha": 51,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "advancer",
+      "variant": "maingame_1280x720.xml",
+      "normalized_xml_sha256": "1404502a462af35fa21a190ddab9401709940c775e603dd6fe21c2aba73af9b9",
+      "actual_dds_sha256": "b43d4a713de86724f73ab2e9978c80f1f49d0af4590c921be0ef66cabbb05609",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        870.0,
+        663.0,
+        150.0,
+        97.0
+      ],
+      "weapon_authored_rect": [
+        870.0,
+        663.0,
+        150.0,
+        97.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            870.0,
+            727.0,
+            147.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            191,
+            103,
+            335,
+            133
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 55.25,
+            "fraction_at_least_192": 0.020833,
+            "min_alpha": 51,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            873.0,
+            716.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            193,
+            92,
+            253,
+            132
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 54.4,
+            "fraction_at_least_192": 0.016667,
+            "min_alpha": 51,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "advancer",
+      "variant": "maingame_1366x768.xml",
+      "normalized_xml_sha256": "1404502a462af35fa21a190ddab9401709940c775e603dd6fe21c2aba73af9b9",
+      "actual_dds_sha256": "b43d4a713de86724f73ab2e9978c80f1f49d0af4590c921be0ef66cabbb05609",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        870.0,
+        663.0,
+        150.0,
+        97.0
+      ],
+      "weapon_authored_rect": [
+        870.0,
+        663.0,
+        150.0,
+        97.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            870.0,
+            727.0,
+            147.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            191,
+            103,
+            335,
+            133
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 55.25,
+            "fraction_at_least_192": 0.020833,
+            "min_alpha": 51,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            873.0,
+            716.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            193,
+            92,
+            253,
+            132
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 54.4,
+            "fraction_at_least_192": 0.016667,
+            "min_alpha": 51,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "advancer",
+      "variant": "maingame_16.xml",
+      "normalized_xml_sha256": "6e62a2877cec9a1559ca30f4593a704b3ee8768a4888cd69be2729e2ac0ee542",
+      "actual_dds_sha256": "b43d4a713de86724f73ab2e9978c80f1f49d0af4590c921be0ef66cabbb05609",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        870.0,
+        663.0,
+        150.0,
+        97.0
+      ],
+      "weapon_authored_rect": [
+        870.0,
+        663.0,
+        150.0,
+        97.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            870.0,
+            727.0,
+            147.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            191,
+            103,
+            335,
+            133
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 55.25,
+            "fraction_at_least_192": 0.020833,
+            "min_alpha": 51,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            873.0,
+            716.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            193,
+            92,
+            253,
+            132
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 54.4,
+            "fraction_at_least_192": 0.016667,
+            "min_alpha": 51,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "advancer",
+      "variant": "maingame_16x10.xml",
+      "normalized_xml_sha256": "ad6e4271078debdd641efadefc940431f4ad204f4c5d6657cf11dfb164633503",
+      "actual_dds_sha256": "b43d4a713de86724f73ab2e9978c80f1f49d0af4590c921be0ef66cabbb05609",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        870.0,
+        663.0,
+        150.0,
+        97.0
+      ],
+      "weapon_authored_rect": [
+        870.0,
+        663.0,
+        150.0,
+        97.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            870.0,
+            727.0,
+            147.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            191,
+            103,
+            335,
+            133
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 55.25,
+            "fraction_at_least_192": 0.020833,
+            "min_alpha": 51,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            873.0,
+            716.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            193,
+            92,
+            253,
+            132
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 54.4,
+            "fraction_at_least_192": 0.016667,
+            "min_alpha": 51,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "advancer",
+      "variant": "maingame_21.xml",
+      "normalized_xml_sha256": "29d0ff8f67f9f4fe0bf4b3938823ea5695d2e6fc42dc6de436da231871f25ad0",
+      "actual_dds_sha256": "b43d4a713de86724f73ab2e9978c80f1f49d0af4590c921be0ef66cabbb05609",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        922.0,
+        663.0,
+        100.0,
+        97.0
+      ],
+      "weapon_authored_rect": [
+        922.0,
+        663.0,
+        100.0,
+        97.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            922.0,
+            730.0,
+            94.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            191,
+            106,
+            329,
+            136
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 75.391,
+            "fraction_at_least_192": 0.119565,
+            "min_alpha": 51,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            928.0,
+            716.0,
+            40.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            199,
+            92,
+            259,
+            132
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 51.0,
+            "fraction_at_least_192": 0.0,
+            "min_alpha": 51,
+            "max_alpha": 51
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop",
+      "variant": "maingame.xml",
+      "normalized_xml_sha256": "313fa29f9ebe723b1ab0295a0c7be320b865e65b58c1e8faec184ce9775b6767",
+      "actual_dds_sha256": "4e2e0f13496a5df382d73b337411b489f59020baa63f252a7ffba1d34e45d831",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        800.0,
+        644.0,
+        220.0,
+        120.0
+      ],
+      "weapon_authored_rect": [
+        800.0,
+        644.0,
+        220.0,
+        120.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            810.0,
+            723.0,
+            196.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            137,
+            85,
+            327,
+            119
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            809.0,
+            709.0,
+            72.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            136,
+            70,
+            207,
+            114
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.014,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 225
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop",
+      "variant": "maingame_1024x768.xml",
+      "normalized_xml_sha256": "05c9b30a0d43ddf05d4c9258847dd058d4ebd1a10306fab5a4bd0189243120e1",
+      "actual_dds_sha256": "4e2e0f13496a5df382d73b337411b489f59020baa63f252a7ffba1d34e45d831",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        800.0,
+        644.0,
+        220.0,
+        120.0
+      ],
+      "weapon_authored_rect": [
+        800.0,
+        644.0,
+        220.0,
+        120.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            810.0,
+            723.0,
+            196.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            137,
+            85,
+            327,
+            119
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            809.0,
+            709.0,
+            72.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            136,
+            70,
+            207,
+            114
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.014,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 225
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop",
+      "variant": "maingame_1280x720.xml",
+      "normalized_xml_sha256": "01ca5d60a0f095a625ddf3aa1aba92b95b6a51c21271be42abfaff2c4c1cd774",
+      "actual_dds_sha256": "4e2e0f13496a5df382d73b337411b489f59020baa63f252a7ffba1d34e45d831",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        860.0,
+        644.0,
+        160.0,
+        120.0
+      ],
+      "weapon_authored_rect": [
+        860.0,
+        644.0,
+        160.0,
+        120.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            870.0,
+            724.0,
+            140.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            141,
+            86,
+            327,
+            120
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            866.0,
+            709.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            135,
+            70,
+            216,
+            114
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.302,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop",
+      "variant": "maingame_1366x768.xml",
+      "normalized_xml_sha256": "df063b06308134cd1e5d4c1b96f5adce5fbcc07b05e3b04d09e2f3bdb1321c79",
+      "actual_dds_sha256": "4e2e0f13496a5df382d73b337411b489f59020baa63f252a7ffba1d34e45d831",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        860.0,
+        644.0,
+        160.0,
+        120.0
+      ],
+      "weapon_authored_rect": [
+        860.0,
+        644.0,
+        160.0,
+        120.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            870.0,
+            724.0,
+            140.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            141,
+            86,
+            327,
+            120
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            866.0,
+            709.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            135,
+            70,
+            216,
+            114
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.302,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop",
+      "variant": "maingame_16.xml",
+      "normalized_xml_sha256": "ef4835513a2f7d70b47ae1dc61c828731a5a6f65c6ee6b4bdf63b15fe2de75b9",
+      "actual_dds_sha256": "4e2e0f13496a5df382d73b337411b489f59020baa63f252a7ffba1d34e45d831",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        860.0,
+        644.0,
+        160.0,
+        120.0
+      ],
+      "weapon_authored_rect": [
+        860.0,
+        644.0,
+        160.0,
+        120.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            870.0,
+            724.0,
+            140.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            141,
+            86,
+            327,
+            120
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            866.0,
+            709.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            135,
+            70,
+            216,
+            114
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.302,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop",
+      "variant": "maingame_16x10.xml",
+      "normalized_xml_sha256": "43d1d246337660001dd0fbbf6477ae3bf54348c0999e09b4854371de8b927d5e",
+      "actual_dds_sha256": "4e2e0f13496a5df382d73b337411b489f59020baa63f252a7ffba1d34e45d831",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        860.0,
+        644.0,
+        160.0,
+        120.0
+      ],
+      "weapon_authored_rect": [
+        860.0,
+        644.0,
+        160.0,
+        120.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            870.0,
+            724.0,
+            140.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            141,
+            86,
+            327,
+            120
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            866.0,
+            709.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            135,
+            70,
+            216,
+            114
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.302,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop",
+      "variant": "maingame_21.xml",
+      "normalized_xml_sha256": "d834394c4e430c407bef480d3812692bf884db8bc510b2d3c3f20f3d2a4d7bf2",
+      "actual_dds_sha256": "4e2e0f13496a5df382d73b337411b489f59020baa63f252a7ffba1d34e45d831",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        908.0,
+        658.0,
+        112.0,
+        108.0
+      ],
+      "weapon_authored_rect": [
+        908.0,
+        658.0,
+        112.0,
+        108.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            908.0,
+            730.0,
+            106.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            128,
+            86,
+            329,
+            123
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 223.033,
+            "fraction_at_least_192": 0.984671,
+            "min_alpha": 0,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            915.0,
+            711.0,
+            48.0,
+            48.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            141,
+            63,
+            233,
+            122
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.525,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v2",
+      "variant": "maingame.xml",
+      "normalized_xml_sha256": "3a47bdb2915488b5094cab79fe4265eae7b9690bc0f21c305840439c06a02f6c",
+      "actual_dds_sha256": "2b94002e66f8e8f6774bd79f4979c569d12d431612f3e7a60665ef51ca0c3b4b",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        800.0,
+        644.0,
+        220.0,
+        120.0
+      ],
+      "weapon_authored_rect": [
+        800.0,
+        644.0,
+        220.0,
+        120.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            810.0,
+            723.0,
+            200.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            467,
+            513,
+            650,
+            548
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            810.0,
+            709.0,
+            72.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            467,
+            498,
+            533,
+            544
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v2",
+      "variant": "maingame_1024x768.xml",
+      "normalized_xml_sha256": "601f2143e4d54ed64d272d071ed4dae6a127f48e215001c279ab0dfd6cb0aead",
+      "actual_dds_sha256": "2b94002e66f8e8f6774bd79f4979c569d12d431612f3e7a60665ef51ca0c3b4b",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        800.0,
+        644.0,
+        220.0,
+        120.0
+      ],
+      "weapon_authored_rect": [
+        800.0,
+        644.0,
+        220.0,
+        120.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            810.0,
+            723.0,
+            200.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            467,
+            513,
+            650,
+            548
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            810.0,
+            709.0,
+            72.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            467,
+            498,
+            533,
+            544
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v2",
+      "variant": "maingame_1280x720.xml",
+      "normalized_xml_sha256": "a4682457273cb40a94e3effc99d7c28216b7aba002b221a4358d6371a9bad905",
+      "actual_dds_sha256": "2b94002e66f8e8f6774bd79f4979c569d12d431612f3e7a60665ef51ca0c3b4b",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "weapon_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            866.0,
+            733.0,
+            148.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            518,
+            652,
+            557
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 227.978,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            866.0,
+            717.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            498,
+            541,
+            549
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.009,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 225
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v2",
+      "variant": "maingame_1366x768.xml",
+      "normalized_xml_sha256": "d7fe7d10191a7947b5d5b69e58206cd011c9c57ae5390396e080d009a82b7205",
+      "actual_dds_sha256": "2b94002e66f8e8f6774bd79f4979c569d12d431612f3e7a60665ef51ca0c3b4b",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "weapon_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            866.0,
+            733.0,
+            148.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            518,
+            652,
+            557
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 227.978,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            866.0,
+            717.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            498,
+            541,
+            549
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.009,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 225
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v2",
+      "variant": "maingame_16.xml",
+      "normalized_xml_sha256": "8b540b73966486fe4bc897d78245caca74ace32a129a9003feb09a65d683757e",
+      "actual_dds_sha256": "2b94002e66f8e8f6774bd79f4979c569d12d431612f3e7a60665ef51ca0c3b4b",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "weapon_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            866.0,
+            733.0,
+            148.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            518,
+            652,
+            557
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 227.978,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            866.0,
+            717.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            498,
+            541,
+            549
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.009,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 225
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v2",
+      "variant": "maingame_16x10.xml",
+      "normalized_xml_sha256": "1e5a0706e9f3bbfd7488cf864d6dcc4bebd53cf382369af2922f796e789bae02",
+      "actual_dds_sha256": "2b94002e66f8e8f6774bd79f4979c569d12d431612f3e7a60665ef51ca0c3b4b",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "weapon_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            866.0,
+            733.0,
+            148.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            518,
+            652,
+            557
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 227.978,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            866.0,
+            717.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            498,
+            541,
+            549
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.009,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 225
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v2",
+      "variant": "maingame_21.xml",
+      "normalized_xml_sha256": "fbce279e2206cdbb1dc3d56dfb0fde35335f8f651343b80ffb2372c708864f28",
+      "actual_dds_sha256": "2b94002e66f8e8f6774bd79f4979c569d12d431612f3e7a60665ef51ca0c3b4b",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        914.0,
+        658.0,
+        108.0,
+        108.0
+      ],
+      "weapon_authored_rect": [
+        914.0,
+        629.0,
+        108.0,
+        135.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            914.0,
+            733.0,
+            102.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            458,
+            518,
+            648,
+            557
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 226.181,
+            "fraction_at_least_192": 0.988664,
+            "min_alpha": 0,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            920.0,
+            712.0,
+            48.0,
+            48.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            469,
+            492,
+            559,
+            553
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.508,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v3",
+      "variant": "maingame.xml",
+      "normalized_xml_sha256": "3a47bdb2915488b5094cab79fe4265eae7b9690bc0f21c305840439c06a02f6c",
+      "actual_dds_sha256": "e2dad122105951165ac1c9cd5d147d4db9f2c2be2c4ba16874faac09c53d3df4",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        800.0,
+        644.0,
+        220.0,
+        120.0
+      ],
+      "weapon_authored_rect": [
+        800.0,
+        644.0,
+        220.0,
+        120.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            810.0,
+            723.0,
+            200.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            467,
+            513,
+            650,
+            548
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            810.0,
+            709.0,
+            72.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            467,
+            498,
+            533,
+            544
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v3",
+      "variant": "maingame_1024x768.xml",
+      "normalized_xml_sha256": "601f2143e4d54ed64d272d071ed4dae6a127f48e215001c279ab0dfd6cb0aead",
+      "actual_dds_sha256": "e2dad122105951165ac1c9cd5d147d4db9f2c2be2c4ba16874faac09c53d3df4",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        800.0,
+        644.0,
+        220.0,
+        120.0
+      ],
+      "weapon_authored_rect": [
+        800.0,
+        644.0,
+        220.0,
+        120.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            810.0,
+            723.0,
+            200.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            467,
+            513,
+            650,
+            548
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            810.0,
+            709.0,
+            72.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            467,
+            498,
+            533,
+            544
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 224
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v3",
+      "variant": "maingame_1280x720.xml",
+      "normalized_xml_sha256": "a4682457273cb40a94e3effc99d7c28216b7aba002b221a4358d6371a9bad905",
+      "actual_dds_sha256": "e2dad122105951165ac1c9cd5d147d4db9f2c2be2c4ba16874faac09c53d3df4",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "weapon_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            866.0,
+            733.0,
+            148.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            518,
+            652,
+            557
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 227.978,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            866.0,
+            717.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            498,
+            541,
+            549
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.009,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 225
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v3",
+      "variant": "maingame_1366x768.xml",
+      "normalized_xml_sha256": "d7fe7d10191a7947b5d5b69e58206cd011c9c57ae5390396e080d009a82b7205",
+      "actual_dds_sha256": "e2dad122105951165ac1c9cd5d147d4db9f2c2be2c4ba16874faac09c53d3df4",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "weapon_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            866.0,
+            733.0,
+            148.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            518,
+            652,
+            557
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 227.978,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            866.0,
+            717.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            498,
+            541,
+            549
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.009,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 225
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v3",
+      "variant": "maingame_16.xml",
+      "normalized_xml_sha256": "8b540b73966486fe4bc897d78245caca74ace32a129a9003feb09a65d683757e",
+      "actual_dds_sha256": "e2dad122105951165ac1c9cd5d147d4db9f2c2be2c4ba16874faac09c53d3df4",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "weapon_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            866.0,
+            733.0,
+            148.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            518,
+            652,
+            557
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 227.978,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            866.0,
+            717.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            498,
+            541,
+            549
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.009,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 225
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v3",
+      "variant": "maingame_16x10.xml",
+      "normalized_xml_sha256": "1e5a0706e9f3bbfd7488cf864d6dcc4bebd53cf382369af2922f796e789bae02",
+      "actual_dds_sha256": "e2dad122105951165ac1c9cd5d147d4db9f2c2be2c4ba16874faac09c53d3df4",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "weapon_authored_rect": [
+        860.0,
+        658.0,
+        160.0,
+        108.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            866.0,
+            733.0,
+            148.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            518,
+            652,
+            557
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 227.978,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            866.0,
+            717.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            465,
+            498,
+            541,
+            549
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.009,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 225
+          }
+        }
+      ]
+    },
+    {
+      "profile": "cop_v3",
+      "variant": "maingame_21.xml",
+      "normalized_xml_sha256": "fbce279e2206cdbb1dc3d56dfb0fde35335f8f651343b80ffb2372c708864f28",
+      "actual_dds_sha256": "e2dad122105951165ac1c9cd5d147d4db9f2c2be2c4ba16874faac09c53d3df4",
+      "health_texture": "ui_hud_frame_patron",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        914.0,
+        658.0,
+        108.0,
+        108.0
+      ],
+      "weapon_authored_rect": [
+        914.0,
+        629.0,
+        108.0,
+        135.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            914.0,
+            733.0,
+            102.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            458,
+            518,
+            648,
+            557
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 226.181,
+            "fraction_at_least_192": 0.988664,
+            "min_alpha": 0,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            920.0,
+            712.0,
+            48.0,
+            48.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            469,
+            492,
+            559,
+            553
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 224.508,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 224,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "oracle_new",
+      "variant": "maingame.xml",
+      "normalized_xml_sha256": "2e4629644c5dfe985da319f8cd8825268943189b005caf8f8402835eee0eac54",
+      "actual_dds_sha256": "b1b262af1510cd90126b875740d699e1b4ca7277f417fba591050df728091e1b",
+      "health_texture": "ui_hud_map2",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        0.0,
+        525.0,
+        340.0,
+        243.0
+      ],
+      "weapon_authored_rect": [
+        0.0,
+        525.0,
+        290.0,
+        243.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            120.0,
+            721.0,
+            208.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            221,
+            629,
+            414,
+            659
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 251.099,
+            "fraction_at_least_192": 0.978411,
+            "min_alpha": 0,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            168.0,
+            709.0,
+            72.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            265,
+            617,
+            333,
+            657
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 255.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 255,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "oracle_new",
+      "variant": "maingame_1024x768.xml",
+      "normalized_xml_sha256": "2df803ee30167aba719dea56e4a7ed549c42355a9a38ece8f5067dc68c60a0d3",
+      "actual_dds_sha256": "b1b262af1510cd90126b875740d699e1b4ca7277f417fba591050df728091e1b",
+      "health_texture": "ui_hud_map2",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        0.0,
+        525.0,
+        315.0,
+        243.0
+      ],
+      "weapon_authored_rect": [
+        0.0,
+        525.0,
+        290.0,
+        243.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            120.0,
+            721.0,
+            188.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            230,
+            629,
+            418,
+            659
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 253.784,
+            "fraction_at_least_192": 0.992376,
+            "min_alpha": 32,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            154.0,
+            709.0,
+            80.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            264,
+            617,
+            344,
+            657
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 255.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 255,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "oracle_new",
+      "variant": "maingame_1280x720.xml",
+      "normalized_xml_sha256": "4c14963f0f1681ecefbd841e23a1302bc1d14c1b1a7a3b3fa6250740cefbd658",
+      "actual_dds_sha256": "b1b262af1510cd90126b875740d699e1b4ca7277f417fba591050df728091e1b",
+      "health_texture": "ui_hud_map2",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        0.0,
+        525.0,
+        280.0,
+        243.0
+      ],
+      "weapon_authored_rect": [
+        0.0,
+        525.0,
+        256.0,
+        243.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            120.0,
+            721.0,
+            152.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            245,
+            629,
+            416,
+            659
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 254.997,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 250,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            140.0,
+            709.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            267,
+            617,
+            335,
+            657
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 255.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 255,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "oracle_new",
+      "variant": "maingame_1366x768.xml",
+      "normalized_xml_sha256": "be4fc7c709e223c292f4afd7547d229724318565941ff9f585b7a30049faec86",
+      "actual_dds_sha256": "b1b262af1510cd90126b875740d699e1b4ca7277f417fba591050df728091e1b",
+      "health_texture": "ui_hud_map2",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        0.0,
+        525.0,
+        280.0,
+        243.0
+      ],
+      "weapon_authored_rect": [
+        0.0,
+        525.0,
+        256.0,
+        243.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            120.0,
+            721.0,
+            152.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            245,
+            629,
+            416,
+            659
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 254.997,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 250,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            140.0,
+            709.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            267,
+            617,
+            335,
+            657
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 255.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 255,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "oracle_new",
+      "variant": "maingame_16.xml",
+      "normalized_xml_sha256": "487aa50ccdcb7e375dd0c72f31830aa5b276cf4ea7f4690822ee15e393ca919f",
+      "actual_dds_sha256": "b1b262af1510cd90126b875740d699e1b4ca7277f417fba591050df728091e1b",
+      "health_texture": "ui_hud_map2",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        0.0,
+        525.0,
+        280.0,
+        243.0
+      ],
+      "weapon_authored_rect": [
+        0.0,
+        525.0,
+        256.0,
+        243.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            120.0,
+            721.0,
+            152.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            245,
+            629,
+            416,
+            659
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 254.997,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 250,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            140.0,
+            709.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            267,
+            617,
+            335,
+            657
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 255.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 255,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "oracle_new",
+      "variant": "maingame_16x10.xml",
+      "normalized_xml_sha256": "e089472c82d2d698a478365e199677722758360246ca574f610f74c340c416b4",
+      "actual_dds_sha256": "b1b262af1510cd90126b875740d699e1b4ca7277f417fba591050df728091e1b",
+      "health_texture": "ui_hud_map2",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        0.0,
+        525.0,
+        280.0,
+        243.0
+      ],
+      "weapon_authored_rect": [
+        0.0,
+        525.0,
+        256.0,
+        243.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            120.0,
+            721.0,
+            152.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            245,
+            629,
+            416,
+            659
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 254.997,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 250,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            136.0,
+            709.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            263,
+            617,
+            331,
+            657
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 255.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 255,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "oracle_new",
+      "variant": "maingame_16x9.xml",
+      "normalized_xml_sha256": "d97b8dec90651366005436d9a8f1baf96b362192b24c0d5dc27b557566385310",
+      "actual_dds_sha256": "b1b262af1510cd90126b875740d699e1b4ca7277f417fba591050df728091e1b",
+      "health_texture": "ui_hud_map2",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        0.0,
+        525.0,
+        280.0,
+        243.0
+      ],
+      "weapon_authored_rect": [
+        0.0,
+        525.0,
+        256.0,
+        243.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            120.0,
+            721.0,
+            152.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            245,
+            629,
+            416,
+            659
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 254.997,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 250,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            140.0,
+            709.0,
+            60.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            267,
+            617,
+            335,
+            657
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 255.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 255,
+            "max_alpha": 255
+          }
+        }
+      ]
+    },
+    {
+      "profile": "oracle_new",
+      "variant": "maingame_21.xml",
+      "normalized_xml_sha256": "f1a74a0c6d332c1b57da24cf74b0702423f25d0ac3d6ff53d1beab4fac8bde83",
+      "actual_dds_sha256": "b1b262af1510cd90126b875740d699e1b4ca7277f417fba591050df728091e1b",
+      "health_texture": "ui_hud_map2",
+      "weapon_texture": "",
+      "health_stretch": "1",
+      "health_authored_rect": [
+        0.0,
+        525.0,
+        216.0,
+        243.0
+      ],
+      "weapon_authored_rect": [
+        0.0,
+        525.0,
+        200.0,
+        180.0
+      ],
+      "ammo_children": [
+        {
+          "widget": "static_ammo",
+          "absolute_authored_rect": [
+            120.0,
+            721.0,
+            90.0,
+            30.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            285,
+            629,
+            417,
+            659
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 255.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 255,
+            "max_alpha": 255
+          }
+        },
+        {
+          "widget": "static_wpn_icon",
+          "absolute_authored_rect": [
+            110.0,
+            709.0,
+            40.0,
+            40.0
+          ],
+          "overlap_fraction": 1.0,
+          "source_atlas_pixel_box": [
+            270,
+            617,
+            329,
+            657
+          ],
+          "source_stretched_texture_alpha": {
+            "mean_alpha": 255.0,
+            "fraction_at_least_192": 1.0,
+            "min_alpha": 255,
+            "max_alpha": 255
+          }
+        }
+      ]
+    }
+  ]
+}

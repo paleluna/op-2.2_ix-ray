@@ -1,0 +1,69 @@
+{
+  "status": "SEALED_ACTUAL_V4_MSG01_OFFLINE_CONSTRUCTOR_LOG_DIAGNOSTIC",
+  "observer_stage_sha256": "fca08859e0d84cc6abe48bb94b48a188789a124864f56abe1a6bd398026b81b3",
+  "exact_resource_warning_baseline_sha256": "470d09f4dba96c2fb24738d0d2dbbbd13292bbb2751b8636e7d8a56e4bacccc3",
+  "native_frames": 600,
+  "native_errors": 0,
+  "actual_live_samples": 0,
+  "runs": [
+    {
+      "case": "F33-08",
+      "pid": 20924,
+      "started": "2026-12-25T02:56:15.0029801+03:00",
+      "finished": "2026-12-25T02:57:28.6973674+03:00",
+      "elapsed_seconds": 73.6943873,
+      "native_exit": 0,
+      "natural_exit": true,
+      "official_frames": 300,
+      "official_errors": 0,
+      "live_monitor_samples": 0,
+      "held_process_counters": null,
+      "constructor_marker": "~ OP22_FULL33_MESSAGES_NATIVE_COLD_INIT seq=1 frame=51 hud=cop_v2 xml=ui\\op22_profiles\\huds\\cop_v2\\messages_window_16.xml parent=1 shown=1 pad=1 local=15.000,280.000,715.000,768.000 absolute=15.000,280.000,715.000,768.000",
+      "observer_stage_sha256": "fca08859e0d84cc6abe48bb94b48a188789a124864f56abe1a6bd398026b81b3",
+      "source_reverse_sha256": "5541ba9edaf9a7a35588d6f958932be093e9a96536b9ccedd036a7ea643c7f32",
+      "raw_paths_sha256": {
+        "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-full33-v4-f3308-msg01-cold-observe-a01-run-status.json": "313e79950b3f75740d946edb46219a4037aa68b190d2a2538889f3786d593dce",
+        "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-full33-v4-f3308-msg01-cold-observe-a01-launch.json": "1f4a19cd3a901666038402433f2d328f9494d1219a252bff3ff17a1eb1e2f3e2",
+        "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave29_uiprofile_f3308v4msg01\\logs\\ixray-2026.12.25-02.56.16-denis.log": "af1a50747ba9087b00cfce8178c747a4e0b5aefbaddc444d7d4e8af5b96b7798"
+      },
+      "new_warning_names": {
+        "texture": [],
+        "shader": [],
+        "catalog": []
+      },
+      "warning_category_count_deltas": {},
+      "other_unresolved": [],
+      "sole_seed_unchanged": true
+    },
+    {
+      "case": "F33-15",
+      "pid": 20304,
+      "started": "2026-12-25T02:58:49.8173861+03:00",
+      "finished": "2026-12-25T02:59:50.9950652+03:00",
+      "elapsed_seconds": 61.1776791,
+      "native_exit": 0,
+      "natural_exit": true,
+      "official_frames": 300,
+      "official_errors": 0,
+      "live_monitor_samples": 0,
+      "held_process_counters": null,
+      "constructor_marker": "~ OP22_FULL33_MESSAGES_NATIVE_COLD_INIT seq=1 frame=51 hud=serafim xml=ui\\op22_profiles\\huds\\serafim\\messages_window_16.xml parent=1 shown=1 pad=1 local=15.000,164.000,715.000,768.000 absolute=15.000,164.000,715.000,768.000",
+      "observer_stage_sha256": "fca08859e0d84cc6abe48bb94b48a188789a124864f56abe1a6bd398026b81b3",
+      "source_reverse_sha256": "5541ba9edaf9a7a35588d6f958932be093e9a96536b9ccedd036a7ea643c7f32",
+      "raw_paths_sha256": {
+        "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-full33-v4-f3315-msg01-cold-observe-a01-run-status.json": "4661f90145c05a3091878a82db6cae4d8322abe9f04ba11a7cae749ff1200c2c",
+        "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-full33-v4-f3315-msg01-cold-observe-a01-launch.json": "7c18e3b79bdf2c2e56f915e326b7ee7845b0171017e0b821a08c9410b3846aa6",
+        "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave29_uiprofile_f3315v4msg01\\logs\\ixray-2026.12.25-02.58.50-denis.log": "0fe8298147621cee712d4385c56e03f9bd9a1e110a54d5cde4ebf8c3323d6c1a"
+      },
+      "new_warning_names": {
+        "texture": [],
+        "shader": [],
+        "catalog": []
+      },
+      "warning_category_count_deltas": {},
+      "other_unresolved": [],
+      "sole_seed_unchanged": true
+    }
+  ],
+  "scope": "Offline exact native constructor messages and logs only; no held-process counters collected. Actual single native constructor and exact local/absolute geometry on cold load, no user input, no visual text/performance/leak claim. Test-only observer bin not shipping."
+}

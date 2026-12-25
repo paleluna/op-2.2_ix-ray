@@ -1,0 +1,173 @@
+{
+  "test": "Wave24 A33 genuine postquest F5 cold-load native persistence",
+  "status": "PARTIAL observer 4/6; same actor flags/task/gifts and delayed Sidor; official smoke PASS; two expected authored restrictors absent by observer only, cause pending original parity review",
+  "native_run": {
+    "pid": 19640,
+    "started": "2026-12-24T14:15:12.6224047+03:00",
+    "ended": "2026-12-24T14:15:58.5073325+03:00",
+    "elapsed_seconds": 45.8849278,
+    "exit_code": 0,
+    "natural_exit": true,
+    "remaining_engine_pids": [],
+    "seed_after_sha256": "60a5e9fe7d0a82a89c8fefbaaeda848ef7618f29377c87c8c05570b4c3d2b3fc",
+    "launch_receipt_sha256": "c9e6cdfa571e38d1e7826bc81770cce62a89cdfb4832f8be2b4c6f46ffdb7b2a"
+  },
+  "stage_receipt_sha256": "4e939f42df13758b1c75b4a7501cc37a6fb493614e1da7cc6e5cfbbedb257359",
+  "launch_receipt_sha256": "c9e6cdfa571e38d1e7826bc81770cce62a89cdfb4832f8be2b4c6f46ffdb7b2a",
+  "run_status_sha256": "f49ca26fd7d4fe8a7440b5a0391c273e388d7a834dc1d74b70854de019820631",
+  "sealed_manifest_sha256": "bb6daf4595a234dd8aaeff6f262b8ea615d289d6261f2c55ac2a178c12a5d24d",
+  "seed": {
+    "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave24_questprobe_a30\\savedgames\\denis - \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 [1].scop",
+    "copy": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave24_questreload_a33\\savedgames\\quest33.scop",
+    "bytes": 3884061,
+    "sha256": "60a5e9fe7d0a82a89c8fefbaaeda848ef7618f29377c87c8c05570b4c3d2b3fc",
+    "unchanged": true,
+    "new_saves": false
+  },
+  "log": {
+    "name": "ixray-2026.12.24-14.15.13-denis.log",
+    "bytes": 32847,
+    "sha256": "426068afb876755fdd0a85cbb6172d3d488ad880efadb43efa863a81cbd9b354",
+    "lines": 727,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 9637 ms": [
+        715
+      ],
+      "[OP22 LOADING]": [
+        716
+      ],
+      "AUTOPAUSE_REAL_RESUME_PASS": [
+        719
+      ],
+      "[autotest] frames=300 errors=0": [
+        724
+      ],
+      "[autotest] RESULT: PASS": [
+        727
+      ],
+      "FATAL ERROR": [],
+      "SCRIPT RUNTIME ERROR": [],
+      "STACK TRACE": []
+    }
+  },
+  "csv": {
+    "rows": 300,
+    "bytes": 20690,
+    "sha256": "a93158e7aa7868d80303726357fe298538cff0829e3d7780fb24ea67e50cc31b"
+  },
+  "autopause": {
+    "sha256": "14db6f0b93210ad1aca74858d70c2f0dab1057cad5e55966572fc1976779942d",
+    "lines": [
+      "PAUSE_READY actual child/sound/paused frame=112 level=l01_escape play_sounds=true sound=1.000000/1.000000/1.000000",
+      "PAUSE_CAPTURE_REQUEST frame=112 epoch=1798110928",
+      "DIRECT_REAL_RECEIVER_DISPATCH once frame=127 dik=44 original OnKeyboard WINDOW_KEY_PRESSED; not SDL",
+      "DIRECT_RECEIVER_RETURN consumed=true; await original state restoration",
+      "AUTOPAUSE_REAL_RESUME_PASS frame=130 actor=0 level=l01_escape native not paused/HUD/no receiver, original handlers+volumes restored"
+    ]
+  },
+  "probe": {
+    "sha256": "10783371ce2e6cb9007c48182f3fed3bc8df3b328a7a202023d4e97e53b01657",
+    "lines": [
+      "A33_RELOAD_BEGIN read_only=true",
+      "A33_NATIVE_HUD_RESTORED level=l01_escape actor_alive=true top=nil hud=true stable_frames>=60",
+      "A33_RELOAD_DONE PARTIAL flag=true task3=true gifts_one_each=true restrictors_exact=4 expected=6 same_ids_external_comparison_required=true"
+    ]
+  },
+  "observer": {
+    "sha256": "5d3982be81ad0e5d9adec8cd63756504d6f469aaac9c62f385d6faed815420eb",
+    "flags": {
+      "info.x_first_run": "true",
+      "info.global_dialogs": "true",
+      "info.zvezdochet_talk_start": "true",
+      "info.helping_fox": "false",
+      "info.kordon_doctor_dialog_start": "false",
+      "info.peshera_go": "false",
+      "info.arhara_shaxter_start": "false",
+      "info.encyclopedy": "false",
+      "info.open_door_sidor": "false",
+      "info.save_prohibited": "false",
+      "info.teleport_started": "false",
+      "info.biznes_remove_special_item": "false",
+      "info.agroprom_military_case": "false"
+    },
+    "task": "present objectives=3 [0:in_progress,1:in_progress,2:in_progress]",
+    "actor_owned": {
+      "item.device_pda": "count=1 IDs=2:2:device_pda:device_pda0002:parent=0:client_present",
+      "item.medkit": "count=1 IDs=39457:39457:medkit:medkit39457:parent=0:client_present",
+      "item.wpn_pm": "count=1 IDs=39456:39456:wpn_pm:wpn_pm39456:parent=0:client_present",
+      "item.device_torch": "count=1 IDs=1:1:device_torch:device_torch0001:parent=0:client_present"
+    },
+    "six_immediate_restrictors": {
+      "buusty_dialog.koshmar_peshera": {
+        "expected": 39458,
+        "actual": "count=1 IDs=39458:space_restrictor:space_restrictor39458:parent=65535:server_only:actual_pos=-136.462646484,2.665833950,27.674310684:expected_pos=-136.462646400,2.665833900,27.674310600:pos_tolerance=.03:pos_exact=true:ini_exact=true:graph_exact=true:node_exact=true",
+        "exact_observed": true
+      },
+      "arhara_dialog.moroz_sms": {
+        "expected": 39459,
+        "actual": "count=0 IDs=",
+        "exact_observed": false
+      },
+      "arhara_dialog.kanal_sms": {
+        "expected": 39460,
+        "actual": "count=0 IDs=",
+        "exact_observed": false
+      },
+      "arhara_dialog.garbage_adren_sms": {
+        "expected": 39461,
+        "actual": "count=1 IDs=39461:space_restrictor:space_restrictor39461:parent=65535:server_only:actual_pos=-159.426651001,0.015442997,2.049999952:expected_pos=-159.426651001,0.015442997,2.050000000:pos_tolerance=.03:pos_exact=true:ini_exact=true:graph_exact=true:node_exact=true",
+        "exact_observed": true
+      },
+      "arhara_dialog.gar_naemn_grup1_sms": {
+        "expected": 39462,
+        "actual": "count=1 IDs=39462:space_restrictor:space_restrictor39462:parent=65535:server_only:actual_pos=144.311843872,-3.507844925,146.110000610:expected_pos=144.311843872,-3.507844925,146.110000000:pos_tolerance=.03:pos_exact=true:ini_exact=true:graph_exact=true:node_exact=true",
+        "exact_observed": true
+      },
+      "arhara_dialog.lysyi_sms": {
+        "expected": 39463,
+        "actual": "count=1 IDs=39463:space_restrictor:space_restrictor39463:parent=65535:server_only:actual_pos=27.440000534,1.110000014,231.350006104:expected_pos=27.440000534,1.110000014,231.350000000:pos_tolerance=.03:pos_exact=true:ini_exact=true:graph_exact=true:node_exact=true",
+        "exact_observed": true
+      }
+    },
+    "delayed_sidor": "count=1 IDs=1071:space_restrictor:space_restrictor1071:parent=65535:client_present:actual_pos=-249.147430420,-24.800907135,-134.543884277:expected_pos=-249.147430420,-24.800907135,-134.543884277:pos_tolerance=.03:pos_exact=true:ini_exact=true:graph_exact=true:node_exact=true",
+    "count_scanned": 32737
+  },
+  "comparator": {
+    "path": "pending-candidates/wave24-questreload-a33-sealed/compare_a33_native_observer.py",
+    "sha256": "17d131fb4ec0463520450e4fda8f88195a980ff3c0138b284208a048011c5a26",
+    "exit_code": 1,
+    "first_failure": "AssertionError: count=0 IDs= on expected moroz_sms"
+  },
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "bytes": 8294418,
+      "sha256": "3319587b00fdba35a3c66af1600e04f9b9c7b219ee8f933bc260032cacad2fd9",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "lossless_rgb_png_sha256": "942cec4ba321ec07cf76202801a807cc4b2ac88bb2750ce9c3eef78e78581ebb",
+      "png_path": ".local\\reports\\runtime\\wave24-questreload-a33-autotest_0000.png"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "82c1e0839ab3bb22b97a17e960601423aa87bde6895d98a6d8da52d105eba33f",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "lossless_rgb_png_sha256": "a0860a4d5435a954ef2f595287d7138e4860137ec946c719cba901b1c0a89810",
+      "png_path": ".local\\reports\\runtime\\wave24-questreload-a33-autotest_0150.png"
+    }
+  ],
+  "visual_scope": "actual native final TGA 0150 lossless RGB preview manually viewed: real Cordon road/world landscape, rain, HUD/minimap/hot slots, visible loaded PM (8/0); not intro/loading screenshot",
+  "limits": [
+    "Observer detects four exact same-ID restrictors and exact delayed Sidor; moroz_sms and kanal_sms absent by semantic scan, cannot distinguish legitimate original consumption vs identity/INI mismatch or missing objects. No engine fault asserted until original parity and raw identity tracing.",
+    "No physical SDL input or genuine later quest completion. No save mutation, no new save."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "status": "PASS_EXO_ACTUAL_NATIVE_P1_CLOCK_CHARGED_EQUIPPED_ABSENT_WARNINGS_VISUAL",
+  "actual_official_run_status_sha256": "da9cabb0e2bdac695e542dfeaa58b1efbf1e79a10fcdcdcf92130a17aeff6e0c",
+  "actual_independent_native_verify_sha256": "11bc28642211dde001f22d14f4a80ac8bd7292440c2713e262fb3320ce84d3b8",
+  "conversion_manifest_sha256": "7a81827658f6ff9b1ebb59e6331e0bf882b843d4e3be2780b40b4aecdf0f6352",
+  "official": {
+    "measured_frames": 360,
+    "errors": 0,
+    "exit_code": 0,
+    "natural_exit": true,
+    "elapsed_seconds": 33.4819556
+  },
+  "actor_state_scope": {
+    "seed_classification": "Prior explicitly authored isolated equipped save; actual native restore, not natural acquisition",
+    "seed_sha256": "6d63bfbf98193b8227c500e8e4fea0433874245a6d0834a17053da052853c54c",
+    "outfit_id": 1189,
+    "charge": 0.799999654,
+    "no_detector": true,
+    "no_belt": true,
+    "radiation": 0,
+    "actual_native_total": 19.7049999,
+    "actual_independent_total": 19.7049999,
+    "base_capacity": 80,
+    "display_capacity": 159.99996664,
+    "actual_scale_atlas_count": 9
+  },
+  "native_exact_frame_joins": 7,
+  "independent_visual_frames": [
+    {
+      "source_path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_p1_widgetprobe_a01\\logs\\autotest_0054.tga",
+      "source_tga_sha256": "7e83be4b6ee2d02e86d8703128b996481b383535921fcf45bd2562bfc32ba02a",
+      "source_rgba_pixels_sha256": "fcfb023f5863ec4ec110637d6de6b6fa5e911f1b3f56fe1269f98eb2fb020290",
+      "png_path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-p1-exo-visual-lossless\\autotest_0054_lossless.png",
+      "png_sha256": "ccff16185d801e330d66e6f9ae9849a4fb826cd3d76086eb8a8933d72ab662b8",
+      "width": 1920,
+      "height": 1080,
+      "scope": "Lossless format encoding, RGBA pixel order only; no editing/cropping/rescaling or generated visual. Native top-left TGA source unchanged.",
+      "device_frame": 165,
+      "official_csv_frame": 54,
+      "native_clock": "08:01",
+      "visual_clock_visible": "08:01",
+      "actual_visual_review": true,
+      "observations": [
+        "Original CoP minimap and native clock below map clearly legible 08:01",
+        "Actual live scene with five empty quick slots, red health and blue equipped armor bar",
+        "No inappropriate red low-charge, overload, radiation warning for exact equipped charged actor state",
+        "Top File/View/Game/Debug/Scripting strip diagnostic only; prior low-contrast CoP ammo panel not claimed fixed"
+      ]
+    },
+    {
+      "source_path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_p1_widgetprobe_a01\\logs\\autotest_0174.tga",
+      "source_tga_sha256": "7604fc36b74e4d6a5834a1e34ea52a0db6db49207198e0179bf253298775b530",
+      "source_rgba_pixels_sha256": "556ac340ae9178831a9f3412b964cb5df4bf4d2d190505e605d7f126d8e9aac9",
+      "png_path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-p1-exo-visual-lossless\\autotest_0174_lossless.png",
+      "png_sha256": "1b54db1e9fa8a396b7bcff2fab8ad4acef417dd37b812dc9547558bb0160dcb9",
+      "width": 1920,
+      "height": 1080,
+      "scope": "Lossless format encoding, RGBA pixel order only; no editing/cropping/rescaling or generated visual. Native top-left TGA source unchanged.",
+      "device_frame": 285,
+      "official_csv_frame": 174,
+      "native_clock": "08:02",
+      "visual_clock_visible": "08:02",
+      "actual_visual_review": true,
+      "observations": [
+        "Original CoP minimap and native clock below map clearly legible 08:02",
+        "Actual live scene with five empty quick slots, red health and blue equipped armor bar",
+        "No inappropriate red low-charge, overload, radiation warning for exact equipped charged actor state",
+        "Top File/View/Game/Debug/Scripting strip diagnostic only; prior low-contrast CoP ammo panel not claimed fixed"
+      ]
+    }
+  ],
+  "scope_limit": [
+    "Actual charged equipped Exo, absent warning at .8; not proof of empty battery or positive warning",
+    "Actual clock rendered and natural minute change, native zero radiation readback; no positive detector/radiation/weight/artefact proof",
+    "Prior authored disposable equipped checkpoint, not claim natural acquisition; no full UI parity or physical input proof",
+    "Diagnostic overlay/software-render output includes debug menu bar; not normal presentation",
+    "TGA→PNG only lossless format encoding, no pixel modification or additional screenshot; all source native hashes bound and raw archive preserved by runner"
+  ]
+}

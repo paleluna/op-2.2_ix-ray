@@ -1,0 +1,270 @@
+{
+  "status": "SEALED_A65CV2_ACTUAL_V4_INDEPENDENT_SIGNED_NATIVE_TIMING_MEDKIT_AND_PASSIVE_MONITOR_PASS",
+  "manifest_sha256": "07864e39af2e126efd7c2797d3888116f7ef5b076ed4bf3b4fa1d7d6f589a600",
+  "independent_verifier_sha256": "a9de804646b4864fd8b24ddae6c71e2d711d535922a3778acbad2bf3ddda98a5",
+  "official_raw_status_sha256": "66c2202102d7c9addf6eb547799a142d3992426b1d17a3ebef01e81c6dc8efb6",
+  "official_launch_sha256": "d971da817fcddb3e6a9e6959cd34a3afa2ca4f8b11da83be2176c3b3b28a5d5d",
+  "probe_sha256": "9d1b1508558532bb479c94eabe0be1088ac6dbe77cfe3c211cfcf3cfb4e52f5b",
+  "autopause_sha256": "2f2fc3c51d69b41166c3f84bc2fb28efedee31ae39335f59013879f489b3c85f",
+  "log_sha256": "3451816f4778dcba0ba81a782aba3dacd23619c664afa76a2955c238685faf33",
+  "csv_sha256": "ecfeb5af0f26747673f8f5a3209e7d839ae52f57039e086e45a8bfafade20f03",
+  "actual_independent_model": {
+    "sample_count": 145,
+    "windows": [
+      {
+        "phase": "zero",
+        "game_seconds": 8.000000256,
+        "wall_seconds": 1.6,
+        "actual_delta": 0.0,
+        "actual_rate": 0.0,
+        "native_model_claim": {
+          "phase": "zero",
+          "samples": "49",
+          "solutions": "2",
+          "min_positive_impulses": "0",
+          "min_negative_impulses": "0",
+          "max_error": "0",
+          "tolerance": "2.48e-06",
+          "authored_decay": "9.99999975e-05"
+        },
+        "independent_float32_model": {
+          "solutions": 2,
+          "min_positive_impulses": 0,
+          "min_negative_impulses": 0,
+          "positive_applied_game_seconds_range": [
+            0.0,
+            0.0
+          ],
+          "negative_applied_game_seconds_range": [
+            0.0,
+            0.0
+          ],
+          "natural_decay_delta_range": [
+            0.0,
+            0.0
+          ],
+          "max_abs_model_error": 0.0,
+          "tolerance": 2.48e-06
+        }
+      },
+      {
+        "phase": "positive",
+        "game_seconds": 8.000000256,
+        "wall_seconds": 1.6,
+        "actual_delta": 0.0132154981,
+        "actual_rate": 0.0016519372096380094,
+        "native_model_claim": {
+          "phase": "positive",
+          "samples": "97",
+          "solutions": "1",
+          "min_positive_impulses": "24",
+          "min_negative_impulses": "0",
+          "max_error": "2.79492223e-09",
+          "tolerance": "2.96e-06",
+          "authored_decay": "9.99999975e-05"
+        },
+        "independent_float32_model": {
+          "solutions": 1,
+          "min_positive_impulses": 24,
+          "min_negative_impulses": 0,
+          "positive_applied_game_seconds_range": [
+            3.995000123977661,
+            3.995000123977661
+          ],
+          "negative_applied_game_seconds_range": [
+            0.0,
+            0.0
+          ],
+          "natural_decay_delta_range": [
+            0.0007670000086363871,
+            0.0007670000086363871
+          ],
+          "max_abs_model_error": 3.971262034496714e-11,
+          "tolerance": 2.96e-06
+        }
+      },
+      {
+        "phase": "negative",
+        "game_seconds": 8.040000262,
+        "wall_seconds": 1.609,
+        "actual_delta": -0.010916500380000001,
+        "actual_rate": -0.0013577736348586206,
+        "native_model_claim": {
+          "phase": "negative",
+          "samples": "145",
+          "solutions": "1",
+          "min_positive_impulses": "24",
+          "min_negative_impulses": "24",
+          "max_error": "5.06149218e-09",
+          "tolerance": "3.44e-06",
+          "authored_decay": "9.99999975e-05"
+        },
+        "independent_float32_model": {
+          "solutions": 1,
+          "min_positive_impulses": 24,
+          "min_negative_impulses": 24,
+          "positive_applied_game_seconds_range": [
+            3.995000123977661,
+            3.995000123977661
+          ],
+          "negative_applied_game_seconds_range": [
+            4.045000120997429,
+            4.045000120997429
+          ],
+          "natural_decay_delta_range": [
+            0.0015710000170656713,
+            0.0015710000170656713
+          ],
+          "max_abs_model_error": 3.971262034496714e-11,
+          "tolerance": 3.44e-06
+        }
+      }
+    ],
+    "medkit": {
+      "id": "46344",
+      "remaining_id": "46848",
+      "actor_hp_before": "0.4652018",
+      "actor_hp_after": "0.7653354",
+      "delta": "0.3001336",
+      "absent_inventory": "true",
+      "absent_server": "true",
+      "no_actor_setters": "true"
+    },
+    "scope": "Same actual disposable in-game item IDs and signed ordinary inventory native condition effect; no broad story or save/load proof.",
+    "status": "PASS actual independent signed native timing and medkit",
+    "native": {
+      "pid": 19156,
+      "exit": 0,
+      "frames": 300,
+      "errors": 0,
+      "natural_exit": true
+    },
+    "source_seed_raw": {
+      "seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "registry_objects": 33252,
+      "actor_position": [
+        -35.56383514404297,
+        -10.14545726776123,
+        -68.10038757324219
+      ],
+      "actor_health": 0.46146851778030396,
+      "actor_graph": 111,
+      "raw_actor_client_prefix": "020117ef683f000000000000803f0000803f000000000040",
+      "actor_original_items": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "45821": "wpn_pm",
+        "46346": "bandage",
+        "46344": "medkit",
+        "6099": "ammo_9x18_fmj",
+        "6098": "ammo_20x76_buck",
+        "46345": "bandage",
+        "46343": "ammo_12x70_buck",
+        "46848": "medkit",
+        "6034": "wpn_toz34_short",
+        "6033": "wpn_pm",
+        "39194": "ammo_12x76_dart",
+        "39193": "ammo_9x18_pmm",
+        "39195": "bandage",
+        "39196": "energy_drink",
+        "39198": "beer_a"
+      },
+      "graph_sha256": "5c7a14b0797150e1770767b7a02609acc84ca20babfd7acf94a566eed00fc35d",
+      "same_map_static_known_monsters_nearest": [
+        [
+          47.43337970957049,
+          6038,
+          "dog_weak",
+          "esc_dog_weak_0012",
+          76
+        ],
+        [
+          48.84434796427073,
+          6039,
+          "dog_weak",
+          "esc_dog_weak_0013",
+          76
+        ],
+        [
+          101.78321117899567,
+          6344,
+          "boar_weak",
+          "esc_boar_weak",
+          73
+        ],
+        [
+          104.18723810686537,
+          6345,
+          "boar_weak",
+          "esc_boar_weak_0003",
+          73
+        ]
+      ],
+      "limitation": "Native saved positions only, live hazard/hostility/condition gate still mandatory; do not infer safety from static state."
+    },
+    "exact_final_manifest_sha256": "07864e39af2e126efd7c2797d3888116f7ef5b076ed4bf3b4fa1d7d6f589a600",
+    "probe_sha256": "9d1b1508558532bb479c94eabe0be1088ac6dbe77cfe3c211cfcf3cfb4e52f5b",
+    "autopause_sha256": "2f2fc3c51d69b41166c3f84bc2fb28efedee31ae39335f59013879f489b3c85f",
+    "log_sha256": "3451816f4778dcba0ba81a782aba3dacd23619c664afa76a2955c238685faf33",
+    "csv_sha256": "ecfeb5af0f26747673f8f5a3209e7d839ae52f57039e086e45a8bfafade20f03",
+    "status_sha256": "66c2202102d7c9addf6eb547799a142d3992426b1d17a3ebef01e81c6dc8efb6"
+  },
+  "actual_distinct_disposable_ids": [
+    {
+      "id": 1194,
+      "section": "bread"
+    },
+    {
+      "id": 1228,
+      "section": "akkumulytor"
+    }
+  ],
+  "actual_monitor": {
+    "session": ".local\\reports\\runtime\\gameplay-monitor\\ixray-monitor-20261225T001104Z-pid19156-6ee82c06",
+    "payload_sha256": {
+      "session.json": "fbeee83e0bc032d094741a9f62d373fa96b4a66fd56fb13766e4568d0a7760e4",
+      "summary.json": "ed56e53a038b1ca268959853ab12d2e2ed35b7f02afbf53f0c7d3fca4d544596",
+      "samples.csv": "af200b27e941844b32d08900ec86d68fdf60512a51cf6296fd9f28f60d297fe6",
+      "events.jsonl": "29a9f557c5a9f67132f3aaf3ab5c280f3bd3158ada09425571e50fc271f40445"
+    },
+    "pid": 19156,
+    "actual_creation_utc": "2026-12-25T00:10:25.517+00:00",
+    "samples": 22,
+    "observed_seconds": 105.009,
+    "counter_order": [
+      "first",
+      "last",
+      "min",
+      "max"
+    ],
+    "counter_windows": {
+      "private_bytes": [
+        3493294080,
+        3510075392,
+        3492564992,
+        3510075392
+      ],
+      "working_set_bytes": [
+        3235876864,
+        3244474368,
+        3235266560,
+        3244478464
+      ],
+      "handles": [
+        585,
+        573,
+        573,
+        585
+      ],
+      "threads": [
+        79,
+        72,
+        72,
+        79
+      ]
+    },
+    "zero_unread_bytes": true,
+    "authored_abort_count": 0
+  },
+  "scope": "Actual same genuine medkit and disposable in-game ordinary sources, native signed condition cadence and exact independent float32 timeline. Both sources zeroed, no hit/actor setter/save, unchanged seed. Passive counters startup/plateau mixed; no FPS/leak, broad story or save/load claim."
+}

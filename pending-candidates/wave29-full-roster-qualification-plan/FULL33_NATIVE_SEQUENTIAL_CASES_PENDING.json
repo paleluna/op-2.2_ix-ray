@@ -1,0 +1,3477 @@
+{
+  "status": "PENDING_IMPLEMENTATION_AND_RUNTIME_NOT_A_ROSTER_PROMOTION",
+  "matrix_sha256": "a2b544c1149d51fd3f0bc06517b44fddadb4ebf971c96d299b498d959cd70a8c",
+  "current_qualified_P0_warm": "d09b657bd9cffbd415796063895ad7ddb1e716090c508cb74687b6c9d6747a7c",
+  "current_qualified_P0_cold": "7b07dc73b12c10955a5e63c931bde63c4998d97425829da00245d5c9805e5b9d",
+  "current_qualified_P0_fallback": "f80065b670489d39cdfc0940223f41da7ace4b04a093eaa848fd67770086b320",
+  "exact_fixture_base": "pending-candidates/wave29-p0-v5-original-ui-regression-pending/manifest.sealed.json",
+  "exact_fixture_base_sha256": "7ea08a6509d36f80641fcb57390932bde60fd0530a9ec8899c6c98e30fd41a48",
+  "future_full33_native_manifest_sha256": null,
+  "future_actual_native_bin_stage_sha256": null,
+  "execution_resolution": "1920x1080",
+  "actual_case_count": 16,
+  "planned_warm_and_cold_native_launches": 32,
+  "planned_native_visual_capture_count": 256,
+  "prior_P0_profiles": 5,
+  "profiles_covered_by_representative_new_pairs": 28,
+  "cases": [
+    {
+      "case_id": "F33-01",
+      "hud": "advancer",
+      "inventory": "alter_dark",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "advancer",
+        "alter_dark"
+      ],
+      "cold_initial": [
+        "advancer",
+        "alter_dark"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/advancer/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "b43d4a713de86724f73ab2e9978c80f1f49d0af4590c921be0ef66cabbb05609",
+        "expected_regions": 81,
+        "map_rect": [
+          0.0,
+          0.0,
+          185.0,
+          195.0
+        ],
+        "zero_region_ids": [],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "102",
+            "y": "708",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "15",
+            "y": "166",
+            "width": "30",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "2000",
+            "y": "151",
+            "width": "190",
+            "height": "15"
+          },
+          "weapon_panel": {
+            "x": "870",
+            "y": "663",
+            "width": "150",
+            "height": "97",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "96",
+            "y": "162",
+            "width": "27",
+            "height": "28",
+            "stretch": "1"
+          },
+          "artefact_panel": {
+            "x": "302",
+            "y": "730",
+            "width": "568",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          0.0,
+          355.0,
+          1024.0,
+          767.0
+        ],
+        "bag_list_absolute_rect": [
+          8.0,
+          385.0,
+          1018.0,
+          767.0
+        ],
+        "bag_list_cell_rows_cols": [
+          26,
+          34,
+          11,
+          38
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "0159b35860407bfcbe11f816ba653e0dc00fe3cc78ee43a06d924a99c7f9af3f",
+        "back_expected_unique_path": "op22_skin/inventory/alter_dark/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "340",
+          "y": "282",
+          "width": "306",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "38",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "123",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "164",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "204",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "244",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "284",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    },
+    {
+      "case_id": "F33-02",
+      "hud": "asket",
+      "inventory": "alter_light",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "asket",
+        "alter_light"
+      ],
+      "cold_initial": [
+        "asket",
+        "alter_light"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/asket/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "800bae8d24c1d8a28ae48bb1dacfeb6b3dbea7d4225b7349cc45b5ac87c98bad",
+        "expected_regions": 84,
+        "map_rect": [
+          1024.0,
+          0.0,
+          1373.0,
+          241.0
+        ],
+        "zero_region_ids": [],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "12",
+            "y": "710",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "2000",
+            "y": "141",
+            "width": "100",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "2000",
+            "y": "684",
+            "width": "122",
+            "height": "5"
+          },
+          "weapon_panel": {
+            "x": "790",
+            "y": "670",
+            "width": "238",
+            "height": "98",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "2000",
+            "y": "28",
+            "width": "44",
+            "height": "25"
+          },
+          "artefact_panel": {
+            "x": "0",
+            "y": "730",
+            "width": "1024",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          0.0,
+          355.0,
+          1024.0,
+          767.0
+        ],
+        "bag_list_absolute_rect": [
+          8.0,
+          385.0,
+          1018.0,
+          767.0
+        ],
+        "bag_list_cell_rows_cols": [
+          26,
+          34,
+          11,
+          38
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "4585f5a837c4ec051f556932a4b8ef1875a350affab7e3a57c6b0611eba3ff0c",
+        "back_expected_unique_path": "op22_skin/inventory/alter_light/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "340",
+          "y": "282",
+          "width": "306",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "38",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "123",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "164",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "204",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "244",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "284",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    },
+    {
+      "case_id": "F33-03",
+      "hud": "cop_v3",
+      "inventory": "alter_medium",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "cop_v3",
+        "alter_medium"
+      ],
+      "cold_initial": [
+        "cop_v3",
+        "alter_medium"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/cop_v3/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "e2dad122105951165ac1c9cd5d147d4db9f2c2be2c4ba16874faac09c53d3df4",
+        "expected_regions": 87,
+        "map_rect": [
+          118.0,
+          426.0,
+          418.0,
+          726.0
+        ],
+        "zero_region_ids": [],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "12",
+            "y": "710",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "7",
+            "y": "177",
+            "width": "30",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "42",
+            "y": "144",
+            "width": "120",
+            "height": "9"
+          },
+          "weapon_panel": {
+            "x": "860",
+            "y": "658",
+            "width": "160",
+            "height": "108",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "133",
+            "y": "100",
+            "width": "35",
+            "height": "30"
+          },
+          "artefact_panel": {
+            "x": "0",
+            "y": "730",
+            "width": "1024",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          0.0,
+          355.0,
+          1024.0,
+          767.0
+        ],
+        "bag_list_absolute_rect": [
+          8.0,
+          385.0,
+          1018.0,
+          767.0
+        ],
+        "bag_list_cell_rows_cols": [
+          26,
+          34,
+          11,
+          38
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "1ca9984b4d89208865eda40ab09a3eceb159b5bbdd63e8feecbf8fbf2a5565b2",
+        "back_expected_unique_path": "op22_skin/inventory/alter_medium/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "340",
+          "y": "282",
+          "width": "306",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "38",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "123",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "164",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "204",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "244",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "284",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    },
+    {
+      "case_id": "F33-04",
+      "hud": "heroin_zero",
+      "inventory": "classic_fly_dark",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "heroin_zero",
+        "classic_fly_dark"
+      ],
+      "cold_initial": [
+        "heroin_zero",
+        "classic_fly_dark"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/heroin_zero/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "fbb005a9d153c64bc3a195b7d4443ac8befee557d008376042ceda2b2268bb71",
+        "expected_regions": 85,
+        "map_rect": [
+          0.0,
+          0.0,
+          180.0,
+          192.0
+        ],
+        "zero_region_ids": [],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "124",
+            "y": "710",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "12",
+            "y": "156",
+            "width": "100",
+            "height": "18"
+          },
+          "radiation": {
+            "x": "42",
+            "y": "144",
+            "width": "120",
+            "height": "9"
+          },
+          "weapon_panel": {
+            "x": "868",
+            "y": "640",
+            "width": "156",
+            "height": "120",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "108",
+            "y": "156",
+            "width": "27",
+            "height": "30",
+            "stretch": "1"
+          },
+          "artefact_panel": {
+            "x": "344",
+            "y": "720",
+            "width": "520",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          600.0,
+          36.0,
+          1000.0,
+          704.0
+        ],
+        "bag_list_absolute_rect": [
+          600.0,
+          38.0,
+          1000.0,
+          706.0
+        ],
+        "bag_list_cell_rows_cols": [
+          24,
+          29,
+          23,
+          16
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "8998adf99d4be465e5ddf05b1f4f35a0609c616239af3adc9d1b2ec872fa4754",
+        "back_expected_unique_path": "op22_skin/inventory/classic_fly_dark/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "24",
+          "y": "347",
+          "width": "224",
+          "height": "100",
+          "cell_width": "32",
+          "cell_height": "45",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "297",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "348",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "399",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "450",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "501",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    },
+    {
+      "case_id": "F33-05",
+      "hud": "neoclassic",
+      "inventory": "classic_fly_light",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "neoclassic",
+        "classic_fly_light"
+      ],
+      "cold_initial": [
+        "neoclassic",
+        "classic_fly_light"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/neoclassic/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "95373b05fc21cbd0f4f371fe0d0e019893d54826f2e7bb866985c3d3476a2abb",
+        "expected_regions": 81,
+        "map_rect": [
+          0.0,
+          0.0,
+          195.0,
+          208.0
+        ],
+        "zero_region_ids": [],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "12",
+            "y": "710",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "107",
+            "y": "4",
+            "width": "30",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "2000",
+            "y": "151",
+            "width": "190",
+            "height": "15"
+          },
+          "weapon_panel": {
+            "x": "856",
+            "y": "689",
+            "width": "164",
+            "height": "75",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "120",
+            "y": "147",
+            "width": "27",
+            "height": "28",
+            "stretch": "1"
+          },
+          "artefact_panel": {
+            "x": "0",
+            "y": "730",
+            "width": "1024",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          600.0,
+          36.0,
+          1000.0,
+          704.0
+        ],
+        "bag_list_absolute_rect": [
+          600.0,
+          38.0,
+          1000.0,
+          706.0
+        ],
+        "bag_list_cell_rows_cols": [
+          24,
+          29,
+          23,
+          16
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "f86a7a64a496a8584e5cb9a6f8f7f14f6a0ddd279d871270c177c3c1bf76cc07",
+        "back_expected_unique_path": "op22_skin/inventory/classic_fly_light/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "24",
+          "y": "347",
+          "width": "224",
+          "height": "100",
+          "cell_width": "32",
+          "cell_height": "45",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "297",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "348",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "399",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "450",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "501",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    },
+    {
+      "case_id": "F33-06",
+      "hud": "pda",
+      "inventory": "classic_fly_medium",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "pda",
+        "classic_fly_medium"
+      ],
+      "cold_initial": [
+        "pda",
+        "classic_fly_medium"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/pda/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "65e9a247b6e75b27c4c4dbeaac9fd7e2a4f3053ed39d8a0843bd77bf20281085",
+        "expected_regions": 81,
+        "map_rect": [
+          450.0,
+          390.0,
+          694.0,
+          564.0
+        ],
+        "zero_region_ids": [],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "12",
+            "y": "710",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "177",
+            "y": "128",
+            "width": "98",
+            "height": "19"
+          },
+          "radiation": {
+            "x": "34",
+            "y": "145",
+            "width": "95",
+            "height": "7"
+          },
+          "weapon_panel": {
+            "x": "840",
+            "y": "692",
+            "width": "180",
+            "height": "72",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "13",
+            "y": "146",
+            "width": "18",
+            "height": "23"
+          },
+          "artefact_panel": {
+            "x": "0",
+            "y": "730",
+            "width": "1024",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          600.0,
+          36.0,
+          1000.0,
+          704.0
+        ],
+        "bag_list_absolute_rect": [
+          600.0,
+          38.0,
+          1000.0,
+          706.0
+        ],
+        "bag_list_cell_rows_cols": [
+          24,
+          29,
+          23,
+          16
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "87d0ab94c6016b21403f54c5d6bd19abbf37fe192baf14c042ab73d848dd0e81",
+        "back_expected_unique_path": "op22_skin/inventory/classic_fly_medium/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "24",
+          "y": "347",
+          "width": "224",
+          "height": "100",
+          "cell_width": "32",
+          "cell_height": "45",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "297",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "348",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "399",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "450",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "501",
+            "y": "670",
+            "width": "44",
+            "height": "60",
+            "cell_width": "22",
+            "cell_height": "30",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    },
+    {
+      "case_id": "F33-07",
+      "hud": "asket_v2",
+      "inventory": "default_light",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "asket_v2",
+        "default_light"
+      ],
+      "cold_initial": [
+        "asket_v2",
+        "default_light"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/asket_v2/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "62a8f49258ce0a23b920128c3cdeaf42fcf8cecd2b90d57b04f59490327b6122",
+        "expected_regions": 84,
+        "map_rect": [
+          1024.0,
+          0.0,
+          1373.0,
+          241.0
+        ],
+        "zero_region_ids": [],
+        "oob_ids": [
+          "ui_hud_s12"
+        ],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "12",
+            "y": "710",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "2000",
+            "y": "141",
+            "width": "100",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "2000",
+            "y": "684",
+            "width": "122",
+            "height": "5"
+          },
+          "weapon_panel": {
+            "x": "882",
+            "y": "700",
+            "width": "140",
+            "height": "72",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "2000",
+            "y": "28",
+            "width": "44",
+            "height": "25"
+          },
+          "artefact_panel": {
+            "x": "0",
+            "y": "730",
+            "width": "1024",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          0.0,
+          355.0,
+          1024.0,
+          767.0
+        ],
+        "bag_list_absolute_rect": [
+          8.0,
+          385.0,
+          1018.0,
+          767.0
+        ],
+        "bag_list_cell_rows_cols": [
+          26,
+          34,
+          11,
+          38
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "eb5b790806d7a0d89066bf18b118f195872a6a95889237070ddf34d008be7e0d",
+        "back_expected_unique_path": "op22_skin/inventory/default_light/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "697",
+          "y": "286",
+          "width": "306",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "38",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "123",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "164",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "204",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "244",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "284",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [
+        "POSITIVE_OOB_ORIGINAL_UV_BEHAVIOR_AND_NARROW_BOUNDARY_PROOF_REQUIRED"
+      ],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    },
+    {
+      "case_id": "F33-08",
+      "hud": "cop_v2",
+      "inventory": "homyak_dark",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "cop_v2",
+        "homyak_dark"
+      ],
+      "cold_initial": [
+        "cop_v2",
+        "homyak_dark"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/cop_v2/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "2b94002e66f8e8f6774bd79f4979c569d12d431612f3e7a60665ef51ca0c3b4b",
+        "expected_regions": 87,
+        "map_rect": [
+          118.0,
+          426.0,
+          418.0,
+          726.0
+        ],
+        "zero_region_ids": [],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": "messages_window_16.xml"
+          },
+          "quick_panel": {
+            "x": "12",
+            "y": "710",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "7",
+            "y": "177",
+            "width": "30",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "42",
+            "y": "144",
+            "width": "120",
+            "height": "9"
+          },
+          "weapon_panel": {
+            "x": "860",
+            "y": "658",
+            "width": "160",
+            "height": "108",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "133",
+            "y": "100",
+            "width": "35",
+            "height": "30"
+          },
+          "artefact_panel": {
+            "x": "0",
+            "y": "730",
+            "width": "1024",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          254.0,
+          116.0,
+          1016.0,
+          776.0
+        ],
+        "bag_list_absolute_rect": [
+          254.0,
+          122.0,
+          1016.0,
+          730.0
+        ],
+        "bag_list_cell_rows_cols": [
+          24,
+          32,
+          19,
+          31
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "503bd28dec9a6d10f95e2559427e0d0bd695f366ff939334f899943eae9ff395",
+        "back_expected_unique_path": "op22_skin/inventory/homyak_dark/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "10",
+          "y": "321",
+          "width": "210",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "42",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "13",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "55",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "98",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "141",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "183",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": {
+        "cold_expected_relative_path": "ui/op22_profiles/huds/cop_v2/messages_window_16.xml",
+        "native_absolute_rect": [
+          15.0,
+          280.0,
+          715.0,
+          768.0
+        ],
+        "actual_xml_sha256": "94a220397a08935eff8e3a5171f0d9c62634196d8e97017709e31b5f2d0ebbd8",
+        "actual_style": {
+          "always_show_scroll": 0,
+          "vert_interval": 3,
+          "inverse_dir": 1
+        },
+        "hot_expectation": "retain prior already-created native message-window; original recreation only on next actual CUI creation",
+        "actual_native_rect_observer_required": true
+      },
+      "prior_source_hold": [
+        "ORIGINAL_MESSAGES_WINDOW_SP_PROFILE_ROUTE_MISSING_CURRENT_WHITELIST"
+      ],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": "NATIVE_REAL_MESSAGE_ONLY_IF_PRESENT_OR_APPROVED_TEST_ONLY_EXISTING_DISPLAY_ROUTE"
+    },
+    {
+      "case_id": "F33-09",
+      "hud": "heroin_zero_v2",
+      "inventory": "homyak_light",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "heroin_zero_v2",
+        "homyak_light"
+      ],
+      "cold_initial": [
+        "heroin_zero_v2",
+        "homyak_light"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/heroin_zero_v2/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "35ea0398c05ad4af801ad8f475e10c001ac6bd420228dffb3712b5c1266d7174",
+        "expected_regions": 83,
+        "map_rect": [
+          0.0,
+          0.0,
+          184.0,
+          184.0
+        ],
+        "zero_region_ids": [
+          "ui_hud_stamina_full"
+        ],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "12",
+            "y": "710",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "13",
+            "y": "5",
+            "width": "30",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "42",
+            "y": "144",
+            "width": "120",
+            "height": "9"
+          },
+          "weapon_panel": {
+            "x": "828",
+            "y": "640",
+            "width": "190",
+            "height": "120"
+          },
+          "pda": {
+            "x": "122",
+            "y": "160",
+            "width": "28",
+            "height": "30",
+            "stretch": "1"
+          },
+          "artefact_panel": {
+            "x": "0",
+            "y": "730",
+            "width": "1024",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          254.0,
+          116.0,
+          1016.0,
+          776.0
+        ],
+        "bag_list_absolute_rect": [
+          254.0,
+          122.0,
+          1016.0,
+          730.0
+        ],
+        "bag_list_cell_rows_cols": [
+          24,
+          32,
+          19,
+          31
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "64f1825adac153c1a0c9e15eb4196405244fa742d82cf16ab9fb96b6ba2e141c",
+        "back_expected_unique_path": "op22_skin/inventory/homyak_light/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "10",
+          "y": "321",
+          "width": "210",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "42",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "13",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "55",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "98",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "141",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "183",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [
+        "ORIGINAL_ZERO_REGIONS_PROVEN_RAW_TRANSPARENT_LEGACY_REGISTRATION_NATIVE_SCOPED_DELTA_AND_RUNTIME_REQUIRED"
+      ],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    },
+    {
+      "case_id": "F33-10",
+      "hud": "modern",
+      "inventory": "homyak_medium",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "modern",
+        "homyak_medium"
+      ],
+      "cold_initial": [
+        "modern",
+        "homyak_medium"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/modern/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "7d3c1400073f1f02c08e35ef2b33a67057491217d77e5e4bf38742a699b0bf0f",
+        "expected_regions": 81,
+        "map_rect": [
+          0.0,
+          0.0,
+          185.0,
+          185.0
+        ],
+        "zero_region_ids": [
+          "ui_hud_icon_PDA"
+        ],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "810",
+            "y": "714",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "10",
+            "y": "135",
+            "width": "100",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "72",
+            "y": "151",
+            "width": "190",
+            "height": "15"
+          },
+          "weapon_panel": {
+            "x": "4",
+            "y": "682",
+            "width": "170",
+            "height": "82",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "130",
+            "y": "142",
+            "width": "20",
+            "height": "20"
+          },
+          "artefact_panel": {
+            "x": "0",
+            "y": "730",
+            "width": "1024",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          254.0,
+          116.0,
+          1016.0,
+          776.0
+        ],
+        "bag_list_absolute_rect": [
+          254.0,
+          122.0,
+          1016.0,
+          730.0
+        ],
+        "bag_list_cell_rows_cols": [
+          24,
+          32,
+          19,
+          31
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "4cd1e971744d971218644f1f71b1de8fdb908660ce8ada7f81324580922b6d4d",
+        "back_expected_unique_path": "op22_skin/inventory/homyak_medium/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "10",
+          "y": "321",
+          "width": "210",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "42",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "13",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "55",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "98",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "141",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "183",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [
+        "ORIGINAL_ZERO_REGIONS_PROVEN_RAW_TRANSPARENT_LEGACY_REGISTRATION_NATIVE_SCOPED_DELTA_AND_RUNTIME_REQUIRED"
+      ],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    },
+    {
+      "case_id": "F33-11",
+      "hud": "oracle_new",
+      "inventory": "project_x_dark",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "oracle_new",
+        "project_x_dark"
+      ],
+      "cold_initial": [
+        "oracle_new",
+        "project_x_dark"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "b1b262af1510cd90126b875740d699e1b4ca7277f417fba591050df728091e1b",
+        "expected_regions": 82,
+        "map_rect": [
+          129.0,
+          687.0,
+          261.0,
+          819.0
+        ],
+        "zero_region_ids": [
+          "ui_hud_frame_patron",
+          "ui_hud_map_counter",
+          "ui_hud_shkala_car",
+          "ui_hud_shkala_armor",
+          "ui_hud_shkala_health",
+          "ui_hud_shkala_rad",
+          "ui_hud_stamina_full",
+          "ui_hud_icon_PDA"
+        ],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16x9.xml",
+            "motion_icon": "motion_icon_16x9.xml",
+            "zone_map": "zone_map_16x9.xml",
+            "car_panel": "car_panel_16x9.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16x9.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "810",
+            "y": "714",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "38",
+            "y": "-14",
+            "width": "36",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "2000",
+            "y": "144",
+            "width": "120",
+            "height": "9"
+          },
+          "weapon_panel": {
+            "x": "0",
+            "y": "525",
+            "width": "256",
+            "height": "243",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "-2",
+            "y": "117",
+            "width": "20",
+            "height": "20"
+          },
+          "artefact_panel": {
+            "x": "0",
+            "y": "730",
+            "width": "1024",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          523.0,
+          8.0,
+          1013.0,
+          768.0
+        ],
+        "bag_list_absolute_rect": [
+          523.0,
+          29.0,
+          1019.0,
+          765.0
+        ],
+        "bag_list_cell_rows_cols": [
+          24,
+          32,
+          23,
+          20
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "ca1f8ae93707c59f2a8545953d92a7e7d0e81418439fa67483516d6e30912048",
+        "back_expected_unique_path": "op22_skin/inventory/project_x_dark/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "10",
+          "y": "391",
+          "width": "210",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "42",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "254",
+            "y": "655",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "305",
+            "y": "680",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "356",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "407",
+            "y": "680",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "458",
+            "y": "655",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [
+        "ORIGINAL_ZERO_REGIONS_PROVEN_RAW_TRANSPARENT_LEGACY_REGISTRATION_NATIVE_SCOPED_DELTA_AND_RUNTIME_REQUIRED"
+      ],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    },
+    {
+      "case_id": "F33-12",
+      "hud": "overhaul",
+      "inventory": "project_x_light",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "overhaul",
+        "project_x_light"
+      ],
+      "cold_initial": [
+        "overhaul",
+        "project_x_light"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/overhaul/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "36c56ad2cf8d05778c3add4a19dbacc5d64a2b3a978271587dc8dccc12deb33a",
+        "expected_regions": 83,
+        "map_rect": [
+          8.0,
+          0.0,
+          162.0,
+          149.0
+        ],
+        "zero_region_ids": [
+          "ui_hud_map_counter",
+          "ui_hud_shkala_armor",
+          "ui_hud_shkala_rad",
+          "ui_hud_stamina_full",
+          "ui_hud_shk_rad",
+          "ui_hud_icon_PDA"
+        ],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "112",
+            "y": "708",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "102",
+            "y": "6",
+            "width": "100",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "2000",
+            "y": "144",
+            "width": "120",
+            "height": "9"
+          },
+          "weapon_panel": {
+            "x": "886",
+            "y": "696",
+            "width": "128",
+            "height": "62",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "60",
+            "y": "5",
+            "width": "8",
+            "height": "10"
+          },
+          "artefact_panel": {
+            "x": "320",
+            "y": "730",
+            "width": "558",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          523.0,
+          8.0,
+          1013.0,
+          768.0
+        ],
+        "bag_list_absolute_rect": [
+          523.0,
+          29.0,
+          1019.0,
+          765.0
+        ],
+        "bag_list_cell_rows_cols": [
+          24,
+          32,
+          23,
+          20
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "86cc7739cad65edc8a752342a0b131c3eadb9d2500dd36b3e085b5d226ed6a55",
+        "back_expected_unique_path": "op22_skin/inventory/project_x_light/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "10",
+          "y": "391",
+          "width": "210",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "42",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "254",
+            "y": "655",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "305",
+            "y": "680",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "356",
+            "y": "708",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "407",
+            "y": "680",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "458",
+            "y": "655",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [
+        "ORIGINAL_ZERO_REGIONS_PROVEN_RAW_TRANSPARENT_LEGACY_REGISTRATION_NATIVE_SCOPED_DELTA_AND_RUNTIME_REQUIRED"
+      ],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    },
+    {
+      "case_id": "F33-13",
+      "hud": "overhaul_2",
+      "inventory": "default_medium",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "overhaul_2",
+        "default_medium"
+      ],
+      "cold_initial": [
+        "overhaul_2",
+        "default_medium"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/overhaul_2/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "f46ab5c598c3d778e3a70beb2638cd0946bc8008f8288fdadc172bbb1e22edcb",
+        "expected_regions": 83,
+        "map_rect": [
+          8.0,
+          0.0,
+          162.0,
+          149.0
+        ],
+        "zero_region_ids": [
+          "ui_hud_map_counter",
+          "ui_hud_shkala_armor",
+          "ui_hud_shkala_rad",
+          "ui_hud_stamina_full",
+          "ui_hud_shk_rad",
+          "ui_hud_icon_PDA"
+        ],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "112",
+            "y": "708",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "107",
+            "y": "4",
+            "width": "100",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "2000",
+            "y": "144",
+            "width": "120",
+            "height": "9"
+          },
+          "weapon_panel": {
+            "x": "886",
+            "y": "696",
+            "width": "128",
+            "height": "62",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "61",
+            "y": "1",
+            "width": "8",
+            "height": "10"
+          },
+          "artefact_panel": {
+            "x": "320",
+            "y": "730",
+            "width": "558",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          0.0,
+          355.0,
+          1024.0,
+          767.0
+        ],
+        "bag_list_absolute_rect": [
+          8.0,
+          385.0,
+          1018.0,
+          767.0
+        ],
+        "bag_list_cell_rows_cols": [
+          26,
+          34,
+          11,
+          38
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "8c9da829c33a4c7959a7dc47142a4070dfe9bc4dd9eec3dbfaeac6cfed7fa4f5",
+        "back_expected_unique_path": "op22_skin/inventory/default_medium/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "697",
+          "y": "286",
+          "width": "306",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "38",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "123",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "164",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "204",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "244",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "284",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [
+        "ORIGINAL_ZERO_REGIONS_PROVEN_RAW_TRANSPARENT_LEGACY_REGISTRATION_NATIVE_SCOPED_DELTA_AND_RUNTIME_REQUIRED"
+      ],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    },
+    {
+      "case_id": "F33-14",
+      "hud": "overhaul_light",
+      "inventory": "default_medium",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "overhaul_light",
+        "default_medium"
+      ],
+      "cold_initial": [
+        "overhaul_light",
+        "default_medium"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/overhaul_light/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "b94f02b5d45d39d7568f6cf9ce1a5b3d2672e8e6610feef06519102d867e08c5",
+        "expected_regions": 83,
+        "map_rect": [
+          8.0,
+          0.0,
+          162.0,
+          149.0
+        ],
+        "zero_region_ids": [
+          "ui_hud_map_counter",
+          "ui_hud_shkala_armor",
+          "ui_hud_shkala_rad",
+          "ui_hud_stamina_full",
+          "ui_hud_shk_rad",
+          "ui_hud_icon_PDA"
+        ],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "12",
+            "y": "708",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "107",
+            "y": "4",
+            "width": "100",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "2000",
+            "y": "144",
+            "width": "120",
+            "height": "9"
+          },
+          "weapon_panel": {
+            "x": "886",
+            "y": "696",
+            "width": "128",
+            "height": "62",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "61",
+            "y": "1",
+            "width": "8",
+            "height": "10"
+          },
+          "artefact_panel": {
+            "x": "0",
+            "y": "730",
+            "width": "1024",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          0.0,
+          355.0,
+          1024.0,
+          767.0
+        ],
+        "bag_list_absolute_rect": [
+          8.0,
+          385.0,
+          1018.0,
+          767.0
+        ],
+        "bag_list_cell_rows_cols": [
+          26,
+          34,
+          11,
+          38
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "8c9da829c33a4c7959a7dc47142a4070dfe9bc4dd9eec3dbfaeac6cfed7fa4f5",
+        "back_expected_unique_path": "op22_skin/inventory/default_medium/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "697",
+          "y": "286",
+          "width": "306",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "38",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "123",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "164",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "204",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "244",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "284",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [
+        "ORIGINAL_ZERO_REGIONS_PROVEN_RAW_TRANSPARENT_LEGACY_REGISTRATION_NATIVE_SCOPED_DELTA_AND_RUNTIME_REQUIRED"
+      ],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    },
+    {
+      "case_id": "F33-15",
+      "hud": "serafim",
+      "inventory": "default_medium",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "serafim",
+        "default_medium"
+      ],
+      "cold_initial": [
+        "serafim",
+        "default_medium"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/serafim/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "981d0f09d70808ce0f26f6418af060dfbe3de0cf7bda0e8f989489998d7b8b4d",
+        "expected_regions": 84,
+        "map_rect": [
+          1024.0,
+          0.0,
+          1373.0,
+          241.0
+        ],
+        "zero_region_ids": [],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": "messages_window_16.xml"
+          },
+          "quick_panel": {
+            "x": "44",
+            "y": "540",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "36",
+            "y": "146",
+            "width": "100",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "382",
+            "y": "711",
+            "width": "122",
+            "height": "9"
+          },
+          "weapon_panel": {
+            "x": "844",
+            "y": "698",
+            "width": "180",
+            "height": "70",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "34",
+            "y": "13",
+            "width": "44",
+            "height": "25"
+          },
+          "artefact_panel": {
+            "x": "0",
+            "y": "680",
+            "width": "1024",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          0.0,
+          355.0,
+          1024.0,
+          767.0
+        ],
+        "bag_list_absolute_rect": [
+          8.0,
+          385.0,
+          1018.0,
+          767.0
+        ],
+        "bag_list_cell_rows_cols": [
+          26,
+          34,
+          11,
+          38
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "8c9da829c33a4c7959a7dc47142a4070dfe9bc4dd9eec3dbfaeac6cfed7fa4f5",
+        "back_expected_unique_path": "op22_skin/inventory/default_medium/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "697",
+          "y": "286",
+          "width": "306",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "38",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "123",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "164",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "204",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "244",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "284",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": {
+        "cold_expected_relative_path": "ui/op22_profiles/huds/serafim/messages_window_16.xml",
+        "native_absolute_rect": [
+          15.0,
+          164.0,
+          715.0,
+          768.0
+        ],
+        "actual_xml_sha256": "08415191f31436358586992834873c369febf1e3fe5c241efcd22786e08bccaf",
+        "actual_style": {
+          "always_show_scroll": 0,
+          "vert_interval": 3,
+          "inverse_dir": 1
+        },
+        "hot_expectation": "retain prior already-created native message-window; original recreation only on next actual CUI creation",
+        "actual_native_rect_observer_required": true
+      },
+      "prior_source_hold": [
+        "ORIGINAL_MESSAGES_WINDOW_SP_PROFILE_ROUTE_MISSING_CURRENT_WHITELIST"
+      ],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": "NATIVE_REAL_MESSAGE_ONLY_IF_PRESENT_OR_APPROVED_TEST_ONLY_EXISTING_DISPLAY_ROUTE"
+    },
+    {
+      "case_id": "F33-16",
+      "hud": "stalker_shoc",
+      "inventory": "default_medium",
+      "warm_baseline": [
+        "default_hud",
+        "default_medium"
+      ],
+      "warm_target": [
+        "stalker_shoc",
+        "default_medium"
+      ],
+      "cold_initial": [
+        "stalker_shoc",
+        "default_medium"
+      ],
+      "cold_restore": [
+        "default_hud",
+        "default_medium"
+      ],
+      "native_hud_atlas": {
+        "expected_path": "op22_skin/huds/stalker_shoc/textures/ui/ui_hud",
+        "expected_source_dds_sha256": "73bc0ad95a319328ca102b7882f9da716d77ba13bd9c9f9940a2c2f5c8332867",
+        "expected_regions": 82,
+        "map_rect": [
+          0.0,
+          0.0,
+          186.0,
+          196.0
+        ],
+        "zero_region_ids": [
+          "ui_hud_map_counter",
+          "ui_hud_shkala_car",
+          "ui_hud_shkala_rad",
+          "ui_hud_shk_car",
+          "ui_hud_shk_rad",
+          "ui_hud_icon_PDA"
+        ],
+        "oob_ids": [],
+        "definite_distinct_get_texture_info_defaults": [
+          "ui_hud_map",
+          "ui_hud_fragBig"
+        ],
+        "expected_geometry": {
+          "resolved_source_variants": {
+            "maingame": "maingame_16.xml",
+            "motion_icon": "motion_icon_16.xml",
+            "zone_map": "zone_map_16.xml",
+            "car_panel": "car_panel_16.xml",
+            "maingame_pda_msg": "maingame_pda_msg_16.xml",
+            "messages_window": null
+          },
+          "quick_panel": {
+            "x": "128",
+            "y": "712",
+            "width": "200",
+            "height": "48",
+            "cell_width": "40",
+            "cell_height": "48",
+            "indent": "2",
+            "stretch": "1",
+            "vertical": "false"
+          },
+          "quick_native_center_offset_when_all5": -4.0,
+          "hud_time": {
+            "x": "11",
+            "y": "153",
+            "width": "100",
+            "height": "16"
+          },
+          "radiation": {
+            "x": "42",
+            "y": "144",
+            "width": "120",
+            "height": "9"
+          },
+          "weapon_panel": {
+            "x": "858",
+            "y": "695",
+            "width": "160",
+            "height": "67",
+            "stretch": "1"
+          },
+          "pda": {
+            "x": "111",
+            "y": "158",
+            "width": "35",
+            "height": "30"
+          },
+          "artefact_panel": {
+            "x": "328",
+            "y": "730",
+            "width": "530",
+            "height": "50",
+            "cell_width": "44",
+            "cell_height": "50"
+          }
+        }
+      },
+      "inventory_expected": {
+        "bag_parent_rect": [
+          0.0,
+          355.0,
+          1024.0,
+          767.0
+        ],
+        "bag_list_absolute_rect": [
+          8.0,
+          385.0,
+          1018.0,
+          767.0
+        ],
+        "bag_list_cell_rows_cols": [
+          26,
+          34,
+          11,
+          38
+        ],
+        "resolved_variant": "inventory_new_16.xml",
+        "back_source_dds_sha256": "8c9da829c33a4c7959a7dc47142a4070dfe9bc4dd9eec3dbfaeac6cfed7fa4f5",
+        "back_expected_unique_path": "op22_skin/inventory/default_medium/textures/ui/amk_ui_base_texture_16",
+        "back_texture_rect": [
+          0.0,
+          234.0,
+          1024.0,
+          1024.0
+        ],
+        "physical_slot_count": 10,
+        "belt": {
+          "x": "697",
+          "y": "286",
+          "width": "306",
+          "height": "100",
+          "cell_width": "30",
+          "cell_height": "38",
+          "rows_num": "2",
+          "cols_num": "7"
+        },
+        "quick": [
+          {
+            "x": "123",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "164",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "204",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "244",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          },
+          {
+            "x": "284",
+            "y": "307",
+            "width": "36",
+            "height": "48",
+            "cell_width": "18",
+            "cell_height": "24",
+            "rows_num": "2",
+            "cols_num": "2"
+          }
+        ]
+      },
+      "messages_window": null,
+      "prior_source_hold": [
+        "ORIGINAL_ZERO_REGIONS_PROVEN_RAW_TRANSPARENT_LEGACY_REGISTRATION_NATIVE_SCOPED_DELTA_AND_RUNTIME_REQUIRED"
+      ],
+      "source_gate": "PENDING_EXACT_FULL33_NATIVE_SEAL_AND_BASELINE_V5/P1_ACCEPTANCE",
+      "runtime_status": "PENDING_NOT_LAUNCHED",
+      "warm_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "cancel_hud_preview",
+        "cancel_inventory_preview",
+        "cancel_hud",
+        "cancel_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "cold_capture_labels": [
+        "baseline_hud",
+        "baseline_inventory",
+        "apply_hud_preview",
+        "apply_inventory_preview",
+        "apply_hud",
+        "apply_inventory"
+      ],
+      "additional_cold_message_capture": null
+    }
+  ]
+}

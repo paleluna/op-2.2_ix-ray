@@ -1,0 +1,67 @@
+{
+  "status": "ACTUAL_V3_NATIVE_LUA_SYNTAX_AND_EXACT_EXTRACTED_MODEL_PASS_SOURCE_ONLY",
+  "syntax_sha256": {
+    "___ixr_engine_callbacks.postimage.script": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+    "autopause.postimage.script": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+    "binders_bind_actor.postimage.script": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+    "nsafe_safe_storageviewer.postimage.script": "75b0c7c50f22695b61ef18fb7724e64d921790f106009f9abaac3ff482750150",
+    "op22_a34_autopause.script": "d6441be064aa32123da1bb3f202df4a0f8115be1cf7624859990d767d65d453b",
+    "op22_a34_safe_storage.script": "5306f3ac5c838975b59c18dbaa1b147745e93ec4959b37dca8469174b0990270",
+    "r4_exact_cold_gate_model.lua": "228e37c4ffdcd331e35ef4add620e7944276d610c8ae551a53586a4a59fe9b49"
+  },
+  "native_Lua_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "actual_existing_seed_raw_sha256": "e1aa066124a86e5f354e39a1eddbe15c27b7ec3c432d6b06a2da453460bced00",
+  "actual_extracted_mock_source_assertions_pass": 11,
+  "readonly_trace_model_from_existing_receipt_plus_synthetic_new_markers": {
+    "actual_safe_id": 1228,
+    "old_item_absent": 39196,
+    "new_native_id": 2501,
+    "published_bytes": 3936517,
+    "native_stop_107_original_once": true,
+    "flags_clear_and_save_ready": true,
+    "physical_SDL": false,
+    "native_frames": [
+      204,
+      205,
+      206,
+      207,
+      225
+    ],
+    "captures": [
+      [
+        "open",
+        "180",
+        "1000"
+      ],
+      [
+        "row_hover",
+        "205",
+        "1001"
+      ],
+      [
+        "result",
+        "225",
+        "1002"
+      ],
+      [
+        "closed",
+        "226",
+        "1003"
+      ]
+    ]
+  },
+  "invalid_trace_cases_rejected": {
+    "bad_new_id": "new native item identity",
+    "bad_flag": "actual native flags not restored",
+    "same_click_frame": "separate hover and actual two click frames",
+    "bad_map": "missing/duplicate ^A58_NATIVE_ORIGINAL_MAP_HINT_ELIGIBILITY direction=withdraw storage=1228 .*raw_arg_len=13 raw_arg_hex=cff3f1f2eee920f0feeae7e0ea raw_arg_expected=true .*native_hint_equals_original=true original_map_call_completed=true raw_packet_verification_required=true$",
+    "wrong_profile": "missing/duplicate ^R4_ACTUAL_PROFILE_PASS hud=default_hud inventory=default_medium registered_existing_safe_only=true$"
+  },
+  "source_current_exact_reverse_hooks_metadata": {
+    "___ixr_engine_callbacks.script": 1,
+    "autopause.script": 1,
+    "binders/bind_actor.script": 1,
+    "nsafe/safe_storageviewer.script": 7
+  },
+  "native_build_stage_launch": false
+}

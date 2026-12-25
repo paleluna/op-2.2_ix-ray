@@ -1,0 +1,188 @@
+{
+  "status": "Actual historical a04 negative controls verified; same-save positive control verified; Wave21 runtime acceptance pending. Read-only, no game/save writes.",
+  "tool": "tests/audit_npc_weapon_ownership.py",
+  "tool_sha256": "0e6aba1b8cfbc7b8217f66e520d5392847c048966bcbfa14d2f6188c61a391dc",
+  "lzo_sha256": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+  "scope": "Only authored early checkpoint, bridge and sniper NPCs; observed registry ownership, not actual equipped slots or ammo rounds. Same world only.",
+  "cases": [
+    {
+      "case": "same_save_control",
+      "rc": 0,
+      "pre": {
+        "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\all.scop",
+        "sha256": "5141789e9073b017097845716000813cfdfebfb1bb6c0d55a64b89f899c408b7",
+        "objects": 37030
+      },
+      "post": {
+        "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\all.scop",
+        "sha256": "5141789e9073b017097845716000813cfdfebfb1bb6c0d55a64b89f899c408b7",
+        "objects": 37030
+      },
+      "summary": {
+        "alive_same_identity_npcs": 16,
+        "alive_npcs_initially_armed": 16,
+        "alive_npc_firearm_same_parent": 17
+      },
+      "model": "v137 accepted, v136/v138/truncated rejected"
+    },
+    {
+      "case": "checkpoint_loss",
+      "rc": 2,
+      "pre": {
+        "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\all.scop",
+        "sha256": "5141789e9073b017097845716000813cfdfebfb1bb6c0d55a64b89f899c408b7",
+        "objects": 37030
+      },
+      "post": {
+        "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\\u0423\u0431\u0438\u0442\u044c \u0421\u0442\u0440\u0435\u043b\u043a\u0430.scop",
+        "sha256": "4eb363fcde0f6580c131f36d8d9c0a2d5703a75043df5e9d59ae5483c3fe520d",
+        "objects": 33308
+      },
+      "summary": {
+        "alive_same_identity_npcs": 16,
+        "alive_npcs_initially_armed": 16,
+        "alive_npc_firearm_same_parent": 8,
+        "alive_npcs_no_firearm_section_post": 9,
+        "alive_npc_firearm_absent_from_post_registry": 9
+      },
+      "model": "v137 accepted, v136/v138/truncated rejected"
+    },
+    {
+      "case": "bridge_and_checkpoint_loss",
+      "rc": 2,
+      "pre": {
+        "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\all.scop",
+        "sha256": "5141789e9073b017097845716000813cfdfebfb1bb6c0d55a64b89f899c408b7",
+        "objects": 37030
+      },
+      "post": {
+        "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\denis - \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 [1].scop",
+        "sha256": "bf129891b4e76f84d5390e56fdbef171be9964c4bc99981ca51e4c6b79625dd8",
+        "objects": 33252
+      },
+      "summary": {
+        "alive_same_identity_npcs": 16,
+        "alive_npcs_initially_armed": 16,
+        "alive_npcs_no_firearm_section_post": 14,
+        "alive_npc_firearm_absent_from_post_registry": 14,
+        "alive_npc_firearm_same_parent": 3
+      },
+      "model": "v137 accepted, v136/v138/truncated rejected"
+    },
+    {
+      "case": "sniper_cave_transition",
+      "rc": 2,
+      "pre": {
+        "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\\u041a\u041f\u041a \u0432\u043e\u0435\u043d\u043d\u043e\u0433\u043e.scop",
+        "sha256": "6fe28da129e7147a0d226dab885c794507709efc5d370ee18473f1ed0ab2ac06",
+        "objects": 33256
+      },
+      "post": {
+        "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\denis - \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435.scop",
+        "sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634",
+        "objects": 33341
+      },
+      "summary": {
+        "alive_same_identity_npcs": 17,
+        "alive_npcs_initially_armed": 3,
+        "alive_npc_firearm_same_parent": 3,
+        "alive_npc_firearm_absent_from_post_registry": 1
+      },
+      "model": "v137 accepted, v136/v138/truncated rejected",
+      "sniper": {
+        "id": 47370,
+        "same_identity": true,
+        "pre": {
+          "id": 47370,
+          "parent": 65535,
+          "section": "snp_kordon1",
+          "name": "snp_kordon147370",
+          "spawn_id": 65535,
+          "health_update": 1.0,
+          "owned_items": [
+            {
+              "id": 47372,
+              "parent": 47370,
+              "section": "ammo_12.7x55_fmj",
+              "name": "ammo_12.7x55_fmj47372",
+              "spawn_id": 65535,
+              "kind": "ammo_object"
+            },
+            {
+              "id": 47373,
+              "parent": 47370,
+              "section": "wpn_vihlop",
+              "name": "wpn_vihlop47373",
+              "spawn_id": 65535,
+              "kind": "firearm_section"
+            }
+          ]
+        },
+        "post": {
+          "id": 47370,
+          "parent": 65535,
+          "section": "snp_kordon1",
+          "name": "snp_kordon147370",
+          "spawn_id": 65535,
+          "health_update": 1.0,
+          "owned_items": [
+            {
+              "id": 6034,
+              "parent": 47370,
+              "section": "wpn_toz34_short",
+              "name": "wpn_toz34_short6034",
+              "spawn_id": 65535,
+              "kind": "firearm_section"
+            }
+          ]
+        },
+        "pre_item_outcomes": [
+          {
+            "item": {
+              "id": 47372,
+              "parent": 47370,
+              "section": "ammo_12.7x55_fmj",
+              "name": "ammo_12.7x55_fmj47372",
+              "spawn_id": 65535,
+              "kind": "ammo_object"
+            },
+            "state": "absent_from_post_registry",
+            "post": null
+          },
+          {
+            "item": {
+              "id": 47373,
+              "parent": 47370,
+              "section": "wpn_vihlop",
+              "name": "wpn_vihlop47373",
+              "spawn_id": 65535,
+              "kind": "firearm_section"
+            },
+            "state": "absent_from_post_registry",
+            "post": null
+          }
+        ],
+        "post_item_incoming": [
+          {
+            "item": {
+              "id": 6034,
+              "parent": 47370,
+              "section": "wpn_toz34_short",
+              "name": "wpn_toz34_short6034",
+              "spawn_id": 65535,
+              "kind": "firearm_section"
+            },
+            "state": "moved_in_from_other_parent",
+            "pre": {
+              "id": 6034,
+              "parent": 0,
+              "section": "wpn_toz34_short",
+              "name": "wpn_toz34_short6034",
+              "spawn_id": 65535
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "test": "Wave24 A31 representative camera-state synthetic prerequisite",
+  "status": "PARTIAL gameplay readiness lost before native state transitions; original binder spawn observed; official smoke PASS",
+  "pid": 21876,
+  "started_msk": "2026-12-24T14:09:27.3017241+03:00",
+  "ended_msk": "2026-12-24T14:11:16.5723871+03:00",
+  "elapsed_seconds": 109.263732,
+  "exit_code": 0,
+  "natural_exit": true,
+  "stage_receipt_sha256": "de603fcd946cb9ef078a04ead023f31874e742ce4ed1f893cd2763360afb3222",
+  "launch_receipt_sha256": "5838c3b3f52953634219f1be5a1d3c1b29616d717abf4b7850716212ba43e841",
+  "args": "-fsltx fsgame_wave24_cameraprobe_a31.ltx -r2 -autotest -autotest_warmup 2400 -autotest_frames 300 -autotest_timeout 240 -autotest_hash -autotest_shot 150 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(all/single/alife/new) client(localhost)",
+  "fsgame_sha256": "6b4169b2e24d044a6cd25a5208f7ffd284cdd96af93a38c25886bc1de5bff348",
+  "log": {
+    "name": "ixray-2026.12.24-14.09.28-denis.log",
+    "bytes": 33276,
+    "sha256": "ba12847fbfe3f675100f03aa7efd3e61e0cac30263eec54b076757e68fcaea53",
+    "lines": 741,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 12563 ms": [
+        714
+      ],
+      "[OP22 LOADING]": [
+        715
+      ],
+      "[autotest] frames=300 errors=0": [
+        738
+      ],
+      "[autotest] RESULT: PASS": [
+        741
+      ],
+      "FATAL ERROR": [],
+      "SCRIPT RUNTIME ERROR": [],
+      "STACK TRACE": []
+    }
+  },
+  "csv": {
+    "bytes": 20980,
+    "sha256": "838d1e7c44d3890af4b7865a8394bb6c97375910c9af0638ae57ada761f75758",
+    "rows": 300
+  },
+  "probe": {
+    "sha256": "99460c340aa111d9e88c0489fc3cfca61d749e5765240ba6b6e3d9973774c86f",
+    "markers": [
+      "CAMERAPROBE_BEGIN synthetic_camera_prerequisite_only=true no_fire=true",
+      "SYNTHETIC_OBJECT_PREREQUISITE actual_native_camera_id=39169 parent=0 original_section=wpn_fot inventory_slot2_required=true",
+      "BINDER_NET_SPAWN actual_camera=39169",
+      "NATIVE_STATE_READBACK camera=39169 state=6 frame=123",
+      "CAMERAPROBE_DONE PARTIAL reason=gameplay_readiness_lost camera=39169 spawn=true update=false native_showing=false native_hidden=false callback_showing=0 callback_hidden=0 flags_same=true release_ok=true cleanup=0 no_fire=true"
+    ]
+  },
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "sha256": "a99565d45204975222988713990af1765064ae5138203f36c1bc5377c8898f38",
+      "bytes": 8294418,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "name": "autotest_0150.tga",
+      "sha256": "14169914b43b5b8da8b4fdc61bae8e6d619013dfdbd9d03a0025b7d94980dd8f",
+      "bytes": 8294418,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    }
+  ],
+  "generated_saves": [
+    {
+      "name": "all.scop",
+      "sha256": "8ece96a1d120528f416ce8bc5601db2a23648bb07a48441cbf253d6abe42f305",
+      "bytes": 4091186,
+      "scope": "isolated fixture only; not a natural quest seed"
+    },
+    {
+      "name": "Фото аномалий.scop",
+      "sha256": "49b1905a39c9b3cd30aa097649d9ec45c5c7655342c4765c6fe157dca186a0e2",
+      "bytes": 3881717,
+      "scope": "isolated fixture only; not a natural quest seed"
+    }
+  ],
+  "limits": [
+    "One explicitly synthetic authored camera prerequisite ID39169 actual native creation, binder net_spawn and hidden-state readback6. No binder update, verified showing/hidden transition or corresponding handler opportunity; no callback defect proven.",
+    "Native auto-generated second save Фото аномалий after synthetic camera prerequisite, do not treat as natural quest or reuse as ordinary seed. Cause/readiness pending.",
+    "No Fire, no photo quest proof, no CUA/OS input; fixture flags snapshot same at terminal only, no broad story claim.",
+    "Official 300 measured frames0 errors does not imply camera-state acceptance."
+  ]
+}

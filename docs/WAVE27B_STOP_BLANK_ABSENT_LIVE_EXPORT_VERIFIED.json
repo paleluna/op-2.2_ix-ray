@@ -1,0 +1,91 @@
+{
+  "status": "Actual native blank and absent STOP gates each export nil and preserve known event values; menu-only explicit quit no frame claim",
+  "native_bin_stage_sha256": "20a20fdbd4f3399c1db00513bf17f64b037bbb2d13a7426a8f8a59ca65570f22",
+  "stage_sha256": "7e9b074da98c76b66cb7172b18c94862d2bd12c629f2e3512b8bfcb1a47b91c2",
+  "controls": {
+    "blank": {
+      "launch_sha256": "fdd2817a2f2b0af5c95870b3bb5cb170a614a4687088fc12c6103c638e71ef2a",
+      "run_status_sha256": "c3e073b0c40c97fa0335104c0cdd601ec24408760c19451b2be9109851c18dab",
+      "native_log_sha256": "1a3f59a1ddeb49c8f01bc1dff1b7ce8ffece8320792d3e5e4449132d85ae883d",
+      "actual": {
+        "pid": 18016,
+        "started": "2026-12-24T16:26:50.2669969+03:00",
+        "finished": "2026-12-24T16:27:03.3114237+03:00",
+        "elapsed_seconds": 13.0444268,
+        "exit_code": 1,
+        "natural_exit": true,
+        "launch_sha256": "fdd2817a2f2b0af5c95870b3bb5cb170a614a4687088fc12c6103c638e71ef2a",
+        "expected_marker": "op22_stop_gateoff stop=nil start=nil map_hide=nil map_select=nil down=0 move=6 key=10 click=17 track=93 quick=101",
+        "actual_marker": [
+          "op22_stop_gateoff stop=nil start=nil map_hide=nil map_select=nil down=0 move=6 key=10 click=17 track=93 quick=101"
+        ],
+        "bad_lines": [],
+        "scope": "actual menu-only native export control, explicit quit, no official frame claim",
+        "log_name": "ixray-2026.12.24-16.26.51-denis.log",
+        "log_sha256": "1a3f59a1ddeb49c8f01bc1dff1b7ce8ffece8320792d3e5e4449132d85ae883d",
+        "save_count": 0,
+        "remaining_engine_pids": [],
+        "actual_scope_pass": true
+      },
+      "profile": {
+        "aliases": {
+          "app": "_appdata_ixray_wave27b_stop_blank_a01",
+          "scripts": "_op22_wave27b_stop_blank_scripts_a01",
+          "config": "_op22_wave27b_stop_blank_configs_a01",
+          "fsgame": "fsgame_wave27b_stop_blank_a01.ltx"
+        },
+        "scripts_count": 704,
+        "scripts_canonical": "3d89ea925d573637ae8462a664174a6ebab78bff39478fb645633a1f0e6714ef",
+        "config_count": 5270,
+        "config_canonical": "85723f299828f79bb337a9615fa621988f13f3ab45621caa0282c617375b600c",
+        "system_sha256": "3c9bd526d97ddca663dfe7363782441e2388546a128be1812363837007b7cad2",
+        "fsgame_sha256": "1413620aeb94f4d13fb8afed0d32d8d2e6b6f2fe0a4b23a39cb08d4f292b086d",
+        "app_empty": true,
+        "exact_source_delta": "one appended blank line"
+      }
+    },
+    "absent": {
+      "launch_sha256": "793820f7a35c7cfcb363b4df3311dea81338f2711388e70ffd39dba760d902e0",
+      "run_status_sha256": "618ebd2f9bdf2e658afe33ac1a1f3db488c106138dd409381bc166005d7f6d72",
+      "native_log_sha256": "3fe93eab82090819e7fad3f1851508fb517e63126bc7761d0e1000e650b225a0",
+      "actual": {
+        "pid": 6304,
+        "started": "2026-12-24T16:27:03.3853106+03:00",
+        "finished": "2026-12-24T16:27:09.1710716+03:00",
+        "elapsed_seconds": 5.785761,
+        "exit_code": 1,
+        "natural_exit": true,
+        "launch_sha256": "793820f7a35c7cfcb363b4df3311dea81338f2711388e70ffd39dba760d902e0",
+        "expected_marker": "op22_stop_gateoff stop=nil start=nil map_hide=nil map_select=nil down=0 move=6 key=10 click=17 track=93 quick=101",
+        "actual_marker": [
+          "op22_stop_gateoff stop=nil start=nil map_hide=nil map_select=nil down=0 move=6 key=10 click=17 track=93 quick=101"
+        ],
+        "bad_lines": [],
+        "scope": "actual menu-only native export control, explicit quit, no official frame claim",
+        "log_name": "ixray-2026.12.24-16.27.04-denis.log",
+        "log_sha256": "3fe93eab82090819e7fad3f1851508fb517e63126bc7761d0e1000e650b225a0",
+        "save_count": 0,
+        "remaining_engine_pids": [],
+        "actual_scope_pass": true
+      },
+      "profile": {
+        "aliases": {
+          "app": "_appdata_ixray_wave27b_stop_absent_a01",
+          "scripts": "_op22_wave27b_stop_absent_scripts_a01",
+          "config": "_op22_wave27b_stop_absent_configs_a01",
+          "fsgame": "fsgame_wave27b_stop_absent_a01.ltx"
+        },
+        "scripts_count": 704,
+        "scripts_canonical": "3d89ea925d573637ae8462a664174a6ebab78bff39478fb645633a1f0e6714ef",
+        "config_count": 5270,
+        "config_canonical": "20be3fb848faaa3aa2f80afbc264f0cba2181bea3d72f3b82bcc0f506cde40c9",
+        "system_sha256": "4ff92d0a54e7cae483a4cd942f54f885de0fc87cfaf8b43bcb579cf4c79d966e",
+        "fsgame_sha256": "d9d93bda7ea74758c6701972d067004211aecbbd41255b03d801415827963ffd",
+        "app_empty": true,
+        "exact_source_delta": "none"
+      }
+    }
+  },
+  "no_level_or_save": true,
+  "original_untouched": true
+}

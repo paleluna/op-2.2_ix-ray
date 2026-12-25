@@ -1,0 +1,25 @@
+{
+  "status": "SEALED_SOURCE_ONLY_ORACLE_V4_ORIGINAL_ROOT_BEFORE_NAVIGATION_ORDER_NO_ACTIVE_SOURCE_BUILD_STAGE_LAUNCH",
+  "base_v3_source_manifest_sha256": "411fd0817ff8331f38805e40a73789464ca7b218b472af79917a7dd8e84c10c6",
+  "native_file": "src/xrGame/ui/UIMainIngameWnd.cpp",
+  "pre_sha256": "b8c076a491bde6ce6cd27f4d787b459031065da7e47ac4a9e48f89224c96a017",
+  "post_sha256": "fbdc177ef6d3fea07b19ede184248207ea01fca49d087b6e29cca1e12beb4563",
+  "patch_sha256": "af6721d1a4a5bb27d7e16556793c2ca80dbb8bdebaf859c99a7e42e53438bce4",
+  "reverse_exact": true,
+  "git_apply_check_exit": 0,
+  "actual_visual_partial_sha256": "66f2ba4c9f9808800e0d04824759b563e4d8320ad3b88050d76bb229a9ec2ffb",
+  "original_native_contract": "FUN_180adcdf0 D1347012 base visible root children then D1347013 original CUIZoneMap draw clipFrame\u2192Background\u2192compass, original clock actual child D1347262\u201390. Current CUILines font flush immediate, so navigation-first can be overwritten by Oracle root composite.",
+  "scope": "Exact applied oracle_new only, LegacyUIProfiles+FullRoster+explicit default-off gate, P1 SP widget/actual clock/map, minimap not compass; existing native DrawNavigationHud exactly once after unchanged root draw/restored motion visibility, before RenderQuickInfos. No manual redraw, reparent, clipping, alpha, color, XML or geometry changes; every unmatched/disabled path same original current draw order.",
+  "source_risk_reference_path": "pending-candidates/wave29-full33-original-navigation-order-v4-source/ORIGINAL_CLOCK_ROOT_TRIPLET_RISK_REFERENCE.json",
+  "source_risk_reference_sha256": "bb54d6e400b7ad9c77f9a3954d953fd3ce4700f9beae1eaf2530d104c4290db1",
+  "config_overlay_sha256": "964fcc5140deb48e366f39515f2157b3c4228b9d79e2be9c2aff5f5e4615dcc5",
+  "model_source_sha256": "89363ac2d2ab0e6b5dcd03f0e9bad4a5f3a58737ba449077546eccc25315a957",
+  "model_receipt_sha256": "0e3830225715c0bf32179fec705b85661450a26b4d46b9662762375dfe27642d",
+  "required_actual_retests": [
+    "F33-11 fresh actual warm/cold Oracle New clock legible in original plate, map/health/weapon/quick refs and all eight original zero rows unchanged; same native raw custody/cfg, official300/0 and independent visuals.",
+    "Representative unaffected profile same gate-on behavior, gate-off actual menu/control, pure source no observer. Other profiles only if independently proven affected, not blanket reorder."
+  ],
+  "actual_native_build": null,
+  "actual_stage": null,
+  "actual_runtime_receipts": null
+}

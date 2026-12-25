@@ -1,0 +1,35 @@
+{
+  "status": "PASS_R1_ACTUAL_NATIVE_RAW_AND_INDEPENDENT_VISUAL",
+  "raw_replay_sha256": "7179a3ac62bdc40730033fc84f32547f38cb31d66774c613b8051c4951268d70",
+  "parser_manifest_sha256": "040375454a55d499d1f1178d65699f56df95b3268de8aad895b17f039c29f81d",
+  "screens": [
+    {
+      "role": "world_before",
+      "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave29_final_r1_a01\\screenshots\\ss_denis_12-25-26_03-07-05_(\u041a\u043e\u0440\u0434\u043e\u043d)_2.png",
+      "sha256": "1a5eb3a5d66a96917ec47723d191b0f1780b178c30d2237cea5ac50e411dfb24",
+      "independent_visual_inspection": "PASS",
+      "observed": "Original default_hud wide upper-left native map with yellow clock 08:22, five transparent quick cells below, lower-left red health and lower-right readable ammo 2/15, stable actual world view."
+    },
+    {
+      "role": "inventory_open",
+      "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave29_final_r1_a01\\screenshots\\ss_denis_12-25-26_03-07-06_(\u041a\u043e\u0440\u0434\u043e\u043d)_3.png",
+      "sha256": "48aab841cbbffe4c634cbdf61728c4a3e92cd2e310b5e3d7edd2e13aba675d1f",
+      "independent_visual_inspection": "PASS",
+      "observed": "Actual original default_medium translucent full-grid. Mannequin/frame left, red health and green psy; upper slots and empty right panel; bottom bag actual icons and condition stripes. Weight 7.5/80.0, time 08:23, 40 RU."
+    },
+    {
+      "role": "world_after",
+      "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave29_final_r1_a01\\screenshots\\ss_denis_12-25-26_03-07-08_(\u041a\u043e\u0440\u0434\u043e\u043d)_4.png",
+      "sha256": "301b1654d13751785a60899b76d393682c93cb8b2977de0df4d2706d2366cceb",
+      "independent_visual_inspection": "PASS",
+      "observed": "World and original default_hud returned; yellow clock 08:23, map/quick refs/health/readable ammo2/15 visibly returned, same actual world view; no inventory overlay."
+    }
+  ],
+  "native_frames": [
+    131,
+    157,
+    202
+  ],
+  "native_fixture_scope": "Actual in-engine I open/close, original HUD/default inventory restored, no physical SDL, no move/use/save or full campaign claim. Content identities and actor flags verified by native/raw receipt, not inferred from screenshot.",
+  "no_runtime_rerun": true
+}

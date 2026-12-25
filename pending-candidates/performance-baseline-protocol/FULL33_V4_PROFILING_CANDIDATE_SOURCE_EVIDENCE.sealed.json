@@ -1,0 +1,503 @@
+{
+  "status": "SOURCE_ONLY_PROFILING_SHORTLIST_HOLD_MANDATORY_NO_MEASUREMENT_NO_PATCH",
+  "actual_normal_stage_sha256": "92d20e4170807d8c8f4b9577baca95879d1cefc9dbbc0b59ea7595abd15f0092",
+  "actual_pure_native_stage_sha256": "96b5199f49d9786062419811c3ac9855d3386ecd6cd5e625cf76b42222021fc5",
+  "bound_performance_plan_sha256": "3f08e1ec3481370cf5ee1571cdcfd9a2d9e58ea14395f57802ba6f31415e75ad",
+  "shortlist": {
+    "path": "pending-candidates/performance-baseline-protocol/FULL33_V4_PROFILING_CANDIDATE_SHORTLIST_RU.md",
+    "sha256": "b2f82c892ea09816be71fb767475f4d72b36fb4294cebb9a0bf08d57b84fb9de"
+  },
+  "exact_current_source_files": [
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrGame/alife_simulator_base2.cpp",
+      "sha256": "184f111fd7f4a75388e29b404160771a68f6ca3fcbb4de4dac239b5d81701f91",
+      "anchors": [
+        {
+          "line": 61,
+          "anchor": "op22_remove_released_restrictor_refs"
+        },
+        {
+          "line": 68,
+          "anchor": "registry.objects()"
+        },
+        {
+          "line": 99,
+          "anchor": "op22_remove_released_restrictor_refs(objects(), object)"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrGame/script_game_object_script3.cpp",
+      "sha256": "e06b103bf307a38c7081159cf1a5569366ed4d3432646736dadd3b2818a940ee",
+      "anchors": [
+        {
+          "line": 57,
+          "anchor": "op22_iterate_owned_place"
+        },
+        {
+          "line": 73,
+          "anchor": "snapshot.reserve"
+        },
+        {
+          "line": 97,
+          "anchor": "std::find(live_items"
+        },
+        {
+          "line": 126,
+          "anchor": "op22_ruck_item_condition_count"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "sha256": "dc955ecf2b736e66b6d0c492692095a0a5d6d625bc9092a1f636709e65d17b66",
+      "anchors": [
+        {
+          "line": 338,
+          "anchor": "Op22VisitOwnedInventory"
+        },
+        {
+          "line": 375,
+          "anchor": "std::find(inventory.m_all"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrUI/Widgets/UIFrameWindow.cpp",
+      "sha256": "aed31e3c34b69a8c53c6d14ccb2bce69ad4c58df632e648d3b29b468367c8896",
+      "anchors": [
+        {
+          "line": 178,
+          "anchor": "CUIFrameWindow::Draw()"
+        },
+        {
+          "line": 186,
+          "anchor": "CUIFrameWindow::DrawElements()"
+        },
+        {
+          "line": 224,
+          "anchor": "const auto walk"
+        },
+        {
+          "line": 313,
+          "anchor": "!walk([&]"
+        },
+        {
+          "line": 327,
+          "anchor": "const bool complete = walk"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrUI/Op22UIProfiles.cpp",
+      "sha256": "bd6b68437930d04af17509639a57fa7c138f34d45b277645c06d5ac2a3676c54",
+      "anchors": [
+        {
+          "line": 73,
+          "anchor": "Initialize()"
+        },
+        {
+          "line": 75,
+          "anchor": "m_initialized"
+        },
+        {
+          "line": 108,
+          "anchor": "ValidateOp22HudAtlas(p)"
+        },
+        {
+          "line": 192,
+          "anchor": "Op22ResolveProfileTexture"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrUI/UITextureMaster.cpp",
+      "sha256": "4a7b1a1ce5d096bdfbc39609864dd1ac872722ec2cf037a484ab412866193341",
+      "anchors": [
+        {
+          "line": 186,
+          "anchor": "ReadOp22HudAtlas"
+        },
+        {
+          "line": 202,
+          "anchor": "for (int i = 0; i < count"
+        },
+        {
+          "line": 211,
+          "anchor": "ParseOp22FullCoordinate(xml.ReadAttrib"
+        },
+        {
+          "line": 224,
+          "anchor": "shared_str id = xml.ReadAttrib"
+        },
+        {
+          "line": 240,
+          "anchor": "ApplyOp22HudAtlas"
+        },
+        {
+          "line": 364,
+          "anchor": "Op22ResolveProfileTexture"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrCore/FormatParsers/XML/xrXMLParser.cpp",
+      "sha256": "59e06a3189d538da129b559c45e3224a0ac0395bf90dea70d8206930cad55779",
+      "anchors": [
+        {
+          "line": 271,
+          "anchor": "CXml::NavigateToNode"
+        },
+        {
+          "line": 292,
+          "anchor": "tmp++ < node_index"
+        },
+        {
+          "line": 444,
+          "anchor": "CXml::ReadAttrib(const char*"
+        },
+        {
+          "line": 447,
+          "anchor": "NavigateToNode(path, index)"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrGame/ui/UIMainIngameWnd.cpp",
+      "sha256": "fbdc177ef6d3fea07b19ede184248207ea01fca49d087b6e29cca1e12beb4563",
+      "anchors": [
+        {
+          "line": 964,
+          "anchor": "Op22HudWeightCapacity"
+        },
+        {
+          "line": 1011,
+          "anchor": "UpdateOp22ProfileWidgets"
+        },
+        {
+          "line": 1024,
+          "anchor": "Device.dwFrame % 5"
+        },
+        {
+          "line": 1101,
+          "anchor": "Device.dwFrame % 10"
+        },
+        {
+          "line": 1136,
+          "anchor": "UpdateMainIndicators"
+        },
+        {
+          "line": 2220,
+          "anchor": "UpdateOp22QuickHud"
+        },
+        {
+          "line": 2242,
+          "anchor": "inventory.m_ruck"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrUI/Widgets/UILines.cpp",
+      "sha256": "3724f7d72ae6846c83d35a9048bb8a85b39b848bdf0414ed51a4fac9f33526b8",
+      "anchors": [
+        {
+          "line": 86,
+          "anchor": "CUILines::SetText"
+        },
+        {
+          "line": 95,
+          "anchor": "m_text == text"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrGame/alife_storage_manager.cpp",
+      "sha256": "01413465b31afeeaf52f5dacecbf7c53152626580682e8a79dddf9f6a12ee2c6",
+      "anchors": [
+        {
+          "line": 49,
+          "anchor": "OP22AfterObjectsLoaded"
+        },
+        {
+          "line": 336,
+          "anchor": "OP22AfterObjectsLoaded();"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrGame/alife_update_manager.cpp",
+      "sha256": "86bc0336971b76c02bf37c5a0e8dc067bae76190a9777733fab1a1932a7a6281",
+      "anchors": [
+        {
+          "line": 280,
+          "anchor": "OP22AfterObjectsLoaded();"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrGame/Actor.cpp",
+      "sha256": "9727efbe1cb7d69c25e300ea201f64c11e24a5b883917f6c3c489f08b53cb993",
+      "anchors": [
+        {
+          "line": 3498,
+          "anchor": "ARTEFACTS_UPDATE_TIME"
+        },
+        {
+          "line": 3500,
+          "anchor": "UpdateArtefactsOnBeltAndOutfit"
+        },
+        {
+          "line": 3574,
+          "anchor": "inventory().m_all"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrGame/ui/UIGameCustom_script.cpp",
+      "sha256": "4385f9203dee3693129bb04343c96ca654585afb04956fe7f10ee0e3618df215",
+      "anchors": [
+        {
+          "line": 160,
+          "anchor": "op22_reload_profile"
+        },
+        {
+          "line": 164,
+          "anchor": "gameUiGuard(ui_lock)"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrGame/ui/UIGameCustom.cpp",
+      "sha256": "509e9386943d98f6d89945c523475e9ba56c160595a96e4211b8599063de515f",
+      "anchors": [
+        {
+          "line": 672,
+          "anchor": "ReloadOp22Profile"
+        }
+      ]
+    },
+    {
+      "tree": "current_pure_native",
+      "path": "src/xrGame/saved_game_wrapper.cpp",
+      "sha256": "b097ad13aa0283a1ed9d8459b648643601fa9094045f9a352428d367b9147750",
+      "anchors": [
+        {
+          "line": 116,
+          "anchor": "CSavedGameWrapper::CSavedGameWrapper"
+        },
+        {
+          "line": 141,
+          "anchor": "rtc_decompress"
+        },
+        {
+          "line": 167,
+          "anchor": "get_object(reader, current_sp_preview_format"
+        }
+      ]
+    },
+    {
+      "tree": "actual_pure_normal_scripts",
+      "path": "inventory.script",
+      "sha256": "3279c67d5b4c4aa21f28e71a09f1dcb3a0b2a6c045b8a3546b2c629a32e0301d",
+      "anchors": [
+        {
+          "line": 6,
+          "anchor": "self.need_update_ruck = true"
+        },
+        {
+          "line": 114,
+          "anchor": "CInventory:update()"
+        },
+        {
+          "line": 129,
+          "anchor": "self.need_update_ruck then"
+        },
+        {
+          "line": 133,
+          "anchor": "db.actor:iterate_ruck"
+        },
+        {
+          "line": 171,
+          "anchor": "self.need_update_ruck = true"
+        },
+        {
+          "line": 181,
+          "anchor": "self.need_update_ruck = true"
+        },
+        {
+          "line": 210,
+          "anchor": "self.need_update_ruck = true"
+        }
+      ]
+    },
+    {
+      "tree": "actual_pure_normal_scripts",
+      "path": "binders/bind_actor.script",
+      "sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "anchors": [
+        {
+          "line": 368,
+          "anchor": "actor_binder:update200"
+        },
+        {
+          "line": 369,
+          "anchor": "bind_restrictor.actor_update"
+        },
+        {
+          "line": 371,
+          "anchor": "Inventory:update()"
+        }
+      ]
+    },
+    {
+      "tree": "actual_pure_normal_scripts",
+      "path": "_g.script",
+      "sha256": "82f703aaec32582441c11fa4d034e048ab9a13b6ed2891dd804f04a98777729d",
+      "anchors": [
+        {
+          "line": 95,
+          "anchor": "init_container"
+        },
+        {
+          "line": 111,
+          "anchor": "after_objs_load_callback"
+        },
+        {
+          "line": 113,
+          "anchor": "armor_manager.init()"
+        }
+      ]
+    },
+    {
+      "tree": "actual_pure_normal_scripts",
+      "path": "armor_manager.script",
+      "sha256": "2e9b88bdef3e1a56a575eb2dc237c301d7ee58049d357f14eff3958ea73daa10",
+      "anchors": [
+        {
+          "line": 352,
+          "anchor": "function init()"
+        },
+        {
+          "line": 371,
+          "anchor": "outfits_config=create_ini_file"
+        },
+        {
+          "line": 387,
+          "anchor": "outfits_config:section_for_each"
+        }
+      ]
+    },
+    {
+      "tree": "actual_pure_normal_scripts",
+      "path": "binders/bind_restrictor.script",
+      "sha256": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+      "anchors": [
+        {
+          "line": 42,
+          "anchor": "op22_recover_empty_restrictor"
+        },
+        {
+          "line": 60,
+          "anchor": "function actor_update(delta)"
+        },
+        {
+          "line": 61,
+          "anchor": "pairs(updatable_binders)"
+        },
+        {
+          "line": 144,
+          "anchor": "restrictor_binder:actor_update"
+        },
+        {
+          "line": 145,
+          "anchor": "if not self.initialized"
+        },
+        {
+          "line": 148,
+          "anchor": "op22_recover_empty_restrictor"
+        },
+        {
+          "line": 187,
+          "anchor": "restrictor_binder:load"
+        }
+      ]
+    },
+    {
+      "tree": "actual_pure_normal_scripts",
+      "path": "ui/ui_load_dialog.script",
+      "sha256": "8a7dcea80b4986adf983de15116e2c503c423d657e2f6f95584b94eca28d313d",
+      "anchors": [
+        {
+          "line": 169,
+          "anchor": "CSavedGameWrapper(fname)"
+        }
+      ]
+    }
+  ],
+  "actual_normal_scripts_literal_need_update_ruck_occurrences": [
+    {
+      "file": "inventory.script",
+      "line": 6,
+      "text": "self.need_update_ruck = true"
+    },
+    {
+      "file": "inventory.script",
+      "line": 129,
+      "text": "if self.need_update_ruck then"
+    },
+    {
+      "file": "inventory.script",
+      "line": 171,
+      "text": "self.need_update_ruck = true"
+    },
+    {
+      "file": "inventory.script",
+      "line": 181,
+      "text": "self.need_update_ruck = true"
+    },
+    {
+      "file": "inventory.script",
+      "line": 210,
+      "text": "self.need_update_ruck = true"
+    }
+  ],
+  "static_original_atlas_profile_counts": {
+    "advancer": 81,
+    "asket": 84,
+    "asket_v2": 84,
+    "cop": 86,
+    "cop_v2": 87,
+    "cop_v3": 87,
+    "default_hud": 84,
+    "heroin_zero": 85,
+    "heroin_zero_v2": 83,
+    "modern": 81,
+    "neoclassic": 81,
+    "oracle_new": 82,
+    "overhaul": 83,
+    "overhaul_2": 83,
+    "overhaul_light": 83,
+    "pda": 81,
+    "serafim": 84,
+    "stalker_shoc": 82
+  },
+  "static_atlas_original_total_regions": 1501,
+  "static_five_indexed_lookups_sibling_steps_for_single_full_roster_validation": 309325,
+  "static_arithmetic_not_runtime_measurement": true,
+  "previous_mandatory_radiation_pending_do_not_modify": true,
+  "no_benchmark_no_launch_no_hardware_sampling_no_source_edits": true
+}

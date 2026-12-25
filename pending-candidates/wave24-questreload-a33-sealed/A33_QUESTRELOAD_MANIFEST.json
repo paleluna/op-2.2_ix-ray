@@ -1,0 +1,138 @@
+{
+  "status": "SEALED_A30_GENUINE_F5_NATIVE_PACKET_PASS_NOT_LAUNCHED",
+  "scope": "Read-only actual cold reload of unchanged A30 genuine postquest save; no native actions/console eval/quest setters. Observer once after real HUD 60 frames. Compare actual saved IDs/parent and six exact restrictor IDs/INI/position/graph/node same, no duplicate; structural PASS requires external same-ID comparator. Exact proven A24 original autopause receiver hook rebased to a33, only if actual menu/paused state detected; observer remains read-only. No item/quest/state/save writes.",
+  "source_aliases": {
+    "app": "_appdata_ixray_wave24_questprobe_a30",
+    "scripts": "_op22_wave23_npcprobe_scripts_a13",
+    "config": "_op22_wave24_questprobe_configs_a30",
+    "fsgame_sha256": "5603df2be0e6e0d7c83d4947ba93ae75b1cc3171dbd09a9fa1f2cd623b0ce07c",
+    "system_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "config_canonical_sha256": "9415b4902fe86cb149d8ad957e10fc68cfff553a5c633cb25d9b6b775029770a"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave24_questreload_a33",
+    "scripts": "_op22_wave24_questreload_scripts_a33",
+    "config": "_op22_wave24_questreload_configs_a33",
+    "fsgame": "fsgame_wave24_questreload_a33.ltx",
+    "fsgame_sha256": "f8bd2a5e4380a60d0b6f012ce123257f932528d429a0684417dfa5f3ebddbf9c"
+  },
+  "binder": {
+    "path": "binders/bind_actor.script",
+    "before_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "after_sha256": "ec12f6e862a9931378adc25cc17a0ddcae48dcf494043cd9eca347ffb68b93a1",
+    "patch": "op22-gamedata-a33-observer-binder.patch",
+    "patch_sha256": "784c1374e56edbfb54757c25579086f11c3facf9eddc94acb8888b70af7bc13b"
+  },
+  "module": {
+    "path": "op22_questreload_a33.script",
+    "sha256": "eb4cc61d5f241a1a32c32d941e2b195226f331e1377c51910c21eff6bd964994"
+  },
+  "additional_observer_module": {
+    "path": "op22_a33_story_observer.script",
+    "sha256": "9c4fd3a71b5c16a7014a0ab60167981fb8754956e8f9fca186006f050e6cf81f"
+  },
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "expected_core_sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+  "seed": {
+    "source_filename": "denis - \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 [1].scop",
+    "sha256": "60a5e9fe7d0a82a89c8fefbaaeda848ef7618f29377c87c8c05570b4c3d2b3fc",
+    "bytes": 3884061,
+    "a30_result_receipt_sha256": "d55bda63f06470eea50a34fd4753992e72cc689cd0a2cacbff4284ad678dd347",
+    "a30_AFTER_SAVE_observer_sha256": "051a14f905d2f13e7797f314d41bacaaf3390714374d5f0d0df36d1d795025b4",
+    "copy_basename": "quest33",
+    "expected_gift_ids": {
+      "wpn_pm": 39456,
+      "medkit": 39457
+    },
+    "expected_restrictor_ids": {
+      "buusty_dialog.koshmar_peshera": 39458,
+      "arhara_dialog.moroz_sms": 39459,
+      "arhara_dialog.kanal_sms": 39460,
+      "arhara_dialog.garbage_adren_sms": 39461,
+      "arhara_dialog.gar_naemn_grup1_sms": 39462,
+      "arhara_dialog.lysyi_sms": 39463
+    },
+    "packet_baseline_sha256": "8fe1ceb8716256915c6c120bb4f65a55c831a28f1b1119325b0f995b6c2adee5",
+    "objects": 32708,
+    "delayed_sidor_in_f5": false,
+    "marshal_delayed_literal_count": 1
+  },
+  "verification": {
+    "runtime_not_run": true,
+    "script": "verify_questreload.py",
+    "script_sha256": "2e01066a67268c81b4a4666e23656d0ebaacbb28a3e1d12985134fb74024059e",
+    "cases": [
+      "success",
+      "wrong_alias",
+      "stale",
+      "paused",
+      "no_hud",
+      "top",
+      "wrong_actor",
+      "observer_error",
+      "duplicate",
+      "flag_missing",
+      "task_mismatch",
+      "gift_missing"
+    ],
+    "actual_lua_syntax": [
+      "binders/bind_actor.script",
+      "op22_questreload_a33.script",
+      "op22_a33_story_observer.script",
+      "autopause.script",
+      "___ixr_engine_callbacks.script",
+      "op22_a33_autopause.script"
+    ],
+    "packet_verifier": "verify_a30_native_packet.py",
+    "packet_verifier_sha256": "5751345f9c5a46260887451a6afea6fd4e52e24e3036265075101bde1477b151",
+    "observer_comparator": "compare_a33_native_observer.py",
+    "observer_comparator_sha256": "17d131fb4ec0463520450e4fda8f88195a980ff3c0138b284208a048011c5a26",
+    "initial_manifest_sha256": "6407585af674da43cb4d3aaad47294cb89442075f3b035ab2cd48769029983a9"
+  },
+  "autopause": {
+    "source": "pending-candidates/wave24-a24-weapon-lifecycle/op22_a24_autopause.script",
+    "source_sha256": "1922e60af1f2c702a8803e331fb7dda83c9c6b6e15280866fe59cca8ccec4e29",
+    "runtime_receipt": "docs/WAVE24_A24_AUTOPAUSE_WEAPON_RUNTIME_PARTIAL.json",
+    "runtime_receipt_sha256": "cc53b6d1236d16edd0a2d137071fc316055bfe54e4b9f83693273d88f820b520",
+    "rebase_only": "A24/a24 and weaponprobe->A33/a33 and questreload; retain original actual Cordon pause gating and one bound jump dispatch, original handler/sound/HUD readback, no action unless actual pause."
+  },
+  "files": [
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "ec12f6e862a9931378adc25cc17a0ddcae48dcf494043cd9eca347ffb68b93a1",
+      "postimage": "binders_bind_actor.postimage.script"
+    },
+    {
+      "target": "op22_questreload_a33.script",
+      "before": null,
+      "after": "eb4cc61d5f241a1a32c32d941e2b195226f331e1377c51910c21eff6bd964994",
+      "postimage": "op22_questreload_a33.script"
+    },
+    {
+      "target": "op22_a33_story_observer.script",
+      "before": null,
+      "after": "9c4fd3a71b5c16a7014a0ab60167981fb8754956e8f9fca186006f050e6cf81f",
+      "postimage": "op22_a33_story_observer.script"
+    },
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "4195474a8826be0a3ba5829c05613652fac771c57073e826024edad984baa6a7",
+      "postimage": "autopause.postimage.script"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "5a81421879a2705b583c08dc84321c5a2b3f4f96ec11e99a11a8558d8a58c8d0",
+      "postimage": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "op22_a33_autopause.script",
+      "before": null,
+      "after": "fb62f88957c01083d06d5c64bd4a91d166d5a4858635129d97ced4766eda78db",
+      "postimage": "op22_a33_autopause.script"
+    }
+  ],
+  "native_args": "-fsltx fsgame_wave24_questreload_a33.ltx -r2 -autotest -autotest_warmup 600 -autotest_frames 300 -autotest_timeout 150 -autotest_hash -autotest_shot 150 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(quest33/single/alife/load) client(localhost)"
+}

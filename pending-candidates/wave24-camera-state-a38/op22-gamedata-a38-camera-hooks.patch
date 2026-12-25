@@ -1,0 +1,44 @@
+--- a/gamedata/scripts/binders/bind_actor.script
++++ b/gamedata/scripts/binders/bind_actor.script
+@@ -362,6 +362,7 @@
+ 	end
+ 	amk.oau_watchdog = 0
+ 	amk.oau_reason=""
++	op22_a38_camera_probe.tick(self.object)
+ end
+ 
+ -- Апдейт 200 мс
+@@ -550,6 +551,7 @@
+ end
+ 
+ function actor_binder:net_destroy()
++	op22_a38_camera_probe.abort(self.object)
+ 	actor_stats.remove_from_ranking(self.object:id())
+ 
+ 	db.del_actor(self.object)
+--- a/gamedata/scripts/binders/bind_fot.script
++++ b/gamedata/scripts/binders/bind_fot.script
+@@ -346,6 +346,7 @@
+         return false
+     end
+     self.load = self.object:get_ammo_in_magazine()
++    op22_a38_camera_probe.observe("NET_SPAWN",self.object)
+     return true
+ end
+ 
+@@ -384,6 +385,7 @@
+ 
+ function foto_binder:update(delta)
+     object_binder.update(self, delta)
++    op22_a38_camera_probe.observe("FIRST_UPDATE",self.object)
+ 	
+ 	if db.actor:active_item() and db.actor:active_item():id() == self.object:id() then -- активен фотоаппарат
+ 		self.query_result=self:check_creatures()
+@@ -426,6 +428,7 @@
+ 	end		
+ }
+ function foto_binder:on_state_change(state)
++	op22_a38_camera_probe.observe("STATE_CHANGE",self.object,state,self.query_result.state)
+ 	local fstate=states[state]
+ 	if fstate then
+ 		fstate(self)

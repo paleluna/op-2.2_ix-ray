@@ -1,0 +1,328 @@
+--- a/src/xrGame/ui/UIScriptWnd.cpp
++++ b/src/xrGame/ui/UIScriptWnd.cpp
+@@ -29,13 +29,37 @@
+ 	event_comparer ec(pWnd,msg);
+ 
+ 	CALLBACK_IT it = std::find_if(m_callbacks.begin(),m_callbacks.end(),ec);
++	const bool legacyStop = msg == WINDOW_STOP_DIALOG && pWnd == this && LegacyScriptDialogStopEnabled();
+ 	if(it==m_callbacks.end())
+-		return inherited::SendMessage(pWnd, msg, pData);
++	{
++		if (!legacyStop)
++			return inherited::SendMessage(pWnd, msg, pData);
++		return;
++	}
+ 
++	if (legacyStop)
++	{
++		// A STOP callback may release its own dialog/callback storage. Keep
++		// the bound functor and object alive locally; dispatch exactly once.
++		auto callback = (*it)->m_callback;
++		callback();
++		return;
++	}
+ 	((*it)->m_callback)();
+ 
+ //	if ( (*it)->m_cpp_callback )	
+ //		(*it)->m_cpp_callback(pData);
++}
++
++void CUIDialogWndEx::BeforeMenuStopped()
++{
++	inherited::BeforeMenuStopped();
++	if (LegacyScriptDialogStopEnabled() && IsShown() && GetHolder() &&
++		GetHolder()->IsStoppingMenu(this))
++	{
++		// Original OP sends the actual dialog as sender before holder removal.
++		SendMessage(this, WINDOW_STOP_DIALOG, nullptr);
++	}
+ }
+ 
+ bool CUIDialogWndEx::Load(const char* xml_name)
+--- a/src/xrGame/ui/UIScriptWnd.h
++++ b/src/xrGame/ui/UIScriptWnd.h
+@@ -29,6 +29,7 @@
+ 			void				AddCallback			(const char* control_id, s16 event, const luabind::functor<void> &lua_function);
+ 			void				AddCallback			(const char* control_id, s16 event, const luabind::functor<void> &functor, const luabind::object &object);
+ 	virtual void				Update				();
++	void BeforeMenuStopped() override;
+ 	virtual bool				OnKeyboardAction			(int dik, EUIMessages keyboard_action);
+ 	virtual bool				Dispatch			(int cmd, int param)				{return true;}
+ 
+--- a/src/xrUI/Widgets/UIDialogHolder.cpp
++++ b/src/xrUI/Widgets/UIDialogHolder.cpp
+@@ -12,6 +12,71 @@
+ #include "Widgets/UIStatic.h"
+ #include "../../xrScripts/script_engine.h"
+ 
++namespace
++{
++// Only the opt-in holder stop creates a scope. A linked thread-local stack
++// permits closing distinct covering dialogs, but suppresses same receiver
++// recursion. No holder/window object layout changes are needed.
++struct ClosingDialogScope;
++thread_local ClosingDialogScope* ClosingDialogs = nullptr;
++
++struct ClosingDialogScope
++{
++    const CDialogHolder* Holder;
++    CUIDialogWnd* Dialog;
++    const CUIWindow* Window;
++    ClosingDialogScope* Previous;
++    const bool Armed;
++    bool Destroyed = false;
++
++    ClosingDialogScope(const CDialogHolder* holder, CUIDialogWnd* dialog, bool armed)
++        : Holder(holder), Dialog(dialog), Window(dialog), Previous(ClosingDialogs), Armed(armed)
++    {
++        if (Armed)
++            ClosingDialogs = this;
++    }
++    ~ClosingDialogScope()
++    {
++        if (Armed)
++            ClosingDialogs = Previous;
++    }
++    bool Alive() const
++    {
++        return !Armed || (!Destroyed && CUIWindow::IsAliveWindow(Window));
++    }
++};
++
++ClosingDialogScope* FindClosingDialog(const CUIDialogWnd* dialog)
++{
++    for (auto* entry = ClosingDialogs; entry; entry = entry->Previous)
++        if (entry->Dialog == dialog)
++            return entry;
++    return nullptr;
++}
++
++ClosingDialogScope* FindClosingWindow(const CUIWindow* window)
++{
++    for (auto* entry = ClosingDialogs; entry; entry = entry->Previous)
++        if (entry->Window == window)
++            return entry;
++    return nullptr;
++}
++}
++
++bool CDialogHolder::IsStoppingMenu(const CUIDialogWnd* dialog) const
++{
++    const auto* entry = FindClosingDialog(dialog);
++    return entry && entry->Holder == this && entry->Alive();
++}
++
++void CDialogHolder::NotifyDialogDestroyed(const CUIDialogWnd* dialog)
++{
++    // The existing live-window registry catches a deleted pointer; this
++    // additionally distinguishes a new object allocated at the same address.
++    if (auto* entry = FindClosingDialog(dialog))
++        entry->Destroyed = true;
++}
++
+ dlgItem::dlgItem(CUIWindow* pWnd)
+ {
+ 	wnd		= pWnd;
+@@ -50,6 +115,8 @@
+ void CDialogHolder::StartMenu(CUIDialogWnd* pDialog, bool bDoHideIndicators)
+ {
+ 	xrCriticalSectionGuard Guard(DialogsLock);
++	if (FindClosingDialog(pDialog))
++		return;
+ 	R_ASSERT						( !pDialog->IsShown() );
+ 
+ 	// Show(true) may close the dialog right away (e.g. talk window without a partner), so it needs a holder
+@@ -107,6 +174,8 @@
+ 		return;
+ 	}
+ 	xrCriticalSectionGuard Guard(DialogsLock);
++	if (FindClosingDialog(pDialog))
++		return;
+ 	if (pDialog->IsShown())
+ 		StopMenu(pDialog);
+ 	else
+@@ -123,7 +192,13 @@
+ void CDialogHolder::StopMenu(CUIDialogWnd* pDialog)
+ {
+ 	xrCriticalSectionGuard Guard(DialogsLock);
++	if (FindClosingDialog(pDialog))
++		return;
++	const bool legacyStop = LegacyScriptDialogStopEnabled();
++	if (legacyStop && !CUIWindow::IsAliveWindow(pDialog))
++		return;
+ 	R_ASSERT( pDialog->IsShown() );
++	ClosingDialogScope closing(this, pDialog, legacyStop && pDialog->GetHolder() == this);
+ 	// Exact owner may close its covering child first; preserves the existing
+ 	// indicator stack and leaves unrelated dialogs untouched.
+ 	pDialog->BeforeMenuStopped();
+@@ -142,8 +217,24 @@
+ 	}else
+ 		SetMainInputReceiver	(pDialog, true);
+ 
+-	RemoveDialogToRender	(pDialog);
+-	pDialog->SetHolder		(nullptr);
++	// The native callback may have destroyed its dialog. Pointer-only
++	// receiver cleanup above remains valid; never call a dead/reused window.
++	if (closing.Alive())
++	{
++		RemoveDialogToRender(pDialog);
++		if (closing.Alive())
++			pDialog->SetHolder(nullptr);
++	}
++	else
++	{
++		for (auto* Dialogs : {&m_dialogsToRender, &m_dialogsToRender_new})
++			for (auto& Item : *Dialogs)
++				if (Item.wnd == pDialog)
++				{
++					Item.enabled = false;
++					Item.wnd = nullptr;
++				}
++	}
+ 
+ 	GetUICursor().m_static_text->SetText("");
+ 	if(!TopInputReceiver() || !TopInputReceiver()->NeedCursor() )
+@@ -153,6 +244,8 @@
+ void CDialogHolder::AddDialogToRender(CUIWindow* pDialog)
+ {
+ 	xrCriticalSectionGuard Guard(DialogsLock);
++	if (FindClosingWindow(pDialog))
++		return;
+ 	dlgItem itm		(pDialog);
+ 	itm.enabled		= true;
+ 
+@@ -186,10 +279,12 @@
+ 			}
+ 		}
+ 	}
+-	if (WasRemoved)
++	const auto* closing = FindClosingWindow(pDialog);
++	if (WasRemoved && (!closing || closing->Alive()))
+ 	{
+ 		pDialog->Show(false);
+-		pDialog->Enable(false);
++		if (!closing || closing->Alive())
++			pDialog->Enable(false);
+ 	}
+ }
+ 
+@@ -232,6 +327,8 @@
+ void CDialogHolder::SetMainInputReceiver	(CUIDialogWnd* ir, bool _find_remove)	
+ { 
+ 	xrCriticalSectionGuard Guard(DialogsLock);
++	if (ir && !_find_remove && FindClosingDialog(ir))
++		return;
+ 	if( TopInputReceiver() == ir ) return;
+ 
+ 	if(!ir || _find_remove){
+@@ -262,6 +359,8 @@
+ 
+ void CDialogHolder::StartDialog(CUIDialogWnd* pDialog, bool bDoHideIndicators)
+ {
++	if (FindClosingDialog(pDialog))
++		return;
+ 	u32 screenWidth = psCurrentVidMode[0];
+ 	u32 screenHeight = psCurrentVidMode[1];
+ 
+--- a/src/xrUI/Widgets/UIDialogHolder.h
++++ b/src/xrUI/Widgets/UIDialogHolder.h
+@@ -25,6 +25,8 @@
+ class UI_API CDialogHolder :
+ 	public pureFrame
+ {
++	friend class CUIDialogWnd;
++	static void NotifyDialogDestroyed(const CUIDialogWnd* dialog);
+ 	//dialogs
+ 	xr_vector<recvItem>										m_input_receivers;
+ 	xr_vector<dlgItem>										m_dialogsToRender;
+@@ -44,6 +46,7 @@
+ 	//dialogs
+ 	void					OnExternalHideIndicators		();
+ 	CUIDialogWnd*			TopInputReceiver				();
++	bool IsStoppingMenu(const CUIDialogWnd* dialog) const;
+ 	void					StartStopMenu(CUIDialogWnd* pDialog, bool bDoHideIndicators);
+ 	void					SetMainInputReceiver			(CUIDialogWnd* ir, bool _find_remove);
+ 	void					AddDialogToRender				(CUIWindow* pDialog);
+--- a/src/xrUI/Widgets/UIDialogWnd.cpp
++++ b/src/xrUI/Widgets/UIDialogWnd.cpp
+@@ -2,6 +2,13 @@
+ #include "UIDialogWnd.h"
+ #include "../../xrEngine/IGame_Persistent.h"
+ #include "../../xrEngine/IGame_UICustom.h"
++
++bool LegacyScriptDialogStopEnabled()
++{
++	return pSettings && pSettings->section_exist("op22_compatibility") &&
++		pSettings->line_exist("op22_compatibility", "legacy_script_dialog_stop") &&
++		xr_strcmp(pSettings->r_string("op22_compatibility", "legacy_script_dialog_stop"), "true") == 0;
++}
+ 
+ CUIDialogWnd:: CUIDialogWnd()
+ {
+@@ -11,7 +18,10 @@
+ }
+ 
+ CUIDialogWnd::~CUIDialogWnd()
+-{}
++{
++	// Mark a callback-destroyed receiver before its address can be reused.
++	CDialogHolder::NotifyDialogDestroyed(this);
++}
+ 
+ void CUIDialogWnd::Show(bool status)
+ {
+--- a/src/xrUI/Widgets/UIDialogWnd.h
++++ b/src/xrUI/Widgets/UIDialogWnd.h
+@@ -2,6 +2,9 @@
+ 
+ #include "UIWindow.h"
+ #include "UIDialogHolder.h"
++
++// Default-off OP script dialog lifecycle compatibility (shared by xrUI/xrGame).
++UI_API bool LegacyScriptDialogStopEnabled();
+ 
+ class UI_API CUIDialogWnd : public CUIWindow  
+ {
+--- a/src/xrUI/Widgets/UIMessages.h
++++ b/src/xrUI/Widgets/UIMessages.h
+@@ -166,4 +166,9 @@
+     // Append, preserving every existing native UI message number.
+     INVENTORY_OP22_EXO_CHARGE,
+     INVENTORY_OP22_EXO_DISCHARGE,
+-};
+\ No newline at end of file
++    // Legacy symbolic STOP uses an appended IX id; original 87 is MAP_SELECT_SPOT here.
++    WINDOW_STOP_DIALOG,
++};
++static_assert(MAP_HIDE_HINT == 86 && MAP_SELECT_SPOT == 87);
++static_assert(INVENTORY_OP22_EXO_CHARGE == 105 && INVENTORY_OP22_EXO_DISCHARGE == 106);
++static_assert(WINDOW_STOP_DIALOG == 107);
+\ No newline at end of file
+--- a/src/xrUI/Widgets/UIWindow_script.cpp
++++ b/src/xrUI/Widgets/UIWindow_script.cpp
+@@ -320,9 +320,10 @@
+ 		.def("SetScrollPos",			&CUIScrollView::SetScrollPos)
+ 		.def("GetPadSize",				&CUIScrollView::GetPadSize)
+ 		.def("HasWindow",				&CUIScrollView::HasWindow)
+-		.def("ScrollToItem",			&CUIScrollView::ScrollToItem),
+-
+-		class_<enum_exporter<EUIMessages> >("ui_events")
++		.def("ScrollToItem",			&CUIScrollView::ScrollToItem)
++	];
++
++	auto events = class_<enum_exporter<EUIMessages> >("ui_events")
+ 			.enum_("events")
+ 			[
+ 	// CUIWindow
+@@ -414,6 +415,8 @@
+ 				value("MAIN_MENU_RELOADED",				int(MAIN_MENU_RELOADED)),
+ 	// CUITrackBar
+ 				value("TRACK_VALUE_CHANGED",			int(TRACK_VALUE_CHANGED))
+-			]
+-	];
+-}
++			];
++	if (LegacyScriptDialogStopEnabled())
++		events = std::move(events).enum_("op22_lifecycle_events")[value("WINDOW_STOP_DIALOG", int(WINDOW_STOP_DIALOG))];
++	module(L)[std::move(events)];
++}

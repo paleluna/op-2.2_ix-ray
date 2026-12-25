@@ -1,0 +1,19 @@
+{
+  "status": "SEALED_PENDING_LOCAL_SAFE_TEXT_PERMISSIVE_V2_EXACT_PREFIX_REDECODE_NO_ACTIVE_WRITE_NO_LAUNCH",
+  "source_path": "nsafe/safe_storageviewer.script",
+  "before": "a0a27acbbb83c4221cc359568e0d155d47bdc7958d8a4ba13e8e49272edb4d4f",
+  "after": "8655ab67646286c4ce5537dab5875242d7fbb7f45fcb991e0d7eca10b67ffb03",
+  "postimage": "safe_storageviewer.postimage.script",
+  "patch_sha256": "1b13e87fb6beb9a24c78dfd894307013c1cdc583a371bc759bffdec0b0ed3bde",
+  "feature_gate": "legacy_safe_text_utf8_permissive",
+  "default_off": true,
+  "exact_original_fold_delta_sha256": "efb8c889c6e00d4eeb02074bb7989e5a7e09000fc645fd1ee9faa4bf36f3f380",
+  "actual_a56b_receipt_sha256": "52bddb2517661c2d10be0997270b18f18819372e4bd4ec57eeb2fa2a09bd1b80",
+  "source_only_two_local_regions_reverse_exact": true,
+  "actual_model_sha256": "4990f28ceaed6b7e357a459dd17e6338cc1a7af9967599e50e60a8069cd1fcba",
+  "scope": "Only malformed operand path in original SafeStorageViewer map-hint prefix grouping, old permissive codepoint boundaries and fold identity deltas, exact raw bytes preserved; existing valid strict native path untouched. No global UTF8 or C++ modifications; adjacent UI storage viewer not changed.",
+  "prior_a57_production_manifest_sha256": "8fea895196c21e7e79ca0f3855e57647e5c2ece0b4d94e013eee355e90a26824",
+  "prior_a57_pure_after_sha256": "f3d1371b6aa6777f029c1344e4a0db75edb968b9426018d9fbe22277c138246b",
+  "prefix_boundary_redecode_exact": true,
+  "malformed_boundary_model": "desc F08041, sw F0 matches prefix F0 and strips one byte80 yielding A; same desc vs valid C7A0 does not match"
+}

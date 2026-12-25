@@ -1,0 +1,102 @@
+{
+  "test": "Wave24 a24 genuine Cordon load autopause and weapon lifecycle attempt",
+  "status": "AUTOPAUSE_NATIVE_RECEIVER_PASS; WEAPON_LIFECYCLE_NOT_REACHED; OFFICIAL_AUTOTEST_PASS; NATURAL_DEATH_RENDER_PASS",
+  "pid": 5772,
+  "started_msk": "2026-12-24T13:47:44.9603000+03:00",
+  "ended_msk": "2026-12-24T13:49:21.7247371+03:00",
+  "elapsed_seconds": 96.7576096,
+  "exit_code": 0,
+  "natural_exit": true,
+  "stage_receipt_sha256": "21d670ed3f0f36624a26ef44997ac464f8e0d64eaedc876d420d9ddc33881efb",
+  "launch_receipt_sha256": "8fb42fd4b11080c489e10abac2b432de5c441ecbabb710d4027316b5e116f385",
+  "args": "-r2 -fsltx fsgame_wave24_weaponprobe_a24.ltx -autotest -autotest_frames 1800 -autotest_warmup 600 -autotest_timeout 240 -autotest_hash -autotest_shot 60 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(weapon_probe_seed/single/alife/load) client(localhost)",
+  "fsgame_sha256": "2ba5c5f5bd83c1a5e07854ffb135669cb8882f08518708acf979897c86ca780a",
+  "log": {
+    "name": "ixray-2026.12.24-13.47.45-denis.log",
+    "bytes": 36360,
+    "sha256": "4a3bdf0e33c315c945f5ae78679ef5dbab78489d5165ce5d2948fd09ef94a53d",
+    "lines": 766,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 10351 ms": [
+        715
+      ],
+      "[OP22 LOADING]": [
+        716
+      ],
+      "[autotest] frames=1800 errors=0": [
+        763
+      ],
+      "[autotest] RESULT: PASS": [
+        766
+      ],
+      "FATAL ERROR": [],
+      "SCRIPT RUNTIME ERROR": [],
+      "STACK TRACE": [],
+      "[OP22 GAMEOVER] legacy_actor_death_emit": [
+        723
+      ],
+      "[OP22 GAMEOVER] actor_die": [
+        726
+      ],
+      "[OP22 GAMEOVER] render_admitted": [
+        729
+      ],
+      "[OP22 GAMEOVER] item_timer_started": [
+        732
+      ]
+    }
+  },
+  "csv": {
+    "bytes": 127532,
+    "sha256": "1632efa90bbad538236e8dd2295022d773521e8ec2b60c851f3db5aa9aa0d994",
+    "rows": 1800
+  },
+  "pause_probe": {
+    "sha256": "c5691282f16f0b34e17ff7161d1fce7bc4f575c6efe28b625722a8717228c9b6",
+    "markers": [
+      "PAUSE_READY actual child/sound/paused frame=112 level=l01_escape play_sounds=true sound=1.000000/1.000000/1.000000",
+      "PAUSE_CAPTURE_REQUEST frame=112 epoch=1798109281",
+      "DIRECT_REAL_RECEIVER_DISPATCH once frame=127 dik=44 original OnKeyboard WINDOW_KEY_PRESSED; not SDL",
+      "DIRECT_RECEIVER_RETURN consumed=true; await original state restoration",
+      "AUTOPAUSE_REAL_RESUME_PASS frame=130 actor=0 level=l01_escape native not paused/HUD/no receiver, original handlers+volumes restored"
+    ],
+    "scope": "actual original receiver and restored native state; no SDL physical claim; screenshot request returned loading artwork, not independent visual pause acceptance"
+  },
+  "weapon_probe": {
+    "sha256": "6ee35da9949705b4fe196584d2052f71b14cf8827f100d5c27acca8475d2c728",
+    "markers": [
+      "RUN mode=create frame=133 actor=0 genuine Cordon",
+      "INCONCLUSIVE [string \"op22_a24_weapon_lifecycle\"]:95: no ordinary bound pistol-slot candidate with magazine room | stack traceback: | \t[C]: in function 'assert' | \t[string \"op22_a24_weapon_lifecycle\"]:95: in function 'step' | \t[string \"op22_a24_weapon_lifecycle\"]:144: in function <[string \"op22_a24_weapon_lifecycle\"]:144> | \t[C]: in function 'xpcall' | \t[string \"op22_a24_weapon_lifecycle\"]:144: in function 'tick' | \t[string \"bind_actor\"]:383: in function 'update250' | \t[string \"bind_actor\"]:326: in function 'f' | \t[string \"autopause\"]:65: in function <[string \"autopause\"]:64>"
+    ],
+    "scope": "candidate selection gate failed before actions; no reload or post save, no offline verifier/second run"
+  },
+  "seed": {
+    "name": "weapon_probe_seed.scop",
+    "sha256": "6fe28da129e7147a0d226dab885c794507709efc5d370ee18473f1ed0ab2ac06",
+    "bytes": 3935095,
+    "unchanged": true
+  },
+  "visual": {
+    "pause_request_png": {
+      "name": "ss_denis_12-24-26_13-48-01_(Кордон)_1.png",
+      "sha256": "6380d150a85559dc3f746fa8e25da9b3011d8ddb1b2593114016c94c4fb32751",
+      "visual": "actual native loading/synchronization artwork, not visual proof of pause window"
+    },
+    "final_tga": {
+      "name": "autotest_1740.tga",
+      "sha256": "5815f058b1448d2745b8e812cd3f808bd62cb6d58fb82e45a8fd124954abeaa7",
+      "preview_sha256": "7d416c031a616c434970688cc26fb6dcc8726c8b961084aacb2b0798421e6f3f",
+      "visual": "Actual Cordon bridge scene with original red Game Over Russian text; natural death, corroborated log killer47370 frame267, no synthetic death"
+    }
+  },
+  "second_run": false,
+  "limits": [
+    "No native reload/action/save test passed; reason missing ordinary bound pistol-slot candidate with magazine room",
+    "Native original autopause receiver pass for this genuine save only, no physical/SDL claim",
+    "Natural death UI shown, but no Space continuation or sniper durability assessment",
+    "No seed mutation or repeat run"
+  ]
+}

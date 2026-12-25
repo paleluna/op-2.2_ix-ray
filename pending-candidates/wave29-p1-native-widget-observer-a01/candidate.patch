@@ -1,0 +1,205 @@
+--- a/src/xrGame/ui/UIMainIngameWnd.cpp
++++ b/src/xrGame/ui/UIMainIngameWnd.cpp
+@@ -807,6 +807,157 @@
+ 	m_navigationHud->DrawNavigationHud();
+ }
+ 
++// OP22 P1 TEST-ONLY widget observation. Never ship this isolated diagnostic postimage.
++namespace
++{
++struct Op22P1ProbeState
++{
++    u32 count = 0, lastTime = 0, frame = u32(-1);
++    CUIMainIngameWnd* owner = nullptr;
++    bool pendingDraw = false;
++};
++Op22P1ProbeState g_op22P1Probe;
++
++xr_string Op22P1ProbeNormalize(const char* raw)
++{
++    xr_string result = raw ? raw : "";
++    for (char& ch : result)
++        ch = ch == '\\' ? '/' : static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
++    while (result.size() > 2 && result.compare(0, 2, "./") == 0) result.erase(0, 2);
++    while (!result.empty() && result.back() == '/') result.pop_back();
++    return result;
++}
++bool Op22P1ProbeGate()
++{
++    // One-time initialization in the isolated native diagnostic build; unknown/blank gate fails closed.
++    static const bool enabled = []()
++    {
++        if (!pSettings || !LegacyUIProfilesEnabled() || !pSettings->line_exist("op22_compatibility","legacy_ui_profile_widgets_probe"))
++            return false;
++        const char* gate = pSettings->r_string("op22_compatibility","legacy_ui_profile_widgets_probe");
++        if (!gate || xr_strcmp(gate,"true") != 0 || !FS.path_exist("$fs_root$")) return false;
++        string_path rootPath;
++        FS.update_path(rootPath,"$fs_root$","");
++        const xr_string root = Op22P1ProbeNormalize(rootPath);
++        const auto exact = [&](const char* alias,const char* expected)
++        {
++            if (!FS.path_exist(alias)) return false;
++            string_path full;
++            FS.update_path(full,alias,"");
++            const xr_string actual = Op22P1ProbeNormalize(full);
++            return actual == expected || (!root.empty() && actual == root + "/" + expected);
++        };
++        return exact("$app_data_root$","_appdata_ixray_wave29_p1_widgetprobe_a01") &&
++            exact("$game_saves$","_appdata_ixray_wave29_p1_widgetprobe_a01/savedgames") &&
++            exact("$screenshots$","_appdata_ixray_wave29_p1_widgetprobe_a01/screenshots") &&
++            exact("$game_scripts$","_op22_wave29_p1_widgetprobe_scripts_a01") &&
++            exact("$game_config$","_op22_wave29_p1_widgetprobe_configs_a01");
++    }();
++    return enabled;
++}
++bool Op22P1ProbeBegin(CUIMainIngameWnd* owner,CActor* actor,bool widgets)
++{
++    if (!widgets || !Op22P1ProbeGate() || g_op22P1Probe.count >= 8 ||
++        Device.dwFrame % 5 || Device.dwPrecacheFrame || Device.Paused() ||
++        !IsGameTypeSingle() || !owner || !owner->IsShown() || !actor ||
++        actor->ID() != 0 || !actor->g_Alive() || Level().CurrentViewEntity() != actor ||
++        !CurrentGameUI() || CurrentGameUI()->TopInputReceiver() ||
++        !Op22HudProfiles().Applied()) return false;
++    const u32 now = Device.dwTimeContinual;
++    if (g_op22P1Probe.count && (now - g_op22P1Probe.lastTime < 1500 ||
++        g_op22P1Probe.frame == Device.dwFrame)) return false;
++    ++g_op22P1Probe.count;
++    g_op22P1Probe.lastTime = now;
++    g_op22P1Probe.frame = Device.dwFrame;
++    g_op22P1Probe.owner = owner;
++    g_op22P1Probe.pendingDraw = true;
++    return true;
++}
++bool Op22P1ProbeAncestor(CUIWindow* w,const CUIWindow* expected)
++{
++    if (!w || !expected) return false;
++    for (unsigned depth=0; w && depth<32; ++depth,w=w->GetParent())
++        if (w == expected) return true;
++    return false;
++}
++bool Op22P1ProbeEffectivelyShown(CUIWindow* w)
++{
++    if (!w) return false;
++    for (unsigned depth=0; w && depth<32; ++depth,w=w->GetParent())
++        if (!w->IsShown()) return false;
++    return !w;
++}
++unsigned Op22P1ProbeWarningCount(CUIScrollView* list,CUIWindow* item)
++{
++    if (!list || !list->HasPad() || !item || !list->HasWindow(item)) return 0;
++    const auto& children = list->Items();
++    return static_cast<unsigned>(std::count(children.begin(),children.end(),item));
++}
++void Op22P1ProbeWidget(const char* label,CUIWindow* w,CUIWindow* expectedParent,
++    CUIStatic* colorWidget,CUIScrollView* iconList = nullptr)
++{
++    if (!w)
++    {
++        Msg("~ P1_WIDGET_FIELD seq=%u frame=%u name=%s exists=0",g_op22P1Probe.count,Device.dwFrame,label);
++        return;
++    }
++    Frect rect; w->GetAbsoluteRect(rect);
++    const bool shown = w->IsShown();
++    // Hidden warning color is stale by original contract. Read only meaningful shown color.
++    const u32 color = shown && colorWidget ? colorWidget->GetTextureColor() : 0;
++    Msg("~ P1_WIDGET_FIELD seq=%u frame=%u name=%s exists=1 shown=%d effective=%d parent=%d direct=%d ancestor=%d member_count=%u color_valid=%d color=%08x rect=%.3f,%.3f,%.3f,%.3f",
++        g_op22P1Probe.count,Device.dwFrame,label,shown,Op22P1ProbeEffectivelyShown(w),
++        w->GetParent()!=nullptr,expectedParent && w->GetParent()==expectedParent,
++        Op22P1ProbeAncestor(w,expectedParent),Op22P1ProbeWarningCount(iconList,w),
++        shown && colorWidget,color,rect.x1,rect.y1,rect.x2,rect.y2);
++}
++void Op22P1ProbeInput(const CActor& actor)
++{
++    const CInventory& inventory = actor.inventory();
++    const PIItem detector = inventory.ItemFromSlot(HELMET_SLOT);
++    const PIItem physicalOutfit = inventory.ItemFromSlot(OUTFIT_SLOT);
++    const auto* outfit = actor.GetOutfit();
++    const auto* exo = dynamic_cast<const CExoOutfit*>(outfit);
++    const float modifier = actor.GetArtefactInventoryWeightModifier();
++    float readSum = 0.f, beltAdd = 0.f;
++    unsigned counted = 0, beltCount = 0, beltArtefactCount = 0, skipped = 0;
++    // Additional bounded diagnostic sum only, never CalcTotalWeight() or any inventory/cache writer.
++    for (const PIItem item : inventory.m_all)
++    {
++        if (counted >= 128) break;
++        if (!item || item->m_pInventory != &inventory || item->object().H_Parent() != &actor ||
++            item->object().getDestroy())
++        { ++skipped; continue; }
++        readSum += item->Weight() * modifier; ++counted;
++    }
++    for (const PIItem item : inventory.m_belt)
++    {
++        if (beltCount >= 32) break;
++        ++beltCount;
++        const auto* artefact = item ? item->cast_artefact() : nullptr;
++        if (!artefact) continue;
++        const char* section = artefact->cNameSect().c_str();
++        const float additional = READ_IF_EXISTS(pSettings,r_float,section,"additional_weight",0.f);
++        beltAdd += additional; ++beltArtefactCount;
++        Msg("~ P1_WIDGET_BELT seq=%u frame=%u id=%u section=%s condition=%.9g additional_weight=%.9g",
++            g_op22P1Probe.count,Device.dwFrame,item->object_id(),section,item->GetCondition(),additional);
++    }
++    u32 y=0,mon=0,d=0,h=0,min=0,sec=0,ms=0;
++    split_time(Level().GetGameTime(),y,mon,d,h,min,sec,ms);
++    const auto* profile = Op22HudProfiles().Applied();
++    Msg("~ P1_WIDGET_UPDATE seq=%u frame=%u game=%02u:%02u:%02u.%03u actor=%u hp=%.9g radiation=%.9g profile=%s target=%ux%u detector=%u detector_section=%s detector_owned=%d outfit_slot=%u outfit_present=%d outfit_condition=%.9g outfit_add2=%.9g exo=%d installed=%d battery_section=%s charge=%.9g inventory_base=%.9g total_weight=%.9g read_sum=%.9g modifier=%.9g items=%u counted=%u skipped=%u belt_items=%u belt_counted=%u belt_artefacts=%u belt_add=%.9g",
++        g_op22P1Probe.count,Device.dwFrame,h,min,sec,ms,actor.ID(),actor.conditions().GetHealth(),actor.conditions().GetRadiation(),
++        profile ? profile->GetName() : "",Device.TargetWidth,Device.TargetHeight,
++        detector ? detector->object_id() : 65535,detector ? detector->object().cNameSect().c_str() : "",
++        detector && detector->m_pInventory == &inventory && detector->object().H_Parent() == &actor,
++        physicalOutfit ? physicalOutfit->object_id() : 65535,outfit!=nullptr,outfit ? outfit->GetCondition() : 0.f,
++        outfit ? outfit->m_additional_weight2 : 0.f,exo!=nullptr,exo && exo->HasInstalledBattery(),
++        exo && exo->HasInstalledBattery() ? exo->BatterySection().c_str() : "",exo ? exo->BatteryCharge() : 0.f,
++        inventory.GetMaxWeight(),inventory.TotalWeight(),readSum,modifier,
++        static_cast<unsigned>(inventory.m_all.size()),counted,skipped,static_cast<unsigned>(inventory.m_belt.size()),beltCount,beltArtefactCount,beltAdd);
++}
++}
++
+ void CUIMainIngameWnd::Draw()
+ {
+ 	CActor* pActor = Level().CurrentViewEntity() ? Level().CurrentViewEntity()->cast_actor() : nullptr;
+@@ -849,6 +1000,14 @@
+ 	UIMotionIcon->Show(tmp);
+ 
+ 	RenderQuickInfos();		
++    if (g_op22P1Probe.pendingDraw && g_op22P1Probe.owner == this &&
++        g_op22P1Probe.frame == Device.dwFrame)
++    {
++        g_op22P1Probe.pendingDraw = false;
++        const auto* profile = Op22HudProfiles().Applied();
++        Msg("~ P1_WIDGET_DRAW seq=%u frame=%u actor=%u profile=%s normal_draw_completed=1",
++            g_op22P1Probe.count,Device.dwFrame,pActor->ID(),profile ? profile->GetName() : "");
++    }
+ }
+ 
+ void CUIMainIngameWnd::SetActiveVoiceIcon(bool active)
+@@ -1062,7 +1221,29 @@
+ 		m_pMPLogWnd->Update();
+ 	}
+ 
++    const bool op22P1Observe = Op22P1ProbeBegin(this,pActor,m_op22LegacyProfileWidgets);
++    const bool op22P1DangerBefore = op22P1Observe && m_op22RadiationDanger && m_op22RadiationDanger->IsShown();
+     UpdateOp22ProfileWidgets(pActor);
++    if (op22P1Observe)
++    {
++        Op22P1ProbeInput(*pActor);
++        CUIWindow* clockParent = UIZoneMap ? &UIZoneMap->Background() : nullptr;
++        Op22P1ProbeWidget("clock",m_op22HudClock,clockParent,nullptr);
++        Op22P1ProbeWidget("radiation_root",m_op22RadiationRoot,this,nullptr);
++        Op22P1ProbeWidget("radiation_bar",m_op22RadiationBar,m_op22RadiationRoot,nullptr);
++        Op22P1ProbeWidget("radiation_danger",m_op22RadiationDanger,this,nullptr);
++        Op22P1ProbeWidget("radiation_icon",UIRadiaitionIcon,m_UIIcons,UIRadiaitionIcon,m_UIIcons);
++        Op22P1ProbeWidget("weight",m_op22WeightWarning,m_UIIcons,m_op22WeightWarning,m_UIIcons);
++        Op22P1ProbeWidget("exo",m_op22ExoWarning,m_UIIcons,m_op22ExoWarning,m_UIIcons);
++        const char* clockText = m_op22HudClock ? m_op22HudClock->GetText() : nullptr;
++        const char* dangerText = m_op22RadiationDanger ? m_op22RadiationDanger->GetText() : nullptr;
++        Msg("~ P1_WIDGET_CONTENT seq=%u frame=%u compass=%d clock_text=%s bar_target=%.9g range_min=%.9g range_max=%.9g danger_before=%d danger_after=%d danger_text=%s",
++            g_op22P1Probe.count,Device.dwFrame,IsCompassBarMode(),clockText ? clockText : "",
++            m_op22RadiationBar ? m_op22RadiationBar->GetProgressPos() : 0.f,
++            m_op22RadiationBar ? m_op22RadiationBar->GetRange_min() : 0.f,
++            m_op22RadiationBar ? m_op22RadiationBar->GetRange_max() : 0.f,
++            op22P1DangerBefore,m_op22RadiationDanger && m_op22RadiationDanger->IsShown(),dangerText ? dangerText : "");
++    }
+ 	if (!pActor)
+ 	{
+ 		return;

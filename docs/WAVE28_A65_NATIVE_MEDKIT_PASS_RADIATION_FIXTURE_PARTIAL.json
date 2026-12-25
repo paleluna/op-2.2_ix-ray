@@ -1,0 +1,82 @@
+{
+  "schema": "op22-native-runtime-receipt-v1",
+  "iteration": "A65",
+  "status": "GENUINE_NATIVE_MEDKIT_PASS_SIGNED_RADIATION_FIXTURE_PARTIAL",
+  "native_official": {
+    "frames": 300,
+    "errors": 0,
+    "exit_code": 0,
+    "natural_exit": true,
+    "elapsed_s": 147.3697342
+  },
+  "manifest": {
+    "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a65-radiation-medkit\\manifest.json",
+    "bytes": 13532,
+    "sha256": "00dcc3656594b06cbfb2af8ba4c6ada384e16a248948033dfb18050088c5847d"
+  },
+  "records": [
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave28-radiationprobe-a65-stage.json",
+      "bytes": 2216,
+      "sha256": "7408cb97873223323a282a209a0c120e1c185ce310aee3edbba549ae1ef8d291"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave28-radiationprobe-a65-run-launch.json",
+      "bytes": 964,
+      "sha256": "98e3e90923d7c22e16b0328329b3fa87fd1a624c6bb8c5b0ca4126b459e7b8a6"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave28-radiationprobe-a65-run-run-status.json",
+      "bytes": 729,
+      "sha256": "2ea55d2c634530dc323a7fc7adea8ab74c95ef1ce2ac8c9a50f395400de0d8bf"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_radiationprobe_a65\\op22_ordinary_radiation_a37.probe",
+      "bytes": 1175,
+      "sha256": "ceff2b75c5ad177e2f3d69a1e8a265f8c19735700cf6b3754082db1a6bfea74e"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_radiationprobe_a65\\op22_a37_autopause.probe",
+      "bytes": 472,
+      "sha256": "59616cf7febc961daf8f9f54ab43daa79c19d4ba6c38fb23bf57f1d2bda809ab"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_radiationprobe_a65\\logs\\ixray-2026.12.24-23.18.39-denis.log",
+      "bytes": 34629,
+      "sha256": "51cd57365f5e4dbacf59af59796eca912df4931d502063749400e54701d48086"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_radiationprobe_a65\\logs\\autotest.csv",
+      "bytes": 20979,
+      "sha256": "b84d4958b3854cdabb9234cd65d9280573f6c5a074415650306a7e05f2867bf3"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_radiationprobe_a65\\savedgames\\radiation_probe_seed.scop",
+      "bytes": 3933410,
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+      "bytes": 3933410,
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a65-radiation-medkit\\VERIFY_A65_ACTUAL_PARTIAL.json",
+      "bytes": 2657,
+      "sha256": "dc03c11c1acf824c476c5df0b37f24bc517eeaf594545b5c1f91726fde3008fd"
+    }
+  ],
+  "native_medkit": {
+    "id": 46344,
+    "remaining": 46848,
+    "hp_before": 0.4654568,
+    "hp_after": 0.7655904,
+    "delta": 0.3001335,
+    "server_client_absent": true,
+    "stable_three_s": true,
+    "actor_setters": false,
+    "native_hits": 0
+  },
+  "radiation": "Fixture native CSE story_id method nil after first create invocation but before S.ids assignment. Cleanup created0 counter only tracked IDs, NOT proof none spawned, no signed test item setter or exposure windows ever reached; authored default zero config checked before create. Only exact seed, no new save. No native radiation verdict; source review confirms create returns CSE_Abstract*, typed alife():object(id,true) has story_id; latch created ID immediately and prove exact new ownership/section typed story_id -1 after settle and raw story IDs ffffffff in fresh fixture.",
+  "normal_a01_empty": true
+}

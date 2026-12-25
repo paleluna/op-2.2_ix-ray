@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "file": "src/Layers/xrRenderDX9/dx9Texture.cpp",
+      "before_sha256": "3debd35ed848424bd2169dcc7ce530fd2bfc8c1461da83c805d85be91e128126",
+      "after_sha256": "02b47e5f25b9c34555efe31d81f7ebc8446f95295651792ed9440038b3541a1c"
+    }
+  ],
+  "patch_sha256": "078a450e2272d3a2b05b1c24c39d7657554e86521d2f9c22efcd56d8565b7657",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "scope": "OP opt-in legacy_safe_progress_d3dx, exact texture name/header and INVALIDCALL; optional System32 original D3DX9_43 returns verified 320x12 DXT5 systemmem; normal copy; no broad retry"
+}

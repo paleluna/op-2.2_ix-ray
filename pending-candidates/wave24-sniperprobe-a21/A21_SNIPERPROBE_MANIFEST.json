@@ -1,0 +1,69 @@
+{
+  "status": "PENDING_EXACT_ACTUAL_LUA_DLL_SYNTAX_AND_10_MOCK_CONTRACTS_PASS_RUNTIME_NOT_RUN",
+  "scope": "Old genuine Cordon save geometry/damage observation only; original native autopause must be completed, exact target ID/name/section and 3 distinct HUD ray frames required. Native bound existing weapon equip and one fire request only; no direct hit/state mutations, no movement on unverified terrain. Real ammo/HP observation NOT accepted as confirmed hit without exact native log. Old weapon-loss history not ownership PASS.",
+  "source_aliases": {
+    "app": "_appdata_ixray_wave23_npcprobe_a13",
+    "scripts": "_op22_wave23_npcprobe_scripts_a13",
+    "config": "_op22_wave23_npcprobe_configs_a13",
+    "fsgame_sha256": "00957d1ea1eeb0a31e9de4ff09624772c5853804235292274480bc5fb4168ed9",
+    "system_sha256": "07bf263c58114c4f0d6bdfe7db983d27421802ded6049a99a0f3d59905fd471a"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave24_sniperprobe_a21",
+    "scripts": "_op22_wave24_sniperprobe_scripts_a21",
+    "config": "_op22_wave24_sniperprobe_configs_a21",
+    "fsgame": "fsgame_wave24_sniperprobe_a21.ltx",
+    "fsgame_sha256": "6fb7098779c189f07c39383157e36736e5bc3be8ff1d48f87e6e3670326b1c74"
+  },
+  "seed": {
+    "input_path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\\u041a\u041f\u041a \u0432\u043e\u0435\u043d\u043d\u043e\u0433\u043e.scop",
+    "sha256": "6fe28da129e7147a0d226dab885c794507709efc5d370ee18473f1ed0ab2ac06",
+    "target_name": "op22_wave24_sniperprobe_seed_a21.scop",
+    "actor_position": [
+      -40.83609,
+      -10.06231,
+      -69.68557
+    ],
+    "target_id": 47370,
+    "section": "snp_kordon1",
+    "name": "snp_kordon147370",
+    "target_health_update": 1.0,
+    "initial_distance": 76.1
+  },
+  "binder": {
+    "path": "binders/bind_actor.script",
+    "before_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "after_sha256": "ce8ccca52c53a0cdba9116676c99103f94f2ddf95d500d4ca75e8f9b92e9a01b",
+    "patch": "op22-gamedata-a21-sniperprobe-binder.patch",
+    "patch_sha256": "d906d8258250c5a7fd4e4d985797f5824f13a7b6ae0beaceb37d74a49615290f"
+  },
+  "module": {
+    "path": "op22_sniperprobe_a21.script",
+    "sha256": "160c96542399c16315d9305217c94a0623c69566850ca16b8afe6dabf668dae1"
+  },
+  "autopause_dependency": {
+    "manifest": "pending-candidates\\wave24-a21-autopause\\manifest.json",
+    "sha256": "21215cc8e3c5c3e672bbd0b1461c253a7440d82babd85d787c5db97325daa868",
+    "completed_and_gameplay_ready_required": true
+  },
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "expected_core_sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+  "test": {
+    "path": "verify_sniperprobe.py",
+    "sha256": "81323b02005d376e5c3aa92cc5d584cee4d80f5230dce53e9044ee7057ba61e8",
+    "actual_lua_dll_syntax_pass": true,
+    "mock_cases": [
+      "success",
+      "equip",
+      "miss",
+      "wrong_alias",
+      "occluded",
+      "blocked",
+      "empty",
+      "missing",
+      "pause_incomplete",
+      "dead"
+    ],
+    "game_launched": false
+  }
+}

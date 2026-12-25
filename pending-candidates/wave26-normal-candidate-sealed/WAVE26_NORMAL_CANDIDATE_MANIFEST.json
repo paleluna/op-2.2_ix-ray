@@ -1,0 +1,74 @@
+{
+  "status": "SEALED_WAVE26_NORMAL_A01_SCOPED_SAFE_CREATION_OPEN_PASS_REPO_GROUP_REGISTERED_AWAIT_ROOT_STAGE",
+  "scope": "New isolated normal alias only. One verified safe trader actor exclusion production script, default-off gate true in this isolated config only. All Wave25 pure script changes, original full intro, pristine counter and prior functional/renderer flags preserved. No diagnostics, no copied seed or save, no native rebuild. Creation/open native PASS; transfer/save/reload not verified. No active shared DEV/base/original changes.",
+  "aliases": {
+    "app": "_appdata_ixray_wave26_normal_a01",
+    "scripts": "_op22_wave26_normal_scripts_a01",
+    "config": "_op22_wave26_normal_configs_a01",
+    "fsgame": "fsgame_wave26_normal_a01.ltx"
+  },
+  "source_wave25_normal_manifest_sha256": "d8584f3d56cf2248dadd5478c8bcd58d80e638360491d42871152c3f7240d75e",
+  "source_wave25_full_intro_receipt_sha256": "43c4cd73f5ef7bd64684c98bfeb4ee53df7be445a731739f5b0b1a3e83638b25",
+  "source_a50b_candidate_manifest_sha256": "eac1771f328eb9ab08a5e47059932de54a2c58c48f54adb8413bfe285de3ce4a",
+  "source_a50b_runtime_receipt_sha256": "95ba1aed2a38be54b6d15a2428d1c01a8dc4153e6ccf12785d3aae76ba7c9d29",
+  "source_a49b_runtime_receipt_sha256": "9cb3b3757505edf22a62284a577eaf6186774bdfd51564b847e39e90d60871b6",
+  "scripts": {
+    "source": "_op22_wave25_normal_scripts_a01",
+    "count": 704,
+    "canonical_before": "ce63d094cef56fba9b9ceb92839cb8394220efaf4c1a7b1fcb246869368377d2",
+    "canonical_after": "3d89ea925d573637ae8462a664174a6ebab78bff39478fb645633a1f0e6714ef",
+    "exact_delta": [
+      {
+        "target": "nsafe/safe_stealmanager.script",
+        "before": "334efd15c625ac0cbb69629c76a0da28b49ab910d818f49febfaa937009ea89f",
+        "after": "62bc7e83a2529f619e86e5ebded27261916b15d2ed0dfa7ec16a416134cd1748",
+        "postimage": "safe_stealmanager.postimage.script"
+      }
+    ],
+    "pure_wave25_v2_unchanged": {
+      "binders/bind_restrictor.script": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+      "xr_logic.script": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b"
+    }
+  },
+  "configs": {
+    "source": "_op22_wave25_normal_configs_a01",
+    "count": 5270,
+    "canonical_before": "4c73a5dba5f22ff1a7e13383ef9200ebdcc3c0d2cfe1927c59d47400b385edd3",
+    "canonical_after": "20be3fb848faaa3aa2f80afbc264f0cba2181bea3d72f3b82bcc0f506cde40c9",
+    "exact_delta": [
+      {
+        "target": "system.ltx",
+        "before": "5e41938433474a3d27d1cebd112c7b341edd9daafe587d9f74ee8b0a4630cbfb",
+        "after": "4ff92d0a54e7cae483a4cd942f54f885de0fc87cfaf8b43bcb579cf4c79d966e",
+        "postimage": "system.ltx.postimage",
+        "reason": "append sole new functional gate, prior Wave25 normal config retained"
+      }
+    ],
+    "full_intro_sha256": "9132f50b29600b093cfe468d35f70799b105ffdbdf8f844d7b8e64989cccb44f",
+    "pristine_params_sha256": "f46c0b94fb18a00c53db754d17b3031ede236707b832b23a25e0d7255d6eaaaf",
+    "talk_16_original_sha256": "b766b5f90e38d9ef6489022fc6ef2a405f31cac041c0fbed19226e385ce1a450"
+  },
+  "fsgame": {
+    "source": "fsgame_wave25_normal_a01.ltx",
+    "before": "ef6ab573df72de64bcdad449bc68284068fb9320c7d035e1ecf4a6f2f3a924f1",
+    "after": "04de683aaaec5e0f975d1de0323780ad28c32705133a20c012368505d3237045",
+    "file": "fsgame_wave26_normal_a01.ltx"
+  },
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "bin_hashes": {
+    "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+    "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+    "xrGame.dll": "25c920542b5aa9eba9791d13c86dae1824ed654e65dd3965d0e1f24543554ff3"
+  },
+  "prior_patch_inventory_sha256": "f085597fe6bbe1977fbb0dcb8b33b25fa211fa947803a815741d0e9f98315b41",
+  "registered_repo_manifest": {
+    "path": "patches/GAMEDATA_LEGACY_SAFE_TRADER_ACTOR_EXCLUSION.json",
+    "sha256": "5d172b0d8d25ab5c505832f66806f997ac8070de222ac23cb0b66bc4b99fe465"
+  },
+  "registered_repo_patch": {
+    "path": "patches/op22-gamedata-legacy-safe-trader-actor-exclusion.patch",
+    "sha256": "567943f67a582e1f790c061b318280db610d7d13f741064d9a37b44215c24077"
+  },
+  "native_manual_args": "-fsltx fsgame_wave26_normal_a01.ltx -r2",
+  "stage_pending": true
+}

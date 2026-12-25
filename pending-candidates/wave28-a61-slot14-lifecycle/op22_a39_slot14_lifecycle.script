@@ -1,0 +1,189 @@
+-- A39 isolated representative physical slot14 context and save lifecycle.
+-- One explicitly staged authored fictional item, no firing, no ammo/health/quest setters.
+local APP="_appdata_ixray_wave28_slot14probe_a61"
+local POST=APP.."/savedgames/slot14_probe_post.scop"
+local TOKEN=APP.."/op22_a39_slot14.expect"
+local FULL="wpn_izh43"
+local SHORT=6034
+local BASE={[1]="device_torch",[2]="device_pda",[45821]="wpn_pm",[46346]="bandage",[46344]="medkit",[6099]="ammo_9x18_fmj",[6098]="ammo_20x76_buck",[46345]="bandage",[46343]="ammo_12x70_buck",[46848]="medkit",[6034]="wpn_toz34_short",[6033]="wpn_pm",[39194]="ammo_12x76_dart",[39193]="ammo_9x18_pmm",[39195]="bandage",[39196]="energy_drink",[39198]="beer_a"}
+local UI={{verb="select_full_slot14",right=true},{verb="ruck_full"},{verb="select_full_ruck",right=true},{verb="equip_full"}}
+local S={phase="waiting",done=false,failed=false}
+local function guard()return op22_a39_autopause.guard()end
+local function emit(s)
+ assert(guard(),"A39 alias mismatch");local f=assert(io.open(APP.."/op22_a39_slot14.probe","a"));f:write(s.."\n");f:close()
+ if type(SemiLog)=="function" then SemiLog("OP22 A39 SLOT14 "..s)end
+end
+local function now()return device().dwtime_continual end
+local function phase(p,timeout,delay)S.phase=p;S.deadline=now()+timeout;S.next=now()+(delay or 0)end
+local function size(p)local f=io.open(p,"rb");if not f then return nil end;local n=f:seek("end");f:close();return n end
+local function id(o)return o and o:id() or 65535 end
+local function finite(n)return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function dist(x,y)return math.sqrt((x.x-y.x)^2+(x.y-y.y)^2+(x.z-y.z)^2)end
+local function a61_dead_hostile_allowed(o)
+ local ok,alive,hp=pcall(function()return o:alive(),o.health end)
+ return ok and type(alive)=="boolean" and finite(hp) and alive==false and hp<=0,alive,hp
+end
+local function safety(a)
+ local p=a:position();assert(a:id()==0 and a:alive() and level.name()=="l01_escape" and p and finite(p.x) and finite(p.y) and finite(p.z) and finite(a.health) and a.health>=.27 and a.radiation<=.2 and a.psy_health>=.5 and not is_god_mode() and not get_console():get_bool("g_no_clip") and a:enemy_see_actor()==false,"unsafe actual actor condition/level")
+ if not S.origin then S.origin={x=p.x,y=p.y,z=p.z};S.hp=a.health end
+ assert(dist(p,S.origin)<.8 and a.health>=S.hp-.004,"native damage or displacement");S.hp=math.max(S.hp,a.health)
+ if S.risk and now()-S.risk<200 then return end;S.risk=now()
+ assert(amk_anoms and type(amk_anoms.get_nearest_anomaly_for_pos)=="function" and type(amk_anoms.is_anomaly)=="function" and type(db.zone_by_name)=="table" and type(db.creatures)=="table" and type(isAliveEntity)=="function","actual risk registry unavailable")
+ local _,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(p);assert(finite(d) and d>=3,"registered anomaly margin")
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid())then local q=z:position();assert(q and dist(p,q)>=6,"actual online anomaly margin")end end
+ for _,o in pairs(db.creatures)do if o and o:id()~=a:id() and isAliveEntity(o)then
+  local q=o:position();assert(q and finite(q.x) and finite(q.y) and finite(q.z),"actual creature position unavailable")
+  local d=dist(p,q);assert(finite(d) and d>=1,"actual collision margin id="..o:id())
+  if d<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy) then
+   local safe,alive,hp=a61_dead_hostile_allowed(o);assert(safe,"near actual hostile or unknown/inconsistent native life state id="..o:id())
+   S.dead_hostile=S.dead_hostile or {};if not S.dead_hostile[o:id()] then S.dead_hostile[o:id()]=true;emit(string.format("A61_NATIVE_HOSTILE_CORPSE_NOT_THREAT id=%d alive=false hp=%.9f distance=%.6f",o:id(),hp,d))end
+  end
+ end end
+end
+local function inventory(a,want)
+ local got,bolt={},false
+ a:iterate_inventory(function(_,o)
+  local k=o:id();local s=server_object(k);assert(not got[k],"duplicate actual inventory ID")
+  if not s and not bolt and o:section()=="bolt" and id(o:parent())==0 and id(a:item_in_slot(6))==k and o:clsid()==clsid.obj_bolt then
+   local q=level.object_by_id(k);assert(q and q:id()==k and q:clsid()==clsid.obj_bolt and id(q:parent())==0,"actual transient native bolt mismatch");bolt=true
+  else
+   local expected=BASE[k] or (want and k==S.full and FULL)
+   assert(expected and o:section()==expected and s and s.id==k and s:section_name()==expected and s.parent_id==0 and id(o:parent())==0,"actual persistent item custody mismatch id="..k);got[k]=o
+  end
+  return false
+ end,a)
+ for k in pairs(BASE)do assert(got[k],"actual baseline item absent id="..k)end
+ if want then assert(got[S.full],"actual exact staged full item absent")end
+ assert(id(a:item_in_slot(2))==SHORT,"actual genuine short slot2 changed")
+ return got
+end
+local function press(k)
+ assert(type(k)=="number" and k>0 and key_state(k)==false,"native input key unavailable")
+ local act=dik_to_bind(k);assert(type(act)~="number" or level.is_block_action(act)==false,"native key blocked")
+ local ok,rel=pcall(level.press_action,k),pcall(level.release_action,k);assert(ok and rel,"native input dispatch failed")
+end
+local function key(name)
+ local act=key_bindings[name];assert(type(act)=="number" and level.is_block_action(act)==false and any_binded_key_for_action_pressed_c(act)==false,"native binding blocked "..name)
+ for i=0,1 do local k=bind_to_dik(act,i);if type(k)=="number" and k>0 and dik_to_bind(k)==act and key_state(k)==false then press(k);emit("NATIVE_KEY action="..name.." dik="..k.." frame="..device().frame);return end end
+ error("actual unpressed key missing "..name)
+end
+local function top()
+ local m=level.main_input_receiver();if not m or not m:IsAlive() or not m:IsShown() or ActorMenu.get_actor_menu() then return end
+ local r=Frect();m:GetAbsoluteRect(r);if math.abs(r.x1)>.05 or math.abs(r.y1)>.05 or math.abs(r.x2-1024)>.05 or math.abs(r.y2-768)>.05 then return end
+ return m,r
+end
+local function capture()
+ S.shotframe=device().frame;local q=UI[S.seq];local name="op22_a39_"..S.seq.."_"..q.verb.."_"..S.shotframe
+ get_console():execute("screenshot "..name);emit("NATIVE_UI_CAPTURE expected="..q.verb.." id="..S.full.." frame="..S.shotframe.." prefix="..name.." requires_actual_native_visual_review=true")
+end
+local function slot_state(a,k)
+ local got=inventory(a,true);local o=got[S.full];assert(not a:item_in_belt(S.full),"staged item unexpectedly in belt")
+ if k==1 then assert(id(a:item_in_slot(14))==S.full and a:item_in_slot(o),"actual full item not physical slot14")
+ else assert(id(a:item_in_slot(14))==65535 and not a:item_in_slot(o),"actual full item not ordinary ruck")end
+end
+local function save_ready(a)return op22_a39_autopause.gameplay_ready(a) and u3_utils.can_save() and not has_info("save_prohibited") and not has_info("actor_cant_move") and not game.has_active_tutorial()end
+local function seal()
+ assert(not size(TOKEN),"existing expectation token");local f=assert(io.open(TOKEN,"w"));f:write(string.format("A39 %d %d\n",S.full,SHORT));f:close()
+end
+local function read_token()
+ local f=assert(io.open(TOKEN,"r"));local v=f:read("*a");f:close();local a,b=v:match("^A39 (%d+) (%d+)%s*$")
+ assert(a and b and tonumber(b)==SHORT and tonumber(a)>2 and tonumber(a)<65535 and not BASE[tonumber(a)],"invalid sealed native identifier");S.full=tonumber(a)
+end
+local function begin_keys(a)
+ slot_state(a,1);if id(a:active_item())==S.full then phase("initial_short",15000,500);key("kWPN_2");return end
+ phase("full_active",15000,500);key("kWPN_4")
+end
+local function a61_cursor_ready(m,c)
+ if device().frame==c.frame then return false end
+ local p=GetCursorPosition();assert(p and finite(p.x) and finite(p.y) and math.abs(p.x-c.x)<.1 and math.abs(p.y-c.y)<.1,"native reviewed cursor changed before click")
+ assert(type(m.IsCursorOverWindow)=="function","native receiver hover API unavailable")
+ return m:IsCursorOverWindow()==true
+end
+local function step(a)
+ if not op22_a39_autopause.completed() then op22_a39_autopause.gameplay_ready(a);return end
+ safety(a)
+ if S.deadline then assert(now()<=S.deadline,"native phase timeout "..S.phase)end
+ if S.next and now()<S.next then return end
+ if S.phase=="waiting" then
+  if not op22_a39_autopause.gameplay_ready(a) then return end
+  assert(size(APP.."/savedgames/slot14_probe_seed.scop")==3933410,"genuine input seed length mismatch")
+  assert((size(TOKEN) and size(POST)) or (not size(TOKEN) and not size(POST)),"partial output/token; refuse overwrite")
+  if size(POST) then
+   S.cold=true;read_token();slot_state(a,1);emit("COLD_NATIVE_SLOT_CUSTODY_PASS full="..S.full.." slot14=true short="..SHORT.." slot2=true actor18=true")
+   begin_keys(a);return
+  end
+  inventory(a,false);assert(id(a:item_in_slot(14))==65535,"physical14 occupied before staged item")
+  local q=assert(create(FULL,a:position(),a:level_vertex_id(),a:game_vertex_id(),a:id()),"explicit authored item create failed")
+  S.full=q.id;assert(not BASE[S.full] and q:section_name()==FULL and q.parent_id==0,"actual staged full identity mismatch")
+  emit("STAGED_SINGLE_AUTHORED_ITEM section="..FULL.." id="..S.full.." no_fire_no_setters=true")
+  phase("spawn_wait",15000,500);return
+ end
+ if S.phase=="spawn_wait" then
+  local q=level.object_by_id(S.full);if not q or id(a:item_in_slot(14))~=S.full then return end
+  slot_state(a,1);emit("NATIVE_SLOT14_AUTOPLACEMENT_PASS full="..S.full.." short="..SHORT.." actor18=true")
+  phase("ui_open",15000,500);key("kINVENTORY");return
+ end
+ if S.phase=="ui_open" then
+  local m=top();if not m then return end;S.viewer=m;S.seq=1;slot_state(a,1);phase("ui_review",45000,0);capture();return
+ end
+ if S.phase=="ui_review" then
+  local m,r=top();assert(m and m==S.viewer,"actual legacy inventory receiver changed")
+  local q=UI[S.seq];slot_state(a,S.seq<=2 and 1 or 0)
+  local f=io.open(APP.."/op22_a39_step_"..S.seq..".txt","r");if not f then return end
+  local l=f:read("*l");local extra=f:read("*l");f:close()
+  local n,fr,verb,k,x,y,digest=(l or ""):match("^A39:(%d+):(%d+):([a-z0-9_]+):(%d+):([%d.]+):([%d.]+):([a-f0-9]+)$")
+  x,y=tonumber(x),tonumber(y);assert(not extra and tonumber(n)==S.seq and tonumber(fr)==S.shotframe and verb==q.verb and tonumber(k)==S.full and x and y and x>=r.x1 and x<r.x2 and y>=r.y1 and y<r.y2 and digest and #digest==64,"invalid exact reviewed screenshot gate")
+  SetCursorPosition(vector2():set(x,y));local p=GetCursorPosition();assert(math.abs(p.x-x)<.1 and math.abs(p.y-y)<.1,"native cursor mismatch")
+  S.click={frame=device().frame,x=x,y=y,seq=S.seq,verb=verb,digest=digest,right=q.right};emit("A61_REVIEWED_CURSOR_POSITION_ONLY verb="..verb.." id="..S.full.." frame="..S.click.frame.." screenshot_sha="..digest)
+  phase("ui_hover",5000,0);return
+ end
+ if S.phase=="ui_hover" then
+  local m=top();local c=S.click;assert(m and m==S.viewer and c and c.seq==S.seq,"actual reviewed receiver/sequence changed")
+  slot_state(a,S.seq<=2 and 1 or 0)
+  if not a61_cursor_ready(m,c) then return end
+  emit("A61_NATIVE_RECEIVER_HOVER_READY verb="..c.verb.." prepared_frame="..c.frame.." hover_frame="..device().frame.." cursor_exact=true receiver_hover=true")
+  emit("REVIEWED_NATIVE_CONTEXT_ACTION verb="..c.verb.." id="..S.full.." screenshot_sha="..c.digest)
+  local k=c.right and DIK_keys.MOUSE_2 or DIK_keys.MOUSE_1;S.click=nil;press(k);phase("ui_settle",12000,500);return
+ end
+ if S.phase=="ui_settle" then
+  local m=top();assert(m and m==S.viewer,"actual legacy inventory receiver changed")
+  if S.seq==2 and id(a:item_in_slot(14))~=65535 then return end
+  if S.seq==4 and id(a:item_in_slot(14))~=S.full then return end
+  slot_state(a,(S.seq==2 or S.seq==3) and 0 or 1)
+  if S.seq==2 or S.seq==4 then emit("NATIVE_CONTEXT_SLOT_CHANGE_PASS verb="..UI[S.seq].verb.." slot14="..id(a:item_in_slot(14)).." exact_custody=true")end
+  S.seq=S.seq+1
+  if S.seq>4 then S.viewer=nil;phase("ui_close",15000,400);key("kINVENTORY");return end
+  phase("ui_review",45000,0);capture();return
+ end
+ if S.phase=="ui_close" then if op22_a39_autopause.gameplay_ready(a) then begin_keys(a)end;return end
+ if S.phase=="initial_short" then
+  if id(a:active_item())~=SHORT then return end
+  slot_state(a,1);phase("full_active",15000,500);key("kWPN_4");return
+ end
+ if S.phase=="full_active" then
+  if id(a:active_item())~=S.full then return end
+  slot_state(a,1);emit("NATIVE_HOTKEY4_PASS active_id="..S.full.." slot14=true cold="..tostring(S.cold==true))
+  phase("short_active",15000,500);key("kWPN_2");return
+ end
+ if S.phase=="short_active" then
+  if id(a:active_item())~=SHORT then return end
+  slot_state(a,1);emit("NATIVE_HOTKEY2_PASS active_id="..SHORT.." slot2=true cold="..tostring(S.cold==true))
+  if S.cold then S.done=true;emit("COLD_SLOT14_LIFECYCLE_PASS exact_same_ids_slots_and_hotkeys no_fire=true");return end
+  phase("saving",18000,750);return
+ end
+ if S.phase=="saving" then
+  slot_state(a,1);if not save_ready(a) then return end
+  assert(not size(POST) and not size(TOKEN),"existing output");emit("NATIVE_NAMED_SAVE_REQUEST slot14_probe_post");get_console():execute("save slot14_probe_post");phase("published",20000,750);return
+ end
+ if S.phase=="published" then
+  local n=size(POST);if not n or n<100000 then return end
+  if S.last_size~=n then S.last_size=n;S.next=now()+750;return end
+  slot_state(a,1);seal();emit("SLOT14_SAVE_PUBLISHED bytes="..n.." full="..S.full.." short="..SHORT.." cold_required=true");S.done=true
+ end
+end
+function tick(a)
+ if not guard() or S.done or S.failed then return end
+ if op22_a39_autopause.failed() then S.failed=true;emit("INCONCLUSIVE original autopause failed");return end
+ local ok,err=xpcall(function()step(a)end,(debug and debug.traceback) or tostring)
+ if not ok then S.failed=true;emit("INCONCLUSIVE "..tostring(err):gsub("[\r\n]+"," | "))end
+end

@@ -1,0 +1,49 @@
+{
+  "status": "ACTUAL_V3_NATIVE_LUA_SYNTAX_AND_EXACT_EXTRACTED_MODEL_PASS_SOURCE_ONLY",
+  "syntax_sha256": {
+    "___ixr_engine_callbacks.postimage.script": "3f856fa8994101276b42e86c1cc84080c9d2eac7709ebb76fbb7be5a783eef25",
+    "autopause.postimage.script": "5d5031121eeda6342828c6b7e5ae904a1724eb5125ca6669234dddac2ed0372d",
+    "binders_bind_actor.postimage.script": "7c9b1ffeba431d4ecbc5b03a5fce45c0f0fec61df1c59d431049f43b625267c1",
+    "op22_r3_autopause.script": "be9aa86fb711d7bd48f6d471a2155734d0fd312d1ff5d81dc365e80773de8d33",
+    "op22_r3_preview.script": "9a1ecdb128444aaf98a7ee18a4c05117a0a50eb6b627d229cb2e02d3cfb83219",
+    "r3_exact_cold_menu_model.lua": "de7728d309753d569e22fbcb2ae532c48285eea9fdd3b89b1af8cc2f5f4dd768",
+    "ui_load_dialog.postimage.script": "42a9b808f612f13940a6dff3788b1ab04c0b872c62fe7416bf91f42949323e7d",
+    "ui_main_menu.postimage.script": "19998bd899141efc69148105c807bf2d5b3e5e2b3b06a11dc5059d1214e8347c"
+  },
+  "native_Lua_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "actual_existing_seed_raw_sha256": "0ee1c928b5094a049975b5d40f45f9e985bfb2f086ad88c64d543db0ac104647",
+  "actual_extracted_mock_source_assertions_pass": 14,
+  "readonly_synthetic_trace_model_only": {
+    "actual_cold_preview_pct": 60,
+    "raw_hp": 0.602753878,
+    "native_selected_original_callback": true,
+    "native_original_load_callback": true,
+    "native_world_hp": 0.602753878,
+    "native_frames": [
+      100,
+      100,
+      101,
+      101,
+      101,
+      130,
+      200,
+      200
+    ],
+    "no_text_setter_save_or_direct_console_load": true,
+    "physical_SDL": false
+  },
+  "invalid_trace_cases_rejected": {
+    "bad_hp": "missing/duplicate ^R3_COLD_WRAPPER frame=(\\d+) raw_hp=0\\.602753878 level=peshera no_level=true no_alife=true$",
+    "bad_pct": "missing/duplicate ^R3_ORIGINAL_LIST_CALLBACK frame=(\\d+) name=r3_cave_seed cold=true raw_hp=0\\.602753878 rendered_pct=60 actual_original_text=true$",
+    "same_frame": "native callback/frame ordering or actual HP mismatch",
+    "missing_actual_load": "missing/duplicate ^R3_ACTUAL_CAVE_LOAD_PASS frame=(\\d+) actor=0 hp=([0-9.]+) level=peshera owned2=true original_HUD=true$"
+  },
+  "source_current_exact_reverse_hooks_metadata": {
+    "___ixr_engine_callbacks.script": 1,
+    "autopause.script": 1,
+    "binders/bind_actor.script": 1,
+    "ui/ui_load_dialog.script": 8,
+    "ui/ui_main_menu.script": 2
+  },
+  "native_build_stage_launch": false
+}

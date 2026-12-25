@@ -1,0 +1,30 @@
+--- a/src/xrGame/GamePersistent.cpp
++++ b/src/xrGame/GamePersistent.cpp
+@@ -718,6 +718,27 @@
+ 			load_screen_renderer.b_need_user_input	&& 
+ 			m_game_params.m_e_game_type == eGameIDSingle)
+ 		{
++			// OP has its own scripted pause and original intro flow. Do not start
++			// the separate IX wait-for-key tutorial, which OP data never defines.
++			if (pSettings && pSettings->section_exist("op22_compatibility") &&
++				pSettings->line_exist("op22_compatibility", "legacy_loading_pause") &&
++				pSettings->r_bool("op22_compatibility", "legacy_loading_pause"))
++			{
++				// Complete the actual load-screen release only after precache.
++				// Keep the event bound while waiting; no fabricated UI/key input.
++				if (Device.dwPrecacheFrame != 0)
++					return;
++
++				pApp->SetLoadStageTitle("");
++				VERIFY(nullptr == m_intro);
++				Msg("~ [OP22 LOADING] native renderer handoff, OP input lifecycle preserved");
++				// update_game_loaded() may bind the next (original intro) event.
++				// Clear this event first; do not overwrite that new binding below.
++				m_intro_event = 0;
++				update_game_loaded();
++				return;
++			}
++
+ 			pApp->SetLoadStageTitle("");
+ 			VERIFY				(nullptr==m_intro);
+ 			m_intro				= new CUISequencer();

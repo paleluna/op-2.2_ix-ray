@@ -1,0 +1,32 @@
+{
+  "status": "SOURCE_ONLY_FUTURE_FULL33_QUALIFIED_NORMAL_ATTACH_LAUNCHER_TEMPLATE_NO_BIND_NO_GAME_ACTION",
+  "prior_actual_verified_pure_p1_attach_launcher": {
+    "file": "monitor_p1_pure_normal_dev.ps1",
+    "sha256": "4fb408ab6dbc55401d354055ad2699dfe46de1dfac9cd51206521e977d5285d8",
+    "receipt": "P1_PURE_NORMAL_ATTACH_LAUNCHER_VERIFIED.json",
+    "receipt_sha256": "d4f60c24df6024f5c1461d3a6d8d2fa69b83c84cc2db496ba20165fe3ea1a87f"
+  },
+  "monitor_tool": {
+    "file": "ixray_runtime_monitor.py",
+    "sha256": "416c5a65505c226def0d0a560757902eaba4e32ef1fbb86214cf4b25d49f78a8"
+  },
+  "actual_qualified_normal_stage": null,
+  "actual_qualified_native_stage": null,
+  "actual_qualified_engine_map": null,
+  "future_bind_requires": [
+    "Root GO after actual Full33 V3 complete qualification and canonical normal pristine real stage, NOT current isolated diagnostic or prospective source",
+    "Actual exact stage receipt SHA and qualified native bin full path, all58 actual file hashes with PE/PDB identities, no observer/test code; verify actual qualified xrEngine.exe/xrGame.dll/xrUI.dll and fsgame SHA, actual normal app/config/scripts aliases and canonical bytes",
+    "No previous test alias or active source touched. New unique monitor_full33_qualified_normal_dev.ps1; preserve original P1/P0 launchers. Replace only exact four SHA anchors, exact engine and fsgame paths, and explanatory comment in prior independently verified launcher; never guess normal name or hash",
+    "PowerShell parser exact syntax; actual no-engine fail-closed test only when no xrEngine.exe exists, no game launch; confirm normal pristine files unchanged. Existing self-test only; actual monitor will revalidate held exact PID/path/actual -fsltx and logs, no VM_READ/kill/input",
+    "Future user command only after user independently launches approved normal DEV: & <exact launcher path>. No elevation, no silent_error_mode added, no game/app/user.ltx/OS changes, reports outside game directory. No memory leak or FPS claim."
+  ],
+  "future_bind_anchors_in_prior": {
+    "engine_relpath": "bin_ixray_wave29_p1_ui_widgets_scale_candidate_a01\\xrEngine.exe",
+    "fsgame_relpath": "fsgame_wave29_p1_ui_normal_a01.ltx",
+    "xrEngine_sha256": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+    "xrGame_sha256": "a05004d05be8f17e19b1ee30e74a1e328cc2edd2bdcbbbb3de4861f3d5e6b30f",
+    "xrUI_sha256": "f71bf2f7db1eef9d15a50a7f1c5cc382c89a5fd085c5c782df6bde6f676a94f2",
+    "fsgame_sha256": "2b2062b53d3aa3e5ff23dd22b010f6dd1c01cd837b2631607575921a6d6bcb78"
+  },
+  "qualification_hard_hold": "The Full33 V3 staged candidate is not the final qualified normal stage. No executable launcher is created or bound by this template."
+}

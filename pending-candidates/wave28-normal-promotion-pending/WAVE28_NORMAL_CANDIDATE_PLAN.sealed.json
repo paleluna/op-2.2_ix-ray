@@ -1,0 +1,196 @@
+{
+  "status": "SEALED_SCOPED_RUNTIME_QUALIFIED_WAVE28_NORMAL_CANDIDATE_PENDING_ROOT_REGISTRATION_AND_STAGE",
+  "scope": "All exact scoped runtime qualifications now pass. Register only after explicit root GO; preserve prior 403 patch files, root MANIFEST and all previous aliases. Native combined STOP124/196, GAMEDATA local text63. New normal isolated alias uses full original intro and pristine params, no diagnostics/copied seed/saves. Never touch shared DEV base or original game. Separate pending camera candidate later Wave29.",
+  "prior_patch_inventory_sha256": "82dda67b7851f8fa36b7932334b9e85d7f556d93a446c2a8ee2d5ea0a0cd39d8",
+  "required_qualification": {
+    "a58_deposit_receipt_sha256": "ea38d8d9b3a528faa5fcfd1edc95b2b1b685ece52d09c7ba8fa255e46bc44f55",
+    "a58_cold_final_receipt_sha256": "0595ce4b1a65565c649b44eda7305be71db9d647822ecc353b401ad4b277ed88",
+    "a58_cold_actual_save_sha256": "8a62cbb602baccd6c801d54ae346f82a527d3c36abdac3417cdb745b747dd779",
+    "wave27b_pending_manifest_sha256": "8fb20a51b745674e83d33d1660816fbef3195538d4c0b08d696f38055efc7bdf",
+    "wave27b_actual_new_bin_stage_sha256": "20a20fdbd4f3399c1db00513bf17f64b037bbb2d13a7426a8f8a59ca65570f22",
+    "wave27b_actual_blank_gate_receipt_sha256": "c3e073b0c40c97fa0335104c0cdd601ec24408760c19451b2be9109851c18dab",
+    "wave27b_actual_absent_gate_receipt_sha256": "618ebd2f9bdf2e658afe33ac1a1f3db488c106138dd409381bc166005d7f6d72",
+    "a59_actual_fresh_cold_regression_receipt_sha256": "5e1a43f9a3a46919621bd744a74eef0d6787ffe9c157bb4690327e00d12b5a72",
+    "wave27b_actual_durable_build_stage_receipt_sha256": "02f74a22862580e005f97938d78dc947a1dfde26a85c90fbaaf9fe4e0f9539d3",
+    "wave27b_actual_combined_blank_absent_live_receipt_sha256": "a5667a39264d6d3167639f02aa5b4e3640354d93799b39b6e9186c76581178d9",
+    "a59_exact_pending_cold_manifest_sha256": "92660a6daa5c61ed6a565de8de7757d4d781903e5df95ad056fbad249a7ba370",
+    "a59_independent_native_raw_map_receipt_sha256": "728dbe5e45f3e95f0920ec8f8c40f0af63d1adc548d28586fb01de8070c3bf31",
+    "a59_actual_final_save_sha256": "d89bd396bc0198b8a793d9846d0c0f9e29fe8a998acf80de70afd001aaddcd97",
+    "a59_actual_probe_sha256": "dce1ffcac14cbec6c60c0b8d29099bd8d6132d5b4fb9a6f08ea9c095290813f8",
+    "a59_actual_safe_id": 1228,
+    "a59_actual_new_item_id": 2501,
+    "a59_actual_native_run_status_sha256": "54fdb6262af4d362471b1e0cc857e209bb196cbf13d5197ffd6189319fb3b8fe",
+    "a59_actual_native_exit": 0,
+    "a59_actual_official_frames": 300,
+    "a59_actual_official_errors": 0
+  },
+  "native": {
+    "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+    "combined_patch_sha256": "cc41f0a594d1930c931997f81a134a745d9c7cca13da01bc65406eed8b08ddb7",
+    "candidate_manifest_sha256": "8fb20a51b745674e83d33d1660816fbef3195538d4c0b08d696f38055efc7bdf",
+    "canonical_manifest_path": "patches/NATIVE_LEGACY_SCRIPT_DIALOG_STOP.json",
+    "canonical_patch_path": "patches/op22-native-legacy-script-dialog-stop.patch",
+    "source_files": [
+      {
+        "file": "src/xrGame/ui/UIScriptWnd.cpp",
+        "before_sha256": "a1d16c511f8d01943f31f34ef51617fe9d57c293958c8a5f450f9ec47e4ccbb7",
+        "after_sha256": "60f1451f55cd16412cda3c5cd02de5729ef906ea7588886251a735fba75491de"
+      },
+      {
+        "file": "src/xrGame/ui/UIScriptWnd.h",
+        "before_sha256": "2ca4b1e542a4ecec9efaa2e673602c5715e9c8f21bc3c9ff24a88fee482fbc8a",
+        "after_sha256": "b4c774d0b57e8acd121c0b4713bb11e6d880fc088e3c211d6fa34d0863332d24"
+      },
+      {
+        "file": "src/xrUI/Widgets/UIDialogHolder.cpp",
+        "before_sha256": "ea05c7ec358f6c8f6a593fbb9bb7d38640f5c2c4ae0747165cd69df877d353c9",
+        "after_sha256": "5f209b9b1b8194c9f8e0fdf89ed387a15a2bb9f175783997f1fc3646b12070b4"
+      },
+      {
+        "file": "src/xrUI/Widgets/UIDialogHolder.h",
+        "before_sha256": "75ef144659bad599731f01e1e952b73ac2261a2057ba50bd656d9f4e6a4af7e1",
+        "after_sha256": "bac5eb31e1ea99f85025febc70a1388be1f3a70ef2dbfef185fb9e34092b45a3"
+      },
+      {
+        "file": "src/xrUI/Widgets/UIDialogWnd.cpp",
+        "before_sha256": "2fed7ae28a3cf65632c92a30e9db9fcdef8dc8db46334605fa87547a65a61db5",
+        "after_sha256": "3e5cad5071c74a8930bb7451bbc288b66e39dccb186c6cc1ee686d0e342ccd13"
+      },
+      {
+        "file": "src/xrUI/Widgets/UIDialogWnd.h",
+        "before_sha256": "b478ba4e438a33a0ab1ca24529ebfe66ae23e67c1e812bb1a06e140ffb8d7d2d",
+        "after_sha256": "a39f683116b40d0479a65cb3e854ce48fa0bd025c6f1b8b537f81f84dfe69dee"
+      },
+      {
+        "file": "src/xrUI/Widgets/UIMessages.h",
+        "before_sha256": "2e93cd15036b6a96f8d069827afb9e0ac1fe0984cf5ef6bd970e0cf958f7eb25",
+        "after_sha256": "b058cfe11a558a808ca271c09f34c25afbd5c07b2e4b26d8c309f13fd17197c0"
+      },
+      {
+        "file": "src/xrUI/Widgets/UIWindow_script.cpp",
+        "before_sha256": "4f8c11b85938af50b2e698519f55890bf630a2eea9b7afd4bee16a7af7c3a326",
+        "after_sha256": "21b6e42c6507ac7c60143e9b024e7c20fd837aaeb3ed0e4d368821e627bffdcd"
+      }
+    ],
+    "registry_verifier_before_sha256": "81699aa474fb5713e16abd219535140cb08fb6e8b48a638e1f647fc9bba55231",
+    "append_only_postimage_sha256": "0643c557dbd1e569f27a8e7e48bdf78bd1335d011c6a4e33a32d5eb00bec4cd1",
+    "registry_verifier_target": "tools/verify_native_patch_chain.py",
+    "append_order_pair": [
+      "legacy-script-dialog-stop",
+      "LEGACY_SCRIPT_DIALOG_STOP"
+    ],
+    "prospective_groups": 124,
+    "prospective_unique_paths": 196,
+    "proposed_manifest_path": "NATIVE_LEGACY_SCRIPT_DIALOG_STOP.v2.proposed.json",
+    "proposed_manifest_sha256": "50010c52f71f24fa11644f853a55956dcf3d502ce27219489458f55dc87db7e8",
+    "qualified_manifest_path": "NATIVE_LEGACY_SCRIPT_DIALOG_STOP.qualified.json",
+    "qualified_manifest_sha256": "0204296f2ac0d9796e159275ab9f2beb6b9eb6184c66589f02cefd73e570e3e8"
+  },
+  "gamedata": {
+    "canonical_manifest_path": "patches/GAMEDATA_LEGACY_SAFE_TEXT_UTF8_PERMISSIVE.json",
+    "canonical_patch_path": "patches/op22-gamedata-legacy-safe-text-utf8-permissive.patch",
+    "production_pending_manifest_sha256": "e8b6feb4453879cfea0f4976342c959aa45a9058e8051821f4bc976053a44644",
+    "patch_sha256": "1b13e87fb6beb9a24c78dfd894307013c1cdc583a371bc759bffdec0b0ed3bde",
+    "file": "gamedata/scripts/nsafe/safe_storageviewer.script",
+    "before_sha256": "a0a27acbbb83c4221cc359568e0d155d47bdc7958d8a4ba13e8e49272edb4d4f",
+    "after_sha256": "8655ab67646286c4ce5537dab5875242d7fbb7f45fcb991e0d7eca10b67ffb03",
+    "gate": "legacy_safe_text_utf8_permissive",
+    "prospective_groups": 63,
+    "requires_prior_wave26_safe_actor_exclusion_manifest_sha256": "5d172b0d8d25ab5c505832f66806f997ac8070de222ac23cb0b66bc4b99fe465",
+    "requires_native_stop_group": "LEGACY_SCRIPT_DIALOG_STOP",
+    "proposed_manifest_path": "GAMEDATA_LEGACY_SAFE_TEXT_UTF8_PERMISSIVE.v2.proposed.json",
+    "proposed_manifest_sha256": "adc321fbd85cb154b7b9850f1fdf3bd852bca8c4ae776db0b7a14d224c6f3156",
+    "qualified_manifest_path": "GAMEDATA_LEGACY_SAFE_TEXT_UTF8_PERMISSIVE.qualified.json",
+    "qualified_manifest_sha256": "42eb71044af7216087a73f01ee493766790966ddc6a7b9014ce0b0e4f2ea4778"
+  },
+  "aliases": {
+    "app": "_appdata_ixray_wave28_normal_a01",
+    "scripts": "_op22_wave28_normal_scripts_a01",
+    "config": "_op22_wave28_normal_configs_a01",
+    "fsgame": "fsgame_wave28_normal_a01.ltx"
+  },
+  "scripts": {
+    "source": "_op22_wave26_normal_scripts_a01",
+    "count": 704,
+    "canonical_before": "3d89ea925d573637ae8462a664174a6ebab78bff39478fb645633a1f0e6714ef",
+    "canonical_after": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "exact_delta": [
+      {
+        "target": "nsafe/safe_storageviewer.script",
+        "before": "a0a27acbbb83c4221cc359568e0d155d47bdc7958d8a4ba13e8e49272edb4d4f",
+        "after": "8655ab67646286c4ce5537dab5875242d7fbb7f45fcb991e0d7eca10b67ffb03",
+        "postimage": "safe_storageviewer.postimage.script"
+      }
+    ]
+  },
+  "config": {
+    "source": "_op22_wave26_normal_configs_a01",
+    "count": 5270,
+    "canonical_before": "20be3fb848faaa3aa2f80afbc264f0cba2181bea3d72f3b82bcc0f506cde40c9",
+    "canonical_after": "136183e7153c8f0c7eb23a5579bf710c59317e6d2506796c15d98019709f7c23",
+    "system_before_sha256": "4ff92d0a54e7cae483a4cd942f54f885de0fc87cfaf8b43bcb579cf4c79d966e",
+    "system_after_sha256": "86e47d90911183a96ed823e3a72e6578d2089f1197bc84f7f4e0a4d3f2f8d70b",
+    "system_postimage": "system.ltx.postimage",
+    "full_intro_sha256": "9132f50b29600b093cfe468d35f70799b105ffdbdf8f844d7b8e64989cccb44f",
+    "pristine_params_sha256": "f46c0b94fb18a00c53db754d17b3031ede236707b832b23a25e0d7255d6eaaaf",
+    "only_new_functional_gates": [
+      "legacy_script_dialog_stop",
+      "legacy_safe_text_utf8_permissive"
+    ]
+  },
+  "fsgame": {
+    "source": "fsgame_wave26_normal_a01.ltx",
+    "before_sha256": "04de683aaaec5e0f975d1de0323780ad28c32705133a20c012368505d3237045",
+    "after_sha256": "e6e4be4e6a1c8f127ea228330b488322bedc92a900fdb0a1d69349f9846f3e72",
+    "file": "fsgame_wave28_normal_a01.ltx"
+  },
+  "bin": {
+    "alias": "bin_ixray_wave27b_script_dialog_stop_candidate_a01",
+    "file_count": 58,
+    "binary_hashes": {
+      "amd_ags_x64.dll": "68190fb5fcea4e8f1d39f90109e7c496f90395df682216901e180517f8503320",
+      "d3dcompiler_47.dll": "5c9b1848cf5bf5c9c0e31390b495bed9da865e26aa4d0480c01ea7f6cd489884",
+      "discord_game_sdk.dll": "a6b6d7df00a58dc50248d91048578d0fe52182286b487ef89a961fd10467dbd1",
+      "ffx_backend_dx11_x64.dll": "b9eea14fe0444236a0d493d1ff5b965d3da88f9e38256ca2ebe24ab46c0a6dbb",
+      "ffx_fsr3upscaler_x64.dll": "d2a08178c8f3217d58ca06156e0788ce8fedb4a9ff552c611cb287333aeaa20b",
+      "imgui.dll": "e1114112c4ced038d72325ac1207d471c8792a1837f052d09fb3509a26c7156a",
+      "libogg.dll": "8887b8c05c0c71aa5b649d3afcc6961ac6b0d994926284b026ee6c29212ee969",
+      "libtheora.dll": "939424b0098e52ae400906cb6f7576734e4504a8fa0ba0d29b7e7d637251a9bf",
+      "libvorbis.dll": "35ce658b9c1f2951948ec20a55525f6cf89f34d4f6361ca939c9edac01ea821a",
+      "libvorbisfile.dll": "bb388a65b2cad6e401a823b1f0d38ae09ef011b9a22a5220aa1207e91f0587a6",
+      "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+      "luabind.dll": "c0fa4633dd311ea88bfc5dc0ae84161d4b45e6be3a6202d8df925bb1de50edfe",
+      "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+      "nvngx_dlss.dll": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e",
+      "nvtt.dll": "6250f933f35a93e949bc5968d170bca9062b868defb7e0704312cbe6c1039449",
+      "OpenAL32.dll": "131f9641cd1d5ea9a5f460785d4a30c021a78eb223b35d65cae467a8c658ad96",
+      "OptickCore.dll": "22bd8071a1d6c69b9c75fb172db3afc96c0f7fd865710d6ad61249b3e4879d73",
+      "RedImageTool.dll": "489de06c05fa84d9bb03584aa5d1b113501dc53bb57fd147195b7b01b6c0e320",
+      "SDL3.dll": "8a533748829b50ced9c9cb4a1e6fe141bd67e851665abd0e5cee47002ca7b9f3",
+      "soft_oal.dll": "333d1a8b34192405934229c5a50b3636d56e10b88ff3b871b1138822e770ac4f",
+      "steam_api64.dll": "eb17909a76668cf9ae0b92a618a34a50f6c73d3a6787cb4dd8ce36a8b10bfb75",
+      "tbb12.dll": "fcd2547972bc2960fcf850b0319f0cd4f8fb38527f888f263a20989f1cdfc89e",
+      "xrCompress.exe": "c3eea1b9b18e50b1d6abd44c1072f2674ab9db45ee8f37954a7356c6d4b6ae6e",
+      "xrCore.dll": "ed5a1521dd25213d1b7d2273fef75336457d795969f8bbf6f1afc0432586e1cc",
+      "xrCrashDumpHelper.exe": "53dae778a8eda969434c1a705927bc840e9e509c0d234bbf8637798e0f86ab0d",
+      "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+      "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+      "xrGame.dll": "2ed362f71d697e9824689515622ed3e99572e6f92b44e96350358edc5ca74940",
+      "xrNetServer.dll": "b6a4cb538db5d6116f4e2be2efa47d61868d65e7160d436be14349909fbf6cc3",
+      "xrPhysics.dll": "da22726cf8c7045336d431ceeaadb8d9ea81fa10ac324003a458ad6d59d5fa22",
+      "xrRender_R1.dll": "42f91d2c89092fc1b687e8e6ecdecb657ea45891224cd37d43ab657865886aa2",
+      "xrRender_R2.dll": "27dad210bc739aea20c5d13dd0c6170b2c5c227afcafecfed5f63df113a9200d",
+      "xrRender_R4.dll": "81c462d4c9ab5d5a0252a6a95fd31078f59dc6f4d2136697c3be20199068d684",
+      "xrRHI.dll": "aa44123d3c9455d55aba0103e03a1a2f290b13a4c57f02bd1233c8debeff3779",
+      "xrScripts.dll": "9b096237cdae6e7dd2015a99fa3315286b1cef51154eae560d19b6a912998dbf",
+      "xrSound.dll": "4dc295a8e19ebdf66032363212b71b84fc70da9f218c3e175e8fc5d58e22d0f8",
+      "xrUI.dll": "c57e4c79bd084cd32c8f30e0454afea6b7b90b08a9f6546f1626b5edb46c347c",
+      "yaml-cpp.dll": "8b0d7aa32a11e14b342f8e71f96acc2631348294eecae29da581c361980b168f"
+    },
+    "actual_stage_receipt_sha256": "20a20fdbd4f3399c1db00513bf17f64b037bbb2d13a7426a8f8a59ca65570f22",
+    "durable_build_stage_receipt_sha256": "02f74a22862580e005f97938d78dc947a1dfde26a85c90fbaaf9fe4e0f9539d3"
+  },
+  "native_manual_args": "-fsltx fsgame_wave28_normal_a01.ltx -r2",
+  "stage_pending": true,
+  "previous_pending_plan_sha256": "f2291cd8da68477bd191c60245b952e2aee448bcd9ec08ec99a2c638dd159dcd"
+}

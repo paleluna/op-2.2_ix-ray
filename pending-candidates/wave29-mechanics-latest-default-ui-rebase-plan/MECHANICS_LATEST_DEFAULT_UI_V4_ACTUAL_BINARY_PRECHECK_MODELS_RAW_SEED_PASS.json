@@ -1,0 +1,591 @@
+{
+  "status": "PASS_EXACT_V4_NATIVE_MODEL_AND_RAW_SEED_PREFLIGHT_ONLY_NOT_BOUND_NORMAL_NOT_STAGE",
+  "actual_v4_stage_sha256": "96b5199f49d9786062419811c3ac9855d3386ecd6cd5e625cf76b42222021fc5",
+  "all58_rehashed": true,
+  "actual_lua51_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "actual_lzo_sha256": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+  "source_index_sha256": "2f6a49715ab901403dbc19830cf4263ddb325f9de3694c2744eca398fc98606d",
+  "cases": [
+    {
+      "case": "A61d",
+      "source_manifest_sha256": "1781b221807a79c2fcb9ca6ca06fb2dc3f44fe362bc1a7edb6a724e97292fd22",
+      "actual_V4_lua": {
+        "autopause.postimage.script": {
+          "sha256": "b5e50932eba0549e2766f4a42bdd254903616c1ad53bad3acb6916e09bda2ed3",
+          "syntax": true,
+          "executed_model": false
+        },
+        "___ixr_engine_callbacks.postimage.script": {
+          "sha256": "3c74244ab6694611967cfd6b80d5387ab17a83191ed70676134690a9c2a561f2",
+          "syntax": true,
+          "executed_model": false
+        },
+        "binders_bind_actor.postimage.script": {
+          "sha256": "aec2500973354f0f22bf5be245e2163ded1ac7d172b484a4ea9034c393b87671",
+          "syntax": true,
+          "executed_model": false
+        },
+        "op22_a39_autopause.script": {
+          "sha256": "c4cdd9f858c1de1eff0b2a317c51326a4b5c9cbb83cc4e0d9ce5753da1584019",
+          "syntax": true,
+          "executed_model": false
+        },
+        "op22_a39_slot14_lifecycle.script": {
+          "sha256": "f11df19d171d987433072aad5804e500012d2c824e62e910e0f2cd43abe17477",
+          "syntax": true,
+          "executed_model": false
+        },
+        "a61b_actual_iterator_latch_model.lua": {
+          "sha256": "c36055b98789e9b5e4ff60a8133aee13bc2d46f8c3b6033d677d11bfa2749c76",
+          "syntax": true,
+          "executed_model": true
+        },
+        "a61c_exact_native_receiver_metadata_model.lua": {
+          "sha256": "3cc5da544e47179fc90fbcc4fa51fe5bebabec55280956334ac6a370bdc488f7",
+          "syntax": true,
+          "executed_model": true
+        },
+        "a61_actual_alias_guard_model.lua": {
+          "sha256": "5093b9a6f5a15ce048ae3de8755e5d5eb60355eb387468e8790e11fd1becbdda",
+          "syntax": true,
+          "executed_model": true
+        },
+        "a61_exact_corpse_hover_model.lua": {
+          "sha256": "55f1136d41073f448a8ece2bcd310cb710e4a76ae9de817dec38a8c19e2c73e2",
+          "syntax": true,
+          "executed_model": true
+        },
+        "default_profile_guard.extracted_model.lua": {
+          "sha256": "0f95d01ae6b13c323060fabafee67dd61b46c004a6016572b4a919219c7cced1",
+          "syntax": true,
+          "executed_model": true
+        }
+      },
+      "raw_seed_actual": [
+        {
+          "verifier": "verify_slot14_save.py",
+          "sha256": "3b16d76f61338c8c977f38746bca4e0fc0da6fcab504c18d403cc502d1de7361",
+          "output": {
+            "status": "NATIVE_SEED_EXACT_CUSTODY_SLOT_PASS",
+            "seed": {
+              "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+              "objects": 33252,
+              "actor_owned": {
+                "1": "device_torch",
+                "2": "device_pda",
+                "45821": "wpn_pm",
+                "46346": "bandage",
+                "46344": "medkit",
+                "6099": "ammo_9x18_fmj",
+                "6098": "ammo_20x76_buck",
+                "46345": "bandage",
+                "46343": "ammo_12x70_buck",
+                "46848": "medkit",
+                "6034": "wpn_toz34_short",
+                "6033": "wpn_pm",
+                "39194": "ammo_12x76_dart",
+                "39193": "ammo_9x18_pmm",
+                "39195": "bandage",
+                "39196": "energy_drink",
+                "39198": "beer_a"
+              },
+              "short6034": {
+                "raw_hex": "0821",
+                "type": 1,
+                "slot": 2,
+                "base": 2,
+                "client_data_bytes": 45
+              }
+            }
+          }
+        }
+      ],
+      "trade_extracted_actual_models_readonly": null
+    },
+    {
+      "case": "A64c",
+      "source_manifest_sha256": "08407d70cc8a80fa7b7121d7d6faa721dbd7bebff5a706c0b9ca53b0ce960f89",
+      "actual_V4_lua": {
+        "autopause.postimage.script": {
+          "sha256": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+          "syntax": true,
+          "executed_model": false
+        },
+        "___ixr_engine_callbacks.postimage.script": {
+          "sha256": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+          "syntax": true,
+          "executed_model": false
+        },
+        "binders_bind_actor.postimage.script": {
+          "sha256": "ec70cfdec703f106645832e702e07d7b253ecb799736efda889fc3be77ce3dd8",
+          "syntax": true,
+          "executed_model": false
+        },
+        "op22_a24b_autopause.script": {
+          "sha256": "2c20d1663f68f43a7a7443c9412a3a9b9ec89c5707b65fdd16a0b3ee3fa8222c",
+          "syntax": true,
+          "executed_model": false
+        },
+        "op22_a24b_weapon_lifecycle.script": {
+          "sha256": "d1909d7e37106d1a4521ae6ab5efb9f08aaa483941bf2c563ccd153fe4e4f4b5",
+          "syntax": true,
+          "executed_model": false
+        },
+        "a64_exact_iterator_model.lua": {
+          "sha256": "5fd5449c5e244d9d9d9f09d0ef13af00f0cb7707ae6e3d70aeca6648ab64e5b2",
+          "syntax": true,
+          "executed_model": true
+        },
+        "a64_exact_hover_corpse_model.lua": {
+          "sha256": "9f883f0d31cbda2f32a1206537894676daf126a26e66a720270c0f5434d636e4",
+          "syntax": true,
+          "executed_model": true
+        },
+        "a64_exact_alias_model.lua": {
+          "sha256": "a447ec3d472e034c0b93e8c023164567663bee06706c763bfb2ea2d74bb0b4e8",
+          "syntax": true,
+          "executed_model": true
+        },
+        "a64b_exact_native_receiver_metadata_model.lua": {
+          "sha256": "80c8ffc0f0e5056d83183cb491086995db7a8303cf03a51b0051001bd89c5344",
+          "syntax": true,
+          "executed_model": true
+        },
+        "default_profile_guard.extracted_model.lua": {
+          "sha256": "7d933b3d7e47eda91fbe93e74273015ac37e1f429817ae696ad7b78f1750f3f7",
+          "syntax": true,
+          "executed_model": true
+        }
+      },
+      "raw_seed_actual": [
+        {
+          "verifier": "verify_weapon_save.py",
+          "sha256": "0f8c62fc9ffbe5d2b4c5609949df383fd01b0c1a101d8a3a62acd97a2aa311e3",
+          "output": {
+            "status": "GENUINE_SEED_READ_ONLY",
+            "seed": {
+              "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+              "objects": 33252,
+              "weapons": [
+                {
+                  "id": 6033,
+                  "section": "wpn_pm",
+                  "parent": 0,
+                  "mag": 0,
+                  "combined": 0,
+                  "typ": 0,
+                  "state_addon": 0,
+                  "update_addon": 0,
+                  "state_hex": "00000000000003000000000000000000000000",
+                  "update_hex": "9900000000000000030000000000000000000000"
+                },
+                {
+                  "id": 45821,
+                  "section": "wpn_pm",
+                  "parent": 0,
+                  "mag": 6,
+                  "combined": 6,
+                  "typ": 0,
+                  "state_addon": 0,
+                  "update_addon": 0,
+                  "state_hex": "00000600000003000000000000000000000000",
+                  "update_hex": "ff00060000000000030000000000000000000000"
+                }
+              ],
+              "reserves": {
+                "ammo_9x18_fmj": 4,
+                "ammo_9x18_pmm": 12
+              },
+              "ammo_ids": [
+                [
+                  6099,
+                  "ammo_9x18_fmj",
+                  4
+                ],
+                [
+                  39193,
+                  "ammo_9x18_pmm",
+                  12
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "verifier": "verify_a64_slots.py",
+          "sha256": "82de27d164236229ea5e8a76d1be1e9cf1a3e264c2a9aba7b7ed1a6b68d4f904",
+          "output": {
+            "seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+            "seed_objects": 33252,
+            "before_slots": {
+              "45821": {
+                "raw_hex": "0823",
+                "type": 3,
+                "slot": 2,
+                "base": 2,
+                "client_data_bytes": 45
+              },
+              "6033": {
+                "raw_hex": "0803",
+                "type": 3,
+                "slot": 0,
+                "base": 2,
+                "client_data_bytes": 45
+              },
+              "6034": {
+                "raw_hex": "0821",
+                "type": 1,
+                "slot": 2,
+                "base": 2,
+                "client_data_bytes": 45
+              }
+            },
+            "scope": "Native exact PM/TOZ custody and physical slot2/ruck, other non-ammo original IDs exact. Raw ammo/magazine/chamber conservation separately required.",
+            "status": "PASS_NATIVE_SEED_PLACEMENTS"
+          }
+        }
+      ],
+      "trade_extracted_actual_models_readonly": null
+    },
+    {
+      "case": "A60c",
+      "source_manifest_sha256": "5d0d91fd4213caf01772d88bf3fb701fe5cca217cb7c27970da02a6acf5407ad",
+      "actual_V4_lua": {
+        "autopause.postimage.script": {
+          "sha256": "affe74fc7e67432e18e074c3e49745c2a90177022ed8d38b99b04724ebcb1c34",
+          "syntax": true,
+          "executed_model": false
+        },
+        "___ixr_engine_callbacks.postimage.script": {
+          "sha256": "ff36041913cab17b57933df2b3097b118a3512e3d73b9bf825b4a5fafd18b7ac",
+          "syntax": true,
+          "executed_model": false
+        },
+        "binders_bind_actor.postimage.script": {
+          "sha256": "2d063372f7d5db3bc5e53e91d6986c17bd89150c80529146d9faae9273f137be",
+          "syntax": true,
+          "executed_model": false
+        },
+        "op22_a55_autopause.script": {
+          "sha256": "649ef1eef95917141ee4dfc433a87133569d74ea69225567ba1b16c921c4f5d8",
+          "syntax": true,
+          "executed_model": false
+        },
+        "op22_a55_native_trade.script": {
+          "sha256": "ba90d5a37dfa2774eaea6d98e6ed2c4c0a5a4322c577c13dbae26bddf10aff4e",
+          "syntax": true,
+          "executed_model": false
+        },
+        "a60b_exact_hazard_reason_model.lua": {
+          "sha256": "c8799a3fccf7ff3490a0439ba149f62825f8c704aa67a01eca2e2c2a918d7bd7",
+          "syntax": true,
+          "executed_model": true
+        },
+        "anchor_hazard.model.lua": {
+          "sha256": "04786474dbc854fdabdcbf77ca9a54dbee0b910d16460ed147df5e1d37f94b1a",
+          "syntax": true,
+          "executed_model": false
+        },
+        "inventory_money.model.lua": {
+          "sha256": "4535f835b64f638001f869652af6ab971dacb8771c0ab84c89741dfbca56b6d9",
+          "syntax": true,
+          "executed_model": false
+        },
+        "native_hover.model.lua": {
+          "sha256": "bcf3b3a825464d01e1a8b799ba42aad314fa2959949d94d7223ada8c90b95662",
+          "syntax": true,
+          "executed_model": false
+        },
+        "review_gates.model.lua": {
+          "sha256": "2738be02c892ce2cc860ce423a34e59f45244322d054dffd26d91ad7b045e722",
+          "syntax": true,
+          "executed_model": false
+        },
+        "default_profile_guard.extracted_model.lua": {
+          "sha256": "dce6827ad59f8b2bb299715725de3c693621839fd47465912246a61264a4b6be",
+          "syntax": true,
+          "executed_model": true
+        }
+      },
+      "raw_seed_actual": [
+        {
+          "verifier": "verify_native_trade_save.py",
+          "sha256": "78f90f42a7cf2c029c0991bf3a0911454b3312cb1c15900cd07e31aab5eea7c6",
+          "output": {
+            "scope": "native saved custody/placement, exact native ID; native UI, money, live condition independently required in probe; no raw packet money/condition interpretation",
+            "seed": {
+              "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+              "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+              "bytes": 3933410,
+              "registry_objects": 33252,
+              "actor_owned": {
+                "1": {
+                  "id": 1,
+                  "parent": 0,
+                  "section": "device_torch",
+                  "name": "device_torch0001",
+                  "spawn_id": 65535,
+                  "place_raw": 10401,
+                  "place_type": 1,
+                  "place_slot": 10,
+                  "base_slot": 10,
+                  "update_prefix_hex": "00000002"
+                },
+                "2": {
+                  "id": 2,
+                  "parent": 0,
+                  "section": "device_pda",
+                  "name": "device_pda0002",
+                  "spawn_id": 65535,
+                  "place_raw": 8321,
+                  "place_type": 1,
+                  "place_slot": 8,
+                  "base_slot": 8,
+                  "update_prefix_hex": "000000"
+                },
+                "45821": {
+                  "id": 45821,
+                  "parent": 0,
+                  "section": "wpn_pm",
+                  "name": "wpn_pm45821",
+                  "spawn_id": 65535,
+                  "place_raw": 2083,
+                  "place_type": 3,
+                  "place_slot": 2,
+                  "base_slot": 2,
+                  "update_prefix_hex": "000000ff0006000000000003"
+                },
+                "46346": {
+                  "id": 46346,
+                  "parent": 0,
+                  "section": "bandage",
+                  "name": "bandage46346",
+                  "spawn_id": 65535,
+                  "place_raw": 3,
+                  "place_type": 3,
+                  "place_slot": 0,
+                  "base_slot": 0,
+                  "update_prefix_hex": "000000"
+                },
+                "46344": {
+                  "id": 46344,
+                  "parent": 0,
+                  "section": "medkit",
+                  "name": "medkit46344",
+                  "spawn_id": 65535,
+                  "place_raw": 3,
+                  "place_type": 3,
+                  "place_slot": 0,
+                  "base_slot": 0,
+                  "update_prefix_hex": "000000"
+                },
+                "6099": {
+                  "id": 6099,
+                  "parent": 0,
+                  "section": "ammo_9x18_fmj",
+                  "name": "ammo_9x18_fmj6099",
+                  "spawn_id": 65535,
+                  "place_raw": 3,
+                  "place_type": 3,
+                  "place_slot": 0,
+                  "base_slot": 0,
+                  "update_prefix_hex": "0000000400"
+                },
+                "6098": {
+                  "id": 6098,
+                  "parent": 0,
+                  "section": "ammo_20x76_buck",
+                  "name": "ammo_20x76_buck6098",
+                  "spawn_id": 65535,
+                  "place_raw": 3,
+                  "place_type": 3,
+                  "place_slot": 0,
+                  "base_slot": 0,
+                  "update_prefix_hex": "0000001900"
+                },
+                "46345": {
+                  "id": 46345,
+                  "parent": 0,
+                  "section": "bandage",
+                  "name": "bandage46345",
+                  "spawn_id": 65535,
+                  "place_raw": 3,
+                  "place_type": 3,
+                  "place_slot": 0,
+                  "base_slot": 0,
+                  "update_prefix_hex": "000000"
+                },
+                "46343": {
+                  "id": 46343,
+                  "parent": 0,
+                  "section": "ammo_12x70_buck",
+                  "name": "ammo_12x70_buck46343",
+                  "spawn_id": 65535,
+                  "place_raw": 3,
+                  "place_type": 3,
+                  "place_slot": 0,
+                  "base_slot": 0,
+                  "update_prefix_hex": "0000000800"
+                },
+                "46848": {
+                  "id": 46848,
+                  "parent": 0,
+                  "section": "medkit",
+                  "name": "medkit46848",
+                  "spawn_id": 65535,
+                  "place_raw": 3,
+                  "place_type": 3,
+                  "place_slot": 0,
+                  "base_slot": 0,
+                  "update_prefix_hex": "000000"
+                },
+                "6034": {
+                  "id": 6034,
+                  "parent": 0,
+                  "section": "wpn_toz34_short",
+                  "name": "wpn_toz34_short6034",
+                  "spawn_id": 65535,
+                  "place_raw": 2081,
+                  "place_type": 1,
+                  "place_slot": 2,
+                  "base_slot": 2,
+                  "update_prefix_hex": "000000610002000000000003"
+                },
+                "6033": {
+                  "id": 6033,
+                  "parent": 0,
+                  "section": "wpn_pm",
+                  "name": "wpn_pm6033",
+                  "spawn_id": 65535,
+                  "place_raw": 2051,
+                  "place_type": 3,
+                  "place_slot": 0,
+                  "base_slot": 2,
+                  "update_prefix_hex": "000000990000000000000003"
+                },
+                "39194": {
+                  "id": 39194,
+                  "parent": 0,
+                  "section": "ammo_12x76_dart",
+                  "name": "ammo_12x76_dart39194",
+                  "spawn_id": 65535,
+                  "place_raw": 3,
+                  "place_type": 3,
+                  "place_slot": 0,
+                  "base_slot": 0,
+                  "update_prefix_hex": "0000000700"
+                },
+                "39193": {
+                  "id": 39193,
+                  "parent": 0,
+                  "section": "ammo_9x18_pmm",
+                  "name": "ammo_9x18_pmm39193",
+                  "spawn_id": 65535,
+                  "place_raw": 3,
+                  "place_type": 3,
+                  "place_slot": 0,
+                  "base_slot": 0,
+                  "update_prefix_hex": "0000000c00"
+                },
+                "39195": {
+                  "id": 39195,
+                  "parent": 0,
+                  "section": "bandage",
+                  "name": "bandage39195",
+                  "spawn_id": 65535,
+                  "place_raw": 3,
+                  "place_type": 3,
+                  "place_slot": 0,
+                  "base_slot": 0,
+                  "update_prefix_hex": "000000"
+                },
+                "39196": {
+                  "id": 39196,
+                  "parent": 0,
+                  "section": "energy_drink",
+                  "name": "energy_drink39196",
+                  "spawn_id": 65535,
+                  "place_raw": 3,
+                  "place_type": 3,
+                  "place_slot": 0,
+                  "base_slot": 0,
+                  "update_prefix_hex": "000000"
+                },
+                "39198": {
+                  "id": 39198,
+                  "parent": 0,
+                  "section": "beer_a",
+                  "name": "beer_a39198",
+                  "spawn_id": 65535,
+                  "place_raw": 3,
+                  "place_type": 3,
+                  "place_slot": 0,
+                  "base_slot": 0,
+                  "update_prefix_hex": "000000"
+                }
+              },
+              "target": {
+                "id": 39198,
+                "parent": 0,
+                "section": "beer_a",
+                "name": "beer_a39198",
+                "spawn_id": 65535
+              },
+              "trader": null,
+              "native_candidates": {
+                "5306": {
+                  "id": 5306,
+                  "parent": 65535,
+                  "section": "stalker",
+                  "name": "esc_lager1",
+                  "spawn_id": 2940
+                },
+                "5320": {
+                  "id": 5320,
+                  "parent": 65535,
+                  "section": "stalker",
+                  "name": "esc_lager3",
+                  "spawn_id": 2942
+                },
+                "5356": {
+                  "id": 5356,
+                  "parent": 65535,
+                  "section": "stalker_antisniper",
+                  "name": "esc_wolf",
+                  "spawn_id": 2947
+                }
+              }
+            },
+            "status": "PASS_A55_EXACT_NATIVE_SEED"
+          }
+        }
+      ],
+      "trade_extracted_actual_models_readonly": {
+        "review_gates": {
+          "extracted_source_sha256": "1129670a37d7a6a7e1f9f2c94a95d17f53d60d94c28d81aadf4785554bf6bed3",
+          "test_sha256": "2738be02c892ce2cc860ce423a34e59f45244322d054dffd26d91ad7b045e722",
+          "combined_sha256": "fadc5ca36ff07e77f2fd4547f8f6a233621a2bcb7fe2e60c810b24362892e5af",
+          "status": "PASS actual extracted source, mocked host contracts only"
+        },
+        "native_hover": {
+          "extracted_source_sha256": "8f6a9dc4236448a2d4f5ce80b9dca1c8a4d70b107e9d813134917258a85eb77e",
+          "test_sha256": "bcf3b3a825464d01e1a8b799ba42aad314fa2959949d94d7223ada8c90b95662",
+          "combined_sha256": "4666a4433b9d28ff2e1675c0415064b4dfcf067e97213f27989f4d52b6f62aa0",
+          "status": "PASS actual extracted source, mocked host contracts only"
+        },
+        "inventory_money": {
+          "extracted_source_sha256": "2146b6c36574b6ce7fdd6a2dfb81f8fa6b42d857aa4585c4eb4b36ef8d39f812",
+          "test_sha256": "4535f835b64f638001f869652af6ab971dacb8771c0ab84c89741dfbca56b6d9",
+          "combined_sha256": "8886c31f60a1fe3d194da8dc999e162762be47a9e8c54e1f8509f8e5735dea4b",
+          "status": "PASS actual extracted source, mocked host contracts only"
+        },
+        "anchor_hazard": {
+          "extracted_source_sha256": "60ccd1269315bc1769b9e2dbed022ab9342d0f16d4c93b56ede13bfd8977cdf7",
+          "test_sha256": "04786474dbc854fdabdcbf77ca9a54dbee0b910d16460ed147df5e1d37f94b1a",
+          "combined_sha256": "f22a4b21a2bc70ff50573963e8f71b19c0e1b07d31344ca688bce93606b70591",
+          "status": "PASS actual extracted source, mocked host contracts only"
+        }
+      }
+    }
+  ]
+}

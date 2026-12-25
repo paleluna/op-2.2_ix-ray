@@ -1,0 +1,192 @@
+-- A66 existing original Cave exoskeleton/battery, no synthetic items or state setters.
+local APP="_appdata_ixray_wave28_exoprobe_a66b"
+local SEED=APP.."/savedgames/exo_probe_seed.scop"
+local POST=APP.."/savedgames/exo_probe_charged.scop"
+local FINAL=APP.."/savedgames/exo_probe_ejected.scop"
+local TOKEN=APP.."/op22_a66_exo.expect"
+local EXO=48228;local BAT=48157;local BOX=48149;local EXSEC="exo_military_outfit";local BATSEC="akkumulytor"
+local BASE={[1]="device_torch",[2]="device_pda"}
+local S={phase="waiting",done=false,failed=false}
+local function guard()return op22_a66_autopause.guard()end
+local function emit(s)assert(guard(),"A66 alias mismatch");local f=assert(io.open(APP.."/op22_a66_exo.probe","a"));f:write(s.."\n");f:close();if type(SemiLog)=="function" then SemiLog("OP22 A66 EXO "..s)end end
+local function size(p)local f=io.open(p,"rb");if not f then return nil end;local n=f:seek("end");f:close();return n end
+local function now()return device().dwtime_continual end
+local function phase(p,timeout,delay)S.phase=p;S.deadline=now()+timeout;S.next=now()+(delay or 0)end
+local function finite(v)return type(v)=="number" and v==v and math.abs(v)<10000000 end
+local function id(o)return o and o:id() or 65535 end
+local function dist(x,y)return math.sqrt((x.x-y.x)^2+(x.y-y.y)^2+(x.z-y.z)^2)end
+local function close(x,y,t)return finite(x) and finite(y) and math.abs(x-y)<(t or .00001)end
+local function safe(a)
+ local p=a:position();if not (a:id()==0 and a:alive() and level.name()=="peshera" and has_info("peshera_go") and p and finite(p.x) and finite(p.y) and finite(p.z) and finite(a.health) and a.health>=.27 and a.radiation<=.2 and a.psy_health>=.5 and not is_god_mode() and not get_console():get_bool("g_no_clip") and a:enemy_see_actor()==false) then error("actual Cave actor safety/quest gate hp="..tostring(a.health).." rad="..tostring(a.radiation).." psy="..tostring(a.psy_health).." alive="..tostring(a:alive()).." level="..tostring(level.name()).." quest="..tostring(has_info("peshera_go")).." god="..tostring(is_god_mode()).." no_clip="..tostring(get_console():get_bool("g_no_clip")).." enemy_see="..tostring(a:enemy_see_actor()))end
+ if not S.origin then S.origin={x=p.x,y=p.y,z=p.z};S.hp=a.health end;assert(dist(p,S.origin)<.8 and a.health>=S.hp-.004,"actual actor displacement/damage");S.hp=math.max(S.hp,a.health)
+ if S.risk and now()-S.risk<200 then return end;S.risk=now()
+ assert(amk_anoms and type(amk_anoms.get_nearest_anomaly_for_pos)=="function" and type(amk_anoms.is_anomaly)=="function" and type(db.zone_by_name)=="table" and type(db.creatures)=="table" and type(isAliveEntity)=="function","actual risk registry unavailable")
+ local _,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(p);assert(finite(d) and d>=3,"registered anomaly margin")
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid())then local q=z:position();assert(q and finite(q.x) and finite(q.y) and finite(q.z) and dist(p,q)>=6,"online anomaly margin")end end
+ for _,o in pairs(db.creatures)do if o and o:id()~=a:id() and isAliveEntity(o)then
+  local q=o:position();assert(q and finite(q.x) and finite(q.y) and finite(q.z),"creature position unavailable");local dd=dist(p,q);assert(finite(dd) and dd>=1,"collision margin")
+  if dd<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy) then local ok,alive,hp=pcall(function()return o:alive(),o.health end);assert(ok and alive==false and finite(hp) and hp<=0,"living/unknown nearby hostile id="..o:id())end
+ end end
+end
+local function live(i,sec)local o=assert(level.object_by_id(i),"actual native item missing "..i);assert(o:id()==i and o:section()==sec,"actual native item identity mismatch "..i);return o end
+local function parent(i,sec)local o=assert(server_object(i),"actual server object missing "..i);assert(o.id==i and o:section_name()==sec,"actual server identity mismatch");return o.parent_id end
+local function transient(a,o)local i=o:id();local q=level.object_by_id(i);return not server_object(i) and o:section()=="bolt" and id(o:parent())==0 and id(a:item_in_slot(6))==i and o:clsid()==clsid.obj_bolt and q and q:id()==i and q:section()=="bolt" and id(q:parent())==0 and q:clsid()==clsid.obj_bolt end
+-- Native iterator may swallow callback errors. Latch each inner pcall failure and assert outside.
+local function checked_iterate(owner,which,fn)
+ local err=nil;owner[which](owner,function(_,o)local ok,why=pcall(fn,o);if not ok and not err then err=tostring(why)end;return false end,owner);assert(not err,"native iterator callback failed: "..tostring(err))
+end
+local function inventory(a,want_exo,want_battery,discover)
+ local got,bat,bolt,n={}, {},0,0
+ checked_iterate(a,"iterate_inventory",function(o)local i=o:id();if transient(a,o)then bolt=bolt+1;assert(bolt<=1,"duplicate transient bolt")else assert(not got[i],"duplicate actual persistent ID");got[i]=o;n=n+1;if o:section()==BATSEC then bat[#bat+1]=i end end end)
+ if discover then assert(#bat==1,"actual new battery count differs");want_battery=bat[1]end
+ for i,o in pairs(got)do local expected=BASE[i] or (want_exo and i==EXO and EXSEC) or (want_battery and i==want_battery and BATSEC);assert(expected and o:section()==expected and parent(i,expected)==0 and id(o:parent())==0,"unexpected actual custody "..i)end
+ for i in pairs(BASE)do assert(got[i],"missing original owned item "..i)end
+ assert(n==(2+(want_exo and 1 or 0)+(want_battery and 1 or 0)) and (not want_exo or got[EXO]) and (not want_battery or got[want_battery]) and #bat==(want_battery and 1 or 0),"actual persistent inventory count differs")
+ return got,want_battery
+end
+local function exact_box(a,want_exo,want_bat)
+ assert(parent(BOX,"m_inventory_box16")==65535,"authored box parent changed");local b=live(BOX,"m_inventory_box16");assert(b:inv_box_closed_status()==false,"authored box locked")
+ local d=dist(a:position(),b:position());assert(finite(d) and d<=4.5,"actor outside original box margin")
+ local n,e,c,seen=0,false,false,{};checked_iterate(b,"iterate_inventory_box",function(o)local i=o:id();assert(not seen[i],"duplicate box ID");seen[i]=true;n=n+1
+  if i==EXO then assert(o:section()==EXSEC and parent(i,EXSEC)==BOX);e=true end
+  if i==BAT then assert(o:section()==BATSEC and parent(i,BATSEC)==BOX);c=true end
+ end);assert(n==(106+(want_exo and 1 or 0)+(want_bat and 1 or 0)) and e==want_exo and c==want_bat,"actual box child custody/count mismatch");return b,d
+end
+local function item_state(a,charged,equipped,want_bat,discover)
+ local got,new=inventory(a,true,want_bat,discover);local o=got[EXO];local ex=assert(o:get_exo_outfit(),"actual borrowed Exo handle absent");local q=ex:get_charge_info()
+ assert(close(o:condition(),1) and ex:is_charged()==charged and type(q)=="table","native Exo condition/charge status mismatch")
+ assert(op22_compat and op22_compat.slots and type(op22_compat.slots.OUTFIT)=="number","actual outfit slot missing")
+ local in_slot=id(a:item_in_slot(op22_compat.slots.OUTFIT))==EXO
+ if equipped~=nil then assert(in_slot==equipped,"actual outfit placement mismatch")end
+ if charged then assert(q.section==BATSEC and close(q.charge,1,1/255+.00001) and close(o:item_weight(),18),"actual attached charge/mass mismatch")else assert(next(q)==nil and close(o:item_weight(),16),"actual uncharged state/mass mismatch")end
+ if new then local b=got[new];assert(close(b:condition(),1,1/255+.00001) and close(b:item_weight(),2),"actual loose original battery condition/mass mismatch")end
+ exact_box(a,false,false);return in_slot,new
+end
+local function old_gone()return not server_object(BAT) and not level.object_by_id(BAT)end
+local function save_ready(a)return op22_a66_autopause.gameplay_ready(a) and Timer and type(Timer.has)=="function" and not Timer:has("no_save") and u3_utils.can_save() and not has_info("save_prohibited") and not has_info("actor_cant_move") and not game.has_active_tutorial()end
+local function press(k)
+ assert(type(k)=="number" and k>0 and key_state(k)==false,"native input key unavailable")
+ local act=dik_to_bind(k);assert(type(act)~="number" or level.is_block_action(act)==false,"native key blocked")
+ local ok,rel=pcall(level.press_action,k),pcall(level.release_action,k);assert(ok and rel,"native input dispatch failed")
+end
+local function key(name)
+ local act=key_bindings[name];assert(type(act)=="number" and level.is_block_action(act)==false and any_binded_key_for_action_pressed_c(act)==false,"native binding blocked "..name)
+ for i=0,1 do local k=bind_to_dik(act,i);if type(k)=="number" and k>0 and dik_to_bind(k)==act and key_state(k)==false then press(k);emit("NATIVE_KEY action="..name.." dik="..k.." frame="..device().frame);return end end
+ error("actual unpressed key missing "..name)
+end
+local ROOT_TAG="op22_a66_inv_receiver"
+local BAG_TAG="op22_a66_inv_bag"
+local function a66_identity(m,expected,shown)
+ if not m or not m:IsAlive() or (shown and not m:IsShown()) or m:WindowName()~=expected then return end
+ local r=Frect();m:GetAbsoluteRect(r);if math.abs(r.x1)>.05 or math.abs(r.y1)>.05 or math.abs(r.x2-1024)>.05 or math.abs(r.y2-768)>.05 then return end
+ local b=m:FindStatic(BAG_TAG);if not b or not b:IsAlive() or (shown and not b:IsShown()) or b:WindowName()~=BAG_TAG then return end
+ local p=b:GetParent();if not p or not p:IsAlive() or (shown and not p:IsShown()) or p:WindowName()~=expected then return end
+ return m,r
+end
+local function top(expected)
+ if ActorMenu.get_actor_menu() then return end
+ return a66_identity(level.main_input_receiver(),expected,true)
+end
+local function a66_current_viewer()
+ local old=S.viewer;local fresh=level.main_input_receiver()
+ assert(S.nonce and old and old:IsAlive() and old:IsShown() and old:WindowName()==S.nonce and fresh and fresh:IsAlive() and fresh:IsShown() and fresh:WindowName()==S.nonce and not ActorMenu.get_actor_menu(),"actual named native inventory receiver changed")
+ -- FindChild may temporarily decline its UI lock; wait inside current phase, never click without both exact identities.
+ if not a66_identity(old,S.nonce,true) then return end
+ return a66_identity(fresh,S.nonce,true)
+end
+local function a66_claim(m)
+ assert(a66_identity(m,ROOT_TAG,true),"exact native inventory XML root/bag not identified")
+ S.viewer=m;S.nonce="op22_a66_inv_live_"..device().frame.."_"..EXO
+ m:SetWindowName(S.nonce);assert(m:WindowName()==S.nonce,"native root metadata nonce not set")
+end
+local function a66_restore()
+ if not a66_current_viewer() then return false end
+ S.viewer:SetWindowName(ROOT_TAG);assert(S.viewer:WindowName()==ROOT_TAG,"native root metadata restore failed");S.restored=true;return true
+end
+local function a66_restored()
+ assert(S.restored and S.viewer and S.viewer:IsAlive() and S.viewer:IsShown() and S.viewer:WindowName()==ROOT_TAG,"retained inventory metadata restore mismatch")
+ local fresh=level.main_input_receiver();assert(fresh and fresh:IsAlive() and fresh:IsShown() and fresh:WindowName()==ROOT_TAG and not ActorMenu.get_actor_menu(),"fresh inventory metadata restore mismatch")
+ return a66_identity(S.viewer,ROOT_TAG,true) and a66_identity(fresh,ROOT_TAG,true)
+end
+local function a66_cleanup()
+ -- On failure never send input, touch game state, or rename a replacement; only remove our exact nonce on its retained living root.
+ if S.viewer and S.nonce and not S.restored and S.viewer:IsAlive() and S.viewer:WindowName()==S.nonce then
+  S.viewer:SetWindowName(ROOT_TAG);S.restored=S.viewer:WindowName()==ROOT_TAG;return S.restored
+ end
+ return false
+end
+local function a66_cursor_ready(m,c)
+ if device().frame==c.frame then return false end
+ local p=GetCursorPosition();assert(p and finite(p.x) and finite(p.y) and math.abs(p.x-c.x)<.1 and math.abs(p.y-c.y)<.1,"native reviewed cursor changed before click")
+ assert(type(m.IsCursorOverWindow)=="function","native receiver hover API unavailable")
+ return m:IsCursorOverWindow()==true
+end
+local function capture()
+ S.shotframe=device().frame;local q=S.steps[S.seq];local name="op22_a66_"..(S.cold and "cold" or "attach").."_"..S.seq.."_"..q.verb.."_"..S.shotframe
+ get_console():execute("screenshot "..name);emit("NATIVE_UI_CAPTURE expected="..q.verb.." id="..q.id.." frame="..S.shotframe.." prefix="..name.." requires_actual_native_visual_review=true")
+end
+local function ui_stage(a)
+ local m,r=a66_current_viewer();if not m then return end
+ local q=S.steps[S.seq];assert(q,"unexpected reviewed UI step")
+ if S.cold then item_state(a,true,true,nil,false);assert(old_gone(),"original consumed battery unexpectedly present")
+ else item_state(a,false,q.verb=="select_battery" or q.verb=="charge" or nil,BAT,false)end
+ if S.phase=="ui_review" then
+  local f=io.open(APP.."/op22_a66_"..(S.cold and "cold" or "attach").."_step_"..S.seq..".txt","r");if not f then return end
+  local l=f:read("*l");local extra=f:read("*l");f:close();local n,fr,verb,k,x,y,digest=(l or ""):match("^A66:(%d+):(%d+):([a-z0-9_]+):(%d+):([%d.]+):([%d.]+):([a-f0-9]+)$")
+  x,y=tonumber(x),tonumber(y);assert(not extra and tonumber(n)==S.seq and tonumber(fr)==S.shotframe and verb==q.verb and tonumber(k)==q.id and x and y and x>=r.x1 and x<r.x2 and y>=r.y1 and y<r.y2 and digest and #digest==64,"invalid exact reviewed screenshot gate")
+  SetCursorPosition(vector2():set(x,y));S.click={frame=device().frame,x=x,y=y,seq=S.seq,verb=verb,digest=digest,right=q.right};emit("REVIEWED_CURSOR_POSITION_ONLY verb="..verb.." frame="..S.click.frame.." screenshot_sha="..digest);phase("ui_hover",5000,0);return
+ end
+ local c=S.click;assert(c and c.seq==S.seq,"native reviewed receiver sequence changed");if not a66_cursor_ready(m,c)then return end
+ emit("REVIEWED_NATIVE_CONTEXT_ACTION verb="..c.verb.." id="..q.id.." screenshot_sha="..c.digest.." hover_frame="..device().frame);S.click=nil;press(c.right and DIK_keys.MOUSE_2 or DIK_keys.MOUSE_1);phase("ui_settle",12000,500)
+end
+local function step(a)
+ if not op22_a66_autopause.completed() then op22_a66_autopause.gameplay_ready(a);return end
+ safe(a);if S.deadline then assert(now()<=S.deadline,"native phase timeout "..S.phase)end;if S.next and now()<S.next then return end
+ if S.phase=="waiting" then
+  if not op22_a66_autopause.gameplay_ready(a) then return end
+  assert(size(SEED)==3939958 and not size(FINAL),"exact genuine seed/output state")
+  assert((size(TOKEN) and size(POST)) or (not size(TOKEN) and not size(POST)),"partial token/output")
+  if size(POST) then
+   local f=assert(io.open(TOKEN,"r"));local t=f:read("*a");f:close();assert(t:match("^A66 48228 48157%s*$"),"invalid exact attached token")
+   S.cold=true;item_state(a,true,true,nil,false);assert(old_gone(),"old consumed battery exists");emit("A66_COLD_NATIVE_SAME_EXO_CHARGED_PASS exo=48228 old_battery_absent=true mass=18 charge=1")
+   S.steps={{verb="select_exo_eject",id=EXO,right=true},{verb="eject",id=EXO}};phase("ui_open",15000,500);key("kINVENTORY");return
+  end
+  inventory(a,false,nil,false);local box,d=exact_box(a,true,true);local e=live(EXO,EXSEC);local b=live(BAT,BATSEC);local h=assert(e:get_exo_outfit());assert(not h:is_charged() and next(h:get_charge_info())==nil and close(e:condition(),1) and close(e:item_weight(),16) and close(b:condition(),1) and close(b:item_weight(),2),"actual genuine exo/battery baseline mismatch")
+  emit("A66_GENUINE_PRECOLLECTION_READY hp="..a.health.." box=48149 distance="..d.." exo=48228 battery=48157");emit("A66_STAGED_ORIGINAL_BOX_TRANSFER id=48228 NOT_natural_UI_pickup");phase("transport_exo",12000,500);box:transfer_item(e,a);return
+ end
+ if S.phase=="transport_exo" then
+  if parent(EXO,EXSEC)~=0 or id(live(EXO,EXSEC):parent())~=0 then return end
+  inventory(a,true,nil,false);local box=exact_box(a,false,true);local b=live(BAT,BATSEC);emit("A66_STAGED_ORIGINAL_BOX_TRANSFER id=48157 NOT_natural_UI_pickup");phase("transport_battery",12000,500);box:transfer_item(b,a);return
+ end
+ if S.phase=="transport_battery" then
+  if parent(BAT,BATSEC)~=0 or id(live(BAT,BATSEC):parent())~=0 then return end
+  local equip=item_state(a,false,nil,BAT,false);emit("A66_NATIVE_CUSTODY_PASS exo=48228 battery=48157 box106=true outfit_equipped="..tostring(equip))
+  S.steps={};if not equip then S.steps={{verb="select_exo",id=EXO,right=true},{verb="equip",id=EXO}}end
+  S.steps[#S.steps+1]={verb="select_battery",id=BAT,right=true};S.steps[#S.steps+1]={verb="charge",id=BAT};phase("ui_open",15000,500);key("kINVENTORY");return
+ end
+ if S.phase=="ui_open" then local m=top(ROOT_TAG);if not m then return end;a66_claim(m);S.seq=1;phase("ui_claim_verify",5000,0);return end
+ if S.phase=="ui_claim_verify" then if not a66_current_viewer()then return end;emit("A66_NATIVE_INVENTORY_IDENTITY_PASS root_nonce="..S.nonce);phase("ui_review",45000,0);capture();return end
+ if S.phase=="ui_review" or S.phase=="ui_hover" then ui_stage(a);return end
+ if S.phase=="ui_settle" then
+  if not a66_current_viewer()then return end;local q=S.steps[S.seq]
+  if q.verb=="equip" then if id(a:item_in_slot(op22_compat.slots.OUTFIT))~=EXO then return end;item_state(a,false,true,BAT,false);emit("A66_NATIVE_EQUIP_PASS same_exo=48228")
+  elseif q.verb=="charge" then if not old_gone() then return end;item_state(a,true,true,nil,false);emit("A66_NATIVE_CHARGE_PASS same_exo=48228 old_battery=48157 absent_server_client=true charge=1 mass=18")
+  elseif q.verb=="eject" then
+   local o=live(EXO,EXSEC);if o:get_exo_outfit():is_charged()then return end;local _,new=item_state(a,false,true,nil,true);S.new=new
+   emit("A66_NATIVE_EJECT_PASS same_exo=48228 new_generation_id="..new.." parent=0 charge=1 mass=16 old_generation_previously_absent=true")
+  else if S.cold then item_state(a,true,true,nil,false)else item_state(a,false,q.verb=="select_battery" and true or nil,BAT,false)end end
+  S.seq=S.seq+1;if S.seq>#S.steps then phase("ui_restore",5000,0);return end;phase("ui_review",45000,0);capture();return
+ end
+ if S.phase=="ui_restore" then if not a66_restore() then return end;phase("ui_restore_verify",5000,0);return end
+ if S.phase=="ui_restore_verify" then if not a66_restored() then return end;emit("A66_NATIVE_METADATA_RESTORED before_actual_close=true");S.viewer=nil;S.nonce=nil;phase("saving",18000,750);key("kINVENTORY");return end
+ if S.phase=="saving" then if not save_ready(a) then return end;if S.cold then item_state(a,false,true,S.new,false)else item_state(a,true,true,nil,false);assert(old_gone(),"old consumed battery exists")end
+  local path=S.cold and FINAL or POST;assert(not size(path),"existing output");get_console():execute("save "..(S.cold and "exo_probe_ejected" or "exo_probe_charged"));emit("A66_NATIVE_NAMED_SAVE_REQUEST cold="..tostring(S.cold==true));phase("published",20000,750);return
+ end
+ if S.phase=="published" then local n=size(S.cold and FINAL or POST);if not n or n<100000 then return end;if S.last_size~=n then S.last_size=n;S.next=now()+750;return end
+  if S.cold then item_state(a,false,true,S.new,false);emit("A66_FINAL_SAVE_PUBLISHED bytes="..n.." new_battery="..S.new)else item_state(a,true,true,nil,false);assert(old_gone() and not size(TOKEN));local f=assert(io.open(TOKEN,"w"));f:write("A66 48228 48157\n");f:close();emit("A66_CHARGED_SAVE_PUBLISHED bytes="..n.." cold_required=true")end;S.done=true
+ end
+end
+function tick(a)
+ if not guard() or S.done or S.failed then return end;if op22_a66_autopause.failed()then S.failed=true;emit("INCONCLUSIVE original autopause failed");return end
+ local ok,err=xpcall(function()step(a)end,(debug and debug.traceback) or tostring);if not ok then S.failed=true;local clean,res=pcall(a66_cleanup);if clean and res then emit("A66_FAILURE_METADATA_RESTORED no_input=true")end;emit("INCONCLUSIVE "..tostring(err):gsub("[\r\n]+"," | "))end
+end

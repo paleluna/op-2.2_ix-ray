@@ -1,0 +1,130 @@
+mc_index={
+	["hud"]=1,
+	["invs"]=2
+}
+class "opt_huds" (CUIScriptWnd)
+
+function opt_huds:__init(parent_wnd,c_index) super()
+	self.parent_wnd=parent_wnd
+	self.conf_command=""
+	self.c_index=c_index
+	if self.c_index==mc_index.hud then
+		self.conf_command="g_current_hud"
+	elseif self.c_index==mc_index.invs then
+		self.conf_command="g_current_inventory"
+	else
+		abort("Unknown input mc_index!")
+	end
+end
+
+function opt_huds:__finalize()
+
+end
+
+function opt_huds:InitControls()
+	local multi_configs=nil
+	if self.c_index==mc_index.hud then
+		multi_configs=get_multihuds()
+	elseif self.c_index==mc_index.invs then
+		multi_configs=get_multiinvs()
+	end
+	self:Init(55,74, 738, 416)
+	self:SetAutoDelete(true)
+	self.xml = CScriptXmlInit()
+	local xml=self.xml
+	xml:ParseFile("ui_mm_huds.xml")
+	
+	xml:InitFrame("frame", self)
+	xml:InitStatic("cap_list_huds",self)
+
+	local background_list=xml:InitFrame("background_list",self)
+	self.list_huds=xml:InitList("background_list:list",background_list)
+	self.list_huds:ShowSelectedItem(true)
+	self:Register(self.list_huds,"list_huds")
+	self:AddCallback("list_huds",ui_events.LIST_ITEM_CLICKED,self.huds_select_item,self)
+	local curr_profile_name=ui_mm_opt_creator.getter_console_param(self.conf_command,"default")
+	self.start_profile_name=curr_profile_name
+	local curr_profile_index=-1
+	local index=0
+	local unsorted={}
+	for _,profile in pairs(multi_configs:profiles()) do
+		table.insert(unsorted,profile)
+	end
+	table.sort(unsorted,function(a,b) 
+		return a:get_short_description() <  b:get_short_description()
+	end)
+	for _,pdata in ipairs(unsorted) do
+		self.list_huds:AddItem(profile_item(self.list_huds,pdata,index))
+		if curr_profile_name==pdata:get_name() then
+			curr_profile_index=index
+		end
+		index=index+1			
+	end
+	self.list_huds:SetSelectedItem(curr_profile_index)
+	
+	if self.c_index==mc_index.hud then	
+		self.art_panel_state=xml:InitCheck("check_art_panel_visible",self)
+		self.qs_panel_state=xml:InitCheck("check_qs_panel_visible",self)
+		self.qsp_empty_state=xml:InitCheck("check_qsp_empty_visible",self)
+		self.caption_qsp_animation_time=xml:InitStatic("caption_qsp_animation_time",self)
+		self.track_qsp_animation_time=xml:InitTrackBarCustom("track_qsp_animation_time",self)
+		self.track_qsp_animation_time:SetType(false)
+		self.track_qsp_animation_time:SetMaxValue(8000)
+		self.track_qsp_animation_time:SetMinValue(0)
+		self.track_qsp_animation_time:SetStep(1)
+		self.track_qsp_animation_time:ShowDynamicValue(true)
+
+	end
+	
+	self.background_description=xml:InitFrame("background_description",self)
+	self.full_description=xml:InitStatic("background_description:static",self.background_description)
+	self.full_description:SetText(multi_configs:current():get_full_description())
+	
+	self.background_preview=xml:InitFrame("background_preview",self)
+	self.preview=xml:InitStatic("background_preview:static",self.background_preview)
+	self.preview:InitTexture(multi_configs:current():get_preview_texture())
+	
+	self.btn_hide_huds = xml:Init3tButton		("btn_hide_huds",	self)	
+	self:Register(self.btn_hide_huds, "btn_hide_huds")		
+	local op22_p0_original_hide=function()
+		self:Show(false)
+		self.parent_wnd:Show(true)
+		self.parent_wnd.active_child=nil
+	end
+	self:AddCallback("btn_hide_huds",ui_events.BUTTON_CLICKED,op22_p0_original_hide,self)
+	op22_uiprofile_p0.record_hide(self,op22_p0_original_hide)
+end
+
+function opt_huds:get_selected_profile_from_list()
+	local selectedIndex=self.list_huds:GetSelectedItem()
+	local selectedItem=self.list_huds:GetItem(selectedIndex)
+	if selectedItem then
+		return selectedItem.profile
+	end
+	return nil
+end
+
+function opt_huds:huds_select_item()
+	self.full_description:SetText("")
+	local profile=self:get_selected_profile_from_list()
+	if profile then
+		ui_mm_opt_creator.setter_console_param(self.conf_command,profile:get_name())
+		self.full_description:SetText(profile:get_full_description())
+		self.preview:InitTexture(profile:get_preview_texture())
+	end
+end
+
+class "profile_item" (CUIListItemEx) 
+function profile_item:__init(paintControl,profile,index)  super()
+	self.mainRect={x=0,y=0,w=paintControl:GetWidth(),h=19}
+	self.profile=profile
+	self.index=index
+	self:SetWndRect(self.mainRect.x,self.mainRect.y,self.mainRect.w,self.mainRect.h)
+	self.column1= CUIStatic()
+	self.column1:SetAutoDelete(true)
+	self.column1:SetWndRect(self.mainRect.x,self.mainRect.y,self.mainRect.w,self.mainRect.h)
+	self.column1:SetFont(GetFontLetterica18Russian())
+	self.column1:SetTextAlign(CGameFont.alLeft)
+	self.column1:SetText(self.profile:get_short_description())
+	self:AttachChild(self.column1)
+end

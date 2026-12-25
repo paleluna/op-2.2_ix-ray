@@ -1,0 +1,19 @@
+{
+  "status": "SEALED_SOURCE_ONLY_NATIVE_PATH_V2_RAW_PRESERVATION_AND_SEPARATOR_ONLY_NO_STAGE",
+  "prior_parser_sha256": "9e4efd5d040975420e951d115f2fa2d8639bcafc6eff11ddcccbff0618694202",
+  "new_parser": "pending-candidates/wave29-full-roster-qualification-plan/verify_full33_v4_msg01_cold_observe_native_v2.py",
+  "new_parser_sha256": "61d18b77986e33b86ea5ac353ae1e7ad706d6df1bda623a3e96ac58141731088",
+  "model_results": [
+    {
+      "status": "PASS_PARSER_MODEL_ONLY_NOT_RUNTIME",
+      "case": 8,
+      "checks": 14
+    },
+    {
+      "status": "PASS_PARSER_MODEL_ONLY_NOT_RUNTIME",
+      "case": 15,
+      "checks": 14
+    }
+  ],
+  "scope": "Retains raw native xml string. Windows backslash separator -> slash only; exact path/segments/case comparison, rejects repeated separators, traversal or wrong case; original one marker, rect, source SHA, cfg/seed/native official/launch gates unchanged. No source or log edits."
+}

@@ -1,0 +1,60 @@
+{
+  "status": "SCOPED_RUNTIME_VERIFIED_COMPATIBILITY_PATCH",
+  "patch_sha256": "1b13e87fb6beb9a24c78dfd894307013c1cdc583a371bc759bffdec0b0ed3bde",
+  "files": [
+    {
+      "file": "gamedata/scripts/nsafe/safe_storageviewer.script",
+      "before_sha256": "a0a27acbbb83c4221cc359568e0d155d47bdc7958d8a4ba13e8e49272edb4d4f",
+      "after_sha256": "8655ab67646286c4ce5537dab5875242d7fbb7f45fcb991e0d7eca10b67ffb03"
+    }
+  ],
+  "scope": "Only malformed operand path in original SafeStorageViewer map-hint prefix grouping, old permissive codepoint boundaries and fold identity deltas, exact raw bytes preserved; existing valid strict native path untouched. No global UTF8 or C++ modifications; adjacent UI storage viewer not changed. Only default-off local safe script compatibility; no global UTF8 or diagnostics/fixture hooks; production gate enabled only designated normal candidate config.",
+  "requires_gamedata_patches": [
+    {
+      "name": "wave25-dynamic-restrictor-uninitialized-load",
+      "manifest": "patches/GAMEDATA_LEGACY_DYNAMIC_RESTRICTOR_UNINITIALIZED_LOAD.json",
+      "manifest_sha256": "ae6917d322848dcb4f1cac958a44b37abace69fbc323c8a89ede2ab91600082f",
+      "patch_sha256": "8bc19bc5afa4ab73cec6452ecff3405c19dc69ae2fbf3dce77688d3d52f2f792"
+    },
+    {
+      "name": "wave26-safe-trader-actor-exclusion",
+      "manifest": "patches/GAMEDATA_LEGACY_SAFE_TRADER_ACTOR_EXCLUSION.json",
+      "manifest_sha256": "5d172b0d8d25ab5c505832f66806f997ac8070de222ac23cb0b66bc4b99fe465",
+      "patch_sha256": "567943f67a582e1f790c061b318280db610d7d13f741064d9a37b44215c24077"
+    }
+  ],
+  "requires_native_patch": {
+    "manifest": "patches/NATIVE_LEGACY_SCRIPT_DIALOG_STOP.json",
+    "combined_patch_sha256": "cc41f0a594d1930c931997f81a134a745d9c7cca13da01bc65406eed8b08ddb7",
+    "registered_manifest_sha256": "0204296f2ac0d9796e159275ab9f2beb6b9eb6184c66589f02cefd73e570e3e8"
+  },
+  "validation": {
+    "pure_v2_pending_manifest_sha256": "e8b6feb4453879cfea0f4976342c959aa45a9058e8051821f4bc976053a44644",
+    "pure_v2_exact_model_sha256": "4990f28ceaed6b7e357a459dd17e6338cc1a7af9967599e50e60a8069cd1fcba",
+    "a56b_exact_raw_encoding_receipt_sha256": "52bddb2517661c2d10be0997270b18f18819372e4bd4ec57eeb2fa2a09bd1b80",
+    "a57b_actual_close_receipt_sha256": "fc5b2f7ac3524c3996e429cb21ecc6b040488c65811696d12ade882adfda6aab",
+    "a58_deposit_verified_sha256": "ea38d8d9b3a528faa5fcfd1edc95b2b1b685ece52d09c7ba8fa255e46bc44f55",
+    "a58_full_cold_verified_sha256": "0595ce4b1a65565c649b44eda7305be71db9d647822ecc353b401ad4b277ed88",
+    "a58_final_save_sha256": "8a62cbb602baccd6c801d54ae346f82a527d3c36abdac3417cdb745b747dd779",
+    "wave27b_actual_new_bin_stage_sha256": "20a20fdbd4f3399c1db00513bf17f64b037bbb2d13a7426a8f8a59ca65570f22",
+    "wave27b_actual_blank_gate_receipt_sha256": "c3e073b0c40c97fa0335104c0cdd601ec24408760c19451b2be9109851c18dab",
+    "wave27b_actual_absent_gate_receipt_sha256": "618ebd2f9bdf2e658afe33ac1a1f3db488c106138dd409381bc166005d7f6d72",
+    "a59_actual_fresh_cold_regression_receipt_sha256": "5e1a43f9a3a46919621bd744a74eef0d6787ffe9c157bb4690327e00d12b5a72",
+    "qualification_note": "Exact genuine safe initial deposit, named native save, separate cold load/withdraw and three independent raw packet verifiers PASS; rebuilt native blank/absent export and fresh cold gate-on PASS. Scope not whole game/campaign. No diagnostics in production; prior aliases unchanged.",
+    "wave27b_actual_durable_build_stage_receipt_sha256": "02f74a22862580e005f97938d78dc947a1dfde26a85c90fbaaf9fe4e0f9539d3",
+    "wave27b_actual_combined_blank_absent_live_receipt_sha256": "a5667a39264d6d3167639f02aa5b4e3640354d93799b39b6e9186c76581178d9",
+    "a59_exact_pending_cold_manifest_sha256": "92660a6daa5c61ed6a565de8de7757d4d781903e5df95ad056fbad249a7ba370",
+    "a59_independent_native_raw_map_receipt_sha256": "728dbe5e45f3e95f0920ec8f8c40f0af63d1adc548d28586fb01de8070c3bf31",
+    "a59_actual_final_save_sha256": "d89bd396bc0198b8a793d9846d0c0f9e29fe8a998acf80de70afd001aaddcd97",
+    "a59_actual_probe_sha256": "dce1ffcac14cbec6c60c0b8d29099bd8d6132d5b4fb9a6f08ea9c095290813f8",
+    "a59_actual_safe_id": 1228,
+    "a59_actual_new_item_id": 2501,
+    "a59_actual_native_run_status_sha256": "54fdb6262af4d362471b1e0cc857e209bb196cbf13d5197ffd6189319fb3b8fe",
+    "a59_actual_native_exit": 0,
+    "a59_actual_official_frames": 300,
+    "a59_actual_official_errors": 0
+  },
+  "prior_gamedata_groups": 62,
+  "prospective_gamedata_groups": 63,
+  "prior_proposed_template_sha256": "adc321fbd85cb154b7b9850f1fdf3bd852bca8c4ae776db0b7a14d224c6f3156"
+}

@@ -1,0 +1,136 @@
+{
+  "status": "SEALED_SOURCE_ONLY_V4_CONFIG_PROJECTIONS_AND_A62E_PRECONDITIONS",
+  "normal_promotion_source_manifest": "pending-candidates\\wave29-full33-v4-ui-normal-promotion-pending\\manifest.source.sealed.json",
+  "normal_promotion_source_sha256": "9bd17c875237415bf9994806076e58e12c497d8391f2efdb96fec738d8d4a347",
+  "v4_source_manifest_sha256": "bcb3abd5ed010933646d3ef9ad2e67fca9ac490bc157d61180f74294003b107a",
+  "v4_config_overlay_sha256": "964fcc5140deb48e366f39515f2157b3c4228b9d79e2be9c2aff5f5e4615dcc5",
+  "v4_system_sha256": "10399a1d0e13eeac7a512f2415c1d512d90d071a382ce778df7186c74df2a89f",
+  "v4_reverse_exact_to_v3": true,
+  "verified_357_config_records": true,
+  "qualified_normal_expected": {
+    "aliases": {
+      "app": "_appdata_ixray_wave29_full33_ui_normal_a01",
+      "scripts": "_op22_wave29_full33_ui_normal_scripts_a01",
+      "config": "_op22_wave29_full33_ui_normal_configs_a01",
+      "fsgame": "fsgame_wave29_full33_ui_normal_a01.ltx"
+    },
+    "scripts_count": 704,
+    "scripts_canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "config_count": 5675,
+    "config_canonical_sha256": "9d61e99f566dd1edf92468d10231ae90832d2e11600b3614881e400918839627",
+    "fsgame_sha256": "c01e9df62f340ee862920343cdb243c3d903263c8fcea57eae49177d8bf83f51",
+    "actual_stage_sha256": null
+  },
+  "mechanics_projections": [
+    {
+      "name": "A65cv2",
+      "source_manifest": "pending-candidates\\wave29-a65cv2-full33-radiation-cadence-source-only\\manifest.source.sealed.json",
+      "source_manifest_sha256": "dde94b30f67384ef6ba50244d3f3c56614c62f3c4b03a5d49aed4f4bf008650d",
+      "all_payloads_exact": 12,
+      "target_aliases": {
+        "app": "_appdata_ixray_wave29_radiationprobe_a65cv2",
+        "scripts": "_op22_wave29_radiationprobe_scripts_a65cv2",
+        "config": "_op22_wave29_radiationprobe_configs_a65cv2",
+        "fsgame": "fsgame_wave29_radiationprobe_a65cv2.ltx",
+        "scripts_count": 706,
+        "scripts_canonical_sha256": "72a48d5b417af33ff053ceb949e5d15754581e1baf0e7fe7feaff2f031aeea47",
+        "config_count": 5675,
+        "config_canonical_sha256": "5ed6e8f1b6ee39dde58eb5d156d4f273a5d3549b592a678faaf80de2f1358f9b",
+        "fsgame_sha256": "946678a14dbd22b47e1de33100c7bbb86eab51131fbc2cf8aba8df62b50ad2b5"
+      },
+      "expected_target_scripts_count": 706,
+      "expected_target_scripts_canonical_sha256": "72a48d5b417af33ff053ceb949e5d15754581e1baf0e7fe7feaff2f031aeea47",
+      "expected_target_config_count": 5675,
+      "expected_target_config_canonical_sha256": "9d61e99f566dd1edf92468d10231ae90832d2e11600b3614881e400918839627",
+      "fixture_xml_delta_count": 0,
+      "actual_genuine_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "fsgame_reverse_exact": true,
+      "target_aliases_absent": true,
+      "runtime_source_and_safety_guard_bytes_unchanged": true,
+      "actual_normal_stage_sha256": null,
+      "actual_qualified_bin_stage_sha256": null,
+      "final_manifest_sha256": null
+    },
+    {
+      "name": "A66c",
+      "source_manifest": "pending-candidates\\wave29-a66c-full33-genuine-exo-source-only\\manifest.source.sealed.json",
+      "source_manifest_sha256": "5000981189a8d368d0e64c30cc66b6eda34355dc7f463375741ff666db7a849e",
+      "all_payloads_exact": 11,
+      "target_aliases": {
+        "app": "_appdata_ixray_wave29_exoprobe_a66c",
+        "scripts": "_op22_wave29_exoprobe_scripts_a66c",
+        "config": "_op22_wave29_exoprobe_configs_a66c",
+        "fsgame": "fsgame_wave29_exoprobe_a66c.ltx",
+        "fsgame_sha256": "98462826f08aa4c8accc7ceb5cb0e330f920181395ebb33d86de98676b398e8a",
+        "scripts_count": 706,
+        "scripts_canonical_sha256": "e9f96cc5d04e13255a1346b20a360297a47c1cd22bd432ccd3ca76e68508b3f0",
+        "config_count": 5675,
+        "config_canonical_sha256": "62e69e86a4bb4462bdb586b2dd6142ad02b48de95ad89bda769ed0db79caeb9f"
+      },
+      "expected_target_scripts_count": 706,
+      "expected_target_scripts_canonical_sha256": "e9f96cc5d04e13255a1346b20a360297a47c1cd22bd432ccd3ca76e68508b3f0",
+      "expected_target_config_count": 5675,
+      "expected_target_config_canonical_sha256": "a1072cc3d5548f50d7b946c5d912544f2c336e979ac4cfb06ea7150a55e85434",
+      "fixture_xml_delta_count": 3,
+      "actual_genuine_seed_sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634",
+      "fsgame_reverse_exact": true,
+      "target_aliases_absent": true,
+      "runtime_source_and_safety_guard_bytes_unchanged": true,
+      "actual_normal_stage_sha256": null,
+      "actual_qualified_bin_stage_sha256": null,
+      "final_manifest_sha256": null
+    }
+  ],
+  "A62e": {
+    "prior_exact_v3_plan": "pending-candidates\\wave29-a62e-v3-native-build-stage-plan\\A62E_BUILD_STAGE_REVERSE_PLAN_V3.source.sealed.json",
+    "prior_exact_v3_plan_sha256": "ca184c8948d3bfb8b1564c80850caa1e61846d39f398a9f5796628d89aa1cf78",
+    "diagnostic_source_manifest_path": "pending-candidates\\wave28-a62e-native-addon-return-breadcrumbs\\manifest.source.sealed.json",
+    "diagnostic_source_manifest_sha256": "217ea09b1ef97836443b994e41008e014271772cbb983a4a1a049a2035894d0a",
+    "actual_current_v4_eight_source_postimages": {
+      "src/xrGame/ui/UIMainIngameWnd.cpp": "fbdc177ef6d3fea07b19ede184248207ea01fca49d087b6e29cca1e12beb4563",
+      "src/xrGame/ui/UIMainIngameWnd.h": "13cd2c5b7b8bda6517b03468a1e6e7f4b6c1814ee8e5852adb2a9f181e17e29f",
+      "src/xrGame/MainMenu.cpp": "03309693dcfa8d516bf4e30d9d94f14c5c6581b4334386154f468099d06bd4b1",
+      "src/xrUI/UITextureMaster.cpp": "4a7b1a1ce5d096bdfbc39609864dd1ac872722ec2cf037a484ab412866193341",
+      "src/xrUI/UITextureMaster.h": "13bc6f437d2ad1f6ebf4550e4b1e03401011606cfbc12311bc5490978ea4d97b",
+      "src/xrUI/Op22UIProfiles.cpp": "bd6b68437930d04af17509639a57fa7c138f34d45b277645c06d5ac2a3676c54",
+      "src/xrUI/Op22UIProfiles.h": "8cb63fbd1a72ca2acb4b323a129ad51f48557afcb28ff42309a9e34f588eed4c",
+      "src/xrGame/ui/UIHudStatesWnd.cpp": "a185fca17fc87d90f967c282764effe67932510ca0a9eb89fe7b57b3bcaf222b"
+    },
+    "three_native_CAS_preconditions_exact_current": [
+      {
+        "target": "src/xrGame/WeaponMagazined.cpp",
+        "before": "8a336095477ecdffda45597e037a36bb3cb595f732544154bc957ff61adb195c",
+        "after": "794153c1ff14664dfc9aa6bcef8decad0fa33c20e415aaa8fe276750179589e6",
+        "postimage": "WeaponMagazined.cpp.postimage"
+      },
+      {
+        "target": "src/xrGame/script_game_object_inventory_owner.cpp",
+        "before": "dc955ecf2b736e66b6d0c492692095a0a5d6d625bc9092a1f636709e65d17b66",
+        "after": "d888bfb5bd89140e8ad706739c003270898cff30aafab01577a78153c0a1075d",
+        "postimage": "script_game_object_inventory_owner.cpp.postimage"
+      },
+      {
+        "target": "src/xrGame/Op22AddonNativeReturnProbe.h",
+        "before": null,
+        "after": "5c3dd8d7e4be0e6410c76d2514eaf803cc16253e5f092b716b967260a1782bb4",
+        "postimage": "Op22AddonNativeReturnProbe.h.postimage"
+      }
+    ],
+    "source_diag_absent": true,
+    "target_bin_absent": true,
+    "target_aliases_absent": true,
+    "target_bin_name": "bin_ixray_wave29_a62e_native_return_diag_candidate_a01",
+    "build_tool_path": "tools\\build_ixray.ps1",
+    "build_tool_sha256": "109f79250b7ee6887ae7156080708cdec9353e655d03267499895511676ce1eb",
+    "build_exact_command": "tools/build_ixray.ps1 -SourceRoot .local/ixray-source -BuildOnly -FreshGameLink -Configuration RelWithDebInfo -Parallel 1 -CompilerJobs 2 -Execute -Confirm:$false",
+    "actual_v4_stage_sha256": null,
+    "actual_v4_all58_hashes": null,
+    "actual_final_qualified_normal_stage_sha256": null,
+    "expected_isolated_binary_delta_only": [
+      "xrGame.dll",
+      "xrGame.pdb"
+    ],
+    "mandatory_before_build": "Bind actual V4 stage all58/9 PE-PDB, final pure normal exact source, reverify all eight V4 source paths plus two exact diagnostic preimages/new absent header. Runner only with explicit root GO, use prior CAS backup/build/reverse plan substituting actual V4 base and eight final hashes. Frozen Wave28 test config newer UI flags absent."
+  },
+  "scope": "Read-only exact projection; A65cv2/A66c existing fixtures frozen. No game files or active source touched. Native stage and final qualification not asserted; all actual future fields null. Fresh native model, actual final bind and independent review mandatory."
+}

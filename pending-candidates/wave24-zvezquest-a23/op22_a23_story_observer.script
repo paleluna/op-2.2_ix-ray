@@ -1,0 +1,113 @@
+-- Exact A23 passive early quest observation. No actor, inventory, task, story or save writes.
+local APP="_appdata_ixray_wave24_questprobe_a23"
+local SCRIPTS="_op22_wave24_questprobe_scripts_a23"
+local CONFIG="_op22_wave24_questprobe_configs_a23"
+local PATH=APP.."/op22_a23_story.observe"
+local PHASE={BEFORE_TALK=true,AFTER_QUEST=true,BEFORE_SAVE=true,AFTER_SAVE=true,AFTER_RELOAD=true,DOCTOR=true,CAVE_ENTRY=true,MINER=true,CAVE_RETURN=true,SIDOR=true}
+local flags={"x_first_run","global_dialogs","zvezdochet_talk_start","helping_fox","kordon_doctor_dialog_start","peshera_go","arhara_shaxter_start","encyclopedy","open_door_sidor","save_prohibited","teleport_started","biznes_remove_special_item","agroprom_military_case"}
+local tasks={"storyline_eliminate_gunslinger"}
+local items={"device_pda","snp_pda1","medkit","wpn_pm","snotvornoe_tele","shaxter_tele","esc_wounded_flash","af_dik_1","af_part_monolit","af_power_3","wpn_usas20","exo_military_outfit","wpn_eagle_mark","af_vyvert_green","karta_peschera","device_torch","hand_radio"}
+local stories={1,3,4,6,9,17,91,9503,9999,9799,17000,17001,17002}
+local named={"esc_zvezdochet","doktor1","escape_trader","esc_wolf","peshera_shaxter","l01_escape_inventory_box_0003"}
+local specs={
+ {marker="buusty_dialog.koshmar_peshera",x=-136.4626464,y=2.6658339,z=27.6743106,node=7033,graph=2866,cond="on_actor_inside = {+zvezdochet_talk_start} nil %=buusty_dialog.koshmar_peshera%"},
+ {marker="arhara_dialog.moroz_sms",x=-225.412872314453,y=-20.2424755096436,z=-147.42,node=29122,graph=47,cond="on_actor_inside = nil %=arhara_dialog.moroz_sms%"},
+ {marker="arhara_dialog.kanal_sms",x=88.9789886474609,y=-7.53719186782837,z=305.2,node=385782,graph=190,cond="on_actor_inside = nil %=arhara_dialog.kanal_sms%"},
+ {marker="arhara_dialog.garbage_adren_sms",x=-159.426651000977,y=.0154429972171783,z=2.05,node=59896,graph=318,cond="on_actor_inside = nil %=arhara_dialog.garbage_adren_sms%"},
+ {marker="arhara_dialog.gar_naemn_grup1_sms",x=144.31184387207,y=3.50784492492676,z=146.11,node=301238,graph=374,cond="on_actor_inside = nil %=arhara_dialog.gar_naemn_grup1_sms +sval_naem_grup1%"},
+ {marker="arhara_dialog.lysyi_sms",x=27.4400005340576,y=1.11000001430511,z=231.35,node=200762,graph=359,cond="on_actor_inside = nil %=arhara_dialog.lysyi_sms%"},
+ {marker="arhara_dialog.sidor_piyn_sms1",x=-249.147430419922,y=-24.8009071350098,z=-134.543884277344,node=10444,graph=7,cond="on_actor_inside = {-arhara_shaxter_start} nil %=arhara_dialog.sidor_piyn_sms1%"}
+}
+local tracked_sections={m_inventory_box16=true,af_part_monolit=true,m_teleport_aver_baza_vxod=true,m_teleport_land_baza_vuxod=true,m_teleport_aver_taynik=true}
+local function norm(s)
+ if type(s)~="string" then return "" end
+ s=s:gsub("\\","/"):lower():gsub("/+$","")
+ while s:sub(1,2)=="./" do s=s:sub(3) end
+ return s
+end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+ local function exact(n,rel)
+  if not fs:path_exist(n) then return false end
+  local p=norm(fs:update_path(n,""));return p==rel or (root~="" and p==root.."/"..rel)
+ end
+ return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and exact("$logs$",APP.."/logs") and exact("$game_settings$",APP.."/settings") and save_extension()==".scop"
+end
+local function clean(v) return tostring(v):gsub("[\r\n\t]","?") end
+local function server(o)
+ if not o then return "absent" end
+ return tostring(o.id)..":"..clean(o:section_name())..":"..clean(o:name())..":parent="..tostring(o.parent_id)..":"..(level.object_by_id(o.id) and "client_present" or "server_only")
+end
+local function state(v)
+ if task then
+  if v==task.in_progress then return "in_progress" end
+  if v==task.completed then return "completed" end
+  if v==task.fail then return "fail" end
+ end
+ return tostring(v)
+end
+local function contains_marker(ini,marker)
+ local _,i=ini:find(marker,1,true)
+ if not i then return false end
+ local c=ini:sub(i+1,i+1);return c=="%" or c==" " or c=="\t" or c==""
+end
+local function write(lines)
+ assert(guard(),"observer alias mismatch")
+ local f=assert(io.open(PATH,"a"));for _,line in ipairs(lines) do f:write(line.."\n") end;f:close()
+end
+local function sample(a,phase)
+ assert(PHASE[phase] and guard(),"scope or phase")
+ assert(level.present() and db and db.actor and a and a:id()==0 and db.actor:id()==a:id(),"actor unavailable")
+ local out={};local function add(k,v)out[#out+1]=k.."="..clean(v)end
+ local tm=time_global();local f=device().frame
+ add("SNAPSHOT_BEGIN",phase.." time="..tm.." frame="..f.." level="..level.name())
+ local result={flags={},items={},tasks={},restrictors={},stories={}}
+ for _,id in ipairs(flags) do local v=a:has_info(id);result.flags[id]=v;add("info."..id,tostring(v)) end
+ for _,id in ipairs(tasks) do
+  local q=a:get_task(id,false);local values={}
+  if q then
+   local n=q:get_objectives_cnt();assert(type(n)=="number" and n>=1 and n<=64 and n%1==0,"objective count")
+   for i=0,n-1 do local obj=q:get_objective(i);values[#values+1]=i..":"..(obj and state(obj:get_state()) or "missing") end
+   result.tasks[id]={count=n,states=values};add("task."..id,"present objectives="..n.." ["..table.concat(values,",").."]")
+  else add("task."..id,"absent") end
+ end
+ for _,section in ipairs(items) do result.items[section]={} end
+ a:iterate_inventory(function(dummy,item)
+  if item then local section=item:section();local list=result.items[section];if list then
+   local id=item:id();list[#list+1]=id..":"..server(alife():object(id)) end end
+  return false
+ end,a)
+ for _,section in ipairs(items) do local list=result.items[section];table.sort(list);add("item."..section,"count="..#list.." IDs="..table.concat(list,",")) end
+ for _,sid in ipairs(stories) do local v=server(story_object(sid));result.stories[sid]=v;add("story."..sid,v) end
+ -- One bounded, filtered registry observation per explicit phase, not per tick.
+ for _,sp in ipairs(specs) do result.restrictors[sp.marker]={} end
+ local names={};for _,name in ipairs(named) do names[name]={} end
+ local seen=0;local extra={};local later=phase=="DOCTOR" or phase=="CAVE_ENTRY" or phase=="MINER" or phase=="CAVE_RETURN" or phase=="SIDOR"
+ alife():iterate_alife_objects(function(o)
+  seen=seen+1;assert(seen<=65536,"registry bound")
+  if not o then return end
+  local nam=o:name();local matches=names[nam];if matches then matches[#matches+1]=server(o) end
+  local sec=o:section_name()
+  if later and tracked_sections[sec] then extra[#extra+1]=server(o) end
+  if sec~="space_restrictor" then return end
+  local ini=o:get_ini_lua_string();if type(ini)~="string" then return end
+  for _,sp in ipairs(specs) do if contains_marker(ini,sp.marker) then
+    local expected="[logic]\nactive = sr_idle\n[sr_idle]\n"..sp.cond
+    local p=o.position;local pos_ok=p and math.abs(p.x-sp.x)<.03 and math.abs(p.y-sp.y)<.03 and math.abs(p.z-sp.z)<.03
+    local graph_ok=o.m_game_vertex_id==sp.graph;local node_ok=o.m_level_vertex_id==sp.node
+    local entry=server(o)..":pos_exact="..tostring(pos_ok==true)..":ini_exact="..tostring(ini==expected)..":graph_exact="..tostring(graph_ok)..":node_exact="..tostring(node_ok)
+    local list=result.restrictors[sp.marker];list[#list+1]=entry
+  end end
+ end)
+ for _,name in ipairs(named) do local list=names[name];table.sort(list);add("named."..name,#list>0 and table.concat(list,",") or "absent") end
+ for _,sp in ipairs(specs) do local list=result.restrictors[sp.marker];table.sort(list);add("restrictor."..sp.marker,"count="..#list.." IDs="..table.concat(list,",")) end
+ table.sort(extra);if later then add("later_tracked_sections",table.concat(extra,",")) end
+ add("registry_scanned",seen);add("SNAPSHOT_END",phase);write(out)
+ return result
+end
+function snapshot(a,phase)
+ if not PHASE[phase] or not guard() then return nil,"scope_or_phase" end
+ local ok,result=pcall(sample,a,phase)
+ if not ok then pcall(write,{"OBSERVER_ERROR phase="..phase.." "..clean(result)});return nil,tostring(result) end
+ return result
+end

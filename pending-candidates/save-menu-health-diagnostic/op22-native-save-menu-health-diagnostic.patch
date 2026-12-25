@@ -1,0 +1,14 @@
+--- a/src/xrGame/saved_game_wrapper.cpp
++++ b/src/xrGame/saved_game_wrapper.cpp
+@@ -155,7 +155,10 @@
+ 		CSE_ALifeCreatureActor	*actor = smart_cast<CSE_ALifeCreatureActor*>(object);
+ 		VERIFY					(actor);
+ 
+-		m_actor_health			= actor->get_health();
++		const float raw_actor_health = actor->get_health();
++		m_actor_health = raw_actor_health;
++		Msg("~ [OP22 SAVE HEALTH] native save=%s id=%u cse=%.9f wrapper=%.9f", saved_game_name,
++			static_cast<unsigned>(object->ID), static_cast<double>(raw_actor_health), static_cast<double>(m_actor_health));
+ 
+ 		IReader* chunk			= reader.open_chunk(SPAWN_CHUNK_DATA);
+ 		R_ASSERT2				(chunk,"Spawn version mismatch - REBUILD SPAWN!");

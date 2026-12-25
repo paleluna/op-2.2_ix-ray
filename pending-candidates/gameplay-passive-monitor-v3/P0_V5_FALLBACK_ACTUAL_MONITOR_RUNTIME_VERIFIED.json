@@ -1,0 +1,89 @@
+{
+  "status": "ACTUAL_P0_V5_FALLBACK_LATE_PASSIVE_MONITOR_PROCESS_EXIT_CLEAN_NO_MEMORY_LEAK_CONCLUSION",
+  "pid": 21708,
+  "source_report": ".local\\reports\\runtime\\gameplay-monitor\\ixray-monitor-20261224T205503Z-pid21708-670d6df2",
+  "monitor_source_sha256": "416c5a65505c226def0d0a560757902eaba4e32ef1fbb86214cf4b25d49f78a8",
+  "report_sha256": {
+    "summary.json": "c2b97fad79b1100699528fd0dce8885f9d9e27e7e436b02ad11c40e4323847d7",
+    "samples.csv": "26e2fbc710456583568bf7c33cf76f4ba263519b513fc8a4e3fce87b2d42677a",
+    "events.jsonl": "723060b299b00bd23062905d3b8eb292ecf697824a8456bd3f4f6cd3ec48f0b4",
+    "session.json": "c4053d5563f2d0071b97e3c11fc1e6d7fe24ccc969e3dca797e6b2fdee96aeea"
+  },
+  "samples": 3,
+  "elapsed_s": 10.001,
+  "observed_counter_range": {
+    "private_bytes": {
+      "min": 3653664768,
+      "max": 3670818816,
+      "first": 3653664768,
+      "last": 3670818816
+    },
+    "working_set_bytes": {
+      "min": 3392724992,
+      "max": 3401580544,
+      "first": 3392724992,
+      "last": 3401580544
+    },
+    "handles": {
+      "min": 589,
+      "max": 589,
+      "first": 589,
+      "last": 589
+    },
+    "threads": {
+      "min": 80,
+      "max": 80,
+      "first": 80,
+      "last": 80
+    }
+  },
+  "authored_abort_count": 0,
+  "unread_bytes": 0,
+  "distinct_error_markers": [
+    {
+      "byte_offset": 992,
+      "line": "! SpawnManager: failed to spawn [30_mm_mgun] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf"
+    },
+    {
+      "byte_offset": 1123,
+      "line": "! SpawnManager: failed to spawn [lightning] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\physics\\lightning.ogf"
+    },
+    {
+      "byte_offset": 1247,
+      "line": "! SpawnManager: failed to spawn [medwed_small] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\monsters\\medwed\\mutant_medwed_small.ogf"
+    },
+    {
+      "byte_offset": 1392,
+      "line": "! SpawnManager: failed to spawn [playboy12_7] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\dynamics\\devices\\item_delp1.ogf"
+    },
+    {
+      "byte_offset": 1528,
+      "line": "! SpawnManager: failed to spawn [stationary_gauss_turret] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf"
+    },
+    {
+      "byte_offset": 1672,
+      "line": "! SpawnManager: failed to spawn [stationary_mgun] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf"
+    },
+    {
+      "byte_offset": 1808,
+      "line": "! SpawnManager: failed to spawn [stationary_turret] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf"
+    },
+    {
+      "byte_offset": 2646,
+      "line": "! Can't load nvapi64.dll"
+    },
+    {
+      "byte_offset": 21170,
+      "line": "! Can't find texture 'ui_scale_red_3'"
+    },
+    {
+      "byte_offset": 21209,
+      "line": "! Can't find texture 'ui_scale_green_3'"
+    },
+    {
+      "byte_offset": 21250,
+      "line": "! Can't find texture 'ui_scale_yellow_3'"
+    }
+  ],
+  "scope": "Passive exact PID/exe/fsgame, late attach ~64s after start, only limited portion sampled, no game state or process input/stop actions. Short native P0 test, no leak conclusion. Monitor category error is classification, not native FATAL proof. Official game runner separately owns native receipts."
+}

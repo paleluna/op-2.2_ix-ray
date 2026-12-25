@@ -1,0 +1,13 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "d7006c076fcf302f64d4149501b9e6b6b8e3c2de5f5ef674e8cc21886f5496c6",
+  "files": [
+    {
+      "file": "src/xrGame/Level.cpp",
+      "before_sha256": "74b2beafa94ce18531d1bfe3be7ed801a8eaf2e49021bdcefaca6347b09ecf53",
+      "after_sha256": "2915f8a51fe51255cf9ce6f9c915b3877dd893a3febe6ae03d8783c4a29eae6c"
+    }
+  ],
+  "scope": "Test-only double gate -autotest + explicit opt-in autotest_native_main_frame + ready configured SP primary thread not demo/dedicated. Fixed op22_native_main_frame.tick(bool stop) one call per native frame, no cached Lua pointer, terminal/exception/missing stop, 3600 max including mandatory cleanup request; before inherited main frame. Default absent/off, no external listener/eval/OS actions.",
+  "status": "PENDING_EXACT_MODEL_RUNTIME_NOT_RUN"
+}

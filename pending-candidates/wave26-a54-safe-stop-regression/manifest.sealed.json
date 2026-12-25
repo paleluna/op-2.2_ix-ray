@@ -1,0 +1,309 @@
+{
+  "status": "SEALED_ACTUAL_NEW_NATIVE_WAVE27_A54_REGRESSION_SOURCE_AND_BIN_EXACT_NO_STAGE_NO_LAUNCH",
+  "scope": "Latest pure Wave26 scripts (prior two fixes) with exact A53b isolated fixture hover/deposit and original receiver ESC only. New independent native STOP flag on isolated fast test config only. Actual symbolic STOP=107 required before any authored prerequisite (current map IDs86/87 unchanged), actual event registration once, exact original Closure begin/end once before holder removal/hide, full native actor info flags + normal HUD/can_save/Timer gates, named save+actual raw custody and separate cold only after actual scoped proof. No direct CloseViewer call, no fake flags/storage, no source modification or launch.",
+  "source_wave26_normal_stage_receipt_sha256": "7be7707065314c63f638c6a4238e5a8183db660cfdb9b97c14e633e33d0a0af9",
+  "source_a53b_manifest_sha256": "920cdb09160463e8eda2058708cc258a7f3542a1d40bbf541ce6f079411ba7f4",
+  "required_a53b_root_cause_receipt_sha256": "c38132f73798a40ea053170b41ea0cdae7bd021c6aa7239980734051a0e4a118",
+  "source_root": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave26_normal_scripts_a01",
+  "config_root": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave24_safeuiprobe_configs_a19",
+  "source_aliases": {
+    "scripts": "_op22_wave26_normal_scripts_a01",
+    "scripts_count": 704,
+    "scripts_canonical_sha256": "3d89ea925d573637ae8462a664174a6ebab78bff39478fb645633a1f0e6714ef",
+    "config": "_op22_wave24_safeuiprobe_configs_a19",
+    "config_count": 5270,
+    "config_canonical_sha256": "753f437c6ac8c82836021fcfdec9aead40e066356ab04f904c6bb7184e6d8271",
+    "fsgame": "fsgame_wave24_safeuiprobe_a19.ltx",
+    "fsgame_sha256": "811980b78751e6f3953e6af5c9c0c366be4db89a305cf4d7e7375a785a06d75d"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave26_safestorage_a54",
+    "scripts": "_op22_wave26_safestorage_scripts_a54",
+    "config": "_op22_wave26_safestorage_configs_a54",
+    "fsgame": "fsgame_wave26_safestorage_a54.ltx",
+    "fsgame_sha256": "30251ec4729e53ff98e6010313916b5e7871a2369c2ddb27bb23899b0716c6fc",
+    "scripts_count": 706,
+    "scripts_canonical_sha256": "4213463382270617e113e0513b6f37a0148f8c30e95cafbb8ecda7fc67019276",
+    "config_count": 5270,
+    "config_canonical_sha256": "56f251b2ecf372b41359b589c693bf4ae441cef52e7bf91f0722e029e1b5166b"
+  },
+  "files": [
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+      "postimage": "autopause.postimage.script",
+      "prior_a45_raw_sha256": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+      "prior_a50_raw_sha256": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+      "prior_a50b_raw_sha256": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+      "prior_a51_raw_sha256": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+      "prior_a53_raw_sha256": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+      "prior_a53b_raw_sha256": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+      "postimage": "___ixr_engine_callbacks.postimage.script",
+      "prior_a45_raw_sha256": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+      "prior_a50_raw_sha256": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+      "prior_a50b_raw_sha256": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+      "prior_a51_raw_sha256": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+      "prior_a53_raw_sha256": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+      "prior_a53b_raw_sha256": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+      "postimage": "binders_bind_actor.postimage.script",
+      "prior_a45_raw_sha256": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+      "prior_a50_raw_sha256": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+      "prior_a50b_raw_sha256": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+      "prior_a51_raw_sha256": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+      "prior_a53_raw_sha256": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+      "prior_a53b_raw_sha256": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147"
+    },
+    {
+      "target": "nsafe/safe_storageviewer.script",
+      "before": "a0a27acbbb83c4221cc359568e0d155d47bdc7958d8a4ba13e8e49272edb4d4f",
+      "after": "6a6ed94034fe1f1c0bbf359585b49613d8309b4779922ebccac67176ebfd76ff",
+      "postimage": "nsafe_safe_storageviewer.postimage.script",
+      "prior_a45_raw_sha256": "b9c73c44bc7f0567716710460ef87b1dde9a7c6f009d4efafc1fc1584c52c7f3",
+      "prior_a50_raw_sha256": "b9c73c44bc7f0567716710460ef87b1dde9a7c6f009d4efafc1fc1584c52c7f3",
+      "prior_a50b_raw_sha256": "b9c73c44bc7f0567716710460ef87b1dde9a7c6f009d4efafc1fc1584c52c7f3",
+      "prior_a51_raw_sha256": "b9c73c44bc7f0567716710460ef87b1dde9a7c6f009d4efafc1fc1584c52c7f3",
+      "prior_a53_raw_sha256": "47e8a80b5d1812b1e3f6751254bafb6bc848d769e9f4f16ff723fc11953b387f",
+      "prior_a53b_raw_sha256": "6a6ed94034fe1f1c0bbf359585b49613d8309b4779922ebccac67176ebfd76ff"
+    },
+    {
+      "target": "op22_a34_autopause.script",
+      "before": null,
+      "after": "08dd9aefd074409bf1d4473419d877b22a75984dc91679c2b13100027b8c960e",
+      "postimage": "op22_a34_autopause.script",
+      "prior_a45_raw_sha256": "21be5e95ef67a9b9279b235334d764077cfe36fc590f1450378a393bae07f166",
+      "prior_a50_raw_sha256": "5fd23ab094c7880c437c20ed9da87fff1cfc3b20f4c668c792f3fcdbfb693093",
+      "prior_a50b_raw_sha256": "b69016bfcb26ae5fcd3d098650b793826c50a284a82472369861c2774a8b0347",
+      "prior_a51_raw_sha256": "cd1495106c4d68b697dad2aff9c94672e008e44bdaecbf835ece21af9ab180fb",
+      "prior_a53_raw_sha256": "477fb8cd4e07e22e416aded0c9023075b6a5db43f29ac58231bd0236aa2c44c3",
+      "prior_a53b_raw_sha256": "0b7d0a17e23b144b385ae3ffa0f1450e31939e22cc27662244e73ed5580b3e10"
+    },
+    {
+      "target": "op22_a34_safe_storage.script",
+      "before": null,
+      "after": "72fe3ac6f199f5046cc33d3564cc66a67c5bfbad770f8389a8396af2828c1a63",
+      "postimage": "op22_a34_safe_storage.script",
+      "prior_a45_raw_sha256": "c8bed202e834796cf7af7eda3fe0075dc2f0d9d559bc6bd82202dacf9970db6d",
+      "prior_a50_raw_sha256": "5cef89778d8ea65aeae3964693c7d1f3da9ab674952e2eb794c1e1d105782837",
+      "prior_a50b_raw_sha256": "2e2e996a019c53ccd25f1761799e5985701e075533f10a52a6c065dc861a56b7",
+      "prior_a51_raw_sha256": "57e3878482a27d4c5a743463b4f5d0f3fe0ae372efdc5051ca3e23529c0f4f47",
+      "prior_a53_raw_sha256": "c3335c528c6198b18a3494966830107cc1ac7c4f2f3717241cc38ff788d43797",
+      "prior_a53b_raw_sha256": "096235afd97733fc1f026474b848553a4ab3a1bb44dbbfa13612d3e34b5234fe"
+    }
+  ],
+  "config_delta": {
+    "target": "system.ltx",
+    "before": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "intermediate_wave26_two_flags_sha256": "2ff27320b358e843dfc16ae3ea83497b35a85ffa1d3cf42698ba124c4f5f9f33",
+    "after": "f048b1c26a32a3076b8f668b12d9c779a80553429529c892392c02cadf939985",
+    "postimage": "system.opt-in.postimage.ltx",
+    "count": 5270,
+    "expected_target_canonical_sha256": "56f251b2ecf372b41359b589c693bf4ae441cef52e7bf91f0722e029e1b5166b",
+    "append_three_flags_only": true
+  },
+  "production_fix_exact": {
+    "binders/bind_restrictor.script": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+    "xr_logic.script": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b",
+    "system.ltx": "f048b1c26a32a3076b8f668b12d9c779a80553429529c892392c02cadf939985",
+    "nsafe/safe_stealmanager.script": "62bc7e83a2529f619e86e5ebded27261916b15d2ed0dfa7ec16a416134cd1748"
+  },
+  "normal_wave26_config_unchanged_sha256": "4ff92d0a54e7cae483a4cd942f54f885de0fc87cfaf8b43bcb579cf4c79d966e",
+  "required_native_fix": {
+    "feature_gate": "legacy_script_dialog_stop",
+    "expected_symbol": "WINDOW_STOP_DIALOG",
+    "expected_enum": 107,
+    "START_deferred": true,
+    "native_patch_manifest_sha256": "3e6de0611cfc5b6cfd46184daffdc3de362e5cb4f89e0e3b7cde871a8ce80091",
+    "native_build_verified_receipt_sha256": "33dd61de4ab5b0c0b5bb47ddd2df17bb87a784997fb04ffa3b81cad1206e49c4",
+    "native_stage_verified_receipt_sha256": "58d85de73203c6448f0cb484c4c7f59cf200570a3be8dbb5f85ad1c6e890d38d",
+    "native_build_status_sha256": "d61a6094a0d845b4e3c3c25abf66de78a87666e52906fffb48ba08d1dd3761e4",
+    "native_source_candidate_receipt_sha256": "a3ff289c3e1b4f00256e1f20edd476ed2878bba3f364c380a54b961ed71ae24e",
+    "native_patch_sha256": "209ed698522dac660f429f82927380268ffc14d812fb98e4692baa24b72f7771"
+  },
+  "bin": "bin_ixray_wave27_script_dialog_stop_candidate_a01",
+  "bin_hashes": {
+    "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+    "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+    "xrGame.dll": "c994c8427e0558f50f19580edb3db0ade11e41a9797a3450188ddde263ec53e3",
+    "xrUI.dll": "789a133ad137865fa025e7e498aa5b71ee2801ab0076a4c71851072790299658",
+    "xrRender_R2.dll": "27dad210bc739aea20c5d13dd0c6170b2c5c227afcafecfed5f63df113a9200d",
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b"
+  },
+  "actual_new_bin_lua_syntax": {
+    "dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "native_exact_source_chunks": {
+      "autopause.script": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+      "___ixr_engine_callbacks.script": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+      "binders/bind_actor.script": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+      "nsafe/safe_storageviewer.script": "6a6ed94034fe1f1c0bbf359585b49613d8309b4779922ebccac67176ebfd76ff",
+      "op22_a34_autopause.script": "08dd9aefd074409bf1d4473419d877b22a75984dc91679c2b13100027b8c960e",
+      "op22_a34_safe_storage.script": "72fe3ac6f199f5046cc33d3564cc66a67c5bfbad770f8389a8396af2828c1a63",
+      "binders/bind_restrictor.script": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+      "xr_logic.script": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b",
+      "nsafe/safe_stealmanager.script": "62bc7e83a2529f619e86e5ebded27261916b15d2ed0dfa7ec16a416134cd1748"
+    },
+    "models_executed_pass": {
+      "a50_actual_trader_predicate_model.lua": "6b51c49ab1b75ba76efee9c55c22db3d5005ab0680ff1b2e1a1cf0daa5e852bc",
+      "a50b_fixture_fail_closed_model.lua": "3e71de0c3ff3596c2fffcb5df3650fb450db9a263a628671a9964148182f4871",
+      "a51_exact_native_hover_model.lua": "5c7eb4181368a4fb84beedcf12a8cedadae5ccd6d6ffbf967106edbb84423009",
+      "a53_exact_close_gate_model.lua": "c9865fc9cac3219b6f41b220509c2b22758697c38b15d9658f5464b1643b6a0f",
+      "a53b_registration_diagnostic_model.lua": "497179ed79f89310f98d6a1486c337f7342867e16aa0a3f32e15bb41d34bd2fe",
+      "a54_exact_stop_save_gate_model.lua": "bbbe6e9e896e28e91be4de6f82a6f8bb05755e8334b70ffc8e10109804c14d5e"
+    },
+    "syntax_ok": 15,
+    "models_pass": 6
+  },
+  "old_shipped_lua_preflight": {
+    "bin": "bin_ixray_wave24_safeui_candidate_a19",
+    "dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "syntax_ok": 9,
+    "model_sha256": "bbbe6e9e896e28e91be4de6f82a6f8bb05755e8334b70ffc8e10109804c14d5e"
+  },
+  "verification": {
+    "file": "verify_safe_storage.newbin.py",
+    "sha256": "a03fd11e7a9dc65535c553349bb484b77f996565fd6b49fb7e762eaf29ebf338",
+    "prior_a53b_verifier_sha256": "c15f7c5651ed61dac88eb29590a2b522ecfe99ff7cb0015919cf9a17d9ad8f7b",
+    "alias_only_reverse_exact": true,
+    "lzo_decoder_existing_sha256": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+    "actual_new_bin_lzo_decoder_sha256": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+    "prior_pending_file": "verify_safe_storage.py",
+    "prior_pending_sha256": "990bf26cab86ca20fa5c49872f71ea0aef52f21f83206146379d5984b350f444",
+    "newbin_alias_only_reverse_exact": true,
+    "actual_seed_newbin_pass": {
+      "status": "ACTUAL_SEED_CUSTODY_PASS",
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "actor_owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "45821": "wpn_pm",
+        "46346": "bandage",
+        "46344": "medkit",
+        "6099": "ammo_9x18_fmj",
+        "6098": "ammo_20x76_buck",
+        "46345": "bandage",
+        "46343": "ammo_12x70_buck",
+        "46848": "medkit",
+        "6034": "wpn_toz34_short",
+        "6033": "wpn_pm",
+        "39194": "ammo_12x76_dart",
+        "39193": "ammo_9x18_pmm",
+        "39195": "bandage",
+        "39196": "energy_drink",
+        "39198": "beer_a"
+      },
+      "target": {
+        "id": 39196,
+        "section": "energy_drink",
+        "condition": 1.0,
+        "upgrades": [],
+        "mass_flag": 0,
+        "weight": 0.33000001311302185,
+        "radiation": 0.0,
+        "state_sha": "1818b5afdce131bf1184f5d88284b9a798aa5c007ac3726317b90750f98adb39"
+      },
+      "existing_actor_safe_count": 0
+    }
+  },
+  "seed": {
+    "name": "safe_probe_seed.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "bytes": 3933410,
+    "source": "_appdata_ixray_wave20_globalwnd_a04/savedgames/12334.scop"
+  },
+  "output": [
+    "safe_probe_post.scop",
+    "safe_probe_withdrawn.scop"
+  ],
+  "native_launch_deposit": "start server(safe_probe_seed/single/alife/load) client(localhost)",
+  "native_launch_cold": "start server(safe_probe_post/single/alife/load) client(localhost)",
+  "payload_sha256": {
+    "___ixr_engine_callbacks.postimage.script": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+    "a50_actual_trader_predicate_model.lua": "6b51c49ab1b75ba76efee9c55c22db3d5005ab0680ff1b2e1a1cf0daa5e852bc",
+    "a50b_fixture_fail_closed_model.lua": "3e71de0c3ff3596c2fffcb5df3650fb450db9a263a628671a9964148182f4871",
+    "a51_exact_native_hover_model.lua": "5c7eb4181368a4fb84beedcf12a8cedadae5ccd6d6ffbf967106edbb84423009",
+    "a53_exact_close_gate_model.lua": "c9865fc9cac3219b6f41b220509c2b22758697c38b15d9658f5464b1643b6a0f",
+    "a53b_registration_diagnostic_model.lua": "497179ed79f89310f98d6a1486c337f7342867e16aa0a3f32e15bb41d34bd2fe",
+    "a54_exact_stop_save_gate_model.lua": "bbbe6e9e896e28e91be4de6f82a6f8bb05755e8334b70ffc8e10109804c14d5e",
+    "autopause.postimage.script": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+    "binders_bind_actor.postimage.script": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+    "fsgame_wave26_safestorage_a54.ltx": "30251ec4729e53ff98e6010313916b5e7871a2369c2ddb27bb23899b0716c6fc",
+    "nsafe_safe_storageviewer.postimage.script": "6a6ed94034fe1f1c0bbf359585b49613d8309b4779922ebccac67176ebfd76ff",
+    "op22-gamedata-legacy-safe-trader-actor-exclusion.patch": "567943f67a582e1f790c061b318280db610d7d13f741064d9a37b44215c24077",
+    "op22_a34_autopause.script": "08dd9aefd074409bf1d4473419d877b22a75984dc91679c2b13100027b8c960e",
+    "op22_a34_safe_storage.script": "72fe3ac6f199f5046cc33d3564cc66a67c5bfbad770f8389a8396af2828c1a63",
+    "safe_stealmanager.postimage.script": "62bc7e83a2529f619e86e5ebded27261916b15d2ed0dfa7ec16a416134cd1748",
+    "system.opt-in.postimage.ltx": "f048b1c26a32a3076b8f668b12d9c779a80553429529c892392c02cadf939985",
+    "verify_safe_storage.py": "990bf26cab86ca20fa5c49872f71ea0aef52f21f83206146379d5984b350f444",
+    "verify_safe_storage.newbin.py": "a03fd11e7a9dc65535c553349bb484b77f996565fd6b49fb7e762eaf29ebf338"
+  },
+  "seed_verifier_actual": {
+    "status": "ACTUAL_SEED_CUSTODY_PASS",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "actor_owned": {
+      "1": "device_torch",
+      "2": "device_pda",
+      "45821": "wpn_pm",
+      "46346": "bandage",
+      "46344": "medkit",
+      "6099": "ammo_9x18_fmj",
+      "6098": "ammo_20x76_buck",
+      "46345": "bandage",
+      "46343": "ammo_12x70_buck",
+      "46848": "medkit",
+      "6034": "wpn_toz34_short",
+      "6033": "wpn_pm",
+      "39194": "ammo_12x76_dart",
+      "39193": "ammo_9x18_pmm",
+      "39195": "bandage",
+      "39196": "energy_drink",
+      "39198": "beer_a"
+    },
+    "target": {
+      "id": 39196,
+      "section": "energy_drink",
+      "condition": 1.0,
+      "upgrades": [],
+      "mass_flag": 0,
+      "weight": 0.33000001311302185,
+      "radiation": 0.0,
+      "state_sha": "1818b5afdce131bf1184f5d88284b9a798aa5c007ac3726317b90750f98adb39"
+    },
+    "existing_actor_safe_count": 0
+  },
+  "pending_manifest_sha256": "2383a35f732b8ad34477e8c819c3f7f526b047adc28c78959ddb852079b6c335",
+  "bin_all58_hashes_verified": true,
+  "supplemental_raw_marshal_verification": {
+    "manifest": "pending-candidates/wave26-a54-marshal-packet-review/manifest.json",
+    "manifest_sha256": "35c0db6188a73839799eb16158328dbb8b30da559f0d4297f87ecb9d1fa201b3",
+    "verifier": "pending-candidates/wave26-a54-marshal-packet-review/verify_virtual_keyvals.py",
+    "verifier_sha256": "11cac079305b7e8cf48b420f3375a28b473a8755f241eb832ed58be326524207",
+    "actual_seed_newbin_pass": {
+      "seed": {
+        "native_save_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+        "native_bytes": 3933410,
+        "native_registry_objects": 33252,
+        "marshal_chunk_bytes": 4796002,
+        "marshal_chunk_sha256": "fb974572e7672950e4f61adea5b0ebbfc4c496eb16385143523ec04c3f0dfc4a",
+        "parsed_values": 114067,
+        "parsed_tables": 16752,
+        "parse_mode": "pure data-only structure; any unsupported executable/persisted type fails closed",
+        "native_virtual_storages_absent": true,
+        "native_storage_config_absent": true,
+        "registered_original_storage_ids": []
+      },
+      "status": "ACTUAL_NATIVE_RAW_VIRTUAL_STORAGE_SEED_EMPTY_PASS"
+    },
+    "deposit_and_cold_packet_verify_required": true
+  }
+}

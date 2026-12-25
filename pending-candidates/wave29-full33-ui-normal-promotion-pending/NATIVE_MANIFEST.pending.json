@@ -1,0 +1,31 @@
+{
+  "status": "HOLD_UNQUALIFIED_FULL33_PENDING_NOT_CANONICAL",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "files": [
+    {
+      "file": "src/xrUI/Op22UIProfiles.cpp",
+      "before_sha256": "4a6c1df426fd0b97b786c82e3ca0720b68d8ba06a9c33ae23cb1037bcbb345a4",
+      "after_sha256": "bd6b68437930d04af17509639a57fa7c138f34d45b277645c06d5ac2a3676c54"
+    },
+    {
+      "file": "src/xrUI/Op22UIProfiles.h",
+      "before_sha256": "486e5da4877232cdfcd2993fe5bc7db489ee2bc47ac20edde8618b2926703eb0",
+      "after_sha256": "8cb63fbd1a72ca2acb4b323a129ad51f48557afcb28ff42309a9e34f588eed4c"
+    },
+    {
+      "file": "src/xrUI/UITextureMaster.cpp",
+      "before_sha256": "57c8c7b2fd3d79e0a81dbfe447a0f5606db31000455c79823f74c0bd721101ab",
+      "after_sha256": "4a7b1a1ce5d096bdfbc39609864dd1ac872722ec2cf037a484ab412866193341"
+    },
+    {
+      "file": "src/xrUI/UITextureMaster.h",
+      "before_sha256": "c2f3016b46e934ef18b14515cea13c04e9a7e9bde7be07fb7918d48a7f8195d3",
+      "after_sha256": "13bc6f437d2ad1f6ebf4550e4b1e03401011606cfbc12311bc5490978ea4d97b"
+    }
+  ],
+  "patch_sha256": "df7add6e2a4803a0e67da3f4b47edce88020b38d20edc93350aeefcfd719f100",
+  "scope": "Extend exactly original 18 HUD/15 inventory with validated descriptors, explicit 34 zero and one original asket_v2 1px OOB, strict decimal bounds and original cold messages route. No test-only observer in production. Actual all33 native/visual cold/warm tests required.",
+  "prospective_native_groups": 127,
+  "prospective_unique_paths": 206,
+  "prospective_operations": 389
+}

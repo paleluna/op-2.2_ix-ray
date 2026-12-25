@@ -1,0 +1,65 @@
+{
+  "scope": "A37 genuine Cordon 12334 two actual existing medkits: one native bound use and HP delta; explicitly synthetic two ordinary in-game test objects bread/akkumulytor only, signed item radiation raw/typed/client, actual actor zero/positive/negative windows, exact zero cleanup. No actor setters, story flags, movement, save, production changes, or full progression claim.",
+  "status": "PENDING_SOURCE_ONLY_NATIVE_LUA_SYNTAX_AND_EXACT_REPLAY_PASS_NO_LAUNCH",
+  "source_root": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave23_npcprobe_scripts_a13",
+  "source_config": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave24_safeuiprobe_configs_a19",
+  "source_config_canonical_sha256": "753f437c6ac8c82836021fcfdec9aead40e066356ab04f904c6bb7184e6d8271",
+  "source_scripts_canonical_sha256": "b07ceaf05a38242b9fc9a01ae02bc9c2402bb554f1a6dba9403d78a40f48f5b1",
+  "source_m_netpk_sha256": "870e34947daaf1b3a1b87b29362285c2a11e85405814789a937139192f42959d",
+  "source_system_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+  "dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "seed": {
+    "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+    "name": "radiation_probe_seed.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "bytes": 3933410,
+    "actor_health": 0.46146851778030396,
+    "native_medicine_ids": [
+      46344,
+      46848
+    ],
+    "actor_graph": 111
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave24_radiationprobe_a37",
+    "scripts": "_op22_wave24_radiationprobe_scripts_a37",
+    "config": "_op22_wave24_radiationprobe_configs_a37",
+    "fsgame": "fsgame_wave24_radiationprobe_a37.ltx",
+    "fsgame_sha256": "5eb7d54695e5988fcd0f56c0c38bcba0bec5bdba3c953196bb2e1664745748e7"
+  },
+  "no_new_save": true,
+  "patch_sha256": "292fde1a29bf7d5af19cd40a935c9f5c7139bc425a06d048dbdfb21a6c8009a1",
+  "files": [
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "bf19b8e32e24ec7138f06f35e8fea251e3359eb4406ccb28e0475a3e24e9d87b",
+      "postimage": "autopause.postimage.script"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "446439e91bd7cb1a3ac3e94ba9c0412a80af74beede6df11e9d1c9c64e9c137b",
+      "postimage": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "7873ed1975d951319f291e2e67771b3c47780de2a25a45112d65e0ffcfb1d61e",
+      "postimage": "binders_bind_actor.postimage.script"
+    },
+    {
+      "target": "op22_a37_autopause.script",
+      "before": null,
+      "after": "daa004f66b038ce8b20529a0fafe3c558bef4858d5d5cbfbf4cf60e8851c89fb",
+      "postimage": "op22_a37_autopause.script"
+    },
+    {
+      "target": "op22_a37_radiation.script",
+      "before": null,
+      "after": "b133b4eed2eda17c7304e7ecb1ef48430f71146a2731e40dc9362ed8a9d321c2",
+      "postimage": "op22_a37_radiation.script"
+    }
+  ]
+}

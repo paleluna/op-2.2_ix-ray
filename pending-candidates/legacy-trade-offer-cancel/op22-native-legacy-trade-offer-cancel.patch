@@ -1,0 +1,76 @@
+--- a/src/xrGame/ui/UIActorMenuBase_events.cpp
++++ b/src/xrGame/ui/UIActorMenuBase_events.cpp
+@@ -1,5 +1,6 @@
+ #include "StdAfx.h"
+ #include "UIActorMenuBase.h"
++#include "UITradeWnd.h"
+ #include "../InventoryOwner.h"
+ #include "../Level.h"
+ #include "UIDragDropReferenceList.h"
+@@ -1029,6 +1030,66 @@
+ 
+ bool CUIActorMenuBase::ToBag(CUICellItem* itm, bool b_use_cursor_pos)
+ {
++
++    // BEGIN OP22 legacy trade offer cancellation (UI only)
++    // An actor offer is a visual projection, not a physical ruck move.
++    if (IsGameTypeSingle() && m_currMenuMode == mmTrade &&
++        dynamic_cast<CUITradeWnd*>(this) && pSettings &&
++        pSettings->line_exist("op22_compatibility", "legacy_trade_offer_cancel") &&
++        pSettings->r_bool("op22_compatibility", "legacy_trade_offer_cancel") &&
++        itm && itm->OwnerList() == GetTradeActorList())
++    {
++        CUIDragDropListEx* offer = GetTradeActorList();
++        CUIDragDropListEx* bag = GetTradeActorBagList();
++        CInventoryOwner* owner = GetInventoryOwner();
++        PIItem item = static_cast<PIItem>(itm->m_pData);
++        if (!offer || !bag || offer == bag || !owner || !item || !GetPartner() ||
++            GetInvBox() || !bag->IsAutoGrow() ||
++            (b_use_cursor_pos && (!CUIDragDropListEx::m_drag_item ||
++                CUIDragDropListEx::m_drag_item->BackList() != bag)))
++            return false;
++
++        CInventory& inventory = owner->inventory();
++        if (item->parent_id() != owner->object_id() || item->m_pInventory != &inventory ||
++            std::find(inventory.m_all.begin(), inventory.m_all.end(), item) == inventory.m_all.end())
++            return false;
++
++        // InSlot/InBelt/InRuck alone read CurrPlace, not container membership.
++        const bool validSlot = inventory.InSlot(item) && item->CurrSlot() != NO_ACTIVE_SLOT &&
++            item->CurrSlot() <= inventory.LastSlot() && inventory.ItemFromSlot(item->CurrSlot()) == item;
++        const bool validBelt = inventory.InBelt(item) &&
++            std::find(inventory.m_belt.begin(), inventory.m_belt.end(), item) != inventory.m_belt.end();
++        const bool validRuck = inventory.InRuck(item) &&
++            std::find(inventory.m_ruck.begin(), inventory.m_ruck.end(), item) != inventory.m_ruck.end();
++        CUICellItem* found = nullptr;
++        CUICellItem* duplicate = nullptr;
++        if (!(validSlot || validBelt || validRuck) ||
++            !FindItemInList(offer, item, found) || found != itm ||
++            FindItemInList(bag, item, duplicate))
++            return false;
++
++        // RemoveItem(false) extracts one native ID even from a stack (PopChild swaps m_pData).
++        // No CanPutInRuck, Ruck, placement event, owner transfer, currency or write to inventory.
++        CUICellItem* cell = offer->RemoveItem(itm, false);
++        if (!cell)
++            return false;
++        if (cell->m_pData != item)
++        {
++            offer->SetItem(cell);
++            return false;
++        }
++
++        if (b_use_cursor_pos)
++            bag->SetItem(cell, offer->GetDragItemPosition());
++        else
++            bag->SetItem(cell);
++        ColorizeItem(cell, !CanMoveToPartner(item));
++        UpdatePrices();
++        // Do not request ruck-only sorted refresh here: it can hide projected equipped
++        // cells. Full list-projection parity and legacy display/operation settings are separate.
++        return true;
++    }
++    // END OP22 legacy trade offer cancellation (UI only)
+ 	RequestSortRefresh();
+ 	// FFx0001
+ 	if (!IsAllowTakeFromInvBox(itm)) 

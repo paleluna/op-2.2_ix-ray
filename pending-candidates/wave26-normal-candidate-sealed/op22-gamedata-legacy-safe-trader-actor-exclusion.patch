@@ -1,0 +1,28 @@
+--- a/gamedata/scripts/nsafe/safe_stealmanager.script
++++ b/gamedata/scripts/nsafe/safe_stealmanager.script
+@@ -419,6 +419,16 @@
+ 	return false
+ end
+ 
++-- Original OP excludes runtime actor name "single_player". IX legacy save can expose
++-- actual player ID 0 as an empty-name actor wrapper without a trader profile method.
++-- Opt-in only: exclude exact actual actor identity, never an unknown NPC or trader.
++local function op22_legacy_safe_actor_exclusion(alifeObj,id)
++    local s,k = "op22_compatibility", "legacy_safe_trader_actor_exclusion"
++    return config and config:section_exist(s) and config:line_exist(s,k) and config:r_string(s,k)=="true" and
++        db and db.actor and db.actor:id()==0 and id==0 and alifeObj and alifeObj.id==0 and
++        alifeObj:clsid()==clsid.actor and alifeObj:section_name()=="actor"
++end
++
+ function StealManager:SpawnStorage(spawnPosition,spawnLevelVertexId,spawnGameVertexId) --управление спавном 
+ 	level.start_stop_menu(level.main_input_receiver(), true)
+ 	--по умолчанию по координатам актора
+@@ -443,7 +453,7 @@
+ 		local foundTraders={}
+ 		for id,_ in pairs(db.storage) do --искаем наших торговцев, проверить придется максимум
+ 			local alifeObj=server_object(id) --в alife-е точно должны быть
+-			if alifeObj and ((iAmStalker[alifeObj:clsid()] and alifeObj:name()~="single_player") or (alifeObj:section_name()=="m_trader"))then
++			if alifeObj and not op22_legacy_safe_actor_exclusion(alifeObj,id) and ((iAmStalker[alifeObj:clsid()] and alifeObj:name()~="single_player") or (alifeObj:section_name()=="m_trader"))then
+ 				local name=alifeObj:profile_name():lower()
+ 				if levelTraders[name] then
+ 					found=found+1

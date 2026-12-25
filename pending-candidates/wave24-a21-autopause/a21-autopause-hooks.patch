@@ -1,0 +1,20 @@
+--- a/autopause.script
++++ b/autopause.script
+@@ -140,6 +140,7 @@
+ 		mm.tmr:start()
+ 		console:hide()
+ 	end
++	op22_a21_autopause.menu_tick(mm)
+ end
+ function mm_on_kbd(mm,dik, keyboard_action)
+ 	if keyboard_action == ui_events.WINDOW_KEY_PRESSED then
+--- a/___ixr_engine_callbacks.script
++++ b/___ixr_engine_callbacks.script
+@@ -12,6 +12,7 @@
+ ------------------------------------------------------------------------------------------------------
+ function on_frame()
+ 	if ixr_framework then ixr_framework.get_framework().on_frame() end
++	op22_a21_autopause.frame_tick()
+ end
+ 
+ -- called when an inventory item is eaten/used

@@ -1,0 +1,88 @@
+diff --git a/src/xrGame/ui/UIHudStatesWnd.cpp b/src/xrGame/ui/UIHudStatesWnd.cpp
+--- a/src/xrGame/ui/UIHudStatesWnd.cpp
++++ b/src/xrGame/ui/UIHudStatesWnd.cpp
+@@ -15,6 +15,7 @@
+ #include "../../xrUI/UIFontDefines.h"
+ #include "../Grenade.h"
+ #include "../../xrUI/UITextureMaster.h"
++#include "../../xrUI/Op22UIProfiles.h"
+ #include "../../xrUI/Widgets/UIStatic.h"
+ #include "../../xrUI/Widgets/UI3dStatic.h"
+ #include "../../xrUI/Widgets/UIProgressBar.h"
+@@ -37,6 +38,36 @@
+ namespace
+ {
+ 
++// OP22 old main HUD attached health, armor, then weapon. Only exact affected authored profiles use this order.
++bool Op22OriginalWeaponLayerContract(const char* profile, const char* healthTexture,
++    const char* weaponTexture, bool healthStretch, bool weaponTextureNode)
++{
++    if (!profile || !healthTexture || !healthStretch || !weaponTextureNode ||
++        (weaponTexture && weaponTexture[0])) return false;
++    if (xr_strcmp(profile, "oracle_new") == 0)
++        return xr_strcmp(healthTexture, "ui_hud_map2") == 0;
++    if (xr_strcmp(profile, "advancer") == 0 || xr_strcmp(profile, "cop") == 0 ||
++        xr_strcmp(profile, "cop_v2") == 0 || xr_strcmp(profile, "cop_v3") == 0)
++        return xr_strcmp(healthTexture, "ui_hud_frame_patron") == 0;
++    return false;
++}
++bool Op22OriginalWeaponLayerOrder(CUIXml& xml)
++{
++    if (!pSettings || !LegacyUIProfilesEnabled() ||
++        !pSettings->line_exist("op22_compatibility", "legacy_ui_profile_weapon_layer_order")) return false;
++    const char* gate = pSettings->r_string("op22_compatibility", "legacy_ui_profile_weapon_layer_order");
++    if (!gate || xr_strcmp(gate, "true") != 0) return false;
++    const auto* profile = Op22HudProfiles().Applied();
++    if (!profile || !xml.NavigateToNode("static_health", 0) || !xml.NavigateToNode("static_weapon", 0))
++        return false;
++    const bool weaponTextureNode = xml.NavigateToNode("static_weapon:texture", 0) != nullptr;
++    const char* healthTexture = xml.Read("static_health:texture", 0, nullptr);
++    const char* weaponTexture = xml.Read("static_weapon:texture", 0, nullptr);
++    const bool healthStretch = xml.ReadAttribInt("static_health", 0, "stretch", 0) == 1;
++    return Op22OriginalWeaponLayerContract(profile->GetName(), healthTexture,
++        weaponTexture, healthStretch, weaponTextureNode);
++}
++
+ bool IsWpnIconModeAttrib(CUIXml& xml, XML_NODE* root, int index, const char* value)
+ {
+     const char* mode = xml.ReadAttrib(root, "static_wpn_icon", index, "mode", nullptr);
+@@ -262,16 +293,21 @@
+ 
+     m_back            = UIHelper::CreateStatic( xml, "back", this, false );
+ 
+-    m_static_weapon = UIHelper::CreateStatic(xml, "static_weapon", this, false);
+-	if (m_static_weapon)
+-	{
+-		GadgetText = UIHelper::CreateStatic(xml, "static_weapon:gadget_text", m_static_weapon, false);
+-		if (GadgetText)
+-		{
+-			GadgetText->SetEllipsis(1, 0);
+-			GadgetText->Show(false);
+-		}
+-	}
++    const bool originalWeaponLayer = Op22OriginalWeaponLayerOrder(xml);
++    const auto initWeaponPanel = [&]()
++    {
++        m_static_weapon = UIHelper::CreateStatic(xml, "static_weapon", this, false);
++    	if (m_static_weapon)
++    	{
++    		GadgetText = UIHelper::CreateStatic(xml, "static_weapon:gadget_text", m_static_weapon, false);
++    		if (GadgetText)
++    		{
++    			GadgetText->SetEllipsis(1, 0);
++    			GadgetText->Show(false);
++    		}
++    	}
++    };
++    if (!originalWeaponLayer) initWeaponPanel();
+ 
+     CUIWindow* healthBarParent = this;
+     m_static_health = UIHelper::CreateStatic(xml, "static_health", this, false);
+@@ -290,6 +326,7 @@
+ 
+     m_back_v = UIHelper::CreateStatic(xml, "back_v", this, false);
+     m_static_armor = UIHelper::CreateStatic(xml, "static_armor", this, false);
++    if (originalWeaponLayer) initWeaponPanel();
+ 
+     m_resist_back[ALife::infl_rad]  = UIHelper::CreateStatic( xml, "resist_back_rad", this, false );
+     m_resist_back[ALife::infl_fire] = UIHelper::CreateStatic( xml, "resist_back_fire", this, false );

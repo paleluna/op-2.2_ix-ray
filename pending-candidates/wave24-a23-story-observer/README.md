@@ -1,0 +1,11 @@
+# A23 early route passive evidence
+
+Report74 actual first quest: zvezdochet_talk_start false -> true, medkit and PM 0 -> 1, storyline_eliminate_gunslinger absent -> three in_progress objectives including root. Prior restrictor scan not reached; this observer records seven exact authored script markers and IDs, source INI/position/graph/node without serializing shapes. Controller owns real dialogue/native save. Take BEFORE_TALK before kUSE, AFTER_QUEST only on actual completed phrase and state, BEFORE_SAVE/AFTER_SAVE around native F5; verify actual disk artifact separately. After genuine reload compare identities/task/root/flags; no artificial grant.
+
+Later checkpoints (only ordinary natural route, no prolonged search):
+- DOCTOR: helping_fox, kordon_doctor_dialog_start, potion snotvornoe_tele and medkit IDs; story9503 and generated m_inventory_box16/af_part_monolit CSE identities. Original info_arhara.xml4353 and arhara_dialog.script267–276.
+- CAVE_ENTRY: peshera_go, level peshera, save_prohibited/teleport_started, real story9799 and stash custody tracked separately. Original callback_use.script147 and previous route graph.
+- MINER: story9999, actual af_dik_1 count5, af_part_monolit, af_power_3, wpn_usas20, exo_military_outfit, wpn_eagle_mark, af_vyvert_green, karta_peschera count1 each. arhara_dialog.script280–289. Original dialogs_arhara.xml1954–1992 requires gate and absent arhara_shaxter_start then grants it and encyclopedy; invokes six original actions. Observe shaxter_tele, stripping exceptions, story17000/17001/17002. Do not repair by granting any missing item/flag or recasting callbacks.
+- CAVE_RETURN / SIDOR: actual native return and save/reload plus open_door_sidor and story/restrictor identities. Previous route graph says Sidor timer/callback 20 sec and actual door, not a synthetic target.
+
+The held camera callback remains a real later-game missing route, not a proven early quest failure. wpn_fot -> bind_fot.init -> eFire + valid query_result -> make_foto -> foto_strelok_done -> tasks_volazar.xml231,235 and dialogs_volazar.xml43; original synchronous pre-set callback and exact object/binder lifetime need separate real fixture. No global or post hoc substitute.

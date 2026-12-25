@@ -1,0 +1,292 @@
+{
+  "status": "PENDING_FIXTURE_SOURCE_DATA_EXACT_NATIVE_V4_BUILD_STAGE_AND_INDEPENDENT_REVIEW_REQUIRED_NO_LAUNCH",
+  "source_bridge_v4_manifest_sha256": "cdeb12a600e546ccbe4e1d4717479fd593696b455c9b19e127f1fb2136d028e4",
+  "source_wave28_scripts": {
+    "count": 704,
+    "canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068"
+  },
+  "source_bridge_qualified_config": {
+    "count": 5318,
+    "canonical_sha256": "0a82e77568b66f0a87a1f08f91fe0e4067a312dee5a65674064ac29d50dec7dd"
+  },
+  "target_scripts": {
+    "count": 706,
+    "warm_cold_canonical_sha256": "9ad5af5b4bf557ba4063d6e790142c923bf0bcf64468808078ee0d6921af18e8",
+    "cold_fallback_canonical_sha256": "b47ff73a874add47d9dd56ad66654f564214fba4cbd08a83762df3197cd4d40f"
+  },
+  "target_config": {
+    "count": 5318,
+    "canonical_sha256": "113007e78cbb91e930f7f408cbdf6001a1dc416d2e854c84f49b773ff603864c",
+    "name_only_nine_overlays": true
+  },
+  "target_native_bin": null,
+  "target_native_bin_receipt": null,
+  "native_hash_pending_reason": "Do not infer from source build. Runner binds actual final DLL/PDB exact native bin and stage receipt before launch.",
+  "seed": {
+    "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+    "name": "ui_profile_seed.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "bytes": 3933410
+  },
+  "original_user_ltx_seed_source": {
+    "path": "C:/project/OP-2.2/userdata/user.ltx",
+    "sha256": "d396b0d8dc1c59963ab3eb4b4f14f6bcff02340a92b52814724ae6ef7992aa7a",
+    "scope": "exact seven unmodified selected-setting lines; not entire obsolete original engine config; fallback omits only inventory token"
+  },
+  "aliases": {
+    "warm_cold": {
+      "app": "_appdata_ixray_wave29_uiprofile_p0a01",
+      "scripts": "_op22_wave29_uiprofile_scripts_p0a01",
+      "configs": "_op22_wave29_uiprofile_configs_p0a01",
+      "fsgame": "fsgame_wave29_uiprofile_p0a01.ltx"
+    },
+    "cold_fallback": {
+      "app": "_appdata_ixray_wave29_uiprofile_p0a02",
+      "scripts": "_op22_wave29_uiprofile_scripts_p0a02",
+      "configs": "_op22_wave29_uiprofile_configs_p0a02",
+      "fsgame": "fsgame_wave29_uiprofile_p0a02.ltx"
+    }
+  },
+  "script_delta": [
+    {
+      "target": "ui/ui_main_menu.script",
+      "pre_sha256": "42888961f4e1d1b9ea9c7fe12faebd2311dcfc5f91682a25a4ee4b234c37f0b3",
+      "post_sha256": "65a8fd90eee6e46e97114bda9c99da2a1df5eb7834d0534fa4e699dea8579966",
+      "payload": "ui_ui_main_menu.postimage.script"
+    },
+    {
+      "target": "ui/ui_mm_opt_main.script",
+      "pre_sha256": "dc0e21f800664cba343cb0fbd6bd316c884ea1ff9dfae4e296edd242cf06cbae",
+      "post_sha256": "42a32eaab5552593ce91151575ef662c73149f0c3d1ef51fc899a1ce3d07cd05",
+      "payload": "ui_ui_mm_opt_main.postimage.script"
+    },
+    {
+      "target": "ui/ui_mm_opt_creator.script",
+      "pre_sha256": "fa06497f1937760b77a31ac33dd7be787513764b9074033ba11ccc57bfede2f7",
+      "post_sha256": "3e3fabbdfab925aaf30f7288c1c7adec9567bb7273c0f414477277a0b82f11d8",
+      "payload": "ui_ui_mm_opt_creator.postimage.script"
+    },
+    {
+      "target": "ui/ui_mm_opt_huds.script",
+      "pre_sha256": "953297dd468c1cd57cf2bcdeadea788c07b289dfc7aba6789ee6043b45fdd0a3",
+      "post_sha256": "8d992cac8a1e9e5984f6384598d1444f56ca3564be8c8afb5136f14c087eee31",
+      "payload": "ui_ui_mm_opt_huds.postimage.script"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "pre_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "post_sha256": "049ce76397279e03bc34575b6647091df02e7f35dd6a5a6bbb4aa7e08c84fa7a",
+      "payload": "binders_bind_actor.postimage.script"
+    },
+    {
+      "target": "autopause.script",
+      "pre_sha256": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "post_sha256": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+      "payload": "autopause.postimage.script"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "pre_sha256": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "post_sha256": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+      "payload": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "op22_a24b_autopause.script",
+      "pre_sha256": null,
+      "post_sha256": "781554c1636641439c8b2fcc37d7d5c9d69be70a4136175aad73c519534a27d7",
+      "payload": "op22_a24b_autopause.script"
+    },
+    {
+      "target": "op22_uiprofile_p0.script",
+      "pre_sha256": null,
+      "post_sha256": "fd6b8bcf8647044e3fb2473c530abbde049a75a2accd3cbb96f118a06ceb9c9b",
+      "payload": "op22_uiprofile_p0.script"
+    }
+  ],
+  "config_metadata_delta": [
+    {
+      "target": "ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+      "pre_sha256": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+      "post_sha256": "f69a060f69561a21a1d25e93f53d34b149f6820a3a53332a9a4c761942e8ccd6",
+      "payload": "ui_op22_profiles_inventory_default_medium_inventory_new.xml.postimage.xml",
+      "scope": "name-only receiver+bag child, byte-exact reversible"
+    },
+    {
+      "target": "ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+      "pre_sha256": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+      "post_sha256": "527c6386983680a35a3388b13c9f732dd005455f201790e47441edb67e98e9fb",
+      "payload": "ui_op22_profiles_inventory_default_medium_inventory_new_16.xml.postimage.xml",
+      "scope": "name-only receiver+bag child, byte-exact reversible"
+    },
+    {
+      "target": "ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+      "pre_sha256": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+      "post_sha256": "8bab738359600d122392b052d2a7f51711071eea3a60e1043a55f26c262a2975",
+      "payload": "ui_op22_profiles_inventory_default_medium_inventory_new_21.xml.postimage.xml",
+      "scope": "name-only receiver+bag child, byte-exact reversible"
+    },
+    {
+      "target": "ui/op22_profiles/inventory/project_x_medium/inventory_new.xml",
+      "pre_sha256": "29ca535615db613300c859a121c2148a74ad11f538aa1aaedd6960bf44798035",
+      "post_sha256": "cc09a6343c1ea5d80fb91b6b9939beb52877b096ef8f4b8aec22d7e036015639",
+      "payload": "ui_op22_profiles_inventory_project_x_medium_inventory_new.xml.postimage.xml",
+      "scope": "name-only receiver+bag child, byte-exact reversible"
+    },
+    {
+      "target": "ui/op22_profiles/inventory/project_x_medium/inventory_new_16.xml",
+      "pre_sha256": "af51fa3a746829ff13bc2cf3fcffe3b77b5c5967445b4db62fb7882b8a368c9f",
+      "post_sha256": "526fc5e86d2269d701f6f8016cf4291dcc6e7061305b7b4c0874e86cb5064adc",
+      "payload": "ui_op22_profiles_inventory_project_x_medium_inventory_new_16.xml.postimage.xml",
+      "scope": "name-only receiver+bag child, byte-exact reversible"
+    },
+    {
+      "target": "ui/op22_profiles/inventory/project_x_medium/inventory_new_21.xml",
+      "pre_sha256": "c606b5014f7ab1752876e50d066f9d58751b5f6d6f171a4f1c1737ee743c1fdc",
+      "post_sha256": "145a5c05e4127b7340af4c0e8bda5a393334fec1d1a57b589019965763a7500b",
+      "payload": "ui_op22_profiles_inventory_project_x_medium_inventory_new_21.xml.postimage.xml",
+      "scope": "name-only receiver+bag child, byte-exact reversible"
+    },
+    {
+      "target": "ui/op22_profiles/inventory/default/inventory_new.xml",
+      "pre_sha256": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+      "post_sha256": "fb7a717960dff11328da427d40f8f751d543f8e487e882d38da63fe418c328e1",
+      "payload": "ui_op22_profiles_inventory_default_inventory_new.xml.postimage.xml",
+      "scope": "name-only receiver+bag child, byte-exact reversible"
+    },
+    {
+      "target": "ui/op22_profiles/inventory/default/inventory_new_16.xml",
+      "pre_sha256": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+      "post_sha256": "36a3e0f6439da4b63b459cb3317e199d6d2cf318dfdddc5434f5d95ff13a8ac9",
+      "payload": "ui_op22_profiles_inventory_default_inventory_new_16.xml.postimage.xml",
+      "scope": "name-only receiver+bag child, byte-exact reversible"
+    },
+    {
+      "target": "ui/op22_profiles/inventory/default/inventory_new_21.xml",
+      "pre_sha256": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+      "post_sha256": "f0bcfb148e4827034eed96082e9171fea00e3dd94e64737e9b059049e9e1f917",
+      "payload": "ui_op22_profiles_inventory_default_inventory_new_21.xml.postimage.xml",
+      "scope": "name-only receiver+bag child, byte-exact reversible"
+    }
+  ],
+  "files": {
+    "ui_ui_main_menu.postimage.script": {
+      "sha256": "65a8fd90eee6e46e97114bda9c99da2a1df5eb7834d0534fa4e699dea8579966",
+      "bytes": 7838
+    },
+    "ui_ui_mm_opt_main.postimage.script": {
+      "sha256": "42a32eaab5552593ce91151575ef662c73149f0c3d1ef51fc899a1ce3d07cd05",
+      "bytes": 11593
+    },
+    "ui_ui_mm_opt_creator.postimage.script": {
+      "sha256": "3e3fabbdfab925aaf30f7288c1c7adec9567bb7273c0f414477277a0b82f11d8",
+      "bytes": 45309
+    },
+    "ui_ui_mm_opt_huds.postimage.script": {
+      "sha256": "8d992cac8a1e9e5984f6384598d1444f56ca3564be8c8afb5136f14c087eee31",
+      "bytes": 4688
+    },
+    "binders_bind_actor.postimage.script": {
+      "sha256": "049ce76397279e03bc34575b6647091df02e7f35dd6a5a6bbb4aa7e08c84fa7a",
+      "bytes": 30129
+    },
+    "autopause.postimage.script": {
+      "sha256": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+      "bytes": 5990
+    },
+    "___ixr_engine_callbacks.postimage.script": {
+      "sha256": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+      "bytes": 6596
+    },
+    "op22_a24b_autopause.script": {
+      "sha256": "781554c1636641439c8b2fcc37d7d5c9d69be70a4136175aad73c519534a27d7",
+      "bytes": 7068
+    },
+    "op22_uiprofile_p0.script": {
+      "sha256": "fd6b8bcf8647044e3fb2473c530abbde049a75a2accd3cbb96f118a06ceb9c9b",
+      "bytes": 20881
+    },
+    "ui_op22_profiles_inventory_default_medium_inventory_new.xml.postimage.xml": {
+      "sha256": "f69a060f69561a21a1d25e93f53d34b149f6820a3a53332a9a4c761942e8ccd6",
+      "bytes": 21631
+    },
+    "ui_op22_profiles_inventory_default_medium_inventory_new_16.xml.postimage.xml": {
+      "sha256": "527c6386983680a35a3388b13c9f732dd005455f201790e47441edb67e98e9fb",
+      "bytes": 21710
+    },
+    "ui_op22_profiles_inventory_default_medium_inventory_new_21.xml.postimage.xml": {
+      "sha256": "8bab738359600d122392b052d2a7f51711071eea3a60e1043a55f26c262a2975",
+      "bytes": 21721
+    },
+    "ui_op22_profiles_inventory_project_x_medium_inventory_new.xml.postimage.xml": {
+      "sha256": "cc09a6343c1ea5d80fb91b6b9939beb52877b096ef8f4b8aec22d7e036015639",
+      "bytes": 21645
+    },
+    "ui_op22_profiles_inventory_project_x_medium_inventory_new_16.xml.postimage.xml": {
+      "sha256": "526fc5e86d2269d701f6f8016cf4291dcc6e7061305b7b4c0874e86cb5064adc",
+      "bytes": 21752
+    },
+    "ui_op22_profiles_inventory_project_x_medium_inventory_new_21.xml.postimage.xml": {
+      "sha256": "145a5c05e4127b7340af4c0e8bda5a393334fec1d1a57b589019965763a7500b",
+      "bytes": 21746
+    },
+    "ui_op22_profiles_inventory_default_inventory_new.xml.postimage.xml": {
+      "sha256": "fb7a717960dff11328da427d40f8f751d543f8e487e882d38da63fe418c328e1",
+      "bytes": 21617
+    },
+    "ui_op22_profiles_inventory_default_inventory_new_16.xml.postimage.xml": {
+      "sha256": "36a3e0f6439da4b63b459cb3317e199d6d2cf318dfdddc5434f5d95ff13a8ac9",
+      "bytes": 21696
+    },
+    "ui_op22_profiles_inventory_default_inventory_new_21.xml.postimage.xml": {
+      "sha256": "f0bcfb148e4827034eed96082e9171fea00e3dd94e64737e9b059049e9e1f917",
+      "bytes": 21707
+    },
+    "fsgame_wave29_uiprofile_p0a01.ltx": {
+      "sha256": "1e6f9085f90648104b2d5340fb486ad3a7870c09da4c82f4d36ec9fcad178599",
+      "bytes": 2600
+    },
+    "user.ltx.seed": {
+      "sha256": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64",
+      "bytes": 193
+    },
+    "user.ltx.fallback.seed": {
+      "sha256": "e0a4ccb865190ba994a5cfee40ff8144c64a37141ed4ebe21959de557c2a9bef",
+      "bytes": 157
+    },
+    "op22_uiprofile_mode.warm.txt": {
+      "sha256": "855fe6882de49825c98850b11d8e573f0485ac8c48c2e0c2ba2fa4459ead2365",
+      "bytes": 5
+    },
+    "op22_uiprofile_mode.cold_restore.txt": {
+      "sha256": "ab9dff8ac79c84ef80f9e4651bf3cbe30e619783509ad18a20e8e5570d7022da",
+      "bytes": 13
+    },
+    "op22_uiprofile_mode.cold_fallback.txt": {
+      "sha256": "8b06c94a020f67315b498f1b50c11d922ba05729dfecb286ce3154fa5dc35663",
+      "bytes": 14
+    },
+    "fallback_op22_a24b_autopause.script": {
+      "sha256": "a368f59af875e233e2fdf3fa4d868abd794aeabbb3147ba48853461661b463fd",
+      "bytes": 7068
+    },
+    "fallback_op22_uiprofile_p0.script": {
+      "sha256": "e2daa493d70195d13dfe23479c240632e93538bd94771d9623de42f36f7e7038",
+      "bytes": 20881
+    },
+    "fsgame_wave29_uiprofile_p0a02.ltx": {
+      "sha256": "fe52b4de86bcb46cb85e3aa29d6f5a9acdbb4357a6006c4ef7ab731f5b85d917",
+      "bytes": 2600
+    }
+  },
+  "syntax_lua_dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "syntax_chunks_count": 11,
+  "staging_constraints": [
+    "No active files touched here. Runner isolated fresh a01 only and exact actual native hash. All original game/skins read-only. Source normal full intro unchanged.",
+    "a01 user seed root APP/user.ltx and APP/op22_uiprofile_mode.txt warm (not settings dir). Genuine seed only. Native start server(ui_profile_seed/single/alife/load) client(localhost), R2, actual 1920x1080 capture resolution, official sufficient warmup and measured300.",
+    "Cold after warm natural exit, actual user.ltx SHA and selected cop/project_x_medium exact; same app+scripts+configs no user.ltx overwrite, archive probe/screenshots and named saves first; replace only isolated mode token cold_restore; load genuine unchanged seed. Restore via original actual selectors.",
+    "Fresh a02 fallback mode with fallback alias-only payload and seed user.ltx without g_current_inventory. Require default_hud/default (Dark), actual geometry+atlas+PNG; no transactions.",
+    "Never claim physical mouse/SDL. Original registered closures, real live native list selection, preview, Accept/Cancel callbacks and actual native renderer screenshot/readback. No direct profile token command, ReloadUITex, state setters, or dummy item.",
+    "Native read-only exact five quickslot refs require raw before/after named saves comparison (separately sealed verifier). Empty seed refs exercise preservation of empty slots only; no nonempty assignment claim.",
+    "Fail closed on unknown actual receiver/geometry/atlas/native controls, no retry UI events after mutation, no forced story or save eligibility."
+  ]
+}

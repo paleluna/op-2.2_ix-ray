@@ -1,0 +1,91 @@
+{
+  "test": "Wave24 A32v2 representative synthetic native restrictor mechanism",
+  "status": "PARTIAL actual safety gate hostile_margin_5660 before synthetic object creation; official smoke PASS",
+  "native_run": {
+    "pid": 13576,
+    "started": "2026-12-24T14:20:18.4526372+03:00",
+    "ended": "2026-12-24T14:23:47.5907171+03:00",
+    "elapsed_seconds": 209.1380799,
+    "exit_code": 0,
+    "natural_exit": true,
+    "remaining_engine_pids": [],
+    "launch_receipt_sha256": "ec9c02c2d9e53bd2a44d6bb2cb37f62b6fad135c39502c2a7a4a05dec5cd2d8c"
+  },
+  "stage_receipt_sha256": "92a5217cbfc99a9de6cc73022acd0c3b42250dfdfe1bde11690a0d53c2e0385b",
+  "launch_receipt_sha256": "ec9c02c2d9e53bd2a44d6bb2cb37f62b6fad135c39502c2a7a4a05dec5cd2d8c",
+  "run_status_sha256": "ce91d7fba72b6781c49f43be2d5c608adef81ea779dcaae5af80d60da90f126a",
+  "manifest_sha256": "9f45014800d79d695ee332ea09dea6e4520afc89e97210140f5d8d92359dac77",
+  "log": {
+    "name": "ixray-2026.12.24-14.20.19-denis.log",
+    "bytes": 32723,
+    "sha256": "7c2c77928f8cd3c47289faa634f5582244c5ecfbdeda8b5dce079af38b6f8794",
+    "lines": 728,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 12788 ms": [
+        713
+      ],
+      "[OP22 LOADING]": [
+        714
+      ],
+      "[autotest] frames=300 errors=0": [
+        725
+      ],
+      "[autotest] RESULT: PASS": [
+        728
+      ],
+      "FATAL ERROR": [],
+      "SCRIPT RUNTIME ERROR": [],
+      "STACK TRACE": []
+    }
+  },
+  "csv": {
+    "rows": 300,
+    "bytes": 20979,
+    "sha256": "974168a970de21fb1cb79eaf97d71449a3b4cb93602360d1b0c0bfae9f1fa7b3"
+  },
+  "probe": {
+    "sha256": "28a6a21729b318a45fd85fa5106d7982aebef4366a102871f89a906c220676be",
+    "lines": [
+      "A32_BEGIN synthetic disposable restrictor native activation only",
+      "A32_DONE PARTIAL reason=hostile_margin_5660 id=nil enters=0 exits=0 releases=0 pulses=0 cleanup_keys=true key_count=0"
+    ]
+  },
+  "saves": [
+    {
+      "name": "all.scop",
+      "bytes": 4089539,
+      "sha256": "074b7bd6ee449a4197da39f39c4efa714c649fdd6421a3a78f658598db4e70ab",
+      "scope": "natural initial save only, no fixture named saves"
+    }
+  ],
+  "offline_save_verifier": "NOT_APPLICABLE no synthetic object created, no before/after named saves",
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "bytes": 8294418,
+      "sha256": "c028210284f96f392f632f79138a9e95b975994f94aa845a67491bc99fbdda4e",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "visual_review": "not required for prereq refusal; no activation claim"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "061ac532001e80dc4c2d613da19c6c8d8a3c9b79c67acf9517bdb79c987c0882",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "visual_review": "not required for prereq refusal; no activation claim"
+    }
+  ],
+  "limits": [
+    "Actual hostile margin guard correctly stopped test before create; no synthetic object, geometry crossing, sr_idle callbacks, release, input pulse or named save occurred. No gameplay mechanism PASS or engine defect inference.",
+    "No physical SDL input, no story mutation. A41 safer genuine seed pending with unchanged/stronger strict actual guard."
+  ]
+}

@@ -1,0 +1,684 @@
+{
+  "status": "A30_EXACT_F5_PACKET_BASELINE_PASS",
+  "receipt_sha256": "d55bda63f06470eea50a34fd4753992e72cc689cd0a2cacbff4284ad678dd347",
+  "story_observer_sha256": "051a14f905d2f13e7797f314d41bacaaf3390714374d5f0d0df36d1d795025b4",
+  "f5": {
+    "filename": "denis - \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 [1].scop",
+    "sha256": "60a5e9fe7d0a82a89c8fefbaaeda848ef7618f29377c87c8c05570b4c3d2b3fc",
+    "bytes": 3884061,
+    "objects": 32708,
+    "registry_sha256": "1b2a50812d521e6774e225d50ae8955131b1dca3fef6e25e33af2796a62a3162",
+    "actor_flags": {
+      "x_first_run": 63471454227230,
+      "testsak_l01_escape": 63471454227230,
+      "sidor_music": 63471454227230,
+      "global_dialogs": 63471454227230,
+      "all_spawn_fix_2": 63471454227230,
+      "all_spawn_fix_3": 63471454227230,
+      "all_spawn_fix_4": 63471454227230,
+      "esc_blockpost_normal": 63471454251500,
+      "intro_dream_done": 63471454251500,
+      "ui_talk_show": 63471454468925,
+      "zvezdochet_talk_start": 63471454491990,
+      "ui_talk_hide": 63471454492535,
+      "acv_real_fail": 63471454493205
+    },
+    "task": {
+      "id": "storyline_eliminate_gunslinger",
+      "owner": 0,
+      "registry_count": 1,
+      "priority": 4294967295,
+      "objectives": [
+        {
+          "index": 0,
+          "state": 1,
+          "kind": 0,
+          "receive_time": 63471454491990,
+          "finish_time": 0,
+          "title": "storyline_escape_eliminate_gunslinger",
+          "description": "storyline_escape_eliminate_gunslinger",
+          "article": "storyline_gunslinger",
+          "article_key": "",
+          "map_object": 65535,
+          "map_type": "",
+          "helper": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "info_conditions": [
+            [
+              "cit_fail_first_task"
+            ],
+            [
+              "acv_has_cheated"
+            ],
+            [],
+            []
+          ]
+        },
+        {
+          "index": 1,
+          "state": 1,
+          "kind": 0,
+          "receive_time": 0,
+          "finish_time": 0,
+          "title": "",
+          "description": "storyline_escape_find_gunslinger",
+          "article": "",
+          "article_key": "",
+          "map_object": 65535,
+          "map_type": "",
+          "helper": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "info_conditions": [
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "index": 2,
+          "state": 1,
+          "kind": 0,
+          "receive_time": 0,
+          "finish_time": 0,
+          "title": "",
+          "description": "storyline_escape_eliminate_gunslinger",
+          "article": "",
+          "article_key": "",
+          "map_object": 65535,
+          "map_type": "",
+          "helper": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "info_conditions": [
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      ],
+      "active_objective": 1,
+      "active_task_names": [
+        "storyline_eliminate_gunslinger",
+        "",
+        ""
+      ],
+      "record_offset": 37576,
+      "record_bytes": 599,
+      "record_sha256": "6f404c4d840f9af478660786476552db9c7019b1952b014a3a04f5f0d254a00c"
+    },
+    "actor_owned": {
+      "1": "device_torch",
+      "2": "device_pda",
+      "39456": "wpn_pm",
+      "39457": "medkit"
+    },
+    "gift_records": {
+      "39456": {
+        "section": "wpn_pm",
+        "name": "wpn_pm39456",
+        "parent": 0,
+        "state_sha256": "0049450a078e859e575cbc53410fd87c991158011791c84f846645e0367d295c"
+      },
+      "39457": {
+        "section": "medkit",
+        "name": "medkit39457",
+        "parent": 0,
+        "state_sha256": "080a836d22920acb934636aa4c808fae0d7c59da9abac657f1d0cc4d149a10f1"
+      }
+    },
+    "restrictors": {
+      "buusty_dialog.koshmar_peshera": {
+        "count": 1,
+        "id": 39458,
+        "section": "space_restrictor",
+        "name": "space_restrictor39458",
+        "parent": 65535,
+        "position": [
+          -136.462646484375,
+          2.6658339500427246,
+          27.6743106842041
+        ],
+        "graph": 2866,
+        "node": 7033,
+        "ini": "[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = {+zvezdochet_talk_start} nil %=buusty_dialog.koshmar_peshera%",
+        "story_id": 4294967295,
+        "spawn_story_id": 4294967295,
+        "shapes": [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              8.0
+            ]
+          ]
+        ],
+        "restrictor_type": 0,
+        "state_sha256": "86aee30fea4aa67b425d54e2a1d352a39b462ec96cb445e22e58d6a468f1ef44"
+      },
+      "arhara_dialog.moroz_sms": {
+        "count": 1,
+        "id": 39459,
+        "section": "space_restrictor",
+        "name": "space_restrictor39459",
+        "parent": 65535,
+        "position": [
+          -225.41287231445312,
+          -20.242475509643555,
+          -147.4199981689453
+        ],
+        "graph": 47,
+        "node": 29122,
+        "ini": "[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = nil %=arhara_dialog.moroz_sms%",
+        "story_id": 4294967295,
+        "spawn_story_id": 4294967295,
+        "shapes": [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              10.350000381469727
+            ]
+          ]
+        ],
+        "restrictor_type": 0,
+        "state_sha256": "e04c0e9475febb9943019a788dcf0d04c6880a0ed7821c88ebf6b2c84722ec2e"
+      },
+      "arhara_dialog.kanal_sms": {
+        "count": 1,
+        "id": 39460,
+        "section": "space_restrictor",
+        "name": "space_restrictor39460",
+        "parent": 65535,
+        "position": [
+          88.97898864746094,
+          -7.537191867828369,
+          305.20001220703125
+        ],
+        "graph": 190,
+        "node": 385782,
+        "ini": "[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = nil %=arhara_dialog.kanal_sms%",
+        "story_id": 4294967295,
+        "spawn_story_id": 4294967295,
+        "shapes": [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              20.049999237060547
+            ]
+          ]
+        ],
+        "restrictor_type": 0,
+        "state_sha256": "ba00eb4f24ab049244fa3368628c84a54b3841757f81325a99b1b4ad6d4d8aaf"
+      },
+      "arhara_dialog.garbage_adren_sms": {
+        "count": 1,
+        "id": 39461,
+        "section": "space_restrictor",
+        "name": "space_restrictor39461",
+        "parent": 65535,
+        "position": [
+          -159.42665100097656,
+          0.015442997217178345,
+          2.049999952316284
+        ],
+        "graph": 318,
+        "node": 59896,
+        "ini": "[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = nil %=arhara_dialog.garbage_adren_sms%",
+        "story_id": 4294967295,
+        "spawn_story_id": 4294967295,
+        "shapes": [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              12.050000190734863
+            ]
+          ]
+        ],
+        "restrictor_type": 0,
+        "state_sha256": "4faf9558ed88350151e7c1b06dc59f697ad884c107a7c335e2631be3b85f8cf7"
+      },
+      "arhara_dialog.gar_naemn_grup1_sms": {
+        "count": 1,
+        "id": 39462,
+        "section": "space_restrictor",
+        "name": "space_restrictor39462",
+        "parent": 65535,
+        "position": [
+          144.3118438720703,
+          -3.507844924926758,
+          146.11000061035156
+        ],
+        "graph": 374,
+        "node": 301238,
+        "ini": "[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = nil %=arhara_dialog.gar_naemn_grup1_sms +sval_naem_grup1%",
+        "story_id": 4294967295,
+        "spawn_story_id": 4294967295,
+        "shapes": [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              8.75
+            ]
+          ]
+        ],
+        "restrictor_type": 0,
+        "state_sha256": "2e0b94148407d29563d45351f52dcbec1d228143eb91fe638ea06e1bd5b48ff1"
+      },
+      "arhara_dialog.lysyi_sms": {
+        "count": 1,
+        "id": 39463,
+        "section": "space_restrictor",
+        "name": "space_restrictor39463",
+        "parent": 65535,
+        "position": [
+          27.440000534057617,
+          1.1100000143051147,
+          231.35000610351562
+        ],
+        "graph": 359,
+        "node": 200762,
+        "ini": "[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = nil %=arhara_dialog.lysyi_sms%",
+        "story_id": 4294967295,
+        "spawn_story_id": 4294967295,
+        "shapes": [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              20.049999237060547
+            ]
+          ]
+        ],
+        "restrictor_type": 0,
+        "state_sha256": "a9db47267748c2dca9724ed6b686e7441e61ffe7ac7e10862c4fd222ce28fb5c"
+      },
+      "arhara_dialog.sidor_piyn_sms1": {
+        "count": 0,
+        "expected_delayed": true
+      }
+    },
+    "marshal_delayed_callback_literal_count": 1,
+    "scope": "Exact authored marker/shape geometry and task record, actor info registry and persisted custody; no native load or full Marshal decoding."
+  },
+  "autosave": {
+    "filename": "\u0423\u0431\u0438\u0442\u044c \u0421\u0442\u0440\u0435\u043b\u043a\u0430.scop",
+    "sha256": "838d8fd54b009165d561d8a1a3bbecb90fbfef7d4968ed01991ab1c87ce7aba3",
+    "bytes": 3884114,
+    "objects": 32709,
+    "registry_sha256": "1b2a50812d521e6774e225d50ae8955131b1dca3fef6e25e33af2796a62a3162",
+    "actor_flags": {
+      "x_first_run": 63471454227230,
+      "testsak_l01_escape": 63471454227230,
+      "sidor_music": 63471454227230,
+      "global_dialogs": 63471454227230,
+      "all_spawn_fix_2": 63471454227230,
+      "all_spawn_fix_3": 63471454227230,
+      "all_spawn_fix_4": 63471454227230,
+      "esc_blockpost_normal": 63471454251500,
+      "intro_dream_done": 63471454251500,
+      "ui_talk_show": 63471454468925,
+      "zvezdochet_talk_start": 63471454491990,
+      "ui_talk_hide": 63471454492535,
+      "acv_real_fail": 63471454493205
+    },
+    "task": {
+      "id": "storyline_eliminate_gunslinger",
+      "owner": 0,
+      "registry_count": 1,
+      "priority": 4294967295,
+      "objectives": [
+        {
+          "index": 0,
+          "state": 1,
+          "kind": 0,
+          "receive_time": 63471454491990,
+          "finish_time": 0,
+          "title": "storyline_escape_eliminate_gunslinger",
+          "description": "storyline_escape_eliminate_gunslinger",
+          "article": "storyline_gunslinger",
+          "article_key": "",
+          "map_object": 65535,
+          "map_type": "",
+          "helper": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "info_conditions": [
+            [
+              "cit_fail_first_task"
+            ],
+            [
+              "acv_has_cheated"
+            ],
+            [],
+            []
+          ]
+        },
+        {
+          "index": 1,
+          "state": 1,
+          "kind": 0,
+          "receive_time": 0,
+          "finish_time": 0,
+          "title": "",
+          "description": "storyline_escape_find_gunslinger",
+          "article": "",
+          "article_key": "",
+          "map_object": 65535,
+          "map_type": "",
+          "helper": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "info_conditions": [
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "index": 2,
+          "state": 1,
+          "kind": 0,
+          "receive_time": 0,
+          "finish_time": 0,
+          "title": "",
+          "description": "storyline_escape_eliminate_gunslinger",
+          "article": "",
+          "article_key": "",
+          "map_object": 65535,
+          "map_type": "",
+          "helper": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "info_conditions": [
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      ],
+      "active_objective": 1,
+      "active_task_names": [
+        "storyline_eliminate_gunslinger",
+        "",
+        ""
+      ],
+      "record_offset": 37576,
+      "record_bytes": 599,
+      "record_sha256": "6f404c4d840f9af478660786476552db9c7019b1952b014a3a04f5f0d254a00c"
+    },
+    "actor_owned": {
+      "1": "device_torch",
+      "2": "device_pda",
+      "39456": "wpn_pm",
+      "39457": "medkit"
+    },
+    "gift_records": {
+      "39456": {
+        "section": "wpn_pm",
+        "name": "wpn_pm39456",
+        "parent": 0,
+        "state_sha256": "d15d577752b5f1a22d078cbb5dc42e0f9c038b0b6f47a0dd117fa8a2e17002eb"
+      },
+      "39457": {
+        "section": "medkit",
+        "name": "medkit39457",
+        "parent": 0,
+        "state_sha256": "080a836d22920acb934636aa4c808fae0d7c59da9abac657f1d0cc4d149a10f1"
+      }
+    },
+    "restrictors": {
+      "buusty_dialog.koshmar_peshera": {
+        "count": 1,
+        "id": 39458,
+        "section": "space_restrictor",
+        "name": "space_restrictor39458",
+        "parent": 65535,
+        "position": [
+          -136.462646484375,
+          2.6658339500427246,
+          27.6743106842041
+        ],
+        "graph": 2866,
+        "node": 7033,
+        "ini": "[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = {+zvezdochet_talk_start} nil %=buusty_dialog.koshmar_peshera%",
+        "story_id": 4294967295,
+        "spawn_story_id": 4294967295,
+        "shapes": [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              8.0
+            ]
+          ]
+        ],
+        "restrictor_type": 0,
+        "state_sha256": "86aee30fea4aa67b425d54e2a1d352a39b462ec96cb445e22e58d6a468f1ef44"
+      },
+      "arhara_dialog.moroz_sms": {
+        "count": 1,
+        "id": 39459,
+        "section": "space_restrictor",
+        "name": "space_restrictor39459",
+        "parent": 65535,
+        "position": [
+          -225.41287231445312,
+          -20.242475509643555,
+          -147.4199981689453
+        ],
+        "graph": 47,
+        "node": 29122,
+        "ini": "[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = nil %=arhara_dialog.moroz_sms%",
+        "story_id": 4294967295,
+        "spawn_story_id": 4294967295,
+        "shapes": [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              10.350000381469727
+            ]
+          ]
+        ],
+        "restrictor_type": 0,
+        "state_sha256": "e04c0e9475febb9943019a788dcf0d04c6880a0ed7821c88ebf6b2c84722ec2e"
+      },
+      "arhara_dialog.kanal_sms": {
+        "count": 1,
+        "id": 39460,
+        "section": "space_restrictor",
+        "name": "space_restrictor39460",
+        "parent": 65535,
+        "position": [
+          88.97898864746094,
+          -7.537191867828369,
+          305.20001220703125
+        ],
+        "graph": 190,
+        "node": 385782,
+        "ini": "[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = nil %=arhara_dialog.kanal_sms%",
+        "story_id": 4294967295,
+        "spawn_story_id": 4294967295,
+        "shapes": [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              20.049999237060547
+            ]
+          ]
+        ],
+        "restrictor_type": 0,
+        "state_sha256": "ba00eb4f24ab049244fa3368628c84a54b3841757f81325a99b1b4ad6d4d8aaf"
+      },
+      "arhara_dialog.garbage_adren_sms": {
+        "count": 1,
+        "id": 39461,
+        "section": "space_restrictor",
+        "name": "space_restrictor39461",
+        "parent": 65535,
+        "position": [
+          -159.42665100097656,
+          0.015442997217178345,
+          2.049999952316284
+        ],
+        "graph": 318,
+        "node": 59896,
+        "ini": "[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = nil %=arhara_dialog.garbage_adren_sms%",
+        "story_id": 4294967295,
+        "spawn_story_id": 4294967295,
+        "shapes": [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              12.050000190734863
+            ]
+          ]
+        ],
+        "restrictor_type": 0,
+        "state_sha256": "4faf9558ed88350151e7c1b06dc59f697ad884c107a7c335e2631be3b85f8cf7"
+      },
+      "arhara_dialog.gar_naemn_grup1_sms": {
+        "count": 1,
+        "id": 39462,
+        "section": "space_restrictor",
+        "name": "space_restrictor39462",
+        "parent": 65535,
+        "position": [
+          144.3118438720703,
+          -3.507844924926758,
+          146.11000061035156
+        ],
+        "graph": 374,
+        "node": 301238,
+        "ini": "[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = nil %=arhara_dialog.gar_naemn_grup1_sms +sval_naem_grup1%",
+        "story_id": 4294967295,
+        "spawn_story_id": 4294967295,
+        "shapes": [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              8.75
+            ]
+          ]
+        ],
+        "restrictor_type": 0,
+        "state_sha256": "2e0b94148407d29563d45351f52dcbec1d228143eb91fe638ea06e1bd5b48ff1"
+      },
+      "arhara_dialog.lysyi_sms": {
+        "count": 1,
+        "id": 39463,
+        "section": "space_restrictor",
+        "name": "space_restrictor39463",
+        "parent": 65535,
+        "position": [
+          27.440000534057617,
+          1.1100000143051147,
+          231.35000610351562
+        ],
+        "graph": 359,
+        "node": 200762,
+        "ini": "[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = nil %=arhara_dialog.lysyi_sms%",
+        "story_id": 4294967295,
+        "spawn_story_id": 4294967295,
+        "shapes": [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              20.049999237060547
+            ]
+          ]
+        ],
+        "restrictor_type": 0,
+        "state_sha256": "a9db47267748c2dca9724ed6b686e7441e61ffe7ac7e10862c4fd222ce28fb5c"
+      },
+      "arhara_dialog.sidor_piyn_sms1": {
+        "count": 1,
+        "id": 39680,
+        "section": "space_restrictor",
+        "name": "space_restrictor39680",
+        "parent": 65535,
+        "position": [
+          -249.14743041992188,
+          -24.800907135009766,
+          -134.54388427734375
+        ],
+        "graph": 7,
+        "node": 10444,
+        "ini": "[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = {-arhara_shaxter_start} nil %=arhara_dialog.sidor_piyn_sms1%",
+        "story_id": 4294967295,
+        "spawn_story_id": 4294967295,
+        "shapes": [
+          [
+            0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              2.200000047683716
+            ]
+          ]
+        ],
+        "restrictor_type": 0,
+        "state_sha256": "69f32cd71e07487473e29c2ea5ecd00a5c1b1a9efe0a5d52456b8e7ce926a665"
+      }
+    },
+    "marshal_delayed_callback_literal_count": 0,
+    "scope": "Exact authored marker/shape geometry and task record, actor info registry and persisted custody; no native load or full Marshal decoding."
+  },
+  "delayed_sidor": "Absent in F5, exact separate authored restrictor 39680 in later autosave. Callback scheduled by original two-second timer; do not require its later ID on reloading F5. Literal count informative only, no Marshal semantic decoding."
+}

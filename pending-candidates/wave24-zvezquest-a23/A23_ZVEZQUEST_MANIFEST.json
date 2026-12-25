@@ -1,0 +1,73 @@
+{
+  "status": "PENDING_EXACT_LUA_12_DRIVER_AND_8_OBSERVER_CONTRACTS_PASS_RUNTIME_NOT_RUN",
+  "scope": "Genuine normal first quest through authentic native kFWD/kUSE/numbered UI accelerator, screenshot-reviewed fixed choice files, no quest flags/action callback/state writes; native ordinary F5 only after observed quest flag + item and task state; no arbitrary commands or OS input.",
+  "source_aliases": {
+    "app": "_appdata_ixray_wave24_safeuiprobe_a19",
+    "scripts": "_op22_wave23_npcprobe_scripts_a13",
+    "config": "_op22_wave24_safeuiprobe_configs_a19",
+    "fsgame_sha256": "811980b78751e6f3953e6af5c9c0c366be4db89a305cf4d7e7375a785a06d75d",
+    "system_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "fsgame_source_scripts": "_op22_wave24_safeuiprobe_scripts_a19",
+    "fsgame_source_app": "_appdata_ixray_wave24_safeuiprobe_a19",
+    "config_canonical_sha256": "753f437c6ac8c82836021fcfdec9aead40e066356ab04f904c6bb7184e6d8271"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave24_questprobe_a23",
+    "scripts": "_op22_wave24_questprobe_scripts_a23",
+    "config": "_op22_wave24_questprobe_configs_a23",
+    "fsgame": "fsgame_wave24_questprobe_a23.ltx",
+    "fsgame_sha256": "48fc8a5044987264e67269f54daa2e53580e67fdb9d9d8d82e0b2520b91a87df"
+  },
+  "binder": {
+    "path": "binders/bind_actor.script",
+    "before_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "after_sha256": "fac100c1597edfa9caa0cef5db30d7a970592824c02f2b77a04d55d8df580057",
+    "patch": "op22-gamedata-a23-zvezquest-binder.patch",
+    "patch_sha256": "69baeb4514df36eef13cd92809fd7b989e9f574ba28d28423796225915dafdfc"
+  },
+  "module": {
+    "path": "op22_zvezquest_a23.script",
+    "sha256": "ed07ad32071c91caf58fa3adad4c98384d2fe8a4232b3e7425abf7834e188898"
+  },
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "expected_core_sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+  "a16_actual_evidence": {
+    "receipt_sha256": "83c5212ad24b39c4bfca2823878d8e7cf34909a37bb68d6ac5f8123178c0facf",
+    "genuine_initial_save_sha256": "edbd8ffb5847e1c029a294df0a38064be7b13010008d3a0b4097292158cc12a5",
+    "actor_HP": 0.05000000074505806,
+    "rad_psy_not_inferred": true
+  },
+  "verification": {
+    "script": "verify_zvezquest.py",
+    "sha256": "a82a2d965c526c5c43f61e4e20a725eda2e25b1f75a99a6d08408df07487f7f2",
+    "game_launched": false,
+    "cases": [
+      "success",
+      "wrong_alias",
+      "blocked",
+      "no_wish",
+      "nomove",
+      "stale",
+      "wrong_partner",
+      "no_review",
+      "unreviewed",
+      "damage",
+      "paused",
+      "dead"
+    ]
+  },
+  "a18_actual_evidence": {
+    "receipt_sha256": "f94018010dfeb6a3d8eb84cee3d381cc054ddfa05fe98339627d527e0a84e47e",
+    "inventory": "PASS",
+    "pulses": 3,
+    "position_delta_m": 0.04294,
+    "stable_stop_delta_m": 3e-05,
+    "real_move_sampled": false
+  },
+  "additional_observer_module": {
+    "path": "op22_a23_story_observer.script",
+    "sha256": "1082e3aef694727b9b3522cbe0ed6d55c357a19f5c2bcf41b88c5d019e6762c2",
+    "source": "pending-candidates/wave24-a23-story-observer/op22_a23_story_observer.script",
+    "status": "Independent actual Lua syntax and 8 guards PASS"
+  }
+}

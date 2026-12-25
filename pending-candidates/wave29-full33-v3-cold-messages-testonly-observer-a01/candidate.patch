@@ -1,0 +1,87 @@
+diff --git a/src/xrGame/ui/UIMessagesWindow.cpp b/src/xrGame/ui/UIMessagesWindow.cpp
+--- a/src/xrGame/ui/UIMessagesWindow.cpp
++++ b/src/xrGame/ui/UIMessagesWindow.cpp
+@@ -14,9 +14,75 @@
+ #include "UIChatWnd.h"
+ #include "../../xrUI/xrUIXmlParser.h"
+ #include "../../xrUI/UIXmlInit.h"
++#include "../../xrUI/Op22UIProfiles.h"
++#include <cctype>
+ #include "UIInventoryUtilities.h"
+ #include "../game_news.h"
+ #include "UIPdaMsgListItem.h"
++
++// OP22 TEST-ONLY Full33 cold messages readback. Do not ship this isolated diagnostic.
++namespace
++{
++xr_string Op22MessagesProbeNormalize(const char* raw)
++{
++    xr_string result = raw ? raw : "";
++    for (char& ch : result)
++        ch = ch == '\\' ? '/' : static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
++    while (result.size() > 2 && result.compare(0, 2, "./") == 0) result.erase(0, 2);
++    while (!result.empty() && result.back() == '/') result.pop_back();
++    return result;
++}
++bool Op22MessagesProbeAliases(const xr_string& root, const xr_string& app,
++    const xr_string& saves, const xr_string& screenshots, const xr_string& scripts, const xr_string& config)
++{
++    const auto exact = [&](const xr_string& actual,const xr_string& expected)
++    {
++        return actual == expected || (!root.empty() && actual == root + "/" + expected);
++    };
++    const auto caseMatch = [&](const char* suffix)
++    {
++        const xr_string prefix = xr_string("_appdata_ixray_wave29_uiprofile_") + suffix;
++        return exact(app,prefix) && exact(saves,prefix + "/savedgames") &&
++            exact(screenshots,prefix + "/screenshots") &&
++            exact(scripts,xr_string("_op22_wave29_uiprofile_scripts_") + suffix) &&
++            exact(config,xr_string("_op22_wave29_uiprofile_configs_") + suffix);
++    };
++    return caseMatch("f3308v3a01") || caseMatch("f3315v3a01");
++}
++bool Op22MessagesProbeGate()
++{
++    if (!pSettings || !LegacyUIFullRosterEnabled() ||
++        !pSettings->line_exist("op22_compatibility","legacy_ui_profile_messages_probe")) return false;
++    const char* gate = pSettings->r_string("op22_compatibility","legacy_ui_profile_messages_probe");
++    if (!gate || xr_strcmp(gate,"true") != 0) return false;
++    const char* paths[] = {"$fs_root$","$app_data_root$","$game_saves$","$screenshots$","$game_scripts$","$game_config$"};
++    xr_string actual[6];
++    for (unsigned i=0;i<6;++i)
++    {
++        if (!FS.path_exist(paths[i])) return false;
++        string_path real;
++        FS.update_path(real,paths[i],"");
++        actual[i]=Op22MessagesProbeNormalize(real);
++    }
++    return Op22MessagesProbeAliases(actual[0],actual[1],actual[2],actual[3],actual[4],actual[5]);
++}
++void Op22MessagesProbeReadback(CUIWindow* owner, CUIGameLog* log, const CUIXml& xml)
++{
++    // This is reached only from the original SP InitScrollView call, after actual initialization.
++    if (!Op22MessagesProbeGate() || !owner || !log) return;
++    static unsigned count=0;
++    if (count>=4) return;
++    ++count;
++    const auto* profile=Op22HudProfiles().Applied();
++    const Frect local=log->GetWndRect();
++    Frect absolute;
++    log->GetAbsoluteRect(absolute);
++    Msg("~ OP22_FULL33_MESSAGES_NATIVE_COLD_INIT seq=%u frame=%u hud=%s xml=%s parent=%d shown=%d pad=%d local=%.3f,%.3f,%.3f,%.3f absolute=%.3f,%.3f,%.3f,%.3f",
++        count,Device.dwFrame,profile ? profile->GetName() : "<none>",xml.m_xml_file_name,
++        log->GetParent()==owner,log->IsShown(),log->HasPad(),
++        local.x1,local.y1,local.x2,local.y2,absolute.x1,absolute.y1,absolute.x2,absolute.y2);
++}
++}
+ 
+ CUIMessagesWindow::CUIMessagesWindow()
+ :m_pChatLog(nullptr),m_pChatWnd(nullptr),m_pGameLog(nullptr)
+@@ -70,6 +136,7 @@
+ 	if ( IsGameTypeSingle() )
+ 	{
+ 		CUIXmlInit::InitScrollView			(xml, "sp_log_list", 0, m_pGameLog);
++        Op22MessagesProbeReadback(this,m_pGameLog,xml);
+ 	}
+ 	else
+ 	{

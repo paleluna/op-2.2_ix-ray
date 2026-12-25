@@ -1,0 +1,46 @@
+{
+  "status": "HOLD_V3_FIRST_RETEST_PLAN_SOURCE_ONLY_ACTUAL_STAGE_AND_ROOT_GO_REQUIRED",
+  "source_v3_manifest_sha256": "411fd0817ff8331f38805e40a73789464ca7b218b472af79917a7dd8e84c10c6",
+  "config_overlay_sha256": "0b7ad0a9aab3f4b5bc6bff1bca43e36f71bfa62550d392930ac13c8906a6c7c4",
+  "source_v3_index_sha256": "26ab5d0170fe554cbaf73fc992b9f5ab75a359e8b18d2ffa3543224d6dc08d08",
+  "source_v3_independent_review_sha256": "9787c17084f07e343682f8ebf6347d85df33c682b4818074095fd4cfcb4a5615",
+  "actual_v2_partial_warm_sha256": "abdcbaa05027350ea19033518c66e922645c6442d9dd7558e8c75f0406f73e86",
+  "actual_v2_partial_cold_sha256": "68e4ac82d47e7d5b123be77e9adb11df5c55e24fdae0df0ef77c4108276838dc",
+  "first": {
+    "case": "F33-03",
+    "manifest": "pending-candidates/wave29-full33-v3-f3303-source-only/manifest.pending.json",
+    "source_sha256": "10430f268704a1267ab5babcbca469953a0129340a9f4aac78066931d328726b",
+    "source_original_pair": "cop_v3/alter_medium",
+    "timing": "1350 warm,1050 cold +300 measured, actual 30fps",
+    "expected_visual": "Warm actual apply_hud and cold actual baseline_hud show authored legible ammo icon/count/text in the same original CoP v3 placement. Compare exact old partial V2 crop to new actual capture and original source preview; preserve health/armor layer, same actual actor/weapon and original original alpha/texture, no crop geometry modifications or color changes. Source hosted DDS overlap logical static_ammo rect866,733..1014,763 and icon866,717..926,757 at 1920x1080 authored virtual base; do not treat source preview as actual gameplay or use fake foreground. Require actual native screenshot visual reviewer, per-ID original atlas, original callback lifecycle, unchanged native custody 17 and five quick references, cfg restore. If current native stock color also faint separate actual cause, HOLD not false visual PASS."
+  },
+  "affected_retest_and_controls": [
+    {
+      "case": "F33-17",
+      "source_manifest": "pending-candidates/wave29-full33-v3-f3317-source-only/manifest.pending.json",
+      "source_sha256": "4f54f749174b81ea62c866d08292bc3e4013765ea7e312e0115def170c11d5d7",
+      "why": "previous qualified P0 CoP root draw order now intentionally changed under feature gate, include original cop/project_x_medium pair"
+    },
+    {
+      "case": "F33-01",
+      "source_sha256": "a310aba9c4fbfdd4e1c1bbac0275fb4267bd50f9f4f2982339709cbcc013565c",
+      "why": "Advancer previous actual pass but overlapping health frame source risk; verify order parity remains visually good"
+    },
+    {
+      "case": "F33-08",
+      "source_sha256": "30471d81d094bcf2bcf4833e940fcc8f1a66654c51c8d356ff4b48b575bee3c2",
+      "why": "CoP v2 affected and separate cold-only messages observer later"
+    },
+    {
+      "case": "F33-11",
+      "source_sha256": "fd83dcb68036665cf044decc6570c8e9594ab48b587f8fefabef7c32bb2f16fb",
+      "why": "Oracle New health overlay alpha255 source risk; actual legible ammo and original raw zero placeholders"
+    },
+    {
+      "case": "F33-02",
+      "source_sha256": "8576c3e8de5c2101470f2698356986fef1707348df2b07544aa0a41cb4ca72ae",
+      "why": "Previously actual Asket/Alter Light, new gate true but exact allowlist excludes; representative unaffected native/UI control, prior proof remains scoped if exact behavior"
+    }
+  ],
+  "normal_full33_registration_hold": "All actual requested profiles and affected re-tests complete, gate-off actual, representative unaffected gate-on, separate cold messages proof, no test observer shipped, final independent receipt+root GO."
+}

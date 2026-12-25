@@ -1,0 +1,1387 @@
+--небольшие настройки, значения по умолчанию, перекрываются значениями из конфига, длинныйМнемоническийИндентификатор в данном случае лучше чем длн_мн_инд, как по мне
+local ignoreFullConditionItem=false --не выводить 100% значение состояние оружия и брони
+local ignoreMostGroupSelection=false --игнорировать выбор единичной группы при открытии рюкзака
+local changeFilterOnTransfer=true --изменять фильтр при перемещении итемов
+local showWeightInSpot=true  --показывать вес в мапспоте для каждого итема
+local showGGDynamicName=false --показывать динамическое имя ГГ в заголовке 
+
+--всяко разно
+local systemIniReader=ini_reader.iniReader()
+local itemElector
+local artefactInformer
+MAXCAPACITY=6000 --7000 --вместимость хранилища , в xml задано статически
+MAPSPOTTYPE="habar_location_safe"
+LINESONSCREEN=38 --количество линий на экране ПДА для спота
+
+local item_has_condition_types={
+	[1]=true,
+	[2]=true,
+	[4]=true,
+	[5]=true,
+	[7]=true,
+	[9]=true
+}
+
+class "StorageViewer" (CUIScriptWnd)
+function StorageViewer:__init(binderObject) super()
+	if itemElector==nil then 	--определитель типов итемов , singleton 
+		itemElector=safe_ItemElector.GetItemElectorClass()
+	end
+	if artefactInformer==nil then --информация о артефактах , singleton
+		artefactInformer=safe_ArtefactInformer.GetArtefactInformerClass()
+	end
+	-- модификаторы
+	self.shiftPressed=false 
+	self.controlPressed=false
+	--инфо о хранилище
+	self.classname="StorageViewer"
+	--читаем параметры
+	local reader=ini_reader.iniReader("misc\\safe_config.ltx")
+	--узнать имя переменной без изъ....ва нельзя, посему как строка
+	ignoreFullConditionItem=reader:readBool(self.classname,"ignoreFullConditionItem",ignoreFullConditionItem) 
+	ignoreMostGroupSelection=reader:readBool(self.classname,"ignoreMostGroupSelection",ignoreMostGroupSelection)  
+	changeFilterOnTransfer=reader:readBool(self.classname,"changeFilterOnTransfer",changeFilterOnTransfer)  
+	showWeightInSpot=reader:readBool(self.classname,"showWeightInSpot",showWeightInSpot) 
+	showGGDynamicName=reader:readBool(self.classname,"showGGDynamicName",showGGDynamicName) 
+	--последнее выбранное инфоокно
+	self.lastSelectedWindow=nil
+	--данные из биндера
+	self.last_selected_list=nil
+	self.binderObject=binderObject
+	self.storage_data=keyvals("storages"):get(self.binderObject.storageID,{})
+	self.storage_config=keyvals("storages_config"):get(self.binderObject.storageID,{})
+	self.binderDataSize=self:GetDataSize(self.storage_data)
+	--размер данных в биндере
+	self.ActorInventory={}
+	self:InitControls()
+	self:InitCallbacks()
+	self:FillActorInventory()
+	local mostGroupIndex=0
+	if not ignoreMostGroupSelection then
+	--выбираем единственную группу в рюкзаке
+		mostGroupIndex=self:CalcMostGroup()
+	end
+	self:FilterSelectionChange(self.actor_inv,true,mostGroupIndex)
+	self:FilterSelectionChange(self.storage_inv,true,mostGroupIndex)
+	give_info("biznes_remove_special_item") --устанавливаем на весь сеанс спец флаг
+	give_info("save_prohibited")
+	give_info("ui_rukzak")
+	--log("open "..self.binderObject.storageID)
+	op22_a34_safe_storage.viewer_open(self)
+end
+
+function StorageViewer:GetDataSize(data_table)
+	local size=0
+	for itype,items in pairs(data_table) do
+		for index,data in pairs(items) do
+			size=size+data.section:len()+3*4
+		end
+	end
+	return size
+end
+
+local skip_begin_words={
+	translate("ui_skip_ammo_word"),
+	translate("ui_skip_grenade_word"),
+	translate("ui_skip_silencer_word"),
+	translate("ui_skip_scope_word"),
+	translate("ui_skip_box_word")
+}
+--закрытие хранилища
+function StorageViewer:CloseViewer()
+	op22_a34_safe_storage.viewer_close_begin(self)
+	--если раньше была метка - удаляем
+	del_map_spot(self.binderObject.object:id(), MAPSPOTTYPE)
+	local totalSpotTexts={}
+	local linesCount=0
+	local singleLine=false
+	for itype,tbl in pairs(self.storage_data) do
+		local unSortedSection={}
+		if tbl then
+			for index,data in pairs(tbl) do
+				if data.section then
+					--заодно переформировываем текст мапспота
+					local descFromIni=systemIniReader:readTranslatedString(data.section,"inv_name")
+					local weight,weightTotal=self:GetWeight(data.section,itype,data.params.count)
+					if not descFromIni then
+						descFromIni="empty"
+					end
+					if unSortedSection[descFromIni] then
+						local currentDesc=unSortedSection[descFromIni]
+						unSortedSection[descFromIni]={count=currentDesc.count+data.params.count,weight=currentDesc.weight+weightTotal}
+					else
+						unSortedSection[descFromIni]={count=data.params.count,weight=weightTotal}
+					end	
+					--считаем количество линий
+					linesCount=linesCount+1
+				end	
+			end
+			totalSpotTexts[itype]=unSortedSection
+		end
+	end
+	--размещаем мапспот
+	if linesCount > LINESONSCREEN then --если не влазит на экран, помещаем все в одну строку
+		singleLine=true
+	end
+	local spotText=""
+	local getTypeColor=function(itemType) --цвета в споте
+		if itemType==1 then --weapons
+			return "%c[254,243,122,11]"
+		elseif itemType==2 then --ammos
+			return "%c[254,129,129,11]"
+		elseif itemType==3 then --grenades
+			return "%c[208,100,100,255]"
+		elseif itemType==4 then --outfits
+			return "%c[100,200,200,1]"
+		elseif itemType==5 then --kits
+			return "%c[0,128,64,1]"
+		elseif itemType==6 then --medics
+			return "%c[128,128,192,1]"
+		elseif itemType==7 then --artefacts
+			return "%c[207,255,085,085]"
+		elseif itemType==8 then --mparts
+			return "%c[50,1,150,1]"
+		elseif itemType==9 then --others
+			return "%c[208,100,100,255]"
+		else
+			return "%c[default]"
+		end
+	end
+	local delimiterSection=", " --"\\n" --разделитель в секции
+	local delimiterTotal=" \\n" --разделитель секций
+	if singleLine then
+		delimiterSection=", "
+		--delimiterTotal=" , " --некрасиво...
+	end
+	local totalWeight=0
+	local totalCount=0
+	for index,unsortedSpotTexts in table.spairs(totalSpotTexts) do
+		local stripped={}
+		local text=""
+		for desc,params in table.spairs(unsortedSpotTexts) do --сортируем дескрипшины по алфавиту
+			local weightText=""
+			local part="unstripped"
+			totalWeight=totalWeight+params.weight
+			totalCount=totalCount+params.count
+			if showWeightInSpot then --если надо - добавляем вес группы вещей
+				weightText=params.weight..translate("ui_inv_aw_kg")
+			end
+			for __,sw in ipairs(skip_begin_words) do
+				local spart=utf8.sub(desc,1,utf8.len(sw))
+				op22_a34_safe_storage.viewer_encoding(self,desc,sw,spart)
+				if utf8.ncasecmp(spart,sw)==0 then
+					desc=utf8.sub(desc,utf8.len(sw)+2,utf8.len(desc))
+					part=spart
+				end
+			end
+			if params.count>1 then
+				text=string.format("%s (%i%s",desc,params.count,iif(weightText~=""," "..weightText..")",")")) --если в группе много итемов
+			else
+				text=string.format("%s%s",desc,iif(weightText~="","("..weightText..")","\t")) --\t костыль для непустой строки.... рррррр....
+			end
+			if not stripped[part] then
+				stripped[part]={}
+			end
+			table.insert(stripped[part],text)
+		end
+		for part,tbl_txt in pairs(stripped) do
+			local txt_section=""
+			for __,txt in ipairs(tbl_txt) do
+				if txt_section=="" then
+					txt_section=(part~="unstripped" and (part..": ") or "")..txt
+				else
+					txt_section=txt_section..delimiterSection..txt
+				end
+			end
+			txt_section=getTypeColor(index)..txt_section..getTypeColor(0)
+			if spotText~="" then
+				spotText=spotText..delimiterTotal..txt_section
+			else
+				spotText=txt_section
+			end
+		end
+	end
+	
+	if spotText=="" then
+		spotText=translate("txt_safe_empty_storage")
+	else
+		spotText=translate("ui_storage_total").." "..totalCount.." "..translate("ui_storage_items")..", "..math.round(totalWeight,2).." "..translate("ui_inv_aw_kg")..".\\n"..spotText --добавляем общий вес рюкзака
+	end	
+	map_spot(self.binderObject.object:id(), MAPSPOTTYPE,spotText)
+	disable_info("biznes_remove_special_item")
+	disable_info("save_prohibited")
+	give_info("ui_rukzak_hide")
+	op22_a34_safe_storage.viewer_close_end(self)
+	--log("close "..self.binderObject.storageID)
+end
+
+--выбираем основную группу в рюкзаке
+function StorageViewer:CalcMostGroup() 
+	local prevGroup=0
+	for index,data in pairs(self.storage_data) do--есть ли у нас несколько групп? проверим количество в каждой, посчитав в каждом типе итемов
+		local itemsCount=table.size(data)
+		if itemsCount~=0 then
+			if prevGroup==0 then
+				prevGroup=index --есть только одна группа в рюкзаке
+			else
+				return 0 --иначе все группы
+			end
+		end
+	end
+	return prevGroup 
+end
+
+--забираем все из хранилища
+function StorageViewer:TakeAllFromStorage()
+	give_info("biznes_remove_special_item")
+	for itype,items in pairs(self.storage_data) do
+		if items then
+			for __,data in pairs(items) do
+				if data.section then
+					local itemType=data.params.itype
+					local itemsCount=data.params.count
+					local boxSize=1
+					--спавним итемы в инвентаре актора
+					local is_ammo=(itemType==2 or itemType==3) and data.section~="detonator"
+					if is_ammo then --спавн патронов					
+						boxSize=systemIniReader:readUInt(data.section,"box_size")
+						if not boxSize then
+							boxSize=1
+						end
+						self:SpawnAmmoItem(data.section,itemsCount,boxSize)
+					else --спавн других итемов 
+						for c=1,itemsCount do 
+							self:SpawnOrdinaryItem(data.section,data.params.condition,itemType)
+						end
+					end
+				end	
+			end
+		end
+	end
+	--добавляем в инвентарь игрока пустой рюкзак
+	create("treasure_item",db.actor:position(), db.actor:level_vertex_id(), db.actor:game_vertex_id(), db.actor:id())
+	--закрываем UI
+	self:GetHolder():start_stop_menu(self, true)
+	--удаляем с уровня хранилище
+	safe_StealManager.GetStealManagerClass():UnRegisterStorage(self.binderObject.object:id())
+	local storageObject=server_object(self.binderObject.object:id())
+	if storageObject then
+		release(storageObject)
+	end
+	keyvals("storages"):remove(self.binderObject.storageID)
+	keyvals("storages_config"):remove(self.binderObject.storageID)
+	self.storage_data=nil
+	self.storage_config=nil
+	disable_info("biznes_remove_special_item")
+	disable_info("save_prohibited")
+	give_info("ui_rukzak_hide")
+	--log("remove "..self.binderObject.storageID)
+end
+
+--спавн в инвентори актора патронов
+function StorageViewer:SpawnAmmoItem(itemSection,transferCount,boxSize)
+	local newIds={}
+	local transferred=0
+	while transferred+boxSize<=transferCount do --спавн по полной пачке патронов
+		local sobj=create(itemSection,db.actor:position(), db.actor:level_vertex_id(), db.actor:game_vertex_id(), db.actor:id())
+		newIds[sobj.id]=true
+		transferred=transferred+boxSize
+	end
+	if transferred<transferCount then --осталась неполная пачка
+		transferred=transferCount-transferred
+		local sobj=ai:create_ammo(itemSection,db.actor:position(), db.actor:level_vertex_id(), db.actor:game_vertex_id(), db.actor:id(),transferred) -- число патронов
+		newIds[sobj.id]=true
+	end
+	return newIds
+end
+
+--спавн в инвентори актора итема, отличного от патронов
+function StorageViewer:SpawnOrdinaryItem(section,condition,itemType)
+	local sobj=create(section,db.actor:position(), db.actor:level_vertex_id(), db.actor:game_vertex_id(), db.actor:id())
+	condition=condition/100
+	if item_has_condition_types[itemType] then
+		level.client_spawn_manager():add(sobj.id, 0, 
+			function (cond, id, obj)
+				obj:set_condition(cond)
+				if itemType==1 then
+					if obj:section()=="wpn_shmel" then --РПО
+						obj:set_ammo_elapsed(iif(cond==0,0,1))
+					else
+						obj:set_ammo_elapsed(0) --у заспавненного оружия чистим магазин
+					end
+				end
+			end
+		, condition)
+	end
+	return sobj.id
+end										
+										
+--рисуем инвентарь хранилища в листе
+function StorageViewer:PaintStorageInventoryItems(filterIndex)
+	if filterIndex~= 0 then
+		self.storage_inv.list:AddItem(separator(filterIndex,self.storage_inv))
+		self:PaintTable(self.storage_data[filterIndex],self.storage_inv)
+	else
+		for index,data in table.spairs(self.storage_data) do
+			self.storage_inv.list:AddItem(separator(index,self.storage_inv))
+			self:PaintTable(data,self.storage_inv)
+		end
+	end
+end
+
+--рисуем инвентарь актора в листе
+function StorageViewer:PaintActorInventoryItems(filterIndex)	
+	if filterIndex~= 0 then
+		self.actor_inv.list:AddItem(separator(filterIndex,self.actor_inv))	
+		self:PaintTable(self.ActorInventory[filterIndex],self.actor_inv)
+	else
+		for index,data in pairs(self.ActorInventory) do
+			self.actor_inv.list:AddItem(separator(index,self.actor_inv))
+			self:PaintTable(data,self.actor_inv)
+		end
+	end
+end
+
+--рисуем список итемов в контроле
+function StorageViewer:PaintTable(items,paintControl)
+	--таблица для сортировки
+	if not items then
+		return
+	end
+	local sortedItems={}
+	for index,data in pairs(items) do
+		local descFromIni=systemIniReader:readTranslatedString(data.section,"inv_name")
+		if not descFromIni then
+			descFromIni="unknow section in configs "..data.section
+		end
+		table.insert(sortedItems,InventoryListItem(descFromIni,data,index,paintControl))
+	end
+	
+	table.sort(sortedItems,
+		function (i1,i2) 
+			return i1.column1:GetText() < i2.column1:GetText()  
+		end
+	)
+	table.foreach(sortedItems,
+		function(i,k) 
+			paintControl.list:AddItem(k) 
+		end
+	)
+end
+
+--заполняем таблицу инвентаря актора
+function StorageViewer:FillActorInventory()
+	--пропускаем итемы в слотах
+	local excludeItems={}
+	for slot=0,op22_compat.slot_count()-1 do
+		local item=db.actor:item_in_slot(slot)
+		if item then
+			excludeItems[item:id()]=true
+		end
+	end
+	--посчитаем максимальный вес инвентаря ГГ
+	local maxWeight=80 --[[ макс вес актора без брони ]] 
+	local outfit = db.actor:item_in_slot(op22_compat.slots.OUTFIT) --параметр увеличения веса брони
+	if outfit and outfit:section() then 
+		local section=outfit:section()
+		if systemIniReader:SectionExist(section) and systemIniReader:LineExist(section, "additional_inventory_weight") then 
+			local diff = level.get_game_difficulty()
+			local cond = outfit:condition()
+			maxWeight =maxWeight + systemIniReader:readFloat(section, "additional_inventory_weight")*(cond+(1-cond)*(3-diff)/3) -- вес в зависимости от уровня сложности
+		end
+	end
+	self.maxWeight=math.round(maxWeight,2)
+	--	таблицы типов итемов
+	local wpns={}
+	local ammos={}
+	local grenades={}
+	local others={}
+	local outfits={}
+	local medics={}
+	local kits={}
+	local artefacts={}
+	local mparts={}
+	local currentWeight=0 --текущий вес итемов в инвентаре
+	local add_ammo_item=function(item,data_table,custom_type)
+		local ammoSize=safe_utils.GetAmmoSizeByObj(item)
+		if ammoSize==0 then
+			ammoSize=1
+		end
+		local cond_d=item:section()=="detonator" and math.modf(math.round(item:condition(),2)*100) or 100
+		self:InsertToTableGrouped(data_table,item:section(),custom_type,cond_d,item:id(),ammoSize)
+		local weightSingle,weightTotal=self:GetWeight(item:section(),2,ammoSize)
+		currentWeight=currentWeight+weightTotal
+	end
+	db.actor:iterate_inventory(
+		function (dummy, item) 
+			local excluded = db.actor:item_in_belt(item:id()) or --пропускаем итемы на поясе 
+						itemElector:is_quest_item(item) or -- пропускаем с установенным параметром quest_item=true 
+						excludeItems[item:id()] --пропускаем в слотах
+			if not excluded then
+				if itemElector:is_weapon(item) then --это оружие
+					local condition=math.modf(math.round(item:condition(),2)*100)
+					self:InsertToTableGrouped(wpns,item:section(),1,condition,item:id())
+					local weightSingle,weightTotal=self:GetWeight(item:section(),1,1)
+					currentWeight=currentWeight+weightTotal
+					local ammoInMagazineSection,ammoInMagazineCount=safe_utils.GetCurrentAmmoTypeInMagazine(item)
+					if ammoInMagazineSection~=nil then --пытаемся посчитать вес патронов в стволе
+						local w1,w2=self:GetWeight(ammoInMagazineSection,2,ammoInMagazineCount)
+						currentWeight=currentWeight+w2
+					end
+				elseif itemElector:is_ammo(item) then --это боеприпас
+					add_ammo_item(item,ammos,2)
+				elseif itemElector:is_grenade(item) then --это гранаты
+					add_ammo_item(item,grenades,3)
+				elseif itemElector:is_outfit(item) then --это броня
+					local condition=math.modf(math.round(item:condition(),2)*100)
+					self:InsertToTableGrouped(outfits,item:section(),4,condition,item:id())					
+					local weightSingle,weightTotal=self:GetWeight(item:section())
+					currentWeight=currentWeight+weightTotal
+				elseif itemElector:is_kit(item)	then --это обвес
+					local condition=math.modf(math.round(item:condition(),2)*100)
+					self:InsertToTableGrouped(kits,item:section(),5,condition,item:id())
+					local weightSingle,weightTotal=self:GetWeight(item:section())
+					currentWeight=currentWeight+weightTotal
+				elseif itemElector:is_medics(item) then --это что то медицинское
+					self:InsertToTableGrouped(medics,item:section(),6,100,item:id())	
+					local weightSingle,weightTotal=self:GetWeight(item:section())
+					currentWeight=currentWeight+weightTotal					
+				elseif itemElector:is_artefact(item)	then --это артефакт
+					local condition=math.modf(math.round(item:condition(),2)*100)
+					self:InsertToTableGrouped(artefacts,item:section(),7,condition,item:id())
+					local weightSingle,weightTotal=self:GetWeight(item:section())
+					currentWeight=currentWeight+weightTotal
+				elseif itemElector:is_mpart(item) then --это части мутантов
+					self:InsertToTableGrouped(mparts,item:section(),8,100,item:id())
+					local weightSingle,weightTotal=self:GetWeight(item:section())
+					currentWeight=currentWeight+weightTotal
+				else --все остальное
+					-- local custom_type=itemElector:get_custom_type(item)
+					-- if custom_type==2 then
+						-- add_ammo_item(item,others,9)
+					-- else
+						local condition=math.modf(math.round(item:condition(),2)*100)
+						self:InsertToTableGrouped(others,item:section(),9,condition,item:id())
+						local weightSingle,weightTotal=self:GetWeight(item:section())
+						currentWeight=currentWeight+weightTotal
+					--end
+				end
+			else
+				local weightSingle,weightTotal=self:GetWeight(item:section())
+				currentWeight=currentWeight+weightTotal
+			end
+		end
+	,db.actor)
+	self.ActorInventory[1]=wpns			
+	self.ActorInventory[2]=ammos
+	self.ActorInventory[3]=grenades
+	self.ActorInventory[4]=outfits		
+	self.ActorInventory[5]=kits
+	self.ActorInventory[6]=medics
+	self.ActorInventory[7]=artefacts	
+	self.ActorInventory[8]=mparts
+	self.ActorInventory[9]=others	
+	self.currentWeight=math.round(currentWeight,1)
+	self.actor_inv.weight_caption:SetText(translate("ui_storage_total").." "..self.currentWeight.." "..translate("ui_storage_from").." "..self.maxWeight.." "..translate("ui_inv_aw_kg"))
+end
+
+function StorageViewer:GetItemIndex(storage,itemSection,itemCondition)
+	local findex
+	if storage then
+		for index,data in pairs(storage) do
+			if data.section==itemSection and data.params.condition==itemCondition then
+				findex=index
+				break
+			end
+		end 
+	end
+	return findex
+end
+
+--заполнение таблицы для хранения 
+function StorageViewer:InsertToTableGrouped(tbl,itemKey,itemType,itemCondition,itemId,itemsCount)
+	if itemsCount==nil then
+		itemsCount=1
+	end
+	if not tbl then
+		tbl={}
+	end
+	local findex=self:GetItemIndex(tbl,itemKey,itemCondition)
+	if findex then
+		tbl[findex].params.count=tbl[findex].params.count+itemsCount
+		if itemId then --id для будущего удаления
+			if not tbl[findex].itemsIds[itemId] then
+				tbl[findex].itemsIds[itemId]=true
+			end	
+		end
+	else
+		local new_table={
+			["section"]=itemKey,
+			["params"]={
+				["itype"]=itemType,
+				["condition"]=itemCondition,
+				["count"]=itemsCount
+			}
+		}
+		if itemId then
+			new_table["itemsIds"]={[itemId]=true}
+		end
+		findex=generate_uuid()
+		tbl[findex]=new_table
+	end
+	return findex
+end
+
+--заполняем список фильтров
+function StorageViewer:FillComboboxList(filter)
+	local index=0
+	while true do
+		local ini_text="txt_safe_filter_"..index
+		local description=translate(ini_text)
+		if description ~= ini_text then
+			filter.list_frame.list:AddItem(FilterListItem(description))
+		else
+			break
+		end
+		index=index+1
+	end
+	if filter.index>index then
+		filter.index=0
+	end
+	filter:SetText(filter.list_frame.list:GetItem(filter.index).desc)
+end
+
+--рисуем UI элементы
+function StorageViewer:InitControls()
+   	self:Init(0,0,1024,768)
+	self:SetAutoDelete(true)
+	self:SetFont(GetFontMedium())
+	self:SetWindowName("StorageViewer")
+	self.xml = CScriptXmlInit()
+	self.xml:ParseFile("safe_storage_viewer.xml")
+	
+	-- рисуем "инвентарь актора"
+	self.actor_inv=self.xml:InitFrame("actor_inv", self)
+	self.actor_inv.inventory_info={desc="actorinventory"} --load inventory
+    self.actor_inv.caption=self.xml:InitLabel("actor_inv:caption", self.actor_inv)
+	if showGGDynamicName then
+		self.actor_inv.caption:SetText(user_name())
+	else
+		self.actor_inv.caption:SetText(translate("name_mechenii_small"))
+	end	
+	--список итемов
+	self.actor_inv.background=self.xml:InitFrame("actor_inv:background_frame",self.actor_inv)
+	self.xml:InitFrame("actor_inv:background_frame:vert_separator",self.actor_inv.background)
+	self.xml:InitFrame("actor_inv:background_frame:vert_separator2",self.actor_inv.background)
+	self.actor_inv.background.column1=self.xml:InitLabel("actor_inv:background_frame:column1", self.actor_inv.background)
+	self.actor_inv.background.column1:SetText(translate("txt_safe_column1"))
+	self.actor_inv.background.column2=self.xml:InitLabel("actor_inv:background_frame:column2", self.actor_inv.background)
+	self.actor_inv.background.column2:SetText(translate("txt_safe_column2"))
+	self.actor_inv.background.column3=self.xml:InitLabel("actor_inv:background_frame:column3", self.actor_inv.background)
+	self.actor_inv.background.column3:SetText(translate("txt_safe_column3"))
+	
+	self.actor_inv.weight_caption=self.xml:InitLabel("actor_inv:weight_caption", self.actor_inv)
+	
+	self.actor_inv.list=self.xml:InitList("actor_inv:background_frame:list",self.actor_inv.background)
+	self.actor_inv.list:ShowSelectedItem(true)
+	self:Register(self.actor_inv.list,"actor_inv.list")
+	-- фильтр
+	self.actor_inv.filter=self.xml:Init3tButton("actor_inv:filter",self.actor_inv)
+	self:Register(self.actor_inv.filter,"actor_inv.filter")
+	self.actor_inv.filter.parent=self.actor_inv
+	self.actor_inv.filter.index=0
+	-- рисуем выпадающий список 
+	self.actor_inv.filter.list_frame=self.xml:InitFrame("actor_inv:filter:list_frame",self.actor_inv)
+	--список строиться относительно координат фрейма списка
+	self.actor_inv.filter.list_frame.list=self.xml:InitList("actor_inv:filter:list_frame:list",self.actor_inv.filter.list_frame) 
+	self.actor_inv.filter.list_frame.list:ShowSelectedItem(true)
+	self.actor_inv.filter.list_frame:Show(false)
+	self:Register(self.actor_inv.filter.list_frame.list,"actor_inv.filter.list")
+	-- заполняем данными список и тектс фильтра
+	self:FillComboboxList(self.actor_inv.filter)
+
+	
+	-- рисуем "инвентарь стораджа"
+	self.storage_inv=self.xml:InitFrame("storage_inv",self)
+	self.storage_inv.inventory_info={desc="storageinventory"}
+    self.storage_inv.caption=self.xml:InitLabel("storage_inv:caption", self.storage_inv)
+	local desc=translate("txt_safe_storage_short_name")
+	self.storage_inv.caption:SetText(desc)
+	--список итемов
+	self.storage_inv.background=self.xml:InitFrame("storage_inv:background_frame",self.storage_inv)
+	self.xml:InitFrame("storage_inv:background_frame:vert_separator",self.storage_inv.background)
+	self.xml:InitFrame("storage_inv:background_frame:vert_separator2",self.storage_inv.background)
+	self.storage_inv.list=self.xml:InitList("storage_inv:background_frame:list",self.storage_inv.background)
+	self.storage_inv.background.column1=self.xml:InitLabel("storage_inv:background_frame:column1", self.storage_inv.background)
+	self.storage_inv.background.column1:SetText(translate("txt_safe_column1"))
+	self.storage_inv.background.column2=self.xml:InitLabel("storage_inv:background_frame:column2", self.storage_inv.background)
+	self.storage_inv.background.column2:SetText(translate("txt_safe_column2"))
+	self.storage_inv.background.column3=self.xml:InitLabel("storage_inv:background_frame:column3", self.storage_inv.background)
+	self.storage_inv.background.column3:SetText(translate("txt_safe_column3"))
+	self.xml:InitFrame("storage_inv:background_frame:frame_filling_back",self.storage_inv.background)
+	self.storage_inv.background.frame_filling=self.xml:InitProgressBar("storage_inv:background_frame:frame_filling",self.storage_inv.background)
+	self.storage_inv.background.frame_filling:SetRange(0,MAXCAPACITY)
+	self.storage_inv.background.frame_filling:SetProgressPos(self.binderDataSize)
+	self.storage_inv.list:ShowSelectedItem(true)
+	self:Register(self.storage_inv.list,"storage_inv.list")
+	-- рисуем "фильтр инвентаря стораджа"
+	self.storage_inv.filter=self.xml:Init3tButton("storage_inv:filter",self.storage_inv)
+	self:Register(self.storage_inv.filter,"storage_inv.filter")
+	self.storage_inv.filter.parent=self.storage_inv
+	self.storage_inv.filter.index=0
+	--выпадающий список 
+	self.storage_inv.filter.list_frame=self.xml:InitFrame("storage_inv:filter:list_frame",self.storage_inv)
+	--список строиться относительно координат фрейма списка
+	self.storage_inv.filter.list_frame.list=self.xml:InitList("storage_inv:filter:list_frame:list",self.storage_inv.filter.list_frame) 
+	self.storage_inv.filter.list_frame.list:ShowSelectedItem(true)
+	self.storage_inv.filter.list_frame:Show(false)
+	self:Register(self.storage_inv.filter.list_frame.list,"storage_inv.filter.list")
+	-- заполняем данными список и текст фильтра
+	self:FillComboboxList(self.storage_inv.filter)
+	--кнопка "забрать все" из хранилища
+	self.storage_inv.take_all=self.xml:Init3tButton("storage_inv:take_all",self.storage_inv)
+	self:Register(self.storage_inv.take_all,"storage_inv.take_all")
+	
+	--рисуем "информация о выделеном"
+	self.info_box=self.xml:InitFrame("info_box",self)
+	self.info_box.item_icon=self.xml:InitFrame("info_box:item_icon",self.info_box)
+	self.info_box.frame_name=self.xml:InitLabel("info_box:frame_name",self.info_box) 
+	self.info_box.scroll=self.xml:InitScrollView("info_box:scroll_frame",self.info_box) 
+	
+	self.info_box.frame_description=self.xml:InitStatic("info_box:scroll_frame:frame_description",self.info_box.scroll) 
+	self.info_box.frame_condition=self.xml:InitProgressBar("info_box:frame_condition",self.info_box)
+	self.info_box.frame_cost=self.xml:InitLabel("info_box:frame_cost",self.info_box)
+	self.info_box.frame_weight=self.xml:InitLabel("info_box:frame_weight",self.info_box)
+
+	--памятка 
+	self.info_transfer=self.xml:InitFrame("info_transfer",self)
+	self.info_transfer.frame_text=self.xml:InitStatic("info_transfer:frame_text",self.info_transfer)
+	self.info_transfer.frame_text:SetText(translate("txt_safe_transfer_info"))
+
+	self.message_box = CUIMessageBoxEx()
+	self:Register(self.message_box, "message_box")	
+	self.message_box:Init("message_box_error_safe")
+	
+	self.message_box1 = CUIMessageBoxEx()
+	self:Register(self.message_box1, "message_box1")	
+	self.message_box1:Init("msg_box_patch_download_success")
+	self.message_box1:SetText(translate("ui_change_msg_open_tool"))
+	self:AddCallback("message_box1", ui_events.MESSAGE_BOX_YES_CLICKED,self.confirm_change_tool_ui,self)
+
+	self:Register(self.xml:Init3tButton("info_transfer:btn_change_ui", self.info_transfer),"btn_change_ui")
+	self:AddCallback("btn_change_ui", ui_events.BUTTON_CLICKED, function()
+		self:GetHolder():start_stop_menu(self.message_box1, true)
+	end, self)
+end
+
+function StorageViewer:confirm_change_tool_ui()
+	self.binderObject:change_tool_ui(self)
+end
+
+--калбеки
+function StorageViewer:InitCallbacks()
+	--self:AddCallback("StorageViewer", ui_events.WINDOW_START_DIALOG, function() log("WINDOW_START_DIALOG") end,  self)  
+	op22_a34_safe_storage.viewer_close_registration(self)
+	self:AddCallback("StorageViewer", ui_events.WINDOW_STOP_DIALOG, function() 
+		self:CloseViewer() 
+	end,  self)  
+	
+	self:AddCallback("actor_inv.filter", ui_events.BUTTON_CLICKED, self.FilterButtonClicked,  self.actor_inv.filter)  
+	self:AddCallback("actor_inv.filter.list", ui_events.LIST_ITEM_CLICKED, self.FilterSelectionChangeActor, self) 
+		
+	self:AddCallback("storage_inv.filter", ui_events.BUTTON_CLICKED, self.FilterButtonClicked,  self.storage_inv.filter) 
+	self:AddCallback("storage_inv.filter.list", ui_events.LIST_ITEM_CLICKED, self.FilterSelectionChangeStorage, self) 
+	self:AddCallback("storage_inv.take_all", ui_events.BUTTON_CLICKED, self.TakeAllFromStorage, self) 
+			
+	self:AddCallback("actor_inv.list", ui_events.LIST_ITEM_CLICKED, self.InventoryListClickedActor, self) 
+	self:AddCallback("storage_inv.list", ui_events.LIST_ITEM_CLICKED, self.InventoryListClickedStorage, self) 
+	
+	self:AddCallback("actor_inv.list",ui_events.WINDOW_LBUTTON_DB_CLICK,self.StartTransferActorToStorage,self)		
+	self:AddCallback("storage_inv.list",ui_events.WINDOW_LBUTTON_DB_CLICK,self.StartTransferStorageToActor,self)
+end
+
+--вывод диалогового окна
+function StorageViewer:ShowMessageBox(message)
+	self.message_box:SetText(message)
+	self:GetHolder():start_stop_menu(self.message_box, true)
+end
+
+--итем хранилище->актор
+function StorageViewer:StartTransferStorageToActor()
+	op22_a34_safe_storage.callback_entry(self,"withdraw")
+	local selectedIndex=self.storage_inv.list:GetSelectedItem()
+	local selectedItem=self.storage_inv.list:GetItem(selectedIndex)
+	if selectedItem==nil or selectedItem.separator then
+		return
+	end
+	local item_data=self.storage_data[selectedItem.itype][selectedItem.iindex]
+	local itemSection=item_data.section
+	local itemType=item_data.params.itype
+	local itemsCount=item_data.params.count
+	local itemCondition=item_data.params.condition
+	local transferCount=1
+	local boxSize=1
+	--считаем сколько нужно переместить
+	if item_data.params.itype==2 or item_data.params.itype==3 then --патроны перемещаем по пачкам
+		boxSize=systemIniReader:readUInt(item_data.section,"box_size")
+		if not boxSize then
+			boxSize=1
+		end
+		transferCount=boxSize
+	end	
+	--смотрим, нажаты ли модификаторы
+	if (self.shiftPressed and not self.controlPressed) then
+		transferCount=boxSize*3
+	elseif (not self.shiftPressed and self.controlPressed) then
+		transferCount=boxSize*10
+	end
+	if (self.shiftPressed and self.controlPressed) then
+		transferCount=itemsCount
+	end
+	--так, на всякий случай...
+	if (transferCount>itemsCount) then
+			transferCount=itemsCount
+	end
+	local newIds={}
+	--спавним итемы в инвентаре актора
+	local is_ammo=(item_data.params.itype==2 or item_data.params.itype==3) and item_data.section~="detonator"
+	if is_ammo then --спавн патронов
+		newIds=self:SpawnAmmoItem(item_data.section,transferCount,boxSize)
+	else --спавн других итемов 
+		for c=1,transferCount do 
+			local newId=self:SpawnOrdinaryItem(item_data.section,item_data.params.condition,item_data.params.itype)
+			newIds[newId]=true
+		end
+	end
+
+	--чистим считанные ранее данные в таблице, дабы не перечитывать все (перенос итемов)
+	if itemsCount>transferCount then  
+		selectedItem:set_count(itemsCount-transferCount)
+		item_data.params.count=itemsCount-transferCount
+	elseif itemsCount<=transferCount then
+		transferCount=itemsCount
+		self.storage_data[selectedItem.itype][selectedItem.iindex]=nil
+		item_data=nil
+		self.storage_inv.list:RemoveItem(selectedIndex)
+	end
+	self.storage_inv.list:ShowSelectedItem(false)
+	local dataSize=0
+	if item_data==nil then --полность перенесли предметы данной секции
+		dataSize=itemSection:len()+3*4
+		self.binderDataSize=self.binderDataSize-dataSize
+		if self.binderDataSize<0 then
+			self.binderDataSize=0
+		end
+	end
+	-- добавляем итемы в массив стораджа 
+	local nindex=self:InsertToTableGrouped(self.ActorInventory[itemType],itemSection,itemType,itemCondition,nil,transferCount)
+	-- добавляем id итемов в массив стораджа 
+	table.foreach(newIds,
+		function (id,v)
+			if not self.ActorInventory[itemType][nindex].itemsIds then
+				self.ActorInventory[itemType][nindex].itemsIds={}
+			end
+			self.ActorInventory[itemType][nindex].itemsIds[id]=true
+		end)
+	--перерисовываем по текущему фильтру
+	if self.actor_inv.filter.index~=itemType and changeFilterOnTransfer then
+		self:FilterSelectionChange(self.actor_inv,true,itemType)
+	else
+		self:FilterSelectionChange(self.actor_inv,true,self.actor_inv.filter.index)
+	end
+	--прогрес заполненности хранилища 
+	self.storage_inv.background.frame_filling:SetProgressPos(self.binderDataSize)
+	--обновление веса инвентаря ГГ
+	local weightSingle,weightTotal=self:GetWeight(itemSection,itemType,transferCount)
+	self.currentWeight=math.round(self.currentWeight+weightTotal,1)
+	self.actor_inv.weight_caption:SetText(translate("ui_storage_total").." "..self.currentWeight.." "..translate("ui_storage_from").." "..self.maxWeight.." "..translate("ui_inv_aw_kg"))
+end
+
+--итем актор->хранилище
+function StorageViewer:StartTransferActorToStorage()
+	op22_a34_safe_storage.callback_entry(self,"deposit")
+	local selectedIndex=self.actor_inv.list:GetSelectedItem()
+	local selectedItem=self.actor_inv.list:GetItem(selectedIndex)
+	if selectedItem==nil or selectedItem.separator then
+		return
+	end
+	local item_data=self.ActorInventory[selectedItem.itype][selectedItem.iindex]
+	local itemSection=item_data.section
+	local itemType=item_data.params.itype
+	local itemsCount=item_data.params.count
+	local itemCondition=item_data.params.condition
+	local put_item_to_storage=
+		function(isect,tsect,cond,count)
+			if not count then
+				count=1
+			end
+			if not self.storage_data[tsect] then
+				self.storage_data[tsect]={}
+			end
+			if not self:GetItemIndex(self.storage_data[tsect],isect,cond) then
+				self.binderDataSize=self.binderDataSize+isect:len()+3*4
+				self.storage_inv.background.frame_filling:SetProgressPos(self.binderDataSize)											
+			end			
+			local index=self:InsertToTableGrouped(self.storage_data[tsect],isect,tsect,cond,nil,count)
+			return index
+		end
+	--можем ли вообще переносить. в связи с групповым переносом - проверяем на любой итем в группе
+	if itemType==1 then--проверяем оружие
+		if string.find(item_data.section,"wpn_gravigun")==nil and string.find(item_data.section,"wpn_shmel")==nil then --игнорим гравипушку,РПО
+			for id in pairs(item_data.itemsIds) do 
+				local check_object=level_object(id)
+				--снимаем/разряжаем
+				local remove_addon=
+					function (c_obj,c_type)
+						local addon_sect
+						local scond
+						if c_type=="sl" then 
+							if c_obj:has_silencer() then
+								scond=math.modf(math.round(c_obj:silencer_condition(),2)*100)
+								addon_sect=c_obj:detach_silencer(false)
+								if addon_sect then
+									if c_obj:section()=="wpn_mkb_42" then
+										addon_sect="wpn_addon_shtyk_nozh_knife"
+									end
+								end
+							end
+						elseif c_type=="sc" then
+							if c_obj:has_scope() then
+								addon_sect=c_obj:detach_scope(false)
+								scond=100
+							end
+						elseif c_type=="gl" then
+							if c_obj:has_grenadelauncher() then
+								addon_sect=c_obj:detach_grenadelauncher(false)
+								scond=100
+							end								
+						end
+						if addon_sect then --если получилось снять ,то съэмулируем перемещение обвеса
+							put_item_to_storage(addon_sect,5,scond)
+						end
+					end
+				if check_object:is_weapon() then --если селектор пропустил оружие по секции, но не по типу
+					remove_addon(check_object,"sl")
+					remove_addon(check_object,"sc")
+					remove_addon(check_object,"gl")
+					if check_object:is_weapon_magazined() then --если это магазиное оружие
+						check_object:full_unload_weapon()
+					end
+				end
+			end
+		end
+	elseif itemType==4 then
+		for id in pairs(item_data.itemsIds) do 
+			local check_object=level_object(id)
+			if check_object and check_object:clsid()==clsid.equ_exo then
+				local exo=check_object:get_exo_outfit() 
+				if exo and exo:is_charged() then
+					local ch_data=exo:discharge()
+					local condition=math.round(ch_data["charge"],2)*100
+					put_item_to_storage(ch_data["section"],9,condition)
+				else
+					--log("not charged")
+				end
+			end
+		end
+	elseif string.find(itemSection,"player") ~= nil then --проверяем флешку в плеере
+		local flash=player_ogg.work_flash_return()
+		if flash~=-1 then
+			player_ogg.ring_set(false)
+			player_ogg.s_stop()
+			player_ogg.work_flash_set(-1)
+			--флешка отсоединяется автоматически, но не перемещается в рюкзак, так как она как объект присутсвует в инвентаре
+		end
+	elseif string.find(itemSection,"portable_charger") ~= nil then --ну кто бы мог подумать???
+		for id in pairs(item_data.itemsIds) do
+			local data = level_object(id):binded_object().binderDataTable
+			if table.size(data["than"])~=0 or table.size(data["what"])~=0 then
+				self:ShowMessageBox(translate("ui_free_charger"))
+				return
+			end
+		end
+	elseif 	string.find(itemSection,"arc_art_box_") ~= nil then --артефакты в боксе для артов
+		for id in pairs(item_data.itemsIds) do
+			local container_bo=level_object(id):binded_object()
+			local container_data = container_bo.binderDataTable
+			if container_data and table.size(container_data)>0 then
+				for key,value in pairs(container_data) do
+					put_item_to_storage(value["section"],7,100)
+				end
+				container_bo.binderDataTable={}
+			end
+		end
+	end
+	local transferCount=1
+	local boxSize=1
+	--считаем сколько нужно переместить
+	if itemType==2 or itemType==3 then --патроны перемещаем по пачкам
+		boxSize=systemIniReader:readUInt(itemSection,"box_size")
+		if not boxSize then
+			boxSize=1
+		end
+		transferCount=boxSize
+	end	
+	--смотрим, нажаты ли модификаторы
+	if (self.shiftPressed and not self.controlPressed) then
+		transferCount=boxSize*3
+	elseif (not self.shiftPressed and self.controlPressed) then
+		transferCount=boxSize*10
+		end
+	if (self.shiftPressed and self.controlPressed) then
+		transferCount=itemsCount
+	end
+	--так, на всякий случай...
+	if (transferCount>itemsCount) then
+		transferCount=itemsCount
+	end
+	--проверка вместимости
+	local nindex=self:GetItemIndex(self.storage_data[itemType],itemSection,itemCondition)
+	if not nindex then 
+		local dataSize=itemSection:len()+3*4
+		if self.binderDataSize+dataSize > MAXCAPACITY then
+			self:ShowMessageBox(translate("ui_storage_full"))
+			return
+		end		
+	end
+	-- выбираем ids для удаления итемов из инвентаря
+	local itemsIds=item_data.itemsIds
+	local remove_ids={}
+	local remove_count=0
+	if itemType==2 or itemType==3 then -- удаление патронов
+		local t1={} --сортируем пачки патронов по убыванию, вначале полные
+		for id in pairs(itemsIds) do
+			t1[#t1+1]=id
+		end
+		table.sort(t1,
+			function(id1,id2) 
+				return safe_utils.GetAmmoSizeById(id1) > safe_utils.GetAmmoSizeById(id2)
+			end)
+		for i,id in ipairs(t1) do
+			remove_ids[id]=true
+			local ammo=safe_utils.GetAmmoSizeById(id)
+			if ammo==0 then
+				ammo=1
+			end
+			remove_count=remove_count+ammo
+			if remove_count>=transferCount then --набрали нужное количество из пачек... либо немного перебрали неполной пачкой
+				transferCount=remove_count
+				break
+			end
+		end
+	else --удаление других итемов
+		for id in pairs(itemsIds) do 
+			remove_ids[id]=true
+			remove_count=remove_count+1
+			if remove_count==transferCount then
+				break
+			end		
+		end
+	end
+	--удаляем итемы с онлайна и инвентаря актора... 
+	--ачивменты работают? лень проверять....
+	local shmel_must_die=false --f...ng
+	for remove_id in pairs(remove_ids)	do 
+		local remove_obj = server_object(remove_id)
+		if remove_obj then
+			if remove_obj:section_name()=="wpn_shmel" and not shmel_must_die then
+				local lobj=level_object(remove_id)
+				shmel_must_die=lobj:get_ammo_in_magazine()==0
+			end
+			ai:set_switch_online(remove_obj.id, false) 
+			ai:set_switch_offline(remove_obj.id, true)
+			release(remove_obj, true)
+			item_data.itemsIds[remove_id]=nil
+		end
+	end
+	
+	if itemsCount>transferCount then  --по сути дела - сам перенос :)
+		selectedItem:set_count(itemsCount-transferCount)
+		item_data.params.count=itemsCount-transferCount
+	elseif itemsCount<=transferCount then
+		transferCount=itemsCount
+		self.ActorInventory[selectedItem.itype][selectedItem.iindex]=nil
+		item_data=nil
+		self.actor_inv.list:RemoveItem(selectedIndex)
+	end
+	self.actor_inv.list:ShowSelectedItem(false)
+	-- добавляем итемы в массив стораджа и перерисовываем по текущему фильтру
+	if shmel_must_die then
+		itemCondition=0
+	end
+	put_item_to_storage(itemSection,itemType,itemCondition,transferCount)
+	
+	if self.storage_inv.filter.index~=itemType and changeFilterOnTransfer then
+		self:FilterSelectionChange(self.storage_inv,true,itemType)
+	else
+		self:FilterSelectionChange(self.storage_inv,true,self.storage_inv.filter.index)
+	end
+	--прогрес заполненности хранилища 
+	self.storage_inv.background.frame_filling:SetProgressPos(self.binderDataSize)
+	--обновление веса инвентаря ГГ	
+	local weightSingle,weightTotal=self:GetWeight(itemSection,itemType,transferCount)
+	self.currentWeight=math.round(self.currentWeight-weightTotal,1)
+	self.actor_inv.weight_caption:SetText(translate("ui_storage_total").." "..self.currentWeight.." "..translate("ui_storage_from").." "..self.maxWeight.." "..translate("ui_inv_aw_kg"))
+end
+
+--выбрали чего то в листе актора
+function StorageViewer:InventoryListClickedActor()
+	self.storage_inv.list:ShowSelectedItem(false)
+	self:InventoryListClicked(self.actor_inv.list)
+end
+
+--выбрали чего то в листе хранилища
+function StorageViewer:InventoryListClickedStorage()
+	self.actor_inv.list:ShowSelectedItem(false)
+	self:InventoryListClicked(self.storage_inv.list)
+end
+
+--рисуем информацию о выбранном итеме
+function StorageViewer:InventoryListClicked(inventoryControlList)
+	if inventoryControlList==nil then
+		inventoryControlList=self.last_selected_list
+	else
+		self.last_selected_list=inventoryControlList
+	end
+	local selectedIndex=inventoryControlList:GetSelectedItem()
+	local selectedItem=inventoryControlList:GetItem(selectedIndex)
+	self.info_box.scroll:ScrollToBegin()
+	if self.lastSelectedWindow~=nil then --уже чего то выбиралось ранее
+		self.info_box.item_icon:DetachChild(self.lastSelectedWindow)
+		self.info_box.frame_name:SetText("")
+		self.lastSelectedWindow=nil
+		self.info_box.frame_condition:SetProgressPos(0)
+		self.info_box.frame_description:SetText("")
+		self.info_box.frame_cost:SetText("")
+		self.info_box.frame_weight:SetText("")
+	end
+	if selectedItem.separator then --пропускаем выбранный разделитель
+		inventoryControlList:ShowSelectedItem(false)
+		return
+	end
+	local item_data
+	if inventoryControlList:WindowName()=="actor_inv.list" then
+		item_data=self.ActorInventory[selectedItem.itype][selectedItem.iindex]
+	elseif inventoryControlList:WindowName()=="storage_inv.list" then
+		item_data=self.storage_data[selectedItem.itype][selectedItem.iindex]
+	else
+		abort("! ERROR invalid input list!")
+	end
+	self.info_box.frame_condition:SetProgressPos(tonumber(item_data.params.condition)) --состояние
+	local texture_rect={
+				x=systemIniReader:readUInt(item_data.section, "inv_grid_x")*50,
+				y=systemIniReader:readUInt(item_data.section, "inv_grid_y")*50,
+				width=systemIniReader:readUInt(item_data.section, "inv_grid_width")*50,
+				height = systemIniReader:readUInt(item_data.section, "inv_grid_height")*50
+			}
+	self.lastSelectedWindow=CUIStatic() --иконка
+	self.lastSelectedWindow:SetWindowName(item_data.section)
+	self.lastSelectedWindow:InitTexture("ui\\ui_icon_equipment")
+	self.lastSelectedWindow:SetOriginalRect(texture_rect.x,texture_rect.y,texture_rect.width,texture_rect.height)	
+	self.lastSelectedWindow:SetStretchTexture(true)
+	self.lastSelectedWindow:SetAutoDelete(true) 
+	local calc_x=self.info_box.item_icon:GetWidth()/2-texture_rect.width/2
+	local calc_y=self.info_box.item_icon:GetHeight()/2-texture_rect.height/2
+	self.lastSelectedWindow:Init(calc_x,calc_y,texture_rect.width,texture_rect.height)
+	self.info_box.item_icon:AttachChild(self.lastSelectedWindow)		
+	local descFromIni=systemIniReader:readTranslatedString(item_data.section,"inv_name")
+	if not descFromIni then
+		descFromIni="Error in configs for section "..item_data.section
+	end
+	self.info_box.frame_name:SetText(descFromIni)
+	descFromIni=systemIniReader:readTranslatedString(item_data.section,"description")
+	if not descFromIni then
+		descFromIni="No description field in section "..item_data.section
+	end
+	--descFromIni="%c[238, 153, 26,255]"..descFromIni.."%c[default]"--что-то странное с гаммой происходит на этом месте , пусть лучше все одинаковое будет
+	if selectedItem.itype == 7 then
+		local artInfo=artefactInformer:GetArtefactInfo(item_data.section)
+		if artInfo~="" then
+			descFromIni=artInfo.." \\n"..descFromIni
+		end
+	elseif selectedItem.itype == 1 then
+		local weaponDesc=descriptors.weapon(nil,item_data.section)
+		if weaponDesc~="" then
+			descFromIni=weaponDesc.." \\n"..descFromIni
+		end
+	elseif selectedItem.itype == 4 then
+		local outfitDesc=descriptors.outfit(nil,item_data.section,item_data.params.condition/100)
+		if outfitDesc~="" then
+			descFromIni=outfitDesc.." \\n"..descFromIni
+		end		
+	end
+	--облучение
+	local irrad=systemIniReader:readFloat(item_data.section,"inventory_radiation",0)
+	if irrad~=0 and selectedItem.itype ~=7 then
+		local idesc=artefactInformer:get_disp_funcs()[6](irrad,artefactInformer:get_actor_params()[6])
+		descFromIni=idesc.." \\n"..descFromIni
+	end
+	self.info_box.frame_description:SetText(descFromIni)
+	local cost=systemIniReader:readUInt(item_data.section,"cost") --стоимость
+	if not cost then
+		cost="No cost field in section "..item_data.section
+	end
+	self.info_box.frame_cost:SetText(" "..translate("ui_storage_cost")..": "..cost.." "..translate("ui_st_money_regional"))
+	local weight,weightTotal=self:GetWeight(item_data.section,selectedItem.itype,item_data.params.count)
+	self.info_box.frame_weight:SetText(" "..translate("ui_inv_weight")..": "..weight.." "..translate("ui_inv_aw_kg").." / "..translate("ui_storage_total")..": "..weightTotal.." "..translate("ui_inv_aw_kg"))
+	inventoryControlList:ShowSelectedItem(true)
+end
+
+--возвращаем вес итемов
+function StorageViewer:GetWeight(section,itemType,itemsCount)
+	if itemType==nil then
+		itemType=1
+	end
+	if itemsCount==nil then
+		itemsCount=1
+	end
+	local weight=systemIniReader:readFloat(section,"inv_weight") --вес
+	if not weight then
+		weight=0
+	end
+	if itemType==2 then --считаем вес патронов
+		local boxSize=systemIniReader:readUInt( section,"box_size")
+		if not boxSize then
+			boxSize=1
+		end
+		local boxes,wo_boxes=math.modf(itemsCount/boxSize) --количество пачек
+		wo_boxes=math.round(wo_boxes,2)
+		local weightBox=weight*boxes
+		local wwob=math.round(weight*wo_boxes,2)
+		weightBox=math.round(weightBox+wwob,2)
+		return math.round(weight,2),weightBox 
+	else
+		return math.round(weight,2),math.round(weight*itemsCount,2)
+	end
+end
+
+--показать / скрыть список фильтров
+function StorageViewer:FilterButtonClicked()
+	local filter_control=self
+	filter_control.list_frame:Show(not filter_control.list_frame:IsShown())
+end
+
+--изменился фильтр хранилища
+function StorageViewer:FilterSelectionChangeStorage()
+	self:FilterSelectionChange(self.storage_inv)
+end
+
+--изменился фильтр актора
+function StorageViewer:FilterSelectionChangeActor()
+	self:FilterSelectionChange(self.actor_inv)
+end
+
+--изменение фильтра
+function StorageViewer:FilterSelectionChange(inventoryControl,forceReselect,forceIndex)
+	local filter_control=inventoryControl.filter
+	local index 
+	if forceIndex==nil then
+		index = filter_control.list_frame.list:GetSelectedItem()
+	else
+		index=forceIndex
+	end
+	if forceReselect==nil then --по умолчанию не перерисовываем при выборе выбранного фильтра
+		forceReselect=false
+	end
+	if index==-1 then
+		index=0
+	end
+	local filtered_inventory_info=filter_control.parent.inventory_info
+	filter_control.list_frame:Show(false)
+	if (filter_control.index ~= index or forceReselect) then
+		filter_control:SetText(filter_control.list_frame.list:GetItem(index).desc)
+		inventoryControl.list:RemoveAll()
+		filter_control.index=index
+		if filtered_inventory_info.desc=="actorinventory" then --попытка унифицировать
+			self:PaintActorInventoryItems(filter_control.index)	
+		else
+			self:PaintStorageInventoryItems(filter_control.index)	
+		end
+	end
+end
+
+function StorageViewer:mkeys_process(dik)
+	if not self.last_selected_list then
+		self.last_selected_list=self.actor_inv.list
+	end
+	local listSize=self.last_selected_list:GetSize()
+	local selectedIndex=self.last_selected_list:GetSelectedItem()
+	local dik_up=false
+	if dik==DIK_keys.DIK_DOWN then
+		if selectedIndex==-1 then
+			selectedIndex=0
+		else
+			selectedIndex=selectedIndex+1
+		end
+	elseif dik==DIK_keys.DIK_UP then
+		if selectedIndex==-1 then
+			selectedIndex=listSize
+		else
+			selectedIndex=selectedIndex-1
+		end
+		dik_up=true
+	else
+		return
+	end
+	local startIndex=selectedIndex
+	while true do
+		local test_item=self.last_selected_list:GetItem(selectedIndex)
+		if test_item==nil or test_item.separator then
+			if selectedIndex==(dik_up and 0 or listSize) then
+				selectedIndex=dik_up and listSize or 1
+			else
+				selectedIndex=selectedIndex + (dik_up and -1 or 1)
+				if startIndex==selectedIndex then --прошли по кругу?
+					break
+				end			
+			end
+		else
+			self.last_selected_list:SetSelectedItem(selectedIndex)
+			local pageSize=self.last_selected_list:GetPageScrollSize()
+			local currentScrollPos=self.last_selected_list:GetCurrentScrollPos()
+			if dik_up then
+				if selectedIndex<currentScrollPos then
+					self.last_selected_list:ScrollToPos(selectedIndex-pageSize+1)	
+				elseif selectedIndex > pageSize and currentScrollPos==0 then
+					self.last_selected_list:ScrollToEnd()					
+				end
+			else
+				if selectedIndex>=(currentScrollPos+pageSize) then
+					self.last_selected_list:ScrollToPos(selectedIndex)	
+				elseif selectedIndex>0 and selectedIndex<pageSize then
+					self.last_selected_list:ScrollToBegin()
+				end
+			end
+			self:InventoryListClicked()
+			break
+		end
+	end
+end
+
+function StorageViewer:OnKeyboard(dik, keyboard_action) 
+	CUIScriptWnd.OnKeyboard(self,dik,keyboard_action)
+	if keyboard_action == ui_events.WINDOW_KEY_PRESSED then
+		if dik==DIK_keys.DIK_LSHIFT or dik==DIK_keys.DIK_RSHIFT then --модификаторы переноса
+			self.shiftPressed=true
+		end	
+		if dik==DIK_keys.DIK_LCONTROL or dik==DIK_keys.DIK_RCONTROL then
+			self.controlPressed=true
+		end		
+		
+		local use_detected=false
+		local bind=dik_to_bind(dik)
+		if bind~=key_bindings.kNOTBINDED then
+			use_detected=id_to_action_name(bind)=="use"
+		end
+		if (dik == DIK_keys.DIK_ESCAPE) or use_detected then --выход
+			self:GetHolder():start_stop_menu(self, true) --generate event WINDOW_STOP_DIALOG
+		end
+		self:mkeys_process(dik)
+	elseif keyboard_action==ui_events.WINDOW_KEY_RELEASED then
+		if dik==DIK_keys.DIK_LSHIFT or dik==DIK_keys.DIK_RSHIFT then --модификаторы переноса
+			self.shiftPressed=false
+		end		
+		if dik==DIK_keys.DIK_LCONTROL or dik==DIK_keys.DIK_RCONTROL then
+			self.controlPressed=false
+		end		
+	end
+	return true
+end
+
+function StorageViewer:__finalize()
+end
+
+--итемы для списка инвентаря
+class "separator" (CUIListItemEx) --разделитель
+function separator:__init(index,paintControl)  super()
+	self.mainRect={x=0,y=0,w=324,h=19}
+	if paintControl then
+		self.mainRect.w=paintControl.background:GetWidth()
+		self.mainRect.h=paintControl.background.column1:GetHeight()
+	end
+	self:SetWndRect(self.mainRect.x,self.mainRect.y,self.mainRect.w,self.mainRect.h)
+	self.column1= CUIStatic()
+	self.column1:SetAutoDelete(true)
+	self.column1:SetWndRect(self.mainRect.x,self.mainRect.y,self.mainRect.w,self.mainRect.h)
+	self.column1:SetFont(GetFontLetterica18Russian())
+	self.column1:SetTextAlign(CGameFont.alCenter)
+	self.column1:SetText(translate("txt_safe_filter_"..index))
+	self:AttachChild(self.column1)
+	self.separator=true
+end
+
+class "InventoryListItem" (CUIListItemEx) --основной итем, строиться на основе координат из нарисованных столбцов
+function InventoryListItem:__init(description,item_data,iindex,paintControl) super() 
+	self.iindex=iindex
+	self.itype=item_data.params.itype
+	self.mainRect={x=0,y=0,w=324,h=19}
+	if paintControl then
+		self.mainRect.w=paintControl.background:GetWidth()
+		self.mainRect.h=paintControl.background.column1:GetHeight()
+	end
+	self:SetWndRect(self.mainRect.x,self.mainRect.y,self.mainRect.w,self.mainRect.h)
+	self.column1Rect={x=0,y=0,w=paintControl.background.column1:GetWidth()-5,h=paintControl.background.column1:GetHeight()}
+	self.column1= CUIStatic()
+	self.column1:SetAutoDelete(true)
+	self.column1:SetWndRect(self.column1Rect.x,self.column1Rect.y,self.column1Rect.w,self.column1Rect.h)
+	self.column1:SetFont(GetFontLetterica18Russian())
+	self.column1:SetTextColor(255,216,186,140)
+	self.column1:SetTextAlign(CGameFont.alLeft)
+	self.column1:ClipperOn()
+	if description then
+		-- if description:len() > 40 then
+			-- description=description:sub(1,37).."..."
+		-- end
+		self.column1:SetText(description)
+	else
+		self.column1:SetText("nil")
+	end
+	self:AttachChild(self.column1)
+	
+	--нельзя получить координату X - посему на границе предыдущего
+	self.column2Rect={x=self.column1Rect.x+self.column1Rect.w-5,y=0,w=paintControl.background.column2:GetWidth()+5,h=paintControl.background.column2:GetHeight()}	
+	if not ignoreFullConditionItem or item_data.params.condition~=100 then
+		if item_has_condition_types[self.itype] then	--выводим состояние для всего оружия и брони и итемов с состоянием
+			self.column2= CUIStatic()
+			self.column2:SetAutoDelete(true) 
+			self.column2:SetWndRect(self.column2Rect.x,self.column2Rect.y,self.column2Rect.w,self.column2Rect.h)
+			self.column2:SetFont(GetFontLetterica18Russian())
+			self.column2:SetTextAlign(CGameFont.alCenter)
+			self.column2:SetText(item_data.params.condition.."%")
+			self:AttachChild(self.column2)
+		end
+	end	
+	self.column3= CUIStatic()
+	self.column3:SetAutoDelete(true)
+	self.column3Rect={x=self.column2Rect.x+self.column2Rect.w+10,y=0,w=paintControl.background.column3:GetWidth(),h=paintControl.background.column3:GetHeight()}
+	self.column3:SetWndRect(self.column3Rect.x,self.column3Rect.y,self.column3Rect.w,self.column3Rect.h)
+	self.column3:SetFont(GetFontLetterica18Russian())
+	self.column3:SetTextColor(255,216,186,140)
+	self.column3:SetTextAlign(CGameFont.alLeft)
+	self.column3:SetText(tostring(item_data.params.count))
+	self:AttachChild(self.column3)
+end
+
+function InventoryListItem:set_count(count)
+	if count==nil then
+		count=1
+	end
+	self.count=count
+	self.column3:SetText(tostring(count))
+end
+
+-- итем для фильтра
+class "FilterListItem" (CUIListItemEx)
+function FilterListItem:__init(desc) super()
+	self.mainRect={x=0,y=0,w=150,h=19}
+	self:SetWndRect(self.mainRect.x,self.mainRect.y,self.mainRect.w,self.mainRect.h)
+	self.cl1= CUIStatic()
+	self.cl1:SetAutoDelete(true)
+	self:AttachChild(self.cl1)
+	self.cl1:SetWndRect(self.mainRect.x+3,0,self.mainRect.w-3,self.mainRect.h-3)
+	self.cl1:SetFont(GetFontLetterica18Russian())
+	self.cl1:SetTextColor(255,216,186,140)
+	self.cl1:SetText(desc)
+	self.desc=desc
+end
+

@@ -1,0 +1,277 @@
+-- P0 actual original UI callbacks on live controls. Never physical input claim.
+local APP="_appdata_ixray_wave29_uiprofile_p0a02"
+local SCRIPTS="_op22_wave29_uiprofile_scripts_p0a02"
+local CONFIG="_op22_wave29_uiprofile_configs_p0a02"
+local S={phase="world_start",sequence=0,shots=0,done=false,next=0,last=-1,registrations={}}
+local function norm(p)return type(p)=="string" and p:gsub("\\","/"):lower():gsub("^%./",""):gsub("/+$","") or "" end
+function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""));if root=="" then return false end
+ local function exact(n,rel)if not fs:path_exist(n)then return false end;local p=norm(fs:update_path(n,""));return p==rel or p==root.."/"..rel end
+ return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_settings$",APP.."/settings") and exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and exact("$screenshots$",APP.."/screenshots") and exact("$logs$",APP.."/logs") and save_extension()==".scop"
+end
+local function emit(s)assert(guard(),"P0 alias mismatch");local f=assert(io.open(APP.."/op22_uiprofile_p0.probe","a"));f:write(s.."\n");f:close()end
+local function frame()return device().frame end
+local function now()return device().dwtime_continual end
+local function finite(x)return type(x)=="number" and x==x and math.abs(x)<100000000 end
+local function delay(p,ms)S.phase=p;S.next=now()+ms;S.nextframe=frame()+3;S.deadline=now()+30000 end
+local function ready()return now()>=S.next and frame()>=(S.nextframe or 0) end
+local function capture(label,after)
+ S.shots=S.shots+1;local f=frame();local prefix="op22_uiprofile_"..S.mode.."_"..S.shots.."_"..label.."_"..f
+ get_console():execute("screenshot "..prefix)
+ emit("P0_CAPTURE label="..label.." frame="..f.." prefix="..prefix.." epoch="..os.time().." actual_native_render_review_required=true")
+ delay(after,1100)
+end
+local function mode()
+ local f=assert(io.open(APP.."/op22_uiprofile_mode.txt","r"));local v=f:read("*l");local extra=f:read("*l");f:close()
+ assert(not extra and (v=="warm" or v=="cold_restore" or v=="cold_fallback"),"missing/invalid exact scope mode");return v
+end
+local function selected()
+ local h=assert(get_multihuds());local i=assert(get_multiinvs())
+ assert(h:enabled() and i:enabled() and h:current() and i:current(),"actual profile manager disabled")
+ local c=get_console();local hn=h:current():get_name();local inv=i:current():get_name()
+ assert(c:get_string("g_current_hud")==hn and c:get_string("g_current_inventory")==inv,"actual selected console/manager mismatch")
+ return hn,inv
+end
+local function roster()
+ local function names(m)local out={};for _,p in pairs(m:profiles())do local n=p:get_name();assert(type(n)=="string" and not out[n],"invalid/duplicate actual native profile");out[n]=true end;return out end
+ local h=names(get_multihuds());local i=names(get_multiinvs());assert(h.default_hud and h.cop and i.default_medium and i.project_x_medium and i.default,"required P0 native roster absent")
+ local countH,countI=0,0;for _ in pairs(h)do countH=countH+1 end;for _ in pairs(i)do countI=countI+1 end
+ assert(countH==2 and countI==3,"unexpected unqualified native profile exposed")
+ emit("P0_PROFILE_ROSTER verified=true huds="..countH.." inventory="..countI)
+end
+local HUD_RECT={default_hud={1024,0,1373,241},cop={118,426,418,726}}
+local function atlas(expected)
+ local r=GetTextureRect("ui_hud_map");local t=norm(GetTextureName("ui_hud_map"));local a=HUD_RECT[expected]
+ assert(a and r and math.abs(r.x1-a[1])<.01 and math.abs(r.y1-a[2])<.01 and math.abs(r.x2-a[3])<.01 and math.abs(r.y2-a[4])<.01,"actual applied atlas rectangle mismatch")
+ assert(t=="op22_skin/huds/"..expected.."/textures/ui/ui_hud","actual applied atlas path mismatch "..t)
+ emit(string.format("P0_NATIVE_APPLIED_ATLAS profile=%s path=%s rect=%.1f,%.1f,%.1f,%.1f",expected,t,r.x1,r.y1,r.x2,r.y2))
+end
+local function pair(h,i,applied)
+ local a,b=selected();assert(a==h and b==i,"actual selected pair mismatch "..a.."/"..b)
+ atlas(applied or h);emit("P0_SELECTED_PAIR hud="..a.." inventory="..b)
+end
+local function id(o)return o and o:id() or 65535 end
+local BASE={[1]="device_torch",[2]="device_pda",[45821]="wpn_pm",[46346]="bandage",[46344]="medkit",[6099]="ammo_9x18_fmj",[6098]="ammo_20x76_buck",[46345]="bandage",[46343]="ammo_12x70_buck",[46848]="medkit",[6034]="wpn_toz34_short",[6033]="wpn_pm",[39194]="ammo_12x76_dart",[39193]="ammo_9x18_pmm",[39195]="bandage",[39196]="energy_drink",[39198]="beer_a"}
+local FLAGS={"x_first_run","zvezdochet_talk_start","kordon_doctor_dialog_start","arhara_shaxter_start","open_door_sidor","esc_kill_bandits_quest_kill","tutorial_wounded_give_info","escape_trader_sidor","esc_serious_talk","escape_blockpost_case_done","agroprom_military_case"}
+local function snapshot(a,label)
+ assert(a and a:alive() and a:id()==0 and level.present() and level.name()=="l01_escape","genuine actor/level absent")
+ local seen,rows={},{};local fail=nil;local count=0;local bolt=false
+ local ok,err=pcall(function()
+  a:iterate_inventory(function(_,o)
+   if fail then return false end
+   local yes,why=pcall(function()
+    count=count+1;assert(count<=18 and o and type(o.id)=="function","actual inventory bound")
+    local i=o:id();local sec=o:section();local so=server_object(i)
+    if not so and sec=="bolt" and not bolt and id(o:parent())==0 and id(a:item_in_slot(6))==i and o:clsid()==clsid.obj_bolt then
+      local co=level.object_by_id(i);assert(co and co:id()==i and co:section()==sec and id(co:parent())==0 and co:clsid()==clsid.obj_bolt,"unverified transient bolt");bolt=true
+    else
+      local co=level.object_by_id(i)
+      assert(not seen[i] and BASE[i]==sec and so and so.id==i and so.parent_id==0 and so:section_name()==sec and co and co:id()==i and id(co:parent())==0 and id(o:parent())==0,"actual item ownership mismatch "..i)
+      local c=o:condition();local sl=a:item_in_slot(o);local be=a:item_in_belt(i)
+      assert(finite(c) and c>=0 and c<=1.001 and type(sl)=="boolean" and type(be)=="boolean","native placement/condition unavailable")
+      seen[i]=true;rows[#rows+1]=string.format("%d:%s:%0.8f:%s:%s",i,sec,c,tostring(sl),tostring(be))
+    end
+   end)
+   if not yes then fail=tostring(why)end;return false
+  end,a)
+ end)
+ assert(ok and not fail,"actual inventory iterator fail-closed "..tostring(fail or err))
+ for i in pairs(BASE)do assert(seen[i],"missing actual seed item "..i)end
+ assert(#rows==17 and (count==17 or count==18),"actual custody count");table.sort(rows)
+ local slots={};for n=0,31 do local o=a:item_in_slot(n);slots[#slots+1]=n==6 and (o and o:section()=="bolt" and "transient-bolt" or tostring(id(o))) or tostring(id(o))end
+ local c=get_console();local quick={};for i=0,3 do local q=c:get_string("slot_"..i);assert(type(q)=="string","native quick config unavailable");quick[#quick+1]=q end
+ local flags={};for _,n in ipairs(FLAGS)do flags[#flags+1]=n.."="..tostring(a:has_info(n)) end
+ local money=a:money();assert(finite(money),"actual native money unavailable")
+ local sig=table.concat(rows,",").."|slots="..table.concat(slots,",").."|quick="..table.concat(quick,",").."|money="..money.."|flags="..table.concat(flags,",")
+ if not S.snapshot then S.snapshot=sig else assert(S.snapshot==sig,"UI profile transaction changed actor inventory/physical slots/quick refs/money/story flags")end
+ emit("P0_NATIVE_ACTOR_STATE "..label.." "..sig)
+end
+local function game_ready(a)
+ return a and a:alive() and level.present() and level.name()=="l01_escape" and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and level.is_ui_shown() and not level.main_input_receiver() and not a:is_talking() and not game.has_active_tutorial() and not has_info("paused_on_load") and not ActorMenu.get_actor_menu()
+end
+local function key(name)
+ local k=key_bindings[name];assert(type(k)=="number" and level.is_block_action(k)==false and any_binded_key_for_action_pressed_c(k)==false,"native binding blocked")
+ for i=0,1 do local d=bind_to_dik(k,i);if type(d)=="number" and d>0 and dik_to_bind(d)==k and key_state(d)==false then local ok=pcall(level.press_action,d);local rel=pcall(level.release_action,d);assert(ok and rel,"native bound action failed");emit("P0_NATIVE_LEVEL_ACTION action="..name.." dik="..d);return end end
+ error("no actual unpressed binding")
+end
+local function rect(w)local r=Frect();w:GetAbsoluteRect(r);return r end
+local function valid_rect(r)return r and finite(r.x1) and finite(r.y1) and finite(r.x2) and finite(r.y2) and r.x2>r.x1 and r.y2>r.y1 end
+local function full(w)
+ if not w or not w:IsAlive() or not w:IsShown() then return false end
+ local r=rect(w);return valid_rect(r) and math.abs(r.x1)<.05 and math.abs(r.y1)<.05 and math.abs(r.x2-1024)<.05 and math.abs(r.y2-768)<.05
+end
+local function inventory(expected)
+ local t=level.main_input_receiver();local marker="op22_p0_inv_"..expected
+ if not full(t) or t:WindowName()~=marker then return false end
+ local b=t:FindStatic("op22_p0_bag_"..expected);if not b or not b:IsAlive() or not b:IsShown() then return false end
+ local p=b:GetParent();if not p or not p:IsAlive() or p:WindowName()~=marker or not full(p) then return false end
+ local r=rect(b);local e=expected=="project_x_medium" and {523,8,1013,768} or {0,355,1024,767}
+ assert(valid_rect(r) and math.abs(r.x1-e[1])<.06 and math.abs(r.y1-e[2])<.06 and math.abs(r.x2-e[3])<.06 and math.abs(r.y2-e[4])<.06,"actual inventory bag geometry mismatch")
+ emit(string.format("P0_NATIVE_INVENTORY_GEOMETRY profile=%s rect=%.2f,%.2f,%.2f,%.2f parent=%s",expected,r.x1,r.y1,r.x2,r.y2,p:WindowName()));return true
+end
+-- Only the identical registered original closures, captured at their actual construction.
+function record_creator(owner,key,fn,control)
+ if not guard() then return end
+ if key~="ui_mm_huds" and key~="ui_mm_inventorys" then return end
+ assert(type(fn)=="function" and control and control:IsAlive(),"actual registration missing")
+ owner.op22_p0_clicks=owner.op22_p0_clicks or {};assert(not owner.op22_p0_clicks[key],"duplicate actual registration")
+ owner.op22_p0_clicks[key]={fn=fn,control=control}
+end
+function record_hide(w,fn)
+ if not guard()then return end
+ assert(type(fn)=="function" and w.btn_hide_huds,"actual hide registration missing");w.op22_p0_hide=fn
+end
+local function button(w,name)
+ if not w then return false end
+ assert(w and w:IsAlive() and w:IsShown() and w:IsEnabled() and w:WindowName()==name,"actual enabled visible button missing "..name)
+ local r=rect(w);assert(valid_rect(r),"actual button rect invalid");emit("P0_ACTUAL_CALLBACK_CONTROL "..name);return true
+end
+local function register_top(w,kind)
+ assert(full(w) and w:IsEnabled(),"actual menu full receiver invalid")
+ local h=w:GetHolder();assert(h,"menu holder absent");local t=h:TopInputReceiver()
+ if not t or not full(t) then return false end
+ if not w.op22_p0_nonce then
+  S.sequence=S.sequence+1;w.op22_p0_old=w:WindowName();w.op22_p0_nonce="op22_p0_"..kind.."_"..frame().."_"..S.sequence
+  w:SetWindowName(w.op22_p0_nonce)
+ end
+ if t:WindowName()~=w.op22_p0_nonce then t=h:TopInputReceiver();if not t or not full(t) or t:WindowName()~=w.op22_p0_nonce then return false end end
+ assert(w:WindowName()==w.op22_p0_nonce,"actual menu receiver nonce mismatch");return true
+end
+local function restore_top(w)
+ assert(w.op22_p0_nonce and w:WindowName()==w.op22_p0_nonce,"actual fixture nonce lost")
+ w:SetWindowName(w.op22_p0_old or "");w.op22_p0_nonce=nil;w.op22_p0_old=nil
+end
+local function open_selector(w,kind,after)
+ assert(register_top(w,"opt"),"original options receiver not top")
+ local gen=w.gen_opt;assert(gen:IsAlive() and gen:IsShown() and gen:IsEnabled(),"actual generic options not shown")
+ local k=kind=="hud" and "ui_mm_huds" or "ui_mm_inventorys";local p=gen.op22_p0_clicks and gen.op22_p0_clicks[k];assert(p,"actual registered original closure absent")
+ assert(button(p.control,k),"registered native selector button absent");p.fn(gen)
+ local q=kind=="hud" and gen.huds or gen.invs
+ assert(q and q:IsAlive() and q:IsShown() and q:IsEnabled() and not gen:IsShown(),"original selector did not open")
+ assert(q.parent_wnd and q.parent_wnd:IsAlive() and q.op22_p0_hide and q.list_huds and q.preview,"actual selector controls absent")
+ S.kind=kind;delay(after,350)
+end
+local function choose(w,target,applied)
+ assert(register_top(w,"opt"),"original options receiver not top")
+ local gen=w.gen_opt;local q=S.kind=="hud" and gen.huds or gen.invs;assert(q and q:IsAlive() and q:IsShown() and q:IsEnabled() and not gen:IsShown(),"actual selector no longer open")
+ local list=q.list_huds;assert(list:IsAlive() and list:IsShown() and list:IsEnabled() and list:WindowName()=="list_huds","actual list missing")
+ local n=list:GetSize();local expected=S.kind=="hud" and 2 or 3;assert(n==expected,"actual list roster count mismatch")
+ local index=nil;for i=0,n-1 do local it=list:GetItem(i);assert(it and it.profile and it:IsAlive(),"actual list row invalid");if it.profile:get_name()==target then assert(index==nil,"duplicate actual profile");index=i end end
+ assert(index~=nil,"target actual list row missing")
+ list:SetSelectedItem(index);assert(list:GetSelectedItem()==index and q:get_selected_profile_from_list():get_name()==target,"native real selected item mismatch")
+ q:huds_select_item()
+ local h,i=selected();assert((S.kind=="hud" and h or i)==target,"original list callback failed")
+ local p=q:get_selected_profile_from_list():get_preview_texture();assert(type(p)=="string" and norm(p):find("/"..target.."/",1,true),"actual preview logical path mismatch")
+ assert(q.preview:IsAlive() and q.preview:IsShown() and q.full_description:IsAlive() and q.full_description:IsShown(),"actual preview/description not rendered")
+ atlas(applied);emit("P0_ORIGINAL_LIST_CALLBACK kind="..S.kind.." item="..target.." index="..index.." preview="..norm(p).." applied_unchanged=true")
+end
+local function hide(w,after)
+ assert(register_top(w,"opt"),"original options receiver lost")
+ local gen=w.gen_opt;local q=S.kind=="hud" and gen.huds or gen.invs
+ assert(q and q:IsAlive() and q:IsShown(),"actual selector lost");assert(button(q.btn_hide_huds,"btn_hide_huds"),"actual hide control absent");q.op22_p0_hide(q)
+ assert(gen:IsShown() and not q:IsShown() and gen.active_child==nil,"original selector return failed");delay(after,350)
+end
+local function save_scope(a)
+ return game_ready(a) and Timer and type(Timer.has)=="function" and not Timer:has("no_save") and u3_utils and type(u3_utils.can_save)=="function" and u3_utils.can_save() and not has_info("save_prohibited") and not has_info("actor_cant_move")
+end
+local function save_size(p)local f=io.open(p,"rb");if not f then return nil end;local n=f:seek("end");f:close();return n end
+local function begin_save(a,label,after)
+ if not save_scope(a)then return false end
+ local name="ui_profile_"..S.mode.."_"..label;local path=APP.."/savedgames/"..name..".scop";assert(not save_size(path),"pre-existing native output")
+ S.save_path=path;S.save_name=name;S.save_after=after;S.save_prev=nil;S.save_stable=0;emit("P0_NATIVE_NAMED_SAVE_REQUEST "..name.." original_can_save=true");delay("world_save_wait",500);get_console():execute("save "..name);return true
+end
+local function finish(result)
+ S.done=true;emit("P0_UI_DONE "..result.." actual_original_ui_callbacks=true physical_input_proven=false captures="..S.shots.." native_profile_and_visual_review_required=true")
+end
+local function failure(err)
+ if S.done then return end;S.done=true;emit("P0_INCONCLUSIVE phase="..S.phase.." reason="..tostring(err):gsub("[\r\n]+"," | "))
+end
+local function run(inner,arg)
+ if S.done or not guard()then return end
+ local ok,e=xpcall(function()inner(arg)end,(debug and debug.traceback) or tostring);if not ok then failure(e)end
+end
+local function init()
+ if S.mode then return end;S.mode=mode();roster()
+ S.initial_h=S.mode=="cold_restore" and "cop" or "default_hud"
+ S.initial_i=S.mode=="cold_restore" and "project_x_medium" or S.mode=="cold_fallback" and "default" or "default_medium"
+ S.target_h=S.mode=="cold_restore" and "default_hud" or "cop";S.target_i=S.mode=="cold_restore" and "default_medium" or "project_x_medium"
+ pair(S.initial_h,S.initial_i);emit("P0_MODE "..S.mode);delay("world_start",350)
+end
+local function actor_inner(a)
+ if not S.mode then if not op22_a24b_autopause.gameplay_ready(a) then return end;init()end
+ if not ready()then return end
+ if S.deadline and now()>S.deadline then error("phase timeout "..S.phase)end
+ if S.phase=="world_save_wait" then
+  if not game_ready(a) then return end
+  local n=save_size(S.save_path);if not n or n<1000 then return end
+  if n==S.save_prev then S.save_stable=S.save_stable+1 else S.save_prev=n;S.save_stable=0 end
+  if S.save_stable<2 then S.next=now()+250;return end
+  emit("P0_NATIVE_NAMED_SAVE_PUBLISHED "..S.save_name.." bytes="..n.." raw_5_reference_verification_required=true");delay(S.save_after,250);return
+ end
+ if S.phase=="world_start" or S.phase=="world_after_cancel" or S.phase=="world_after_apply" then
+  if not game_ready(a)then return end
+  local stage=S.phase=="world_start" and "baseline" or S.phase=="world_after_cancel" and "cancel" or "apply"
+  S.current_h=stage=="apply" and S.target_h or S.initial_h;S.current_i=stage=="apply" and S.target_i or S.initial_i;S.world_stage=stage
+  pair(S.current_h,S.current_i);snapshot(a,stage);capture(stage.."_hud","world_open_inv");return
+ end
+ if S.phase=="world_open_inv" then if not game_ready(a)then return end;key("kINVENTORY");delay("world_inv",500);return end
+ if S.phase=="world_inv" then if not inventory(S.current_i)then return end;snapshot(a,S.world_stage.."_inventory");capture(S.world_stage.."_inventory","world_close_inv");return end
+ if S.phase=="world_close_inv" then if not inventory(S.current_i)then return end;key("kINVENTORY");delay("world_closed",450);return end
+ if S.phase=="world_closed" then
+  if not game_ready(a)then return end;snapshot(a,S.world_stage.."_closed")
+  if S.mode=="cold_fallback" then finish("PASS_COLD_FALLBACK");return end
+  if S.world_stage=="apply" then begin_save(a,"after","world_final");return end
+  if S.world_stage=="baseline" then begin_save(a,"before","world_next_menu");return end
+  delay("world_next_menu",300);return
+ end
+ if S.phase=="world_next_menu" then
+  if not game_ready(a)then return end
+  S.transaction=(S.world_stage=="baseline" and S.mode=="warm") and "cancel" or "apply"
+  delay("menu_open",500);key("kQUIT");return
+ end
+ if S.phase=="world_final" then
+  if not game_ready(a)then return end;snapshot(a,"final");finish(S.mode=="warm" and "PASS_WARM_CANCEL_APPLY" or "PASS_COLD_PERSIST_RESTORE");return
+ end
+end
+local function main_inner(w)
+ if not S.mode or not ready()then return end
+ if S.phase=="menu_open" then
+  if not (level.present() and device():is_paused()) then return end
+  if not register_top(w,"main")then return end
+  if not button(w:FindWindow("btn_options"),"btn_options")then return end
+  restore_top(w);delay("options_open",350);w:OnButton_options_clicked();return
+ end
+ if S.phase=="menu_return" then
+  if not register_top(w,"main")then return end
+  local desired_h=S.transaction=="cancel" and S.initial_h or S.target_h;local desired_i=S.transaction=="cancel" and S.initial_i or S.target_i
+  pair(desired_h,desired_i);if not button(w:FindWindow("btn_ret"),"btn_ret")then return end
+  restore_top(w);delay(S.transaction=="cancel" and "world_after_cancel" or "world_after_apply",450);w:OnButton_return_game();return
+ end
+end
+local function options_inner(w)
+ if not S.mode or not ready()then return end
+ if S.phase=="options_open" then
+  if not register_top(w,"opt")then return end
+  assert(w.tab and w.tab:IsAlive() and w.tab:IsShown(),"original native options tab absent")
+  w.tab:SetNewActiveTab(2)
+  assert(w.gen_opt:IsShown(),"original generic tab did not open");delay("hud_open",350);return
+ end
+ if S.phase=="hud_open" then open_selector(w,"hud","hud_choose");return end
+ if S.phase=="hud_choose" then choose(w,S.target_h,S.initial_h);capture(S.transaction.."_hud_preview","hud_hide");return end
+ if S.phase=="hud_hide" then hide(w,"inv_open");return end
+ if S.phase=="inv_open" then open_selector(w,"inventory","inv_choose");return end
+ if S.phase=="inv_choose" then choose(w,S.target_i,S.initial_h);capture(S.transaction.."_inventory_preview","inv_hide");return end
+ if S.phase=="inv_hide" then hide(w,"resolve");return end
+ if S.phase=="resolve" then
+  assert(register_top(w,"opt"),"original options receiver lost")
+  pair(S.target_h,S.target_i,S.initial_h)
+  local cancel=S.transaction=="cancel";local n=cancel and "btn_cancel" or "btn_accept"
+  if not button(w.dialog:FindWindow(n),n)then return end;restore_top(w);delay("menu_return",650)
+  if cancel then w:OnBtnCancel()else w:OnBtnAccept()end
+  return
+ end
+end
+function tick(a)run(actor_inner,a)end
+function main_tick(w)run(main_inner,w)end
+function options_tick(w)run(options_inner,w)end
+

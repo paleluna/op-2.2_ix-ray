@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "manifest": "A60B_NATIVE_TRADE_MANIFEST.sealed.json",
+  "manifest_sha256": "dc8c4d2d08ddf1ce828867751c6e6c93408061cf510d41fd87726b11db2616c1",
+  "aliases": {
+    "app": "_appdata_ixray_wave28_tradeprobe_a60b",
+    "scripts": "_op22_wave28_tradeprobe_scripts_a60b",
+    "config": "_op22_wave28_tradeprobe_configs_a60b"
+  },
+  "fsgame_sha256": "9867a0a0a46f7dbb05a01266994d599db6a57ee2f0158c3187ba25c40e48e55b",
+  "lua_postimages": 5,
+  "legacy_patch_checks": [],
+  "triple_guard_modules": [
+    "op22_a55_autopause.script",
+    "op22_a55_native_trade.script"
+  ],
+  "checked": [
+    {
+      "file": "autopause.script",
+      "sha256": "affe74fc7e67432e18e074c3e49745c2a90177022ed8d38b99b04724ebcb1c34",
+      "literal_kinds": []
+    },
+    {
+      "file": "___ixr_engine_callbacks.script",
+      "sha256": "ff36041913cab17b57933df2b3097b118a3512e3d73b9bf825b4a5fafd18b7ac",
+      "literal_kinds": []
+    },
+    {
+      "file": "binders/bind_actor.script",
+      "sha256": "2d063372f7d5db3bc5e53e91d6986c17bd89150c80529146d9faae9273f137be",
+      "literal_kinds": []
+    },
+    {
+      "file": "op22_a55_autopause.script",
+      "sha256": "b5891471f320c4231bdde64afe8a2f52a3b0034ffba23e9a778c3dbf1733b57d",
+      "literal_kinds": [
+        "app",
+        "config",
+        "scripts"
+      ]
+    },
+    {
+      "file": "op22_a55_native_trade.script",
+      "sha256": "d650083dc2c3901f680d22bc0fd549cbef137cf5702ddd5b7d0dba23d06bd2ef",
+      "literal_kinds": [
+        "app",
+        "config",
+        "scripts"
+      ]
+    }
+  ],
+  "literals": [
+    {
+      "file": "op22_a55_autopause.script",
+      "line": 2,
+      "kind": "app",
+      "actual": "_appdata_ixray_wave28_tradeprobe_a60b"
+    },
+    {
+      "file": "op22_a55_autopause.script",
+      "line": 3,
+      "kind": "scripts",
+      "actual": "_op22_wave28_tradeprobe_scripts_a60b"
+    },
+    {
+      "file": "op22_a55_autopause.script",
+      "line": 4,
+      "kind": "config",
+      "actual": "_op22_wave28_tradeprobe_configs_a60b"
+    },
+    {
+      "file": "op22_a55_native_trade.script",
+      "line": 2,
+      "kind": "app",
+      "actual": "_appdata_ixray_wave28_tradeprobe_a60b"
+    },
+    {
+      "file": "op22_a55_native_trade.script",
+      "line": 3,
+      "kind": "scripts",
+      "actual": "_op22_wave28_tradeprobe_scripts_a60b"
+    },
+    {
+      "file": "op22_a55_native_trade.script",
+      "line": 4,
+      "kind": "config",
+      "actual": "_op22_wave28_tradeprobe_configs_a60b"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "scope": "listed exact Lua postimages and fsgame only, legacy patch additions if declared; static literals, not dynamically assembled aliases or runtime behavior"
+}

@@ -1,0 +1,181 @@
+{
+  "custody": {
+    "status": "NATIVE_DEPOSIT_COLD_WITHDRAW_PACKET_CUSTODY_PASS",
+    "deposit": {
+      "sha256": "eee0f8ca7f591122f64188cd096a0c0899659b73e4ddfe5630213061dc5e23e4",
+      "objects": 33266,
+      "safe_id": 1228,
+      "old_item_absent": true,
+      "actor_owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "6033": "wpn_pm",
+        "6034": "wpn_toz34_short",
+        "6098": "ammo_20x76_buck",
+        "6099": "ammo_9x18_fmj",
+        "39193": "ammo_9x18_pmm",
+        "39194": "ammo_12x76_dart",
+        "39195": "bandage",
+        "39198": "beer_a",
+        "45821": "wpn_pm",
+        "46343": "ammo_12x70_buck",
+        "46344": "medkit",
+        "46345": "bandage",
+        "46346": "bandage",
+        "46848": "medkit"
+      },
+      "wallet_runtime_expected": 40,
+      "group_runtime_expected": 6
+    },
+    "withdrawal": {
+      "sha256": "d89bd396bc0198b8a793d9846d0c0f9e29fe8a998acf80de70afd001aaddcd97",
+      "objects": 33272,
+      "safe_id": 1228,
+      "new_item": {
+        "id": 2501,
+        "section": "energy_drink",
+        "condition": 1.0,
+        "upgrades": [],
+        "mass_flag": 0,
+        "weight": 0.33000001311302185,
+        "radiation": 0.0,
+        "state_sha": "7bb80751fd7036f125ec9b203622ed4f4e8a25ce10a6030c1e3e761fdcfedc82"
+      },
+      "actor_owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "6033": "wpn_pm",
+        "6034": "wpn_toz34_short",
+        "6098": "ammo_20x76_buck",
+        "6099": "ammo_9x18_fmj",
+        "39193": "ammo_9x18_pmm",
+        "39194": "ammo_12x76_dart",
+        "39195": "bandage",
+        "39198": "beer_a",
+        "45821": "wpn_pm",
+        "46343": "ammo_12x70_buck",
+        "46344": "medkit",
+        "46345": "bandage",
+        "46346": "bandage",
+        "46848": "medkit",
+        "2501": "energy_drink"
+      }
+    },
+    "note": "Actual original registered callback, native virtual state before and after cold load, and original normal UI flags require separate runtime markers."
+  },
+  "keyvals": {
+    "seed": {
+      "native_save_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "native_bytes": 3933410,
+      "native_registry_objects": 33252,
+      "marshal_chunk_bytes": 4796002,
+      "marshal_chunk_sha256": "fb974572e7672950e4f61adea5b0ebbfc4c496eb16385143523ec04c3f0dfc4a",
+      "parsed_values": 114067,
+      "parsed_tables": 16752,
+      "parse_mode": "pure data-only structure; any unsupported executable/persisted type fails closed",
+      "native_virtual_storages_absent": true,
+      "native_storage_config_absent": true,
+      "registered_original_storage_ids": []
+    },
+    "deposit": {
+      "native_save_sha256": "eee0f8ca7f591122f64188cd096a0c0899659b73e4ddfe5630213061dc5e23e4",
+      "native_bytes": 3934657,
+      "native_registry_objects": 33266,
+      "marshal_chunk_bytes": 4797034,
+      "marshal_chunk_sha256": "df3155c26a24328047bbfe534ab0f5edf662c8a84ad2c26097adaef6c3bfba37",
+      "parsed_values": 114177,
+      "parsed_tables": 16757,
+      "parse_mode": "pure data-only structure; any unsupported executable/persisted type fails closed",
+      "physical_safe_id_expected_from_native_packet": 1228,
+      "storage_key": "storage_1228",
+      "registered_original_afar_id": 1228,
+      "registered_afar_count": 1,
+      "original_ui_tool": "string_ui",
+      "virtual_items": [
+        {
+          "section": "energy_drink",
+          "group": 6,
+          "itype": 6,
+          "condition_quantized": 100,
+          "count": 1,
+          "virtual_uuid_sha256": "b5696895ba8aa6d1d69b2e6e43836fb0891106833bc9b271ead5b75a6f3a005d",
+          "original_native_item_ids_absent": true
+        }
+      ],
+      "virtual_tuple_count": 1,
+      "computed_original_capacity_bytes": 24
+    },
+    "withdrawal": {
+      "native_save_sha256": "d89bd396bc0198b8a793d9846d0c0f9e29fe8a998acf80de70afd001aaddcd97",
+      "native_bytes": 3936517,
+      "native_registry_objects": 33272,
+      "marshal_chunk_bytes": 4797766,
+      "marshal_chunk_sha256": "37e4ce567aef6d53d4f929db5120135e745476089b38803a2e51ca8e6a3700f7",
+      "parsed_values": 114263,
+      "parsed_tables": 16755,
+      "parse_mode": "pure data-only structure; any unsupported executable/persisted type fails closed",
+      "physical_safe_id_expected_from_native_packet": 1228,
+      "storage_key": "storage_1228",
+      "registered_original_afar_id": 1228,
+      "registered_afar_count": 1,
+      "original_ui_tool": "string_ui",
+      "virtual_items": [],
+      "virtual_tuple_count": 0,
+      "computed_original_capacity_bytes": 0
+    },
+    "status": "ACTUAL_NATIVE_RAW_MARSHAL_DEPOSIT_AND_COLD_WITHDRAW_TUPLE_PASS"
+  },
+  "map_hint": {
+    "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave28_safestorage_a59\\savedgames\\safe_probe_withdrawn.scop",
+    "sha256": "d89bd396bc0198b8a793d9846d0c0f9e29fe8a998acf80de70afd001aaddcd97",
+    "bytes": 3936517,
+    "objects": 33272,
+    "registry_chunk": 9,
+    "registry_offset": 12227993,
+    "registry_bytes": 45603,
+    "boundaries": {
+      "info": {
+        "groups": 39,
+        "end": 6413
+      },
+      "relations": {
+        "groups": 1,
+        "end": 6435
+      },
+      "news": {
+        "groups": 1,
+        "end": 10656
+      },
+      "specific": {
+        "groups": 1361,
+        "end": 44706
+      },
+      "map": {
+        "groups": 1,
+        "records": 1,
+        "start": 44706,
+        "end": 44759,
+        "next_task_groups": 1
+      }
+    },
+    "status": "PASS_NATIVE_SERIALIZED_SAFE_MAP_HINT",
+    "direction": "withdraw",
+    "probe_sha256": "dce1ffcac14cbec6c60c0b8d29099bd8d6132d5b4fb9a6f08ea9c095290813f8",
+    "target": {
+      "group": 1,
+      "id": 1228,
+      "spot_type": "habar_location_safe",
+      "user_defined": 0,
+      "reserved": 0,
+      "flags": 161,
+      "serializable": true,
+      "hint_enabled": true,
+      "owner_task_hex": "",
+      "raw_hint_hex": "cff3f1f2eee920f0feeae7e0ea",
+      "raw_len": 13,
+      "raw_sha256": "686af049b773181a39e660943e06082b27c40f7a0ff3574d4881025a8ee82e4a",
+      "registry_record_offset": 44716,
+      "registry_record_end": 44759
+    }
+  }
+}

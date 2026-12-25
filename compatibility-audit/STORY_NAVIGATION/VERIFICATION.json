@@ -1,0 +1,594 @@
+{
+  "status": "PASS static source SHA/line anchors, native geography, HTML payload and actual JavaScript in simulated DOM, CLI and Markdown references",
+  "source_sha_verified": 5037,
+  "localization_source_sha_verified": 169,
+  "base_nodes": 137615,
+  "base_edges": 196314,
+  "view": {
+    "base_nodes": 137615,
+    "base_edges": 196314,
+    "view_nodes": 146023,
+    "view_edges": 225429,
+    "labels": 3361,
+    "registered_task_cards": 1143,
+    "task_families": {
+      "buusty": 48,
+      "akill": 205,
+      "storyline": 141,
+      "arhara": 115,
+      "kostya": 84,
+      "oksana579": 89,
+      "new": 62,
+      "snp": 74,
+      "volazar": 14,
+      "cycle": 311
+    },
+    "locations": 65,
+    "tasks_with_native_target_or_giver": 624,
+    "tasks_with_hint": 15,
+    "tasks_location_unknown": 504,
+    "native": {
+      "native_transition": 115,
+      "native_restrictor": 1467,
+      "native_npc": 2262,
+      "native_story_candidate": 676
+    },
+    "dynamic_vendor_catalog": {
+      "numeric_sections": 2557,
+      "contiguous_runtime_enumerated": 2557,
+      "vendors": 98,
+      "unique_templates": 305,
+      "explicit_never": 0,
+      "missing_template_occurrences": 0,
+      "legacy_defined": 150,
+      "legacy_listed": 148,
+      "legacy_unlisted": 2
+    },
+    "output_offline": true
+  },
+  "dependency_counts": {
+    "registered_tasks": 1143,
+    "edges": 635,
+    "distinct_task_pairs": 556,
+    "tasks_with_derived_predecessor": 398,
+    "literal_direct_or_same_flag": 488,
+    "conditional_or_lexical": 147
+  },
+  "dynamic_vendor_counts": {
+    "numeric_sections": 2557,
+    "contiguous_runtime_enumerated": 2557,
+    "vendors": 98,
+    "unique_templates": 305,
+    "explicit_never": 0,
+    "missing_template_occurrences": 0,
+    "legacy_defined": 150,
+    "legacy_listed": 148,
+    "legacy_unlisted": 2
+  },
+  "previous_verification_sha256": "2df390a94c8993c48d61d6d012cc794d3f4a5d096b2abee5bc2fe72847cebfb5",
+  "known_wave25_and_a43_seed_sha_verified": true,
+  "miner_literal_item_counts": [
+    [
+      "item:af_dik_1",
+      "count=5"
+    ],
+    [
+      "item:af_part_monolit",
+      "count=1"
+    ],
+    [
+      "item:af_power_3",
+      "count=1"
+    ],
+    [
+      "item:af_vyvert_green",
+      "count=1"
+    ],
+    [
+      "item:exo_military_outfit",
+      "count=1"
+    ],
+    [
+      "item:karta_peschera",
+      "count=1"
+    ],
+    [
+      "item:wpn_eagle_mark",
+      "count=1"
+    ],
+    [
+      "item:wpn_usas20",
+      "count=1"
+    ]
+  ],
+  "sidor_timer_event": [
+    "callback:arhara_dialog.sidor_piyn_sms",
+    "timer_event:arhara_dialog.sidor_piyn_sms@2473",
+    "starts_timer",
+    "scripts/arhara_dialog.script",
+    2473,
+    "",
+    "literal_OP_timer"
+  ],
+  "native_binary_sha": {
+    "all.spawn": "6e6d87ebb7ec252f484a779dac6cbf4a953fa64fd57f3321280149a635eca5ae",
+    "game.graph": "5c7a14b0797150e1770767b7a02609acc84ca20babfd7acf94a566eed00fc35d"
+  },
+  "known_malformed_include": "configs/gameplay/characters_arhara.xml:1970 missing closing quote; target also included correctly elsewhere",
+  "js_smoke": [
+    "FLAG SEARCH/SELECT 1 результатов SVG 1 DETAIL 5",
+    "RU SEARCH 8 результатов",
+    "TYPE/LOCATION FILTER 5 результатов",
+    "VENDOR FILTER/SELECT 1 результатов",
+    "OFFLINE JS+DATA DOM smoke PASS 146023 225429 featured 14"
+  ],
+  "limits": [
+    "No browser rendering/physical UI claim: actual JS tested with VM and DOM simulation using real embedded payload.",
+    "No game launch, no original/DEV mutation, no Codex/CUA.",
+    "Source graph static; full plot ordering/mandatory dependencies and real runtime remain conditional."
+  ],
+  "artifact_hashes": {
+    "build_native_geography.py": {
+      "sha256": "4f457a845a2175b6eaf34a055fe55f15e9b5caa53256960c4ce82351a4594345",
+      "bytes": 9048
+    },
+    "build_quest_dependencies.py": {
+      "sha256": "112d248d0fcb217d6b484f9d4498dd1b597fea586ddccf13c35910aaa61d35ab",
+      "bytes": 4482
+    },
+    "build_story_index.py": {
+      "sha256": "01001fe22c3143b673cd7f2e2338f13e9ee07455e660f375929bec703d7cdb62",
+      "bytes": 23178
+    },
+    "build_story_views.py": {
+      "sha256": "5005416f1128d6aa10da9afe35c17bb8bd00b6aed4144f46bdda744af191b690",
+      "bytes": 20270
+    },
+    "build_vendor_tasks.py": {
+      "sha256": "1ea50145aad92857ad8d0f77f72684230baedf2d495e3169240161871a587339",
+      "bytes": 7311
+    },
+    "CHAPTERS.md": {
+      "sha256": "7ff592552c87b0c020b1b0a332da23bc4b0cd2bac1b1306d645527ebad9f8472",
+      "bytes": 17463
+    },
+    "coverage.json": {
+      "sha256": "ec2b98803f0ace5a2e5a1355bda91adac17a851972a124741d08ca479e4f37b7",
+      "bytes": 4241
+    },
+    "graph_vertex_levels.json": {
+      "sha256": "281ce7c71f2d04ad636e2140f32934e3b884b5444928e007d25be2b6eea80f95",
+      "bytes": 2440669
+    },
+    "locations/atp_for_test22.md": {
+      "sha256": "a606a41cdf0ca281d3041fe5abb99138ae3607246376a57861b75206a9f6dd3a",
+      "bytes": 12892
+    },
+    "locations/av_peshera.md": {
+      "sha256": "85064d605928c7c4d3a647b83816094a143bd6738ace02f5724949e4263b049c",
+      "bytes": 7319
+    },
+    "locations/aver.md": {
+      "sha256": "8d23af84fbef331421c2190ced47edb5b16e496592da0e3ba6e7b7bb452f2a15",
+      "bytes": 15292
+    },
+    "locations/dead_city.md": {
+      "sha256": "50128d7d6e9348d078ee90f35788d7f80e5165bbb431c2f9c23268ba8c063dce",
+      "bytes": 22361
+    },
+    "locations/generators.md": {
+      "sha256": "041b6cb3cf71c1b6503c2e3542e6dcdb8ac7f499b5cc24e2386908698fd90395",
+      "bytes": 18789
+    },
+    "locations/hospital.md": {
+      "sha256": "64a4ddfc125a8ee7b84bbe6a62ff20c2a5fefa7e60392a34ccb9658995f1df73",
+      "bytes": 6595
+    },
+    "locations/jupiter.md": {
+      "sha256": "8222ad74ada4886bd24ffdc5616e44a10761ad5658b6ff199e61bd610a1f332a",
+      "bytes": 8368
+    },
+    "locations/jupiter_underground.md": {
+      "sha256": "eccd3d3c6536aa37e9efa9f525e622cfa7b28ea3a2f2bcdb0d0ea1993e64123c",
+      "bytes": 1254
+    },
+    "locations/l01_escape.md": {
+      "sha256": "42cbf1b5487ec5178fedc4b72dc09029798ad36af51db23d783b853dac7635dc",
+      "bytes": 50652
+    },
+    "locations/l02_garbage.md": {
+      "sha256": "2046d0c192d9a5f49ee0a57baca9a1a0f0b22a0d9a107936871efa5819302ac7",
+      "bytes": 17513
+    },
+    "locations/l03_agroprom.md": {
+      "sha256": "a5e6180979e59c4a0a31867c49c3739e52de71189658c49accdea1fc10093a36",
+      "bytes": 30317
+    },
+    "locations/l03u_agr_underground.md": {
+      "sha256": "3236b86d05123057eae8584bcef3143bc5d0c45585e369d3da767927af0505db",
+      "bytes": 7091
+    },
+    "locations/l04_darkvalley.md": {
+      "sha256": "7ae20814071be53e828af3346300b8fabbd085a7727ba7303f54ffb9ceabce83",
+      "bytes": 26771
+    },
+    "locations/l04u_labx18.md": {
+      "sha256": "b479f981c7f209ae0795347fbcf2d3dda4bc785759a5eb7cb3104ca69ac1f4ef",
+      "bytes": 8565
+    },
+    "locations/l05_bar.md": {
+      "sha256": "0ab3f43c64b76903d07f8788e26bd19c85ebcb9f9028210cb3d83a9da5734683",
+      "bytes": 37829
+    },
+    "locations/l06_rostok.md": {
+      "sha256": "947bf71fad7da6acc0398001f14255527e1798b1294e0975d6413744c34ff1fb",
+      "bytes": 16512
+    },
+    "locations/l07_military.md": {
+      "sha256": "2dcca52d5ae90790744c27d95948ba9c785f999cede0acf37cd510c2fb676923",
+      "bytes": 28030
+    },
+    "locations/l08_yantar.md": {
+      "sha256": "06f0a4ae2d3f35b722f6ebc272fd57ad9bd81be03fe0955c684e9fa28bf38abf",
+      "bytes": 28522
+    },
+    "locations/l08u_brainlab.md": {
+      "sha256": "92650d10181eb10471abcb6ff0254617076738ccc952d2e973113be986ec791a",
+      "bytes": 9922
+    },
+    "locations/l10_radar.md": {
+      "sha256": "89ea4cb1e5c8777c7f49b57c793f31ee1c06be9cd3d1da33a5dc9f14ec210bea",
+      "bytes": 32629
+    },
+    "locations/l10u_bunker.md": {
+      "sha256": "38ad17e44abf19d8ceb09b4561d60b6be9ae2aabfeaa6d63876309457e54c085",
+      "bytes": 9618
+    },
+    "locations/l11_pripyat.md": {
+      "sha256": "3432df4ee69d22d9e9a9a6152982f3484684f37968d3153ebceaf66825b83fa6",
+      "bytes": 38754
+    },
+    "locations/l12_stancia.md": {
+      "sha256": "034f68f95e94710cd7f973908069bb4179a7b83f3443d8f140f43c7d97db1339",
+      "bytes": 26314
+    },
+    "locations/l12_stancia_2.md": {
+      "sha256": "f2b282fd0384d22fbbd578db60329eba00443e4f1c23968c33ec9273e4a588de",
+      "bytes": 29402
+    },
+    "locations/l12u_control_monolith.md": {
+      "sha256": "b5702f01a95dc351a4952b9631d3d739cea432dce1618af10fefe4fbee2b9af6",
+      "bytes": 7402
+    },
+    "locations/l12u_sarcofag.md": {
+      "sha256": "e2e1743c8cf8c86651371c86b9f226d14e3cbe9ff514a1061db68c6f86eefbd4",
+      "bytes": 10767
+    },
+    "locations/l37_kurchatov.md": {
+      "sha256": "936ea90e4688d97f13f568950699469b2460e164da8e6ab342663f0516949127",
+      "bytes": 1540
+    },
+    "locations/l38u_labx5.md": {
+      "sha256": "df62b340d87f4b65e89a7534fa17339a5b2371692001b060dde69e1aa5e9e5a5",
+      "bytes": 1119
+    },
+    "locations/l39u_lab_x14.md": {
+      "sha256": "a7a197a632da01d6c97eba95df01777225c34f11c4f88699658e4538a50bdc25",
+      "bytes": 1131
+    },
+    "locations/l40_dshor.md": {
+      "sha256": "feb94c3407a2c89580bffa7155bb2d5a3ae9fa8405b9871ea0e79e496716ca57",
+      "bytes": 8504
+    },
+    "locations/l41_darkscape_ogse.md": {
+      "sha256": "70ce72193c9bdc61d2bea771744661a4f4d9bea96eb20be4bf3ac114efa1292e",
+      "bytes": 3082
+    },
+    "locations/l42_predbannik.md": {
+      "sha256": "f250a23ddc92c83db6127d09da3e68b7d9a4ff6f82c9a5fbcf277ca3899dcdb9",
+      "bytes": 2233
+    },
+    "locations/l44_perimetr.md": {
+      "sha256": "32c1f7f5536d4e85c8195abaa6197eee07919d11e35caa75133ed049b15f5bf5",
+      "bytes": 1292
+    },
+    "locations/l45_forest.md": {
+      "sha256": "3c854f39f0842b3cb401d79856f22c02fe54ec3e42c60b05e5ad5319a5402365",
+      "bytes": 1849
+    },
+    "locations/l46_science_station.md": {
+      "sha256": "9e794a3764d27a4235b40e0effcb2e9505812b1ce132d1b7a2edc0bcb1cdb57e",
+      "bytes": 2442
+    },
+    "locations/l47u_lab_x17.md": {
+      "sha256": "eb9bf4d0b3751536571942364f2e31966884216eb55b95f02eb8d848fa542f38",
+      "bytes": 1532
+    },
+    "locations/l48_promzone.md": {
+      "sha256": "81e3fb97a73d22a0f48b228d3621913d17450892b0cb99e397e71807d8ebc163",
+      "bytes": 1078
+    },
+    "locations/l49u_damned.md": {
+      "sha256": "c6fe97d9b6a91db51e5cda6b03bdb0d2216eb18ac878524653f5482b0989f8dc",
+      "bytes": 1668
+    },
+    "locations/l50u_katakomb.md": {
+      "sha256": "de5c6238406f458a784f6353e33818365b434bb5f7cce9985957b7f7dc59c79b",
+      "bytes": 1071
+    },
+    "locations/l51_lostvalley.md": {
+      "sha256": "22d4d995f9acedda82eaf1148d31fb3c726d4b549a280f81f4cea4706deeabca",
+      "bytes": 1569
+    },
+    "locations/l52_swamp.md": {
+      "sha256": "858ca3d6fc29a5c8b0325a51256cebf1e0c568e6841f440d98a5f51b51489049",
+      "bytes": 1798
+    },
+    "locations/l53_anomfields.md": {
+      "sha256": "396013f529e4bdb140d87de4c7881f020bb71a4ca811ec7598ed0243e3ae460a",
+      "bytes": 1258
+    },
+    "locations/l54u_labx9.md": {
+      "sha256": "1416c0cebd76953704f4bd1b60b862f4523d8891b75cb8cecf675327b585f69a",
+      "bytes": 1104
+    },
+    "locations/l55u_basement.md": {
+      "sha256": "95bebe1963c147e416ba52c8cf016ab25695396eb0ab8a89ded70e37af3cd00d",
+      "bytes": 999
+    },
+    "locations/l56_rostok_factory.md": {
+      "sha256": "987616f2f258a5f5c71a139934b2ead9d98599ddde3f520585b245b873e5eeda",
+      "bytes": 2211
+    },
+    "locations/l57_outskirts.md": {
+      "sha256": "0b0f562fa7fb5c653d9045e2c2f6d78c9b0fbbb16dc6f00392555ead4f0174f6",
+      "bytes": 4099
+    },
+    "locations/l58_forgotten.md": {
+      "sha256": "f9eee2a57fd664065017614324f323f893993eece8fd92a7dae6f4b736a3a2cb",
+      "bytes": 1757
+    },
+    "locations/l59_east_cordon.md": {
+      "sha256": "321e86ad93e6267ec2d304247ae65ddf55fd8aa3cf3bad0d8964f26ac5073cc3",
+      "bytes": 1357
+    },
+    "locations/l60u_utilities.md": {
+      "sha256": "2fe1e4d971af5d064c859a694ec0c71f2a2c4185f9ef061711fa8974c941eae2",
+      "bytes": 1000
+    },
+    "locations/l61u_d6.md": {
+      "sha256": "09b98d08f064b3ad2adfe783e88084c7b13dd736a6129b5aa7af67bb1920eaf6",
+      "bytes": 1809
+    },
+    "locations/l62u_collector.md": {
+      "sha256": "24fcbb2a78f59596bcb07967c5e9b55d6e6308a51d712d4758af5029dd9b8d2f",
+      "bytes": 1509
+    },
+    "locations/l63_massive.md": {
+      "sha256": "8b8b73048ce0a2bfdab68d158a7a35ab8293c9d7ced15a901a9a22cb7422f5fe",
+      "bytes": 1342
+    },
+    "locations/l64_railstation.md": {
+      "sha256": "6c91f35dc819bff55131d345a657a357120cef504b572725804229eef4730f06",
+      "bytes": 1073
+    },
+    "locations/l65_polesie.md": {
+      "sha256": "060902867c74fac5aa3ea7a28d924bf31774d4ac2c1cd8a5454937d1bbdf2656",
+      "bytes": 2251
+    },
+    "locations/l66u_labx19.md": {
+      "sha256": "a6352cbe88f116be553a09bf5f9ed30ee8f8fdbcbc164b2404242ce684cbfcf9",
+      "bytes": 1455
+    },
+    "locations/labx8.md": {
+      "sha256": "53ee20b0929e8edaf4321d56fdd793d4445213c544d2fff6c69273cfabd49aa6",
+      "bytes": 3054
+    },
+    "locations/limansk.md": {
+      "sha256": "5e06d64cd961ec0b4100ddc2d9daa1e3a5735b2a1ac21aad82084a41b08df75f",
+      "bytes": 5687
+    },
+    "locations/lost_village.md": {
+      "sha256": "00774735f45a0d959fbe4df73ffe7a87ab90f0b00928ba18ecbfa07466e2b6ad",
+      "bytes": 15885
+    },
+    "locations/marsh.md": {
+      "sha256": "a33d29cb01a6e9054c2080c3c776eaedb4baeb9ebc8e22d3e27f8e2bd9d2f129",
+      "bytes": 29184
+    },
+    "locations/peshera.md": {
+      "sha256": "ddcd8136f00b66d0e30f2f8b117de0ef4a4da0fc907dd51f9c89ae0928809d4c",
+      "bytes": 3666
+    },
+    "locations/pripyat.md": {
+      "sha256": "d28609cee482ba3b72eac52b78539af920cd98f42269fd5ec74162ae79102e4a",
+      "bytes": 4294
+    },
+    "locations/puzir.md": {
+      "sha256": "d8282ea59baf000ae8f030bcc43d8f761444740c77c9011a04add25fec86a7bc",
+      "bytes": 3117
+    },
+    "locations/red_forest.md": {
+      "sha256": "997a1315d819583744a650698d7594e4507ac77e5bdb64893e925979886097f8",
+      "bytes": 8553
+    },
+    "locations/warlab.md": {
+      "sha256": "af8708fbad5721f0b29054ac4f4a80bffa5bbb674773ecd4ca9d62d4a1f1311d",
+      "bytes": 11897
+    },
+    "locations/zaton.md": {
+      "sha256": "177ff814fce59ba480c594d770aedda727c2ef8d4ac9aedbd761eae00b713963",
+      "bytes": 10145
+    },
+    "LOCATIONS.md": {
+      "sha256": "279639ee541f5f192db0e162a37f69c8ea03ea9a226005ea9acd72aaa152dc7c",
+      "bytes": 7604
+    },
+    "native_geography.json": {
+      "sha256": "52660b7865e63aff2f8f92b01210c6e3f439a48f8d27e34a0f89eb3a23cdb7d6",
+      "bytes": 4066237
+    },
+    "NAVIGATION_CHECKLIST.md": {
+      "sha256": "1e125149846b14fa0ea1304608f3e97996abe5003949cd9a1ac02d5b42dc5ba1",
+      "bytes": 5134
+    },
+    "navigator_template.html": {
+      "sha256": "3192f662727b0595e25b612c14d3b10b82c03939a026a78f743cd9f0c8ef0333",
+      "bytes": 10190
+    },
+    "query_story.py": {
+      "sha256": "917d2a4df31902dfa540474c4ce2e75a62ace75225bd6b1fc62919866ed108e6",
+      "bytes": 3651
+    },
+    "quest_dependencies.json": {
+      "sha256": "fe04f6a78cc2b7806a3923a268b1ebb75e998f0d7185c2dbce57bf25677279fd",
+      "bytes": 288573
+    },
+    "quest_families/akill.md": {
+      "sha256": "8c0688fc31efa02417ddd6c3b801f798afbea36453566f036ce4d5c4477a01a4",
+      "bytes": 178138
+    },
+    "quest_families/arhara.md": {
+      "sha256": "c3f523f12045a6b22451e98083653c49e75a19e6a2019241ce28272defc09243",
+      "bytes": 76820
+    },
+    "quest_families/buusty.md": {
+      "sha256": "6fc7e220b3398df5c60d3d56c33197cf78a1bf716eae7169cdd9e1045a1e7740",
+      "bytes": 35716
+    },
+    "quest_families/cycle.md": {
+      "sha256": "eaa7426bfb6adada2843ffbb83ac46c5ca1d17dfa97ebe710cfcc7661c6378f1",
+      "bytes": 107736
+    },
+    "quest_families/kostya.md": {
+      "sha256": "2c011ebedf442de5ddb35c394be07074c8616e8be9eb8226118be0bc84cd602f",
+      "bytes": 92731
+    },
+    "quest_families/new.md": {
+      "sha256": "810a81e4b1df4d7c6e9a1c76bf9178a17c3a486c4ae8c9fe14541382709316d6",
+      "bytes": 41149
+    },
+    "quest_families/oksana579.md": {
+      "sha256": "9d961d7710036e87cbb7927bf159de6665845394ab0dd63d49d13c07692ab5d4",
+      "bytes": 72381
+    },
+    "quest_families/snp.md": {
+      "sha256": "2bd0758e8b0691aaf442c6fa10942d7ee61d177a0ef85bc12deabd3d40f54881",
+      "bytes": 39687
+    },
+    "quest_families/storyline.md": {
+      "sha256": "ef5493fad61cb8e130815365851447f617eafe20e4c99aeb244e6d6ffe849c4f",
+      "bytes": 101280
+    },
+    "quest_families/volazar.md": {
+      "sha256": "af0ae6e95e99253e4df2eea4d36731ba9a3cec695c9bb532f7a397f57dd8baa0",
+      "bytes": 10359
+    },
+    "QUEST_FAMILIES.md": {
+      "sha256": "b82b5c613c6117e275acd20e537cb243a55367ea92311f93d379a5a0e3d52255",
+      "bytes": 1297
+    },
+    "README.md": {
+      "sha256": "fe31755885fe27d9d821830f05f05cadbb9a6f6038470018a5e2913205fb785f",
+      "bytes": 9074
+    },
+    "RUNTIME_PROGRESS.md": {
+      "sha256": "92c98abec2a132bd697a06be04e3be232a175ddb189c7c6bb2de173d2d10caa2",
+      "bytes": 19665
+    },
+    "short_labels.json": {
+      "sha256": "05dc8db978038685b1a72a066f46fec1ef239df1a0536e46cf474ec5181da269",
+      "bytes": 501125
+    },
+    "source_manifest.json": {
+      "sha256": "21a75e342860e71d3bea984fe199a8cb4b7e604021d7d4bb97bbade516911e00",
+      "bytes": 986410
+    },
+    "START_HERE.md": {
+      "sha256": "2e1c546510273f3d8054b9c061683f979d88053c37a245a9a1ab287b5728c59d",
+      "bytes": 11888
+    },
+    "story_graph.json": {
+      "sha256": "b6f9a27849f487a2732a1f0dfabdeaa42ae08a183b6d7ded6770a116f9d0525a",
+      "bytes": 67083700
+    },
+    "STORY_MAP.html": {
+      "sha256": "8b3c4e30226925ada43c6f1890519a6fd36f4817b47d3d5cd23e60171c82db28",
+      "bytes": 31982174
+    },
+    "task_cards.json": {
+      "sha256": "b55ca412ac0f006ebdcf0f1db2aa49252d4f760129e46a0c4c647cb9753c56a4",
+      "bytes": 1621877
+    },
+    "unresolved.json": {
+      "sha256": "d611a0ead3c157b386c075ee8d8e32d4d69046dc1dff2fe358556e69aa491642",
+      "bytes": 340222
+    },
+    "vendor_task_metadata.json": {
+      "sha256": "c5b0cf394fab2b13f73da652eb6c589566ac9d73325588a9d8f3586335df09a5",
+      "bytes": 1588389
+    },
+    "VENDOR_TASKS.md": {
+      "sha256": "a460b836e75bc09450857dfa9d31d70a1886baf2b3fe14e279293378c83cf792",
+      "bytes": 450747
+    },
+    "VERIFICATION_RUNTIME_1523.json": {
+      "sha256": "d5f59f92168f857176c2d3ad235e84b2e47a7bc700b156104680358e74209c17",
+      "bytes": 19515
+    },
+    "VERIFICATION_V1.json": {
+      "sha256": "2df390a94c8993c48d61d6d012cc794d3f4a5d096b2abee5bc2fe72847cebfb5",
+      "bytes": 17653
+    },
+    "VERIFICATION_V2.json": {
+      "sha256": "fb42231416f715ddaa7f7c8b89352e4c1ec619f7df552bb4ffb3c2ead1b434d9",
+      "bytes": 19225
+    },
+    "verify_navigation.py": {
+      "sha256": "998eb3ba27e995882b348d75676ee0a2aa7b6e3033b136d8f1a38d6a05cf2def",
+      "bytes": 6460
+    },
+    "verify_navigator.js": {
+      "sha256": "f7d91421696761d92ff64dc237d2a2258f504eafd706c699dff7b8f2e954125f",
+      "bytes": 2944
+    },
+    "view_coverage.json": {
+      "sha256": "1bb69e939e7748856bf0f97160bd5d0eda2a0dd64ee5ce624c21af3fa0f52f01",
+      "bytes": 736
+    },
+    "P0_ROUTE_CHECKPOINTS.md": {
+      "sha256": "ce4af944469a0fa43f347db8dc4c09ef01873fdd92340e1c2b90533cc5ed9217",
+      "bytes": 25680
+    },
+    "VERIFICATION_RUNTIME_WAVE26_A01.json": {
+      "sha256": "c244804f02e4ef98101105992dea0ba2f41e05d323b6a5748e9d9faa20b5efc5",
+      "bytes": 19672
+    },
+    "VERIFICATION_RUNTIME_WAVE28_STAGE.json": {
+      "sha256": "303efe07671c4e39fc8f2c5892189039214d3de86e538e9832b538caf3820fe7",
+      "bytes": 20761
+    }
+  },
+  "runtime_handoff": {
+    "status": "Wave28 normal a01 exact staged pristine; separate a02 actual full-intro startup PASS",
+    "normal_stage_doc": "docs/WAVE28_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json",
+    "normal_stage_doc_sha256": "2dcda63e2e9774fdcd49c9eb1db3b5ccd7290f6a5d10e827cb55ff2332a6011d",
+    "raw_stage_sha256": "f35a8beaf2ab2aac0d2a59dcd37b61141b989cf9b7c1b4b066c4684a172f1bbb",
+    "scripts_count": 704,
+    "scripts_canonical": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "configs_count": 5270,
+    "configs_canonical": "136183e7153c8f0c7eb23a5579bf710c59317e6d2506796c15d98019709f7c23",
+    "native_bin_stage_sha256": "20a20fdbd4f3399c1db00513bf17f64b037bbb2d13a7426a8f8a59ca65570f22",
+    "canonical_native_groups": 124,
+    "canonical_gamedata_groups": 63,
+    "full_intro_actual_last_verified": "Wave28 a02 normal actual full authored intro startup, official300/0 natural exit0, native interval151s, normal world/HUD",
+    "a58_full_scoped_safe_persistence_sha256": "0595ce4b1a65565c649b44eda7305be71db9d647822ecc353b401ad4b277ed88",
+    "a59_fresh_wave27b_safe_cold_sha256": "5e1a43f9a3a46919621bd744a74eef0d6787ffe9c157bb4690327e00d12b5a72",
+    "story_checkpoint_note": "P0_ROUTE_CHECKPOINTS.md",
+    "static_graph_unchanged": true,
+    "previous_runtime_verification_sha256": "303efe07671c4e39fc8f2c5892189039214d3de86e538e9832b538caf3820fe7",
+    "normal_a02_actual_full_intro_doc": "docs/WAVE28_NORMAL_A02_FULL_INTRO_STARTUP_RUNTIME_VERIFIED.json",
+    "normal_a02_actual_full_intro_sha256": "e29d79ca3b4389eaaf651033bc6629def2cb2d3e27f4c4b1c9aab179adf9ef92",
+    "normal_a02_actual_runtime_status_sha256": "146dea6a184e9a9ae2b8e42e562a7bdc899dd1da0e8c973deb5f528b5c026e21"
+  }
+}

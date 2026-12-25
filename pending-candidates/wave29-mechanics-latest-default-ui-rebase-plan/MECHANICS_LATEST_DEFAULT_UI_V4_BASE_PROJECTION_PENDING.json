@@ -1,0 +1,81 @@
+{
+  "status": "PENDING_SOURCE_ONLY_MECHANICS_V4_BASE_PROJECTION_NO_STAGE_OR_LAUNCH",
+  "prior_geometry_plan": {
+    "path": "pending-candidates/wave29-mechanics-latest-default-ui-rebase-plan/MECHANICS_LATEST_DEFAULT_UI_REBASE_PLAN.json",
+    "sha256": "b5fc0fc30e8b3fef0521bffb503c86cfe5a01d0225e37dc2185f3f6d984ab30f",
+    "bytes": 30188
+  },
+  "prior_v3_projection": {
+    "path": "pending-candidates/wave29-mechanics-latest-default-ui-rebase-plan/MECHANICS_LATEST_DEFAULT_UI_V3_BASE_PROJECTION_PENDING.json",
+    "sha256": "906ce226620d23ca8da6ee019e29b4d351e14e7f6c6a00f63f90b5be79ec49f1",
+    "bytes": 4065
+  },
+  "v4_source": {
+    "path": "pending-candidates/wave29-full33-original-navigation-order-v4-source/manifest.sealed.json",
+    "sha256": "bcb3abd5ed010933646d3ef9ad2e67fca9ac490bc157d61180f74294003b107a",
+    "bytes": 2498
+  },
+  "v4_config_overlay": {
+    "path": "pending-candidates/wave29-full33-original-navigation-order-v4-source/config.overlay.sealed.json",
+    "sha256": "964fcc5140deb48e366f39515f2157b3c4228b9d79e2be9c2aff5f5e4615dcc5",
+    "bytes": 1048
+  },
+  "pure_v4_configs_canonical": "9d61e99f566dd1edf92468d10231ae90832d2e11600b3614881e400918839627",
+  "actual_v4_native_stage": null,
+  "actual_v4_gateoff": null,
+  "accepted_normal_stage": null,
+  "case_projection": [
+    {
+      "case": "A61d",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_slot14probe_a61d",
+        "scripts": "_op22_wave29_slot14probe_scripts_a61d",
+        "config": "_op22_wave29_slot14probe_configs_a61d",
+        "fsgame": "fsgame_wave29_slot14probe_a61d.ltx"
+      },
+      "scripts_count": 706,
+      "scripts_canonical_sha256": "868cf1526ebfad75aba515592c5eca3fefe36e5e05b66dedef0fb6d2f760bd75",
+      "configs_count": 5675,
+      "configs_canonical_sha256": "dd19c33db534b8cd4936d559dbc59d5265bdd0c745c9c1b77b8ce1916dc4d089",
+      "prior_v2_projection": "6bcb9d6ae113ef5b7b3dc455702b7632f02667cb36caada52ca0ff67a6451406",
+      "same_fixture_metadata_reverse_exact": true,
+      "prior_v3_projection": "e7592dbbf8c907a4b66bc6dcccd746f37891c8e9cd445f525fee1904bc9f0206",
+      "source_and_metadata_unchanged": true
+    },
+    {
+      "case": "A64c",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_weaponprobe_a64c",
+        "scripts": "_op22_wave29_weaponprobe_scripts_a64c",
+        "config": "_op22_wave29_weaponprobe_configs_a64c",
+        "fsgame": "fsgame_wave29_weaponprobe_a64c.ltx"
+      },
+      "scripts_count": 706,
+      "scripts_canonical_sha256": "be172f6ca71a05da1eb8a461175ba0c9c48bf0b5307d89e8bd89b0cf6850cf89",
+      "configs_count": 5675,
+      "configs_canonical_sha256": "efa6791bf2d36f60bce36c5adbb5785b9da37155824d1f51c417280246a3ea46",
+      "prior_v2_projection": "dead99af21bbc9e1a14005800f2b0fd7c904c4418cab0d8f862fa85f13f50517",
+      "same_fixture_metadata_reverse_exact": true,
+      "prior_v3_projection": "1e800fc10d3f4d51a1a3044bbf08b684af35acd87ccf5463c9ec1f033cf739c2",
+      "source_and_metadata_unchanged": true
+    },
+    {
+      "case": "A60c",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_tradeprobe_a60c",
+        "scripts": "_op22_wave29_tradeprobe_scripts_a60c",
+        "config": "_op22_wave29_tradeprobe_configs_a60c",
+        "fsgame": "fsgame_wave29_tradeprobe_a60c.ltx"
+      },
+      "scripts_count": 706,
+      "scripts_canonical_sha256": "d4855b7b53083cdaea7fa7a624d6fb4a79e7a12beb78482645b0c37d227dce05",
+      "configs_count": 5675,
+      "configs_canonical_sha256": "0d8f14dccea991f8bc00675659f5524c39696bc0eb027a3fb9b9c55e5ad8663b",
+      "prior_v2_projection": "be3146da32db3cb85a37a3e38e331fba9052a8cf69bcaeddd66242bdb7612239",
+      "same_fixture_metadata_reverse_exact": true,
+      "prior_v3_projection": "88f898b2144d2af75ef4dca3fcacf68b3d6a1bd648d50b3f4b4b06c4f7c6799b",
+      "source_and_metadata_unchanged": true
+    }
+  ],
+  "scope": "Same existing aliases and exact source-only mechanical source/metadata contract, only prospective V4 system gate append. Actual final accepted normal+new exact V4 bin and gate-off, explicit selected+applied Default HUD/Medium, actual Lua/model/raw seed and native hover/screenshot gates required. No runtime, no source changes."
+}

@@ -1,0 +1,34 @@
+{
+  "status": "PENDING_A43_COLD_PASS_AND_ROOT_GO_NOT_REGISTERED",
+  "patch_sha256": "8bc19bc5afa4ab73cec6452ecff3405c19dc69ae2fbf3dce77688d3d52f2f792",
+  "requires_gamedata_patches": [
+    {
+      "name": "actor-lifecycle",
+      "manifest": "patches/ACTOR_LIFECYCLE.json",
+      "manifest_sha256": "499802ff3a916f89343d6ae6c7c3e6426bf76377adc68e9d06797f2b406825b7",
+      "patch_sha256": "9245e95d9c2f007c1ed6dfcd27a1422e7c4fe46e8d8a44d93823b87c8cdaec4a"
+    }
+  ],
+  "files": [
+    {
+      "file": "gamedata/scripts/binders/bind_restrictor.script",
+      "before_sha256": "f7c6a8e9ef4f67517dcff68eee664c2af882d1c52655e892be1e5cd79d4fa1c5",
+      "after_sha256": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c"
+    },
+    {
+      "file": "gamedata/scripts/xr_logic.script",
+      "before_sha256": "098fee48bf44ccdeedba41ba7864771affb7926a93b5867a8c6854167edc9a66",
+      "after_sha256": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b"
+    }
+  ],
+  "scope": "Two OP script files only. Optional gate default absent/off. Exact raw empty logic + private empty state + genuine generated inline dynamic restrictor, existing original initializer once. Preserve all prior patches, genuine completed nil release, no native build; no diagnostics or test-only config in canonical patch.",
+  "validation": {
+    "a40_receipt_sha256": "5b8df7d3529c8a5ad28393a39910b7b606027e57fa1eb5d868f7be8a0fa54b8f",
+    "a42_receipt_sha256": "4a58b9c351747d14ae80f9a985f2c6494e636250b49dc9a9278794208218b5fc",
+    "a43_post_receipt_sha256": null,
+    "a43_cold_receipt_sha256": null,
+    "exact_v2_manifest_sha256": "9d11ed108183b1849179200de8ca4868325085b50cf055a31cbb90a583456631",
+    "model_contracts": 30,
+    "runtime": "A42 PASS; A43 cold must pass before canonical registration."
+  }
+}

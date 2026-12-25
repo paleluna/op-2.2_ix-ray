@@ -1,0 +1,208 @@
+local function gate_parse(line,extra,seq,fr,tag)
+ local ns,nf,v,id,x,y,sha,our,theirs=(line or ""):match("^A55:(%d+):(%d+):([a-z_]+):(%d+):([%d.]+):([%d.]+):([a-f0-9]+):(%d+):(%d+)$")
+ x=tonumber(x);y=tonumber(y);our=tonumber(our);theirs=tonumber(theirs)
+ if extra or tonumber(ns)~=seq or tonumber(nf)~=fr or v~=STEPS[seq] or tonumber(id)~=TARGET or not sha or #sha~=64 or not our or not theirs or our>1000000 or theirs>1000000 then return nil,"stale_or_malformed_review_gate" end
+ if v~="leave" and v~="sale_perform" and v~="buy_perform" and not in_panel(tag,v,x,y) then return nil,"review_outside_actual_panel" end
+ if v=="select_offer" then if our<=0 or theirs~=0 then return nil,"one_positive_actor_offer_required" end
+ elseif v=="cancel" or v=="sale_perform" then if not S.price or our~=S.price or theirs~=0 then return nil,"actual_offer_price_changed" end
+ elseif v=="buy_perform" then if our~=0 or theirs<=0 or theirs>250 then return nil,"positive_bounded_partner_offer_required" end
+ elseif our~=0 or theirs~=0 then return nil,"zero_total_review_required" end
+ if v=="sale_perform" and (not S.optional or not S.cancel_pass or S.sold or our>250 or not S.baseline or not S.baseline.finite_wallet or S.baseline.partner_beer or S.baseline.other<our) then return nil,"sale_scope_or_wallet_guard" end
+ if v=="buy_perform" and (S.optional~="sale_buyback" or not S.sale_pass or not S.sold or S.bought or not S.baseline or S.baseline.money+S.sale_price<theirs) then return nil,"buyback_scope_or_wallet_guard" end
+ if v=="offer" or v=="cancel" or v=="sale_offer" or v=="buy_offer" then if not S.selected or math.abs(x-S.selected.x)>1 or math.abs(y-S.selected.y)>1 then return nil,"different_cell_than_reviewed_selected_item" end end
+ return {x=x,y=y,sha=sha,our=our,theirs=theirs,verb=v}
+end
+local function optional_intent()
+ local path=APP.."/op22_a55_optional.txt";local f=io.open(path,"r");if not f then return nil end
+ local l=f:read("*l");local extra=f:read("*l");f:close()
+ assert(not extra,"optional intent has extra data")
+ local mode,digest=(l or ""):match("^A55:([a-z_]+):([a-f0-9]+)$")
+ assert((mode=="sale_only" or mode=="sale_buyback") and digest=="88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9","optional intent invalid/foreign seed")
+ return mode
+end
+local function capture(seq)
+ S.seq=seq;S.shotframe=frame()
+ local name="op22_a55_trade_"..seq.."_"..STEPS[seq].."_"..S.shotframe
+ get_console():execute("screenshot "..name)
+ emit("NATIVE_CAPTURE seq="..seq.." verb="..STEPS[seq].." target="..TARGET.." frame="..S.shotframe.." prefix="..name.." review_actual_ui_hash_and_both_totals=true")
+ phase("review",45000,450)
+end
+local function finish(result,reason)
+ if S.done then return end;S.done=true
+ emit("A55_TRADE_DONE "..result.." reason="..reason.." stage="..tostring(S.placements).." cancellation="..tostring(S.cancel_pass==true).." sale="..tostring(S.sale_pass==true).." buyback="..tostring(S.buy_pass==true).." native_save="..tostring(S.saved==true).." native_ui_only=true")
+end
+local function prefix()
+ if S.buy_pass then return "PASS_CANCEL_SALE_BUYBACK" elseif S.sale_pass then return "PASS_CANCEL_SALE" elseif S.cancel_pass then return "PASS_CANCEL" end
+ return "PARTIAL"
+end
+local function panel(t,tag,v)
+ local key="op22_a55_actor_bag_panel"
+ if v=="select_offer" or v=="cancel" then key="op22_a55_actor_offer_panel"
+ elseif v=="select_partner_bag" or v=="buy_offer" then key="op22_a55_partner_bag_panel"
+ elseif v=="sale_perform" or v=="buy_perform" then key="op22_a55_trade_perform"
+ elseif v=="leave" then key="op22_a55_trade_leave" end
+ local w=t:FindWindow(key);if not w then return nil end
+ return w,key
+end
+local function step(a)
+ if not op22_a55_autopause.completed() then op22_a55_autopause.gameplay_ready(a);return end
+ safety(a)
+ if S.deadline and now()>S.deadline then finish(prefix().."_PARTIAL","phase_timeout_"..S.phase);return end
+ if S.next and now()<S.next then return end
+ if S.phase=="waiting" then
+  if not op22_a55_autopause.gameplay_ready(a) then return end
+  assert(size(APP.."/savedgames/trade_probe_seed.scop")==3933410 and not size(SAVE),"genuine seed or output guard")
+  assert(dist(a:position(),{x=-35.563835,y=-10.145457,z=-68.100388})<2,"wrong checkpoint position")
+  snapshot(a,false);S.story=receipt_flags(a,"ACTOR_FLAGS_BEFORE")
+  for _,c in ipairs(CANDIDATES)do local o,p=npc(a,c);if o and dist(a:position(),p)<3.0 then S.candidate=c;phase("aim",15000,0);return end end
+  for _,c in ipairs(CANDIDATES)do
+   local p,id=find_stage(a,c)
+   if p then
+    assert(S.placements==0 and level.name()=="l01_escape","unexpected second approach")
+    S.placements=1;S.candidate=c;S.anchor=point(p);S.anchor_node=id
+    emit(string.format("STAGED_SAME_LEVEL_APPROACH exact_saved_npc=%d name=%s node=%d pos=%.4f,%.4f,%.4f natural_traversal=false",c.id,c.name,id,p.x,p.y,p.z))
+    a:set_actor_position(p);phase("approach",18000,750);return
+   end
+  end
+  finish("PARTIAL","no_safe_native_candidate_anchor");return
+ end
+ if S.phase=="approach" then
+  if not op22_a55_autopause.gameplay_ready(a) then return end
+  assert(dist(a:position(),S.anchor)<1 and a:level_vertex_id()==S.anchor_node,"staged position not confirmed")
+  local n,p=npc(a,S.candidate)
+  if not n then for _,c in ipairs(CANDIDATES)do local q,z=npc(a,c);if q and dist(a:position(),z)<=2.8 then S.candidate=c;n=q;p=z;break end end end
+  if not n then return end
+  assert(dist(a:position(),p)<=2.8 and anchor_ok(a,a:position(),p),"actual native candidate approach unsafe")
+  phase("aim",15000,0);return
+ end
+ if S.phase=="aim" then
+  if not op22_a55_autopause.gameplay_ready(a) then return end
+  local n,p=npc(a,S.candidate);if not n then return end
+  assert(dist(a:position(),p)<3.0 and anchor_ok(a,a:position(),p),"actual candidate no safe approach")
+  local q=level.get_target_obj();local d=level.get_target_dist()
+  if q and q:id()==n:id() and finite(d) and d>0 and d<=2.2 and prompt_matches() then emit("ACTUAL_NATIVE_TALK_TARGET id="..q:id().." ray_distance="..d);key("kUSE");phase("talk",15000,450);return end
+  S.aims=S.aims+1;assert(S.aims<=30,"actual talk ray not found");a:actor_look_at_point(n:center());S.next=now()+300;return
+ end
+ if S.phase=="talk" then
+  local t,n=talk(a);if not t then return end
+  local dlg=t:FindWindow("----CUITalkDialogWnd");if not dlg or not dlg:IsShown() then return end
+  local b=dlg:FindStatic("op22_a55_talk_trade");if not b then return end
+  local want=game.translate_string("ui_st_trade");if want=="ui_st_trade" then return end
+  if not b:IsShown() or not b:IsEnabled() or trim(b:GetText())~=trim(want) then finish("PARTIAL","native_trade_button_not_eligible");return end
+  assert(receipt_flags(a,"ACTOR_FLAGS_AT_REAL_DIALOG")==S.story,"actual story flag changed")
+  get_console():execute("screenshot op22_a55_trade_talk")
+  local r=rect(b);prepare_hover(t,b,(r.x1+r.x2)/2,(r.y1+r.y2)/2,"talk_trade",nil,want)
+  phase("hover",12000,0);return
+ end
+ if S.phase=="trade_open" then
+  local t,n,tag=trade(a);if not t then return end
+  if not baseline(a,t,n,tag,"TRADE_ACTUAL_OPEN")then return end
+  S.tag=tag;capture(1);return
+ end
+ if S.phase=="review" then
+  local t,n,tag=trade(a);if not t or tag~=S.tag then return end
+  local f=io.open(APP.."/op22_a55_trade_step_"..S.seq..".txt","r");if not f then S.next=now()+150;return end
+  local l=f:read("*l");local extra=f:read("*l");f:close()
+  local gate,reason=gate_parse(l,extra,S.seq,S.shotframe,tag);assert(gate,reason)
+  if not baseline(a,t,n,tag,"REVIEW_PHYSICAL_READBACK")then return end
+  local v=gate.verb
+  emit("REVIEWED_ACTUAL_UI seq="..S.seq.." verb="..v.." exact_id="..TARGET.." screenshot_sha="..gate.sha.." reviewed_actor_total="..gate.our.." reviewed_partner_total="..gate.theirs)
+  if v=="confirm" then
+   assert(not S.sold and not S.bought)
+   S.cancel_pass=true;emit("NATIVE_RUCK_OFFER_CANCEL_PASS actual_reviewed_return_once_empty_offers_zero_prices owner_slot_condition_wallet_unchanged=true equipped_cancel_NOT_TESTED")
+   S.optional=optional_intent()
+   if S.optional and S.baseline.finite_wallet and not S.baseline.partner_beer and S.price and S.price<=250 and S.baseline.other>=S.price then emit("OPTIONAL_SALE_GATE actual_policy="..S.optional.." finite_wallet=true no_partner_beer_before=true");capture(6)
+   else if S.optional then emit("OPTIONAL_DEAL_SKIPPED native_eligibility_or_price")end;capture(14)end
+   return
+  elseif v=="sale_confirm" then
+   assert(S.sold and not S.bought);S.sale_pass=true
+   emit("NATIVE_REAL_SALE_PASS same_id_native_partner_owner_and_money_delta=true actor16_partner_plus1 no_duplicates=true price="..S.sale_price)
+   if S.optional=="sale_buyback" then capture(10)else capture(14)end;return
+  elseif v=="buy_confirm" then
+   assert(S.sold and S.bought);S.buy_pass=true
+   emit("NATIVE_REAL_BUYBACK_PASS exact_same_ID_returned actor17_partner_baseline condition_owner_wallet_exact=true sale="..S.sale_price.." buy="..S.buy_price)
+   capture(14);return
+  end
+  local w,label=panel(t,tag,v);if not w then return end
+  local text=nil
+  if v=="leave" then assert(S.cancel_pass,"cancel not verified");text=game.translate_string("ui_st_leave");assert(text~="ui_st_leave")
+  elseif v=="sale_perform" or v=="buy_perform" then text=game.translate_string("ui_st_trade");assert(text~="ui_st_trade")
+   local r=rect(w);assert(gate.x>r.x1 and gate.x<r.x2 and gate.y>r.y1 and gate.y<r.y2,"reviewed trade perform outside actual native button")
+   if v=="sale_perform" then S.sale_price=gate.our else S.buy_price=gate.theirs end
+  end
+  if v=="select_bag" or v=="select_offer" or v=="sale_select_bag" or v=="select_partner_bag" then
+   if v=="select_offer" then S.price=gate.our end
+   S.selected={x=gate.x,y=gate.y}
+  end
+  prepare_hover(t,w,gate.x,gate.y,label,gate,text);phase("hover",12000,0);return
+ end
+ if S.phase=="hover" then
+  local c=S.pending;if not c then error("missing prepared hover")end
+  local t,n,tag
+  if c.label=="talk_trade" then t,n=talk(a);if not t then return end
+  else t,n,tag=trade(a);if not t or tag~=S.tag then return end;if not baseline(a,t,n,tag,"HOVER_PHYSICAL_READBACK")then return end end
+  if not hover_ready(t,c)then return end
+  click_hovered(t,c);local g=c.gate
+  if not g then emit("NATIVE_REAL_TRADE_BUTTON_CLICK actual_localized_trade_not_upgrade partner="..n:id());S.pending=nil;phase("trade_open",15000,600);return end
+  if g.verb=="leave" then S.pending=nil;phase("close_wait",12000,500);return end
+  if g.verb=="sale_perform" or g.verb=="buy_perform" then
+   S.deal=g.verb;S.pending=nil;phase("deal_settle",12000,500);return
+  end
+  if g.verb=="offer" or g.verb=="cancel" or g.verb=="sale_offer" or g.verb=="buy_offer" then
+   S.click={frame=frame(),t=now(),seq=S.seq};S.phase="double";S.next=now();S.deadline=S.click.t+200;return
+  end
+  S.pending=nil;phase("settle",6000,700);return
+ end
+ if S.phase=="double" then
+  local t,n,tag=trade(a);assert(t and tag==S.tag,"actual native trade receiver lost between clicks")
+  if frame()==S.click.frame then return end
+  assert(now()-S.click.t<200 and S.pending and hover_ready(t,S.pending),"distinct native doubleclick timing/hover lost")
+  click_hovered(t,S.pending);emit("NATIVE_DISTINCT_FRAME_DOUBLECLICK verb="..STEPS[S.seq].." first="..S.click.frame.." second="..frame().." panel_hover_confirmed=true")
+  S.pending=nil;phase("settle",8000,700);return
+ end
+ if S.phase=="settle" then
+  local t,n,tag=trade(a);if not t or tag~=S.tag then return end
+  if not baseline(a,t,n,tag,"POST_ACTION_PHYSICAL_READBACK") then return end
+  capture(S.seq+1);return
+ end
+ if S.phase=="deal_settle" then
+  local t,n,tag=trade(a);if not t or tag~=S.tag then return end
+  local sold=S.deal=="sale_perform";local ok,why=pcall(function()
+   return state_matches(a,t,n,tag,sold,not sold)
+  end)
+  if not ok or not why then S.lastdeal_error=tostring(why);S.next=now()+200;return end
+  if sold then S.sold=true;emit("NATIVE_SALE_CUSTODY_READBACK exact_same_id="..TARGET.." native_owner="..n:id().." actor_delta="..S.sale_price.." partner_delta="..(-S.sale_price));capture(9)
+  else S.bought=true;emit("NATIVE_BUYBACK_CUSTODY_READBACK exact_same_id="..TARGET.." native_owner=0 actor_delta="..(-S.buy_price).." partner_delta="..S.buy_price);capture(13)end
+  return
+ end
+ if S.phase=="close_wait" then
+  if op22_a55_autopause.gameplay_ready(a) then phase("save_ready",8000,750);return end
+  local t,n=talk(a);if not t then return end
+  local dlg=t:FindWindow("----CUITalkDialogWnd");if dlg and dlg:IsShown() then key("kUSE");phase("save_ready",10000,500);return end
+  return
+ end
+ if S.phase=="save_ready" then
+  if not op22_a55_autopause.gameplay_ready(a) then return end
+  local inv,slots,active,money=snapshot(a,S.sold and not S.bought)
+  local z=S.baseline;local expected=(S.sold and not S.bought) and z.actor_without or z.inv
+  local expmoney=z.money+(S.sold and S.sale_price or 0)-(S.bought and S.buy_price or 0)
+  assert(inv==expected and slots==z.slots and active==z.active and money==expmoney,"actual postclose state changed")
+  assert(receipt_flags(a,"ACTOR_FLAGS_AFTER")==S.story,"actual story flags changed")
+  if not Timer or type(Timer.has)~="function" or Timer:has("no_save") or not u3_utils or type(u3_utils.can_save)~="function" or not u3_utils.can_save() or a:has_info("save_prohibited") then finish(prefix().."_PARTIAL_SAVE","original_save_gate_blocked");return end
+  assert(not size(SAVE) and not S.save_requested,"native save already exists");S.save_requested=true;emit("NATIVE_NAMED_SAVE_REQUEST trade_probe_post");get_console():execute("save trade_probe_post")
+  phase("save_wait",15000,750);return
+ end
+ if S.phase=="save_wait" then
+  local n=size(SAVE);if not n or n<100000 then return end
+  if n~=S.lastsize then S.lastsize=n;S.next=now()+750;return end
+  S.saved=true;emit("NATIVE_TRADE_SAVE_PUBLISHED bytes="..n);finish(prefix(),"native_save_published_offline_compare_pending");return
+ end
+ error("unexpected fixture phase "..S.phase)
+end
+function tick(a)
+ if S.done or not guard() then return end
+ if op22_a55_autopause.failed() then finish("PARTIAL","original_autopause_failed");return end
+ if frame()==S.lastframe then return end;S.lastframe=frame()
+ local ok,err=xpcall(function()step(a)end,(debug and debug.traceback) or tostring)
+ if not ok then finish(prefix().."_PARTIAL",tostring(err):gsub("[\r\n]+"," | "))end
+end

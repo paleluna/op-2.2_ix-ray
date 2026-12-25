@@ -1,0 +1,197 @@
+{
+  "status": "SEALED_A62B_GENUINE_PRECOLLECTION_NATIVE_ADDON_MECHANISM_PENDING_REVIEW_NO_STAGE_NO_LAUNCH",
+  "scope": "Exact genuine earlier Cave seed with 60.275% native actor HP, keep all current safety gates. Staged original custody transfer of two actual existing box objects only, positive game weapon48257 and original scope48255. Negative48256 stays in original box, no quest/health/state setters, no firing, physical UI not claimed. Normal native attach/save/cold/detach/persistence; fail closed.",
+  "source_wave28_normal_receipt_sha256": "2dcda63e2e9774fdcd49c9eb1db3b5ccd7290f6a5d10e827cb55ff2332a6011d",
+  "source_wave28_normal_smoke_receipt_sha256": "e29d79ca3b4389eaaf651033bc6629def2cb2d3e27f4c4b1c9aab179adf9ef92",
+  "source_a25_receipt_sha256": "1ad21e3e4831d17734dcaf3931b571996eca61fc69e0c885c5eef3396feded80",
+  "source_a25_manifest_sha256": "cca66e08657495c1672cf16add70778c289d4d5b13a19103a87f53fefdff157a",
+  "source_root": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_scripts_a01",
+  "config_root": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave28_normal_configs_a01",
+  "source_aliases": {
+    "scripts": "_op22_wave28_normal_scripts_a01",
+    "scripts_count": 704,
+    "scripts_canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "config": "_op22_wave28_normal_configs_a01",
+    "config_count": 5270,
+    "config_canonical_sha256": "136183e7153c8f0c7eb23a5579bf710c59317e6d2506796c15d98019709f7c23",
+    "fsgame": "fsgame_wave28_normal_a01.ltx",
+    "fsgame_sha256": "e6e4be4e6a1c8f127ea228330b488322bedc92a900fdb0a1d69349f9846f3e72"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave28_addonprobe_a62b",
+    "scripts": "_op22_wave28_addonprobe_scripts_a62b",
+    "config": "_op22_wave28_addonprobe_configs_a62b",
+    "fsgame": "fsgame_wave28_addonprobe_a62b.ltx",
+    "fsgame_sha256": "9de23fb9a461d6957b0e726eb3bceade332feb9b981c388065a706078434ba26",
+    "scripts_count": 706,
+    "scripts_canonical_sha256": "b684d86bd2c1558427d64cd024700b523d85938fca918e10eb724ad5f265a107",
+    "config_count": 5270,
+    "config_canonical_sha256": "136183e7153c8f0c7eb23a5579bf710c59317e6d2506796c15d98019709f7c23"
+  },
+  "config_exact_normal_unchanged": true,
+  "config_compat_usan_sha256": "d1ec9771f1795dd118a3838e4a8e28c68932dd81d40ec8cc0ec7b0023b69fde2",
+  "production_fix_exact": {
+    "binders/bind_restrictor.script": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+    "xr_logic.script": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b",
+    "nsafe/safe_stealmanager.script": "62bc7e83a2529f619e86e5ebded27261916b15d2ed0dfa7ec16a416134cd1748",
+    "nsafe/safe_storageviewer.script": "8655ab67646286c4ce5537dab5875242d7fbb7f45fcb991e0d7eca10b67ffb03"
+  },
+  "files": [
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "e4fa9904fcfb1ca914077f5348dda31bcbf22b20b7f8decbbcd96f33a9ea9bd7",
+      "postimage": "autopause.postimage.script",
+      "prior_a25_sha256": "bf72f71a8341a6d111f4b4e6fd023b02eeae2cbdc8aef03f2abc6b5a1c6fa35a"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "d688e02321945df4f6c4855834d9a537afdc3ee1d0cfb82259ae00ee2cd4bec3",
+      "postimage": "___ixr_engine_callbacks.postimage.script",
+      "prior_a25_sha256": "8acd03544b45308ecfc1fbf245d726f447f4c8f7a7fc051909c0aaf112dc4386"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "424f4e5e855f3e8cd511dcb2e6d5b1a60dd4946b8cbed171de84fe1ad7dab07b",
+      "postimage": "binders_bind_actor.postimage.script",
+      "prior_a25_sha256": "8438996898b878317686649d1db346a95682f362bf35624c6959c09bbc41316e"
+    },
+    {
+      "target": "op22_a62_autopause.script",
+      "before": null,
+      "after": "a6f16c5ca236e625e085b731a5065edc2d170092b31b3692c7116805f9503bf5",
+      "postimage": "op22_a62_autopause.script"
+    },
+    {
+      "target": "op22_a62_addon_lifecycle.script",
+      "before": null,
+      "after": "b5051f42d1ea27958ae72b488df0a816692c41ef9aabfa13d99abe99fdd7b0a2",
+      "postimage": "op22_a62_addon_lifecycle.script"
+    }
+  ],
+  "bin": "bin_ixray_wave27b_script_dialog_stop_candidate_a01",
+  "bin_hashes": {
+    "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+    "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+    "xrGame.dll": "2ed362f71d697e9824689515622ed3e99572e6f92b44e96350358edc5ca74940",
+    "xrUI.dll": "c57e4c79bd084cd32c8f30e0454afea6b7b90b08a9f6546f1626b5edb46c347c",
+    "xrRender_R2.dll": "27dad210bc739aea20c5d13dd0c6170b2c5c227afcafecfed5f63df113a9200d",
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b"
+  },
+  "all58_native_hashes_verified": true,
+  "native_stage_sha256": "20a20fdbd4f3399c1db00513bf17f64b037bbb2d13a7426a8f8a59ca65570f22",
+  "native_durable_stage_sha256": "02f74a22862580e005f97938d78dc947a1dfde26a85c90fbaaf9fe4e0f9539d3",
+  "seed": {
+    "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave24_caveprobe_a25\\savedgames\\cave_probe_seed.scop",
+    "name": "addon_probe_seed.scop",
+    "sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634",
+    "bytes": 3939958
+  },
+  "output_attach": "addon_probe_attached.scop",
+  "output_detach": "addon_probe_detached.scop",
+  "native_launch_attach": "start server(addon_probe_seed/single/alife/load) client(localhost)",
+  "native_launch_cold": "start server(addon_probe_attached/single/alife/load) client(localhost)",
+  "native_cold_gate": "A62B actual attached named save + raw verifier + official natural receipt and exact token A62B 48257 48255 only. No guessed detached native ID.",
+  "actual_lua_syntax": {
+    "dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "chunks": [
+      "a62_actual_alias_guard_model.lua",
+      "a62_actual_iterator_latch_model.lua",
+      "autopause.postimage.script",
+      "binders_bind_actor.postimage.script",
+      "op22_a62_addon_lifecycle.script",
+      "op22_a62_autopause.script",
+      "___ixr_engine_callbacks.postimage.script"
+    ],
+    "models_pass": [
+      "a62_actual_alias_guard_model.lua",
+      "a62_actual_iterator_latch_model.lua"
+    ]
+  },
+  "payload_sha256": {
+    "a62_actual_alias_guard_model.lua": "4e6a695a4493961c7d76cfae76f1d4ca3992884dd016c6d71d42b56a629069f8",
+    "a62_actual_iterator_latch_model.lua": "9179108881387f5c0105e4aa38305747b07e81e0687d76afd05f9a5bd4c5d3dc",
+    "autopause.postimage.script": "e4fa9904fcfb1ca914077f5348dda31bcbf22b20b7f8decbbcd96f33a9ea9bd7",
+    "binders_bind_actor.postimage.script": "424f4e5e855f3e8cd511dcb2e6d5b1a60dd4946b8cbed171de84fe1ad7dab07b",
+    "fsgame_wave28_addonprobe_a62b.ltx": "9de23fb9a461d6957b0e726eb3bceade332feb9b981c388065a706078434ba26",
+    "op22_a62_addon_lifecycle.script": "b5051f42d1ea27958ae72b488df0a816692c41ef9aabfa13d99abe99fdd7b0a2",
+    "op22_a62_autopause.script": "a6f16c5ca236e625e085b731a5065edc2d170092b31b3692c7116805f9503bf5",
+    "verify_addon_save.py": "7c595b0c665be3b7a7ca658a5ec7e6833acb23d8069fc757a64f508ba3859253",
+    "___ixr_engine_callbacks.postimage.script": "d688e02321945df4f6c4855834d9a537afdc3ee1d0cfb82259ae00ee2cd4bec3"
+  },
+  "verification": {
+    "file": "verify_addon_save.py",
+    "sha256": "7c595b0c665be3b7a7ca658a5ec7e6833acb23d8069fc757a64f508ba3859253",
+    "actual_seed": {
+      "seed": {
+        "sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634",
+        "objects": 33341,
+        "actor_hp": 0.6027538776397705,
+        "actor_owned": {
+          "1": "device_torch",
+          "2": "device_pda"
+        },
+        "box_count": 108,
+        "scope": {
+          "id": 48255,
+          "section": "wpn_addon_scope_cmore",
+          "condition": 1.0,
+          "upgrades": [],
+          "mass_flag": 0,
+          "weight": 0.11299999803304672,
+          "radiation": 0.0,
+          "state_sha": "65f4cc0f49d4ed167467cf4090eb0cc4b1965ae92e58ff926bd81b71f3acfc17"
+        },
+        "weapon": {
+          "id": 48257,
+          "parent": 48149,
+          "condition": 1.0,
+          "magazine": 20,
+          "grenades": 0,
+          "ammo_type": 0,
+          "chamber": 0,
+          "chamber_type": 0,
+          "scope_index": 0,
+          "addon_flags": 0,
+          "state_tail_hex": "00001400000000000000000000000000000000",
+          "update_tail_hex": "ff00140000000000000000000000000000000000",
+          "state_sha": "673cd87d75787415c4a549ac9b93db5d86dfbe7ed339e20264753b4c39355264",
+          "client_length": 0
+        },
+        "negative": {
+          "id": 48256,
+          "parent": 48149,
+          "condition": 1.0,
+          "magazine": 7,
+          "grenades": 0,
+          "ammo_type": 0,
+          "chamber": 0,
+          "chamber_type": 0,
+          "scope_index": 0,
+          "addon_flags": 0,
+          "state_tail_hex": "00000700000000000000000000000000000000",
+          "update_tail_hex": "ff00070000000000000000000000000000000000",
+          "state_sha": "ea18f4b4ca8b099a04e5f65c887951476b97c4141b600ac11caaad046387915d",
+          "client_length": 0
+        }
+      },
+      "status": "A62B_ACTUAL_GENUINE_PRECOLLECTION_BASELINE_PASS"
+    },
+    "scope": "Exact CSE STATE/UPDATE/client data, actor and box custody, attrs and native stored item lifecycle, no game launch."
+  },
+  "native_api_source_contract": {
+    "transport": "A25 actual unlocked box48149 distance3.006m; exact original box:transfer_item(weapon,a) then scope, both actual native owner, negative stays box, no UI pickup claim",
+    "attach": "script_game_object_inventory_owner.cpp2207\u20132227 exact native CanAttach + Attach(item,true), same SP UIActorMenuBase_events.cpp545\u2013559",
+    "detach": "script_game_object_inventory_owner.cpp2229\u20132242 exact native CanDetach + Detach(section,true), same SP UI events562\u2013581",
+    "physical_ui": "PropertiesBoxForAddon only slots2/3/new; slot14 drag needs actual async mouse state, not claimed; weekend manual."
+  },
+  "native_iterator_guard": "All actual a:iterate_inventory and box:iterate_inventory_box use checked_iterate inner pcall latched error and outer assert; model confirms swallowed errors cannot silently pass.",
+  "source_a62_manifest_sha256": "50a9015536d2935639fecfacf12837fc3780642d688bc16f99e0312f760c8406",
+  "source_a62_natural_status_sha256": "db2625a2fabd8f9a8539b9b088890a1ad8d3d46ce5927dbb492e905629675bdc",
+  "source_a62_raw_actor_hp": 0.051983483135700226,
+  "fixture_safety": "Exact prior A62 safe threshold and hazards preserved; initial false gate now reports read-only actual HP/rad/psy/live/level/quest/god/noclip/enemy, no forced state. No active launch.",
+  "source_a25_actual_unlocked_near": "Same exact genuine source A25 prior live CAVE_GENUINE_READY box48149 children108 distance3.006, unlocked asserted; A62B rechecks actual live identity/safety, never forces."
+}

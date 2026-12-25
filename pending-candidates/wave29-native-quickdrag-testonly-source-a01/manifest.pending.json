@@ -1,0 +1,54 @@
+{
+  "status": "PENDING_SOURCE_ONLY_REQUIRES_INDEPENDENT_REVIEW_AND_ISOLATED_BUILD_NO_ACTIVE_EDIT",
+  "compile_macro": "OP22_NATIVE_DRAG_AUTOTEST only on separate disposable fixture checkout; all targets seeing guarded header must use identical macro; no qualified shipping binaries",
+  "explicit_config": "legacy_ui_profile_quickdrag_probe = true, test-only in isolated config",
+  "exact_launch": "official Autotest active + -op22_quickdrag_a01 -fsltx fsgame_wave29_quickdrag_a01.ltx",
+  "aliases": {
+    "app": "_appdata_ixray_wave29_quickdrag_a01",
+    "scripts": "_op22_wave29_quickdrag_scripts_a01",
+    "config": "_op22_wave29_quickdrag_configs_a01",
+    "seed": "quickdrag_seed.scop",
+    "seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "exact_token": "OP22_QUICKDRAG_A01:88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9:assign4",
+    "token_name": "op22_quickdrag.expect (no newline)"
+  },
+  "scope": "Four fixed genuine ordinary quick refs only, native input dispatch via stock CInput::MouseUpdate, no Lua input setter, no direct quick/repair setters, no OS mouse warp/grab/physical input claim; native current identity/receiver/hit/capture checks, exact actual seed SHA external preflight; actual first fixture driver requires original autopause and real inventory-open action supplied by separately reviewed runner Lua fixture. Native assignment only, use/save/cold/repair deferred.",
+  "patch_sha256": "0f3e988ce48a97a2ed16f42d83c4dd8cb5d26f6774697d90b6205953bfea3884",
+  "files": {
+    "src/xrEngine/xr_input.h": {
+      "pre_sha256": "dd774d47c074f03ca3a731281cc30ad2dc06d3e8903852358b5a6803bd33a530",
+      "post_sha256": "99bd70bd0ac8a67ba3beaebea68cdc92e7b86f4500c0248f81483d4da8f55534",
+      "pre_bytes": 7766,
+      "post_bytes": 8438
+    },
+    "src/xrEngine/xr_input.cpp": {
+      "pre_sha256": "7a9504de0433c7bf9895eb1bda92182316fc0d56f78dcf800b00cb2b9cc4e173",
+      "post_sha256": "ff925a89b955ede441f86ac63f2c2374c586d74a6c05d730c3a881de16697ebb",
+      "pre_bytes": 23280,
+      "post_bytes": 29743
+    },
+    "src/xrUI/UICursor.cpp": {
+      "pre_sha256": "b8dd237481c97e3b5231d94fff5b2dbe50152c78252e2b03b4a34cd5cb2b3b5e",
+      "post_sha256": "8fb7b737c82800da9f16753dd66b4633352602024a3d91167205b8396d2e23c6",
+      "pre_bytes": 5249,
+      "post_bytes": 5653
+    },
+    "src/xrGame/ui/UIInventoryWnd.h": {
+      "pre_sha256": "3f7a531028ceac0f3a9023e94f7b31e1ababb67d500cccef69a28466413465d7",
+      "post_sha256": "794dfaf2e2e2002752df7c3c4e166ee9520e2858ef02ebe9d1ab0ec154a23c80",
+      "pre_bytes": 3615,
+      "post_bytes": 3884
+    },
+    "src/xrGame/ui/UIInventoryWnd.cpp": {
+      "pre_sha256": "761302a5b6aa5bc06a10862a16be3fcd20c8efbb4647b7e453cd912dbff1c76f",
+      "post_sha256": "bff7722505720db801229c19d3e604b39dbb7348052818d3c00934469ff684fb",
+      "pre_bytes": 20326,
+      "post_bytes": 39563
+    }
+  },
+  "original_design": {
+    "path": "compatibility-audit/OP22_NATIVE_DRAG_AUTOTEST_DESIGN.md",
+    "sha256": "8fa00989381d42e06904cc487104ed3dca2c2e7fffea2010ebae63f3c5472fa8"
+  },
+  "runtime_acceptance": "Four actual native PRESS/HELD_MOVE/REAL_DRAG/RELEASE/STEP_PASS in separate real frames, all actual owner/custody unchanged, exact native refs and actual visual proxy. No PASS if actual input lost, wrong BackList, missing native return or screenshot. Parent must preflight exact native source state, source build separate isolated, actual runner fixture and raw proof; no complete gesture proof yet."
+}

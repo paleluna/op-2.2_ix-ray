@@ -1,0 +1,53 @@
+{
+  "status": "EXACT_V4_ORACLE_ONLY_SOURCE_FIXTURE_NO_RUNTIME",
+  "v4_source_seal_sha256": "bcb3abd5ed010933646d3ef9ad2e67fca9ac490bc157d61180f74294003b107a",
+  "v4_config_overlay_sha256": "964fcc5140deb48e366f39515f2157b3c4228b9d79e2be9c2aff5f5e4615dcc5",
+  "prior_v3_index_sha256": "26ab5d0170fe554cbaf73fc992b9f5ab75a359e8b18d2ffa3543224d6dc08d08",
+  "scope": "One targeted Oracle V4 retest, exact V3 visual partials retained; no broader roster or runtime claim.",
+  "cases": [
+    {
+      "case": "F33-11",
+      "target_pair": [
+        "oracle_new",
+        "project_x_dark"
+      ],
+      "manifest": "pending-candidates/wave29-full33-v4-f3311-source-only/manifest.pending.json",
+      "sha256": "091c8a0ecbe5523c7ed1158e442492e96ca7b811b41ba1acc19cc967ec3365b1",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3311v4a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3311v4a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3311v4a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3311v4a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "e816ef944f02627aca911f9f86b7b671da664b90ad78d2ac9d18560976ce278e"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "f66dd9e4d9199f1035d8c80d4bfe2c0783f2dc1a9b1309e23f98a155e6139b6c"
+      },
+      "payload_count": 22,
+      "metadata_count": 6,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "oracle_new": 82
+      },
+      "zero_region_ids": [
+        "ui_hud_frame_patron",
+        "ui_hud_map_counter",
+        "ui_hud_shkala_car",
+        "ui_hud_shkala_armor",
+        "ui_hud_shkala_health",
+        "ui_hud_shkala_rad",
+        "ui_hud_stamina_full",
+        "ui_hud_icon_PDA"
+      ],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED",
+      "prior_v2_source_manifest": "pending-candidates/wave29-full33-f3311-source-only/manifest.pending.json",
+      "prior_v2_source_sha256": "2e1cb62c61af45262a62144b8a0e5f80521bc5a9e2e09109e181655d179eabb8"
+    }
+  ]
+}

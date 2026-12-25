@@ -1,0 +1,274 @@
+-- Exact A28 authored Miner dialogue and native return, dependent on actual A25 collection save.
+-- Staged same-level positioning explicitly NOT natural Cave navigation; reviewed native choices only.
+local APP="_appdata_ixray_wave24_minerprobe_a28"
+local OUT=APP.."/savedgames/miner_probe_return.scop"
+local TOKEN=APP.."/op22_a28_return.expect"
+local MINER=37620
+local REQ={[48150]="af_dik_1",[48151]="af_dik_1",[48152]="af_dik_1",[48153]="af_dik_1",[48154]="af_dik_1",[48155]="af_power_3",[48156]="af_vyvert_green",[48228]="exo_military_outfit",[48249]="karta_peschera",[48256]="wpn_eagle_mark",[48257]="wpn_usas20",[48258]="af_part_monolit"}
+local PHRASE={"arhara_shaxter_0","arhara_shaxter_2","arhara_shaxter_4","arhara_shaxter_6"}
+local S={phase="waiting",step=1,choices=0,stable=0,done=false,failed=false,placed=false,aims=0}
+local function guard() return op22_a28_autopause.guard() end
+local function emit(s)
+    assert(guard(),"Miner alias mismatch")
+    local f=assert(io.open(APP.."/op22_a28_miner.probe","a"));f:write(s.."\n");f:close()
+    if type(SemiLog)=="function" then SemiLog("OP22 A28 MINER "..s) end
+end
+local function size(p)local f=io.open(p,"rb");if not f then return nil end;local n=f:seek("end");f:close();return n end
+local function clock()return device().frame,device().dwtime_continual end
+local function wait(n)local f,t=clock();S.due=t+n;S.minframe=f+3 end
+local function due()local f,t=clock();return S.due and t>=S.due and f>=S.minframe end
+local function deadline(n)local _,t=clock();S.endtime=t+n end
+local function finite(n)return type(n)=="number" and n==n and math.abs(n)<10000000 end
+local function pos(v)return v and finite(v.x) and finite(v.y) and finite(v.z) end
+local function bounded_key(name)
+ local act=key_bindings[name];assert(type(act)=="number" and level.is_block_action(act)==false and any_binded_key_for_action_pressed_c(act)==false,"bound action blocked "..name)
+ for i=0,1 do local k=bind_to_dik(act,i);if type(k)=="number" and k>0 and dik_to_bind(k)==act and key_state(k)==false then return k end end
+ error("actual unpressed key missing "..name)
+end
+local function native_press(k)
+ assert(type(k)=="number" and k>0 and key_state(k)==false,"native key invalid")
+ local ok=pcall(level.press_action,k);local rel=pcall(level.release_action,k);assert(ok and rel,"native press/release failed")
+end
+local function exact_miner_server()
+ local so=assert(server_object(MINER),"actual Miner server missing")
+ assert(so:section_name()=="stalker_trader" and so:name()=="peshera_shaxter" and so.parent_id==65535,"actual Miner identity changed")
+ assert(pos(so.position),"actual Miner position invalid")
+ return so
+end
+local function npc()
+ exact_miner_server();local n=level_object(MINER)
+ if n and n:id()==MINER and n:section()=="stalker_trader" and n:alive() and n:is_talk_enabled() then return n end
+end
+local function actor_items(a)
+ local items={};local bolt=false
+ a:iterate_inventory(function(_,w)
+  local id=w:id();local sec=w:section();local so=server_object(id)
+  if not so and sec=="bolt" and not bolt and w:parent() and w:parent():id()==0 and a:item_in_slot(6) and a:item_in_slot(6):id()==id and w:clsid()==clsid.obj_bolt then
+   local q=level.object_by_id(id);assert(q and q:id()==id and q:section()=="bolt" and q:parent() and q:parent():id()==0 and q:clsid()==clsid.obj_bolt,"unverified transient bolt");bolt=true
+  else
+   assert(not items[id],"duplicate actual item");items[id]=sec
+  end
+  return false
+ end,a);return items
+end
+local function predicate(a)
+ local items=actor_items(a);local count=0
+ for id,sec in pairs(items)do count=count+1;assert(REQ[id]==sec or(id==1 and sec=="device_torch")or(id==2 and sec=="device_pda"),"unexpected collected seed item "..id)end
+ assert(count==14,"collected seed actor inventory count differs")
+ for id,sec in pairs(REQ)do local so=server_object(id);assert(items[id]==sec and so and so.parent_id==0 and so:section_name()==sec,"exact collected seed custody missing "..id)end
+ assert(arhara_dialog.peshera_veshabar_have()==true and has_info("peshera_go") and not has_info("arhara_shaxter_start"),"actual original precondition/quest gate not ready")
+end
+local function actual_talk(a)
+ if not a:is_talking() then return false end
+ local n=npc();if not n or not n:is_talking() then return false end
+ local partner=a:get_talk_partner();if not partner or partner:id()~=MINER then return false end
+ local top=level.main_input_receiver();return top and top:IsAlive() and top:IsShown()
+end
+local function visible_choice(a)
+ if not actual_talk(a) then return nil end
+ local top=level.main_input_receiver();local questions=top:FindWindow("---UIQuestionsList")
+ if not questions or not questions:IsShown() then return nil end
+ local row=questions:FindWindow("question_item");if not row or not row:IsShown() then return nil end
+ local n=row:FindStatic("op22_test_question_number");local c=row:FindStatic("op22_test_question_content")
+ if not n or not c or not n:IsShown() or not c:IsShown() then return nil end
+ local function norm(s) return type(s)=="string" and s:gsub("%s+"," "):gsub("^ ",""):gsub(" $","") or "" end
+ local digit=norm(n:GetText()):match("^([1-9])%.$")
+ if digit and norm(c:GetText())==norm(game.translate_string(PHRASE[S.step])) then return digit end
+end
+local function prompt_matches()
+ local main=ActorMenu.get_maingame();local prompt=main and main.UIStaticQuickHelp
+ local actual=prompt and prompt:IsShown() and prompt:GetText() or nil
+ local expected=game.translate_string("character_use")
+ local function base(t)return(t:gsub("%s*%b()%s*$",""))end
+ return actual and expected and expected~="character_use" and expected~="" and base(actual)==base(expected)
+end
+local function risk(p,a)
+ assert(pos(p) and amk_anoms and db.zone_by_name and db.creatures,"risk registry unavailable")
+ local _,_,_,dist=amk_anoms.get_nearest_anomaly_for_pos(p);assert(finite(dist) and dist>=3,"registered anomaly proximity")
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid())then local q=z:position();assert(pos(q) and p:distance_to(q)>=6,"online anomaly proximity")end end
+ for _,o in pairs(db.creatures)do if o and o:id()~=a:id() and isAliveEntity(o)then local q=o:position();assert(pos(q),"creature position unavailable");if p:distance_to(q)<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy)then error("live hostile in placement radius")end end end
+end
+local function staged_place(a,so)
+ assert(not S.placed and level.name()=="peshera","same-level placement allowed once only")
+ local ap=a:position();local np=so.position;assert(pos(ap) and pos(np),"bad actual positions")
+ local old=ap:distance_to(np);assert(old>6 and math.abs(np.x+188.419)<4 and math.abs(np.z+76.590)<4,"actual Miner far-position changed")
+ local nv=so.m_level_vertex_id;assert(type(nv)=="number" and nv>=0 and nv<4294967295,"actual Miner nav node invalid")
+ local dx,dz=ap.x-np.x,ap.z-np.z;local len=math.sqrt(dx*dx+dz*dz);assert(len>1,"placement direction invalid")
+ local v=level.vertex_in_direction(nv,vector():set(dx/len,0,dz/len),1.8)
+ assert(type(v)=="number" and v>=0 and v<4294967295 and v~=nv,"no distinct safe nearby actual nav node")
+ assert(level.valid_vertex_id(nv) and level.valid_vertex_id(v) and level.is_accessible_vertex_id(v),"native nav vertex invalid/inaccessible")
+ local target=level.vertex_position(v);assert(pos(target) and level.vertex_id(target)==v,"actual nav target invalid")
+ risk(target,a)
+ local distance=target:distance_to(np);assert(distance>=0.65 and distance<=3 and math.abs(target.y-np.y)<1.8,"actual nav target not close/nonoverlapping")
+ S.placed=true;S.placement=target;S.phase="arriving";wait(1000);deadline(16000)
+ emit(string.format("STAGED_SAME_LEVEL_PLACEMENT actual_miner=%d from_distance=%.3f nav=%d target=(%.3f,%.3f,%.3f) dist=%.3f; NATURAL_ROUTE_NOT_TESTED",MINER,old,v,target.x,target.y,target.z,distance))
+ a:set_actor_position(target)
+end
+local STASH={[45821]="wpn_pm",[46344]="medkit",[6098]="ammo_20x76_buck",[46345]="bandage",[46343]="ammo_12x70_buck",[6033]="wpn_pm",[39194]="ammo_12x76_dart",[39195]="bandage",[39196]="energy_drink",[39198]="beer_a",[39197]="bread",[6025]="medkit",[5893]="energy_drink",[48147]="medkit",[48262]="zamok"}
+local STORIES={[17000]="m_teleport_aver_baza_vxod",[17001]="m_teleport_land_baza_vuxod",[17002]="m_teleport_aver_taynik"}
+local function story_checks()
+ for id,sec in pairs(STORIES)do local o=story_object(id);assert(o and o:section_name()==sec and o.parent_id==65535,"authored story object missing "..id);emit("ACTUAL_STORY sid="..id.." object="..o.id.." section="..sec)end
+end
+local function registry(a,phase)
+ local count=0;local stash=0;local cave=0;local breakup=0;local sidor=0;local bottles={}
+ alife():iterate_alife_objects(function(o)
+  count=count+1;assert(count<=65536,"registry scan bound")
+  if not o then return end
+  local sec=o:section_name()
+  if o.parent_id==6137 then assert(STASH[o.id]==sec,"unexpected Cordon stash child");stash=stash+1 end
+  if sec=="shaxter_tele" and o.parent_id==0 then bottles[#bottles+1]=o.id end
+  if sec=="m_inventory_box16" or sec=="af_part_monolit" then cave=cave+1 end
+  if sec=="space_restrictor" then
+   local ini=o:get_ini_lua_string()
+   if type(ini)=="string" and ini:find("buusty_dialog.breakup_after_peshera",1,true) then breakup=breakup+1;emit("BREAKUP_RESTRICTOR id="..o.id.." phase="..phase) end
+   if type(ini)=="string" and ini:find("arhara_dialog.sidor_piyn_sms1",1,true) then sidor=sidor+1;emit("SIDOR_RESTRICTOR id="..o.id.." phase="..phase) end
+  end
+ end)
+ assert(stash==15,"exact Cordon stash count differs")
+ emit("REGISTRY_OBSERVED phase="..phase.." bottles="..table.concat(bottles,",").." cave_items="..cave.." breakup="..breakup.." sidor="..sidor.." stash=15")
+ if phase=="reward" then assert(#bottles==1 and breakup>=1,"authored reward/return restrictor missing");S.server_reward=bottles[1]
+ else assert(#bottles==0 and cave==0,"actual Cave cleanup incomplete");local q=server_object(48263);assert(not q or q:section_name()~="peshera_blok_tp","Cave block teleport remains") end
+ story_checks()
+end
+local function reward(a)
+ if not has_info("arhara_shaxter_start") or not has_info("encyclopedy") then return nil end
+ if not S.reward_scan then registry(a,"reward");S.reward_scan=true end
+ local items=actor_items(a);local bottle=nil;local count=0
+ for id,sec in pairs(items)do
+  count=count+1
+  if sec=="shaxter_tele" then assert(not bottle,"duplicate actual reward bottle");bottle=id
+  elseif id~=1 and id~=2 then return nil end
+ end
+ if not bottle or count~=3 then return nil end
+ assert(bottle==S.server_reward,"actual reward server/client identity mismatch")
+ local so=server_object(bottle);if not so or so.parent_id~=0 or so:section_name()~="shaxter_tele" then return nil end
+ for id,sec in pairs(REQ)do local q=server_object(id);if q and q:section_name()==sec then return nil end end
+ return bottle
+end
+local function write_token(id)
+ assert(not size(TOKEN),"return token exists; no repeated bottle use")
+ local f=assert(io.open(TOKEN,"w"));f:write("A28 "..id.."\n");f:close()
+end
+local function read_token()
+ local f=assert(io.open(TOKEN,"r"));local x=f:read("*a");f:close();local id=tonumber(x:match("^A28 (%d+)%s*$"));assert(id and id>0 and not REQ[id],"invalid return token");return id
+end
+local function return_tick(a)
+ assert(size(TOKEN),"return route lacks actual bottle request token")
+ local id=read_token();if level.name()~="l01_escape" then return end
+ if not a:alive() or not game_is_running() or not app_ready() or device().precache_frame~=0 or device():is_paused() or not level.is_ui_shown() or level.main_input_receiver() then return end
+ assert(has_info("arhara_shaxter_start") and has_info("encyclopedy") and not has_info("peshera_go"),"original return flags differ")
+ if has_info("teleport_started") or story_object(9799) then return end
+ if not S.return_scan then registry(a,"return");S.return_scan=true end
+ local items=actor_items(a);for i,sec in pairs(items)do assert(sec~="shaxter_tele" and not (REQ[i] and REQ[i]==sec),"consumed/stripped item still actor-owned after return")end
+ local bottle=server_object(id);assert(not bottle or bottle:section_name()~="shaxter_tele","original return bottle still exists")
+ local old=assert(server_object(6137),"original Cordon storage missing");assert(old:name()=="l01_escape_inventory_box_0003","Cordon box identity changed")
+ local lock=assert(server_object(48262),"original Cordon lock missing");assert(lock.parent_id==6137 and lock:section_name()=="zamok","original stored Cordon lock/custody changed")
+ local p=a:position();assert(pos(p) and math.abs(p.x+210.77)<30 and math.abs(p.z+122.47)<30,"actual Cordon position not authored return vicinity")
+ if S.phase~="return_save_wait" then
+  if not u3_utils.can_save() or has_info("save_prohibited") then return end
+  assert(not size(OUT),"return save exists; refuse overwrite")
+  S.phase="return_save_wait";wait(750);deadline(20000)
+  emit(string.format("ORIGINAL_NATIVE_RETURN_PASS level=l01_escape bottle_id=%d consumed=true questflags=true boxlock_unchanged=true position=(%.3f,%.3f,%.3f); route was staged within Cave",id,p.x,p.y,p.z))
+  get_console():execute("save miner_probe_return");return
+ end
+ if not due() then return end
+ local n=size(OUT);if not n or n<100000 then return end
+ if S.last_size~=n then S.last_size=n;wait(750);return end
+ S.done=true;emit("MINER_RETURN_SAVE_PUBLISHED bytes="..n.."; actual campaign dialogue+item use transition, not natural Cave route")
+end
+local function step(a)
+ local _,t=clock();if S.endtime then assert(t<=S.endtime,"actual Miner phase timeout "..S.phase)end
+ if size(TOKEN) and level.name()=="l01_escape" then return_tick(a);return end
+ if not op22_a28_autopause.completed() then op22_a28_autopause.gameplay_ready(a);return end
+ assert(a and a:id()==0 and a:alive() and level.name()=="peshera","actual Cave actor lost")
+ if S.phase=="waiting" then
+  assert(size(APP.."/savedgames/miner_probe_seed.scop") and not size(TOKEN) and not size(OUT),"seed/return output stale")
+  assert(op22_a28_autopause.gameplay_ready(a),"actual Cave HUD readiness missing")
+  predicate(a);emit("MINER_SEED_READY exact original 12 item custody, predicate=true, start flag absent")
+  local so=exact_miner_server();if a:position():distance_to(so.position)>6 then staged_place(a,so);return end
+  S.phase="arriving";wait(500);deadline(12000);return
+ end
+ if not due() then return end
+ if S.phase=="arriving" then
+  if not op22_a28_autopause.gameplay_ready(a) then return end
+  local n=npc();if not n then return end
+  assert(a:position():distance_to(n:position())<=3.5,"actual nearby Miner not within native interaction range")
+  if S.placement then assert(a:position():distance_to(S.placement)<2.5,"actual staged position not applied")end
+  risk(a:position(),a)
+  S.phase="aim";wait(100);deadline(10000);return
+ end
+ if S.phase=="aim" then
+  if not op22_a28_autopause.gameplay_ready(a) then return end
+  local n=assert(npc(),"actual Miner offline")
+  local target=level.get_target_obj();local d=level.get_target_dist()
+  if target and target:id()==MINER and finite(d) and d>0 and d<=3 and prompt_matches() then
+   predicate(a);S.phase="talk_wait";wait(600);deadline(12000);native_press(bounded_key("kUSE"));emit("NATIVE_MINER_USE exact target and prompt partner=37620");return
+  end
+  S.aims=S.aims+1;assert(S.aims<=12,"exact native talk ray/prompt not reached")
+  local c=n:center();assert(pos(c),"actual Miner center invalid");a:actor_look_at_point(c);wait(400);return
+ end
+ if S.phase=="talk_wait" or S.phase=="choice_wait" or S.phase=="reward_wait" then
+  local id=reward(a)
+  if id then
+   assert(S.choices==4,"original reward appeared without all four reviewed native choices")
+   S.bottle=id;S.phase="reward_ready";wait(600);deadline(15000);emit("ORIGINAL_MINER_REWARD_STRIP_PASS bottle_id="..id.." actor_owned=true all12_original_items_removed, original flags true")
+   get_console():execute("screenshot op22_a28_miner_reward");return
+  end
+  if S.phase=="reward_wait" then return end
+  if not actual_talk(a) then S.stable=0;return end
+  if S.phase=="talk_wait" then
+   S.stable=S.stable+1;if S.stable<2 then return end
+   assert(S.step<=#PHRASE,"too many native Miner choices")
+   local expected=PHRASE[S.step];local txt=game.translate_string(expected);assert(type(txt)=="string" and txt~="" and txt~=expected,"authored translated reply missing")
+   S.shot_frame=device().frame;S.phase="choice_wait";wait(400);deadline(45000)
+   get_console():execute("screenshot op22_a28_miner_choice_"..S.step)
+   emit("CHOICE_CAPTURE step="..S.step.." frame="..S.shot_frame.." partner="..MINER.." expected="..expected.." translation="..txt);return
+  end
+  local native=visible_choice(a)
+  if native and native==S.last_digit then
+   local k=DIK_keys["DIK_"..native];local act=type(k)=="number" and dik_to_bind(k)
+   if type(act)=="number" and level.is_block_action(act)==false and key_state(k)==false then
+    if S.step==4 then predicate(a)end
+    local chosen=S.step;emit("EXACT_NATIVE_WIDGET_CHOICE step="..chosen.." phrase="..PHRASE[chosen].." digit="..native)
+    S.choices=S.choices+1;S.step=S.step+1;S.stable=0;S.last_digit=nil;S.phase=chosen==4 and "reward_wait" or "talk_wait";wait(500);deadline(15000);native_press(k);return
+   end
+  end
+  S.last_digit=native
+  local path=APP.."/op22_a28_miner_choice_"..S.step..".cmd";local f=io.open(path,"r");if not f then return end
+  local data=f:read(160);local extra=f:read(1);f:close();assert(data and not extra,"reviewed choice size invalid")
+  local st,fr,digit,phrase,hash=data:match("^A28:(%d+):(%d+):([1-9]):(arhara_shaxter_%d):([0-9a-f]+)%s*$")
+  assert(tonumber(st)==S.step and tonumber(fr)==S.shot_frame and phrase==PHRASE[S.step] and hash and #hash==64,"reviewed choice stale or wrong authored phrase")
+  local k=DIK_keys["DIK_"..digit];local act=type(k)=="number" and dik_to_bind(k);assert(type(act)=="number" and level.is_block_action(act)==false and actual_talk(a),"native choice binding/partner not ready")
+  if S.step==4 then predicate(a)end
+  local chosen=S.step;S.choices=S.choices+1;S.step=S.step+1;S.stable=0;S.phase=chosen==4 and "reward_wait" or "talk_wait";wait(500);deadline(15000)
+  emit("REVIEWED_NATIVE_CHOICE step="..chosen.." phrase="..phrase.." digit="..digit.." screenshot_sha256="..hash);native_press(k);return
+ end
+ if S.phase=="reward_ready" then
+  if actual_talk(a) then
+   if not S.close_requested then S.close_requested=true;native_press(bounded_key("kUSE"));emit("NATIVE_MINER_DIALOG_CLOSE_REQUEST exact partner after reward")end
+   return
+  end
+  if not op22_a28_autopause.gameplay_ready(a) then return end
+  local id=reward(a);assert(id==S.bottle,"actual reward bottle/strip changed")
+  S.phase="inventory_wait";wait(750);deadline(12000);native_press(bounded_key("kINVENTORY"));return
+ end
+ if S.phase=="inventory_wait" then
+  local top=level.main_input_receiver()
+  if not top or not top:IsAlive() or not top:IsShown() then return end
+  local r=Frect();top:GetAbsoluteRect(r)
+  assert(not ActorMenu.get_actor_menu() and math.abs(r.x1)<.05 and math.abs(r.y1)<.05 and math.abs(r.x2-1024)<.05 and math.abs(r.y2-768)<.05 and not a:is_talking(),"actual legacy inventory not confirmed")
+  local id=reward(a);assert(id==S.bottle,"actual native inventory reward changed")
+  emit("NATIVE_INVENTORY_VISIBLE before original item use")
+  local item=assert(level_object(id),"actual reward bottle offline");assert(item:section()=="shaxter_tele" and item:id()==id and item:parent() and item:parent():id()==0,"actual reward bottle mismatch")
+  write_token(id);S.phase="return_wait";deadline(90000)
+  emit("NATIVE_EAT_REQUEST original shaxter_tele owned bottle_id="..id.." one invocation; no direct quest/teleport callback")
+  a:eat(item);return
+ end
+ if S.phase=="return_wait" then return end
+end
+function tick(a)
+ if S.done or S.failed or not guard() then return end
+ if op22_a28_autopause.failed() and not size(TOKEN) then S.failed=true;emit("INCONCLUSIVE original autopause failed");return end
+ local ok,err=xpcall(function()step(a)end,(debug and debug.traceback) or tostring)
+ if not ok then S.failed=true;emit("INCONCLUSIVE "..tostring(err):gsub("[\r\n]+"," | "))end
+end

@@ -1,0 +1,207 @@
+
+local cases=0
+local opt, raw, hascfg, active, valid, ident, online, parent, init_count, release_count, issue_count, reads, loadorder, passed
+local obj
+local function reset()
+ opt="true";raw="[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = nil %=example%";hascfg=false;active="sr_idle";valid=true;ident=true;online=true;parent=65535;init_count=0;release_count=0;issue_count=0;reads=0;loadorder={};passed={}
+ obj={id=function()return 39459 end,section=function()return "space_restrictor"end,name=function()return "space_restrictor39459"end,spawn_ini=function()return {section_exist=function(self,s)return s=="logic" or (s==active and valid)end,line_exist=function(self,s,k)return k=="active" or(k=="cfg" and hascfg)end,r_string=function()return active end}end}
+ db={storage={[39459]={}},actor={}}
+end
+config={section_exist=function(self,s)return opt~=nil end,line_exist=function(self,s,k)return opt~=nil end,r_string=function()return opt end}
+function alife()return {object=function(self,id)return {id=ident and id or 999,section_name=function()return obj:section()end,name=function()return obj:name()end,parent_id=parent,online=online,get_ini_lua_string=function()return raw end}end}end
+function server_object(id)return alife():object(id)end
+function release(o)assert(o.id==39459 or o.id==999);release_count=release_count+1 end
+function iif(b,a,c)if b then return a else return c end end
+function load_logic(obj,reader)table.insert(loadorder,"logic");assert(reads==4)end
+function load_all(obj,reader)table.insert(loadorder,"all");assert(reads==4)end
+function printf()end
+object_binder={load=function(self,reader)table.insert(loadorder,"base")end}
+restrictor_binder={}
+modules={stype_restrictor=5}
+updatable_binders={}
+xr_logic={
+ initialize_obj=function(obj,st,loaded,actor,stype)
+  init_count=init_count+1;passed[#passed+1]=loaded
+  if not loaded then st.active_section="sr_idle";st.active_scheme="sr_idle";st.sr_idle={}
+  elseif st.loaded_ini_filename and st.loaded_active_section~="nil" then st.active_section=st.loaded_active_section;st.active_scheme="sr_idle";st.sr_idle={} end
+ end,
+ issue_event=function(obj,scheme,evt,delta)issue_count=issue_count+1 end
+}
+local function read4(values)
+ return {r_stringZ=function()reads=reads+1;assert(reads<=4);return values[reads]end}
+end
+
+function load_obj(obj, reader, op22_check_raw_empty)
+	--printf("load_obj: obj:name()='%s'", obj:name())
+	local st = db.storage[obj:id()]
+	local str = reader:r_stringZ()
+	local op22_raw_empty = op22_check_raw_empty == true and str == ""
+	st.loaded_ini_filename = iif(str ~= "", str, nil)
+	str = reader:r_stringZ()
+	op22_raw_empty = op22_raw_empty and str == ""
+	st.loaded_section_logic = iif(str ~= "", str, nil)
+	str = reader:r_stringZ()
+	-- В activate_by_section нужно передать строку "nil", а не nil, чтобы не активировать ни одной из схем.
+	-- При этом реальная active_section станет равной nil.
+	op22_raw_empty = op22_raw_empty and str == ""
+	st.loaded_active_section = iif(str ~= "", str, "nil")
+	-- if obj:name():find("test_btr") then
+		-- log("load_obj: obj:name()='%s'", obj:name())
+		-- log(st.loaded_active_section)
+	-- end
+--  str = reader:r_stringZ()
+--  st.loaded_active_scheme = iif(str ~= "", str, nil)
+
+  str = reader:r_stringZ()
+	op22_raw_empty = op22_raw_empty and str == ""
+  st.loaded_gulag_name = iif(str ~= "", str, nil)
+
+--  local stype = reader:r_s32()
+--  st.loaded_stype = stype
+
+--  printf("load_obj: ini_filename='%s'", utils.to_str(st.loaded_ini_filename))
+--  printf("load_obj: section_logic='%s'", utils.to_str(st.loaded_section_logic))
+--  printf("load_obj: active_section='%s'", utils.to_str(st.loaded_active_section))
+--  printf("load_obj: active_scheme='%s'", utils.to_str(st.loaded_active_scheme))
+--  printf("load_obj: gulag_name='%s'", utils.to_str(st.loaded_gulag_name))
+
+  load_logic(obj, reader)
+
+  load_all(obj, reader)
+  if op22_check_raw_empty == true then return op22_raw_empty == true end
+end
+xr_logic.load_obj=load_obj
+-- OP22: a newly online generated restrictor can be saved before its first
+-- logic initialization. Preserve existing disposal for a genuinely completed
+-- nil section and every initialized, partially saved or unrelated object.
+local function op22_recover_empty_restrictor_enabled()
+  local s, k = "op22_compatibility", "legacy_dynamic_restrictor_uninitialized_load"
+  return config and config:section_exist(s) and config:line_exist(s,k) and config:r_string(s,k) == "true"
+end
+
+local function op22_generated_restrictor(obj)
+  return obj:section() == "space_restrictor" and obj:name() == string.format("%s%04d",obj:section(),obj:id())
+end
+
+local function op22_raw_inline_active(raw, expected)
+  if type(raw) ~= "string" or #raw == 0 or #raw > 4096 then return false end
+  local current, seen_logic, active_count = nil, false, 0
+  for line in raw:gmatch("[^\r\n]+") do
+    local sec = line:match("^%s*%[([^%]]+)%]%s*$")
+    if sec then
+      if sec=="logic" then if seen_logic then return false end; seen_logic=true end
+      current=sec
+    elseif current=="logic" then
+      local k,v=line:match("^%s*([%w_]+)%s*=%s*(.-)%s*$")
+      if k=="cfg" then return false end
+      if k=="active" then
+        active_count=active_count+1
+        if v~=expected then return false end
+      end
+    end
+  end
+  return seen_logic and active_count==1
+end
+
+local function op22_recover_empty_restrictor(obj, st, loaded, raw_empty)
+  if not loaded or raw_empty~=true or not op22_recover_empty_restrictor_enabled() or not op22_generated_restrictor(obj) then return false end
+  if type(st)~="table" or st.loaded_ini_filename~=nil or st.loaded_section_logic~=nil or st.loaded_active_section~="nil" or st.loaded_gulag_name~=nil then return false end
+  if st.ini_filename~=nil or st.section_logic~=nil or st.active_section~=nil or st.active_scheme~=nil or st.gulag_name~=nil then return false end
+  local sim=alife()
+  local sobj=sim and sim:object(obj:id())
+  if not sobj or sobj.id~=obj:id() or sobj.parent_id~=65535 or sobj.online~=true or sobj:section_name()~=obj:section() or sobj:name()~=obj:name() then return false end
+  local ini=obj:spawn_ini()
+  if not ini or not ini:section_exist("logic") or ini:line_exist("logic","cfg") or not ini:line_exist("logic","active") then return false end
+  local active=ini:r_string("logic","active")
+  if type(active)~="string" or not active:match("^[%w_@]+$") or active=="nil" or not ini:section_exist(active) then return false end
+  return op22_raw_inline_active(sobj:get_ini_lua_string(),active)
+end
+
+function restrictor_binder:actor_update(delta)
+	if not self.initialized and db.actor then
+		self.initialized = true
+		local op22_loaded = self.loaded
+		if op22_recover_empty_restrictor(self.object,self.st,self.loaded,self.op22_loaded_empty_logic) then
+			op22_loaded = false
+		end
+		self.op22_loaded_empty_logic = nil
+		xr_logic.initialize_obj(self.object, self.st, op22_loaded, db.actor, modules.stype_restrictor)
+	end
+	
+	if self.st.active_section ~= nil then
+		xr_logic.issue_event(self.object, self.st[self.st.active_scheme], "update", delta)
+	elseif 
+		self.object:section() == "space_restrictor" and 
+		self.object:name() == string.format("%s%04d",self.object:section(),self.object:id()) 
+	then
+	--[[ ОП-2: 
+	Рестрикторы, у которых логика вышла в nil, не удаляются еще от ПЫСов и болтаются в памяти всю игру. И этот апдейт для них постоянно вызывается.
+	Но теперь, согласно правке заполнения updatable_binders выше, в этой таблице есть только рестрикторы с логикой.
+	И их логика вышла в nil, поэтому их смело можно было бы удалить. Но некоторые из них используются дополнительно как рестрикторы зон для неписей.
+	Поэтому удаляем только обычные рестрикторы, заспавненные скриптом. У скриптового рестриктора name = секция+ид.
+	А алспауновские и с уникальными секциями не удаляем ... 
+	--]]
+	--log("Удален рестриктор: "..self.object:name())
+	release(server_object(self.object:id()))
+  else
+	-- ... а просто снимаем с апдейта
+	--log("Снят с апдейта рестриктор: "..self.object:name())
+	updatable_binders[self.object:id()] = nil
+  end
+end
+function restrictor_binder:load(reader)
+  self.loaded = true
+
+  printf( "restrictor_binder:load" )
+
+  object_binder.load(self, reader)
+
+  local op22_check = op22_recover_empty_restrictor_enabled() and op22_generated_restrictor(self.object)
+  self.op22_loaded_empty_logic = xr_logic.load_obj(self.object, reader, op22_check)
+end
+
+
+
+local function case(label,fields,mutate,expect_effective,expected_release,twice,postload)
+ reset();if mutate then mutate()end
+ local b={object=obj,st=db.storage[39459],loaded=false,initialized=false}
+ restrictor_binder.load(b,read4(fields))
+ assert(reads==4 and table.concat(loadorder,",")=="base,logic,all",label)
+ if postload then postload(b)end
+ restrictor_binder.actor_update(b,1)
+ assert(init_count==1 and passed[1]==expect_effective,label.." effective "..tostring(passed[1]))
+ assert(release_count==expected_release,label.." release "..release_count)
+ assert(b.loaded==true and b.op22_loaded_empty_logic==nil,label)
+ if twice then restrictor_binder.actor_update(b,1);assert(init_count==1 and release_count==expected_release,label.." duplicate")end
+ cases=cases+1
+end
+local E={"","","",""}
+case("genuine raw empty",E,nil,false,0,true)
+case("gate absent",E,function()opt=nil end,true,1)
+case("gate off",E,function()opt="false"end,true,1)
+case("invalid gate",E,function()opt="TRUE"end,true,1)
+case("explicit literal nil",{"","","nil",""},nil,true,1)
+case("loaded completed nil",{"<customdata>","logic","",""},nil,true,1)
+case("loaded valid active",{"<customdata>","logic","sr_idle",""},nil,true,0,true)
+case("partial section",{"","logic","",""},nil,true,1)
+case("partial gulag",{"","","","once"},nil,true,1)
+case("partial active",{"","","sr_idle",""},nil,true,1)
+case("static map",E,function()obj.name=function()return "esc_static_restrictor"end end,true,0)
+case("cfg indirection",E,function()hascfg=true end,true,1)
+case("invalid missing section",E,function()valid=false end,true,1)
+case("invalid nil active",E,function()active="nil"end,true,1)
+case("conditional active",E,function()active="{+flag} sr_idle"end,true,1)
+case("bad server identity",E,function()ident=false end,true,1)
+case("bad server parent",E,function()parent=1 end,true,1)
+case("offline server",E,function()online=false end,true,1)
+case("server raw mismatch",E,function()raw="[logic]\nactive = sr_other\n[sr_other]"end,true,1)
+case("server raw empty",E,function()raw=""end,true,1)
+case("server raw cfg",E,function()raw="[logic]\nactive = sr_idle\ncfg = scripts\\x.ltx\n[sr_idle]"end,true,1)
+case("server raw duplicate active",E,function()raw="[logic]\nactive = sr_idle\nactive = sr_idle\n[sr_idle]"end,true,1)
+case("server raw duplicate logic",E,function()raw="[logic]\nactive = sr_idle\n[logic]\n[sr_idle]"end,true,1)
+case("partial runtime metadata",E,nil,true,1,false,function(b)b.st.ini_filename="already"end)
+reset();local b={object=obj,st=db.storage[39459],loaded=false,initialized=false};restrictor_binder.actor_update(b,1);assert(init_count==1 and passed[1]==false and release_count==0)
+cases=cases+1
+reset();local ret=load_obj(obj,read4(E));assert(ret==nil and reads==4 and table.concat(loadorder,",")=="logic,all")
+cases=cases+1
+assert(cases==26,cases)

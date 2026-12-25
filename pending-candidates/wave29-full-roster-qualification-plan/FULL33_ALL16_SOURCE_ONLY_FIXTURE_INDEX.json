@@ -1,0 +1,634 @@
+{
+  "status": "ALL16_SOURCE_ONLY_CASES_PREPARED_NO_NATIVE_STAGE_OR_LAUNCH",
+  "full33_source_seal": "b90fc1fceea388446f5d4babfffd3d06b457fe0013aeb727c18ad5e3ad91411d",
+  "source_machine_cases_sha256": "584d37306661eb08cb11cad660030f86093e0f861a086fb1b163e5f83f170709",
+  "generator_hashes": {
+    "build_f3301_source_only.py": "51d9536dfbeec9a9fed3d765f6c51a355d95b0d1e361026bb4accb5927ce005b",
+    "build_f33_representative_source_only.py": "909f6f79edf5a9a5089e4b9fadff87b3cba58f00ea821b4c4e054f66c671283c",
+    "build_f33_remaining_source_only.py": "ec55c5bb0bce74b1aa8fbd0957f15d4d5338ba007caf337534985580553aec47"
+  },
+  "coverage": {
+    "hud16": 16,
+    "inventory_new12": 12,
+    "profiles_new": 28,
+    "prior_p0": 5,
+    "zero_ids": 34,
+    "one_oob": 1,
+    "cold_message_cases": 2,
+    "native_V5_Lua_syntax_chunks_per_case": 9,
+    "actual_seed_raw_models_per_case": 8,
+    "case_payload_bytes_total": 4642289
+  },
+  "cases": [
+    {
+      "case": "F33-01",
+      "target_pair": [
+        "advancer",
+        "alter_dark"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3301-source-only/manifest.pending.json",
+      "sha256": "6f467c640be0d7a00e05904c7e70e646039bc77f6d3b937154740693f0dd11e1",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3301a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3301a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3301a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3301a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "5529887caaeaf83d7c3aeefb31ca637335bc0e020166f22948ba020a425fe909"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "fce5f05f5329e8fa93b1f2d098a949f229e2bebbe66eaa237da0e84e3b198aa5"
+      },
+      "payload_count": 22,
+      "metadata_count": 6,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "advancer": 81
+      },
+      "zero_region_ids": [],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-02",
+      "target_pair": [
+        "asket",
+        "alter_light"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3302-source-only/manifest.pending.json",
+      "sha256": "df3449bb4ecc9779b8c378068d5a14ffb17cf6aaecace49fa22f69805e560056",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3302a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3302a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3302a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3302a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "2b207a0b9a9708cdac66bd4f0019f8d0c11adf77ea823693b12359fe86ad8109"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "1ec4f320c8c557bebf70604cfbd0f7d0856484e0aa395f8c6808deef5939a118"
+      },
+      "payload_count": 22,
+      "metadata_count": 6,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "asket": 84
+      },
+      "zero_region_ids": [],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-03",
+      "target_pair": [
+        "cop_v3",
+        "alter_medium"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3303-source-only/manifest.pending.json",
+      "sha256": "74332030c090da3ce863d46506da236c0f2d8f619a79889300590ae8448cb5e3",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3303a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3303a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3303a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3303a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "9372ab0d77db48e21f31a7c8d1f93c23c0a8a8ddd970b385a74e4a867d2b25eb"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "00fc34cdd5d500819828b74f76b07f2f409875de34d584b08bd7bf3345074526"
+      },
+      "payload_count": 22,
+      "metadata_count": 6,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "cop_v3": 87
+      },
+      "zero_region_ids": [],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-04",
+      "target_pair": [
+        "heroin_zero",
+        "classic_fly_dark"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3304-source-only/manifest.pending.json",
+      "sha256": "19759b9997966fcaa40efb5f07b401d8f5376a8d9c4d1686ec396ac7769b5741",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3304a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3304a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3304a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3304a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "2ee9aa78d7cf72f29026b2b944914edb810a5b813b8279867f9587325f0f640d"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "41e5c00de26c363c561ac034b7edcb0d64c68cbc6bc3ee38c650567e13074036"
+      },
+      "payload_count": 22,
+      "metadata_count": 6,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "heroin_zero": 85
+      },
+      "zero_region_ids": [],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-05",
+      "target_pair": [
+        "neoclassic",
+        "classic_fly_light"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3305-source-only/manifest.pending.json",
+      "sha256": "3a88ddbe0c3405bbbf2885474aade58a99110764dce1064ae06b3e463f49ab4e",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3305a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3305a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3305a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3305a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "a3a8b6af94f159fe2433da5657cfc4fcd9c76f3309ecbcaed79ffa69d214ca60"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "9d31c3112aae6778b29b79397d0d39d26a2703efc72c9074f088a187aa63caf0"
+      },
+      "payload_count": 22,
+      "metadata_count": 6,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "neoclassic": 81
+      },
+      "zero_region_ids": [],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-06",
+      "target_pair": [
+        "pda",
+        "classic_fly_medium"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3306-source-only/manifest.pending.json",
+      "sha256": "23314ce2b86969f9e4c7cf92df5a766382662a0ef8fe847d49b2e8d2a5139e2a",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3306a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3306a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3306a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3306a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "ea8dd084174d2b8aaa50769d225e0cad23b826c6f2f08eb6b7172216a567799f"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "1ce3ca60a92907db33d2ad29ea2a56fbc552365e28711a062a3d8770c1f91a73"
+      },
+      "payload_count": 22,
+      "metadata_count": 6,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "pda": 81
+      },
+      "zero_region_ids": [],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-07",
+      "target_pair": [
+        "asket_v2",
+        "default_light"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3307-source-only/manifest.pending.json",
+      "sha256": "d90ba1c4d50e5fbbc6ed222f4e2bffeff294e7ce7a4066ef9265b04c4f1ecb55",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3307a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3307a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3307a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3307a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "04a198ff9305294dede590510bb6cf4eb4ee03b7987e9ac37e9ba7a924f52d7b"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "ca3d5fc6677a9c0de28b0cb033e3a3fabd98f3aff01bd6fe5813e8604ea9631d"
+      },
+      "payload_count": 22,
+      "metadata_count": 6,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "asket_v2": 84
+      },
+      "zero_region_ids": [],
+      "oob_ids": [
+        "ui_hud_s12"
+      ],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-08",
+      "target_pair": [
+        "cop_v2",
+        "homyak_dark"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3308-source-only/manifest.pending.json",
+      "sha256": "7164b8ff9b777f9b3cf2a03dc3a9eaeaab593cb7a7293161548cdd94685b1d97",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3308a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3308a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3308a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3308a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "9e9aac378c7983a34df26bfc69f57cfcbd8b64d0a0a6374624e0db4d022e48ab"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "8dd485324302e147b22fe8dfabe079afdc1c3200fadf3ac5002a0554872d757f"
+      },
+      "payload_count": 22,
+      "metadata_count": 6,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "cop_v2": 87
+      },
+      "zero_region_ids": [],
+      "oob_ids": [],
+      "cold_message_window": {
+        "cold_expected_relative_path": "ui/op22_profiles/huds/cop_v2/messages_window_16.xml",
+        "native_absolute_rect": [
+          15.0,
+          280.0,
+          715.0,
+          768.0
+        ],
+        "actual_xml_sha256": "94a220397a08935eff8e3a5171f0d9c62634196d8e97017709e31b5f2d0ebbd8",
+        "actual_style": {
+          "always_show_scroll": 0,
+          "vert_interval": 3,
+          "inverse_dir": 1
+        },
+        "hot_expectation": "retain prior already-created native message-window; original recreation only on next actual CUI creation",
+        "actual_native_rect_observer_required": true
+      },
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-09",
+      "target_pair": [
+        "heroin_zero_v2",
+        "homyak_light"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3309-source-only/manifest.pending.json",
+      "sha256": "852298bab16d2c7f1569885234325df26f76274506a49d5eef15a438e6165a8c",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3309a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3309a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3309a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3309a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "43cb09c7eb71042bf568c28e3c9304c64c3f2d3cb599ac3b26fa87d47dcc77e7"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "7b5eb0e33b34ec8104f4be1685b78efe7befd92fdf8973a5b1c3464c5a56dd04"
+      },
+      "payload_count": 22,
+      "metadata_count": 6,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "heroin_zero_v2": 83
+      },
+      "zero_region_ids": [
+        "ui_hud_stamina_full"
+      ],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-10",
+      "target_pair": [
+        "modern",
+        "homyak_medium"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3310-source-only/manifest.pending.json",
+      "sha256": "b6867c4a26ae10c3919d36a19263f8e5d30123daef815bc61e2f40eae1d58940",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3310a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3310a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3310a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3310a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "8eb05618a4716937fd47fd438ba31b649b7b041ddb3c8df32e2bea8babc4d28a"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "1565e72d35c36055b28b5407de00fe739c4d8ef21650eb665e3ad7938feb423d"
+      },
+      "payload_count": 22,
+      "metadata_count": 6,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "modern": 81
+      },
+      "zero_region_ids": [
+        "ui_hud_icon_PDA"
+      ],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-11",
+      "target_pair": [
+        "oracle_new",
+        "project_x_dark"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3311-source-only/manifest.pending.json",
+      "sha256": "2e1cb62c61af45262a62144b8a0e5f80521bc5a9e2e09109e181655d179eabb8",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3311a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3311a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3311a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3311a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "bbdd82e9c3b91d42d80544aca4cc80f456582851400fbbc77eb0fe4c53b48dbf"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "e2f8381cada5e710a2afb075c3eb3b8b8fa9e8ce8aa4f24f53b3866a48e393be"
+      },
+      "payload_count": 22,
+      "metadata_count": 6,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "oracle_new": 82
+      },
+      "zero_region_ids": [
+        "ui_hud_frame_patron",
+        "ui_hud_map_counter",
+        "ui_hud_shkala_car",
+        "ui_hud_shkala_armor",
+        "ui_hud_shkala_health",
+        "ui_hud_shkala_rad",
+        "ui_hud_stamina_full",
+        "ui_hud_icon_PDA"
+      ],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-12",
+      "target_pair": [
+        "overhaul",
+        "project_x_light"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3312-source-only/manifest.pending.json",
+      "sha256": "e5000dec3de98ff7703c16c7c71f153371f97540d9c7a98f37b4231d50a173cc",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3312a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3312a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3312a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3312a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "2720845c33304c2571ae61c7bfb881c7543099c16cc67e46ebb9283acb60a268"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "7d02f5902c68de3ad71e04e66be502033c0b1d701e3586369f28a150f6fe337f"
+      },
+      "payload_count": 22,
+      "metadata_count": 6,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "overhaul": 83
+      },
+      "zero_region_ids": [
+        "ui_hud_map_counter",
+        "ui_hud_shkala_armor",
+        "ui_hud_shkala_rad",
+        "ui_hud_stamina_full",
+        "ui_hud_shk_rad",
+        "ui_hud_icon_PDA"
+      ],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-13",
+      "target_pair": [
+        "overhaul_2",
+        "default_medium"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3313-source-only/manifest.pending.json",
+      "sha256": "7df7d12a175f164ca91558b1d8b5fc27dae03d450620605fe37cc97e374366a5",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3313a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3313a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3313a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3313a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "078ed7cbde15c77c77144e46b1f17d8414ad977ed8a0ed67199be6f56eb276e2"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "6881f597d662aa5d14d1a5d65ba96ec375ec852999bf17c9fc62c6d8bbc54235"
+      },
+      "payload_count": 19,
+      "metadata_count": 3,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "overhaul_2": 83
+      },
+      "zero_region_ids": [
+        "ui_hud_map_counter",
+        "ui_hud_shkala_armor",
+        "ui_hud_shkala_rad",
+        "ui_hud_stamina_full",
+        "ui_hud_shk_rad",
+        "ui_hud_icon_PDA"
+      ],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-14",
+      "target_pair": [
+        "overhaul_light",
+        "default_medium"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3314-source-only/manifest.pending.json",
+      "sha256": "65dc2e1786e334b4eccf3e5e9432204129053cfc6926e96f6da0d827d4ce2b6e",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3314a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3314a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3314a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3314a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "e1621d3a06cdee3961fc185de9fc17ac0c8431b820f440fdc70ffb546a0afa2c"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "6881f597d662aa5d14d1a5d65ba96ec375ec852999bf17c9fc62c6d8bbc54235"
+      },
+      "payload_count": 19,
+      "metadata_count": 3,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "overhaul_light": 83
+      },
+      "zero_region_ids": [
+        "ui_hud_map_counter",
+        "ui_hud_shkala_armor",
+        "ui_hud_shkala_rad",
+        "ui_hud_stamina_full",
+        "ui_hud_shk_rad",
+        "ui_hud_icon_PDA"
+      ],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-15",
+      "target_pair": [
+        "serafim",
+        "default_medium"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3315-source-only/manifest.pending.json",
+      "sha256": "561f2e8a8543beae69190ee6e638784ede93af871f625a57c2a5e432b78e76e5",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3315a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3315a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3315a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3315a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "a9b3011adcf48a50ecbf0ad89b0c131933810bac772d32a26f4ab27715e18ff8"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "6881f597d662aa5d14d1a5d65ba96ec375ec852999bf17c9fc62c6d8bbc54235"
+      },
+      "payload_count": 19,
+      "metadata_count": 3,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "serafim": 84
+      },
+      "zero_region_ids": [],
+      "oob_ids": [],
+      "cold_message_window": {
+        "cold_expected_relative_path": "ui/op22_profiles/huds/serafim/messages_window_16.xml",
+        "native_absolute_rect": [
+          15.0,
+          164.0,
+          715.0,
+          768.0
+        ],
+        "actual_xml_sha256": "08415191f31436358586992834873c369febf1e3fe5c241efcd22786e08bccaf",
+        "actual_style": {
+          "always_show_scroll": 0,
+          "vert_interval": 3,
+          "inverse_dir": 1
+        },
+        "hot_expectation": "retain prior already-created native message-window; original recreation only on next actual CUI creation",
+        "actual_native_rect_observer_required": true
+      },
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    },
+    {
+      "case": "F33-16",
+      "target_pair": [
+        "stalker_shoc",
+        "default_medium"
+      ],
+      "manifest": "pending-candidates/wave29-full33-f3316-source-only/manifest.pending.json",
+      "sha256": "d27ef12a610d268e551513f6d9383555f92868ec6d304b66f24b6948c30cb877",
+      "aliases": {
+        "app": "_appdata_ixray_wave29_uiprofile_f3316a01",
+        "scripts": "_op22_wave29_uiprofile_scripts_f3316a01",
+        "configs": "_op22_wave29_uiprofile_configs_f3316a01",
+        "fsgame": "fsgame_wave29_uiprofile_f3316a01.ltx"
+      },
+      "scripts": {
+        "count": 706,
+        "canonical_sha256": "95cdccb3615b4b41055a660b5843be9f0ec20bdb8c5f0eeacd046af8f06dc703"
+      },
+      "config": {
+        "count": 5675,
+        "canonical_sha256": "6881f597d662aa5d14d1a5d65ba96ec375ec852999bf17c9fc62c6d8bbc54235"
+      },
+      "payload_count": 19,
+      "metadata_count": 3,
+      "native_atlas_counts": {
+        "default_hud": 84,
+        "stalker_shoc": 82
+      },
+      "zero_region_ids": [
+        "ui_hud_map_counter",
+        "ui_hud_shkala_car",
+        "ui_hud_shkala_rad",
+        "ui_hud_shk_car",
+        "ui_hud_shk_rad",
+        "ui_hud_icon_PDA"
+      ],
+      "oob_ids": [],
+      "cold_message_window": null,
+      "runtime_status": "PENDING_NOT_STAGED_NOT_LAUNCHED"
+    }
+  ],
+  "limits": [
+    "All exact source-only; actual future pure native build/stage SHA empty and no runtime claim",
+    "Full33 native acceptance starts F33-01 after pure P1 qualification+root GO; each case bind actual new native DLL and source, warm/cold separate",
+    "No underlying original geometry/texture assets duplicated except exact reversible fixture metadata on chosen inventories",
+    "Two cold messages cases require actual native constructor path/rect marker, no fake message or hot recreation",
+    "No production full roster exposure before actual qualifying evidence; batching only after actual pilot"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "case": "F33-10",
+  "mode": "warm",
+  "reviewer": "max_trade_native",
+  "scope": "Independent all10 native PNG contact review plus full-resolution Modern HUD/Homyak Medium target. Original zero transparent PDA icon preserved without suppressing actual map/health/weapon/quick refs, no unwanted image. Original callbacks, not physical mouse. Native raw/CFG/official separately bound.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "e038ee56b5019dd156535c7148619320c85e2a834166f5870452bd237b755fd0",
+      "visual_reviewed": true,
+      "visual_observation": "Actual baseline Default HUD broad upper-left minimap/five refs underneath/red health lower-left and ammo lower-right."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "1c3780ba959ff7b653976a44109033df7b1684a7f1be7d4d4a4b1f94fdbbcfa8",
+      "visual_reviewed": true,
+      "visual_observation": "Actual baseline Default Medium left actor, center weapons/right belt/wide lower bag, red-green bars and visible items."
+    },
+    {
+      "label": "cancel_hud_preview",
+      "sha256": "5290163d5e4d98314ff79858dd892401e02a223848322c56ea328f7e9c5ba42a",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original Modern HUD preview selected and shown, authored unusual lower-left ammo/lower-right refs visible in preview."
+    },
+    {
+      "label": "cancel_inventory_preview",
+      "sha256": "4e84385d2b641fe8e9a698b9377360bfdb289ac64c5f55b7662d0967f90194cb",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Homyak Medium original preview selected, intermediate tone and top weapon row/left actor/large right bag."
+    },
+    {
+      "label": "cancel_hud",
+      "sha256": "7fbebdff2fe8cb37c25f99fd5afc59a08411a635c30425d67500a3ab37d24387",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel actual Default HUD restored: broad map/five refs/HP/ammo and native save notification."
+    },
+    {
+      "label": "cancel_inventory",
+      "sha256": "775d8f528f509f7615443b63dc67f93bc5563c36a7bbe4d64d04dc099b176627",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel actual Default Medium returned, same visible items and totals."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "5290163d5e4d98314ff79858dd892401e02a223848322c56ea328f7e9c5ba42a",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Modern original preview selected again with corresponding description and alternate position artwork."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "0b284a88ed2752cc5941fd1a59cf687cb8af59083e562a5d58546e89b778ad61",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Homyak Medium preview selected again with original intermediate tone and source layout."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "1522fe2e833a644a272dacbad81adce7543e79554d9d10d42a39cef5408e795c",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Modern upper-left minimap/yellow08:23 with narrow vertical red HP and green lower child status; lower-left ammo/stance card with orange icon and legible 12x70 др. (1),2/15, five quick refs correctly lower-RIGHT. No unwanted image from original zero transparent PDA region."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "9c4cdd00f6b40b7625bb13b7e11a63e993a83113e87d3f3841d89a80d64d6aa5",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Homyak Medium medium-gray translucent left narrow actor with red-green vertical scale/empty radiation, top horizontal weapons and huge right/lower bag, same real visible items and 7.5/80.0/08:23/40 RU."
+    }
+  ]
+}

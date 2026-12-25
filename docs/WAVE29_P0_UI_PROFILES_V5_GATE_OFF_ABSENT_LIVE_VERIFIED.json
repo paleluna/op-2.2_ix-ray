@@ -1,0 +1,55 @@
+{
+  "status": "NATIVE_V5_GATE_OFF_ABSENT_SANITY_PASS_MENU_ONLY",
+  "manifest": {
+    "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave29-original-ui-profile-native-readback\\manifest.v5.sealed.json",
+    "bytes": 15266,
+    "sha256": "5a74ba9006c0fbd314968eeb330a43146ba5a59101c6768dc77e9c020d845156"
+  },
+  "stage": {
+    "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-p0-ui-v5-absent-stage.json",
+    "bytes": 1568,
+    "sha256": "a500484c60db46a81644fc1e30333ff246beaaf8c8c89b2a934364afcae83dc6"
+  },
+  "runtime": {
+    "control": "absent",
+    "pid": 17996,
+    "started": "2026-12-24T23:44:19.5315290+03:00",
+    "finished": "2026-12-24T23:44:32.8035519+03:00",
+    "elapsed_seconds": 13.2720229,
+    "exit_code": 1,
+    "natural_exit": true,
+    "explicit_menu_quit": true,
+    "official_frame_claim": false,
+    "launch_sha256": "8498f50ef79362f5a380f7d1ec93dcb2e112f2ce7ff187b4da2f6ecc2df9f868",
+    "log": {
+      "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave29_p0_ui_v5_gate_absent_a01\\logs\\ixray-2026.12.24-23.44.21-denis.log",
+      "bytes": 16099,
+      "sha256": "83edf9a07b0d7b3549dc5f37bff5aac48cbc691575389f56d190422b4984250b"
+    },
+    "expected_marker": "op22_ui_gateoff hudfn=nil invfn=nil hudtoken=nil invtoken=nil artalias=nil atlas=ui\\ui_hud rect=0,0,184,192",
+    "actual_marker_lines": [
+      "op22_ui_gateoff hudfn=nil invfn=nil hudtoken=nil invtoken=nil artalias=nil atlas=ui\\ui_hud rect=0,0,184,192"
+    ],
+    "script_fatal_errors": [],
+    "remaining_engine_pids": [],
+    "save_count": 0,
+    "pass": true
+  },
+  "status_record": {
+    "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-p0-ui-v5-gate-absent-run-status.json",
+    "bytes": 1018,
+    "sha256": "65273a4552bed065ae4f0837c8cdd28c6718df9e17f7755e7afad6b2f5bd1c08"
+  },
+  "launch": {
+    "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-p0-ui-v5-gate-absent-launch.json",
+    "bytes": 1336,
+    "sha256": "8498f50ef79362f5a380f7d1ec93dcb2e112f2ce7ff187b4da2f6ecc2df9f868"
+  },
+  "actual_log": {
+    "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave29_p0_ui_v5_gate_absent_a01\\logs\\ixray-2026.12.24-23.44.21-denis.log",
+    "bytes": 16099,
+    "sha256": "83edf9a07b0d7b3549dc5f37bff5aac48cbc691575389f56d190422b4984250b"
+  },
+  "reused_prior_v4_config_scripts_post_hash_exact": true,
+  "scope": "New V5 native distinct app/fsgame, V4 absent configs/scripts reused read-only and rehashed exact after run, actual nil gate and baseline atlas. Explicit menu quit naturally exit1; no full frame/gameplay claim. No saves, no Lua/fatal errors. Existing qualified Wave28 pristine."
+}

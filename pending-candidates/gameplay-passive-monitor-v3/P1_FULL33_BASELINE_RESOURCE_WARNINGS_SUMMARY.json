@@ -1,0 +1,521 @@
+{
+  "status": "ACTUAL_OFFLINE_MONITOR_WARNING_BASELINE_READ_ONLY_SUMMARY_NO_PERFORMANCE_OR_LEAK_CLAIM",
+  "original_reference_sha256": "0ba7064cc8f37615ccb5e0dda6c8f8c09fc232652a43db20f11e751e67b902c1",
+  "original_wave7_resource_evidence_sha256": "7e4ef099be9743f572ffdcf0d8161952df263d837f46f952b622f7d237ac88bb",
+  "earlier_A62_exact_log_evidence_sha256": "a3c9090d1b855b70ccb9eca6638589929dd41506875283b95215c7f02f0380ac",
+  "exact_V3_monitor_sha256": "416c5a65505c226def0d0a560757902eaba4e32ef1fbb86214cf4b25d49f78a8",
+  "actual_runs": [
+    {
+      "scope": "P1_CORDON_OBSERVER",
+      "log": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-p1-widgetprobe-a01-cordon-evidence\\logs\\ixray-2026.12.25-00.11.33-denis.log",
+      "log_sha256": "f017d184225a601f0a1e9b66749d4973490b27957b11bf88093780045312a0e3",
+      "bytes": 80575,
+      "actual_test_scope": "actual passive samples4/15s late; 360/0 natural",
+      "V3_classifier_counts": {
+        "error": 8,
+        "resource": 32,
+        "save_load": 1
+      },
+      "texture_exact_request_counts": {
+        "textures/act/act_arm_1_bump.dds": 4,
+        "textures/act/act_fashist_heavy_bump.dds": 2,
+        "textures/act/act_yem_body_bump.dds": 2,
+        "textures/act/act_yem_head_bump.dds": 2,
+        "textures/detail/detail_fabric_det3.dds": 2,
+        "textures/detail/detail_grnd_grass_v.dds": 4,
+        "textures/gr/gr_47_bump.dds": 2,
+        "textures/gr/gr_52_bump.dds": 2,
+        "textures/mtl/mtl_railroad_01_bump.dds": 6,
+        "textures/prop/prop_device_bump.dds": 2,
+        "textures/props/props_perila_der_bump.dds": 2,
+        "textures/wall/wall_library_l_burnt_bump.dds": 2
+      },
+      "shader_descriptor_version_conflict_counts": {
+        "! Version conflict in shader 'def_shaders\\def_vertex'": 1,
+        "! Version conflict in shader 'default'": 1,
+        "! Version conflict in shader 'effects\\lightplanes'": 1,
+        "! Version conflict in shader 'models\\lightplanes'": 1,
+        "! Version conflict in shader 'models\\lightplanes_00'": 1,
+        "! Version conflict in shader 'models\\lightplanesself'": 1,
+        "! Version conflict in shader 'models\\model'": 1,
+        "! Version conflict in shader 'models\\model_aref'": 1,
+        "! Version conflict in shader 'models\\model_fur'": 1,
+        "! Version conflict in shader 'models\\model_puh'": 1,
+        "! Version conflict in shader 'models\\model_refl'": 1,
+        "! Version conflict in shader 'models\\pautina'": 1,
+        "! Version conflict in shader 'models\\selflight'": 1,
+        "! Version conflict in shader 'models\\selflightl'": 1,
+        "! Version conflict in shader 'models\\transparent'": 1,
+        "! Version conflict in shader 'models\\xanomaly'": 1,
+        "! Version conflict in shader 'models\\xbrainglass'": 1,
+        "! Version conflict in shader 'models\\xdistort'": 1,
+        "! Version conflict in shader 'models\\xdistortcolor'": 1,
+        "! Version conflict in shader 'models\\xdistortcolor2'": 1,
+        "! Version conflict in shader 'models\\xdistortcolorl'": 1,
+        "! Version conflict in shader 'models\\xdistortcolorlinv'": 1,
+        "! Version conflict in shader 'models\\xdistortinv'": 1,
+        "! Version conflict in shader 'models\\xglass'": 1,
+        "! Version conflict in shader 'models\\xglass2'": 1,
+        "! Version conflict in shader 'models\\xlens'": 1,
+        "! Version conflict in shader 'models\\xmonolith'": 1,
+        "! Version conflict in shader 'models\\xwindows'": 1,
+        "! Version conflict in shader 'selflight'": 1,
+        "! Version conflict in shader 'selflight_static'": 1
+      },
+      "spawn_catalog_warning_records": [
+        {
+          "line": 25,
+          "section": "30_mm_mgun",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 26,
+          "section": "lightning",
+          "path": "meshes/physics/lightning.ogf"
+        },
+        {
+          "line": 27,
+          "section": "medwed_small",
+          "path": "meshes/monsters/medwed/mutant_medwed_small.ogf"
+        },
+        {
+          "line": 28,
+          "section": "playboy12_7",
+          "path": "meshes/dynamics/devices/item_delp1.ogf"
+        },
+        {
+          "line": 29,
+          "section": "stationary_gauss_turret",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 30,
+          "section": "stationary_mgun",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 31,
+          "section": "stationary_turret",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        }
+      ],
+      "HOM_native_lines": [
+        {
+          "line": 503,
+          "text": "* Loading HOM: c:\\project\\ОП-2.2. dev\\gamedata\\levels\\l01_escape\\level.hom"
+        }
+      ],
+      "unresolved_texture_warning_name_count": 0
+    },
+    {
+      "scope": "P1_EXO_OBSERVER",
+      "log": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-p1-widgetprobe-a01-exo-evidence\\logs\\ixray-2026.12.25-00.13.42-denis.log",
+      "log_sha256": "de8f7126fa58c192d2b1c9fc5e37fb044859b358d6c77290fe43337fa3894760",
+      "bytes": 81710,
+      "actual_test_scope": "actual passive samples3/10s late; 360/0 natural",
+      "V3_classifier_counts": {
+        "error": 8,
+        "resource": 32,
+        "save_load": 1
+      },
+      "texture_exact_request_counts": {
+        "textures/act/act_arm_1_bump.dds": 4,
+        "textures/act/act_fashist_heavy_bump.dds": 2,
+        "textures/act/act_yem_body_bump.dds": 2,
+        "textures/act/act_yem_head_bump.dds": 2,
+        "textures/detail/detail_fabric_det3.dds": 2,
+        "textures/detail/detail_grnd_grass_v.dds": 4,
+        "textures/gr/gr_47_bump.dds": 2,
+        "textures/gr/gr_52_bump.dds": 2,
+        "textures/mtl/mtl_railroad_01_bump.dds": 6,
+        "textures/prop/prop_device_bump.dds": 2,
+        "textures/props/props_perila_der_bump.dds": 2,
+        "textures/wall/wall_library_l_burnt_bump.dds": 2
+      },
+      "shader_descriptor_version_conflict_counts": {
+        "! Version conflict in shader 'def_shaders\\def_vertex'": 1,
+        "! Version conflict in shader 'default'": 1,
+        "! Version conflict in shader 'effects\\lightplanes'": 1,
+        "! Version conflict in shader 'models\\lightplanes'": 1,
+        "! Version conflict in shader 'models\\lightplanes_00'": 1,
+        "! Version conflict in shader 'models\\lightplanesself'": 1,
+        "! Version conflict in shader 'models\\model'": 1,
+        "! Version conflict in shader 'models\\model_aref'": 1,
+        "! Version conflict in shader 'models\\model_fur'": 1,
+        "! Version conflict in shader 'models\\model_puh'": 1,
+        "! Version conflict in shader 'models\\model_refl'": 1,
+        "! Version conflict in shader 'models\\pautina'": 1,
+        "! Version conflict in shader 'models\\selflight'": 1,
+        "! Version conflict in shader 'models\\selflightl'": 1,
+        "! Version conflict in shader 'models\\transparent'": 1,
+        "! Version conflict in shader 'models\\xanomaly'": 1,
+        "! Version conflict in shader 'models\\xbrainglass'": 1,
+        "! Version conflict in shader 'models\\xdistort'": 1,
+        "! Version conflict in shader 'models\\xdistortcolor'": 1,
+        "! Version conflict in shader 'models\\xdistortcolor2'": 1,
+        "! Version conflict in shader 'models\\xdistortcolorl'": 1,
+        "! Version conflict in shader 'models\\xdistortcolorlinv'": 1,
+        "! Version conflict in shader 'models\\xdistortinv'": 1,
+        "! Version conflict in shader 'models\\xglass'": 1,
+        "! Version conflict in shader 'models\\xglass2'": 1,
+        "! Version conflict in shader 'models\\xlens'": 1,
+        "! Version conflict in shader 'models\\xmonolith'": 1,
+        "! Version conflict in shader 'models\\xwindows'": 1,
+        "! Version conflict in shader 'selflight'": 1,
+        "! Version conflict in shader 'selflight_static'": 1
+      },
+      "spawn_catalog_warning_records": [
+        {
+          "line": 25,
+          "section": "30_mm_mgun",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 26,
+          "section": "lightning",
+          "path": "meshes/physics/lightning.ogf"
+        },
+        {
+          "line": 27,
+          "section": "medwed_small",
+          "path": "meshes/monsters/medwed/mutant_medwed_small.ogf"
+        },
+        {
+          "line": 28,
+          "section": "playboy12_7",
+          "path": "meshes/dynamics/devices/item_delp1.ogf"
+        },
+        {
+          "line": 29,
+          "section": "stationary_gauss_turret",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 30,
+          "section": "stationary_mgun",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 31,
+          "section": "stationary_turret",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        }
+      ],
+      "HOM_native_lines": [
+        {
+          "line": 503,
+          "text": "* Loading HOM: c:\\project\\ОП-2.2. dev\\gamedata\\levels\\l01_escape\\level.hom"
+        }
+      ],
+      "unresolved_texture_warning_name_count": 0
+    },
+    {
+      "scope": "P1_PURE_SMOKE",
+      "log": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_p1_puresmoke_a01\\logs\\ixray-2026.12.25-00.29.32-denis.log",
+      "log_sha256": "4cf7aa95b3f35670cee75b0b6740f0bf9d8f7516889fe297eb70f10d872ab7e4",
+      "bytes": 35105,
+      "actual_test_scope": "offline V3 replay only; process exited before monitor; 300/0 natural",
+      "V3_classifier_counts": {
+        "error": 8,
+        "resource": 32,
+        "save_load": 1
+      },
+      "texture_exact_request_counts": {
+        "textures/act/act_arm_1_bump.dds": 4,
+        "textures/act/act_fashist_heavy_bump.dds": 2,
+        "textures/act/act_yem_body_bump.dds": 2,
+        "textures/act/act_yem_head_bump.dds": 2,
+        "textures/detail/detail_fabric_det3.dds": 2,
+        "textures/detail/detail_grnd_grass_v.dds": 4,
+        "textures/gr/gr_47_bump.dds": 2,
+        "textures/gr/gr_52_bump.dds": 2,
+        "textures/mtl/mtl_railroad_01_bump.dds": 6,
+        "textures/prop/prop_device_bump.dds": 2,
+        "textures/props/props_perila_der_bump.dds": 2,
+        "textures/wall/wall_library_l_burnt_bump.dds": 2
+      },
+      "shader_descriptor_version_conflict_counts": {
+        "! Version conflict in shader 'def_shaders\\def_vertex'": 1,
+        "! Version conflict in shader 'default'": 1,
+        "! Version conflict in shader 'effects\\lightplanes'": 1,
+        "! Version conflict in shader 'models\\lightplanes'": 1,
+        "! Version conflict in shader 'models\\lightplanes_00'": 1,
+        "! Version conflict in shader 'models\\lightplanesself'": 1,
+        "! Version conflict in shader 'models\\model'": 1,
+        "! Version conflict in shader 'models\\model_aref'": 1,
+        "! Version conflict in shader 'models\\model_fur'": 1,
+        "! Version conflict in shader 'models\\model_puh'": 1,
+        "! Version conflict in shader 'models\\model_refl'": 1,
+        "! Version conflict in shader 'models\\pautina'": 1,
+        "! Version conflict in shader 'models\\selflight'": 1,
+        "! Version conflict in shader 'models\\selflightl'": 1,
+        "! Version conflict in shader 'models\\transparent'": 1,
+        "! Version conflict in shader 'models\\xanomaly'": 1,
+        "! Version conflict in shader 'models\\xbrainglass'": 1,
+        "! Version conflict in shader 'models\\xdistort'": 1,
+        "! Version conflict in shader 'models\\xdistortcolor'": 1,
+        "! Version conflict in shader 'models\\xdistortcolor2'": 1,
+        "! Version conflict in shader 'models\\xdistortcolorl'": 1,
+        "! Version conflict in shader 'models\\xdistortcolorlinv'": 1,
+        "! Version conflict in shader 'models\\xdistortinv'": 1,
+        "! Version conflict in shader 'models\\xglass'": 1,
+        "! Version conflict in shader 'models\\xglass2'": 1,
+        "! Version conflict in shader 'models\\xlens'": 1,
+        "! Version conflict in shader 'models\\xmonolith'": 1,
+        "! Version conflict in shader 'models\\xwindows'": 1,
+        "! Version conflict in shader 'selflight'": 1,
+        "! Version conflict in shader 'selflight_static'": 1
+      },
+      "spawn_catalog_warning_records": [
+        {
+          "line": 25,
+          "section": "30_mm_mgun",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 26,
+          "section": "lightning",
+          "path": "meshes/physics/lightning.ogf"
+        },
+        {
+          "line": 27,
+          "section": "medwed_small",
+          "path": "meshes/monsters/medwed/mutant_medwed_small.ogf"
+        },
+        {
+          "line": 28,
+          "section": "playboy12_7",
+          "path": "meshes/dynamics/devices/item_delp1.ogf"
+        },
+        {
+          "line": 29,
+          "section": "stationary_gauss_turret",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 30,
+          "section": "stationary_mgun",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 31,
+          "section": "stationary_turret",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        }
+      ],
+      "HOM_native_lines": [
+        {
+          "line": 502,
+          "text": "* Loading HOM: c:\\project\\ОП-2.2. dev\\gamedata\\levels\\l01_escape\\level.hom"
+        }
+      ],
+      "unresolved_texture_warning_name_count": 0
+    },
+    {
+      "scope": "FULL33_GATEOFF_MENU",
+      "log": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_full33_gateoff_a01\\logs\\ixray-2026.12.25-00.39.43-denis.log",
+      "log_sha256": "a6bd024aef3f89a54dda2feba40ea8f3c47444f80a1bdddb6034d16cb3d62519",
+      "bytes": 17540,
+      "actual_test_scope": "offline only; natural explicit menu quit1, no frame claim",
+      "V3_classifier_counts": {
+        "error": 8,
+        "resource": 32
+      },
+      "texture_exact_request_counts": {
+        "textures/act/act_arm_1_bump.dds": 4,
+        "textures/act/act_fashist_heavy_bump.dds": 2,
+        "textures/act/act_yem_body_bump.dds": 2,
+        "textures/act/act_yem_head_bump.dds": 2,
+        "textures/detail/detail_fabric_det3.dds": 2,
+        "textures/detail/detail_grnd_grass_v.dds": 4,
+        "textures/gr/gr_47_bump.dds": 2,
+        "textures/gr/gr_52_bump.dds": 2,
+        "textures/mtl/mtl_railroad_01_bump.dds": 6,
+        "textures/prop/prop_device_bump.dds": 2,
+        "textures/props/props_perila_der_bump.dds": 2,
+        "textures/wall/wall_library_l_burnt_bump.dds": 2
+      },
+      "shader_descriptor_version_conflict_counts": {
+        "! Version conflict in shader 'def_shaders\\def_vertex'": 1,
+        "! Version conflict in shader 'default'": 1,
+        "! Version conflict in shader 'effects\\lightplanes'": 1,
+        "! Version conflict in shader 'models\\lightplanes'": 1,
+        "! Version conflict in shader 'models\\lightplanes_00'": 1,
+        "! Version conflict in shader 'models\\lightplanesself'": 1,
+        "! Version conflict in shader 'models\\model'": 1,
+        "! Version conflict in shader 'models\\model_aref'": 1,
+        "! Version conflict in shader 'models\\model_fur'": 1,
+        "! Version conflict in shader 'models\\model_puh'": 1,
+        "! Version conflict in shader 'models\\model_refl'": 1,
+        "! Version conflict in shader 'models\\pautina'": 1,
+        "! Version conflict in shader 'models\\selflight'": 1,
+        "! Version conflict in shader 'models\\selflightl'": 1,
+        "! Version conflict in shader 'models\\transparent'": 1,
+        "! Version conflict in shader 'models\\xanomaly'": 1,
+        "! Version conflict in shader 'models\\xbrainglass'": 1,
+        "! Version conflict in shader 'models\\xdistort'": 1,
+        "! Version conflict in shader 'models\\xdistortcolor'": 1,
+        "! Version conflict in shader 'models\\xdistortcolor2'": 1,
+        "! Version conflict in shader 'models\\xdistortcolorl'": 1,
+        "! Version conflict in shader 'models\\xdistortcolorlinv'": 1,
+        "! Version conflict in shader 'models\\xdistortinv'": 1,
+        "! Version conflict in shader 'models\\xglass'": 1,
+        "! Version conflict in shader 'models\\xglass2'": 1,
+        "! Version conflict in shader 'models\\xlens'": 1,
+        "! Version conflict in shader 'models\\xmonolith'": 1,
+        "! Version conflict in shader 'models\\xwindows'": 1,
+        "! Version conflict in shader 'selflight'": 1,
+        "! Version conflict in shader 'selflight_static'": 1
+      },
+      "spawn_catalog_warning_records": [
+        {
+          "line": 25,
+          "section": "30_mm_mgun",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 26,
+          "section": "lightning",
+          "path": "meshes/physics/lightning.ogf"
+        },
+        {
+          "line": 27,
+          "section": "medwed_small",
+          "path": "meshes/monsters/medwed/mutant_medwed_small.ogf"
+        },
+        {
+          "line": 28,
+          "section": "playboy12_7",
+          "path": "meshes/dynamics/devices/item_delp1.ogf"
+        },
+        {
+          "line": 29,
+          "section": "stationary_gauss_turret",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 30,
+          "section": "stationary_mgun",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 31,
+          "section": "stationary_turret",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        }
+      ],
+      "HOM_native_lines": [],
+      "unresolved_texture_warning_name_count": 0
+    },
+    {
+      "scope": "A62D_CAVE",
+      "log": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62d\\logs\\ixray-2026.12.25-00.15.29-denis.log",
+      "log_sha256": "00f39ff004828936a91cb85e9386eb9246e9ee40479595a141ab1a972c5e8b61",
+      "bytes": 32542,
+      "actual_test_scope": "actual passive17/80s; 300/0 natural but attachment mechanism partial; no watchdog abort",
+      "V3_classifier_counts": {
+        "error": 9,
+        "resource": 32,
+        "save_load": 1
+      },
+      "texture_exact_request_counts": {
+        "textures/act/act_arm_1_bump.dds": 4,
+        "textures/act/act_fashist_heavy_bump.dds": 2,
+        "textures/act/act_yem_body_bump.dds": 2,
+        "textures/act/act_yem_head_bump.dds": 2,
+        "textures/detail/detail_fabric_det3.dds": 2,
+        "textures/detail/detail_grnd_grass_v.dds": 4,
+        "textures/gr/gr_47_bump.dds": 2,
+        "textures/gr/gr_52_bump.dds": 2,
+        "textures/mtl/mtl_railroad_01_bump.dds": 6,
+        "textures/prop/prop_device_bump.dds": 2,
+        "textures/props/props_perila_der_bump.dds": 2,
+        "textures/wall/wall_library_l_burnt_bump.dds": 2
+      },
+      "shader_descriptor_version_conflict_counts": {
+        "! Version conflict in shader 'def_shaders\\def_vertex'": 1,
+        "! Version conflict in shader 'default'": 1,
+        "! Version conflict in shader 'effects\\lightplanes'": 1,
+        "! Version conflict in shader 'models\\lightplanes'": 1,
+        "! Version conflict in shader 'models\\lightplanes_00'": 1,
+        "! Version conflict in shader 'models\\lightplanesself'": 1,
+        "! Version conflict in shader 'models\\model'": 1,
+        "! Version conflict in shader 'models\\model_aref'": 1,
+        "! Version conflict in shader 'models\\model_fur'": 1,
+        "! Version conflict in shader 'models\\model_puh'": 1,
+        "! Version conflict in shader 'models\\model_refl'": 1,
+        "! Version conflict in shader 'models\\pautina'": 1,
+        "! Version conflict in shader 'models\\selflight'": 1,
+        "! Version conflict in shader 'models\\selflightl'": 1,
+        "! Version conflict in shader 'models\\transparent'": 1,
+        "! Version conflict in shader 'models\\xanomaly'": 1,
+        "! Version conflict in shader 'models\\xbrainglass'": 1,
+        "! Version conflict in shader 'models\\xdistort'": 1,
+        "! Version conflict in shader 'models\\xdistortcolor'": 1,
+        "! Version conflict in shader 'models\\xdistortcolor2'": 1,
+        "! Version conflict in shader 'models\\xdistortcolorl'": 1,
+        "! Version conflict in shader 'models\\xdistortcolorlinv'": 1,
+        "! Version conflict in shader 'models\\xdistortinv'": 1,
+        "! Version conflict in shader 'models\\xglass'": 1,
+        "! Version conflict in shader 'models\\xglass2'": 1,
+        "! Version conflict in shader 'models\\xlens'": 1,
+        "! Version conflict in shader 'models\\xmonolith'": 1,
+        "! Version conflict in shader 'models\\xwindows'": 1,
+        "! Version conflict in shader 'selflight'": 1,
+        "! Version conflict in shader 'selflight_static'": 1
+      },
+      "spawn_catalog_warning_records": [
+        {
+          "line": 25,
+          "section": "30_mm_mgun",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 26,
+          "section": "lightning",
+          "path": "meshes/physics/lightning.ogf"
+        },
+        {
+          "line": 27,
+          "section": "medwed_small",
+          "path": "meshes/monsters/medwed/mutant_medwed_small.ogf"
+        },
+        {
+          "line": 28,
+          "section": "playboy12_7",
+          "path": "meshes/dynamics/devices/item_delp1.ogf"
+        },
+        {
+          "line": 29,
+          "section": "stationary_gauss_turret",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 30,
+          "section": "stationary_mgun",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        },
+        {
+          "line": 31,
+          "section": "stationary_turret",
+          "path": "meshes/weapons/wpn_pkm_trenoga.ogf"
+        }
+      ],
+      "HOM_native_lines": [
+        {
+          "line": 505,
+          "text": " WARNING: Occlusion map 'c:\\project\\ОП-2.2. dev\\gamedata\\levels\\peshera\\level.hom' not found."
+        }
+      ],
+      "unresolved_texture_warning_name_count": 0
+    }
+  ],
+  "interpretation": {
+    "spawn_catalog": "Identical seven startup catalog warnings map to four distinct exact old paths, not proof of actual world/ALife spawn failure. Independent original 28 packed indexes decoded without error and loose/DEV checks: all exact requested original paths absent. Three same-basename alternate original assets already present exact byte/CRC in DEV: grounded possible narrow authored-path correction only after actual need; medwed_small has no original alternate. No assets generated, renamed or warning suppressed.",
+    "textures": "Identical 32 warnings/12 distinct exact bump/detail requests in all five actual logs, all 12 already absent original loose and packed and DEV; no extraction loss. Names taken from actual diagnostic context, not guessed generic text. Retain warnings and investigate actual visual issue separately.",
+    "shaders": "Same 30 distinct original descriptor version-conflict names in all five logs. Earlier Wave7 original-identical shaders.xr evidence: 25 MODEL v1, 4 vertex v0, one default/lightmap v0, current native loader handles legacy properties with no tessellation/default. No automatic version increment/regeneration; visual parity and actual rendering remain scoped.",
+    "HOM": "Actual Cordon logs loaded l01_escape level.hom; actual Cave log warns peshera level.hom absent and original exact absent; menu gateoff no world/HOM. No blanket fallback or actual occlusion performance claim.",
+    "nvapi": "One existing optional diagnostic Can not load nvapi64.dll, not original game texture/model; no conclusion about hardware or driver fault, no system changes.",
+    "monitor": "Only scoped actual native PID samples where explicitly listed, pure/menu offline replay no new samples. Same warning baseline is not proof of stability or absence of other bugs; no memory leak/performance claim; formal controlled repeated benchmarks after mandatory acceptance."
+  }
+}

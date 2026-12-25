@@ -1,0 +1,479 @@
+{
+  "test": "Wave24 a19 fresh FAST gated native safe UI synthetic fixture",
+  "status": "OFFICIAL_AUTOTEST_PASS; NATIVE_BINDINGS_PASS; FRAME_AND_CLIPPER_VISUAL_PASS; SAFE_PROGRESS_TEXTURE_VISIBLE; FIXTURE_SNAP_PHASE_LAG; GENUINE_SAFE_TRANSFER_PENDING",
+  "launch": "2026-12-24T13:22:44.3930520+03:00",
+  "pid": 19316,
+  "end": "2026-12-24T13:24:32.9413304+03:00",
+  "elapsed_seconds": 108.5482784,
+  "exit_code": 0,
+  "arguments": "-r2 -fsltx fsgame_wave24_safeuiprobe_a19.ltx -autotest -autotest_frames 1800 -autotest_warmup 600 -autotest_timeout 240 -autotest_hash -autotest_shot 60 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(all/single/alife/new) client(localhost)",
+  "fsgame_sha256": "811980b78751e6f3953e6af5c9c0c366be4db89a305cf4d7e7375a785a06d75d",
+  "stage_receipt_sha256": "854ec00e32506765fda8c4ea1d6a5a78f6b24f143560d258948c8b3ea344b005",
+  "config_canonical_sha256": "753f437c6ac8c82836021fcfdec9aead40e066356ab04f904c6bb7184e6d8271",
+  "scripts_canonical_sha256": "c327fa20a0c9b1fe74c7d22fe08b04bf5891815643d9ccaa928472df036b66a8",
+  "module_sha256": "aeb74023eb477364ac35eddea6d2fb33eae560b2c39175b7da0faf06dfc38d15",
+  "bin_sha256": {
+    "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+    "xrGame.dll": "25c920542b5aa9eba9791d13c86dae1824ed654e65dd3965d0e1f24543554ff3",
+    "xrUI.dll": "617b31bcf1a6c2ac220c9dce63b3580e7e382919bcf4615a6c419fda59498c7c",
+    "xrRender_R2.dll": "27dad210bc739aea20c5d13dd0c6170b2c5c227afcafecfed5f63df113a9200d"
+  },
+  "profile_initial_empty": true,
+  "normal_generated_saves": [
+    {
+      "name": "all.scop",
+      "sha256": "105e521cc707fdef9b8bb29076dbe69d60748999b3c90d70d3db2e146b4f1556",
+      "bytes": 4088624
+    }
+  ],
+  "log": {
+    "relative_path": "_appdata_ixray_wave24_safeuiprobe_a19\\logs\\ixray-2026.12.24-13.22.46-denis.log",
+    "sha256": "6c44fdf120673d422dacc9d6fc5e60d939e6ad3de4294e872d1e5fecc95124be",
+    "bytes": 34620,
+    "markers_lines": {
+      "Game Loading Timer: Started": [
+        377
+      ],
+      "Game Loading Timer: Finished": [
+        714
+      ],
+      "DX9 legacy safe_progress D3DX": [
+        728
+      ],
+      "frames=1800 errors=0": [
+        752
+      ],
+      "~ [autotest] RESULT: PASS": [
+        755
+      ],
+      "FATAL ERROR": [],
+      "_VertexStream::Lock": [],
+      "=== D3D TEXTURE LOAD ERROR ===": [],
+      "LUA error": []
+    }
+  },
+  "csv": {
+    "relative_path": "_appdata_ixray_wave24_safeuiprobe_a19\\logs\\autotest.csv",
+    "sha256": "a7ec59bb3282b44e4b9d1b15749035ad0c678f6a56450aebc78625ee3a478149",
+    "rows": 1800,
+    "phase_samples": [
+      {
+        "frame": "420",
+        "calc_ms": "0.3590",
+        "dump_ms": "0.8210",
+        "total_ms": "3.0100",
+        "calls": "941",
+        "verts": "618424",
+        "polys": "440268",
+        "static_dips": "240",
+        "hash": "b3458aac",
+        "frame_ms": "33.3440",
+        "device_frame": "1131"
+      },
+      {
+        "frame": "540",
+        "calc_ms": "0.2460",
+        "dump_ms": "0.7660",
+        "total_ms": "2.8080",
+        "calls": "942",
+        "verts": "618472",
+        "polys": "440318",
+        "static_dips": "240",
+        "hash": "86fffc92",
+        "frame_ms": "33.3270",
+        "device_frame": "1251"
+      },
+      {
+        "frame": "660",
+        "calc_ms": "0.2570",
+        "dump_ms": "0.8310",
+        "total_ms": "3.1150",
+        "calls": "942",
+        "verts": "618160",
+        "polys": "439778",
+        "static_dips": "240",
+        "hash": "e0f6d9be",
+        "frame_ms": "35.2000",
+        "device_frame": "1371"
+      }
+    ]
+  },
+  "probe": {
+    "relative_path": "_appdata_ixray_wave24_safeuiprobe_a19\\op22_safe_ui_wave24_a19.probe",
+    "sha256": "9b13315d11a7fe9f88ded067815f71a425f593b085bc2787479119371aab9c12",
+    "lines": [
+      "OP22_SAFE_UI_SESSION=wave24_a19",
+      "[OP22-SAFE-UI] MODULE_LOADED",
+      "[OP22-SAFE-UI] MODULE_LOADED",
+      "[OP22-SAFE-UI] ACTOR_TICK_BEGIN frame=55",
+      "[OP22-SAFE-UI] WAIT_READY reason=hud_hidden frame=205",
+      "[OP22-SAFE-UI] WAIT_READY stable_start frame=1005",
+      "[OP22-SAFE-UI] READY_HUD stable_frames=90 frame=1095",
+      "[OP22-SAFE-UI] PASS_PROGRESS native range 0..6000, negative/fractional/max/overflow readback",
+      "[OP22-SAFE-UI] LIST_BEGIN page=34 pos=0 min=0 max=47 rows=48",
+      "[OP22-SAFE-UI] LIST_END page=34 pos=14 min=0 max=47 rows=48",
+      "[OP22-SAFE-UI] LIST_MIDDLE page=34 pos=2 min=0 max=47 rows=48",
+      "[OP22-SAFE-UI] LIST_RETURN page=34 pos=0 min=0 max=47 rows=48",
+      "[OP22-SAFE-UI] PASS_LIST native page/current, begin/end/position/return, selection; 48 test rows",
+      "[OP22-SAFE-UI] PASS_RECT x1=10 y1=20 x2=40 y2=60",
+      "[OP22-SAFE-UI] PASS_CLIPPER_STATE false/true/false; visual clipping requires separate actual capture",
+      "[OP22-SAFE-UI] CAPTURE_PHASE CLIPPED_BEGIN frame=1095",
+      "[OP22-SAFE-UI] RENDER_END page=34 pos=14 min=0 max=47 rows=48",
+      "[OP22-SAFE-UI] CAPTURE_PHASE UNCLIPPED_END frame=1215",
+      "[OP22-SAFE-UI] RENDER_RETURN page=34 pos=0 min=0 max=47 rows=48",
+      "[OP22-SAFE-UI] CAPTURE_PHASE CLIPPED_RETURN frame=1335",
+      "[OP22-SAFE-UI] PASS_NATIVE_SAFE_UI_BINDINGS synthetic widgets only; no genuine safe/transfer/persistence verdict",
+      "[OP22-SAFE-UI] CLOSED reason=complete"
+    ]
+  },
+  "screenshots": [
+    {
+      "name": "autotest_0000.tga",
+      "sha256": "86ab07753bfef9c6e47becf1d5a8868814edceaf31b540eeeb99a0a6b8cca448",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 711
+    },
+    {
+      "name": "autotest_0060.tga",
+      "sha256": "71ca5036a7e312d41993d0568cb31d54d2b1aff033c8ad9beed6f129f3070b53",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 771
+    },
+    {
+      "name": "autotest_0120.tga",
+      "sha256": "6fa9dd2d994b20f04fca96a819f39417f83456cfa0856243c400d84824889855",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 831
+    },
+    {
+      "name": "autotest_0180.tga",
+      "sha256": "e37b29b33777716bc94d66f1d8d25732eec99993b3df3e53a529e4cd6c31197f",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 891
+    },
+    {
+      "name": "autotest_0240.tga",
+      "sha256": "ea0cb3b238bc761df7a756f8ad5be3ab0df24a40bc773fdd9ca9bab9bd7b7dba",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 951
+    },
+    {
+      "name": "autotest_0300.tga",
+      "sha256": "92dbdca09173b71fb514d5f211135e3be4ee643747710fbfc1608807b469cfa3",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1011
+    },
+    {
+      "name": "autotest_0360.tga",
+      "sha256": "6f279475f0f75a72de6ee9f9bbb176d1a236d583829a4d33da92a5b29df11eb5",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1071
+    },
+    {
+      "name": "autotest_0420.tga",
+      "sha256": "745ca049a629f927613c2fedac1d1cd883c2f4df996c06382c189f9a8ada118e",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1131
+    },
+    {
+      "name": "autotest_0480.tga",
+      "sha256": "46690bfc3cfb44cf7fc68b8606bb65bfad8251946c9656afff11ea63255911ec",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1191
+    },
+    {
+      "name": "autotest_0540.tga",
+      "sha256": "48252afd04093fd1b504dbf40847591a49dd0ad89945e8434034ade52c850231",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1251
+    },
+    {
+      "name": "autotest_0600.tga",
+      "sha256": "285ca3e13db898cf2a5314e6e3397f534cbef50eb0a14542738b126fcf3166d0",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1311
+    },
+    {
+      "name": "autotest_0660.tga",
+      "sha256": "adae246f522e784e9ba450349e71e95f5bdc5fc846bdffbadc4724e164a0be3e",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1371
+    },
+    {
+      "name": "autotest_0720.tga",
+      "sha256": "c01faa867b636c4cea0ce6adcf12640f96151c9c15fd244bbe0e4037a437d23f",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1431
+    },
+    {
+      "name": "autotest_0780.tga",
+      "sha256": "992eeb812839a2a9944c8f9bdf5ef2a6ef0e29c46e1d28c1f51312dd4a6cdfa5",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1491
+    },
+    {
+      "name": "autotest_0840.tga",
+      "sha256": "5270237c37dbd49d990fe54b12d937e61c418ef7d177302e491d895365494df9",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1551
+    },
+    {
+      "name": "autotest_0900.tga",
+      "sha256": "d231ff8c76e7eeff7b6e3956a90a25aa6cb76eb0be8abb5f452360521da4c04a",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1611
+    },
+    {
+      "name": "autotest_0960.tga",
+      "sha256": "2282cf8aeed163273197ff84e17f8b8fb224b5a5c8e4e843659bd69b6b5b5ad7",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1671
+    },
+    {
+      "name": "autotest_1020.tga",
+      "sha256": "8b57f4e2aa6b53424d7b084ae26c25aa0394018a03d32d78f96c0c2730df37ca",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1731
+    },
+    {
+      "name": "autotest_1080.tga",
+      "sha256": "23cf89289ca0c8f0761504f4f43c4de069085b661c08cf7f8c108c3ca123156f",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1791
+    },
+    {
+      "name": "autotest_1140.tga",
+      "sha256": "e460839acb0520053770bcec1615a1b43415ec2bef3c498e2aba33498efcc294",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1851
+    },
+    {
+      "name": "autotest_1200.tga",
+      "sha256": "fab31263da8ecf83fc7f26ae2e2acc8612ee5d2ea8f9d9d4bd0104b0a07a4221",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1911
+    },
+    {
+      "name": "autotest_1260.tga",
+      "sha256": "23f7f9dc9a68ecde017846ba6b1cf9bae0cedfbe69042bfb5aea720864a9626a",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 1971
+    },
+    {
+      "name": "autotest_1320.tga",
+      "sha256": "dbd215af2b45c50d043e4705b3886ef9d73df4f93837365b74d0cc8dbf2668a7",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 2031
+    },
+    {
+      "name": "autotest_1380.tga",
+      "sha256": "4ad086418e891fae270cb63d2f8beffc337ebed360fc4072131021e6eb69a884",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 2091
+    },
+    {
+      "name": "autotest_1440.tga",
+      "sha256": "0ed85535fa0330d24bad7c0fb37cceb96a7b25bc6074ec86b6ebc69e84ade33e",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 2151
+    },
+    {
+      "name": "autotest_1500.tga",
+      "sha256": "83160bbcf607032e329bad7748a1bdb2093d4eb23acd91397d086401208c7f28",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 2211
+    },
+    {
+      "name": "autotest_1560.tga",
+      "sha256": "6efae7bbfdba296e8346a8dc5b103b30f2b0a097577d60fafb79ab00f96c4ce7",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 2271
+    },
+    {
+      "name": "autotest_1620.tga",
+      "sha256": "544dd8e90d23d02e447170f65b00d7f96ff3ae559d947e7807c2a2409723f53a",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 2331
+    },
+    {
+      "name": "autotest_1680.tga",
+      "sha256": "9e03926b4846e5a6bd06579710f3c2faadc97dff5b1104a97911c7bd1d94ab08",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 2391
+    },
+    {
+      "name": "autotest_1740.tga",
+      "sha256": "943001d03a0bc52101f5be3b6b5dcc601e27bf639d644785ea829cde6cf006c5",
+      "bytes": 8294418,
+      "shape": [
+        1920,
+        1080,
+        32
+      ],
+      "device_frame": 2451
+    }
+  ],
+  "visual_inspection": {
+    "samples": [
+      420,
+      540,
+      660
+    ],
+    "device_frames": [
+      1131,
+      1251,
+      1371
+    ],
+    "frame": "restored full drawn bordered panel and background, no prior strip/blank render or vertex crash",
+    "list": "visible first 1..34, end 15..48, return 1..34; selection row2 in first/return",
+    "clipper": "actual image tool inspection of full frame and x690..1290 y170..260: yellow truncates before green neighbor first and return, overlaps neighbor only in unclipped middle",
+    "progress": "actual full-size crop x1260..1920 y1010..1080: first blank; middle visible green partial ~136px; return visible red full ~542px. Texture restored, BUT phase lag is fixture-specific: SnapProgressPos() sets x=y without UpdateProgressBar; SetProgressPos had computed old x and Update skips equality. Script requested 1500/6000/1500 readbacks pass. Real nsafe/safe_storageviewer.script uses SetProgressPos only, never Snap; genuine UI behavior still untested. Do not claim exact visual phase value parity."
+  },
+  "prior_a17_receipt_unchanged_sha256": "97cb874832cb0c92df5436d3b71c52f3a0190e5715ecae4477ba445735baf2f5",
+  "limitations": "Synthetic fixture only; genuine safe transfer/persistence, ordinary gameplay, all resolutions and real progress transitions not established. No further launch, no original/live a04 or other profile modification."
+}

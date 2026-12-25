@@ -1,0 +1,200 @@
+-- A37 fictional game-mechanics probe: one existing original medkit; two explicitly synthetic ordinary in-game test items only. No actor setters, story writes, movement, save or original-world mutation.
+local TAG,APP,SCRIPTS,CONFIG="a37","_appdata_ixray_wave28_radiationprobe_a65b","_op22_wave28_radiationprobe_scripts_a65b","_op22_wave28_radiationprobe_configs_a65b"
+local S={phase="wait",stable=0,ticks=0,done=false,hit_count=0,ids={}}
+local MEDKITS={46344,46848}
+local EXPECTED={[1]="device_torch",[2]="device_pda",[45821]="wpn_pm",[46346]="bandage",[46344]="medkit",[6099]="ammo_9x18_fmj",[6098]="ammo_20x76_buck",[46345]="bandage",[46343]="ammo_12x70_buck",[46848]="medkit",[6034]="wpn_toz34_short",[6033]="wpn_pm",[39194]="ammo_12x76_dart",[39193]="ammo_9x18_pmm",[39195]="bandage",[39196]="energy_drink",[39198]="beer_a"}
+local sections={pos="bread",neg="akkumulytor"}
+local function norm(s)return (s:gsub("\\","/"):lower():gsub("/+$",""):gsub("^%./",""))end
+local function guard()local fs=getFS();local root=norm(fs:update_path("$fs_root$",""));local function same(k,v)assert(fs:path_exist(k));local p=norm(fs:update_path(k,""));return p==v or p==root.."/"..v end;assert(same("$app_data_root$",APP) and same("$game_saves$",APP.."/savedgames") and same("$game_scripts$",SCRIPTS) and same("$game_config$",CONFIG) and same("$screenshots$",APP.."/screenshots") and same("$logs$",APP.."/logs") and same("$game_settings$",APP.."/settings") and save_extension()==".scop","fixture alias refused")end
+local function log(s)guard();local f=assert(io.open(APP.."/op22_ordinary_radiation_"..TAG..".probe","a"));f:write(s.."\n");f:close();SemiLog("OP22 ORDINARY RADIATION FIXTURE "..s)end
+local function finite(x)return type(x)=="number" and x==x and math.abs(x)<math.huge end
+local function close(x,y,t)return finite(x) and finite(y) and math.abs(x-y)<=(t or .000002)end
+local function vec(p)return p and finite(p.x) and finite(p.y) and finite(p.z)end
+local function dist(p,q)return math.sqrt((p.x-q.x)^2+(p.y-q.y)^2+(p.z-q.z)^2)end
+local function current(a)return a and db and db.actor and a:id()==db.actor:id()end
+local function normal(a)return op22_a37_autopause.gameplay_ready(a) and not is_god_mode() and get_console():get_bool("g_no_clip")==false and not a:has_info("actor_cant_move") and not a:has_info("paused_on_load") and current(a) and level.present() and a:alive() and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and not game.has_active_tutorial() and level.is_ui_shown() and not level.main_input_receiver() and not a:is_talking() and has_info("intro_dream_done") and not Timer:has("op22_intro_dream_retry") end
+local function verified_dead(o)local ok,alive,hp=pcall(function()return o:alive(),o.health end);return ok and alive==false and finite(hp) and hp<=0 end
+local function risk(a)
+ if a:enemy_see_actor()~=false then return "enemy_visibility" end
+ local p=a:position();if not vec(p) or type(db.creatures)~="table" or type(isAliveEntity)~="function" then return "risk_registry_unavailable" end
+ for _,o in pairs(db.creatures) do if o and o:id()~=a:id() and isAliveEntity(o) then local q=o:position();if not vec(q) then return "creature_position_unknown" end;local dd=dist(p,q);if not finite(dd) or dd<1 then return "creature_collision_or_distance_unknown_id_"..o:id() end;if dd<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy) then if not verified_dead(o) then return "hostile_within_30m_id_"..o:id() end end end end
+ if not amk_anoms or type(amk_anoms.get_nearest_anomaly_for_pos)~="function" or type(amk_anoms.is_anomaly)~="function" or type(db.zone_by_name)~="table" then return "anomaly_registry_unavailable" end
+ local id,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(p);if not finite(d) then return "anomaly_distance_unknown" end;if d<3 then return "anomaly_margin_id_"..tostring(id)end
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid())then local q=z:position();if not vec(q) then return "zone_position_unknown"end;local dd=dist(p,q);if not finite(dd) or dd<6 then return "anomaly_center_id_"..z:id()end end end
+end
+local function telemetry(a,label)
+ log(string.format("TELEMETRY phase=%s hp=%.7f rad=%.7f bleed=%.7f psy=%.7f power=%.7f time_factor=%.4f native_hits=%d wall_ms=%d",label,a.health,a.radiation,a.bleeding,a.psy_health,a.power,level.get_time_factor(),S.hit_count,device().dwtime_continual))
+end
+local function latch_scan()
+ local r,err={},nil
+ local function put(x)local ok,why=pcall(function()assert(x,"native item missing");local i=x:id();assert(type(i)=="number" and i==math.floor(i) and i>=0 and i<65535 and not r[i],"duplicate/invalid actual native ID");r[i]=x end);if not ok and not err then err=tostring(why)end end
+ local function done()assert(not err,"native iterator callback failed: "..tostring(err));return r end
+ return put,done
+end
+local function inv(a)local put,done=latch_scan();a:iterate_inventory(function(dummy,x)put(x);return false end,a);return done()end
+local function place_scan(a,which)local put,done=latch_scan();a[which](a,function(x)put(x)end);return done()end
+local function owned(a)
+ local i=inv(a);local c,s={},{};for k,id in pairs(S.ids)do c[k]=i[id];s[k]=alife():object(id,true);if not c[k] or not s[k] then return end;assert(c[k]:section()==sections[k] and c[k]:parent() and c[k]:parent():id()==a:id() and s[k]:section_name()==sections[k] and s[k].parent_id==a:id(),"sample identity changed")end
+ if not(c.pos and c.neg)then return end
+ for _,o in pairs(s)do assert(type(o.story_id)=="function" and o:story_id()==-1,"actual typed synthetic story ID not absent")end
+ local ruck,belt=place_scan(a,"iterate_ruck"),place_scan(a,"iterate_belt");for k,id in pairs(S.ids)do assert(ruck[id] and not belt[id],"test source outside ordinary ruck")end;return c,s
+end
+local function inspect(c,o)
+ assert(type(o.story_id)=="function" and o:story_id()==-1,"actual typed synthetic story ID not absent");local codec=m_netpk.get(o,1);assert(codec:isOk());local d=codec:get();assert(not d.__tail and finite(d.radiation) and d.story_id==-1 and d.spawn_story_id==-1,"actual typed synthetic story/spawn story IDs not absent");local p=net_packet();p:w_begin(0);o:STATE_Write(p);p:r_seek(2)
+ p:r_u16();p:r_float();p:r_u32();p:r_u32();p:r_u32();p:r_stringZ();local story,spawn_story=p:r_u32(),p:r_u32();assert(story==4294967295 and spawn_story==4294967295,"actual raw synthetic story/spawn story IDs not ffffffff");p:r_stringZ();p:r_u8();p:r_float();local n=p:r_u32();assert(n<=1000 and n==#d.upgrades);for k=1,n do assert(p:r_stringZ()==d.upgrades[k])end;local flag,mass,rad=p:r_u8(),p:r_float(),p:r_float();assert(p:r_eof() and flag==0 and d.weight_override==false and close(mass,d.weight) and close(rad,d.radiation) and close(c:item_radiation(),rad),"native item raw/typed/client radiation or mass mismatch");return rad
+end
+local function val(c,o,v)
+ local k
+ for name,id in pairs(S.ids)do if id==c:id() then k=name end end
+ assert(k and c:section()==sections[k] and o and o.id==c:id() and o:section_name()==sections[k] and c:parent() and db.actor and c:parent():id()==db.actor:id() and o.parent_id==db.actor:id(),"refuse original/foreign item mutation")
+ inspect(c,o);c:item_radiation(v);assert(close(inspect(c,o),v),"test source native setter mismatch")
+end
+local function cleanup(a)
+ local i=inv(a);local all=true;local n=0;local zeroed=0
+ for k,id in pairs(S.ids)do
+  n=n+1;local c=i[id];local o=alife():object(id,true)
+  if c and o and c:section()==sections[k] and c:parent() and c:parent():id()==a:id() and o.parent_id==a:id() then
+   local ok=pcall(function()val(c,o,0)end);all=all and ok;if ok then zeroed=zeroed+1 end
+  else all=false end
+ end
+ log(string.format("CLEANUP_ORDINARY_TEST_ITEMS created=%d exact_zero_readback=%d no_save=true",n,zeroed))
+ return all
+end
+local function finish(a,ok,why)
+ if S.done then return end
+ local clean_ok,cleared=pcall(cleanup,a);S.done=true
+ pcall(telemetry,a,"terminal")
+ log((ok and clean_ok and cleared and "SIGNED_EXPOSURE_PASS" or "SIGNED_EXPOSURE_PARTIAL").." reason="..why.." sources_zeroed="..tostring(clean_ok and cleared==true).." no_save=true no_actor_setters=true")
+end
+-- Test clone logs original victim hit callback parameters without replacing original behavior.
+function observe_hit(a,who,amount,hittype)
+ if not S.started or S.done or not current(a) then return end;local ok=pcall(function()S.hit_count=S.hit_count+1;log(string.format("NATIVE_VICTIM_HIT count=%d who=%s section=%s type=%s power=%s",S.hit_count,who and tostring(who:id()) or "nil",who and tostring(who:section()) or "nil",tostring(hittype),tostring(amount)))end)
+end
+local function action_valid(x)return type(x)=="number" and type(key_bindings.kNOTBINDED)=="number" and x>=0 and x<key_bindings.kNOTBINDED-1 and x==math.floor(x)end
+local function input_clear()
+ for _,name in ipairs({"kLEFT","kRIGHT","kUP","kDOWN","kFWD","kBACK","kL_STRAFE","kR_STRAFE","kUSE","kJUMP","kACCEL","kCROUCH","kSPRINT_TOGGLE","kINVENTORY","kPDA","kQUIT","kQUICK_SAVE","kQUICK_LOAD","kWPN_FIRE","kWPN_ZOOM","kUSE_MEDKIT","kUSE_BANDAGE"})do
+  local a=key_bindings[name];if (name=="kUSE_MEDKIT" or name=="kQUICK_SAVE") and not action_valid(a) or action_valid(a) and any_binded_key_for_action_pressed_c(a)~=false then return false end
+ end
+ for _,name in ipairs({"DIK_MOUSE_1","DIK_MOUSE_2","DIK_MOUSE_3"})do if type(DIK_keys[name])~="number" or key_state(DIK_keys[name])~=false then return false end end;return true
+end
+local function binding()
+ local a=key_bindings.kUSE_MEDKIT;if not action_valid(a) or level.is_block_action(a)~=false or any_binded_key_for_action_pressed_c(a)~=false then return end
+ for slot=0,1 do local dik=bind_to_dik(a,slot);if dik==DIK_keys.DIK_LBRACKET and type(dik)=="number" and dik>0 and dik_to_bind(dik)==a and key_state(dik)==false then return dik end end
+end
+local function persistent_inventory(a,allow_absent_medkit)
+ local i=inv(a);local seen={};local bolt_seen=false
+ for id,item in pairs(i)do
+  local se=alife():object(id,true);local name=item:section()
+  if se then
+   assert(item:parent() and item:parent():id()==a:id() and se.parent_id==a:id() and se:section_name()==name,"actual ownership mismatch "..tostring(id))
+   local expected=EXPECTED[id]
+   if not expected then for k,oid in pairs(S.ids)do if oid==id then expected=sections[k] end end end
+   assert(expected==name,"unexpected persistent inventory "..tostring(id)..":"..name)
+   seen[id]=name
+  else
+   local bolt=a:item_in_slot(6);local live=level.object_by_id(id)
+   assert(not bolt_seen and name=="bolt" and item:clsid()==clsid.obj_bolt and bolt and bolt:id()==id and item:parent() and item:parent():id()==a:id() and live and live:id()==id and live:section()=="bolt" and live:parent() and live:parent():id()==a:id() and live:clsid()==clsid.obj_bolt,"unexpected nonpersistent item "..tostring(id))
+   bolt_seen=true
+  end
+ end
+ for id,name in pairs(EXPECTED)do
+  if not (allow_absent_medkit and id==S.medkit_consumed) then assert(seen[id]==name,"original inventory ID absent "..id) end
+ end
+ return seen
+end
+local function medkit_state(a)
+ local i=inv(a);local missing={};local count=0
+ for _,id in ipairs(MEDKITS)do
+  local item=i[id];local se=alife():object(id,true)
+  if item and se then
+   assert(item:section()=="medkit" and item:clsid()==clsid.obj_medkit and item:parent() and item:parent():id()==a:id() and se:section_name()=="medkit" and se.parent_id==a:id(),"original medkit identity changed")
+   count=count+1
+  elseif not item and not se then missing[#missing+1]=id
+  else return nil,nil -- native async ownership event not yet settled
+  end
+ end
+ for id,item in pairs(i)do if item:clsid()==clsid.obj_medkit then assert(id==MEDKITS[1] or id==MEDKITS[2],"unexpected native medicine")end end
+ return count,missing
+end
+local function medkit_begin(a)
+ assert(not S.medkit_sent and a.health>.3 and a.health<=.52 and input_clear(),"genuine medkit preparation unsafe")
+ persistent_inventory(a,false)
+ local n,missing=medkit_state(a);assert(n==2 and #missing==0,"two original medkits missing")
+ local cfg=system_ini();assert(cfg:section_exist("medkit") and close(cfg:r_float("medkit","eat_health"),.3) and (not cfg:line_exist("medkit","apply_time_sec") or cfg:r_float("medkit","apply_time_sec")<0) and (not cfg:line_exist("medkit","quest_item") or not cfg:r_bool("medkit","quest_item")) and (not cfg:line_exist("medkit","cheat_item") or not cfg:r_bool("medkit","cheat_item")),"ordinary original medkit section unknown")
+ local dik=binding();assert(dik and input_clear(),"exact original bound medkit action unavailable")
+ S.medkit_before=a.health;S.medkit_used_at=device().dwtime_continual;S.medkit_sent=true;S.phase="heal_effect"
+ local p,e=pcall(level.press_action,dik);local q,f=pcall(level.release_action,dik)
+ log(string.format("GENUINE_MEDKIT_BOUND_INPUT known_ids=46344,46848 action=kUSE_MEDKIT dik=%d press_ok=%s release_ok=%s hp_before=%.7f",dik,tostring(p),tostring(q),S.medkit_before))
+ assert(p and q,"native action dispatch failed "..tostring(e or f))
+end
+local function medkit_tick(a)
+ local now=device().dwtime_continual;local n,missing=medkit_state(a)
+ if S.phase=="heal_effect" then
+  local delta=a.health-S.medkit_before;assert(now-S.medkit_used_at<=30000,"native medkit effect timeout")
+  if n==1 and #missing==1 and delta>=.285 and delta<=.325 and a.health>.52 then
+   S.medkit_consumed=missing[1];persistent_inventory(a,true)
+   log(string.format("GENUINE_MEDKIT_NATIVE_CONSUMED id=%d remaining_id=%d actor_hp_before=%.7f actor_hp_after=%.7f delta=%.7f absent_inventory=true absent_server=true no_actor_setters=true",S.medkit_consumed, S.medkit_consumed==MEDKITS[1] and MEDKITS[2] or MEDKITS[1],S.medkit_before,a.health,delta))
+   S.phase="heal_settle";S.heal_settle=now;return
+  end
+  if n==0 then error("both original medkits unexpectedly disappeared")end
+  if not S.medkit_obs_at or now-S.medkit_obs_at>=1000 then S.medkit_obs_at=now;log(string.format("GENUINE_MEDKIT_OBS remaining=%s delta=%.7f hp=%.7f",tostring(n),delta,a.health))end
+  return
+ end
+ assert(S.phase=="heal_settle")
+ if now-S.heal_settle>=3000 then
+  assert(n==1 and #missing==1 and missing[1]==S.medkit_consumed and a.health>.52 and a.radiation<.02,"post-medkit native stability lost")
+  persistent_inventory(a,true);log("GENUINE_MEDKIT_STABLE native_three_second_settle=true no_further_medkit=true")
+  S.phase="wait";S.medkit_verified=true
+ end
+end
+local function actor_safe(a,active)
+ if not normal(a) then return "normal_hud_lost" end;if a:get_movement_state(EMovementStates.eReal,EMoveCommand.mcAnyMove) or a:get_movement_state(EMovementStates.eWishful,EMoveCommand.mcAnyMove) then return "uncontrolled_native_movement" end;if not input_clear() then return "uncontrolled_physical_input" end
+ if not(finite(a.health) and finite(a.radiation) and finite(a.bleeding) and finite(a.psy_health) and finite(a.power)) then return "condition_unknown" end
+ if a.health<=(active and .5 or .30) or a.radiation<0 or a.radiation>=.12 or math.abs(a.bleeding)>.0001 or a.psy_health<.90 or S.hit_count>0 then return "unsafe_actor_condition" end
+ if S.prev_hp and (a.health<S.prev_hp-.005 or a.psy_health<S.prev_psy-.005) then return "observed_condition_decline"end;S.prev_hp=a.health;S.prev_psy=a.psy_health
+ if not S.risk_at or device().dwtime_continual-S.risk_at>=250 then S.risk_at=device().dwtime_continual;local why=risk(a);if why then return why end end
+ if S.origin and dist(a:position(),S.origin)>.25 then return "uncontrolled_actor_movement"end
+end
+local function begin(a,phase)S.phase=phase;S.t0=game.get_game_time();S.r0=a.radiation;S.h0=a.health;S.wall0=device().dwtime_continual;telemetry(a,phase.."_begin")end
+local function window(a)
+ local now=game.get_game_time();local dt=now:diffSec(S.t0);assert(finite(dt) and dt>=0 and dt<=60,"unexpected native simulation time");if dt<8 then return end
+ local dr=a.radiation-S.r0;local rate=dr/dt;local real=(device().dwtime_continual-S.wall0)/1000;assert(real>0 and dt<=16,"native measurement window exceeded");log(string.format("EXPOSURE_WINDOW phase=%s game_seconds=%.7f wall_seconds=%.7f start_rad=%.7f end_rad=%.7f delta=%.7f rate=%.7f hp_before=%.7f hp_after=%.7f",S.phase,dt,real,S.r0,a.radiation,dr,rate,S.h0,a.health));return dr,rate
+end
+local function latch_created(o,k,i)
+ local n=o.id;assert(sections[k] and finite(n) and n==math.floor(n) and n>=0 and n<65535 and n~=db.actor:id() and not i[n] and not EXPECTED[n] and n~=S.ids.pos and n~=S.ids.neg,"actual synthetic ID invalid/old/duplicate")
+ S.ids[k]=n;return n
+end
+local function spawn(a)
+ local i=inv(a);local cfg=system_ini();for _,c in pairs(i)do for _,sec in pairs(sections)do assert(c:section()~=sec,"actor already owns same-section item, refuse ambiguity")end end
+ for _,k in ipairs({"pos","neg"})do local sec=sections[k];assert(cfg:section_exist(sec) and (not cfg:line_exist(sec,"inventory_radiation") or cfg:r_float(sec,"inventory_radiation")==0) and (not cfg:line_exist(sec,"quest_item") or not cfg:r_bool(sec,"quest_item")) and (not cfg:line_exist(sec,"cheat_item") or not cfg:r_bool(sec,"cheat_item")),"ordinary source config not safe")
+ local o=assert(alife():create(sec,a:position(),a:level_vertex_id(),a:game_vertex_id(),a:id()));local n=latch_created(o,k,i);log("SYNTHETIC_ORDINARY_CREATED_TRACKED id="..n.." section="..sec);assert(o:section_name()==sec and o.parent_id==a:id(),"actual created CSE custody mismatch")end
+ assert(S.ids.pos~=S.ids.neg);S.phase="owned";S.spawn_at=device().dwtime_continual;log(string.format("SYNTHETIC_ORDINARY_NON_ARTIFACT_DISPOSABLE_IDS bread=%d akkumulytor=%d hp=%.7f both_config_zero=true",S.ids.pos,S.ids.neg,a.health))
+end
+local function work(a)
+ if not S.started then
+  if op22_a37_autopause.failed() then guard();S.done=true;log("SIGNED_EXPOSURE_PARTIAL reason=autopause_failed no_sources_created=true");return end
+  if not normal(a) then S.stable=0;return end;guard();S.stable=S.stable+1;if S.stable<4 then return end
+  assert(level.name()=="l01_escape" and a:has_info("zvezdochet_talk_start") and a:has_info("global_dialogs"),"not intended fresh IX postquest Cordon checkpoint");assert(a:id()==0 and dist(a:position(),{x=-35.5638351440,y=-10.1454572678,z=-68.1003875732})<=2,"actual seed position mismatch");persistent_inventory(a,false);S.started=true;S.started_at=device().dwtime_continual;local pos=a:position();S.origin={x=pos.x,y=pos.y,z=pos.z};telemetry(a,"waiting_natural_recovery")
+ end
+ local active=S.phase=="owned" or S.phase=="zero" or S.phase=="positive" or S.phase=="negative";local why=actor_safe(a,active);if why then finish(a,false,why);return end
+ if device().dwtime_continual-S.started_at>120000 then finish(a,false,"healthy_gate_timeout");return end
+ if S.phase=="heal_effect" or S.phase=="heal_settle" then medkit_tick(a);return end
+ if S.phase=="wait" then
+  if not S.last_report or device().dwtime_continual-S.last_report>=5000 then S.last_report=device().dwtime_continual;telemetry(a,"waiting_natural_recovery")end
+  if a.health>.52 and a.radiation<.02 then if not S.medkit_verified then persistent_inventory(a,false);log("GENUINE_MEDKIT_SKIPPED already_healthy=true")end;log("HEALTHY_NATIVE_GATE_PASS no_setters=true no_hits=true");spawn(a)
+  elseif not S.medkit_sent and device().dwtime_continual-S.started_at>=1000 and a.health<=.52 then medkit_begin(a)end;return
+ end
+ local c,o=owned(a);if not c then if S.phase~="owned" or device().dwtime_continual-S.spawn_at>5000 then finish(a,false,"owned_samples_not_ready")end;return end
+ persistent_inventory(a,S.medkit_verified==true)
+ if S.phase=="owned" then assert(close(inspect(c.pos,o.pos),0) and close(inspect(c.neg,o.neg),0),"ordinary default radiation mismatch");log("DEFAULT_ZERO_RUCK_PASS actual_raw_typed_client=true");begin(a,"zero");return end
+ if S.phase=="zero" then local dr,rate=window(a);if not dr then return end;if math.abs(rate)>.0008 or a.radiation>.02 then finish(a,false,"unstable_background");return end;S.baseline=rate;val(c.pos,o.pos,.0035);val(c.neg,o.neg,0);log("ACTUAL_POSITIVE_NATIVE_ITEM_SET value=.0035 raw_typed_client=true");begin(a,"positive");return end
+ if S.phase=="positive" then local dr,rate=window(a);if not dr then return end;assert(close(inspect(c.pos,o.pos),.0035) and close(inspect(c.neg,o.neg),0));if dr<.012 or rate-S.baseline<.0018 then finish(a,false,"positive_actor_effect_not_observed");return end;log("POSITIVE_ACTOR_EXPOSURE_PASS actual_native_delta_with_background=true");val(c.pos,o.pos,0);val(c.neg,o.neg,-.0025);log("ACTUAL_NEGATIVE_NATIVE_ITEM_SET value=-.0025 raw_typed_client=true");begin(a,"negative");return end
+ if S.phase=="negative" then local dr,rate=window(a);if not dr then return end;assert(close(inspect(c.pos,o.pos),0) and close(inspect(c.neg,o.neg),-.0025));if dr>-.008 or rate-S.baseline>-.0010 then finish(a,false,"negative_actor_effect_not_observed");return end;log("NEGATIVE_ACTOR_EXPOSURE_PASS actual_native_delta_with_background=true");finish(a,true,"both_signed_native_actor_effects");return end
+end
+function tick(a)
+ if S.done or not a then return end;local ok,err=xpcall(function()work(a)end,function(e)return tostring(e)end);if not ok then local z=pcall(function()finish(a,false,"probe_error_"..tostring(err))end);if not z then S.done=true;log("SIGNED_EXPOSURE_PARTIAL cleanup_unverified=true")end end
+end
+
+function abort(a)
+ if S.started and not S.done and a then pcall(finish,a,false,"isolated_actor_binder_destroy") end
+end

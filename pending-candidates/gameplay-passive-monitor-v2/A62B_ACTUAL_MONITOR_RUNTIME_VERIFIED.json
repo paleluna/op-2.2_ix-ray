@@ -1,0 +1,65 @@
+{
+  "status": "ACTUAL_V2_PASSIVE_GAME_PID_MONITOR_SCOPED_PASS_NO_LEAK_CONCLUSION",
+  "tool_sha256": "384cce6e63f4116e55df6a360d0aacc8787213be3a4f9583632f501a3222b9e2",
+  "session": ".local\\reports\\runtime\\gameplay-monitor\\ixray-monitor-20261224T201253Z-pid20012-4c5f2107",
+  "session_files": {
+    "session.json": "e6245390d6770cd09525bd5518d51c0453ea03305bd0d86476d741245960bb95",
+    "samples.csv": "9574f433d8e9c168261602c9eb2fe21f0caca05128ca2fb603a6384f1338b533",
+    "events.jsonl": "e4e9476c2ca6a4f760986cadebe90fbd19b60dd09c80384a80d77abf922af122",
+    "summary.json": "44b7f0f48bb468a40cfe4b9d84eb258a46e93d57a84d295908999404b3c69e3b"
+  },
+  "native_run_status_sha256": "5812e64523fd1079eb9aef93aadcb4fe9c77db205d17ee21d9c4b0ad5a6dd46f",
+  "pid": 20012,
+  "exit_code": 0,
+  "natural_exit": true,
+  "samples": 10,
+  "elapsed_s": 45.004,
+  "ranges": {
+    "private_bytes": {
+      "min": 2209382400,
+      "max": 2233577472,
+      "first": 2209382400,
+      "last": 2233266176
+    },
+    "working_set_bytes": {
+      "min": 1961242624,
+      "max": 1974407168,
+      "first": 1961242624,
+      "last": 1974407168
+    },
+    "handles": {
+      "min": 573,
+      "max": 577,
+      "first": 577,
+      "last": 573
+    },
+    "threads": {
+      "min": 78,
+      "max": 81,
+      "first": 81,
+      "last": 78
+    }
+  },
+  "event_counts": {
+    "monitor_started": 1,
+    "log_found": 1,
+    "error": 9,
+    "error_context": 186,
+    "resource": 32,
+    "save_load": 1,
+    "monitor_stopped": 1
+  },
+  "authored_abort": null,
+  "selected_actual_findings": [],
+  "raw_log_sha256": "5f958aec5e68c3f77dfef161d141a4eb4a5f93a2c68a1ed3f4605f2c6d845a1f",
+  "raw_log_bytes": 36004,
+  "final_offset": 36004,
+  "unread_bytes": {
+    "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62b\\logs\\ixray-2026.12.24-23.12.19-denis.log": 0
+  },
+  "dumps": [],
+  "limitations": [
+    "A62b healthy live custody passed, native attach requested then authored crash-command spam, no native attach PASS/save; v2 did not match unknown command, raw all lines retained and v3 offline replay independently matched136 exact.",
+    "No repeated same-route baselines, no leak conclusion."
+  ]
+}

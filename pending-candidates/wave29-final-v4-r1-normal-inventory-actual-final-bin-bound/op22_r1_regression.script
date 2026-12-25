@@ -1,0 +1,149 @@
+-- Isolated final-pure-V3 source-only R1: actual original inventory open and close only. No repair, movement, item use, save, assignment, or physical SDL.
+local APP="_appdata_ixray_wave29_final_r1_a01"
+local S={phase="waiting",done=false,lastFrame=-1}
+local function guard() return op22_r1_autopause.guard() end
+local function emit(s)assert(guard(),"R1 exact alias refused");local f=assert(io.open(APP.."/op22_r1.probe","a"));f:write(s.."\n");f:close();if type(SemiLog)=="function" then SemiLog("OP22 R1 "..s)end end
+local function frame()return device().frame end
+local function now()return device().dwtime_continual end
+local function id(o)return o and o:id() or 65535 end
+local function finite(n)return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function dist(x,y)return math.sqrt((x.x-y.x)^2+(x.y-y.y)^2+(x.z-y.z)^2)end
+local function size(p)local f=io.open(p,"rb");if not f then return end;local n=f:seek("end");f:close();return n end
+local BASE={[1]="device_torch",[2]="device_pda",[45821]="wpn_pm",[46346]="bandage",[46344]="medkit",[6099]="ammo_9x18_fmj",[6098]="ammo_20x76_buck",[46345]="bandage",[46343]="ammo_12x70_buck",[46848]="medkit",[6034]="wpn_toz34_short",[6033]="wpn_pm",[39194]="ammo_12x76_dart",[39193]="ammo_9x18_pmm",[39195]="bandage",[39196]="energy_drink",[39198]="beer_a"}
+local function p1_dead_hostile_allowed(o)
+ local ok,alive,hp=pcall(function()return o:alive(),o.health end)
+ return ok and type(alive)=="boolean" and finite(hp) and alive==false and hp<=0,alive,hp
+end
+local function safety(a)
+ local p=a:position();assert(a:id()==0 and a:alive() and level.name()=="l01_escape" and p and finite(p.x) and finite(p.y) and finite(p.z) and finite(a.health) and a.health>=.27 and a.radiation<=.2 and a.psy_health>=.5 and not is_god_mode() and not get_console():get_bool("g_no_clip") and a:enemy_see_actor()==false,"unsafe actual actor condition/level")
+ if not S.origin then S.origin={x=p.x,y=p.y,z=p.z};S.hp=a.health end
+ assert(dist(p,S.origin)<.8 and a.health>=S.hp-.004,"native damage or displacement");S.hp=math.max(S.hp,a.health)
+ if S.risk and now()-S.risk<200 then return end;S.risk=now()
+ assert(amk_anoms and type(amk_anoms.get_nearest_anomaly_for_pos)=="function" and type(amk_anoms.is_anomaly)=="function" and type(db.zone_by_name)=="table" and type(db.creatures)=="table" and type(isAliveEntity)=="function","actual risk registry unavailable")
+ local _,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(p);assert(finite(d) and d>=3,"registered anomaly margin")
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid())then local q=z:position();assert(q and dist(p,q)>=6,"actual online anomaly margin")end end
+ for _,o in pairs(db.creatures)do if o and o:id()~=a:id() and isAliveEntity(o)then
+  local q=o:position();assert(q and finite(q.x) and finite(q.y) and finite(q.z),"actual creature position unavailable")
+  local d=dist(p,q);assert(finite(d) and d>=1,"actual collision margin id="..o:id())
+  if d<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy) then
+   local safe,alive,hp=p1_dead_hostile_allowed(o);assert(safe,"near actual hostile or unknown/inconsistent native life state id="..o:id())
+   S.dead_hostile=S.dead_hostile or {};if not S.dead_hostile[o:id()] then S.dead_hostile[o:id()]=true;emit(string.format("R1_NATIVE_HOSTILE_CORPSE_NOT_THREAT id=%d alive=false hp=%.9f distance=%.6f",o:id(),hp,d))end
+  end
+ end end
+end
+
+local function scale_atlas()
+ local ids={red_2={1035,965,1232,979},green_2={1035,986,1232,1000},yellow_2={1035,1007,1232,1021},red_3={1119,697,1133,894},green_3={1140,697,1154,894},yellow_3={1161,697,1175,894},red_21={1035,902,1224,915},green_21={1035,923,1224,936},yellow_21={1035,944,1224,957}}
+ for suffix,a in pairs(ids) do
+  local id="ui_scale_"..suffix;local info=GetTextureInfo(id,"ui_scale_one");local t=info:get_file_name();local r=info:get_rect()
+  assert(t=="ui\\ui_inventory2" and r.x1==a[1] and r.y1==a[2] and r.x2==a[3] and r.y2==a[4],"P1 scale atlas mismatch "..id)
+  emit(string.format("R1_SCALE_ATLAS id=%s file=%s rect=%g,%g,%g,%g",id,t,r.x1,r.y1,r.x2,r.y2))
+ end
+end
+
+local FLAGS={"x_first_run","zvezdochet_talk_start","kordon_doctor_dialog_start","arhara_shaxter_start","open_door_sidor","esc_kill_bandits_quest_kill","tutorial_wounded_give_info","escape_trader_sidor","esc_serious_talk","escape_blockpost_case_done","agroprom_military_case"}
+local function snapshot(a,label)
+ assert(a and a:alive() and a:id()==0 and level.present() and level.name()=="l01_escape","genuine actor/level absent")
+ local seen,rows={},{};local fail=nil;local count=0;local bolt=false
+ local ok,err=pcall(function()
+  a:iterate_inventory(function(_,o)
+   if fail then return false end
+   local yes,why=pcall(function()
+    count=count+1;assert(count<=18 and o and type(o.id)=="function","actual inventory bound")
+    local i=o:id();local sec=o:section();local so=server_object(i)
+    if not so and sec=="bolt" and not bolt and id(o:parent())==0 and id(a:item_in_slot(6))==i and o:clsid()==clsid.obj_bolt then
+      local co=level.object_by_id(i);assert(co and co:id()==i and co:section()==sec and id(co:parent())==0 and co:clsid()==clsid.obj_bolt,"unverified transient bolt");bolt=true
+    else
+      local co=level.object_by_id(i)
+      assert(not seen[i] and BASE[i]==sec and so and so.id==i and so.parent_id==0 and so:section_name()==sec and co and co:id()==i and id(co:parent())==0 and id(o:parent())==0,"actual item ownership mismatch "..i)
+      local c=o:condition();local sl=a:item_in_slot(o);local be=a:item_in_belt(i)
+      assert(finite(c) and c>=0 and c<=1.001 and type(sl)=="boolean" and type(be)=="boolean","native placement/condition unavailable")
+      seen[i]=true;rows[#rows+1]=string.format("%d:%s:%0.8f:%s:%s",i,sec,c,tostring(sl),tostring(be))
+    end
+   end)
+   if not yes then fail=tostring(why)end;return false
+  end,a)
+ end)
+ assert(ok and not fail,"actual inventory iterator fail-closed "..tostring(fail or err))
+ for i in pairs(BASE)do assert(seen[i],"missing actual seed item "..i)end
+ assert(#rows==17 and (count==17 or count==18),"actual custody count");table.sort(rows)
+ local slots={};for n=0,31 do local o=a:item_in_slot(n);slots[#slots+1]=n==6 and (o and o:section()=="bolt" and "transient-bolt" or tostring(id(o))) or tostring(id(o))end
+ local c=get_console();local quick={};for i=0,3 do local q=c:get_string("slot_"..i);assert(type(q)=="string","native quick config unavailable");quick[#quick+1]=q end
+ local flags={};for _,n in ipairs(FLAGS)do flags[#flags+1]=n.."="..tostring(a:has_info(n)) end
+ local money=a:money();assert(finite(money),"actual native money unavailable")
+ local sig=table.concat(rows,",").."|slots="..table.concat(slots,",").."|quick="..table.concat(quick,",").."|money="..money.."|flags="..table.concat(flags,",")
+ if not S.snapshot then S.snapshot=sig else assert(S.snapshot==sig,"actual inventory open/close changed custody, condition, physical slots, quick cvars, money or story flags")end
+ emit("R1_ACTUAL_CUSTODY "..label.." "..sig)
+end
+
+
+local function profile()
+ local h,i=assert(get_multihuds()),assert(get_multiinvs())
+ assert(h:enabled() and i:enabled() and h:current() and i:current() and h:current():get_name()=="default_hud" and i:current():get_name()=="default_medium","native selected baseline mismatch")
+ local function roster(m,want)local seen,n={},0;for _,p in pairs(m:profiles())do local v=p:get_name();assert(type(v)=="string" and not seen[v],"invalid native profile roster");seen[v]=true;n=n+1 end;assert(n==#want,"native full roster count");for _,name in ipairs(want)do assert(seen[name],"native full roster missing "..name)end end
+ roster(h,{"advancer","asket","asket_v2","cop","cop_v2","cop_v3","default_hud","heroin_zero","heroin_zero_v2","modern","neoclassic","oracle_new","overhaul","overhaul_2","overhaul_light","pda","serafim","stalker_shoc"})
+ roster(i,{"alter_dark","alter_light","alter_medium","classic_fly_dark","classic_fly_light","classic_fly_medium","default","default_light","default_medium","homyak_dark","homyak_light","homyak_medium","project_x_dark","project_x_light","project_x_medium"})
+ local c=get_console();assert(c:get_string("g_current_hud")=="default_hud" and c:get_string("g_current_inventory")=="default_medium" and c:get_string("hud_art_panel_visible")=="on" and c:get_string("g_artefacts_on_hud")=="true","native console baseline differs")
+ local path="op22_skin/huds/default_hud/textures/ui/ui_hud"
+ local function atlas(k,f,x1,y1,x2,y2)local t=assert(GetTextureInfo(k,f));local n=t:get_file_name();local r=t:get_rect();assert(type(n)=="string" and n:gsub("\\","/"):lower()==path and r and r.x1==x1 and r.y1==y1 and r.x2==x2 and r.y2==y2,"actual default HUD atlas identity "..k)end
+ atlas("ui_hud_map","ui_hud_fragBig",1024,0,1373,241);atlas("ui_hud_fragBig","ui_hud_map",745,0,981,40)
+ emit("R1_PROFILE_PASS frame="..frame().." hud=default_hud inventory=default_medium roster=18/15 art=on map="..path.." map_rect=1024,0,1373,241 frag_rect=745,0,981,40")
+end
+local function rect(w)local r=Frect();w:GetAbsoluteRect(r);return r end
+local function rectmatch(r,a)return r and finite(r.x1) and finite(r.y1) and finite(r.x2) and finite(r.y2) and math.abs(r.x1-a[1])<.05 and math.abs(r.y1-a[2])<.05 and math.abs(r.x2-a[3])<.05 and math.abs(r.y2-a[4])<.05 end
+local function actual_inventory()
+ local w=level.main_input_receiver();if not w or ActorMenu.get_actor_menu() or not w:IsAlive() or not w:IsShown() or not w:IsEnabled() or w:WindowName()~="op22_r1_inventory" then return false end
+ local wr=rect(w);if not rectmatch(wr,{0,0,1024,768})then return false end
+ local b=w:FindStatic("op22_r1_bag");if not b or not b:IsAlive() or not b:IsShown() or b:WindowName()~="op22_r1_bag" then return false end
+ local parent=b:GetParent();if not parent or not parent:IsAlive() or parent:WindowName()~=w:WindowName() then return false end
+ local br=rect(b);if not rectmatch(br,{0,355,1024,767}) and not rectmatch(br,{0,352,1024,764})then return false end;return true,br
+end
+local function input_clear()
+ for _,name in ipairs({"kFWD","kBACK","kL_STRAFE","kR_STRAFE","kLEFT","kRIGHT","kUP","kDOWN","kJUMP","kCROUCH","kACCEL","kINVENTORY","kQUIT","kUSE","kPDA","kQUICK_SAVE","kQUICK_LOAD","kWPN_FIRE","kWPN_ZOOM"}) do local k=key_bindings[name];if type(k)=="number" and any_binded_key_for_action_pressed_c(k)~=false then return false end end
+ for _,name in ipairs({"DIK_MOUSE_1","DIK_MOUSE_2","DIK_MOUSE_3","DIK_X"})do local k=DIK_keys[name];if type(k)~="number" or key_state(k)~=false then return false end end;return true
+end
+local function action(which)
+ assert(input_clear(),"native external input active");local k=key_bindings.kINVENTORY;assert(type(k)=="number" and level.is_block_action(k)==false and any_binded_key_for_action_pressed_c(k)==false,"native inventory binding blocked")
+ for i=0,1 do local d=bind_to_dik(k,i);if type(d)=="number" and d>0 and dik_to_bind(d)==k and key_state(d)==false then
+  local f=frame();local ok,why=pcall(level.press_action,d);local rel,msg=pcall(level.release_action,d);assert(ok and rel,"actual native inventory action failed "..tostring(why or msg));emit(string.format("R1_NATIVE_INVENTORY_ACTION phase=%s frame=%d dik=%d press=true release=true physical_SDL=false",which,f,d));return
+ end end;error("no actual unpressed inventory key")
+end
+local function quiet(a)return not a:get_movement_state(EMovementStates.eReal,EMoveCommand.mcAnyMove) and not a:get_movement_state(EMovementStates.eWishful,EMoveCommand.mcAnyMove) end
+local function alive_ready(a)return a and db and db.actor and a:id()==0 and db.actor:id()==0 and a:alive() and level.present() and level.name()=="l01_escape" and game_is_running() and app_ready() and device().precache_frame==0 and not a:is_talking() and not game.has_active_tutorial() and not has_info("paused_on_load") end
+local function world_ready(a)return alive_ready(a) and not device():is_paused() and level.is_ui_shown() and not level.main_input_receiver() and not ActorMenu.get_actor_menu() and a:has_info("actor_cant_move")==false and quiet(a) and input_clear() end
+local function extra_flags(a)local r={};for _,n in ipairs({"save_prohibited","biznes","ui_rukzak"})do r[#r+1]=n.."="..tostring(a:has_info(n)) end;return table.concat(r,",") end
+local function capture(which,a)
+ local h,m=level.get_time_hours(),level.get_time_minutes();assert(finite(h) and finite(m) and h>=0 and h<24 and m>=0 and m<60,"actual native clock invalid")
+ local epoch=os.time();get_console():execute("screenshot op22_r1_"..which);emit(string.format("R1_CAPTURE label=%s frame=%d epoch=%d clock=%02d:%02d actor=%d hp=%.9g rad=%.9g",which,frame(),epoch,h,m,a:id(),a.health,a.radiation))
+end
+local function phase(p,timeout,delay)S.phase=p;S.deadline=now()+timeout;S.next=now()+(delay or 0);S.minframe=frame()+3 end
+local function step(a)
+ assert(amk.oau_watchdog==0,"fixture must run outside original actor watchdog")
+ if S.phase=="waiting" then
+  if not op22_r1_autopause.completed() then op22_r1_autopause.gameplay_ready(a);return end
+  if not op22_r1_autopause.gameplay_ready(a) or not world_ready(a) then return end
+  assert(size(APP.."/savedgames/r1_cordon_seed.scop")==3933410,"actual exact seed byte length mismatch")
+  safety(a);S.initial_active=a:active_slot();S.extra_flags=extra_flags(a);snapshot(a,"before");profile();scale_atlas();capture("world_before",a);phase("open_request",12000,750);return
+ end
+ assert(alive_ready(a) and input_clear() and now()<=S.deadline,"native readiness or bounded phase timeout");safety(a)
+ if now()<S.next or frame()<S.minframe then return end
+ if S.phase=="open_request" then assert(world_ready(a) and a:active_slot()==S.initial_active and extra_flags(a)==S.extra_flags,"native world changed before open");action("open");phase("opened",15000,0);return end
+ if S.phase=="opened" then
+  local yes,br=actual_inventory();if not yes or not a:has_info("actor_cant_move")then return end
+  snapshot(a,"opened");emit(string.format("R1_ACTUAL_OPEN frame=%d actor_cant_move=true native_legacy=true root=0,0,1024,768 bag=%.2f,%.2f,%.2f,%.2f",frame(),br.x1,br.y1,br.x2,br.y2));capture("inventory_open",a);phase("close_request",12000,1000);return
+ end
+ if S.phase=="close_request" then assert(actual_inventory() and a:has_info("actor_cant_move"),"native inventory disappeared prematurely");snapshot(a,"before_close");action("close");phase("closed",15000,500);return end
+ if S.phase=="closed" then
+  if not world_ready(a) or a:active_slot()~=S.initial_active or extra_flags(a)~=S.extra_flags then return end
+  snapshot(a,"after");emit("R1_ACTUAL_CLOSE frame="..frame().." actor_cant_move=false native_receiver_absent=true HUD=true active_slot_same=true flags_same=true custody_same=true")
+  capture("world_after",a);S.done=true;emit("R1_DONE PASS inventory_open_close=true verified_custody17=true no_use_save_move=true physical_SDL=false");return
+ end;error("unexpected R1 phase")
+end
+function tick(a)
+ if not guard() or S.done or not a then return end
+ if op22_r1_autopause.failed() then S.done=true;emit("R1_PARTIAL original autopause failed");return end
+ if frame()==S.lastFrame then return end;S.lastFrame=frame()
+ if not S.start then S.start=now() elseif now()-S.start>55000 then S.done=true;emit("R1_PARTIAL bounded total timeout");return end
+ local ok,err=xpcall(function()step(a)end,(debug and debug.traceback) or tostring)
+ if not ok then S.done=true;emit("R1_PARTIAL "..tostring(err):gsub("[\r\n]+"," | "))end
+end

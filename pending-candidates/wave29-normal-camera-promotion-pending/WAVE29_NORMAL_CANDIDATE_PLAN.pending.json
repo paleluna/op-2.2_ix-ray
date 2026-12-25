@@ -1,0 +1,106 @@
+{
+  "status": "PENDING_WAVE29_CAMERA_SCHEDULER_ACTUAL_A63_QUALIFICATION_NOT_REGISTERED_NOT_STAGED",
+  "scope": "Native camera scheduler only, exact wpn_fot+WP_SVD+bind_fot.init, no general weapon scheduling. Actual state callback may remain separate. Conditional normal alias, no previous a01 or game/original edits; no canonical writes before actual A63/root GO. No new GAMEDATA group.",
+  "prior_patch_inventory_sha256": "68ae6240761e787abe8ce8e0381213121f9d5c1f4ecd010898762aebe0a295c7",
+  "source_wave28_normal_stage_sha256": "2dcda63e2e9774fdcd49c9eb1db3b5ccd7290f6a5d10e827cb55ff2332a6011d",
+  "source_wave28_canonical_registration_sha256": "4b7a6a53d216d3031ef2a3c03b0f538a7e84b927eac52ce80c40d9518e995dda",
+  "required_a63_actual_receipt_sha256": null,
+  "native": {
+    "canonical_manifest_path": "patches/NATIVE_LEGACY_BOUND_CAMERA_SCHEDULE.json",
+    "canonical_patch_path": "patches/op22-native-legacy-bound-camera-schedule.patch",
+    "proposed_manifest_path": "NATIVE_LEGACY_BOUND_CAMERA_SCHEDULE.proposed.json",
+    "proposed_manifest_sha256": "4b0c508d99a0de688943e429b1a2a63114aa4ebe48c54bdaa094beeeba6e4136",
+    "patch_sha256": "09a13c484df15bc28c010b666fb9edfc51063f02e1550f0017b63a489ff40b8a",
+    "registry_verifier_before_sha256": "0643c557dbd1e569f27a8e7e48bdf78bd1335d011c6a4e33a32d5eb00bec4cd1",
+    "append_only_postimage_sha256": "29f23d5cc0dd764b08e6270ac7dddf8adbdc0d70a5601bacc45e89659de6779b",
+    "registry_verifier_target": "tools/verify_native_patch_chain.py",
+    "append_order_pair": [
+      "legacy-bound-camera-schedule",
+      "LEGACY_BOUND_CAMERA_SCHEDULE"
+    ],
+    "prospective_groups": 125,
+    "prospective_unique_paths": 198
+  },
+  "aliases": {
+    "app": "_appdata_ixray_wave29_normal_a01",
+    "scripts": "_op22_wave29_normal_scripts_a01",
+    "config": "_op22_wave29_normal_configs_a01",
+    "fsgame": "fsgame_wave29_normal_a01.ltx"
+  },
+  "scripts": {
+    "source": "_op22_wave28_normal_scripts_a01",
+    "count": 704,
+    "canonical_before": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "canonical_after": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "exact_delta": [],
+    "pure_wave28_scripts_unchanged": true
+  },
+  "config": {
+    "source": "_op22_wave28_normal_configs_a01",
+    "count": 5270,
+    "canonical_before": "136183e7153c8f0c7eb23a5579bf710c59317e6d2506796c15d98019709f7c23",
+    "canonical_after": "493819ae11a597c3c1a1a79043c925e0b4bb5565cd9c388f3947728b8fb58afe",
+    "system_before_sha256": "86e47d90911183a96ed823e3a72e6578d2089f1197bc84f7f4e0a4d3f2f8d70b",
+    "system_after_sha256": "5638e24cdebc88533464369fe26f5ec79d19ce1daefabb5e4a70e7a12ca39f72",
+    "system_postimage": "system.ltx.postimage",
+    "full_intro_sha256": "9132f50b29600b093cfe468d35f70799b105ffdbdf8f844d7b8e64989cccb44f",
+    "pristine_params_sha256": "f46c0b94fb18a00c53db754d17b3031ede236707b832b23a25e0d7255d6eaaaf",
+    "only_new_functional_gates": [
+      "legacy_bound_camera_schedule"
+    ]
+  },
+  "fsgame": {
+    "source": "fsgame_wave28_normal_a01.ltx",
+    "before_sha256": "e6e4be4e6a1c8f127ea228330b488322bedc92a900fdb0a1d69349f9846f3e72",
+    "after_sha256": "e54dcc88e31417f23562b4345f9b31bb7edeab55d2469f5dfff0d347a83f65fd",
+    "file": "fsgame_wave29_normal_a01.ltx"
+  },
+  "bin": {
+    "alias": "bin_ixray_wave29_bound_camera_schedule_candidate_a01",
+    "file_count": 58,
+    "binary_hashes": {
+      "amd_ags_x64.dll": "68190fb5fcea4e8f1d39f90109e7c496f90395df682216901e180517f8503320",
+      "d3dcompiler_47.dll": "5c9b1848cf5bf5c9c0e31390b495bed9da865e26aa4d0480c01ea7f6cd489884",
+      "discord_game_sdk.dll": "a6b6d7df00a58dc50248d91048578d0fe52182286b487ef89a961fd10467dbd1",
+      "ffx_backend_dx11_x64.dll": "b9eea14fe0444236a0d493d1ff5b965d3da88f9e38256ca2ebe24ab46c0a6dbb",
+      "ffx_fsr3upscaler_x64.dll": "d2a08178c8f3217d58ca06156e0788ce8fedb4a9ff552c611cb287333aeaa20b",
+      "imgui.dll": "e1114112c4ced038d72325ac1207d471c8792a1837f052d09fb3509a26c7156a",
+      "libogg.dll": "8887b8c05c0c71aa5b649d3afcc6961ac6b0d994926284b026ee6c29212ee969",
+      "libtheora.dll": "939424b0098e52ae400906cb6f7576734e4504a8fa0ba0d29b7e7d637251a9bf",
+      "libvorbis.dll": "35ce658b9c1f2951948ec20a55525f6cf89f34d4f6361ca939c9edac01ea821a",
+      "libvorbisfile.dll": "bb388a65b2cad6e401a823b1f0d38ae09ef011b9a22a5220aa1207e91f0587a6",
+      "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+      "luabind.dll": "c0fa4633dd311ea88bfc5dc0ae84161d4b45e6be3a6202d8df925bb1de50edfe",
+      "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+      "nvngx_dlss.dll": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e",
+      "nvtt.dll": "6250f933f35a93e949bc5968d170bca9062b868defb7e0704312cbe6c1039449",
+      "OpenAL32.dll": "131f9641cd1d5ea9a5f460785d4a30c021a78eb223b35d65cae467a8c658ad96",
+      "OptickCore.dll": "22bd8071a1d6c69b9c75fb172db3afc96c0f7fd865710d6ad61249b3e4879d73",
+      "RedImageTool.dll": "489de06c05fa84d9bb03584aa5d1b113501dc53bb57fd147195b7b01b6c0e320",
+      "SDL3.dll": "8a533748829b50ced9c9cb4a1e6fe141bd67e851665abd0e5cee47002ca7b9f3",
+      "soft_oal.dll": "333d1a8b34192405934229c5a50b3636d56e10b88ff3b871b1138822e770ac4f",
+      "steam_api64.dll": "eb17909a76668cf9ae0b92a618a34a50f6c73d3a6787cb4dd8ce36a8b10bfb75",
+      "tbb12.dll": "fcd2547972bc2960fcf850b0319f0cd4f8fb38527f888f263a20989f1cdfc89e",
+      "xrCompress.exe": "c3eea1b9b18e50b1d6abd44c1072f2674ab9db45ee8f37954a7356c6d4b6ae6e",
+      "xrCore.dll": "ed5a1521dd25213d1b7d2273fef75336457d795969f8bbf6f1afc0432586e1cc",
+      "xrCrashDumpHelper.exe": "53dae778a8eda969434c1a705927bc840e9e509c0d234bbf8637798e0f86ab0d",
+      "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+      "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+      "xrGame.dll": "5f661686d1cd3ae8c76a938d3db83f24b6b9f53eff9bedd862448389912b6f61",
+      "xrNetServer.dll": "b6a4cb538db5d6116f4e2be2efa47d61868d65e7160d436be14349909fbf6cc3",
+      "xrPhysics.dll": "da22726cf8c7045336d431ceeaadb8d9ea81fa10ac324003a458ad6d59d5fa22",
+      "xrRender_R1.dll": "42f91d2c89092fc1b687e8e6ecdecb657ea45891224cd37d43ab657865886aa2",
+      "xrRender_R2.dll": "27dad210bc739aea20c5d13dd0c6170b2c5c227afcafecfed5f63df113a9200d",
+      "xrRender_R4.dll": "81c462d4c9ab5d5a0252a6a95fd31078f59dc6f4d2136697c3be20199068d684",
+      "xrRHI.dll": "aa44123d3c9455d55aba0103e03a1a2f290b13a4c57f02bd1233c8debeff3779",
+      "xrScripts.dll": "9b096237cdae6e7dd2015a99fa3315286b1cef51154eae560d19b6a912998dbf",
+      "xrSound.dll": "4dc295a8e19ebdf66032363212b71b84fc70da9f218c3e175e8fc5d58e22d0f8",
+      "xrUI.dll": "c57e4c79bd084cd32c8f30e0454afea6b7b90b08a9f6546f1626b5edb46c347c",
+      "yaml-cpp.dll": "8b0d7aa32a11e14b342f8e71f96acc2631348294eecae29da581c361980b168f"
+    },
+    "actual_stage_receipt_sha256": "8eb776b7eca28694d5844ea0d53d1a9a19084d319cf242bfc6dd3b988c680260"
+  },
+  "gamedata_groups_unchanged": 63,
+  "native_manual_args": "-fsltx fsgame_wave29_normal_a01.ltx -r2",
+  "normal_stage_pending": true
+}

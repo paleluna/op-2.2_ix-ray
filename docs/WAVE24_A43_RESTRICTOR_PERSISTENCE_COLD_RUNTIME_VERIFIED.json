@@ -1,0 +1,275 @@
+{
+  "test": "Wave24 A43cold pure v2 production-only isolated corrected quest persistence separate cold reload",
+  "status": "PASS actual pure v2 save + independent cold persisted same seven exact IDs, same task/gifts/flags, initialized real active binders; official smoke PASS; no production promotion yet",
+  "native_run": {
+    "pid": 22180,
+    "started": "2026-12-24T14:39:46.4953250+03:00",
+    "ended": "2026-12-24T14:40:50.9788071+03:00",
+    "elapsed_seconds": 64.4834821,
+    "exit_code": 0,
+    "natural_exit": true,
+    "remaining_engine_pids": [],
+    "seed_after_sha256": "206a00f370146f98d91c5781147733bf516279472822be1b5b32085a6500975f",
+    "token_after_sha256": "12c8931080a7c893a36b303f650b7a97591fa404c48c7b70ee9ffa4ca2eb93fc",
+    "launch_receipt_sha256": "b8475782eb2e515b7bb86b7cea7d709af1da068ee048ee17b83257ec1dc1db2f"
+  },
+  "stage_receipt_sha256": "465e6a13847052e69acdf51415a1a84e8c1872305a11569f56e072a484e6e19f",
+  "launch_receipt_sha256": "b8475782eb2e515b7bb86b7cea7d709af1da068ee048ee17b83257ec1dc1db2f",
+  "run_status_sha256": "1790a9b62e21c5cc62982e851e9f03427768dc9e5d16f6eea606ada51face399",
+  "sealed_manifest_sha256": "e23100b43ccfdd6f64f766e76c6a19d0abc88b83267736089123635ecea3d8ec",
+  "a42_actual_success_receipt_sha256": "4a58b9c351747d14ae80f9a985f2c6494e636250b49dc9a9278794208218b5fc",
+  "a43_save_success_receipt_sha256": "13a1d2e40d401dbca13d29e77b0a51cf251f4823547dab4ab30b92cb6343c198",
+  "production_fix_exact": {
+    "bind_restrictor": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+    "xr_logic": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b",
+    "system.ltx": "0a75b112eeab6e28f39a4c7d062bcf5caefeac799e8bb16312a019b6a518ce13"
+  },
+  "seed": {
+    "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave24_questfix_a43\\savedgames\\quest43_persisted.scop",
+    "copy": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave24_questfix_a43cold\\savedgames\\quest43_persisted.scop",
+    "bytes": 3890354,
+    "sha256": "206a00f370146f98d91c5781147733bf516279472822be1b5b32085a6500975f",
+    "unchanged": true,
+    "token_sha256": "12c8931080a7c893a36b303f650b7a97591fa404c48c7b70ee9ffa4ca2eb93fc",
+    "token_content": "A43 790 206a00f370146f98d91c5781147733bf516279472822be1b5b32085a6500975f",
+    "new_saves": false
+  },
+  "final_packet_and_cold_verification": {
+    "path": "pending-candidates/wave24-quest-persistence-a43-production/verify_a43_persistence.py",
+    "sha256": "87e720b0e594fd3cd9ce5bd7746cb030786d7ee406f5356c4d0683399379fa8b",
+    "exit_code": 0,
+    "result": {
+      "status": "A43_POST_AND_SEPARATE_COLD_SAME_ID_NATIVE_PROBE_PASS",
+      "seed_sha256": "60a5e9fe7d0a82a89c8fefbaaeda848ef7618f29377c87c8c05570b4c3d2b3fc",
+      "post": {
+        "sha256": "206a00f370146f98d91c5781147733bf516279472822be1b5b32085a6500975f",
+        "bytes": 3890354,
+        "objects": 32734,
+        "actor_owned": {
+          "1": "device_torch",
+          "2": "device_pda",
+          "39456": "wpn_pm",
+          "39457": "medkit"
+        },
+        "actor_flags": {
+          "x_first_run": 63471454227230,
+          "testsak_l01_escape": 63471454227230,
+          "sidor_music": 63471454227230,
+          "global_dialogs": 63471454227230,
+          "all_spawn_fix_2": 63471454227230,
+          "all_spawn_fix_3": 63471454227230,
+          "all_spawn_fix_4": 63471454227230,
+          "esc_blockpost_normal": 63471454251500,
+          "intro_dream_done": 63471454251500,
+          "ui_talk_show": 63471454468925,
+          "zvezdochet_talk_start": 63471454491990,
+          "ui_talk_hide": 63471454492535,
+          "acv_real_fail": 63471454493205
+        },
+        "task_id": "storyline_eliminate_gunslinger",
+        "task_states": [
+          1,
+          1,
+          1
+        ],
+        "task_record_sha256": "6f404c4d840f9af478660786476552db9c7019b1952b014a3a04f5f0d254a00c",
+        "task_record_exact_baseline": true,
+        "restrictors": {
+          "buusty_dialog.koshmar_peshera": {
+            "id": 39458,
+            "state_sha256": "86aee30fea4aa67b425d54e2a1d352a39b462ec96cb445e22e58d6a468f1ef44",
+            "state_exact_prior": true,
+            "graph": 2866,
+            "node": 7033,
+            "radius": 8.0,
+            "client_data_bytes": 0,
+            "client_data_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "first_four_stringZ": []
+          },
+          "arhara_dialog.moroz_sms": {
+            "id": 39459,
+            "state_sha256": "e04c0e9475febb9943019a788dcf0d04c6880a0ed7821c88ebf6b2c84722ec2e",
+            "state_exact_prior": true,
+            "graph": 47,
+            "node": 29122,
+            "radius": 10.35,
+            "client_data_bytes": 44,
+            "client_data_sha256": "5a79c18fd769d2ab60b7f6676c322a33a4b8a293c9acf1b7f9ad6b51744ffb0d",
+            "first_four_stringZ": [
+              "<customdata>",
+              "logic",
+              "sr_idle",
+              ""
+            ]
+          },
+          "arhara_dialog.kanal_sms": {
+            "id": 39460,
+            "state_sha256": "ba00eb4f24ab049244fa3368628c84a54b3841757f81325a99b1b4ad6d4d8aaf",
+            "state_exact_prior": true,
+            "graph": 190,
+            "node": 385782,
+            "radius": 20.05,
+            "client_data_bytes": 44,
+            "client_data_sha256": "5a79c18fd769d2ab60b7f6676c322a33a4b8a293c9acf1b7f9ad6b51744ffb0d",
+            "first_four_stringZ": [
+              "<customdata>",
+              "logic",
+              "sr_idle",
+              ""
+            ]
+          },
+          "arhara_dialog.garbage_adren_sms": {
+            "id": 39461,
+            "state_sha256": "4faf9558ed88350151e7c1b06dc59f697ad884c107a7c335e2631be3b85f8cf7",
+            "state_exact_prior": true,
+            "graph": 318,
+            "node": 59896,
+            "radius": 12.05,
+            "client_data_bytes": 0,
+            "client_data_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "first_four_stringZ": []
+          },
+          "arhara_dialog.gar_naemn_grup1_sms": {
+            "id": 39462,
+            "state_sha256": "2e0b94148407d29563d45351f52dcbec1d228143eb91fe638ea06e1bd5b48ff1",
+            "state_exact_prior": true,
+            "graph": 374,
+            "node": 301238,
+            "radius": 8.75,
+            "client_data_bytes": 0,
+            "client_data_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "first_four_stringZ": []
+          },
+          "arhara_dialog.lysyi_sms": {
+            "id": 39463,
+            "state_sha256": "a9db47267748c2dca9724ed6b686e7441e61ffe7ac7e10862c4fd222ce28fb5c",
+            "state_exact_prior": true,
+            "graph": 359,
+            "node": 200762,
+            "radius": 20.05,
+            "client_data_bytes": 0,
+            "client_data_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "first_four_stringZ": []
+          },
+          "arhara_dialog.sidor_piyn_sms1": {
+            "id": 790,
+            "state_sha256": "69f32cd71e07487473e29c2ea5ecd00a5c1b1a9efe0a5d52456b8e7ce926a665",
+            "state_exact_prior": true,
+            "graph": 7,
+            "node": 10444,
+            "radius": 2.2,
+            "client_data_bytes": 44,
+            "client_data_sha256": "74d08bdfef3c8edf8fa09b1a6a826ea645bea614e77fe94813626a0390484425",
+            "first_four_stringZ": [
+              "<customdata>",
+              "logic",
+              "sr_idle",
+              ""
+            ]
+          }
+        },
+        "marshal_delayed_literal_count": 0
+      },
+      "expected_cold_token": "A43 790 206a00f370146f98d91c5781147733bf516279472822be1b5b32085a6500975f",
+      "limitations": "Runtime official clean exits and staged exact v2 fix verified separately. Marshal callback literal count is evidence only; original actual Sidor count and same ID across cold independently checked."
+    }
+  },
+  "log": {
+    "name": "ixray-2026.12.24-14.39.47-denis.log",
+    "bytes": 34451,
+    "sha256": "74433c556e79d325fd1f374d19c862b0b2a64faffc57e448b53dab05829d049e",
+    "lines": 736,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 9137 ms": [
+        724
+      ],
+      "[OP22 LOADING]": [
+        725
+      ],
+      "AUTOPAUSE_REAL_RESUME_PASS": [
+        729
+      ],
+      "[autotest] frames=300 errors=0": [
+        733
+      ],
+      "[autotest] RESULT: PASS": [
+        736
+      ],
+      "FATAL ERROR": [],
+      "SCRIPT RUNTIME ERROR": [],
+      "STACK TRACE": [],
+      "* Saving spawns...": [],
+      "* Saving objects...": [],
+      "is successfully saved to file": []
+    }
+  },
+  "csv": {
+    "rows": 300,
+    "bytes": 20979,
+    "sha256": "0fa41fabc007f0f2cb5c23173c26474ef24537dfcba20174a2191afe70453dbe"
+  },
+  "autopause": {
+    "sha256": "129e55082a315332c070c3249e85fece9efaa44e5670ec147f63b57ecd6f3ca7",
+    "lines": [
+      "PAUSE_READY actual child/sound/paused frame=112 level=l01_escape play_sounds=true sound=1.000000/1.000000/1.000000",
+      "PAUSE_CAPTURE_REQUEST frame=112 epoch=1798112400",
+      "DIRECT_REAL_RECEIVER_DISPATCH once frame=127 dik=44 original OnKeyboard WINDOW_KEY_PRESSED; not SDL",
+      "DIRECT_RECEIVER_RETURN consumed=true; await original state restoration",
+      "AUTOPAUSE_REAL_RESUME_PASS frame=130 actor=0 level=l01_escape native not paused/HUD/no receiver, original handlers+volumes restored"
+    ]
+  },
+  "probe": {
+    "sha256": "c4ad7e99aa5f606062b9507895e0a6bf4a05b974ea947f518fb74ec55bb2c54e",
+    "lines": [
+      "A43_BEGIN mode=cold no_quest_setters=true",
+      "A43_OFFLINE_NATIVE_REGISTRY id=39458 client=false frame=311",
+      "A43_ACTIVE_NATIVE_BINDER id=39459 client=true inside=false ini=<customdata> logic=logic active_section=sr_idle active_scheme=sr_idle frame=311",
+      "A43_ACTIVE_NATIVE_BINDER id=39460 client=true inside=false ini=<customdata> logic=logic active_section=sr_idle active_scheme=sr_idle frame=311",
+      "A43_OFFLINE_NATIVE_REGISTRY id=39461 client=false frame=311",
+      "A43_OFFLINE_NATIVE_REGISTRY id=39462 client=false frame=311",
+      "A43_OFFLINE_NATIVE_REGISTRY id=39463 client=false frame=311",
+      "A43_ACTIVE_NATIVE_BINDER id=790 client=true inside=false ini=<customdata> logic=logic active_section=sr_idle active_scheme=sr_idle frame=311",
+      "A43_EXACT_STATE phase=AFTER_RELOAD six=39458,39459,39460,39461,39462,39463 sidor=790 delayed_count=1 gifts=39456,39457 task=1,1,1 actual_flags=true frame=311",
+      "A43_COLD_SAME_IDS_ACTIVE_PASS sidor=790 no_save=true",
+      "A43_PERSISTENCE_DONE PASS mode=cold reason=cold_read_only_exact_seven_and_task frame=311 save_requested=false"
+    ]
+  },
+  "observer": {
+    "sha256": "40d9c0e9fda79771880a23374d1598248dfd890364d7d16558595fb28a9e9ee6",
+    "phases": [
+      "AFTER_RELOAD"
+    ]
+  },
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "bytes": 8294418,
+      "sha256": "b5b060e996dc7a278f57c71301006fa7cdcf804631e6913a9d824098f7cafc64",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "lossless_rgb_png_sha256": "d5990945609ffe0060b3cfb63ca59dcd8d803c6d8c5ef5da77289ad90bb9d741",
+      "png_path": ".local\\reports\\runtime\\wave24-questfix-a43cold-autotest_0000.png"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "17545ea8261d849336a8aa8bdf7436bcdcf0857264a974a8569c73341037a50f",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "lossless_rgb_png_sha256": "ed3dec928041700af29db69fa04b077bc03dedc45f300d283b6313d3f77cbaa2",
+      "png_path": ".local\\reports\\runtime\\wave24-questfix-a43cold-autotest_0150.png"
+    }
+  ],
+  "visual_scope": "actual native final TGA 0150 lossless RGB preview manually viewed: real Cordon road/world landscape, HUD/minimap/hot slots, visible loaded PM (8/0) and native PDA notification; not intro/loading screenshot",
+  "limits": [
+    "Only isolated pure v2 opt-in save/cold regression, no production activation. No A42 diagnostic hooks in production binder. Exact actual state and raw client data persist, separate cold no new save. Real completed-nil cleanup control still pending.",
+    "No physical SDL input, broad campaign, or full quest behavior claim. Only original pause receiver; cold no save or quest state mutation."
+  ]
+}

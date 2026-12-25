@@ -1,0 +1,35 @@
+{
+  "status": "SEALED_PASSIVE_TEST_ONLY_FULL33_COLD_MESSAGES_OBSERVER_NO_ACTIVE_SOURCE_BUILD_STAGE_LAUNCH",
+  "base_full33_manifest_sha256": "b90fc1fceea388446f5d4babfffd3d06b457fe0013aeb727c18ad5e3ad91411d",
+  "native_file": "src/xrGame/ui/UIMessagesWindow.cpp",
+  "pre_sha256": "79f0b0657fcc4958f09be6c0a068c8af1dd7da342384730249318ae146d2c839",
+  "post_sha256": "c0ad0b0240f379ec6848ddd7123d5f0d3688b65f2522eb97370269b47f501540",
+  "patch_sha256": "c07004dfc4940dc51b24203ddcd958a1c5cb1c1bba389e417f0eb80a84f420cc",
+  "before_exact_on_current_source": true,
+  "git_apply_check_exit": 0,
+  "reverse_insertions_exact": true,
+  "gate": "legacy_ui_profile_messages_probe exact true plus actual LegacyUIFullRosterEnabled() and 5 exact VFS aliases F33-08 or F33-15 a01 (no mixed case)",
+  "scope": "Only real CUIMessagesWindow::Init existing SP branch after original InitScrollView(sp_log_list), no second resolve, no native state setter, no news, no recreation; actual public CXml m_xml_file_name, actual CUIGameLog local and absolute rect, actual parent/shown/pad, actual applied HUD and frame, max4 per process. Original stock path untouched absent/blank/false. Test observer distinct binary only and not included in production Full33.",
+  "acceptance": "Warm initial constructor default_hud path and original rect, no additional constructor after Apply target; genuine cold/new native CUI creation has exactly actual chosen cop_v2/serafim selected XML path and real geometry. No claim about hot replacement. Require native actual log, no fabricated news, 300/0 and independent geometry/source comparison.",
+  "source_model": {
+    "path": "gate_alias_exact_model.cpp",
+    "sha256": "6f709a8fdf15512ed03fb329e3cfe7ab6f49520f2de9037861daaca0ffa59bb2",
+    "execution": "actual standalone MSVC compile0 run0 all8 exact alias cases",
+    "receipt_sha256": "92412c7043a062cfe79c1bbfe8951b736eabf9a40ed5ed058481d7eed536fbbf"
+  },
+  "required_fixture_patches": [
+    "F33-08 and F33-15 exact source-only fixtures (new immutable seal adds only test alias gate)",
+    "Actual test-only observer bin after independent review/root GO; do not modify current production/pilot source"
+  ],
+  "previous_pending_sha256": "38f3e0ebcce3054b51eb7d562be2a4c712455de1c978168e9f73df93b35c439d",
+  "current_contracts": {
+    "src/xrCore/FormatParsers/XML/xrXMLParser.h": "2174a948ef51b64d443cccba98e2a00d9c209ddbece07b97492fc10dc87abb80",
+    "src/xrCore/FormatParsers/XML/xrXMLParser.cpp": "59e06a3189d538da129b559c45e3224a0ac0395bf90dea70d8206930cad55779",
+    "src/xrUI/Widgets/UIWindow.h": "712ab4052773ea4f8451010a72b849793f8ab0162764e13056fc076f50c5bb5a",
+    "src/xrUI/Widgets/UIWindow.cpp": "de38b9efcea5661a2489ee7508be9a8e48093d5fb069aae3a04772acb5dd33b6",
+    "src/xrUI/Widgets/UIScrollView.h": "aab2e761e5f178edfe7ca3d5f7a1aca4b1ec026113cd889c4ef7875113e7600c",
+    "src/xrGame/ui/UIGameLog.h": "47b9b9817a60911fb80c57677897824f029e0300aec06149bd2152d06eb7133f",
+    "src/xrGame/ui/UIGameCustom.cpp": "509e9386943d98f6d89945c523475e9ba56c160595a96e4211b8599063de515f"
+  },
+  "future_full33_header_sha256": "8cb63fbd1a72ca2acb4b323a129ad51f48557afcb28ff42309a9e34f588eed4c"
+}

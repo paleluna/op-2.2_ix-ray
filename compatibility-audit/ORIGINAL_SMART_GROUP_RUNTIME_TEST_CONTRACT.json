@@ -1,0 +1,723 @@
+{
+  "negative_raw_control": {
+    "actor_distance_m": 326.395,
+    "common": null,
+    "decoded_script_state_exact_end": true,
+    "duration_end": null,
+    "graph": 183,
+    "gulag_working": false,
+    "id": 6318,
+    "idle_end": null,
+    "members": [],
+    "name": "esc_farm_lager",
+    "native_state_prefix_bytes": 161,
+    "node": 270745,
+    "position": [
+      -6.175491809844971,
+      0.6381146907806396,
+      256.789794921875
+    ],
+    "respawner_ids": [],
+    "respawner_present": false,
+    "respawner_time": null,
+    "section": "smart_terrain",
+    "state_bytes": 165,
+    "state_sha256": "763bd9ea3fb4a9b32491a10e1a73d7b4708d97854ee49b988072119f04a66788",
+    "story_id": 4294967295
+  },
+  "optional_single_member_control": {
+    "actor_distance_m": 86.179,
+    "common": {
+      "casualties": 0,
+      "job_count": 1,
+      "job_timers": [
+        [
+          355210,
+          0,
+          0
+        ]
+      ],
+      "npc_count": 1,
+      "population": 1,
+      "population_comed": 1,
+      "population_locked": false,
+      "population_nonexclusive": 0,
+      "state": 0,
+      "state_begin": [
+        2012,
+        5,
+        1,
+        7,
+        35,
+        55,
+        105
+      ]
+    },
+    "decoded_script_state_exact_end": true,
+    "duration_end": [
+      2013,
+      6,
+      22,
+      0,
+      35,
+      55,
+      105
+    ],
+    "graph": 108,
+    "gulag_working": true,
+    "id": 6391,
+    "idle_end": null,
+    "members": [
+      {
+        "actor_distance_m": 207.078,
+        "begin_job": true,
+        "didnt_begin_job": false,
+        "exclusive": true,
+        "graph": 47,
+        "id": 6392,
+        "job_index": 1,
+        "name": "esc_kostya",
+        "native_health": 3.0,
+        "native_smart_id": 6391,
+        "native_task_reached": false,
+        "native_team_squad_group": [
+          5,
+          0,
+          0
+        ],
+        "original_group": 0,
+        "original_squad": 0,
+        "position": [
+          -223.96841430664062,
+          -20.430004119873047,
+          -153.41819763183594
+        ],
+        "section": "stalker_sakharov",
+        "state_sha256": "b7855fac96b98d4a1f55e9b3b0218e00c8c605de006e33871d2ad1593b2c9836",
+        "stay_end": [
+          2013,
+          6,
+          22,
+          0,
+          35,
+          55,
+          105
+        ]
+      }
+    ],
+    "name": "esc_new_lager",
+    "native_state_prefix_bytes": 127,
+    "node": 274319,
+    "position": [
+      -2.33667254447937,
+      -16.95651626586914,
+      -147.32437133789062
+    ],
+    "respawner_ids": [],
+    "respawner_present": false,
+    "respawner_time": null,
+    "section": "smart_terrain",
+    "state_bytes": 182,
+    "state_sha256": "ef0b0e3af66d1001d71d9ea7973b10c8d4b499aa3a078490ddcdcb67e898807b",
+    "story_id": 4294967295
+  },
+  "pass_gate": {
+    "group_assertion": "Exact 5363 group 10 server reciprocal members with same original group/squad/exclusive flags and job index/begun/didnt-begin if no legitimate job change; group counters coherent; record natural changes separately and downgrade coverage. Do not assert population_comed==active by definition.",
+    "minimum": "One actual same member full native online/offline cycle + same exact group and stable roster, no observer-manufactured state + actual named save raw and separate cold+natural online identity. Other members actual behavior counts individually, not assumed.",
+    "must_not_claim": "Campaign or Seryi/Bes/Krot quest completion, all ALife groups, authored injury/combat/respawn, physical input or original runtime launch."
+  },
+  "primary": {
+    "actor_distance_m": 188.237,
+    "common": {
+      "casualties": 0,
+      "job_count": 29,
+      "job_timers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          341700,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          334630,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          158220,
+          0,
+          0
+        ],
+        [
+          332930,
+          0,
+          0
+        ],
+        [
+          332930,
+          0,
+          0
+        ],
+        [
+          332930,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          332930,
+          0,
+          0
+        ],
+        [
+          332930,
+          0,
+          0
+        ],
+        [
+          334630,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          334630,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "npc_count": 10,
+      "population": 10,
+      "population_comed": 10,
+      "population_locked": false,
+      "population_nonexclusive": 1,
+      "state": 0,
+      "state_begin": [
+        2012,
+        5,
+        1,
+        7,
+        32,
+        37,
+        610
+      ]
+    },
+    "decoded_script_state_exact_end": true,
+    "duration_end": [
+      2013,
+      6,
+      21,
+      23,
+      32,
+      37,
+      610
+    ],
+    "graph": 61,
+    "gulag_working": true,
+    "id": 5363,
+    "idle_end": null,
+    "members": [
+      {
+        "actor_distance_m": 153.743,
+        "begin_job": true,
+        "didnt_begin_job": false,
+        "exclusive": true,
+        "graph": 45,
+        "id": 5306,
+        "job_index": 17,
+        "name": "esc_lager1",
+        "native_health": 1.0,
+        "native_smart_id": 5363,
+        "native_task_reached": false,
+        "native_team_squad_group": [
+          5,
+          1,
+          5
+        ],
+        "original_group": 5,
+        "original_squad": 1,
+        "position": [
+          -166.62039184570312,
+          -19.961223602294922,
+          -147.8789520263672
+        ],
+        "section": "stalker",
+        "state_sha256": "712e88e7c4132061a318cc19072423614562119df81ce535f20571a0c841a0df",
+        "stay_end": [
+          2013,
+          6,
+          21,
+          23,
+          35,
+          32,
+          465
+        ]
+      },
+      {
+        "actor_distance_m": 187.084,
+        "begin_job": true,
+        "didnt_begin_job": false,
+        "exclusive": true,
+        "graph": 46,
+        "id": 5313,
+        "job_index": 19,
+        "name": "esc_lager2",
+        "native_health": 1.0,
+        "native_smart_id": 5363,
+        "native_task_reached": false,
+        "native_team_squad_group": [
+          5,
+          1,
+          5
+        ],
+        "original_group": 5,
+        "original_squad": 1,
+        "position": [
+          -204.4252471923828,
+          -20.521968841552734,
+          -147.96640014648438
+        ],
+        "section": "stalker",
+        "state_sha256": "d8b0f4cca97e20aaae9422f71dc790c1dda4f92ea1dd08925daf00b89ae2a78a",
+        "stay_end": [
+          2013,
+          6,
+          22,
+          0,
+          35,
+          32,
+          465
+        ]
+      },
+      {
+        "actor_distance_m": 185.694,
+        "begin_job": true,
+        "didnt_begin_job": false,
+        "exclusive": true,
+        "graph": 65,
+        "id": 5320,
+        "job_index": 18,
+        "name": "esc_lager3",
+        "native_health": 1.0,
+        "native_smart_id": 5363,
+        "native_task_reached": false,
+        "native_team_squad_group": [
+          5,
+          1,
+          5
+        ],
+        "original_group": 5,
+        "original_squad": 1,
+        "position": [
+          -212.25474548339844,
+          -19.846662521362305,
+          -124.38848876953125
+        ],
+        "section": "stalker",
+        "state_sha256": "1b385ba51ea4cc9e31c4e96ac287ecd0b6637dc780d4b1c22d638ba73709777e",
+        "stay_end": [
+          2013,
+          6,
+          22,
+          0,
+          35,
+          32,
+          465
+        ]
+      },
+      {
+        "actor_distance_m": 188.348,
+        "begin_job": true,
+        "didnt_begin_job": false,
+        "exclusive": true,
+        "graph": 61,
+        "id": 5327,
+        "job_index": 21,
+        "name": "esc_lager4",
+        "native_health": 1.0,
+        "native_smart_id": 5363,
+        "native_task_reached": false,
+        "native_team_squad_group": [
+          5,
+          1,
+          5
+        ],
+        "original_group": 5,
+        "original_squad": 1,
+        "position": [
+          -208.5274658203125,
+          -20.05535316467285,
+          -141.99484252929688
+        ],
+        "section": "stalker",
+        "state_sha256": "2c897ddb171ef1711d0867bce949c013befc8d82093dbc4dd1e0466314478688",
+        "stay_end": [
+          2013,
+          6,
+          21,
+          23,
+          35,
+          32,
+          465
+        ]
+      },
+      {
+        "actor_distance_m": 188.348,
+        "begin_job": true,
+        "didnt_begin_job": false,
+        "exclusive": true,
+        "graph": 61,
+        "id": 5333,
+        "job_index": 22,
+        "name": "esc_lager5",
+        "native_health": 1.0,
+        "native_smart_id": 5363,
+        "native_task_reached": false,
+        "native_team_squad_group": [
+          5,
+          1,
+          5
+        ],
+        "original_group": 5,
+        "original_squad": 1,
+        "position": [
+          -208.5274658203125,
+          -20.05535316467285,
+          -141.99484252929688
+        ],
+        "section": "stalker",
+        "state_sha256": "4c94f31cc1da8446264ce3b85de3fbe90015a5bdacdb96541e698f5a87798309",
+        "stay_end": [
+          2013,
+          6,
+          22,
+          0,
+          35,
+          32,
+          465
+        ]
+      },
+      {
+        "actor_distance_m": 188.348,
+        "begin_job": true,
+        "didnt_begin_job": false,
+        "exclusive": true,
+        "graph": 61,
+        "id": 5340,
+        "job_index": 23,
+        "name": "esc_lager6",
+        "native_health": 1.0,
+        "native_smart_id": 5363,
+        "native_task_reached": false,
+        "native_team_squad_group": [
+          5,
+          1,
+          5
+        ],
+        "original_group": 5,
+        "original_squad": 1,
+        "position": [
+          -208.5274658203125,
+          -20.05535316467285,
+          -141.99484252929688
+        ],
+        "section": "stalker",
+        "state_sha256": "b1b3f4dceff84af6cbb438aedca0163512acf6b0c5e54e04bcf7989192600055",
+        "stay_end": [
+          2013,
+          6,
+          22,
+          0,
+          35,
+          33,
+          815
+        ]
+      },
+      {
+        "actor_distance_m": 197.353,
+        "begin_job": true,
+        "didnt_begin_job": false,
+        "exclusive": true,
+        "graph": 62,
+        "id": 5348,
+        "job_index": 25,
+        "name": "esc_lager7",
+        "native_health": 1.0,
+        "native_smart_id": 5363,
+        "native_task_reached": false,
+        "native_team_squad_group": [
+          5,
+          1,
+          5
+        ],
+        "original_group": 5,
+        "original_squad": 1,
+        "position": [
+          -221.55398559570312,
+          -19.626911163330078,
+          -133.4155731201172
+        ],
+        "section": "stalker",
+        "state_sha256": "65f2019f37f4a42abcce5fbb217e92eabb8643c5c65abef2fb6a607712a70ff4",
+        "stay_end": [
+          2013,
+          6,
+          22,
+          0,
+          35,
+          33,
+          815
+        ]
+      },
+      {
+        "actor_distance_m": 178.476,
+        "begin_job": true,
+        "didnt_begin_job": false,
+        "exclusive": true,
+        "graph": 57,
+        "id": 5356,
+        "job_index": 8,
+        "name": "esc_wolf",
+        "native_health": 2.0,
+        "native_smart_id": 5363,
+        "native_task_reached": false,
+        "native_team_squad_group": [
+          5,
+          1,
+          5
+        ],
+        "original_group": 5,
+        "original_squad": 1,
+        "position": [
+          -199.87017822265625,
+          -19.887737274169922,
+          -137.1090545654297
+        ],
+        "section": "stalker_antisniper",
+        "state_sha256": "3fd2d886d1ec89286653973a140835ba746055f4217c098ff1cb7a7ec1cbd161",
+        "stay_end": [
+          2013,
+          6,
+          22,
+          0,
+          35,
+          33,
+          815
+        ]
+      },
+      {
+        "actor_distance_m": 178.476,
+        "begin_job": true,
+        "didnt_begin_job": false,
+        "exclusive": true,
+        "graph": 57,
+        "id": 5646,
+        "job_index": 5,
+        "name": "esc_stalker_fanat",
+        "native_health": 2.0,
+        "native_smart_id": 5363,
+        "native_task_reached": false,
+        "native_team_squad_group": [
+          5,
+          1,
+          5
+        ],
+        "original_group": 5,
+        "original_squad": 1,
+        "position": [
+          -199.87017822265625,
+          -19.887737274169922,
+          -137.1090545654297
+        ],
+        "section": "stalker_antisniper",
+        "state_sha256": "b070b24e0ec9a8b62f2d2311e681aa5a48aaa6386898e9c807d6e4d192b43123",
+        "stay_end": [
+          2013,
+          6,
+          22,
+          0,
+          35,
+          40,
+          850
+        ]
+      },
+      {
+        "actor_distance_m": 206.895,
+        "begin_job": true,
+        "didnt_begin_job": false,
+        "exclusive": false,
+        "graph": 47,
+        "id": 37890,
+        "job_index": 16,
+        "name": "esc_stalker_respawn_237890",
+        "native_health": 1.0,
+        "native_smart_id": 5363,
+        "native_task_reached": false,
+        "native_team_squad_group": [
+          5,
+          0,
+          0
+        ],
+        "original_group": 0,
+        "original_squad": 0,
+        "position": [
+          -226.00326538085938,
+          -20.27869987487793,
+          -148.3218231201172
+        ],
+        "section": "esc_stalker_respawn_2",
+        "state_sha256": "eb45cf31eb130538caca9c8747364a3e05852401b89ac7475654401f3caa726b",
+        "stay_end": [
+          2013,
+          6,
+          22,
+          0,
+          32,
+          37,
+          610
+        ]
+      }
+    ],
+    "name": "esc_lager",
+    "native_state_prefix_bytes": 113,
+    "node": 44622,
+    "position": [
+      -208.55120849609375,
+      -20.0917911529541,
+      -141.6495819091797
+    ],
+    "respawner_ids": [],
+    "respawner_present": false,
+    "respawner_time": null,
+    "section": "smart_terrain",
+    "state_bytes": 648,
+    "state_sha256": "32cf01d0617749c49f326ea59a1b99522dd7a4544c088bd54784edaeb68980ba",
+    "story_id": 4294967295
+  },
+  "real_seed": {
+    "actor_health": 0.46146851778030396,
+    "actor_position": [
+      -35.56383514404297,
+      -10.14545726776123,
+      -68.10038757324219
+    ],
+    "bytes": 3933410,
+    "no_mutation_verified": true,
+    "path": "_appdata_ixray_wave20_globalwnd_a04/savedgames/12334.scop",
+    "registry_count": 33252,
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+  },
+  "runtime_plan": [
+    "Isolated DEV clone+copy exact source seed; exclusive runner; no original game, no current active install changes. Actual normal native loading/HUD and readiness. Observer must not call get_gulag_by_name or initialize_if_needed: inspect existing db.zone_by_name entry, server_object(5363), existing strn.gulag, and actual native level objects. An absent online db zone while far is allowed, but do not claim a missing group passed.",
+    "Safety gate: seed actor HP about0.461, actual game dog/hazard static nearby previously detected; inspect native live health and safe ordinary route, no generated health flags, teleport, artificial hazards, combat test or quest action; abort/PARTIAL if live safety or route prevents natural movement. Use ordinary in-engine actions or later user-play actual safe relocation only; no direct switch permission/distance overrides or forced smart registration. No Computer Use unless root separately judges necessary.",
+    "At baseline record actual native group id/name, server relationship plus exact reciprocal member IDs, current native client presence and actual gulag Object[id] representation (`true` offline/native object online), actual job index/begun/didnt-begin and counters. Raw seed roster is 10 genuine members; native task_reached false for these is a separate field, not begin_job=false. Do not equate group center distance with member online state.",
+    "Approach/leave actual camp via normal navigable route, observe at least one same genuine member naturally transition both ways (offline->online->offline or online->offline->online); prefer all available members but report exact per-member count. Observe actual object online only when real native client id matches same persisted server id; offline Object=true retains member. No synthetic NPC, forced office/job, direct Lua binder or fake info flags. If any authored legitimate job reassignment, injury, departure, respawn or story event occurs, record exact event/IDs and keep stable-cycle assertion PARTIAL rather than patching original behavior.",
+    "After observed cycle and stable quiet readiness, issue one ordinary legal named save in isolated profile; independent raw parser exact SLocation smart state roster, group persisted member id/name/section, reciprocal native smart id, per-member job/begun/didnt-begin, counters and job fields. Ordinary state timers can change with game clock; do not compare whole raw state hash as the acceptance criterion. No direct serializer calls.",
+    "End naturally; separate cold load exact output SHA. Check true persisted working group and same membership/reciprocal ids/job bits without observer initialization. On real online return require actual native client identity and appropriate Object representation; if not reachable, report cold only, not full lifecycle. Confirm no new group or duplicated member/reattachment; no forced quest outcome.",
+    "Optional 6391 one member Kostya real group near same camp, proof separate only if naturally reachable. Negative 6318 esc_farm_lager raw working=false; do not create or treat absent/inactive count0 as success."
+  ],
+  "schema": "op22.original-smart-group-runtime-contract.v1",
+  "scope": "Representative genuine Cordon smart-terrain online/offline/cold persistence only, not story completion; no original launch, no source changes or direct native lifecycle forcing. Current IX agent may implement an isolated fixture later.",
+  "sources": {
+    "original_alife_config": "gamedata.dbz_patch/config/alife.ltx SHA1bd89469affc0331bc3efd6c091e782403e26cde8ff1cb4f880351329174c652 switch_distance160m factor0.1 objects_per_update6. Actual online state not inferred from distance.",
+    "original_conditions": "gamedata.dbz_patch/scripts/xr_conditions.script SHA8205c290608d545cad627e7790ed562e6426009124dd8f2fcdb166d1f651f549 lines414-474,818-828",
+    "original_effective_smart_terrain": "gamedata.dbz_patch/scripts/cse/smart_terrain.script SHA99bc64e474ad3e797f3b1217c11888e8b1f7ef5cfa90f8b949e43779cd292e4f lines137-169,192-233,671-708,714-748",
+    "original_gulag": "gamedata.db_bdata_0/scripts/xr_gulag.script SHA10da09e4f3f61e5caf03bf65e45ab0bc31dd6dd6129114ba836f0b58e42e5b3d lines269-337,342-411,891-977,1233-45",
+    "parser": "pending-candidates/wave13-v137-runtime/v137_runtime_fixture.py",
+    "parser_sha256": "d8ba4d1f31ca23ef2623d3c5c3d1971aae467abfc0c2d70e56450b2ba31527be",
+    "v137_raw_contract": "Native base SpaceRestrictor shape prefix + original smart_terrain STATE_Write, CTime variable 1/8 bytes lua_ext.script753-779; native HumanStalker CSE Trader/Monster fields reciprocal smart id read strictly."
+  },
+  "status": "READ_ONLY_REAL_SEED_PREFLIGHT_VERIFIED_RUNTIME_NOT_RUN"
+}

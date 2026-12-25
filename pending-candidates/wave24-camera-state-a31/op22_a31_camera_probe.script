@@ -1,0 +1,215 @@
+-- Wave24 a31 isolated authored camera state probe. Explicit one synthetic item prerequisite only, no Fire or quest writes.
+local APP="_appdata_ixray_wave24_cameraprobe_a31"
+local SCRIPTS="_op22_wave24_cameraprobe_scripts_a31"
+local CONFIG="_op22_wave24_cameraprobe_configs_a31"
+local MARK=APP.."/op22_cameraprobe_a31.probe"
+local run={phase="init",done=false,started=false,ticks=0,stable=0,pressed={},events={},spawned=false,binder_spawn=false,binder_update=false}
+local ALLOW={kWPN_2=true}
+local function norm(s)
+    if type(s)~="string" then return "" end
+    s=s:gsub("\\","/"):lower():gsub("/+$","")
+    while s:sub(1,2)=="./" do s=s:sub(3) end
+    return s
+end
+local function guard()
+    local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+    local function exact(n,rel)
+        if not fs:path_exist(n) then return false end
+        local p=norm(fs:update_path(n,""))
+        return p==rel or (root~="" and p==root.."/"..rel)
+    end
+    return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and
+        exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and
+        exact("$screenshots$",APP.."/screenshots") and exact("$logs$",APP.."/logs") and
+        exact("$game_settings$",APP.."/settings") and save_extension()==".scop"
+end
+local function emit(s)
+    assert(guard(),"action probe alias refused")
+    local f=assert(io.open(MARK,"a"));f:write(s.."\n");f:close()
+end
+local function now() return device().dwtime_continual end
+local function frame() return device().frame end
+local function finite(n) return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function point(a)
+    local p=a:position();if not p or not finite(p.x) or not finite(p.y) or not finite(p.z) then return end
+    return {x=p.x,y=p.y,z=p.z}
+end
+local function distance(a,b)
+    return math.sqrt((a.x-b.x)^2+(a.y-b.y)^2+(a.z-b.z)^2)
+end
+local function horizontal(a,b) return math.sqrt((a.x-b.x)^2+(a.z-b.z)^2) end
+local function actor_ready(a)
+    return level.present() and db and db.actor and a and a:id()==db.actor:id() and a:alive() and
+        game_is_running() and app_ready() and device().precache_frame==0 and
+        not game.has_active_tutorial() and not a:is_talking()
+end
+local function live(a)
+    return actor_ready(a) and not device():is_paused()
+end
+local function normal(a)
+    return live(a) and level.is_ui_shown() and not level.main_input_receiver() and
+        not a:has_info("actor_cant_move") and not a:has_info("paused_on_load") and
+        not is_god_mode() and get_console():get_bool("g_no_clip")==false
+end
+local function real(a,mask) return a:get_movement_state(EMovementStates.eReal,mask) end
+local function wish(a,mask) return a:get_movement_state(EMovementStates.eWishful,mask) end
+local function quiet(a)
+    return not real(a,EMoveCommand.mcAnyMove) and not real(a,EMoveCommand.mcSprint) and
+        not real(a,EMoveCommand.mcJumpSeq) and not wish(a,EMoveCommand.mcSprint) and not wish(a,EMoveCommand.mcJump) and not wish(a,EMoveCommand.mcAnyMove)
+end
+local function clear_keys()
+    for _,n in ipairs({"kFWD","kBACK","kL_STRAFE","kR_STRAFE","kLEFT","kRIGHT","kUP","kDOWN","kJUMP",
+        "kCROUCH","kACCEL","kINVENTORY","kWPN_2","kQUIT","kUSE","kPDA","kQUICK_SAVE","kQUICK_LOAD","kWPN_FIRE","kWPN_ZOOM"}) do
+        local id=key_bindings[n]
+        if type(id)=="number" and any_binded_key_for_action_pressed_c(id)~=false then return false end
+    end
+    for _,n in ipairs({"DIK_MOUSE_1","DIK_MOUSE_2","DIK_MOUSE_3","DIK_X"}) do
+        local k=DIK_keys[n];if type(k)~="number" or key_state(k)~=false then return false end
+    end
+    return true
+end
+local function bound(name)
+    if not ALLOW[name] then return end
+    local id=key_bindings[name]
+    if type(id)~="number" or level.is_block_action(id)~=false or any_binded_key_for_action_pressed_c(id)~=false then return end
+    for slot=0,1 do
+        local k=bind_to_dik(id,slot)
+        if type(k)=="number" and k>0 and dik_to_bind(k)==id and key_state(k)==false then
+            return k,id
+        end
+    end
+end
+local function release_all()
+    local ok=true;local n=0
+    for k in pairs(run.pressed) do
+        local released=pcall(level.release_action,k);ok=ok and released;n=n+1
+    end
+    run.pressed={}
+    return ok,n
+end
+local function press(name,with_hold)
+    if not guard() or not clear_keys() then return false,"scope_or_physical_input" end
+    local k,id=bound(name);if not k then return false,"binding_or_block" end
+    run.pressed[k]=true
+    local ok,err=pcall(level.press_action,k)
+    if not ok then release_all();return false,tostring(err) end
+    if with_hold then
+        local held,msg=pcall(level.hold_action,k)
+        if not held then release_all();return false,tostring(msg) end
+    else
+        local released=release_all()
+        if not released then return false,"release_error" end
+    end
+    emit(string.format("ACTION_REQUEST name=%s action=%d dik=%d hold=%s frame=%d",name,id,k,tostring(with_hold==true),frame()))
+    return true
+end
+local function condition_safe(a)
+    local hp,rad,psy=a.health,a.radiation,a.psy_health
+    if not finite(hp) or not finite(rad) or not finite(psy) or hp<=0 or not a:alive() then
+        return false,"invalid_or_dead_condition"
+    end
+    if a:enemy_see_actor()~=false then return false,"enemy_visibility" end
+    if run.hp and hp<run.hp-.003 or run.rad and rad>run.rad+.015 or run.psy and psy<run.psy-.015 then
+        emit(string.format("CONDITION_ABORT hp=%.9f rad=%.9f psy=%.9f previous_hp_max=%.9f previous_rad_min=%.9f previous_psy_max=%.9f",hp,rad,psy,run.hp,run.rad,run.psy))
+        return false,"actual_damage_or_exposure"
+    end
+    run.hp=math.max(run.hp or hp,hp);run.rad=math.min(run.rad or rad,rad);run.psy=math.max(run.psy or psy,psy)
+    return true
+end
+
+local FLAGS={"zvezdochet_talk_start","foto_strelok_start","foto_strelok_done","fotograf_detector_start","volna_foto_start","bar_dolg_petrenko_electra_flash_start","petrenko_foto_embrion1","petrenko_foto_embrion2","dolgovyazyi_fot_upgrade"}
+local function flag_snapshot(a)local t={}for _,k in ipairs(FLAGS)do t[#t+1]=k..":"..tostring(a:has_info(k))end;return table.concat(t,",")end
+local function valid_camera(o)
+ return o and o:section()=="wpn_fot" and run.camera and o:id()==run.camera
+end
+local function finish(a,result,reason)
+ if run.done then return end;run.done=true
+ local ok,n=true,0;if guard() and level.present() then ok,n=release_all() end
+ if run.started and guard() then emit(string.format("CAMERAPROBE_DONE %s reason=%s camera=%s spawn=%s update=%s native_showing=%s native_hidden=%s callback_showing=%d callback_hidden=%d flags_same=%s release_ok=%s cleanup=%d no_fire=true",result,reason,tostring(run.camera),tostring(run.binder_spawn),tostring(run.binder_update),tostring(run.showing==true),tostring(run.hidden==true),run.events[EWeaponStates.eShowing] or 0,run.events[EWeaponStates.eHidden] or 0,tostring(run.flags and a and flag_snapshot(a)==run.flags),tostring(ok),n)) end
+end
+-- Exact original binder calls this observer before its untouched handler body. It is never invoked by controller.
+function observe(kind,o,state,qstate)
+ local ok,err=pcall(function()
+  if run.done or not run.spawned or not guard() or not valid_camera(o) then return end
+  if kind=="NET_SPAWN" then run.binder_spawn=true;emit("BINDER_NET_SPAWN actual_camera="..o:id());return end
+  if kind=="FIRST_UPDATE" then if not run.binder_update then run.binder_update=true;emit("BINDER_FIRST_UPDATE actual_camera="..o:id())end;return end
+  if kind=="STATE_CHANGE" and type(state)=="number" then
+   run.events[state]=(run.events[state] or 0)+1
+   emit(string.format("ORIGINAL_HANDLER_ENTRY id=%d arg=%d native_state_before=%s query_result=%s frame=%d",o:id(),state,tostring(o:get_weapon_state()),tostring(qstate),frame()))
+  end
+ end)
+ if not ok and guard() then pcall(emit,"BINDER_OBSERVER_ERROR "..tostring(err));run.observer_failed=true end
+end
+local function camera()
+ local o=run.camera and level.object_by_id(run.camera);local se=run.camera and alife():object(run.camera,true)
+ if not valid_camera(o) or not se or se.parent_id~=0 or se:section_name()~="wpn_fot" then return nil end
+ return o
+end
+local function state_tick(o)
+ local n=o:get_weapon_state();if type(n)~="number" then return nil end
+ if n~=run.last_state then emit(string.format("NATIVE_STATE_READBACK camera=%d state=%d frame=%d",o:id(),n,frame()));run.last_state=n end
+ return n
+end
+local function step(a)
+ if run.done or not a then return end;if not guard() then run.done=true;return end
+ if not run.started then local prior=io.open(MARK,"r");if prior then prior:close();run.done=true;return end;run.started=true;run.start=now();emit("CAMERAPROBE_BEGIN synthetic_camera_prerequisite_only=true no_fire=true") end
+ if now()-run.start>90000 then finish(a,"PARTIAL","timeout");return end
+ if not normal(a) or not quiet(a) or not clear_keys() then if run.phase~="init" then finish(a,"PARTIAL","gameplay_readiness_lost")end;return end
+ if level.name()~="l01_escape" or a:id()~=0 or not condition_safe(a) then finish(a,"PARTIAL","level_or_condition_guard");return end
+ if run.observer_failed then finish(a,"PARTIAL","original_binder_observer_error");return end
+ if run.flags and flag_snapshot(a)~=run.flags then finish(a,"PARTIAL","quest_flags_changed");return end
+ if run.phase=="init" then
+  if a:has_info("zvezdochet_talk_start") or a:has_info("foto_strelok_start") or a:has_info("fotograf_detector_start") or a:has_info("volna_foto_start") or a:has_info("bar_dolg_petrenko_electra_flash_start") or a:has_info("dolgovyazyi_fot_upgrade") then finish(a,"PARTIAL","unexpected_quest_context");return end
+  run.stable=run.stable+1;if run.stable<10 then return end
+  if a:item_in_slot(2) then finish(a,"PARTIAL","required_actual_slot2_not_empty");return end
+  local seen,cams=0,0;alife():iterate_alife_objects(function(o)seen=seen+1;assert(seen<=65536,"registry bound");if o and o:section_name()=="wpn_fot" then cams=cams+1 end end)
+  if cams~=0 then finish(a,"PARTIAL","camera_already_exists_no_duplicate");return end
+  run.flags=flag_snapshot(a);run.spawned=true
+  local created=alife():create("wpn_fot",a:position(),a:level_vertex_id(),a:game_vertex_id(),a:id())
+  if not created or created.parent_id~=0 or created:section_name()~="wpn_fot" then finish(a,"PARTIAL","native_authored_camera_creation_failed");return end
+  run.camera=created.id;emit("SYNTHETIC_OBJECT_PREREQUISITE actual_native_camera_id="..run.camera.." parent=0 original_section=wpn_fot inventory_slot2_required=true")
+  run.phase="spawn_wait";run.phase_time=now();return
+ end
+ local o=camera();if not o then if run.phase=="spawn_wait" and now()-run.phase_time<10000 then return end;finish(a,"PARTIAL","camera_server_client_identity_lost");return end
+ local n=state_tick(o);if not n then finish(a,"PARTIAL","state_query_unavailable");return end
+ if run.phase=="spawn_wait" then
+  local sl=a:item_in_slot(2)
+  if not sl or sl:id()~=run.camera or not run.binder_spawn or not run.binder_update or n~=EWeaponStates.eHidden then
+   if now()-run.phase_time>10000 then finish(a,"PARTIAL","camera_not_native_slotted_hidden_or_binder_not_observed");return end
+   return
+  end
+  local sent,why=press("kWPN_2",false);if not sent then finish(a,"PARTIAL",why);return end
+  run.phase="show_wait";run.phase_time=now();emit("NATIVE_CAMERA_EQUIP_REQUEST actual_slot2_id="..run.camera);return
+ end
+ if run.phase=="show_wait" then
+  if n==EWeaponStates.eShowing then run.showing=true end
+  local active=a:active_item()
+  if run.showing and active and active:id()==run.camera and (n==EWeaponStates.eIdle or n==EWeaponStates.eMagEmpty) then
+   if not run.ready_since then run.ready_since=now();return end
+   if now()-run.ready_since<400 then return end
+   local sent,why=press("kWPN_2",false);if not sent then finish(a,"PARTIAL",why);return end
+   run.phase="hide_wait";run.phase_time=now();emit("NATIVE_CAMERA_HIDE_REQUEST actual_active_id="..run.camera);return
+  end
+  if now()-run.phase_time>12000 then finish(a,"PARTIAL","native_showing_and_active_not_observed");return end
+  return
+ end
+ if run.phase=="hide_wait" then
+  local active=a:active_item()
+  if n==EWeaponStates.eHidden and (not active or active:id()~=run.camera) then
+   run.hidden=true;run.phase="settle";run.phase_time=now();return
+  end
+  if now()-run.phase_time>12000 then finish(a,"PARTIAL","native_hidden_not_observed");return end
+  return
+ end
+ if run.phase=="settle" and now()-run.phase_time>=1000 then
+  if n~=EWeaponStates.eHidden then finish(a,"PARTIAL","native_hidden_not_stable");return end
+  local showing,hidden=run.events[EWeaponStates.eShowing] or 0,run.events[EWeaponStates.eHidden] or 0
+  if run.binder_spawn and run.binder_update and run.showing and run.hidden and showing==0 and hidden==0 then finish(a,"DISPATCH_MISSING_REPRODUCED","actual_native_states_without_original_handler_entries")
+  elseif showing>0 and hidden>0 then finish(a,"HANDLER_OBSERVED","actual_handler_entries_both_states")
+  else finish(a,"PARTIAL","mixed_or_incomplete_handler_evidence")end
+ end
+end
+function tick(a)
+ if run.done then return end;local ok,err=pcall(step,a);if not ok then pcall(finish,a,"PARTIAL","probe_error:"..tostring(err));run.done=true end
+end
+function abort(a)if not run.done and run.started then pcall(finish,a,"PARTIAL","actor_teardown")end end

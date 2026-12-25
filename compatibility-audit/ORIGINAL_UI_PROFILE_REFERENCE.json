@@ -1,0 +1,4056 @@
+{
+  "acceptance_notes": [
+    "Original native CUIConfigProfile and CMultiUIConfigs borrowed profile objects, current/enabled/profiles and ReloadUITex.",
+    "Profile selection token and preview changes first; gameplay rebuild only Apply if changed; Cancel restores previous token.",
+    "All images here are original packaged preview assets; no actual original live screenshot retained.",
+    "Legacy XML includes unquoted attributes; preserve original assets but verify native parser behavior and resolved path.",
+    "Inventory tones share family geometries and different textures. Distinct layouts/visibility/hot Apply, cold preference and ordinary item identity must be verified by actual IX gameplay."
+  ],
+  "archive": {
+    "DEV_exact_byte_matches": 558,
+    "DEV_missing_or_additional_skin_files": 0,
+    "bytes": 91258760,
+    "decoded_file_bytes": 91248915,
+    "file": "gamedata.db_cdata_0",
+    "format": "ru",
+    "nonzero_skin_records": 558,
+    "sha256": "68e71f8144e28ecc3be7691f75f14fa56cf8fe69aa5ee331b810688c6203c05b"
+  },
+  "asset_root_files": {
+    "skins_ui/huds/default_profile.ltx": {
+      "bytes": 35,
+      "crc32": "45b7b97d",
+      "sha256": "aaafe196442e5b5b56f720d155ef2db3bab92a5d2b08d961c1eda2eba092c04f"
+    },
+    "skins_ui/huds/stub.data": {
+      "bytes": 68,
+      "crc32": "22f451a3",
+      "sha256": "17d985ff0440010899f5cf2e22160ad9eb8a3743c75ef967dfa67e459a91dd17"
+    },
+    "skins_ui/inventory/default_profile.ltx": {
+      "bytes": 31,
+      "crc32": "18d619df",
+      "sha256": "00eaeb6d204b8a38b062092818ccda282c32ea3b2334410c7dc93347a4dc196d"
+    },
+    "skins_ui/inventory/stub.data": {
+      "bytes": 68,
+      "crc32": "22f451a3",
+      "sha256": "17d985ff0440010899f5cf2e22160ad9eb8a3743c75ef967dfa67e459a91dd17"
+    }
+  },
+  "default_profile_ids": {
+    "huds": "default_hud",
+    "inventory": "default"
+  },
+  "original_effective_user_ltx_selected": {
+    "g_current_hud": "default_hud",
+    "g_current_inventory": "default_medium",
+    "hud_art_panel_visible": "on",
+    "hud_qs_panel_visible": "on",
+    "hud_qsp_empty_slot_visible": "on",
+    "hud_qspanel_anim_time": "2000",
+    "vid_mode": "1920x1080"
+  },
+  "original_effective_user_ltx_sha256": "d396b0d8dc1c59963ab3eb4b4f14f6bcff02340a92b52814724ae6ef7992aa7a",
+  "original_loose_skin_override_exists": false,
+  "profile_counts": {
+    "huds": 18,
+    "inventory": 15
+  },
+  "profiles": {
+    "huds": {
+      "advancer": {
+        "asset_count": 26,
+        "assets": {
+          "advancer.dds": {
+            "bytes": 589952,
+            "crc32": "c4d7fde8",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "f57401c8aa81336ca149beec0e67bc19d18eacffde17272a35656f1d62d825d0"
+          },
+          "config/ui/car_panel.xml": {
+            "bytes": 489,
+            "crc32": "89badd3e",
+            "sha256": "90e59bd2db5d785a1fd93e72a06b6b037682e0b6f22e649bbaf2441282e1ee3f"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 489,
+            "crc32": "1b89681c",
+            "sha256": "988e0b19f0c19be39187c3cba05b0388fe01cee72ae1b5463ef4eaa650e9e93b"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 488,
+            "crc32": "60139c90",
+            "sha256": "62cc97d4b2af46e6278ddeb98be47bb2b0f1ca19938f88c93a329a597e883f69"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 5809,
+            "crc32": "73dcd0ec",
+            "sha256": "b4108dac07e78dc7dc2112e236071061cd3eeebe2920e7bb555356d965a77bba"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 5804,
+            "crc32": "ae288006",
+            "sha256": "a1baaf4113ead54be5105ab28c10c226fe464f5306b27aae638e979b3bc9974b"
+          },
+          "config/ui/maingame_1280x720.xml": {
+            "bytes": 5810,
+            "crc32": "de7c31a6",
+            "sha256": "296e05f6ff7c3f79c56e9034744ad739b381401e7c94ac26a8af541b77aa91b1"
+          },
+          "config/ui/maingame_1366x768.xml": {
+            "bytes": 5810,
+            "crc32": "de7c31a6",
+            "sha256": "296e05f6ff7c3f79c56e9034744ad739b381401e7c94ac26a8af541b77aa91b1"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 5808,
+            "crc32": "6a328e9a",
+            "sha256": "97c5ed27b557ef959d5efa2bc2380b8f8450cf8ee6e44122bcbb87a12cd650ad"
+          },
+          "config/ui/maingame_16x10.xml": {
+            "bytes": 5809,
+            "crc32": "ba906986",
+            "sha256": "cf341b0252949ab62263e291d7b43275a4af9300f80f970c5be16204c9cdc6c4"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 5817,
+            "crc32": "6780fcb0",
+            "sha256": "389eb1fe5eaa5b519d79cf75e83b657bd740c9e86e853f3bf98ffc8d6cf94f21"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "feb5087f",
+            "sha256": "3e428c8571c14990b71d9d1f6d52e7c906222b79559ecf8e1be05f29459e9cf1"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "d26e124b",
+            "sha256": "4603a90c590f07f0cf068b97f71f6526176c459d257c8fd89b8c8d8599bf20d3"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "a2725864",
+            "sha256": "5613d649df4a4bc34406da10361d38f977423e5da70d29fa85899eb3d948515a"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1585,
+            "crc32": "1263f8fa",
+            "sha256": "696814d0a54feb53aa0054b959a4685db5fd7544c655675cf2282ef17e8daf3e"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1587,
+            "crc32": "ecefcb9d",
+            "sha256": "ea6e19dc10a3eb8cb4674712416ad4378f592cce43b6ceac3efb0a0d127036d8"
+          },
+          "config/ui/motion_icon_16x10.xml": {
+            "bytes": 1587,
+            "crc32": "5287f865",
+            "sha256": "6c07487e8dc409d6ac01a638f119df238d97c1f7d248d9b398dacf0d120abd9d"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1585,
+            "crc32": "3c1607b0",
+            "sha256": "093844657b6b0b784009831a0f794ea64ff2c6b6a1753fea6df4a748613e5bb3"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 6662,
+            "crc32": "e3ec6378",
+            "sha256": "da267fc7f05244b62c398849496619aa6e78263713e9c781f63bd96f488d6e8b"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 633,
+            "crc32": "86e0b25b",
+            "sha256": "2d81a26a8e4e25200f2c7c340e4eda35bc7e109ec18e5f82ab4d6db9fba1d118"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 645,
+            "crc32": "9fdccb70",
+            "sha256": "92e9513e36ee718e47bd585fbf323135d1af19cea17c80a13819affb8ab8e1f4"
+          },
+          "config/ui/zone_map_16x10.xml": {
+            "bytes": 633,
+            "crc32": "86e0b25b",
+            "sha256": "2d81a26a8e4e25200f2c7c340e4eda35bc7e109ec18e5f82ab4d6db9fba1d118"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 668,
+            "crc32": "6c4e0de4",
+            "sha256": "c37a5860719530e314a37bc9c117df51e9b7a2386a11d78a151e8a49bb4cb9bd"
+          },
+          "description.txt": {
+            "bytes": 69,
+            "crc32": "0a86f24e",
+            "sha256": "c8d06278a0c6f0d1d69c1485e438baf4db82854875e1e8849592c78a58fa7158"
+          },
+          "preview.seq": {
+            "bytes": 15,
+            "crc32": "6ef7ce35",
+            "sha256": "96dd895e87636a390385a5b74976424b93ba4b88cd7870515a65779169a06a08"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "3262dad3",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "b43d4a713de86724f73ab2e9978c80f1f49d0af4590c921be0ef66cabbb05609"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_1280x720.xml",
+          "config/ui/maingame_1366x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_16x10.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "advancer.dds",
+          "image_sha256": "f57401c8aa81336ca149beec0e67bc19d18eacffde17272a35656f1d62d825d0",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "Advancer HUD"
+      },
+      "asket": {
+        "asset_count": 21,
+        "assets": {
+          "asket.dds": {
+            "bytes": 589952,
+            "crc32": "7992750d",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "872a809ded25577342ba4ac5a26bbc8b5e71c4e463bc2cb2d01b7c074b942b3b"
+          },
+          "config/ui/car_panel.xml": {
+            "bytes": 496,
+            "crc32": "d5b58615",
+            "sha256": "eebca1ba383beb2e03f5c19d556e9bc80853e035ec3b5f88b6246f4744ce4cb7"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 496,
+            "crc32": "fa0762ae",
+            "sha256": "507ecde9297b385ac930b3b7e1eb8110f4a0c453d38744bf06021d0a72cc0f71"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 496,
+            "crc32": "229e02b2",
+            "sha256": "6525b3f191ef10f190185a7f8a6afb69f123032cf90228dc815ae41c4a6d7b8e"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 6141,
+            "crc32": "029d662d",
+            "sha256": "bd0799f42ef9c6d12157ac1574a0bbb40ed4d3f875aedfebd067a3c129e57e18"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 6141,
+            "crc32": "6baf68a0",
+            "sha256": "76293d071f51a2921beb4597da3c202a6e3e2092e5db18c54efcec6e5fe6f9eb"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 5981,
+            "crc32": "5c79b595",
+            "sha256": "a42d3b8dde256d34d661b9441ba594ec6b09c8c4ec09ef28e13fdfc4d70ce38f"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 5986,
+            "crc32": "2c6ac311",
+            "sha256": "474411aeb3117ef7139eefd6135a4e5d5d1baaa2af718679d627c61e293e92a3"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "7fe6c2f4",
+            "sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "533dd8c0",
+            "sha256": "9f49935132a56bfa8117ecbef7ca8b1b0b30eea2755139551ba61d9fab6cc4ae"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "51c71dca",
+            "sha256": "6604a1a31cd5e56f766bf5fd855f06d9ee37b7fe48136572e5f257a505c31bc0"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1602,
+            "crc32": "fb085fd2",
+            "sha256": "f817d85d4dee2f3b780c64e39fa63c37310a62628f80b07a8ea3255742d31d9d"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1602,
+            "crc32": "00241e9a",
+            "sha256": "9eb69c3a25485c05ca24ffd906e2aadb4d3079cf2eb7beb1c038804e32d83dc7"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1601,
+            "crc32": "e5ff1794",
+            "sha256": "7eb6f7159da27c80417f3386f377b3c794bb491d06000d7a30f4ef92fe8270e1"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7441,
+            "crc32": "c0429bad",
+            "sha256": "030737563aae023df579b0033c146a3fed5ee5ba23e6e0477c9e2e28aba88a28"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 657,
+            "crc32": "621e271b",
+            "sha256": "ec760af2ae8256346cc7d52a2c525de18c82993dbb2a67f0086e2ad37d846c9e"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 736,
+            "crc32": "955cfd0b",
+            "sha256": "c5cd25786f388860e150ad8f2fd416df1b1f917a2634a22d7657087f565b4e55"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 772,
+            "crc32": "ccab88b6",
+            "sha256": "608574ac4fbcc258d0905d25056ff450234242f5059926897eb3dcb1d22fb3f2"
+          },
+          "description.txt": {
+            "bytes": 98,
+            "crc32": "91d2b706",
+            "sha256": "e9450d98a19ed54dd7c90812253becbab9da3ed6c7a44181e228c7c24bc5a617"
+          },
+          "preview.seq": {
+            "bytes": 12,
+            "crc32": "184668af",
+            "sha256": "dfd355376c167059c2dee210669cad32ac1b70d438354f020eef90f4c06589fd"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 2097280,
+            "crc32": "b7a6a274",
+            "dds_wh": [
+              2048,
+              1024
+            ],
+            "sha256": "800bae8d24c1d8a28ae48bb1dacfeb6b3dbea7d4225b7349cc45b5ac87c98bad"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "asket.dds",
+          "image_sha256": "872a809ded25577342ba4ac5a26bbc8b5e71c4e463bc2cb2d01b7c074b942b3b",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "Аскетичный HUD v.1"
+      },
+      "asket_v2": {
+        "asset_count": 21,
+        "assets": {
+          "asket_2.dds": {
+            "bytes": 589952,
+            "crc32": "4c8501ec",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "ae5c87c8ee10e5ca126ae1cec624673803c1a8efa65794392809c45a11af1411"
+          },
+          "config/ui/car_panel.xml": {
+            "bytes": 496,
+            "crc32": "d5b58615",
+            "sha256": "eebca1ba383beb2e03f5c19d556e9bc80853e035ec3b5f88b6246f4744ce4cb7"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 496,
+            "crc32": "fa0762ae",
+            "sha256": "507ecde9297b385ac930b3b7e1eb8110f4a0c453d38744bf06021d0a72cc0f71"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 496,
+            "crc32": "229e02b2",
+            "sha256": "6525b3f191ef10f190185a7f8a6afb69f123032cf90228dc815ae41c4a6d7b8e"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 6141,
+            "crc32": "2ad6fd60",
+            "sha256": "87e80a4b39138aeb1fcb25859026cb8990f504d4a01304ac86a65479722e55da"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 6141,
+            "crc32": "54cec27d",
+            "sha256": "9d5784303ab9b77567d62fbc94468da3daad4ca98b095ce1d2b5f8e9a78034ea"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 5979,
+            "crc32": "f08685f0",
+            "sha256": "22b12626513d310ee02840eb8321c72a3b10da2a41010ab834a338b3dc260b5b"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 5981,
+            "crc32": "e88dba84",
+            "sha256": "397346d07ec886abf7a35e3351560d7639bd7d3dda02ab72dd45d6125b065ad7"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "7fe6c2f4",
+            "sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "533dd8c0",
+            "sha256": "9f49935132a56bfa8117ecbef7ca8b1b0b30eea2755139551ba61d9fab6cc4ae"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "51c71dca",
+            "sha256": "6604a1a31cd5e56f766bf5fd855f06d9ee37b7fe48136572e5f257a505c31bc0"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1602,
+            "crc32": "fb085fd2",
+            "sha256": "f817d85d4dee2f3b780c64e39fa63c37310a62628f80b07a8ea3255742d31d9d"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1602,
+            "crc32": "00241e9a",
+            "sha256": "9eb69c3a25485c05ca24ffd906e2aadb4d3079cf2eb7beb1c038804e32d83dc7"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1601,
+            "crc32": "e5ff1794",
+            "sha256": "7eb6f7159da27c80417f3386f377b3c794bb491d06000d7a30f4ef92fe8270e1"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7440,
+            "crc32": "9bdcfc7d",
+            "sha256": "f6df85cd905b8f0cec9191785130e1847b64dbe61390f662c0ccbfa0a9abe2d2"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 657,
+            "crc32": "621e271b",
+            "sha256": "ec760af2ae8256346cc7d52a2c525de18c82993dbb2a67f0086e2ad37d846c9e"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 736,
+            "crc32": "955cfd0b",
+            "sha256": "c5cd25786f388860e150ad8f2fd416df1b1f917a2634a22d7657087f565b4e55"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 772,
+            "crc32": "ccab88b6",
+            "sha256": "608574ac4fbcc258d0905d25056ff450234242f5059926897eb3dcb1d22fb3f2"
+          },
+          "description.txt": {
+            "bytes": 118,
+            "crc32": "0cba77e9",
+            "sha256": "d0cce92bf8151e2bc31febddf8a0fd80010107207ef3d430b6d27e0bafd24afb"
+          },
+          "preview.seq": {
+            "bytes": 14,
+            "crc32": "3528a7a7",
+            "sha256": "d288ea5358a39f86acea290366d1a530ea8eaf37a4d532c40dc6bb79a125776b"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 2097280,
+            "crc32": "abd805bf",
+            "dds_wh": [
+              2048,
+              1024
+            ],
+            "sha256": "62a8f49258ce0a23b920128c3cdeaf42fcf8cecd2b90d57b04f59490327b6122"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "asket_2.dds",
+          "image_sha256": "ae5c87c8ee10e5ca126ae1cec624673803c1a8efa65794392809c45a11af1411",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "Аскетичный HUD v.2"
+      },
+      "cop": {
+        "asset_count": 25,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 489,
+            "crc32": "f7cc18e5",
+            "sha256": "791adf9ec01c27d0acaafd30de26af57d5e1aecaa0bd08d66393dcde3d5fe4f9"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 489,
+            "crc32": "3c48d560",
+            "sha256": "89d6690f094b9dfa81846d02284a10ee002e90c45b8515bb456566cfa815bdc3"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 491,
+            "crc32": "fb7cf273",
+            "sha256": "0835fe9e9c8303a318fd35b29f34e915e4855d5be57dbaaae468a4a7e21d316e"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 6072,
+            "crc32": "25aa32de",
+            "sha256": "24c17d7c44bb8649b12f72cf60dab2e8dd0f1bf8c6a2ddb8be219aabf539eb90"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 6079,
+            "crc32": "759fbcf1",
+            "sha256": "d656b8125c9778a4c8e1ce285ec48970e387c65bbffdc220387717e521771e53"
+          },
+          "config/ui/maingame_1280x720.xml": {
+            "bytes": 6073,
+            "crc32": "9f13b505",
+            "sha256": "ac5b216fb8cc24e63cfaf511faa6de4dcef70273839be8685727852535f9ae2c"
+          },
+          "config/ui/maingame_1366x768.xml": {
+            "bytes": 6072,
+            "crc32": "0049ef42",
+            "sha256": "e6064a222bf8185f89f8a291b77daa2efd0a68cc05fc53d4fac758fbefad6faf"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 6071,
+            "crc32": "e4d6496f",
+            "sha256": "31070075ddf6b3ea25a40550e369efab94e4a4e91108ff5b627f12be0e31b1e3"
+          },
+          "config/ui/maingame_16x10.xml": {
+            "bytes": 6071,
+            "crc32": "6142de64",
+            "sha256": "665d8ce12fb0e9374e2d3e274871924d19e051d5de66ee0ed2aa6ff0b09aab0e"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 6073,
+            "crc32": "c532411d",
+            "sha256": "1964755e394dd8ab4060106f21b644e37a6b7319f63f0625e57fb5f079e2ed5b"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "4fa2e40a",
+            "sha256": "bb14733f5bddbf6b24ac5cc8b2c4ca2dfe1100fcb73203d6b1f46a829ab10e06"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "654975f4",
+            "sha256": "94bd257c7345443bd298bb0f41c2bec84caaf26471a1f6f75cc332f6c07d6acd"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "341dd55a",
+            "sha256": "2fb9bcd718becc18a368a77e3d8a4bc1626a4515e8c9abd5b029f6793883cbe4"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1499,
+            "crc32": "41269e36",
+            "sha256": "dd376f293a77ee6ef81b5b37e9c730cbf72337d7ef0578ffc203f50516eb1f7a"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1496,
+            "crc32": "3f348303",
+            "sha256": "110b4ff13109c7ff1637f496fd072f92630169f6f331eb2a27bf1db713e7eccf"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1593,
+            "crc32": "f050940c",
+            "sha256": "b3e7ac0b1e9373a435081c0dbd1efeaec5a45534cc4e64b9d32934724e9cf828"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7810,
+            "crc32": "9a1ca867",
+            "sha256": "08dd4c5edc4af89d5ebc01fff7cbcbb3cc7a429bcdda8d44cfc772c8bb933fd6"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 660,
+            "crc32": "de9a5ba1",
+            "sha256": "dcac8d1abc6fe5123f12defbaa150d2fa56a21ad83659ad6dc91ba06f2ac6b06"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 660,
+            "crc32": "85f3b5a7",
+            "sha256": "492f77341304a9e7faf5f19b735732857ed3cd9f06372146279164f7292be5c3"
+          },
+          "config/ui/zone_map_16x10.xml": {
+            "bytes": 660,
+            "crc32": "3a0efa87",
+            "sha256": "a97dd040b619df5948b8e4336a8a00286baa9d0867880c6baf2abef20ef8e2be"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 660,
+            "crc32": "650b11fd",
+            "sha256": "5e445e52d8bd1b0dbf929a3c2d3fd06f0fe8c76d5cf7ef2080e1cb1a3119615d"
+          },
+          "cop.dds": {
+            "bytes": 589952,
+            "crc32": "4c057a3e",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "9cbed1866d6ea61a6354dc6b0d07c532158011751b578c8247944437cc7aa8a9"
+          },
+          "description.txt": {
+            "bytes": 253,
+            "crc32": "121db406",
+            "sha256": "00e04c00140c002493c02df8b0272ef8a9f0c197035c4f8491e87ab0fd4491ba"
+          },
+          "preview.seq": {
+            "bytes": 10,
+            "crc32": "0db0de15",
+            "sha256": "7205d779d1690bde082c1d592fd6f51ab4080c490123f7d252f03f94ab6832b9"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "0980924a",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "4e2e0f13496a5df382d73b337411b489f59020baa63f252a7ffba1d34e45d831"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_1280x720.xml",
+          "config/ui/maingame_1366x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_16x10.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "cop.dds",
+          "image_sha256": "9cbed1866d6ea61a6354dc6b0d07c532158011751b578c8247944437cc7aa8a9",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "HUD в стиле CoP"
+      },
+      "cop_v2": {
+        "asset_count": 28,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 489,
+            "crc32": "c9ac653a",
+            "sha256": "1d73f20aaf466c4b639780e976a40e9c2ae5981ae4a19345db8e41b1e10a23e1"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 489,
+            "crc32": "3c48d560",
+            "sha256": "89d6690f094b9dfa81846d02284a10ee002e90c45b8515bb456566cfa815bdc3"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 491,
+            "crc32": "f2f4c6d9",
+            "sha256": "eed274d80bf7c16205c3488c0b667ef3e769c2a1ed902c26d66ed4ccdb86b6e0"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 6071,
+            "crc32": "69ded624",
+            "sha256": "fd44ed31715750bff92dc97c486489cec14c83ad4e642ab8ba8d7c14188b5b02"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 6078,
+            "crc32": "c72ff775",
+            "sha256": "18e376f7b0608db8c7fce9c947c878bc775f2eba3d672f92fd4f1d90f582cf2d"
+          },
+          "config/ui/maingame_1280x720.xml": {
+            "bytes": 6070,
+            "crc32": "36b66a2b",
+            "sha256": "abcfff50f8740d5880dbb83919a2828cb9a8af5b568b8d8be163421ab273344e"
+          },
+          "config/ui/maingame_1366x768.xml": {
+            "bytes": 6070,
+            "crc32": "6faa2cbd",
+            "sha256": "91bdfeeceb3b76160ba6b551774d85f9798dcbaf8bf1a14d731a06467ef31f63"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 6068,
+            "crc32": "f0945465",
+            "sha256": "5566657437e62d4efae86b37d48583b22594448df99abff98e332c36fdaeb068"
+          },
+          "config/ui/maingame_16x10.xml": {
+            "bytes": 6068,
+            "crc32": "a0f78522",
+            "sha256": "3041bdc59c33ece7bd091c48ab6aa3031237563d98324305672d29495e261531"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 6073,
+            "crc32": "50ac9024",
+            "sha256": "43ff403344d1deda297dc36548033d52514123ef199216605131c0eb1fe08235"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "ceec714c",
+            "sha256": "568dc73fe2db4238bb4df2bd5a8656ea0551de495600f7ea41be3341b523a7c6"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "533dd8c0",
+            "sha256": "9f49935132a56bfa8117ecbef7ca8b1b0b30eea2755139551ba61d9fab6cc4ae"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "0269786e",
+            "sha256": "86c1c9f3d5d0dd42c7ddd96fa2af365e6c3d571eaed463168369f023a3f47ccb"
+          },
+          "config/ui/messages_window.xml": {
+            "bytes": 1433,
+            "crc32": "7eec16a4",
+            "sha256": "978f975646fee6c0cb5f61ebe531619852119b953178fe3f79f65b3dd8117cd5"
+          },
+          "config/ui/messages_window_16.xml": {
+            "bytes": 1433,
+            "crc32": "88f20fee",
+            "sha256": "a1be0002485f519a31eac82f33df9cd57f13a5f24d3d817d0cd644d58818dd6b"
+          },
+          "config/ui/messages_window_21.xml": {
+            "bytes": 1433,
+            "crc32": "7eec16a4",
+            "sha256": "978f975646fee6c0cb5f61ebe531619852119b953178fe3f79f65b3dd8117cd5"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1613,
+            "crc32": "a863acad",
+            "sha256": "6a461e0c914ca7a96f9664815016b0e2eb78b5ed156447a56142bb7c8d53b568"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1608,
+            "crc32": "21fa536e",
+            "sha256": "8d4781130d620e434ba6494f47f559f4aa032ac15ac38370b8c95998d390a8c2"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1609,
+            "crc32": "e0a32794",
+            "sha256": "2cf2ceefdcadaefea88e8cdee37f100b6ff15f0253d6ec78a22e1d67e7554586"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7896,
+            "crc32": "040062c5",
+            "sha256": "641fa21fe214f24404eea9b1688cb479f5a99493d273c33ef1f2b4cb27a731f6"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 660,
+            "crc32": "de9a5ba1",
+            "sha256": "dcac8d1abc6fe5123f12defbaa150d2fa56a21ad83659ad6dc91ba06f2ac6b06"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 660,
+            "crc32": "85f3b5a7",
+            "sha256": "492f77341304a9e7faf5f19b735732857ed3cd9f06372146279164f7292be5c3"
+          },
+          "config/ui/zone_map_16x10.xml": {
+            "bytes": 660,
+            "crc32": "3a0efa87",
+            "sha256": "a97dd040b619df5948b8e4336a8a00286baa9d0867880c6baf2abef20ef8e2be"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 660,
+            "crc32": "650b11fd",
+            "sha256": "5e445e52d8bd1b0dbf929a3c2d3fd06f0fe8c76d5cf7ef2080e1cb1a3119615d"
+          },
+          "cop_v2.dds": {
+            "bytes": 589952,
+            "crc32": "53da14b3",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "284d80a3728f6ee284355626218b5ed8a3d6cfdb790dacc4dbf897de9588addd"
+          },
+          "description.txt": {
+            "bytes": 264,
+            "crc32": "20da31c5",
+            "sha256": "ea5417d5336c95e57df10f823b72ff5d48a50da1c504b61d6d742960908d7b93"
+          },
+          "preview.seq": {
+            "bytes": 13,
+            "crc32": "20d8c6bb",
+            "sha256": "9d2734d2c3b03b62a9129f581c0ffb6e2e64aa9291b89bee548413f816de766d"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "e32f7b0a",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "2b94002e66f8e8f6774bd79f4979c569d12d431612f3e7a60665ef51ca0c3b4b"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_1280x720.xml",
+          "config/ui/maingame_1366x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_16x10.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "cop_v2.dds",
+          "image_sha256": "284d80a3728f6ee284355626218b5ed8a3d6cfdb790dacc4dbf897de9588addd",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "HUD в стиле CoP. Версия №2"
+      },
+      "cop_v3": {
+        "asset_count": 25,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 489,
+            "crc32": "c9ac653a",
+            "sha256": "1d73f20aaf466c4b639780e976a40e9c2ae5981ae4a19345db8e41b1e10a23e1"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 489,
+            "crc32": "3c48d560",
+            "sha256": "89d6690f094b9dfa81846d02284a10ee002e90c45b8515bb456566cfa815bdc3"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 491,
+            "crc32": "f2f4c6d9",
+            "sha256": "eed274d80bf7c16205c3488c0b667ef3e769c2a1ed902c26d66ed4ccdb86b6e0"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 6071,
+            "crc32": "69ded624",
+            "sha256": "fd44ed31715750bff92dc97c486489cec14c83ad4e642ab8ba8d7c14188b5b02"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 6078,
+            "crc32": "c72ff775",
+            "sha256": "18e376f7b0608db8c7fce9c947c878bc775f2eba3d672f92fd4f1d90f582cf2d"
+          },
+          "config/ui/maingame_1280x720.xml": {
+            "bytes": 6070,
+            "crc32": "36b66a2b",
+            "sha256": "abcfff50f8740d5880dbb83919a2828cb9a8af5b568b8d8be163421ab273344e"
+          },
+          "config/ui/maingame_1366x768.xml": {
+            "bytes": 6070,
+            "crc32": "6faa2cbd",
+            "sha256": "91bdfeeceb3b76160ba6b551774d85f9798dcbaf8bf1a14d731a06467ef31f63"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 6068,
+            "crc32": "f0945465",
+            "sha256": "5566657437e62d4efae86b37d48583b22594448df99abff98e332c36fdaeb068"
+          },
+          "config/ui/maingame_16x10.xml": {
+            "bytes": 6068,
+            "crc32": "a0f78522",
+            "sha256": "3041bdc59c33ece7bd091c48ab6aa3031237563d98324305672d29495e261531"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 6073,
+            "crc32": "50ac9024",
+            "sha256": "43ff403344d1deda297dc36548033d52514123ef199216605131c0eb1fe08235"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "7fe6c2f4",
+            "sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "533dd8c0",
+            "sha256": "9f49935132a56bfa8117ecbef7ca8b1b0b30eea2755139551ba61d9fab6cc4ae"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "0269786e",
+            "sha256": "86c1c9f3d5d0dd42c7ddd96fa2af365e6c3d571eaed463168369f023a3f47ccb"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1613,
+            "crc32": "a863acad",
+            "sha256": "6a461e0c914ca7a96f9664815016b0e2eb78b5ed156447a56142bb7c8d53b568"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1608,
+            "crc32": "21fa536e",
+            "sha256": "8d4781130d620e434ba6494f47f559f4aa032ac15ac38370b8c95998d390a8c2"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1609,
+            "crc32": "e0a32794",
+            "sha256": "2cf2ceefdcadaefea88e8cdee37f100b6ff15f0253d6ec78a22e1d67e7554586"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7900,
+            "crc32": "0db4907d",
+            "sha256": "13f2c00f5a086d1368914bdb184cd01d01abac3fae041ca55b3fd8ad3b219358"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 660,
+            "crc32": "de9a5ba1",
+            "sha256": "dcac8d1abc6fe5123f12defbaa150d2fa56a21ad83659ad6dc91ba06f2ac6b06"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 660,
+            "crc32": "85f3b5a7",
+            "sha256": "492f77341304a9e7faf5f19b735732857ed3cd9f06372146279164f7292be5c3"
+          },
+          "config/ui/zone_map_16x10.xml": {
+            "bytes": 660,
+            "crc32": "3a0efa87",
+            "sha256": "a97dd040b619df5948b8e4336a8a00286baa9d0867880c6baf2abef20ef8e2be"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 660,
+            "crc32": "650b11fd",
+            "sha256": "5e445e52d8bd1b0dbf929a3c2d3fd06f0fe8c76d5cf7ef2080e1cb1a3119615d"
+          },
+          "cop_v3.dds": {
+            "bytes": 589952,
+            "crc32": "07be2cf8",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "b0764fb0d17f2a5027779f5cf2ee25f83e297876de5b57cf748feffc3e964e78"
+          },
+          "description.txt": {
+            "bytes": 334,
+            "crc32": "9ca69ee3",
+            "sha256": "30faf5c6fe21139321753cda3c2f7dcef16286aedca82537ba43cf86a204a99e"
+          },
+          "preview.seq": {
+            "bytes": 13,
+            "crc32": "211aac8c",
+            "sha256": "a4b48172390954c38d836584e720b6b50421af8950236d9885c7f197e604c964"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "ee0b71e0",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "e2dad122105951165ac1c9cd5d147d4db9f2c2be2c4ba16874faac09c53d3df4"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_1280x720.xml",
+          "config/ui/maingame_1366x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_16x10.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "cop_v3.dds",
+          "image_sha256": "b0764fb0d17f2a5027779f5cf2ee25f83e297876de5b57cf748feffc3e964e78",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "HUD в стиле CoP. Версия №3"
+      },
+      "default_hud": {
+        "asset_count": 22,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 495,
+            "crc32": "07e6079b",
+            "sha256": "1de44c516fba4a68caf6b03918d196d6fa3b073244fcf6588617ae0506f39b6c"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 495,
+            "crc32": "a9909fcc",
+            "sha256": "b3b95a5550c2db39cc29d0d9d8401c810238dbebec3b3080f32580ab096e1290"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 494,
+            "crc32": "8f84b134",
+            "sha256": "8fb89d7dab96a48a42766d2a33923d3f8aed97f8efc90ad0b55a134e474e37ca"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 6136,
+            "crc32": "b62c9d86",
+            "sha256": "01b22b2c215e1fb6923557e6f02750c5ed55979df8bbb775e7cdfd3cea806b19"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 6136,
+            "crc32": "d554e960",
+            "sha256": "a595cba852d678241388c80d09f7915b6cae24de40372a09875481131427eb96"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 5974,
+            "crc32": "8fc84e35",
+            "sha256": "6d95af1e0c9bc38a486e2fbce224ade54b0ef7405cb83d61aaa43363c0816604"
+          },
+          "config/ui/maingame_16x10.xml": {
+            "bytes": 5974,
+            "crc32": "fcdc5c57",
+            "sha256": "5e3f1fe0893065251b0dfca40eb2150a656d34654ecf65b93feff33f5f375be2"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 5976,
+            "crc32": "29fe3d20",
+            "sha256": "1efa8e98a77ac6b65a61504e3d346793fd5fbb7d94586ab23ddd0dc1927f7527"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "7fe6c2f4",
+            "sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "a69dc047",
+            "sha256": "6fb8f48e8220a26063ada99ee47587e8978afe28f04ff6b14f463a6539e6f270"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "2e27f25c",
+            "sha256": "7ee77c394b8fccbc44ea0f5208cc81ecc5d8449665c3d9c833fd36b3c4e48f34"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1593,
+            "crc32": "e65c1ac6",
+            "sha256": "6a171f0198b00a975409f8e8b94cde0c33fc51a732a5765315dd5bfa71d48645"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1593,
+            "crc32": "1d705b8e",
+            "sha256": "2b101d3b857c3d408fc10cc0f835dfa610a12b0bbfa93c422df533a15a2051e0"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1592,
+            "crc32": "6363b8c5",
+            "sha256": "05b733f87a2a7366859a30fd421ace16f5f3baae8b1c979efd2af5f3d8ed160b"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7441,
+            "crc32": "3161cac8",
+            "sha256": "a5dd1cea7e8259ef988001faadaabcae0c4d6b110064935c4a045779550aa24c"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 652,
+            "crc32": "f00b1749",
+            "sha256": "1412c502f9eff7dbea8ca7d4b792bed7320dd652fa04de9edf0beb5c291021c0"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 731,
+            "crc32": "e1a22b65",
+            "sha256": "55f8026b2b2c22a3be13dbafd2569dc4518cf38bf794bc857fcc311a5ec126d3"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 767,
+            "crc32": "d1378989",
+            "sha256": "126819f4dbbddebe6525b0137f3612173de5ad5cf7a73e9e140dc96e45ef5666"
+          },
+          "default.dds": {
+            "bytes": 589952,
+            "crc32": "af91f731",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "22794188e0271d9c8984ec55ae29e15f9f933cff603d2c67b459d010d1c9d6c9"
+          },
+          "description.txt": {
+            "bytes": 202,
+            "crc32": "e49757d2",
+            "sha256": "edc2acba9df6fb7d26d4d4b2d99027c3ffa8cbb59a2a83c1ba7564b12e8c8dbd"
+          },
+          "preview.seq": {
+            "bytes": 14,
+            "crc32": "1635f4bc",
+            "sha256": "04a12c9dafebedc063b9970200462ec17f612ae8bb9290ff4e5925d9204ceb36"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 2097280,
+            "crc32": "bbe13801",
+            "dds_wh": [
+              2048,
+              1024
+            ],
+            "sha256": "0488dd92071b54396ae18cc7e8c32bd1e760b00c23ff3ad5d2a1d963ab937c15"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_16x10.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "default.dds",
+          "image_sha256": "22794188e0271d9c8984ec55ae29e15f9f933cff603d2c67b459d010d1c9d6c9",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "Худ по умолчанию"
+      },
+      "heroin_zero": {
+        "asset_count": 21,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 490,
+            "crc32": "51af25a3",
+            "sha256": "4f7bd426b8f31928c1bbdd8357091d8c2934db23f177c6279a1613d8174328a8"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 490,
+            "crc32": "b9225f70",
+            "sha256": "cdd6c8e6c7da32fa87276594b51259f00b3dbfdc2b5fbcf78fc80dbb7e34c4a7"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 489,
+            "crc32": "ad5ed162",
+            "sha256": "4d812e9b384c9c9394382be1c8824dca8b6fde91703c244b567e269a2da564a8"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 5841,
+            "crc32": "c3123f5e",
+            "sha256": "83e0c5669ee168ed57d96cf1d9fd1bc0a35e11ddefced1479b1cc5b0b534b460"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 6407,
+            "crc32": "226df0ee",
+            "sha256": "3be859a273bcfe939e7be98b2d97f315bb79eca7c498cd873cddf5016950679c"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 6386,
+            "crc32": "dc2668c4",
+            "sha256": "c4cd21ef77d438d7e21363e760c2be6af119cf5e80913c637d56a5ecd27395f9"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 5820,
+            "crc32": "ba4f66f2",
+            "sha256": "b57060415fe68ecbfa93c7b59e3669607fd788d43ef74b72af170798ed2ffe9a"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "4fa2e40a",
+            "sha256": "bb14733f5bddbf6b24ac5cc8b2c4ca2dfe1100fcb73203d6b1f46a829ab10e06"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "1aa253b3",
+            "sha256": "4116e2bcbe17dd53ae0306c897e563b48c39e3e442be22d4742dca62e1b793ad"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "6abe199c",
+            "sha256": "f4203cc8fa0a084a7af6e3c03c2ee69b78f29158784cdfcd401d0736c9932eaf"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1500,
+            "crc32": "c526bb7c",
+            "sha256": "5c0cb2ab3a4f2bb54fbcf86a3c486a2f849b9459cf6326a31515708d9a01dce3"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1514,
+            "crc32": "a91dc03b",
+            "sha256": "bb86bbaf4137215f0ee3913ce2a94de8f64a4c31920babd7c69e385c05729be0"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1526,
+            "crc32": "15911c4e",
+            "sha256": "f8e33605efba8be10fada9bd7008fdc088ccb31f21e06bf35cb5d7821873b9bc"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7666,
+            "crc32": "ca4e41df",
+            "sha256": "596b42790963f3db6e3cbea31c1cee072905d396bfdd26e4f948faa514f75388"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 660,
+            "crc32": "99509375",
+            "sha256": "3cfb13032c043695aea9cedb49442255ccc2009e29c7bc9f9ad51c4a714b4628"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 660,
+            "crc32": "d2e853a9",
+            "sha256": "188977a644536fb08b7246f6c80507ed95c5bd979ff04fe467b3cfa7d8f18f3c"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 656,
+            "crc32": "221c53e8",
+            "sha256": "068b071819ffeae45e7714241052000e1ecddbd6a2e9a10fc8d8e07a25a98a74"
+          },
+          "description.txt": {
+            "bytes": 73,
+            "crc32": "b115a7b8",
+            "sha256": "c8098ee09a03d95db0d5730399957c703ec147395732d65768d2d94eec964e8c"
+          },
+          "heroin_zero.dds": {
+            "bytes": 589952,
+            "crc32": "94febefe",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "70180d556fa30d55fa6210d5ad28b19f9011f149a6ce99a9c10dbb90d89bf533"
+          },
+          "preview.seq": {
+            "bytes": 18,
+            "crc32": "10d0cc20",
+            "sha256": "7547d3e1aa6966fb7073c0faa5fd0388a1bc1f3aad119f1472bdc5331d5d3dd9"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "66c5c434",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "fbb005a9d153c64bc3a195b7d4443ac8befee557d008376042ceda2b2268bb71"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "heroin_zero.dds",
+          "image_sha256": "70180d556fa30d55fa6210d5ad28b19f9011f149a6ce99a9c10dbb90d89bf533",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "Heroin_Zero HUD"
+      },
+      "heroin_zero_v2": {
+        "asset_count": 23,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 490,
+            "crc32": "51af25a3",
+            "sha256": "4f7bd426b8f31928c1bbdd8357091d8c2934db23f177c6279a1613d8174328a8"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 490,
+            "crc32": "b24d795f",
+            "sha256": "f02372010b4b369b90ba54966961ad4dc9ad0689358994ca440760ee7af3ae2c"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 489,
+            "crc32": "ad5ed162",
+            "sha256": "4d812e9b384c9c9394382be1c8824dca8b6fde91703c244b567e269a2da564a8"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 6414,
+            "crc32": "e9de1ddc",
+            "sha256": "d1ea439a6c4ceddb1b6f132fa1451ba7581d43ba06f3323492d80570a58741d4"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 6403,
+            "crc32": "b1189dbf",
+            "sha256": "3ef9e9adfd186af0e4e34098f5bedf939de386ca5244016ebdcbaabbbddc884e"
+          },
+          "config/ui/maingame_1280x720.xml": {
+            "bytes": 6380,
+            "crc32": "b70e4432",
+            "sha256": "47ad1c63959daec0bcc52d3ac58939a07c6f86273e1aaaa55e55b97ac3b20c55"
+          },
+          "config/ui/maingame_1366x768.xml": {
+            "bytes": 6381,
+            "crc32": "873b1e0b",
+            "sha256": "c9b9392240f320502385bb844227133c96373bf0962f3890d49f0c1050b830c1"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 6381,
+            "crc32": "875de775",
+            "sha256": "32a9fd806b6fec3a198fd985ef5d72e991b0107ff40da2f09387d5bff4a12d5d"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 6386,
+            "crc32": "a197c92a",
+            "sha256": "6a01574276ce8bfc30decf0f7a3e4368baf18c9e3d6f335b55da46b7bb3def33"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "7fe6c2f4",
+            "sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "533dd8c0",
+            "sha256": "9f49935132a56bfa8117ecbef7ca8b1b0b30eea2755139551ba61d9fab6cc4ae"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "232192ef",
+            "sha256": "d5982a7454f127e16370731165d746e745e78acaea1fca61eb5d2df11180f695"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1502,
+            "crc32": "dc39c05d",
+            "sha256": "64563b45e30897ce54fe4d2a3e0c977f81df9dd2a4ce7fca62d9874ed80be738"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1502,
+            "crc32": "37c99258",
+            "sha256": "cddb4bf8d035ae858e6ca8a79c7433761ff135a8f7d762d116658581a9eb702f"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1501,
+            "crc32": "3a6473c7",
+            "sha256": "55578fc85d2237eedc800a6f26e6a2794c8f96950e7a2a53bcb724cdca315986"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7464,
+            "crc32": "658b723f",
+            "sha256": "42e19bb0ffadee1d180e6a46f5e68d7ed175d0458b3c8fc6463c6527bce48a61"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 660,
+            "crc32": "8cce0f89",
+            "sha256": "5624b95446d86c7464af50a2926cd01822b458017e3a9abbb11f2e969b3dee99"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 660,
+            "crc32": "47fc7e70",
+            "sha256": "988bcea07d1744af5f0379b1ebc46fcd8d842226baa3f6f91bd42ea5c3081351"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 658,
+            "crc32": "39c279f4",
+            "sha256": "780f0b02f6040bc41499ebacb3f9efaa3b154a278e5a953c373f3d798c950abe"
+          },
+          "description.txt": {
+            "bytes": 163,
+            "crc32": "02327116",
+            "sha256": "b218f2215f868798f25bd77e0bd27294ada54769fb9fffd7e7b3b28a2590cc32"
+          },
+          "heroin_zero_v2.dds": {
+            "bytes": 589952,
+            "crc32": "612010f5",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "4c0708703f6d21a1ef8c55c0e8adfe89f2ade1d4da82f83c845ea6fff7876438"
+          },
+          "preview.seq": {
+            "bytes": 21,
+            "crc32": "373ef056",
+            "sha256": "fc531e4effacf1757fb4409f1ae18c6c9b46ead7607566fc1956c40bb0447925"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "bf4b4985",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "35ea0398c05ad4af801ad8f475e10c001ac6bd420228dffb3712b5c1266d7174"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_1280x720.xml",
+          "config/ui/maingame_1366x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "heroin_zero_v2.dds",
+          "image_sha256": "4c0708703f6d21a1ef8c55c0e8adfe89f2ade1d4da82f83c845ea6fff7876438",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "Heroin_Zero_v2 HUD "
+      },
+      "modern": {
+        "asset_count": 23,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 489,
+            "crc32": "396b338b",
+            "sha256": "b28f80d167d881da1610f80c1fc538cda2161b6b7a97efa995aa625e59b17d0d"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 489,
+            "crc32": "0c799e9c",
+            "sha256": "2b6353ecaca778aac3e4e945bb0a4724290899dbefe4ef12ff7e977fb7e8cf58"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 489,
+            "crc32": "2b3a735b",
+            "sha256": "82f53b90a6e3798654132108a2bdf79c8e069b572935506951dca231d2aae605"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 6286,
+            "crc32": "b1212d67",
+            "sha256": "9f6b3200b4c1c3fdf71ed1dbfe40042d6d9b3f3d48ea1b60369e1cc47f2e4bd9"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 6287,
+            "crc32": "b31f9aa5",
+            "sha256": "7e7d0dab5bbb02eb0dc28649f25f31ad96bcc71eecae41f70b1ff7dcb9f1d08e"
+          },
+          "config/ui/maingame_1280x720.xml": {
+            "bytes": 6288,
+            "crc32": "5372f902",
+            "sha256": "95dcc7f49848b4834439a04a4a0f9ee1710f91e061b6d94246ed7cc69554ea6e"
+          },
+          "config/ui/maingame_1366x768.xml": {
+            "bytes": 6289,
+            "crc32": "4da7c25b",
+            "sha256": "78665adfcd37b4e8601c05ecf4e7ebd1747bd70fbed4fa95f1c5eff72e50813d"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 6289,
+            "crc32": "5a43f174",
+            "sha256": "8b36998b56ace75c964d6ecd6617a19776a76bab698b42bbcf9e3f2de86d2bc3"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 6293,
+            "crc32": "17867a51",
+            "sha256": "274700a364efee78f13cac5f140a407c4c9bf324769a2f6a3194575b32d6eff6"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "7fe6c2f4",
+            "sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "533dd8c0",
+            "sha256": "9f49935132a56bfa8117ecbef7ca8b1b0b30eea2755139551ba61d9fab6cc4ae"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "232192ef",
+            "sha256": "d5982a7454f127e16370731165d746e745e78acaea1fca61eb5d2df11180f695"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1630,
+            "crc32": "e8427bf0",
+            "sha256": "d9128a7badcfdc880ffd2a4bcd48688c643c345285803c43085b744228f57e3e"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1629,
+            "crc32": "43bed225",
+            "sha256": "6666f964a899bfb0faa2367257b0408644cc5cc5de9b405a2f0f5e02f67acaba"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1622,
+            "crc32": "13eece63",
+            "sha256": "ce2e5af22182de7755d5e093808e25d72813e9a7b02d4185b19faaa179513029"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7197,
+            "crc32": "9c5b2dfd",
+            "sha256": "7d90e8ad3884d322775a2df50cbc5145ca0b1f52458aa2f53c6e3dbd27fe1b61"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 651,
+            "crc32": "c124da78",
+            "sha256": "9b05f12f9b62ff2c04825824483a0700dfd85389e5ac239b602dfafb760f06d9"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 654,
+            "crc32": "a2d55b93",
+            "sha256": "391344077cbba383177677153f196c4d56f4b2f28aa763e734141c6da243723c"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 665,
+            "crc32": "4cbec5b9",
+            "sha256": "bc66f5f2d751ef061eb89790c666fd6a07f611f9f04fddf448ed3f57fda8e695"
+          },
+          "description.txt": {
+            "bytes": 76,
+            "crc32": "2df81872",
+            "sha256": "f39ffaf3e178c7d0017f3e614a92913726d0bbe7749f5c164a7f518017c93eb3"
+          },
+          "modern.dds": {
+            "bytes": 589952,
+            "crc32": "6fec3279",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "133e1085f51b22a559bd18530bbb900a0bc72cd33d1c769f0aee183143b02f42"
+          },
+          "preview.seq": {
+            "bytes": 13,
+            "crc32": "abec7196",
+            "sha256": "bb4c3013b13ad5781effe24c8764fc53a50b942e9e8884b00e9e057017efddec"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "2715d3ff",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "7d3c1400073f1f02c08e35ef2b33a67057491217d77e5e4bf38742a699b0bf0f"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_1280x720.xml",
+          "config/ui/maingame_1366x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "modern.dds",
+          "image_sha256": "133e1085f51b22a559bd18530bbb900a0bc72cd33d1c769f0aee183143b02f42",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "Modern HUD"
+      },
+      "neoclassic": {
+        "asset_count": 24,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 488,
+            "crc32": "1ecd00ed",
+            "sha256": "bc771a10ed8d986631797bcb3068af575644ab0754247b9695a3cc69d5de7e89"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 488,
+            "crc32": "289cfad4",
+            "sha256": "0b7474300404533c45bb27f6b917cd969b057ddcc8a6d5949c6b9e1031150485"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 488,
+            "crc32": "d6d5528a",
+            "sha256": "5197445325afa7cd4673ed1286c55888e2bbddb8b5ac20d58b75179c13e06bbe"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 5793,
+            "crc32": "2623d6da",
+            "sha256": "e1bf25527468f2f43a056288dab02541c12fffcce3ec8386f920f3c731ec1737"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 5793,
+            "crc32": "4b81890e",
+            "sha256": "9b8048d661dcc65aaf957f7b6e8c3209592373e455af47f288f267d9b1da534c"
+          },
+          "config/ui/maingame_1280x720.xml": {
+            "bytes": 5791,
+            "crc32": "7e0d5da5",
+            "sha256": "13668478a5d571159259b6a03a608d65a98f18a7188235eb703c5a7caaa62614"
+          },
+          "config/ui/maingame_1366x768.xml": {
+            "bytes": 5791,
+            "crc32": "54c40c79",
+            "sha256": "33f7b182bee725efc1518fead1a4b86bb0a9f514e8fa1e76c284dee786ac1a1c"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 5791,
+            "crc32": "1ba47eea",
+            "sha256": "94b48d0135e9d811211222d4c4b670b0cf05226665c96831905ef004025e5d53"
+          },
+          "config/ui/maingame_16x10.xml": {
+            "bytes": 5791,
+            "crc32": "62dac39d",
+            "sha256": "ac8e6deb375125be00bcc914691abfa363907311a3f584f34cc5ff1a45bd5f4a"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 5785,
+            "crc32": "eb74c55a",
+            "sha256": "46e6e2eaacd52dfcba49c09c72fb02fd16bedb5ef304a9b9af5ab4c460f2492a"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "7fe6c2f4",
+            "sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "533dd8c0",
+            "sha256": "9f49935132a56bfa8117ecbef7ca8b1b0b30eea2755139551ba61d9fab6cc4ae"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "232192ef",
+            "sha256": "d5982a7454f127e16370731165d746e745e78acaea1fca61eb5d2df11180f695"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1579,
+            "crc32": "ff771b24",
+            "sha256": "d7ca9ea86fdaae78b4028ff2d14ad7786a87279f101b3a2b81372c9f574a3d4f"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1597,
+            "crc32": "bb59cb43",
+            "sha256": "b7cf12ca5e06d09efe8d24dfe3a63860f2f0bdfe213c412045fb5a8085e6fb8e"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1596,
+            "crc32": "0c96eac5",
+            "sha256": "0959c25c52fc4eaf5f8c206f3527a63056d66853a734185d2008a0a06fa4abcd"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 6671,
+            "crc32": "3b7f47d7",
+            "sha256": "373427c33d59214195d7f4b27de7f662fa99e3eb3c3dbf2e26b52ff4ae1bd483"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 633,
+            "crc32": "7eee839c",
+            "sha256": "0be8c1c3ef6691e142c680bf1893bb920ff73df515a5d61d6b542a5bba58f613"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 657,
+            "crc32": "c82b4c3d",
+            "sha256": "70a92daee6d73cc889883a9d6115cde4cf07dcaf51a207a6f3bb29640264be2c"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 667,
+            "crc32": "03880d27",
+            "sha256": "64b58d5e32677622248b52cb76971a25478815a7e1e9d3d393c0cfd605363e9b"
+          },
+          "description.txt": {
+            "bytes": 160,
+            "crc32": "70d251cb",
+            "sha256": "cb9af70af7eaf205912f85d33636ba5b9f9d280b0d51dacad9d32a1da094cbef"
+          },
+          "neoclassic.dds": {
+            "bytes": 589952,
+            "crc32": "1926cb0c",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "58eb0c78f00d4374c9bd4d6768b15b9c9a5c76515b66889b8238b4aeafb53d57"
+          },
+          "preview.seq": {
+            "bytes": 17,
+            "crc32": "c0fec875",
+            "sha256": "5943730476f3db04785215e5bf85f6680142ee2f4ff6482732f30b3e3eba6c47"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "b1697cd5",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "95373b05fc21cbd0f4f371fe0d0e019893d54826f2e7bb866985c3d3476a2abb"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_1280x720.xml",
+          "config/ui/maingame_1366x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_16x10.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "neoclassic.dds",
+          "image_sha256": "58eb0c78f00d4374c9bd4d6768b15b9c9a5c76515b66889b8238b4aeafb53d57",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "NeoClassic HUD"
+      },
+      "oracle_new": {
+        "asset_count": 37,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 490,
+            "crc32": "51af25a3",
+            "sha256": "4f7bd426b8f31928c1bbdd8357091d8c2934db23f177c6279a1613d8174328a8"
+          },
+          "config/ui/car_panel_1024x768.xml": {
+            "bytes": 490,
+            "crc32": "51af25a3",
+            "sha256": "4f7bd426b8f31928c1bbdd8357091d8c2934db23f177c6279a1613d8174328a8"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 490,
+            "crc32": "51af25a3",
+            "sha256": "4f7bd426b8f31928c1bbdd8357091d8c2934db23f177c6279a1613d8174328a8"
+          },
+          "config/ui/car_panel_16x10.xml": {
+            "bytes": 490,
+            "crc32": "51af25a3",
+            "sha256": "4f7bd426b8f31928c1bbdd8357091d8c2934db23f177c6279a1613d8174328a8"
+          },
+          "config/ui/car_panel_16x9.xml": {
+            "bytes": 490,
+            "crc32": "51af25a3",
+            "sha256": "4f7bd426b8f31928c1bbdd8357091d8c2934db23f177c6279a1613d8174328a8"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 490,
+            "crc32": "51af25a3",
+            "sha256": "4f7bd426b8f31928c1bbdd8357091d8c2934db23f177c6279a1613d8174328a8"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 5984,
+            "crc32": "15b77725",
+            "sha256": "2aa9f207030cdec79da822de025bd45540b0718c55724a3e6c0d6e082b309c24"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 5976,
+            "crc32": "d04537b4",
+            "sha256": "f1471b64bb51c43c44d9caec50d85cafa49a5f9e772f0b84c24418fbecbb6be4"
+          },
+          "config/ui/maingame_1280x720.xml": {
+            "bytes": 5973,
+            "crc32": "eb429d38",
+            "sha256": "029a0f9ce5abd0df74beb19ffa4bbf63a35eb86ecd92dd0b9e54f240df509cef"
+          },
+          "config/ui/maingame_1366x768.xml": {
+            "bytes": 5972,
+            "crc32": "c4599f75",
+            "sha256": "647a58d1cff993464491a8ebb2adb988a3c2ba2182a0f2385ed92ffb7e65a9df"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 5973,
+            "crc32": "512a7d13",
+            "sha256": "c820c6a4c078443bffcfb569c684189eaca8bd3cea2a03e9bbef8efdea0beed7"
+          },
+          "config/ui/maingame_16x10.xml": {
+            "bytes": 5982,
+            "crc32": "bd1401b0",
+            "sha256": "88330cc63233b994b9d517f4a5a814c71f0530d3a5f639e218b0fa5b44a4e181"
+          },
+          "config/ui/maingame_16x9.xml": {
+            "bytes": 5982,
+            "crc32": "37e3b66b",
+            "sha256": "d7039895b26aafb71ec301004ba43239baca5f7127a6d1476c1538e24e2489ae"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 5977,
+            "crc32": "d5bcf264",
+            "sha256": "2d7cadcf650dd58d2e987b7595a8a8e40d25ff09464d806d921cafe7615999c8"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "de6b9a20",
+            "sha256": "e630d2b78de3a5d6b21d7b173d7c2e9d5fa969bbac2e50f3262f404c03b3216c"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "c6ff574a",
+            "sha256": "5a221bdd8102526d55d1d0b340964698315b986ea3458e648fc158a35f80f097"
+          },
+          "config/ui/maingame_pda_msg_16x9.xml": {
+            "bytes": 376,
+            "crc32": "c6ff574a",
+            "sha256": "5a221bdd8102526d55d1d0b340964698315b986ea3458e648fc158a35f80f097"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "c6ff574a",
+            "sha256": "5a221bdd8102526d55d1d0b340964698315b986ea3458e648fc158a35f80f097"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1480,
+            "crc32": "4d0918c2",
+            "sha256": "bace32dff48331e8b5e93557e67bf1d4a162db6bd5d7833b71ac0852293ffd75"
+          },
+          "config/ui/motion_icon_1024x768.xml": {
+            "bytes": 1480,
+            "crc32": "da8b993a",
+            "sha256": "0ae67f79ac8162accf1cf52270524e32011646b605fb3f91d4462869685d2d6b"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1479,
+            "crc32": "06c5e35b",
+            "sha256": "4aa24c1c29b6e176e461a4138f3399dcabf307d8248b4110a2222c524af73bcd"
+          },
+          "config/ui/motion_icon_16x10.xml": {
+            "bytes": 1479,
+            "crc32": "06c5e35b",
+            "sha256": "4aa24c1c29b6e176e461a4138f3399dcabf307d8248b4110a2222c524af73bcd"
+          },
+          "config/ui/motion_icon_16x9.xml": {
+            "bytes": 1479,
+            "crc32": "06c5e35b",
+            "sha256": "4aa24c1c29b6e176e461a4138f3399dcabf307d8248b4110a2222c524af73bcd"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1478,
+            "crc32": "296c5b4d",
+            "sha256": "709012a5b00a0c6dc0758bc585eefc0005ae77567c36132a248a0dc5130748c8"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 8114,
+            "crc32": "295c8e4d",
+            "sha256": "8b3262221206f0a2d64c383add0baba3e974fb48e139166621babd31f62d474b"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 668,
+            "crc32": "1fe69a54",
+            "sha256": "06efd5648c5c42b321662fa44bb66eae8234e6a73cc087879107ec6420238f2d"
+          },
+          "config/ui/zone_map_1024x768.xml": {
+            "bytes": 668,
+            "crc32": "2b529219",
+            "sha256": "61ce1b0f9c654a8694e96c2524daeef76cafe128f8d120133bc5c59126b83d01"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 667,
+            "crc32": "1b23b8bd",
+            "sha256": "f37cd1c74699cb1c531d776eedffcec675df81e58611d186de4051865e7dc1d5"
+          },
+          "config/ui/zone_map_16x10.xml": {
+            "bytes": 667,
+            "crc32": "1b23b8bd",
+            "sha256": "f37cd1c74699cb1c531d776eedffcec675df81e58611d186de4051865e7dc1d5"
+          },
+          "config/ui/zone_map_16x9.xml": {
+            "bytes": 667,
+            "crc32": "1b23b8bd",
+            "sha256": "f37cd1c74699cb1c531d776eedffcec675df81e58611d186de4051865e7dc1d5"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 678,
+            "crc32": "997fe2f5",
+            "sha256": "d5c5303e4b9454eb247fc51b760747be7987dbf3722d12c8bf53fb4d9f1bec51"
+          },
+          "description.txt": {
+            "bytes": 130,
+            "crc32": "9bc42289",
+            "sha256": "bd4c58b0e29ca8d33e24fce7b45c2d355b75a21220ad5e5979783f34a6981b48"
+          },
+          "oracle_new.dds": {
+            "bytes": 589952,
+            "crc32": "5f5c99d2",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "23e72d4488dbca312d042d8c26d784c0dd7f04b2e271292d0ee7db99b0d98bd8"
+          },
+          "preview.seq": {
+            "bytes": 17,
+            "crc32": "0d06e13b",
+            "sha256": "3ccee70ab129d2e247963819802440d4afcd3ae4215d762ba033f8816ddcd754"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "5fb92044",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "b1b262af1510cd90126b875740d699e1b4ca7277f417fba591050df728091e1b"
+          },
+          "textures/ui/ui_hud_map_arrow.dds": {
+            "bytes": 1152,
+            "crc32": "21d3631b",
+            "dds_wh": [
+              32,
+              32
+            ],
+            "sha256": "b9d220d6da6f22449e7d1d6c1ff5515ab1da820cea3b9f02fb38057bdaf0f158"
+          },
+          "textures/ui/ui_hud_map_arrow1024.dds": {
+            "bytes": 1152,
+            "crc32": "57c2a878",
+            "dds_wh": [
+              32,
+              32
+            ],
+            "sha256": "89b1af8b10f09f46f284cbb89ccc876302eaadf4e4d8983b02b2708897fc849c"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_1280x720.xml",
+          "config/ui/maingame_1366x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_16x10.xml",
+          "config/ui/maingame_16x9.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "oracle_new.dds",
+          "image_sha256": "23e72d4488dbca312d042d8c26d784c0dd7f04b2e271292d0ee7db99b0d98bd8",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "Oracle_new"
+      },
+      "overhaul": {
+        "asset_count": 23,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 490,
+            "crc32": "51af25a3",
+            "sha256": "4f7bd426b8f31928c1bbdd8357091d8c2934db23f177c6279a1613d8174328a8"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 490,
+            "crc32": "b24d795f",
+            "sha256": "f02372010b4b369b90ba54966961ad4dc9ad0689358994ca440760ee7af3ae2c"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 489,
+            "crc32": "ad5ed162",
+            "sha256": "4d812e9b384c9c9394382be1c8824dca8b6fde91703c244b567e269a2da564a8"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 6140,
+            "crc32": "783a330c",
+            "sha256": "32b14276ac5649779e79c644dbc939df3bbf8d0cac9b5bace69ef41117ec5d02"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 6140,
+            "crc32": "81edf6ef",
+            "sha256": "38fa611b957a4c06cc0077de6badc52cf6f8307071eaac058ac835ff4bd29fb8"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 6140,
+            "crc32": "bc9df25d",
+            "sha256": "53639d437c9c398ee646474d4e9e48480761a7df253805bc52e7787c4c8a5f4b"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 6147,
+            "crc32": "fe5040d6",
+            "sha256": "6c8762a98d709d0b0c004c9419b99b297487e4e5e2ed8c5f9e0873e1e5fcf62f"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "7fe6c2f4",
+            "sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "533dd8c0",
+            "sha256": "9f49935132a56bfa8117ecbef7ca8b1b0b30eea2755139551ba61d9fab6cc4ae"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "232192ef",
+            "sha256": "d5982a7454f127e16370731165d746e745e78acaea1fca61eb5d2df11180f695"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1504,
+            "crc32": "e452d8e5",
+            "sha256": "06084719c2e231aa3f46034f8327b20d237d3f52cb93d1ccacb2e17e145e1dd6"
+          },
+          "config/ui/motion_icon_1024x768.xml": {
+            "bytes": 1504,
+            "crc32": "e452d8e5",
+            "sha256": "06084719c2e231aa3f46034f8327b20d237d3f52cb93d1ccacb2e17e145e1dd6"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1504,
+            "crc32": "52a540f0",
+            "sha256": "ee0157d5e4c24d77a42d6f821117ae521b43bb7dab3756b236481be45f49fef9"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1503,
+            "crc32": "1ab7a3bc",
+            "sha256": "159e61e0d1006a5cbd69993d824047d1d87e5887076f824ea39bbed07ae3f384"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7426,
+            "crc32": "4777fad2",
+            "sha256": "ec3bc89acd1d13e6e1f008ee38c6f0b299f15d880ee0975e32e372b5947b4c57"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 655,
+            "crc32": "55bfd4d1",
+            "sha256": "e0474b4752572a4d1c3fb09af4120555dc64eca980eac324714954161592f09a"
+          },
+          "config/ui/zone_map_1024x768.xml": {
+            "bytes": 655,
+            "crc32": "5712ef6d",
+            "sha256": "482f98347e8370a21b2099817ddbfac761e291aad7a45172974ba0a612db8d9d"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 655,
+            "crc32": "8636fca0",
+            "sha256": "49172196182b6eb9450a389f54037febf120f6f37058e09bdcd54fa188730fff"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 665,
+            "crc32": "e62019ea",
+            "sha256": "3b2794e713c7ffb4d69b895ecb6b443b0f40039a868748611e5d973637b4f5c9"
+          },
+          "description.txt": {
+            "bytes": 70,
+            "crc32": "64284987",
+            "sha256": "b6929c3e3ea813eb6b3f5c7ffb52ff659e2f3789696356e2959e679734ec4bbb"
+          },
+          "overhaul.dds": {
+            "bytes": 589952,
+            "crc32": "8c7766fa",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "13929fb6ee01e01e0c14025a5d6c70a5a574f65e2e8fd2b2a4ebc213fbf3d8f6"
+          },
+          "preview.seq": {
+            "bytes": 15,
+            "crc32": "bc324d72",
+            "sha256": "e18bb19e1a99688104b29b5dad6282d10e7faabd3ed031ef410a05650d5a5e98"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "b7f15aa2",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "36c56ad2cf8d05778c3add4a19dbacc5d64a2b3a978271587dc8dccc12deb33a"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "overhaul.dds",
+          "image_sha256": "13929fb6ee01e01e0c14025a5d6c70a5a574f65e2e8fd2b2a4ebc213fbf3d8f6",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "Overhaul HUD"
+      },
+      "overhaul_2": {
+        "asset_count": 24,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 490,
+            "crc32": "51af25a3",
+            "sha256": "4f7bd426b8f31928c1bbdd8357091d8c2934db23f177c6279a1613d8174328a8"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 490,
+            "crc32": "b24d795f",
+            "sha256": "f02372010b4b369b90ba54966961ad4dc9ad0689358994ca440760ee7af3ae2c"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 489,
+            "crc32": "ad5ed162",
+            "sha256": "4d812e9b384c9c9394382be1c8824dca8b6fde91703c244b567e269a2da564a8"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 6142,
+            "crc32": "49ee7af6",
+            "sha256": "f8f78161cd38e4d433b18f5f15f32de82c3a2d2b0184ad75b33592b0dd3867fe"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 6142,
+            "crc32": "af1d4c4b",
+            "sha256": "49559b2222acae3833df9c979de6a42fbfcba076ed021d21e5b8fd2de7682b89"
+          },
+          "config/ui/maingame_1366x768.xml": {
+            "bytes": 6142,
+            "crc32": "d1a23142",
+            "sha256": "3f75014113acdc78d86165df731b4dc59dfdf64f1964fa690eab7b80c57234a2"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 6142,
+            "crc32": "ec88b4cf",
+            "sha256": "26e94e7c7bfa5eb8ef7ce018d3a6ebaa0388ac84a74449c701ccf5b5ef484d15"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 6156,
+            "crc32": "0c1fa1b6",
+            "sha256": "55f26b7411713f17795b60a349b20a5058e2b5b03dad908040a238f748afa74a"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "7fe6c2f4",
+            "sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "533dd8c0",
+            "sha256": "9f49935132a56bfa8117ecbef7ca8b1b0b30eea2755139551ba61d9fab6cc4ae"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "232192ef",
+            "sha256": "d5982a7454f127e16370731165d746e745e78acaea1fca61eb5d2df11180f695"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1504,
+            "crc32": "e452d8e5",
+            "sha256": "06084719c2e231aa3f46034f8327b20d237d3f52cb93d1ccacb2e17e145e1dd6"
+          },
+          "config/ui/motion_icon_1024x768.xml": {
+            "bytes": 1504,
+            "crc32": "e452d8e5",
+            "sha256": "06084719c2e231aa3f46034f8327b20d237d3f52cb93d1ccacb2e17e145e1dd6"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1504,
+            "crc32": "52a540f0",
+            "sha256": "ee0157d5e4c24d77a42d6f821117ae521b43bb7dab3756b236481be45f49fef9"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1503,
+            "crc32": "1ab7a3bc",
+            "sha256": "159e61e0d1006a5cbd69993d824047d1d87e5887076f824ea39bbed07ae3f384"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7427,
+            "crc32": "6e684264",
+            "sha256": "612d067345049e34d29ce8a054652c732178cad877a762746db301b86b4ad82b"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 655,
+            "crc32": "55bfd4d1",
+            "sha256": "e0474b4752572a4d1c3fb09af4120555dc64eca980eac324714954161592f09a"
+          },
+          "config/ui/zone_map_1024x768.xml": {
+            "bytes": 655,
+            "crc32": "5712ef6d",
+            "sha256": "482f98347e8370a21b2099817ddbfac761e291aad7a45172974ba0a612db8d9d"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 655,
+            "crc32": "8636fca0",
+            "sha256": "49172196182b6eb9450a389f54037febf120f6f37058e09bdcd54fa188730fff"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 665,
+            "crc32": "e62019ea",
+            "sha256": "3b2794e713c7ffb4d69b895ecb6b443b0f40039a868748611e5d973637b4f5c9"
+          },
+          "description.txt": {
+            "bytes": 110,
+            "crc32": "ef6c5e77",
+            "sha256": "6943ecd4cda3a42a5fb1ea2aa999d062ec148493cb6aca70e18cadb6fa2dbd75"
+          },
+          "overhaul_2.dds": {
+            "bytes": 589952,
+            "crc32": "549e7a00",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "6fb345e7dcef8f4c18ff5dbaa7f0ba18516173fee1cc97b9fdabeabf9a373b58"
+          },
+          "preview.seq": {
+            "bytes": 17,
+            "crc32": "4aba6cc6",
+            "sha256": "b1868adaa4922b789bf37a01e07214f9f0e4c30dab7ec82c87bb603d51374f50"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "6f777513",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "f46ab5c598c3d778e3a70beb2638cd0946bc8008f8288fdadc172bbb1e22edcb"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_1366x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "overhaul_2.dds",
+          "image_sha256": "6fb345e7dcef8f4c18ff5dbaa7f0ba18516173fee1cc97b9fdabeabf9a373b58",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "Overhaul HUD vers.2"
+      },
+      "overhaul_light": {
+        "asset_count": 24,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 490,
+            "crc32": "51af25a3",
+            "sha256": "4f7bd426b8f31928c1bbdd8357091d8c2934db23f177c6279a1613d8174328a8"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 490,
+            "crc32": "b24d795f",
+            "sha256": "f02372010b4b369b90ba54966961ad4dc9ad0689358994ca440760ee7af3ae2c"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 489,
+            "crc32": "ad5ed162",
+            "sha256": "4d812e9b384c9c9394382be1c8824dca8b6fde91703c244b567e269a2da564a8"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 6144,
+            "crc32": "ba2301f7",
+            "sha256": "6bfa7bf022fa894775126c18183f1651aa1b3f885fc5311bf23ce1a29eccffb5"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 6144,
+            "crc32": "da388d06",
+            "sha256": "204f527e6f256143fdc815e054b726d7888f270f9310a2f089081d4157df92e6"
+          },
+          "config/ui/maingame_1366x768.xml": {
+            "bytes": 6144,
+            "crc32": "bdc1d85d",
+            "sha256": "cbe954d2fd5fdb0e1a6f6c3572c8764f51f4157a2bc6f1f4d902076c198da7d4"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 6144,
+            "crc32": "dc3a62bc",
+            "sha256": "046240216614bbeb56b2f5ed1cb51de20a039cdb85d78efd2b45d8ab7f596332"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 6157,
+            "crc32": "3755f1b1",
+            "sha256": "e7b0f83e67577db8a0aa01a659e6b34c4f5fd2815672a77f346b52ce761b5c14"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "7fe6c2f4",
+            "sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "533dd8c0",
+            "sha256": "9f49935132a56bfa8117ecbef7ca8b1b0b30eea2755139551ba61d9fab6cc4ae"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "232192ef",
+            "sha256": "d5982a7454f127e16370731165d746e745e78acaea1fca61eb5d2df11180f695"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1510,
+            "crc32": "b223edae",
+            "sha256": "59e8a2aad1cd37aeb82773dae0692c9533a07172f6bc01d5fd575fe9f0deb7f9"
+          },
+          "config/ui/motion_icon_1024x768.xml": {
+            "bytes": 1510,
+            "crc32": "b223edae",
+            "sha256": "59e8a2aad1cd37aeb82773dae0692c9533a07172f6bc01d5fd575fe9f0deb7f9"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1510,
+            "crc32": "1bd34391",
+            "sha256": "a875f2548f1b7039f17555a5216d0ab490fd49305b1ca695017265c2c442d868"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1510,
+            "crc32": "97f1600f",
+            "sha256": "721b6bd7e84a18cefed7445db342fbfbe1494d928eb34117171a26ea4ee73e81"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7450,
+            "crc32": "dfe5624d",
+            "sha256": "b754de6b10656529a862bbad93d65ae203ed0ba103e2205ea59e8e0d2dacfedf"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 655,
+            "crc32": "55bfd4d1",
+            "sha256": "e0474b4752572a4d1c3fb09af4120555dc64eca980eac324714954161592f09a"
+          },
+          "config/ui/zone_map_1024x768.xml": {
+            "bytes": 655,
+            "crc32": "5712ef6d",
+            "sha256": "482f98347e8370a21b2099817ddbfac761e291aad7a45172974ba0a612db8d9d"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 655,
+            "crc32": "8636fca0",
+            "sha256": "49172196182b6eb9450a389f54037febf120f6f37058e09bdcd54fa188730fff"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 665,
+            "crc32": "e62019ea",
+            "sha256": "3b2794e713c7ffb4d69b895ecb6b443b0f40039a868748611e5d973637b4f5c9"
+          },
+          "description.txt": {
+            "bytes": 194,
+            "crc32": "8d23d13e",
+            "sha256": "5ef9725b25fb6a83483241bf191466cec2047d2f7b62c7c2a0198a90ab83cf39"
+          },
+          "overhaul_light.dds": {
+            "bytes": 589952,
+            "crc32": "3c7cec09",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "8776643d18b702408f49332b28bb65733cf0f973fbc2f51d067a76df517d2c80"
+          },
+          "preview.seq": {
+            "bytes": 21,
+            "crc32": "d58f2d2a",
+            "sha256": "dda10f30d104a12ebedd9ff322c70cf52af6f3a499fcfb677e7bb6ded365f2d5"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "e3a88aca",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "b94f02b5d45d39d7568f6cf9ce1a5b3d2672e8e6610feef06519102d867e08c5"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_1366x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "overhaul_light.dds",
+          "image_sha256": "8776643d18b702408f49332b28bb65733cf0f973fbc2f51d067a76df517d2c80",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "Overhaul_light"
+      },
+      "pda": {
+        "asset_count": 21,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 489,
+            "crc32": "44380118",
+            "sha256": "488f6ab4f5543df665834dc38a19e089fc309eaba4152385df958a305c7724dd"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 491,
+            "crc32": "301567a4",
+            "sha256": "5e2a0d7bba508c20d56bf658a2954a5acd3f84d9f01a8eb4aec7bb919cd33e77"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 489,
+            "crc32": "3b715f37",
+            "sha256": "d758bcd260f4e5a2fb891442bda92b133d2691234c4152a43ccdddcec867c773"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 5764,
+            "crc32": "58302d5e",
+            "sha256": "9fe9bd1275202ea7e129a7a69c0c8d981c851d15e94f94253df0e642d377c4a0"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 5773,
+            "crc32": "1a1b3a28",
+            "sha256": "3a2749fcc06b15f66fe5f04d0f2a37b1a1ebf78d9b200b0ec3227c62c23eb469"
+          },
+          "config/ui/maingame_16x10.xml": {
+            "bytes": 5773,
+            "crc32": "6bacb968",
+            "sha256": "042f5745cf94f5f75f83cae78f59a4f21928bae3a3d683891a7154009de5f620"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 5770,
+            "crc32": "03cac68a",
+            "sha256": "662bafb9c1997057ea892b52b603f5ebde4e9cfec364284e76b268aea7cd73f7"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "7fe6c2f4",
+            "sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "533dd8c0",
+            "sha256": "9f49935132a56bfa8117ecbef7ca8b1b0b30eea2755139551ba61d9fab6cc4ae"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "232192ef",
+            "sha256": "d5982a7454f127e16370731165d746e745e78acaea1fca61eb5d2df11180f695"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1874,
+            "crc32": "2915b9c5",
+            "sha256": "f37786ec741e9887de13c2a76e55562f9d5ed89906db35d2e3979d0371842d71"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1873,
+            "crc32": "15ad0251",
+            "sha256": "f984dc2fb754a5d5bd015b3b3fa1b4d2a4d26ab8a0f952b64c1a10f3bab2aeac"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1871,
+            "crc32": "f26d2d53",
+            "sha256": "f51b0087a1c92ed64baafa8ef5304232b0b7feb58ecc59bb30532de296562f3f"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 6696,
+            "crc32": "8001e2ac",
+            "sha256": "e559afdedfe7e40a3ba11224532b390812dc6a71ae6cae0043ec42c49af7e3de"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 964,
+            "crc32": "097f8edf",
+            "sha256": "993bf289a87fed4745fbb9ecf81a34eb548db749ee7de454d12944ebf0273acb"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 964,
+            "crc32": "f607a1dc",
+            "sha256": "c2dfdbffcb0a0e37795ee6a092545484405544663cac96ea1e8c13405903772f"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 964,
+            "crc32": "d441f46a",
+            "sha256": "4c370f7312db6aad3dacbcb2fb9614f87532cb091650a23fe5eb2bb876737f8e"
+          },
+          "description.txt": {
+            "bytes": 125,
+            "crc32": "4fbd8281",
+            "sha256": "bf673c36135d3d771ee979a2c40108ad94721145683d1d956ace9bddd1a08dab"
+          },
+          "pda.dds": {
+            "bytes": 589952,
+            "crc32": "96538102",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "76daee2e3c50e78a39c50f670687b3d7a7e1100b578c50b175fc2cc93f231d73"
+          },
+          "preview.seq": {
+            "bytes": 10,
+            "crc32": "199914e5",
+            "sha256": "0a75f59ee8d7a0d06a489d547cb96b680880417ef9860a4226d22471dcae7345"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "a75ed11c",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "65e9a247b6e75b27c4c4dbeaac9fd7e2a4f3053ed39d8a0843bd77bf20281085"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_16x10.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "pda.dds",
+          "image_sha256": "76daee2e3c50e78a39c50f670687b3d7a7e1100b578c50b175fc2cc93f231d73",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "PDA HUD"
+      },
+      "serafim": {
+        "asset_count": 24,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 489,
+            "crc32": "8578c96c",
+            "sha256": "80442f3a5ea2debcee6c6b410e901362a8de1f3162ee9cb6b160dec937408afb"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 489,
+            "crc32": "39b7cf16",
+            "sha256": "b3529746a376a2112b9872fe9c292a485cbfaab45fefb996e9e3679bc30683f8"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 383,
+            "crc32": "8318c237",
+            "sha256": "81467b11762532847ab117630cf7efbdcd11aec4578a792ac34bbacc7a85f63a"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 6433,
+            "crc32": "a45efee0",
+            "sha256": "bfe53f6148df067a8bdf6c71ca1a93ae40f6ce48da74682dc7ec74e169a5e93a"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 6429,
+            "crc32": "20f266b9",
+            "sha256": "975300b79ec11213ccf13f10d8d9031cdcb4df74aa1e3761e041b888f5e12119"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 6426,
+            "crc32": "020f4b51",
+            "sha256": "ca65b4862ecc47787007c855b996a2fdaef38e6dc8bdd8028034e920a251e502"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "2079e7dd",
+            "sha256": "e1bb9f94e2783bb8a7e0455f41360410e76f802f0f0cb50daddb05739659706b"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "0ca2fde9",
+            "sha256": "6085442565c314066a0885254e7d4645594eb905f69c36328e93395af30db40c"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "7cbeb7c6",
+            "sha256": "396399d77856f7be2d284d581cf46b966dd648dd49c0784ef5a418b25d455d46"
+          },
+          "config/ui/messages_window.xml": {
+            "bytes": 1433,
+            "crc32": "c900b40f",
+            "sha256": "9d0db80fc5f85a19020841d1cc3c7885081a9770c7ccc1b90e4bff2061af0527"
+          },
+          "config/ui/messages_window_16.xml": {
+            "bytes": 1433,
+            "crc32": "3f1ead45",
+            "sha256": "6cf425a77b4a34e8336b71a978f9fcce58c1ac8231e7d32cdd65cbe6d6729814"
+          },
+          "config/ui/messages_window_21.xml": {
+            "bytes": 1433,
+            "crc32": "c900b40f",
+            "sha256": "9d0db80fc5f85a19020841d1cc3c7885081a9770c7ccc1b90e4bff2061af0527"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1626,
+            "crc32": "28ca119b",
+            "sha256": "00c5b8733e3bd0f0316828c6c132904c5eeb65ee5fb1522403762b4befc7e1fa"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1626,
+            "crc32": "28ca119b",
+            "sha256": "00c5b8733e3bd0f0316828c6c132904c5eeb65ee5fb1522403762b4befc7e1fa"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1626,
+            "crc32": "9401f730",
+            "sha256": "189cb7e824c4898b980b63e5e92077f32863ee4dd4e4167aa59f9213206e4455"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7545,
+            "crc32": "8c54302c",
+            "sha256": "0f3d85c1b17ddaf0fcb6811b36abed2f15304e8f63f879abd3534a54e93314a3"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 773,
+            "crc32": "374841df",
+            "sha256": "ed4ec415fec055d63f6cc413b455d0de1c3a5a216b2a8d1f5d3cf433e0dbb8f5"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 763,
+            "crc32": "16768392",
+            "sha256": "0cd45099ff3bb62d8241c48b83d916971433d99f2e65e95e86cd6c393ad7a768"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 787,
+            "crc32": "7d832a8d",
+            "sha256": "4ade3abc30a7de19bd6bd49f17b1ce84df996c50bc50900c2f10565691e7f707"
+          },
+          "description.txt": {
+            "bytes": 270,
+            "crc32": "f6ad4303",
+            "sha256": "903b5edc113969f802098ffa0e14155d3f0b6107cf36e63ec2c3acf8adb12f94"
+          },
+          "preview.seq": {
+            "bytes": 14,
+            "crc32": "4e6ce646",
+            "sha256": "f5b5ba66daff24f76bf2033997ed4a4d1ae6f6ab2f66bd07d2d6bcf3e94e4188"
+          },
+          "serafim.dds": {
+            "bytes": 589952,
+            "crc32": "f70f5f1e",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "ec67b78b58bbdb162df401ccd5d0b522c7b10e8b73e90a60c939f17e44d41b9a"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 2097280,
+            "crc32": "7839889f",
+            "dds_wh": [
+              2048,
+              1024
+            ],
+            "sha256": "981d0f09d70808ce0f26f6418af060dfbe3de0cf7bda0e8f989489998d7b8b4d"
+          },
+          "textures/ui/ui_hud_map_arrow.dds": {
+            "bytes": 1152,
+            "crc32": "1097f7eb",
+            "dds_wh": [
+              32,
+              32
+            ],
+            "sha256": "1166502dc4f28eb3ef3a609f5bc032bf173571404c429d288867360683b66ecd"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "serafim.dds",
+          "image_sha256": "ec67b78b58bbdb162df401ccd5d0b522c7b10e8b73e90a60c939f17e44d41b9a",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "Serafim HUD"
+      },
+      "stalker_shoc": {
+        "asset_count": 22,
+        "assets": {
+          "config/ui/car_panel.xml": {
+            "bytes": 378,
+            "crc32": "e71ee15a",
+            "sha256": "a09319f2e8e222238500d28666d2c9f9d6e4e0d6d27dd65797c3ada7600cb2d8"
+          },
+          "config/ui/car_panel_16.xml": {
+            "bytes": 378,
+            "crc32": "e71ee15a",
+            "sha256": "a09319f2e8e222238500d28666d2c9f9d6e4e0d6d27dd65797c3ada7600cb2d8"
+          },
+          "config/ui/car_panel_21.xml": {
+            "bytes": 378,
+            "crc32": "e71ee15a",
+            "sha256": "a09319f2e8e222238500d28666d2c9f9d6e4e0d6d27dd65797c3ada7600cb2d8"
+          },
+          "config/ui/maingame.xml": {
+            "bytes": 6204,
+            "crc32": "8da33c8b",
+            "sha256": "51c9681ba2f26179e67ed7db1aed37ac08abd69ab9a3bb4ca9a92b12ef0257c8"
+          },
+          "config/ui/maingame_1024x768.xml": {
+            "bytes": 6204,
+            "crc32": "51a2789c",
+            "sha256": "88a4d9e70fb052bc830c84f565f05ebe979e83c2d46fae1b91596dfe69c6f315"
+          },
+          "config/ui/maingame_1366x768.xml": {
+            "bytes": 6203,
+            "crc32": "ead1e402",
+            "sha256": "81c139ecff8a77ab3a122473f06f63d993bb63cdd28131e89e3bfa9e63c4047f"
+          },
+          "config/ui/maingame_16.xml": {
+            "bytes": 6203,
+            "crc32": "fcfdb547",
+            "sha256": "3a2655b54860147d69a9405ce78e489765bfc6678f60c163f5d1422cf7f8a13d"
+          },
+          "config/ui/maingame_21.xml": {
+            "bytes": 6196,
+            "crc32": "e189b5ef",
+            "sha256": "480055297d79039735c80d59a4325f37b9cb2988f8226a2ccc94caab8c709e88"
+          },
+          "config/ui/maingame_pda_msg.xml": {
+            "bytes": 376,
+            "crc32": "00a77582",
+            "sha256": "8ffcc766f53ae311ca0e2e23066a75b3c4c02ac34379a05bc5bbddf74b8b1e5e"
+          },
+          "config/ui/maingame_pda_msg_16.xml": {
+            "bytes": 376,
+            "crc32": "654975f4",
+            "sha256": "94bd257c7345443bd298bb0f41c2bec84caaf26471a1f6f75cc332f6c07d6acd"
+          },
+          "config/ui/maingame_pda_msg_21.xml": {
+            "bytes": 376,
+            "crc32": "15553fdb",
+            "sha256": "6213e2c8ec90f429a4ff64d42b5fa5ee27ad78c782f5941326b321277226da6c"
+          },
+          "config/ui/motion_icon.xml": {
+            "bytes": 1499,
+            "crc32": "525598ab",
+            "sha256": "e5b2085f60ce6fb49af928fa12672be2e4588e90e16747821d41e380175c7b24"
+          },
+          "config/ui/motion_icon_16.xml": {
+            "bytes": 1508,
+            "crc32": "53b5c877",
+            "sha256": "d9bb271a4a50e6f0b2716f91989a09f6cf80a83077ed36c66e6d1534bf49f199"
+          },
+          "config/ui/motion_icon_21.xml": {
+            "bytes": 1583,
+            "crc32": "cc1896ea",
+            "sha256": "ddbafe2c10aa6b9599b584f783d0ab0b0d708eb944b7b8d8b37b3c5d38a4a50e"
+          },
+          "config/ui/ui_hud.xml": {
+            "bytes": 7293,
+            "crc32": "8ebc661a",
+            "sha256": "330eb02c602901ea50259d27a72e44bf4c3644a78a8677f6081a964428e06776"
+          },
+          "config/ui/zone_map.xml": {
+            "bytes": 659,
+            "crc32": "fa994b1e",
+            "sha256": "ada0b7b90edc9fcf7a0caefa6e00d37fc984c71f7c4ce6f330c482fcab542b65"
+          },
+          "config/ui/zone_map_16.xml": {
+            "bytes": 659,
+            "crc32": "01164161",
+            "sha256": "86939256f6eeaab236eacea9f7be58d114137aab03c8a602a8763b4a164090c9"
+          },
+          "config/ui/zone_map_21.xml": {
+            "bytes": 668,
+            "crc32": "13773a49",
+            "sha256": "3b3d9c189bd196d9baa84b4f672be04c46b494b2abd7e7ddbbcfa0ed26c233c4"
+          },
+          "description.txt": {
+            "bytes": 175,
+            "crc32": "60780d4b",
+            "sha256": "1da5ccfc06321f2272d18627c9c585c28dece1f6e367af5f764630506ef25c43"
+          },
+          "preview.seq": {
+            "bytes": 19,
+            "crc32": "efeadfcc",
+            "sha256": "85567226aebb42766803dcf2e68fccb778bb244dc9eb181d35b55b3c35fc5170"
+          },
+          "stalker_shoc.dds": {
+            "bytes": 589952,
+            "crc32": "3fcbfb5c",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "62f0ec344eaf8c1ce5daed227b965051421dafc4848b28c43d6ed285ac389853"
+          },
+          "textures/ui/ui_hud.dds": {
+            "bytes": 1048704,
+            "crc32": "f62bebdd",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "73bc0ad95a319328ca102b7882f9da716d77ba13bd9c9f9940a2c2f5c8332867"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/maingame.xml",
+          "config/ui/maingame_1024x768.xml",
+          "config/ui/maingame_1366x768.xml",
+          "config/ui/maingame_16.xml",
+          "config/ui/maingame_21.xml"
+        ],
+        "preview": {
+          "image": "stalker_shoc.dds",
+          "image_sha256": "62f0ec344eaf8c1ce5daed227b965051421dafc4848b28c43d6ed285ac389853",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.seq",
+          "time_or_fps_header": "0.1"
+        },
+        "short_description": "Stalker_shoc HUD"
+      }
+    },
+    "inventory": {
+      "alter_dark": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 12935,
+            "crc32": "77392f49",
+            "sha256": "a2d50f447bd98d7746ab9029426a4c942cffd85669dd8e5addbccac00ad8f44a"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 12939,
+            "crc32": "028cfc7b",
+            "sha256": "adbd199b963cb710f7b44133287679635507fe0872fbc560ba59d14cfa81617d"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 12943,
+            "crc32": "f54c9d6f",
+            "sha256": "4d7502fa29f6ba2e9161d9f3c79f673c3cd5e1de2ff178f1a3d8c3304a7d3147"
+          },
+          "description.txt": {
+            "bytes": 186,
+            "crc32": "afbe2be6",
+            "sha256": "cabca8d8e48337160aebc3607202fa7ad9862f18923a6303fdb6eeca21c21ce6"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "d2e122eb",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "45cf8bc2677a9fc149b3b7b1135dcde1896fbf83cbaedb27bdb56872060d7ac4"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "2144af1d",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "63ffddd8138e3caf7ab3d7dfa7c4a8c6435bf4ca99e17bfa8547017544dad9d4"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "48d9e8c9",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "0159b35860407bfcbe11f816ba653e0dc00fe3cc78ee43a06d924a99c7f9af3f"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "7a0bf533",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "b01abc51cde73debdbd90a65d2d9d25667cebd25d631aa976e4afcc8a94faef2"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "45cf8bc2677a9fc149b3b7b1135dcde1896fbf83cbaedb27bdb56872060d7ac4",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Alternative Dark"
+      },
+      "alter_light": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 12935,
+            "crc32": "77392f49",
+            "sha256": "a2d50f447bd98d7746ab9029426a4c942cffd85669dd8e5addbccac00ad8f44a"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 12939,
+            "crc32": "028cfc7b",
+            "sha256": "adbd199b963cb710f7b44133287679635507fe0872fbc560ba59d14cfa81617d"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 12943,
+            "crc32": "f54c9d6f",
+            "sha256": "4d7502fa29f6ba2e9161d9f3c79f673c3cd5e1de2ff178f1a3d8c3304a7d3147"
+          },
+          "description.txt": {
+            "bytes": 131,
+            "crc32": "2f3574fe",
+            "sha256": "61ff508d86c87ce3db8a051037d8be0d4ec9d57f4a78989e903fa9a06d3ad094"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "36436d26",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "fb214e87ae8200f9ead54815d6b725923b2dc411eb7fbdbd77606b58ef40f1e4"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "a941610a",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "080975971b7c15e884711d50ee57a199f9b9ed69ad29373dc9eee982eb029543"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "517de703",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "4585f5a837c4ec051f556932a4b8ef1875a350affab7e3a57c6b0611eba3ff0c"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "e70e616a",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "63ce178a8664add6c8daab9f0d0a3fbe928d40b6a612dd3aa01d16ea0499a025"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "fb214e87ae8200f9ead54815d6b725923b2dc411eb7fbdbd77606b58ef40f1e4",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Alternative Light"
+      },
+      "alter_medium": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 12935,
+            "crc32": "77392f49",
+            "sha256": "a2d50f447bd98d7746ab9029426a4c942cffd85669dd8e5addbccac00ad8f44a"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 12939,
+            "crc32": "028cfc7b",
+            "sha256": "adbd199b963cb710f7b44133287679635507fe0872fbc560ba59d14cfa81617d"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 12943,
+            "crc32": "f54c9d6f",
+            "sha256": "4d7502fa29f6ba2e9161d9f3c79f673c3cd5e1de2ff178f1a3d8c3304a7d3147"
+          },
+          "description.txt": {
+            "bytes": 182,
+            "crc32": "250cbcb1",
+            "sha256": "99f980de7acc333210327d2ac287580f2342dd39e6ef418d6bd39092de0596d1"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "9539ebbd",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "95189517b7e392cc2f63703c4cf0f54b763b95fe0d708123e79471ee5a66a2b5"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "5fc7f3f6",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "cfb4fd2841f814369a32d8068469e4fc52e393f9d21368e09464353222047530"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "f3e8a9ed",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "1ca9984b4d89208865eda40ab09a3eceb159b5bbdd63e8feecbf8fbf2a5565b2"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "89eb2fab",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "9c6981c3daaad3c856c68957ab671332879f420a1d16de7c8d8c01d57e755a84"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "95189517b7e392cc2f63703c4cf0f54b763b95fe0d708123e79471ee5a66a2b5",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Alternative Medium"
+      },
+      "classic_fly_dark": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 12948,
+            "crc32": "b9ccbe85",
+            "sha256": "f90a47708aac9546a6a0f7841ee1535320969d20a8e34166df81a42205281ed5"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 12961,
+            "crc32": "64ae0a2e",
+            "sha256": "403619e4f7ec604ded594e962e1de861b08d3574a03818bb8cf740f2e84685a0"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 12956,
+            "crc32": "9afbb465",
+            "sha256": "7ac5bd13ab6915ba07004c1a2f520c6af93a436e8c5da60e00e2b0b4ea041dce"
+          },
+          "description.txt": {
+            "bytes": 184,
+            "crc32": "bc50eb03",
+            "sha256": "883eaee0990334ce956962fa57262767e4817dcdc519454f3a9649d62e2edb59"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "1a1417c8",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "befd6087a3011fa558df032863e5a092706c46fd5417dfa23219ef360f9c2b4f"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "e508cf67",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "46e62979a647dafdaf0e5cee7063bdf6e5fb9b1b242e3c0cb11b19d4fb6f1e58"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "8b091a12",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "8998adf99d4be465e5ddf05b1f4f35a0609c616239af3adc9d1b2ec872fa4754"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "462eb97a",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "3534f058f5b77fb3554bd4f5d330b276e2094b6709533eefa4053af1de77f962"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "befd6087a3011fa558df032863e5a092706c46fd5417dfa23219ef360f9c2b4f",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Classic fly Dark"
+      },
+      "classic_fly_light": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 12948,
+            "crc32": "b9ccbe85",
+            "sha256": "f90a47708aac9546a6a0f7841ee1535320969d20a8e34166df81a42205281ed5"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 12961,
+            "crc32": "64ae0a2e",
+            "sha256": "403619e4f7ec604ded594e962e1de861b08d3574a03818bb8cf740f2e84685a0"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 12956,
+            "crc32": "9afbb465",
+            "sha256": "7ac5bd13ab6915ba07004c1a2f520c6af93a436e8c5da60e00e2b0b4ea041dce"
+          },
+          "description.txt": {
+            "bytes": 131,
+            "crc32": "ca126856",
+            "sha256": "ed9fe1ca325a755c37d2f4d9adc3e06e9335f63058e8df2b8f7556c37d70d64c"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "9eed4bc4",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "50d9ad32599555d676ad66a10dca6bfbe4e6075be4fa5bc9943b359e3de53b5d"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "1f4473ce",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "d401a5341e4ae001c267dd5b26f98109cb642fe676d726b952319b84192a3527"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "8d78c0c2",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "f86a7a64a496a8584e5cb9a6f8f7f14f6a0ddd279d871270c177c3c1bf76cc07"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "74bb1699",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "d4dd82264fd4432cf7cae3c3f9fcabab2fa8ec26a107b7d96039ddf1d95c02b8"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "50d9ad32599555d676ad66a10dca6bfbe4e6075be4fa5bc9943b359e3de53b5d",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Classic fly Light"
+      },
+      "classic_fly_medium": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 12948,
+            "crc32": "b9ccbe85",
+            "sha256": "f90a47708aac9546a6a0f7841ee1535320969d20a8e34166df81a42205281ed5"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 12961,
+            "crc32": "64ae0a2e",
+            "sha256": "403619e4f7ec604ded594e962e1de861b08d3574a03818bb8cf740f2e84685a0"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 12956,
+            "crc32": "9afbb465",
+            "sha256": "7ac5bd13ab6915ba07004c1a2f520c6af93a436e8c5da60e00e2b0b4ea041dce"
+          },
+          "description.txt": {
+            "bytes": 180,
+            "crc32": "41e7701e",
+            "sha256": "5e1a872874abe22a99d158c3ba716874e5a626ffa2d6a01aeaf7c584b5318163"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "a6983fdc",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "5818f6125d663ab87ac74abb51a7a4e14203418a24d44317805b53102a302cf4"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "ce02be3e",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "67196fd23b61e6db5a002b3b16029aeb39928af9f53728ff09954b5ffb891445"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "bc30462f",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "87d0ab94c6016b21403f54c5d6bd19abbf37fe192baf14c042ab73d848dd0e81"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "d23f4b8a",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "ef0f77286bd9c44475045bb5e5f74745f998ae546c54073e354e3e4a25a42b87"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "5818f6125d663ab87ac74abb51a7a4e14203418a24d44317805b53102a302cf4",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Classic fly Medium"
+      },
+      "default": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 12933,
+            "crc32": "3b5eac65",
+            "sha256": "9239b7ea7f543415c6affb3a0dd6652e7e97db6740e5e06772dcb4abdccf39f6"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 12937,
+            "crc32": "a7256564",
+            "sha256": "5fa0bbf63f4b1a83da7f531ae4281cd7951c87b52f36affc293670a0e3a9770e"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 12944,
+            "crc32": "1036a941",
+            "sha256": "0bde5090c77e742279c1c7178ee464622fd6eca0847c28e1a756a50a78c92d68"
+          },
+          "description.txt": {
+            "bytes": 221,
+            "crc32": "3aa9994c",
+            "sha256": "6247fd132345dc6f9a58b4e3a19e74e0067a39f1ec46d7bb51b0b47a60530877"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "4196cb3c",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "8cfb22af375b71e22e0a9d2b6d81dcf7534bb6571c14b98fb0f1683aaad0bab6"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "7a81eee9",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "6f0404c5248000464f28e71d7a593f6ab2e3bdb0cc06e6be047204626334b207"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "4ffbd990",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "69204fd4f8f51167313fc78922e25816c77d0b5d4b9dcfecd46bd8544ffffda3"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "94d32cac",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "df15dfbaa08898ef2ebef71f1890dc59f5254b62bff663a8e07081bb86351ddc"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "8cfb22af375b71e22e0a9d2b6d81dcf7534bb6571c14b98fb0f1683aaad0bab6",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Default Dark"
+      },
+      "default_light": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 12933,
+            "crc32": "3b5eac65",
+            "sha256": "9239b7ea7f543415c6affb3a0dd6652e7e97db6740e5e06772dcb4abdccf39f6"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 12937,
+            "crc32": "a7256564",
+            "sha256": "5fa0bbf63f4b1a83da7f531ae4281cd7951c87b52f36affc293670a0e3a9770e"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 12944,
+            "crc32": "1036a941",
+            "sha256": "0bde5090c77e742279c1c7178ee464622fd6eca0847c28e1a756a50a78c92d68"
+          },
+          "description.txt": {
+            "bytes": 168,
+            "crc32": "f350a58d",
+            "sha256": "636a0d59852d534533ad5f4bb1c0abf92fea7aeeee9a646edf74dd3ad5a91c24"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "62545a93",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "939c606f960d2b19c84cceb1ef2469597767c153f7e0bb3a5c8269038f53199f"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "92f80f03",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "521985eaabd8f712e94d1109381b595a272084743ec3e1f704626cb71cbee8af"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "5f018a0a",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "eb5b790806d7a0d89066bf18b118f195872a6a95889237070ddf34d008be7e0d"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "ed47dfdc",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "7188ef8afeb6927b5e1b3981530f1d9674013793c772c01328ff8c133192a24d"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "939c606f960d2b19c84cceb1ef2469597767c153f7e0bb3a5c8269038f53199f",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Default Light"
+      },
+      "default_medium": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 12933,
+            "crc32": "3b5eac65",
+            "sha256": "9239b7ea7f543415c6affb3a0dd6652e7e97db6740e5e06772dcb4abdccf39f6"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 12937,
+            "crc32": "a7256564",
+            "sha256": "5fa0bbf63f4b1a83da7f531ae4281cd7951c87b52f36affc293670a0e3a9770e"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 12944,
+            "crc32": "1036a941",
+            "sha256": "0bde5090c77e742279c1c7178ee464622fd6eca0847c28e1a756a50a78c92d68"
+          },
+          "description.txt": {
+            "bytes": 217,
+            "crc32": "0fbe806a",
+            "sha256": "dcb5fb8aa6c7ab2afe9ece81dbb5ee4d539f9265e2941c45786869d189734b64"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "bc9ed69e",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "bca41ca0094f2e6121cbebdfa7a87e10860f5c16c7c06149962d0fb116642793"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "4e1c338a",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "42da233a71a535f18d0fd4528954db7cfdcb3142a4bab6525d864d899d30eec7"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "4270f0ea",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "8c9da829c33a4c7959a7dc47142a4070dfe9bc4dd9eec3dbfaeac6cfed7fa4f5"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "f1809060",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "ccdb380f194e2793d282319998d37e6a6cb6e0a1d96b0a5bb9af5f739d852f95"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "bca41ca0094f2e6121cbebdfa7a87e10860f5c16c7c06149962d0fb116642793",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Default Medium"
+      },
+      "homyak_dark": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 12942,
+            "crc32": "6a101b98",
+            "sha256": "70c89abede8e6d6560e4a39df9be373febf5d9e618026d271e0a46d616e62652"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 12937,
+            "crc32": "de531a36",
+            "sha256": "a1d5acad426ebb043137bb419eb08f6afc855f3ad511ca4adb29f52e3f288d06"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 12948,
+            "crc32": "1efcff1c",
+            "sha256": "f66732aab6542e243e2a1586ee0d044c1639699da25563e93f82429aadbdadb8"
+          },
+          "description.txt": {
+            "bytes": 211,
+            "crc32": "a44c702d",
+            "sha256": "433731e6262659fecd243430093c6198af697e4958e545d3f885e098ee8cb710"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "ad266bf1",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "9c6ca1b6203a14e28f6654395950b508ce938cda3c012cd1087384cd2dc7c2cd"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "3b925a04",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "e4a2acb2b3d2c16f5b48adc51c6bf80695900c05ff1c52560e6697a5fd56d32c"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "ab91a3a2",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "503bd28dec9a6d10f95e2559427e0d0bd695f366ff939334f899943eae9ff395"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "554f15fa",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "5b27ec870226becd37ce1dee0cc4f4e1348f66bcf5f0fd5d4e7e8c88354bc6c7"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "9c6ca1b6203a14e28f6654395950b508ce938cda3c012cd1087384cd2dc7c2cd",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Homyak Dark"
+      },
+      "homyak_light": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 12942,
+            "crc32": "6a101b98",
+            "sha256": "70c89abede8e6d6560e4a39df9be373febf5d9e618026d271e0a46d616e62652"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 12937,
+            "crc32": "de531a36",
+            "sha256": "a1d5acad426ebb043137bb419eb08f6afc855f3ad511ca4adb29f52e3f288d06"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 12948,
+            "crc32": "1efcff1c",
+            "sha256": "f66732aab6542e243e2a1586ee0d044c1639699da25563e93f82429aadbdadb8"
+          },
+          "description.txt": {
+            "bytes": 156,
+            "crc32": "84e66d5a",
+            "sha256": "ab4c4b1d258bb8da25f22a56abb46dc5873f9f2baca6976b23f604e37f9c83c2"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "b2c9c05e",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "0df04066772f3b897aacf9ffa5d4b21169bcf158601a8333976bcbb1b77d9938"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "d85cb395",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "d87ac7c0c67dc94a25c886ead8bf669f0faf2b936687bcb938879b5728582f2e"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "039a5b42",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "64f1825adac153c1a0c9e15eb4196405244fa742d82cf16ab9fb96b6ba2e141c"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "74b0b1bd",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "ef906d0a3b3e88aa88c3d4802362dc404408a6a1913ad2df33ddf2f506a586bc"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "0df04066772f3b897aacf9ffa5d4b21169bcf158601a8333976bcbb1b77d9938",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Homyak Light"
+      },
+      "homyak_medium": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 12942,
+            "crc32": "6a101b98",
+            "sha256": "70c89abede8e6d6560e4a39df9be373febf5d9e618026d271e0a46d616e62652"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 12937,
+            "crc32": "de531a36",
+            "sha256": "a1d5acad426ebb043137bb419eb08f6afc855f3ad511ca4adb29f52e3f288d06"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 12948,
+            "crc32": "1efcff1c",
+            "sha256": "f66732aab6542e243e2a1586ee0d044c1639699da25563e93f82429aadbdadb8"
+          },
+          "description.txt": {
+            "bytes": 207,
+            "crc32": "75675786",
+            "sha256": "1532d896e68f9b4f1aa939c93dbfe282918a1944be9639b3fef3b269bd9ec93a"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "164f47aa",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "2d12cac466dbd41393bb4026ec221b0683ece81980e56e631c362ba6cc5f178b"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "962279d6",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "d3ff7be4c7c811c900e73433ed0d96b2743871d2ed14bc42729f81b087709797"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "7c9c5c2e",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "4cd1e971744d971218644f1f71b1de8fdb908660ce8ada7f81324580922b6d4d"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "716cd03e",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "31a21f790f86ae84f7311b2bc82036691fa034188e636b18ec7bc8a7077caae7"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "2d12cac466dbd41393bb4026ec221b0683ece81980e56e631c362ba6cc5f178b",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Homyak Medium"
+      },
+      "project_x_dark": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 13006,
+            "crc32": "6d79a94c",
+            "sha256": "aa1fc0072171a86fd753c9fbb247a5bf889b7b1c776ef87d7c3dce8bc0265f18"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 13019,
+            "crc32": "29929382",
+            "sha256": "53f8c3816078a91562bc2abcc74ef23384fe6d247b288c9bf3d5648d8b9967fb"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 13015,
+            "crc32": "2d91f3d5",
+            "sha256": "c209889410e339acc51acdf7226fbbd452c5ee3c5db52a78b6c4903a2049cf19"
+          },
+          "description.txt": {
+            "bytes": 223,
+            "crc32": "0f46aab9",
+            "sha256": "b93899b235dd45f2444f39e4b154f1d71000d5e968dd031863f6771d312c5636"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "e4c61053",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "391e324b085e7bd10cd08b2afc2a5fbfc1ce5b1ecc4bcdb08da802504530b647"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "a6f5242a",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "13f120050cd91ac0433ae75e7e3c611a4e16312abfebd501d8d3870b46d293a4"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "492bba68",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "ca1f8ae93707c59f2a8545953d92a7e7d0e81418439fa67483516d6e30912048"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "e5d4ef37",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "aa802b91f82ef43b8b9ddebd8786814bf8fe39fe90d32c9bf18c87d17b0f561c"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "391e324b085e7bd10cd08b2afc2a5fbfc1ce5b1ecc4bcdb08da802504530b647",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Project X Dark"
+      },
+      "project_x_light": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 13006,
+            "crc32": "6d79a94c",
+            "sha256": "aa1fc0072171a86fd753c9fbb247a5bf889b7b1c776ef87d7c3dce8bc0265f18"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 13019,
+            "crc32": "29929382",
+            "sha256": "53f8c3816078a91562bc2abcc74ef23384fe6d247b288c9bf3d5648d8b9967fb"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 13015,
+            "crc32": "2d91f3d5",
+            "sha256": "c209889410e339acc51acdf7226fbbd452c5ee3c5db52a78b6c4903a2049cf19"
+          },
+          "description.txt": {
+            "bytes": 170,
+            "crc32": "76560440",
+            "sha256": "917b4636826034bd5a0128bce10e263f08500697e0cfc25e05d1ee21ecc4f5ca"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "a2e39ac2",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "2f6faa77bb3389ba756ca5a4b07f7d34fa22af67960b3b6092452bc98c102df7"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "31068661",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "04afffb08983f87c7fb7b4d5063c441771e604a86e4dcf3f129de14fb96ffe4a"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "ad51e5dd",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "86cc7739cad65edc8a752342a0b131c3eadb9d2500dd36b3e085b5d226ed6a55"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "56c36d95",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "9a1fb55e4bdc43fdb2397549a4ee54e293e52da6c0025e009678ee3240470c9c"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "2f6faa77bb3389ba756ca5a4b07f7d34fa22af67960b3b6092452bc98c102df7",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Project X Light"
+      },
+      "project_x_medium": {
+        "asset_count": 8,
+        "assets": {
+          "config/ui/inventory_new.xml": {
+            "bytes": 13006,
+            "crc32": "6d79a94c",
+            "sha256": "aa1fc0072171a86fd753c9fbb247a5bf889b7b1c776ef87d7c3dce8bc0265f18"
+          },
+          "config/ui/inventory_new_16.xml": {
+            "bytes": 13019,
+            "crc32": "29929382",
+            "sha256": "53f8c3816078a91562bc2abcc74ef23384fe6d247b288c9bf3d5648d8b9967fb"
+          },
+          "config/ui/inventory_new_21.xml": {
+            "bytes": 13015,
+            "crc32": "2d91f3d5",
+            "sha256": "c209889410e339acc51acdf7226fbbd452c5ee3c5db52a78b6c4903a2049cf19"
+          },
+          "description.txt": {
+            "bytes": 219,
+            "crc32": "d2a979d8",
+            "sha256": "6086de22b06e968758db91417154a584ac8800d77bd562d20fd3fca25ee07460"
+          },
+          "preview.dds": {
+            "bytes": 589952,
+            "crc32": "9d209713",
+            "dds_wh": [
+              1024,
+              576
+            ],
+            "sha256": "b10c6c0f5ef56c3511941bb2c77b7dba1dda9be217287afba30d37a4d0e42826"
+          },
+          "textures/ui/amk_ui_base_texture.dds": {
+            "bytes": 1048704,
+            "crc32": "c3669360",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "b71c18084fb75f843e3305c48beef49f8ff9a10329a2e28a47cf002a59208e62"
+          },
+          "textures/ui/amk_ui_base_texture_16.dds": {
+            "bytes": 1048704,
+            "crc32": "c3713d1e",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "f2807f4a730a45c715d9f8d62db9b0e6bcc109263c84d100f3f484ed34ffd6d5"
+          },
+          "textures/ui/amk_ui_base_texture_21.dds": {
+            "bytes": 1048704,
+            "crc32": "0d036929",
+            "dds_wh": [
+              1024,
+              1024
+            ],
+            "sha256": "2b01b3c35551caab476cafd37f26a8f0f6d2a5133ca7df6ad8826d47159fb3b9"
+          }
+        },
+        "description_encoding": "windows-1251",
+        "full_description_source": "description.txt",
+        "layout_variants": [
+          "config/ui/inventory_new.xml",
+          "config/ui/inventory_new_16.xml",
+          "config/ui/inventory_new_21.xml"
+        ],
+        "preview": {
+          "image_sha256": "b10c6c0f5ef56c3511941bb2c77b7dba1dda9be217287afba30d37a4d0e42826",
+          "image_wh": [
+            1024,
+            576
+          ],
+          "source": "preview.dds"
+        },
+        "short_description": "Project X Medium"
+      }
+    }
+  },
+  "scope": "Original OP2.2 UI profile asset and authored selector reference; source/asset verification, not IX-Ray runtime acceptance. Original reference read-only; no user profile edits.",
+  "selector_source": {
+    "config/text/ui.xml": {
+      "archive_bytes": 290561,
+      "archive_crc32": "15b566e4",
+      "archive_sha256": "5de792e9770ed3ac818863b7d2c60ecf9c2b5018b8d9265a4a7f23df6bfbf8f8",
+      "current_DEV_sha256": "2fa34af3c1b5e0893e2c984a832f7faa7eed156a0fc87228cc40384d53eaeb36",
+      "effective_bytes": 283610,
+      "effective_sha256": "d8ed12eff4099e492059a71a508e151787b0180a0d9debab073d01f2afaac74e",
+      "last_archive": "gamedata.dbz_patch",
+      "original_Russian_labels": {
+        "ui_mm_huds": "Выбрать HUD",
+        "ui_mm_huds_art_panel_visible": "Отображать панель артефактов",
+        "ui_mm_huds_cap": "Скины:",
+        "ui_mm_huds_hint": "Позволяет выбрать игровой худ из доступного списка с предпросмотром внешнего вида.",
+        "ui_mm_inventorys": "Выбрать инвентарь",
+        "ui_mm_inventorys_hint": "Позволяет выбрать внешний вид инвентаря из доступного списка с предпросмотром внешнего вида."
+      },
+      "original_loose_override": true
+    },
+    "config/ui/ui_mm_huds.xml": {
+      "archive_bytes": 2218,
+      "archive_crc32": "0ad8f9dd",
+      "archive_sha256": "e4a3926a5854bd42f956d44d4d02046b89633a25d49cda613a8d736cf4086459",
+      "current_DEV_sha256": "e4a3926a5854bd42f956d44d4d02046b89633a25d49cda613a8d736cf4086459",
+      "effective_bytes": 2218,
+      "effective_sha256": "e4a3926a5854bd42f956d44d4d02046b89633a25d49cda613a8d736cf4086459",
+      "last_archive": "gamedata.db_bdata_0",
+      "original_loose_override": false
+    },
+    "scripts/ui/ui_mm_opt_creator.script": {
+      "archive_bytes": 40326,
+      "archive_crc32": "43cc82cc",
+      "archive_sha256": "f42960466de6c97cd5eec29ce198b39f99ce92d4c1cbe61e8912911fa0f9b37e",
+      "current_DEV_sha256": "d6ef0a3aa734fec9e49cbed5afece39ff87d8f49bb55a410a87a24744b2457db",
+      "effective_bytes": 40326,
+      "effective_sha256": "f42960466de6c97cd5eec29ce198b39f99ce92d4c1cbe61e8912911fa0f9b37e",
+      "last_archive": "gamedata.dbz_patch",
+      "original_loose_override": false
+    },
+    "scripts/ui/ui_mm_opt_huds.script": {
+      "archive_bytes": 4589,
+      "archive_crc32": "c9d5f681",
+      "archive_sha256": "953297dd468c1cd57cf2bcdeadea788c07b289dfc7aba6789ee6043b45fdd0a3",
+      "current_DEV_sha256": "953297dd468c1cd57cf2bcdeadea788c07b289dfc7aba6789ee6043b45fdd0a3",
+      "effective_bytes": 4589,
+      "effective_sha256": "953297dd468c1cd57cf2bcdeadea788c07b289dfc7aba6789ee6043b45fdd0a3",
+      "last_archive": "gamedata.db_bdata_0",
+      "original_loose_override": false
+    }
+  }
+}

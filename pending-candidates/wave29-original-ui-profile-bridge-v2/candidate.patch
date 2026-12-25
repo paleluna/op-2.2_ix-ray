@@ -1,0 +1,738 @@
+diff --git a/src/Layers/xrRenderDX10/dx11Texture.cpp b/src/Layers/xrRenderDX10/dx11Texture.cpp
+--- a/src/Layers/xrRenderDX10/dx11Texture.cpp
++++ b/src/Layers/xrRenderDX10/dx11Texture.cpp
+@@ -1,4 +1,5 @@
+ #include "stdafx.h"
++#include "../../xrCore/Op22ProfileTexturePath.h"
+ 
+ #include <memory>
+ #include <DirectXTex.h>
+@@ -175,6 +176,7 @@
+ 	xr_strcpy(fname, fRName);
+ 	fix_texture_name(fname);
+ 	IReader* reader = nullptr;
++    if (Op22ProfileTexture::Resolve(fn, fname)) goto _DDS;
+ 	if (!FS.exist(fn, _game_textures_, fname, ".dds") && strstr(fname, "_bump"))
+ 	{
+ 		goto _BUMP_from_base;
+diff --git a/src/Layers/xrRenderDX9/dx9Texture.cpp b/src/Layers/xrRenderDX9/dx9Texture.cpp
+--- a/src/Layers/xrRenderDX9/dx9Texture.cpp
++++ b/src/Layers/xrRenderDX9/dx9Texture.cpp
+@@ -2,6 +2,7 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ #include "stdafx.h"
++#include "../../xrCore/Op22ProfileTexturePath.h"
+ 
+ #include "DDSTextureLoader9.h"
+ using namespace DirectX;
+@@ -402,6 +403,7 @@
+ 	xr_strcpy(fname, fRName); //. andy if (strext(fname)) *strext(fname)=0;
+ 	fix_texture_name(fname);
+ 	IReader* S = nullptr;
++    if (Op22ProfileTexture::Resolve(fn, fname)) goto _DDS;
+ 
+ 	if (FS.exist(fn, "$level$", fname, ".dds"))
+ 		goto _DDS;
+diff --git a/src/xrCore/Op22ProfileTexturePath.h b/src/xrCore/Op22ProfileTexturePath.h
+new file mode 100644
+--- /dev/null
++++ b/src/xrCore/Op22ProfileTexturePath.h
+@@ -0,0 +1,52 @@
++#pragma once
++// Explicit generated profile resources only; never redirect world textures.
++namespace Op22ProfileTexture
++{
++inline bool Enabled()
++{
++    if (!pSettings || !pSettings->section_exist("op22_compatibility") ||
++        !pSettings->line_exist("op22_compatibility", "legacy_ui_profiles")) return false;
++    const char* gate = pSettings->r_string("op22_compatibility", "legacy_ui_profiles");
++    return gate && xr_strcmp(gate, "true") == 0;
++}
++inline bool SafeComponent(const xr_string& s)
++{
++    if (s.empty() || s.front() == '.' || s.back() == '.') return false;
++    for (char c : s)
++        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
++              (c >= '0' && c <= '9') || c == '_' || c == '-' || c == '.')) return false;
++    return true;
++}
++inline bool SafePath(const xr_string& s)
++{
++    if (s.empty() || s.size() >= 240) return false;
++    size_t i = 0;
++    for (;;)
++    {
++        const size_t j = s.find('\\', i);
++        if (!SafeComponent(s.substr(i, j == xr_string::npos ? j : j-i))) return false;
++        if (j == xr_string::npos) return true;
++        i = j+1;
++    }
++}
++inline bool Resolve(string_path& out, const char* input)
++{
++    if (!input) return false;
++    const xr_string n(input);
++    constexpr const char* hud = "op22_skin\\huds\\";
++    constexpr const char* inv = "op22_skin\\inventory\\";
++    const bool isHud = n.compare(0, xr_strlen(hud), hud) == 0;
++    const bool isInv = n.compare(0, xr_strlen(inv), inv) == 0;
++    if ((!isHud && !isInv) || !Enabled()) return false;
++    const xr_string rel = n.substr(xr_strlen(isHud ? hud : inv));
++    const size_t sep = rel.find('\\');
++    if (sep == xr_string::npos || !SafePath(rel)) return false;
++    for (size_t i = 0; i < sep; ++i)
++    {
++        const char c = rel[i];
++        if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_')) return false;
++    }
++    const char* alias = isHud ? "$game_huds$" : "$game_ui_inventory$";
++    return FS.path_exist(alias) && FS.exist(out, alias, rel.c_str(), ".dds");
++}
++}
+diff --git a/src/xrGame/MainMenu.cpp b/src/xrGame/MainMenu.cpp
+--- a/src/xrGame/MainMenu.cpp
++++ b/src/xrGame/MainMenu.cpp
+@@ -7,6 +7,7 @@
+ #include "../xrEngine/CameraManager.h"
+ #include "../xrEngine/xr_level_controller.h"
+ #include "../../xrUI/UITextureMaster.h"
++#include "../../xrUI/Op22UIProfiles.h"
+ #include "../../xrUI/UIXmlInit.h"
+ #include "../../xrUI/Widgets/UIBtnHint.h"
+ #include "../../xrUI/UICursor.h"
+@@ -152,11 +153,7 @@
+ 	if (pSettings->section_exist("texture_desc"))
+ 	{
+ 		shared_str itemsList = pSettings->r_string("texture_desc", "files");
+-		if (itemsList.size() == 0)
+-		{
+-			return;
+-		}
+-		int itemsCount = _GetItemCount(itemsList.c_str());
++		int itemsCount = itemsList.size() ? _GetItemCount(itemsList.c_str()) : 0;
+ 
+ 		string256 single_item;
+ 		for (int i = 0; i < itemsCount; i++)
+@@ -166,6 +163,21 @@
+ 			CUITextureMaster::ParseShTexInfoLegacy(single_item);
+ 		}
+ 	}
++    auto& hud = Op22HudProfiles();
++    auto& inv = Op22InventoryProfiles();
++    if (const auto* p = hud.Selected())
++    {
++        if (CUITextureMaster::ApplyOp22HudAtlas(*p)) hud.Commit();
++        else
++        {
++            hud.Cancel();
++            if (const auto* previous = hud.Applied())
++                if (!CUITextureMaster::ApplyOp22HudAtlas(*previous))
++                    Msg("! OP22 invalid fallback HUD atlas");
++            Msg("! OP22 invalid selected HUD atlas");
++        }
++    }
++    if (inv.Enabled()) inv.Commit();
+ }
+ 
+ extern ENGINE_API bool	bShowPauseString;
+diff --git a/src/xrGame/console_commands.cpp b/src/xrGame/console_commands.cpp
+--- a/src/xrGame/console_commands.cpp
++++ b/src/xrGame/console_commands.cpp
+@@ -21,6 +21,7 @@
+ #include "../xrScripts/script_process.h"
+ #include "xrServer_Objects.h"
+ #include "ui/UIMainIngameWnd.h"
++#include "../xrUI/Op22UIProfiles.h"
+ #include "../xrPhysics/IPHWorld.h"
+ #include "../xrEngine/string_table.h"
+ #include "autosave_manager.h"
+@@ -2725,6 +2726,15 @@
+ 	CMD3(CCC_Mask32, "hud_draw", &psHUD_Flags, HUD_DRAW);
+ 	CMD3(CCC_Mask32, "hud_minimap", &psHUD_Flags, HUD_MINIMAP);
+ 	CMD3(CCC_Mask32, "hud_hide_quick_slots", &psHUD_Flags, HUD_HIDE_QUICK_SLOTS);
++    // Actual OP profile tokens are registered before user.ltx is executed.
++    if (LegacyUIProfilesEnabled())
++    {
++        auto& hud = Op22HudProfiles(); hud.Initialize();
++        auto& inv = Op22InventoryProfiles(); inv.Initialize();
++        if (hud.Enabled()) { CMD3(CCC_Token, "g_current_hud", hud.SelectedPtr(), hud.Tokens()); }
++        if (inv.Enabled()) { CMD3(CCC_Token, "g_current_inventory", inv.SelectedPtr(), inv.Tokens()); }
++        if (hud.Enabled()) { CMD2(CCC_Boolean, "hud_art_panel_visible", &g_artefacts_on_hud); }
++    }
+     // Original OP HUD options use independent state (old masks collide with IX).
+     CMD3(CCC_Mask32, "hud_qs_panel_visible", &g_op22QuickHudFlags, Op22QuickHudVisible);
+     CMD3(CCC_Mask32, "hud_qsp_empty_slot_visible", &g_op22QuickHudFlags, Op22QuickHudEmptyVisible);
+diff --git a/src/xrGame/ui/UIArtefactPanel.cpp b/src/xrGame/ui/UIArtefactPanel.cpp
+--- a/src/xrGame/ui/UIArtefactPanel.cpp
++++ b/src/xrGame/ui/UIArtefactPanel.cpp
+@@ -2,6 +2,7 @@
+ #include "UIArtefactPanel.h"
+ #include "UIInventoryUtilities.h"
+ #include "../../xrUI/UIXmlInit.h"
++#include "../../xrUI/Op22UIProfiles.h"
+ 
+ #include "../Artefact.h"
+ #include "Actor_Flags.h"
+@@ -26,6 +27,8 @@
+ 	m_cell_size.x				= xml.ReadAttribFlt(path, index, "cell_width");
+ 	m_cell_size.y				= xml.ReadAttribFlt(path, index, "cell_height");
+ 	m_fScale					= xml.ReadAttribFlt(path, index, "scale");
++    const char* align = xml.ReadAttrib(path,index,"icons_align","");
++    m_op22Center = LegacyUIProfilesEnabled() && Op22HudProfiles().Enabled() && align && xr_strcmp(align,"c") == 0;
+ }
+ 
+ void CUIArtefactPanel::InitIcons(const xr_vector<const CArtefact*>& artefacts)
+@@ -76,6 +79,12 @@
+ 	Frect Rect;
+ 	GetAbsoluteRect(Rect);
+ 	float X = Rect.left;
++    if (m_op22Center && !m_statics.empty())
++    {
++        float total = (m_statics.size()-1)*Indent;
++        for (auto* icon : m_statics) total += icon->GetWidth();
++        X += (Rect.width()-total)*.5f;
++    }
+ 	for (CUI3dStatic* Icon : m_statics)
+ 	{
+ 		Icon->SetWndPos(Fvector2().set(X, Rect.top));
+diff --git a/src/xrGame/ui/UIArtefactPanel.h b/src/xrGame/ui/UIArtefactPanel.h
+--- a/src/xrGame/ui/UIArtefactPanel.h
++++ b/src/xrGame/ui/UIArtefactPanel.h
+@@ -15,6 +15,7 @@
+ 			void InitFromXML	(CUIXml& xml, const char* path, int index);
+ 
+ protected:
++    bool m_op22Center = false;
+ 	float						m_fScale;
+ 	Fvector2					m_cell_size;
+ 	xr_vector<CUI3dStatic*> m_statics;
+diff --git a/src/xrGame/ui/UIGameCustom.cpp b/src/xrGame/ui/UIGameCustom.cpp
+--- a/src/xrGame/ui/UIGameCustom.cpp
++++ b/src/xrGame/ui/UIGameCustom.cpp
+@@ -28,6 +28,8 @@
+ #include "ui/UISleepWnd.h"
+ #include "ActorHelmet.h"
+ #include "UIUpgradeWnd.h"
++#include "../../xrUI/Op22UIProfiles.h"
++#include "UIArtefactPanel.h"
+ #include "../inventory_upgrade_manager.h"
+ #include "../../xrScripts/script_callback_ex.h"
+ #include "../../xrEngine/FontManager.h"
+@@ -660,6 +662,33 @@
+ 	}
+ }
+ 
++bool CUIGameCustom::CanReloadOp22Profile(bool hud)
++{
++    // Do not tear down an active game dialog or modern inventory.
++    if (!g_pGameLevel || !UIMainIngameWnd) return true;
++    if (!Device.Paused() || TopInputReceiver() || HasShownDialogs() || m_ActorMenu) return false;
++    return hud || (m_InventoryMenu && !m_InventoryMenu->IsShown());
++}
++void CUIGameCustom::ReloadOp22Profile(bool hud)
++{
++    if (!g_pGameLevel || !UIMainIngameWnd) return;
++    if (hud)
++    {
++        xr_delete(UIMainIngameWnd);
++        UIMainIngameWnd = new CUIMainIngameWnd();
++        UIMainIngameWnd->Init();
++        UIMainIngameWnd->OnConnected();
++        if (auto* object = Level().CurrentViewEntity())
++            if (auto* actor = object->cast_actor())
++                if (UIMainIngameWnd->m_artefactPanel)
++                    UIMainIngameWnd->m_artefactPanel->InitIcons(actor->ArtefactsOnBelt());
++    }
++    else
++    {
++        xr_delete(m_InventoryMenu);
++        m_InventoryMenu = new CUIInventoryWnd();
++    }
++}
+ void CUIGameCustom::OnConnected()
+ {
+ 	if(g_pGameLevel)
+diff --git a/src/xrGame/ui/UIGameCustom.h b/src/xrGame/ui/UIGameCustom.h
+--- a/src/xrGame/ui/UIGameCustom.h
++++ b/src/xrGame/ui/UIGameCustom.h
+@@ -228,6 +228,8 @@
+ 	void				Load					();
+ 	
+ 	void				OnConnected				();
++    bool CanReloadOp22Profile(bool hud);
++    void ReloadOp22Profile(bool hud);
+ 
+ 	void				UpdatePda				();
+ 	void				update_fake_indicators	(u8 type, float power);
+diff --git a/src/xrGame/ui/UIGameCustom_script.cpp b/src/xrGame/ui/UIGameCustom_script.cpp
+--- a/src/xrGame/ui/UIGameCustom_script.cpp
++++ b/src/xrGame/ui/UIGameCustom_script.cpp
+@@ -5,6 +5,11 @@
+ #include "../../xrUI/Widgets/UIStatic.h"
+ #include "../../xrUI/Widgets/UIDialogHolder.h"
+ #include "../../xrUI/Widgets/UIDialogWnd.h"
++#include "../../xrUI/Op22UIProfiles.h"
++#include "../../xrUI/UITextureMaster.h"
++#include "ai_space.h"
++#include "../../xrScripts/script_engine.h"
++#include "../MainMenu.h"
+ 
+ using namespace luabind;
+ 
+@@ -139,9 +144,57 @@
+ 		hud->SetSleepBlocked(blocked, warningText);
+ }
+ 
++static Op22UIProfiles* get_multihuds() { return &Op22HudProfiles(); }
++static Op22UIProfiles* get_multiinvs() { return &Op22InventoryProfiles(); }
++static luabind::object op22_profile_list(Op22UIProfiles* manager)
++{
++    auto t = luabind::newtable(ai().script_engine().lua());
++    int index = 1;
++    for (const auto& p : manager->Profiles()) t[index++] = &p;
++    return t;
++}
++// Same global game HUD lock used by CHUDManager::OnFrameMT/RenderUI and
++// UICellItem cleanup. Windows xrCriticalSection is recursive; existing lock
++// order is global HUD lock before CUIGameCustom's separate member ui_lock.
++extern xrCriticalSection ui_lock;
++static void op22_reload_profile(Op22UIProfiles* manager, const char* xml)
++{
++    if (!LegacyUIProfilesEnabled() || !manager || !manager->Enabled() || !xml) return;
++    if (!MainMenu() || !MainMenu()->IsActive()) return;
++    xrCriticalSectionGuard gameUiGuard(ui_lock);
++    if (!manager->Changed()) return;
++    const bool hud = manager->IsHud();
++    if (xr_strcmp(xml, hud ? "ui_hud.xml" : "dummy.xml") != 0) return;
++    auto* game = CurrentGameUI();
++    if (game && !game->CanReloadOp22Profile(hud)) { manager->Cancel(); return; }
++    const auto* p = manager->Selected();
++    if (!p || (hud && !CUITextureMaster::ApplyOp22HudAtlas(*p))) { manager->Cancel(); return; }
++    manager->Commit();
++    if (game) game->ReloadOp22Profile(hud);
++    Msg("* OP22 UI profile applied: %s %s", manager->Kind(), p->GetName());
++}
+ #pragma optimize("s",on)
+ void CUIGameCustom::script_register(lua_State *L)
+ {
++    if (LegacyUIProfilesEnabled())
++    {
++        module(L)
++        [
++            class_<Op22UIProfile>("CUIConfigProfile")
++            .def("get_name", &Op22UIProfile::GetName)
++            .def("get_short_description", &Op22UIProfile::GetShortDescription)
++            .def("get_full_description", &Op22UIProfile::GetFullDescription)
++            .def("get_folder", &Op22UIProfile::GetFolder)
++            .def("get_preview_texture", &Op22UIProfile::GetPreviewTexture),
++            class_<Op22UIProfiles>("CMultiUIConfigs")
++            .def("enabled", &Op22UIProfiles::Enabled)
++            .def("profiles", &op22_profile_list)
++            .def("current", &Op22UIProfiles::Selected)
++            .def("ReloadUITex", &op22_reload_profile),
++            def("get_multihuds", &get_multihuds),
++            def("get_multiinvs", &get_multiinvs)
++        ];
++    }
+ 	module(L)
+ 		[
+ 			class_< SDrawStaticStruct >("SDrawStaticStruct")
+diff --git a/src/xrGame/ui/UIMainIngameWnd.cpp b/src/xrGame/ui/UIMainIngameWnd.cpp
+--- a/src/xrGame/ui/UIMainIngameWnd.cpp
++++ b/src/xrGame/ui/UIMainIngameWnd.cpp
+@@ -39,6 +39,7 @@
+ #include "UIInventoryUtilities.h"
+ #include "../../xrUI/UIHelper.h"
+ #include "../../xrUI/UITextureMaster.h"
++#include "../../xrUI/Op22UIProfiles.h"
+ #include "../../xrUI/UIVectorBinding.h"
+ #include "../../xrUI/UIXmlInit.h"
+ #include "UIMotionIcon.h"
+@@ -1958,9 +1959,15 @@
+     m_op22QuickHudCellWidth = uiXml.ReadAttribFlt(panelPath, 0, "cell_width", 0.f);
+     m_op22QuickHudCellHeight = uiXml.ReadAttribFlt(panelPath, 0, "cell_height", 0.f);
+     m_op22QuickHudIndent = uiXml.ReadAttribFlt(panelPath, 0, "indent", 0.f);
++    const float panelWidth = uiXml.ReadAttribFlt(panelPath, 0, "width", 0.f);
++    const float fullWidth = m_op22QuickHudCellWidth * Op22QuickHudCount + m_op22QuickHudIndent * (Op22QuickHudCount - 1);
++    // Original profiles deliberately allow 8 logical px of slot indentation
++    // beyond nominal panel width (4 each side), keeping center alignment.
++    const bool originalOverflow = LegacyUIProfilesEnabled() && Op22HudProfiles().Enabled() &&
++        m_op22QuickHudIndent == 2.f && panelWidth == m_op22QuickHudCellWidth * Op22QuickHudCount;
+     if (m_op22QuickHudCellWidth < 16.f || m_op22QuickHudCellHeight < 16.f || m_op22QuickHudIndent < 0.f ||
+-        m_op22QuickHudCellWidth * Op22QuickHudCount + m_op22QuickHudIndent * (Op22QuickHudCount - 1) >
+-            uiXml.ReadAttribFlt(panelPath, 0, "width", 0.f)) return;
++        !std::isfinite(fullWidth) || !std::isfinite(panelWidth) ||
++        (fullWidth > panelWidth && !originalOverflow)) return;
+     auto* panel = new CUIWindow();
+     if (!CUIXmlInit::InitWindow(uiXml, panelPath, 0, panel, false)) { xr_delete(panel); return; }
+     AttachChild(panel);
+diff --git a/src/xrGame/ui/UIMainIngameWnd.h b/src/xrGame/ui/UIMainIngameWnd.h
+--- a/src/xrGame/ui/UIMainIngameWnd.h
++++ b/src/xrGame/ui/UIMainIngameWnd.h
+@@ -225,7 +225,7 @@
+ 	bool m_ind_boost_power_svg_inited;
+ 	bool m_ind_boost_rad_svg_inited;
+ public:
+-	CUIArtefactPanel* m_artefactPanel;
++	CUIArtefactPanel* m_artefactPanel = nullptr;
+ 
+ 	// Енумы соответсвующие предупреждающим иконкам 
+ 	enum EWarningIcons
+diff --git a/src/xrUI/Op22UIProfiles.cpp b/src/xrUI/Op22UIProfiles.cpp
+new file mode 100644
+--- /dev/null
++++ b/src/xrUI/Op22UIProfiles.cpp
+@@ -0,0 +1,156 @@
++#include "stdafx.h"
++#include "Op22UIProfiles.h"
++#include "../xrCore/Op22ProfileTexturePath.h"
++
++bool LegacyUIProfilesEnabled() { return Op22ProfileTexture::Enabled(); }
++Op22UIProfiles& Op22HudProfiles() { static Op22UIProfiles m(true); return m; }
++Op22UIProfiles& Op22InventoryProfiles() { static Op22UIProfiles m(false); return m; }
++const Op22UIProfile* Op22UIProfiles::Selected() const
++{ return m_enabled && m_selected < m_profiles.size() ? &m_profiles[m_selected] : nullptr; }
++const Op22UIProfile* Op22UIProfiles::Applied() const
++{ return m_enabled && m_applied < m_profiles.size() ? &m_profiles[m_applied] : nullptr; }
++xr_string Op22UIProfiles::XmlPath(const Op22UIProfile& p, const char* filename) const
++{ return xr_string("op22_profiles\\") + Kind() + "\\" + p.name + "\\" + filename; }
++
++namespace
++{
++bool IsName(const xr_string& s)
++{
++    if (s.empty() || s.size() > 64) return false;
++    for (char c : s)
++        if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_')) return false;
++    return true;
++}
++bool ReadSmall(const char* alias, const xr_string& rel, xr_vector<xr_string>& lines)
++{
++    IReader* reader = FS.r_open(alias, rel.c_str());
++    if (!reader) return false;
++    if (reader->length() > 16384) { FS.r_close(reader); return false; }
++    while (!reader->eof())
++    {
++        xr_string line;
++        reader->r_string(line);
++        lines.push_back(std::move(line));
++    }
++    FS.r_close(reader);
++    return !lines.empty();
++}
++bool ExistsXml(const xr_string& rel)
++{
++    return FS.exist(_game_config_, (xr_string("ui\\") + rel).c_str()) != nullptr;
++}
++}
++void Op22UIProfiles::Initialize()
++{
++    if (m_initialized) return;
++    m_initialized = true;
++    if (!LegacyUIProfilesEnabled() || !FS.path_exist(Alias())) return;
++    auto* folders = FS.file_list_open(Alias(), FS_ListFolders | FS_RootOnly);
++    if (!folders) return;
++    for (const char* entry : *folders)
++    {
++        xr_string n(entry);
++        if (!n.empty() && (n.back() == '\\' || n.back() == '/')) n.pop_back();
++        if (!IsName(n)) continue;
++        Op22UIProfile p;
++        p.name = n; p.folder = n;
++        // Advertise only generated native-compatible geometry.
++        if (!ExistsXml(XmlPath(p, m_hud ? "maingame.xml" : "inventory_new.xml")) ||
++            !ExistsXml(XmlPath(p, m_hud ? "maingame_16.xml" : "inventory_new_16.xml")) ||
++            (m_hud && !ExistsXml(XmlPath(p, "ui_hud.xml")))) continue;
++        xr_vector<xr_string> desc;
++        if (!ReadSmall(Alias(), n + "\\description.txt", desc) || desc.front().empty()) continue;
++        p.shortDescription = desc.front();
++        for (size_t i = 1; i < desc.size(); ++i) p.fullDescription += desc[i] + "\\n";
++        xr_string preview = "preview";
++        if (m_hud)
++        {
++            xr_vector<xr_string> seq;
++            // Each actual original HUD preview is one exact DDS frame.
++            if (!ReadSmall(Alias(), n + "\\preview.seq", seq) || seq.size() != 2 ||
++                seq[0] != "0.1" || !Op22ProfileTexture::SafeComponent(seq[1])) continue;
++            preview = seq[1];
++        }
++        p.preview = xr_string("op22_skin\\") + Kind() + "\\" + n + "\\" + preview;
++        string_path real;
++        if (!Op22ProfileTexture::Resolve(real, p.preview.c_str())) continue;
++        m_profiles.push_back(std::move(p));
++    }
++    FS.file_list_close(folders);
++    if (m_profiles.empty()) return;
++    std::sort(m_profiles.begin(), m_profiles.end(), [](const Op22UIProfile& a, const Op22UIProfile& b){ return a.name < b.name; });
++    const xr_string preferred(m_hud ? "default_hud" : "default_medium");
++    const xr_string declared(m_hud ? "default_hud" : "default");
++    for (size_t i = 0; i < m_profiles.size(); ++i)
++    {
++        if (m_profiles[i].name == declared) m_selected = static_cast<u32>(i);
++        m_tokens.emplace_back(m_profiles[i].name.c_str(), static_cast<int>(i));
++    }
++    for (size_t i = 0; i < m_profiles.size(); ++i)
++        if (m_profiles[i].name == preferred) m_selected = static_cast<u32>(i);
++    m_tokens.emplace_back(nullptr, 0);
++    m_applied = m_selected;
++    m_enabled = true;
++}
++xr_string Op22UIProfiles::ResolveXml(const char* filename) const
++{
++    const Op22UIProfile* p = Applied();
++    if (!p || !filename) return {};
++    xr_string n(filename);
++    if (!Op22ProfileTexture::SafeComponent(n)) return {};
++    const size_t ext = n.rfind(".xml");
++    if (ext == xr_string::npos || ext + 4 != n.size()) n += ".xml";
++    const xr_string stem = n.substr(0, n.size()-4);
++    // Atlas is applied separately; never shadow base descriptor parsing.
++    if (m_hud && stem != "maingame" && stem != "motion_icon" && stem != "zone_map" &&
++        stem != "car_panel" && stem != "maingame_pda_msg") return {};
++    if (!m_hud && stem != "inventory_new") return {};
++    auto test = [&](const xr_string& suffix) -> xr_string {
++        auto path = XmlPath(*p, (stem + suffix + ".xml").c_str());
++        return ExistsXml(path) ? path : xr_string{};
++    };
++    const u32 w = Device.TargetWidth, h = Device.TargetHeight;
++    if (w && h)
++    {
++        string64 exact;
++        xr_sprintf(exact, "_%ux%u", w, h);
++        if (auto v = test(exact); !v.empty()) return v;
++        const float ratio = float(w)/float(h);
++        if (ratio >= 1.6f && ratio <= 1.8f)
++        {
++            if (auto v = test(std::abs(ratio-1.6f) < 0.00001f ? "_16x10" : "_16x9"); !v.empty()) return v;
++            if (auto v = test("_16"); !v.empty()) return v;
++        }
++        else if (ratio > 1.8f)
++            if (auto v = test("_21"); !v.empty()) return v;
++    }
++    return test("");
++}
++shared_str Op22UIProfiles::TextureFor(const Op22UIProfile& p, const char* filename) const
++{
++    if (!filename) return {};
++    xr_string n(filename);
++    std::replace(n.begin(), n.end(), '/', '\\');
++    if (n.compare(0, 3, "ui\\") != 0 || !Op22ProfileTexture::SafePath(n)) return {};
++    const xr_string unique = xr_string("op22_skin\\") + Kind() + "\\" + p.name + "\\textures\\" + n;
++    string_path real;
++    return Op22ProfileTexture::Resolve(real, unique.c_str()) ? shared_str(unique.c_str()) : shared_str{};
++}
++shared_str Op22ResolveProfileXml(const char* filename)
++{
++    if (!LegacyUIProfilesEnabled()) return {};
++    auto inv = Op22InventoryProfiles().ResolveXml(filename);
++    if (!inv.empty()) return shared_str(inv.c_str());
++    auto hud = Op22HudProfiles().ResolveXml(filename);
++    return hud.empty() ? shared_str{} : shared_str(hud.c_str());
++}
++shared_str Op22ResolveProfileTexture(const shared_str& name)
++{
++    if (!LegacyUIProfilesEnabled() || !name.size()) return name;
++    auto& inv = Op22InventoryProfiles(); auto& hud = Op22HudProfiles();
++    if (const auto* p = inv.Applied())
++        if (auto v = inv.TextureFor(*p, name.c_str()); v.size()) return v;
++    if (const auto* p = hud.Applied())
++        if (auto v = hud.TextureFor(*p, name.c_str()); v.size()) return v;
++    return name;
++}
+diff --git a/src/xrUI/Op22UIProfiles.h b/src/xrUI/Op22UIProfiles.h
+new file mode 100644
+--- /dev/null
++++ b/src/xrUI/Op22UIProfiles.h
+@@ -0,0 +1,44 @@
++#pragma once
++#include "ui_defs.h"
++// Immutable roster/token storage. Selected is the options transaction;
++// applied is the real resource/UI selection.
++struct UI_API Op22UIProfile
++{
++    xr_string name, shortDescription, fullDescription, folder, preview;
++    const char* GetName() const { return name.c_str(); }
++    const char* GetShortDescription() const { return shortDescription.c_str(); }
++    const char* GetFullDescription() const { return fullDescription.c_str(); }
++    const char* GetFolder() const { return folder.c_str(); }
++    const char* GetPreviewTexture() const { return preview.c_str(); }
++};
++class UI_API Op22UIProfiles
++{
++    bool m_hud;
++    bool m_initialized = false, m_enabled = false;
++    u32 m_selected = 0, m_applied = 0;
++    xr_vector<Op22UIProfile> m_profiles;
++    xr_vector<xr_token> m_tokens;
++public:
++    explicit Op22UIProfiles(bool hud) : m_hud(hud) {}
++    void Initialize();
++    bool Enabled() const { return m_enabled; }
++    bool IsHud() const { return m_hud; }
++    u32* SelectedPtr() { return &m_selected; }
++    xr_token* Tokens() { return m_tokens.data(); }
++    const xr_vector<Op22UIProfile>& Profiles() const { return m_profiles; }
++    const Op22UIProfile* Selected() const;
++    const Op22UIProfile* Applied() const;
++    bool Changed() const { return m_selected != m_applied; }
++    void Commit() { m_applied = m_selected; }
++    void Cancel() { m_selected = m_applied; }
++    const char* Kind() const { return m_hud ? "huds" : "inventory"; }
++    const char* Alias() const { return m_hud ? "$game_huds$" : "$game_ui_inventory$"; }
++    xr_string XmlPath(const Op22UIProfile& p, const char* filename) const;
++    xr_string ResolveXml(const char* filename) const;
++    shared_str TextureFor(const Op22UIProfile& p, const char* filename) const;
++};
++UI_API bool LegacyUIProfilesEnabled();
++UI_API Op22UIProfiles& Op22HudProfiles();
++UI_API Op22UIProfiles& Op22InventoryProfiles();
++UI_API shared_str Op22ResolveProfileXml(const char* filename);
++UI_API shared_str Op22ResolveProfileTexture(const shared_str& filename);
+diff --git a/src/xrUI/UITextureMaster.cpp b/src/xrUI/UITextureMaster.cpp
+--- a/src/xrUI/UITextureMaster.cpp
++++ b/src/xrUI/UITextureMaster.cpp
+@@ -14,12 +14,21 @@
+ #include "Widgets/UIStaticItem.h"
+ #include "uiabstract.h"
+ #include "xrUIXmlParser.h"
++#include "Op22UIProfiles.h"
++#include "../xrCore/Op22ProfileTexturePath.h"
+ 
+ xr_map<shared_str, TEX_INFO>	CUITextureMaster::m_textures;
+ xr_map<sh_pair, ui_shader>		CUITextureMaster::m_shaders;
+ 
++namespace
++{
++    xr_map<shared_str, TEX_INFO> s_op22AtlasBackup;
++    xr_vector<shared_str> s_op22AtlasAdded;
++}
+ void CUITextureMaster::FreeTexInfo()
+ {
++    s_op22AtlasBackup.clear();
++    s_op22AtlasAdded.clear();
+ 	m_textures.clear	();
+ 	FreeCachedShaders	();
+ }
+@@ -57,6 +66,43 @@
+ //		m_shTex.insert(std::make_pair(texture, regs));
+ //	}
+ }
++bool CUITextureMaster::ApplyOp22HudAtlas(const Op22UIProfile& p)
++{
++    CUIXml xml;
++    const xr_string path = xr_string("ui\\") + Op22HudProfiles().XmlPath(p, "ui_hud.xml");
++    if (!xml.Load(CONFIG_PATH, path.c_str())) return false;
++    const auto texture = Op22HudProfiles().TextureFor(p, xml.Read("file_name", 0, ""));
++    if (!texture.size()) return false;
++    xr_map<shared_str, TEX_INFO> next;
++    const int count = xml.GetNodesNum("", 0, "texture");
++    if (count <= 0 || count > 4096) return false;
++    for (int i = 0; i < count; ++i)
++    {
++        TEX_INFO t;
++        t.file = texture;
++        t.rect.x1 = xml.ReadAttribFlt("texture",i,"x");
++        t.rect.y1 = xml.ReadAttribFlt("texture",i,"y");
++        t.rect.x2 = t.rect.x1 + xml.ReadAttribFlt("texture",i,"width");
++        t.rect.y2 = t.rect.y1 + xml.ReadAttribFlt("texture",i,"height");
++        shared_str id = xml.ReadAttrib("texture",i,"id");
++        if (!id.size() || !std::isfinite(t.rect.x1) || !std::isfinite(t.rect.y1) ||
++            !std::isfinite(t.rect.x2) || !std::isfinite(t.rect.y2) ||
++            t.rect.x1 < 0.f || t.rect.y1 < 0.f || t.rect.width() <= 0.f || t.rect.height() <= 0.f ||
++            !next.emplace(id,t).second) return false;
++    }
++    // Restore only the prior overlay, then install the fully parsed next one.
++    for (auto& id : s_op22AtlasAdded) m_textures.erase(id);
++    for (auto& entry : s_op22AtlasBackup) m_textures.insert_or_assign(entry.first, entry.second);
++    s_op22AtlasBackup.clear(); s_op22AtlasAdded.clear();
++    for (auto& entry : next)
++    {
++        if (const auto old = m_textures.find(entry.first); old != m_textures.end())
++            s_op22AtlasBackup.emplace(old->first, old->second);
++        else s_op22AtlasAdded.push_back(entry.first);
++        m_textures.insert_or_assign(entry.first, entry.second);
++    }
++    return true;
++}
+ void CUITextureMaster::ParseShTexInfo(const char* xml_file)
+ {
+ 	CUIXml						xml;
+@@ -108,10 +154,11 @@
+ 	}
+ 	// Step 2 - if texture is not in XML, try to load existing file
+ 	string_path tmp;
+-	bool texExist = FS.exist(tmp, _game_textures_, texture_name.c_str());
++    const auto resolved = Op22ResolveProfileTexture(texture_name);
++    bool texExist = Op22ProfileTexture::Resolve(tmp, resolved.c_str()) || FS.exist(tmp, _game_textures_, resolved.c_str());
+ 	if (texExist || warn_about_missing_tex)
+ 	{
+-		out_shader = CreateTextureShader(texture_name, shader_name);
++		out_shader = CreateTextureShader(resolved, shader_name);
+ 	}
+ 	else
+ 	{
+@@ -133,10 +180,11 @@
+ 	}
+ 	// Step 2 - if texture is not in XML, try to load existing file
+ 	string_path tmp;
+-	bool texExist = FS.exist(tmp, _game_textures_, texture_name.c_str());
++    const auto resolved = Op22ResolveProfileTexture(texture_name);
++    bool texExist = Op22ProfileTexture::Resolve(tmp, resolved.c_str()) || FS.exist(tmp, _game_textures_, resolved.c_str());
+ 	if (texExist || warn_about_missing_tex)
+ 	{
+-		tc->SetShader(CreateTextureShader(texture_name, shader_name));
++		tc->SetShader(CreateTextureShader(resolved, shader_name));
+ 	}
+ 	else
+ 	{
+@@ -218,7 +266,8 @@
+ 		return true;
+ 	};
+ 	string_path tmp;
+-	return FS.exist(tmp, _game_textures_, texture_name.c_str());
++    const auto resolved = Op22ResolveProfileTexture(texture_name);
++    return Op22ProfileTexture::Resolve(tmp, resolved.c_str()) || FS.exist(tmp, _game_textures_, resolved.c_str());
+ }
+ 
+ void CUITextureMaster::GetTextureShader(const shared_str&  texture_name, ui_shader& sh){
+diff --git a/src/xrUI/UITextureMaster.h b/src/xrUI/UITextureMaster.h
+--- a/src/xrUI/UITextureMaster.h
++++ b/src/xrUI/UITextureMaster.h
+@@ -10,6 +10,7 @@
+ #pragma once
+ 
+ class CUIStaticItem;
++struct Op22UIProfile;
+ #include "ui_defs.h"
+ #include "../../Include/xrRender/SVGTypes.h"
+ 
+@@ -37,6 +38,7 @@
+ 
+ 	static void ParseShTexInfo			(const char* xml_file);
+ 	static void ParseShTexInfoLegacy	(const char* xml_file); // for SoC
++    static bool ApplyOp22HudAtlas(const Op22UIProfile& profile);
+ 	static void FreeTexInfo				();
+ 	static void FreeCachedShaders		();
+ 
+diff --git a/src/xrUI/xrUIXmlParser.cpp b/src/xrUI/xrUIXmlParser.cpp
+--- a/src/xrUI/xrUIXmlParser.cpp
++++ b/src/xrUI/xrUIXmlParser.cpp
+@@ -1,5 +1,8 @@
+ #include "stdafx.h"
+ #include "xrUIXmlParser.h"
++#ifdef XR_UI_EXPORTS
++#include "Op22UIProfiles.h"
++#endif
+ 
+ #ifdef XR_UI_EXPORTS
+ 	#include "ui_base.h"
+@@ -10,6 +13,7 @@
+ #ifdef XR_UI_EXPORTS
+ 	if(0==xr_strcmp(path,UI_PATH) || 0==xr_strcmp(path,"UI"))
+ 	{
++        if (auto profile = Op22ResolveProfileXml(fn); profile.size()) return profile;
+ 		return UI().get_xml_name(fn);
+ 	}else
+ 		return fn;

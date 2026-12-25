@@ -1,0 +1,31 @@
+{
+  "patch_sha256": "2ec14288bd9a681002912cc1a3ec006c61fa304ec4c9d617e924528373dac84e",
+  "requires_native_patches": [
+    {
+      "name": "legacy-frame-window-logical-tiles",
+      "manifest_sha256": "0288ec0bf24a9b52e4527b4332cd179803c1bc40f000f0679c6ec1102969ffda",
+      "patch_sha256": "160c12d69ad696fa5be5dd32cc1199f8ed3eba72fd818520b584d77d7bb7b205"
+    },
+    {
+      "name": "legacy-safe-progress-d3dx",
+      "manifest_sha256": "0f493574506692b0495997e370fc9f6fde8397ad467917d3ee841429aa8d4c21",
+      "patch_sha256": "078a450e2272d3a2b05b1c24c39d7657554e86521d2f9c22efcd56d8565b7657"
+    }
+  ],
+  "requires_gamedata_patches": [
+    {
+      "name": "save-menu-health-diagnostic-a07-flag",
+      "manifest_sha256": "20776a61191fea6e93423c0512b6e86e2e5280577a70532330a6889e50e88cf0",
+      "patch_sha256": "d4fe447aa9135cc8ebca98b13d4d237552dee70fb3563abade6c52ff6660bd25"
+    }
+  ],
+  "files": [
+    {
+      "file": "gamedata/configs/system.ltx",
+      "before_sha256": "07bf263c58114c4f0d6bdfe7db983d27421802ded6049a99a0f3d59905fd471a",
+      "after_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9"
+    }
+  ],
+  "scope": "Isolated FAST A19 safe UI render only. Both native flags independently default false if absent. Two exact CRLF additions under existing op22_compatibility at EOF; all other bytes unchanged. No game / active profile modifications.",
+  "verification": "exact a13/a17 preimage match; forward and reverse apply_delta byte equality; count exactly two new flags in existing section."
+}

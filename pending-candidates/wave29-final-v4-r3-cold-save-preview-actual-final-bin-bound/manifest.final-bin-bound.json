@@ -1,0 +1,124 @@
+{
+  "status": "FINAL_V4_ACTUAL_QUALIFIED_PRISTINE_NORMAL_BOUND_SOURCE_ONLY_NO_FIXTURE_STAGE_OR_RUNTIME",
+  "source_plan_sha256": "738c94cd65804e5dfebf639ce0784eb684009279830137df004d5017fa79e59d",
+  "source_P1_pure_normal_receipt_sha256": "69122988dbe61da8c034fa9e93df72922c173f6fdba176d8ffb7cac45903d093",
+  "source_Full33_V2_manifest_sha256": "b90fc1fceea388446f5d4babfffd3d06b457fe0013aeb727c18ad5e3ad91411d",
+  "source_Full33_V3_layer_manifest_sha256": "411fd0817ff8331f38805e40a73789464ca7b218b472af79917a7dd8e84c10c6",
+  "source_actual_V3_model_bin_stage_sha256": "b6752266431a93b00ddfd0314bd282ae2d3fcb8d4b6dadc063355f1d52ed7ec0",
+  "source_actual_V3_model_bin": "bin_ixray_wave29_full33_ui_profiles_v3_candidate_a01",
+  "source_actual_V3_model_Lua_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "source_actual_V3_model_LZO_sha256": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+  "source_actual_V3_case_system_sha256": "1a1456fdff5e07eb46666f182f43548b6008740693c795872eb79d12cbd2ad41",
+  "source_pure_P1_scripts_count": 704,
+  "source_Full33_V3_projected_configs_count": 5675,
+  "source_Full33_V3_projected_scripts_sorted_path_hash_sha256": "1cebbc1e4e56119cb5d9f66abe080cee65cbc8a13804d8579e4487aea2f99ef4",
+  "source_Full33_V3_projected_configs_sorted_path_hash_sha256": "f9bb6a51fb4535ac7e10f65de94b47625150e8d05678848c9c5c641a23317a40",
+  "actual_native_bin": "bin_ixray_wave29_full33_ui_profiles_v4_candidate_a01",
+  "future_final_bind": "Actual V4 pristine native+normal binding complete; before staging runner must reverify immutable final manifest and actual source state, active target alias absence, exact fixture copy and all58. Only fresh isolated fixture; canonical normal pristine. No prior proof promoted to runtime.",
+  "test": "R3_PURE_COLD_ORIGINAL_SAVE_PREVIEW_AND_NATIVE_LOAD",
+  "prior_evidence": {
+    "Cave_B872_seed_sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634",
+    "A66c_existing_readonly_seed_verifier_sha256": "726a806486d258bd06692e244ce23c7a770833f12b90666f759290fe2cef1199"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave29_final_r3_a01",
+    "scripts": "_op22_wave29_final_r3_scripts_a01",
+    "config": "_op22_wave29_final_r3_configs_a01",
+    "fsgame": "fsgame_wave29_final_r3_a01.ltx"
+  },
+  "target_scripts_count": 706,
+  "target_configs_count": 5675,
+  "target_scripts_sorted_path_hash_sha256": "8b4d171f7f6d4ca291fec61706bc4908aea43a3f98fee1400c6111e3a40e92ab",
+  "target_configs_sorted_path_hash_sha256": "242cd24661a68dae74d2adaf7427bdc9efcb71aa2885bdd5f2f9b10852096a2d",
+  "script_delta": [
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "pre": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "post": "3f856fa8994101276b42e86c1cc84080c9d2eac7709ebb76fbb7be5a783eef25",
+      "payload": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "autopause.script",
+      "pre": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "post": "5d5031121eeda6342828c6b7e5ae904a1724eb5125ca6669234dddac2ed0372d",
+      "payload": "autopause.postimage.script"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "pre": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "post": "7c9b1ffeba431d4ecbc5b03a5fce45c0f0fec61df1c59d431049f43b625267c1",
+      "payload": "binders_bind_actor.postimage.script"
+    },
+    {
+      "target": "op22_r3_autopause.script",
+      "pre": null,
+      "post": "be9aa86fb711d7bd48f6d471a2155734d0fd312d1ff5d81dc365e80773de8d33",
+      "payload": "op22_r3_autopause.script"
+    },
+    {
+      "target": "op22_r3_preview.script",
+      "pre": null,
+      "post": "9a1ecdb128444aaf98a7ee18a4c05117a0a50eb6b627d229cb2e02d3cfb83219",
+      "payload": "op22_r3_preview.script"
+    },
+    {
+      "target": "ui/ui_load_dialog.script",
+      "pre": "8a7dcea80b4986adf983de15116e2c503c423d657e2f6f95584b94eca28d313d",
+      "post": "42a9b808f612f13940a6dff3788b1ab04c0b872c62fe7416bf91f42949323e7d",
+      "payload": "ui_load_dialog.postimage.script"
+    },
+    {
+      "target": "ui/ui_main_menu.script",
+      "pre": "42888961f4e1d1b9ea9c7fe12faebd2311dcfc5f91682a25a4ee4b234c37f0b3",
+      "post": "19998bd899141efc69148105c807bf2d5b3e5e2b3b06a11dc5059d1214e8347c",
+      "payload": "ui_main_menu.postimage.script"
+    }
+  ],
+  "config_delta": [],
+  "seed": {
+    "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave24_caveprobe_a25\\savedgames\\cave_probe_seed.scop",
+    "name": "r3_cave_seed.scop",
+    "sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634",
+    "bytes": 3939958,
+    "no_DDS": true
+  },
+  "scope": "Cold actual original load-menu and list callback, real native selected row readback rendered 60%, actual native original load callback and real Cave actor0 at expected HP/torch/PDA custody, original pause resume and default HUD. No text setter, direct console start, save, entity mutation, physical SDL or campaign.",
+  "launch_command": "-fsltx fsgame_wave29_final_r3_a01.ltx -r2 -autotest -autotest_warmup 600 -autotest_frames 300 -autotest_timeout 180 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1",
+  "source_verification_sha256": "ed4954ae9318632f8f12879c797198f65322a6637d658b60b3c6fc3143360663",
+  "actual_seed_receipt_sha256": "0ee1c928b5094a049975b5d40f45f9e985bfb2f086ad88c64d543db0ac104647",
+  "read_only_verifier_sha256": "54e0a29e676d339807a592ae9a5540b55bc3dc4308888e13be6f5fe50f7952fb",
+  "acceptance": "Actual cold no level/alife, exact original menu callbacks/native NextItem selection/readback, native wrapper HP .602753878, native displayed text 60%, actual original load callback, one native loading and real Cave/owned2/HUD after original resume; preview+world screenshots with independent visual review, original sole seed unchanged, native official300/0 exit0.",
+  "payload_sha256": {
+    "___ixr_engine_callbacks.postimage.script": "3f856fa8994101276b42e86c1cc84080c9d2eac7709ebb76fbb7be5a783eef25",
+    "autopause.postimage.script": "5d5031121eeda6342828c6b7e5ae904a1724eb5125ca6669234dddac2ed0372d",
+    "binders_bind_actor.postimage.script": "7c9b1ffeba431d4ecbc5b03a5fce45c0f0fec61df1c59d431049f43b625267c1",
+    "fsgame_wave29_final_r3_a01.ltx": "b10f623da1e742ecd148f2690fc0186f663eb7323d6e8fc6a71cb6dadbaf978f",
+    "op22_r3_autopause.script": "be9aa86fb711d7bd48f6d471a2155734d0fd312d1ff5d81dc365e80773de8d33",
+    "op22_r3_preview.script": "9a1ecdb128444aaf98a7ee18a4c05117a0a50eb6b627d229cb2e02d3cfb83219",
+    "r3_exact_cold_menu_model.lua": "de7728d309753d569e22fbcb2ae532c48285eea9fdd3b89b1af8cc2f5f4dd768",
+    "SOURCE_VERIFICATION.json": "ed4954ae9318632f8f12879c797198f65322a6637d658b60b3c6fc3143360663",
+    "ui_load_dialog.postimage.script": "42a9b808f612f13940a6dff3788b1ab04c0b872c62fe7416bf91f42949323e7d",
+    "ui_main_menu.postimage.script": "19998bd899141efc69148105c807bf2d5b3e5e2b3b06a11dc5059d1214e8347c",
+    "user.ltx.seed": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64",
+    "verify_r3.py": "54e0a29e676d339807a592ae9a5540b55bc3dc4308888e13be6f5fe50f7952fb",
+    "VERIFY_R3_SEED.json": "0ee1c928b5094a049975b5d40f45f9e985bfb2f086ad88c64d543db0ac104647",
+    "VERIFY_R3_FINAL_V4_RAW_PRIOR_OR_SEED.json": "0ee1c928b5094a049975b5d40f45f9e985bfb2f086ad88c64d543db0ac104647",
+    "SOURCE_FINAL_V4_BIND_VERIFICATION.json": "47ecf971722bd3fe9b383c958a327d531feaa20edbba61f95a1526371eb24a54"
+  },
+  "source_prior_v3_fixture_manifest_sha256": "e84d92743560789ba1f6ff094fe45afba061c8bc2703772721fc2c489a010aea",
+  "source_prospective_v4_plan_sha256": "d0fe21a292c397f1ec89b0636f8d619f60c373c5a7714dfda63df4856998f895",
+  "source_prospective_v4_dict_proof_sha256": "4d176f79ea001ed91e6aa607ee7db71d2245d523e3763b4d2201e0fed4350422",
+  "source_actual_v4_bin_stage_sha256": "96b5199f49d9786062419811c3ac9855d3386ecd6cd5e625cf76b42222021fc5",
+  "source_actual_v4_pure_system_sha256": "10399a1d0e13eeac7a512f2415c1d512d90d071a382ce778df7186c74df2a89f",
+  "source_actual_v4_normal_scripts_canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+  "source_actual_v4_normal_config_canonical_sha256": "9d61e99f566dd1edf92468d10231ae90832d2e11600b3614881e400918839627",
+  "source_actual_v4_normal_fsgame_sha256": "c01e9df62f340ee862920343cdb243c3d903263c8fcea57eae49177d8bf83f51",
+  "final_qualified_V4_stage_sha256": "92d20e4170807d8c8f4b9577baca95879d1cefc9dbbc0b59ea7595abd15f0092",
+  "final_qualified_V4_normal_all58_sha256": "ce5a26dd79d734981eca2a82d9b44b513da5f78d77a8ab56f0b0153cb3e8026e",
+  "actual_final_v4_bind_verification_sha256": "47ecf971722bd3fe9b383c958a327d531feaa20edbba61f95a1526371eb24a54",
+  "actual_final_v4_raw_prior_or_seed_receipt_sha256": "0ee1c928b5094a049975b5d40f45f9e985bfb2f086ad88c64d543db0ac104647",
+  "target_scripts_canonical_sha256": "759c3e54b8569587a81a5f4a077dd218941dbdc3f608ea6b5a6d437678c92f1e",
+  "target_configs_canonical_sha256": "9d61e99f566dd1edf92468d10231ae90832d2e11600b3614881e400918839627",
+  "actual_fixture_stage_sha256": null,
+  "actual_runtime_receipts": null
+}

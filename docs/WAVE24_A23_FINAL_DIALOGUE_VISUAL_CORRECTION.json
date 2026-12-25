@@ -1,0 +1,20 @@
+{
+  "status": "CORRECTION: actual talk remains visually open after probe terminal; a23 genuine native quest PARTIAL only",
+  "prior_receipt": "WAVE24_A23_GENUINE_QUEST_RUNTIME_PARTIAL.json",
+  "prior_receipt_sha256": "22bbb2ecb3193b45d7b1317c6d1fb6064ed7cf1d154749c116537ae2cee6b3fd",
+  "supersedes": "prior inferred conversation closed before reviewed choices; actual final visual contradicts this inference",
+  "actual_tga": {
+    "name": "autotest_0150.tga",
+    "sha256": "9de081e685c19a421dea677e1f70e6203062e49dc6dbc505a14d4460c5ea55c2",
+    "sample_index": 150,
+    "device_frame": 5661,
+    "preview": "wave24-questprobe-a23-autotest_0150-preview.png",
+    "preview_sha256": "65662616d6876d6d650da6fadd012919fd849c574879f3d5ece7c954e90efdc1"
+  },
+  "visual": "Actual final sampled screenshot shows the original dialogue still open: Mechenyy and Zvezdochet portraits, greeting, same three numbered original choices and Trade button; no world-only HUD. Driver terminal native_talk_not_present does not prove dialogue closed.",
+  "interpretation": "False-negative test predicate observed. Transient native UI lock/read is a hypothesis pending exact causal diagnosis, not established by image alone. No choice applied, no quest progress or post-dialogue save claimed.",
+  "natural_official_exit": 0,
+  "elapsed_seconds": 211.9120676,
+  "log_sha256": "566926037633639b4a683273077e2198f5186a06026afef3bcfa4a11e611f888",
+  "no_restart": true
+}

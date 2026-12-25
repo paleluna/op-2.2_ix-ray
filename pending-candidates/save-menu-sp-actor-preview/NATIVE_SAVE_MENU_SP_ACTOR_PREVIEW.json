@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "file": "src/xrGame/alife_object_registry.h",
+      "before_sha256": "42cd2b5ed0247173291b7ec3affb3e118532b25c364e35c295c31e85c2b40f6c",
+      "after_sha256": "d60ccae822315436a9e4858067d79fbac5524c7992cfcdb2c3383f049e334deb"
+    },
+    {
+      "file": "src/xrGame/alife_object_registry.cpp",
+      "before_sha256": "13dad9dad01130dcfba6b3019f6251c7f478954ce28b886b77a681e33dda135a",
+      "after_sha256": "b6d1c2e4200226dfd5aced3d924c94f2a499f7f903dfea23de0ff6cd9a66e933"
+    },
+    {
+      "file": "src/xrGame/saved_game_wrapper.cpp",
+      "before_sha256": "865077d7dd156b23a2b58c377eb1cfee3313786581379d107b9259b391e8cf3c",
+      "after_sha256": "b097ad13aa0283a1ed9d8459b648643601fa9094045f9a352428d367b9147750"
+    }
+  ],
+  "patch_sha256": "2306174c42bc7383967d2102578470fb3ac330b08be2042c5b9fee807860127f",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "scope": "Cold main menu only; explicit save preview, CSE_ActorMP, actor section, ID0 no parent, version137, exact bounded SP UPDATE wire shapes + finite health; valid MP 38-byte and unknown/malformed packets stay original path; outer and inner ALife format version exactly6 (inner header exactly4 bytes)"
+}

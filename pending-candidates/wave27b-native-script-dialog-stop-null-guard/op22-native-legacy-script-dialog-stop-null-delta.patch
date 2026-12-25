@@ -1,0 +1,17 @@
+--- a/src/xrUI/Widgets/UIDialogWnd.cpp
++++ b/src/xrUI/Widgets/UIDialogWnd.cpp
+@@ -5,9 +5,11 @@
+ 
+ bool LegacyScriptDialogStopEnabled()
+ {
+-	return pSettings && pSettings->section_exist("op22_compatibility") &&
+-		pSettings->line_exist("op22_compatibility", "legacy_script_dialog_stop") &&
+-		xr_strcmp(pSettings->r_string("op22_compatibility", "legacy_script_dialog_stop"), "true") == 0;
++	if (!pSettings || !pSettings->section_exist("op22_compatibility") ||
++		!pSettings->line_exist("op22_compatibility", "legacy_script_dialog_stop"))
++		return false;
++	const char* gate = pSettings->r_string("op22_compatibility", "legacy_script_dialog_stop");
++	return gate && xr_strcmp(gate, "true") == 0;
+ }
+ 
+ CUIDialogWnd:: CUIDialogWnd()

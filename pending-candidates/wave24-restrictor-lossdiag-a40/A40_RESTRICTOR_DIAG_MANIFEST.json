@@ -1,0 +1,112 @@
+{
+  "status": "PENDING_A40_READ_ONLY_RAW_ID_LIFECYCLE_DIAGNOSTIC_NOT_LAUNCHED",
+  "source_a33_manifest_sha256": "bb6daf4595a234dd8aaeff6f262b8ea615d289d6261f2c55ac2a178c12a5d24d",
+  "source_aliases": {
+    "app": "_appdata_ixray_wave24_questprobe_a30",
+    "scripts": "_op22_wave23_npcprobe_scripts_a13",
+    "config": "_op22_wave24_questprobe_configs_a30",
+    "fsgame_sha256": "5603df2be0e6e0d7c83d4947ba93ae75b1cc3171dbd09a9fa1f2cd623b0ce07c",
+    "system_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "config_canonical_sha256": "9415b4902fe86cb149d8ad957e10fc68cfff553a5c633cb25d9b6b775029770a"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave24_questdiag_a40",
+    "scripts": "_op22_wave24_questdiag_scripts_a40",
+    "config": "_op22_wave24_questdiag_configs_a40",
+    "fsgame": "fsgame_wave24_questdiag_a40.ltx",
+    "fsgame_sha256": "c15e08d9a3374ba58db8e2701e7d00093e857426015a9c31c47579dfcb7b3d74"
+  },
+  "seed": {
+    "source_filename": "denis - \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 [1].scop",
+    "sha256": "60a5e9fe7d0a82a89c8fefbaaeda848ef7618f29377c87c8c05570b4c3d2b3fc",
+    "bytes": 3884061,
+    "a30_result_receipt_sha256": "d55bda63f06470eea50a34fd4753992e72cc689cd0a2cacbff4284ad678dd347",
+    "a30_AFTER_SAVE_observer_sha256": "051a14f905d2f13e7797f314d41bacaaf3390714374d5f0d0df36d1d795025b4",
+    "copy_basename": "quest40",
+    "expected_gift_ids": {
+      "wpn_pm": 39456,
+      "medkit": 39457
+    },
+    "expected_restrictor_ids": {
+      "buusty_dialog.koshmar_peshera": 39458,
+      "arhara_dialog.moroz_sms": 39459,
+      "arhara_dialog.kanal_sms": 39460,
+      "arhara_dialog.garbage_adren_sms": 39461,
+      "arhara_dialog.gar_naemn_grup1_sms": 39462,
+      "arhara_dialog.lysyi_sms": 39463
+    },
+    "packet_baseline_sha256": "8fe1ceb8716256915c6c120bb4f65a55c831a28f1b1119325b0f995b6c2adee5",
+    "objects": 32708,
+    "delayed_sidor_in_f5": false,
+    "marshal_delayed_literal_count": 1
+  },
+  "files": [
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "831cd45906894f1e0493c87cd71b726ca3bcdb0588487df819af3ce0425d9918",
+      "postimage": "binders_bind_actor.postimage.script"
+    },
+    {
+      "target": "op22_questdiag_a40.script",
+      "before": null,
+      "after": "b418c2025471921257580e57ba353fec8a6a66f5d5f97015da8c576c080c97ef",
+      "postimage": "op22_questdiag_a40.script"
+    },
+    {
+      "target": "op22_a40_story_observer.script",
+      "before": null,
+      "after": "4dc265a7d8083956422c1bbf3581a2b9248946da190190d44dd882c6167e4235",
+      "postimage": "op22_a40_story_observer.script"
+    },
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "f5d163874063a3b6a7b222ca9dc726c8e47bd16f33d012e12c5712cea2b2d3b4",
+      "postimage": "autopause.postimage.script"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "b09578203a666cc273edc1d8508229e911e38cc769cbbd7165af5824c7ec8d25",
+      "postimage": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "op22_a40_autopause.script",
+      "before": null,
+      "after": "3868331f59a088bfa4c17c5beaf4bbee7e9c2a0f6b2905d0609883147975372c",
+      "postimage": "op22_a40_autopause.script"
+    },
+    {
+      "target": "binders/bind_restrictor.script",
+      "before": "f7c6a8e9ef4f67517dcff68eee664c2af882d1c52655e892be1e5cd79d4fa1c5",
+      "after": "e5b03afd919a322fe884437fb0b385524949f7ee2e7ef90459e9f1b34c297009",
+      "postimage": "binders_bind_restrictor.postimage.script"
+    },
+    {
+      "target": "op22_a40_restrictor_diag.script",
+      "before": null,
+      "after": "f7b60d898a5fc195bcbacc448e409eb1ca85fe1ae5cb3cae74a0100eb1418427",
+      "postimage": "op22_a40_restrictor_diag.script"
+    }
+  ],
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "expected_core_sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+  "native_args": "-fsltx fsgame_wave24_questdiag_a40.ltx -r2 -autotest -autotest_warmup 600 -autotest_frames 300 -autotest_timeout 150 -autotest_hash -autotest_shot 150 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(quest40/single/alife/load) client(localhost)",
+  "clientdata_baseline_sha256": "84d7e24d4bf63b26bdaab6a0b3e150bb1a9b7d1ae4bf8a0d61d496e685499736",
+  "verification": {
+    "actual_lua_syntax": [
+      "binders/bind_actor.script",
+      "op22_questdiag_a40.script",
+      "op22_a40_story_observer.script",
+      "autopause.script",
+      "___ixr_engine_callbacks.script",
+      "op22_a40_autopause.script",
+      "binders/bind_restrictor.script",
+      "op22_a40_restrictor_diag.script"
+    ],
+    "actual_dll_mock": "scoped raw-ID observation, no state writes, exact alias refusal, before/after release and late HUD observation",
+    "runtime_not_run": true
+  },
+  "scope": "Read-only exact native raw ID before/after original actor/load/restrictor initialization, already-authored release branch and destroy; no direct callback calls, no state/quest changes, no new save. Same proven guarded A33 original autopause receiver rebased to a40, actual pause-only."
+}

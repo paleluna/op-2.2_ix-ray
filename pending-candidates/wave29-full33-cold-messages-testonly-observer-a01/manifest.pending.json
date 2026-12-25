@@ -1,0 +1,23 @@
+{
+  "status": "PENDING_TEST_ONLY_PASSIVE_COLD_MESSAGES_OBSERVER_NO_ACTIVE_SOURCE_BUILD_STAGE_LAUNCH",
+  "base_full33_manifest_sha256": "b90fc1fceea388446f5d4babfffd3d06b457fe0013aeb727c18ad5e3ad91411d",
+  "native_file": "src/xrGame/ui/UIMessagesWindow.cpp",
+  "pre_sha256": "79f0b0657fcc4958f09be6c0a068c8af1dd7da342384730249318ae146d2c839",
+  "post_sha256": "c0ad0b0240f379ec6848ddd7123d5f0d3688b65f2522eb97370269b47f501540",
+  "patch_sha256": "c07004dfc4940dc51b24203ddcd958a1c5cb1c1bba389e417f0eb80a84f420cc",
+  "before_exact_on_current_source": true,
+  "git_apply_check_exit": 0,
+  "reverse_insertions_exact": true,
+  "gate": "legacy_ui_profile_messages_probe exact true plus actual LegacyUIFullRosterEnabled() and 5 exact VFS aliases F33-08 or F33-15 a01 (no mixed case)",
+  "scope": "Only real CUIMessagesWindow::Init existing SP branch after original InitScrollView(sp_log_list), no second resolve, no native state setter, no news, no recreation; actual public CXml m_xml_file_name, actual CUIGameLog local and absolute rect, actual parent/shown/pad, actual applied HUD and frame, max4 per process. Original stock path untouched absent/blank/false. Test observer distinct binary only and not included in production Full33.",
+  "acceptance": "Warm initial constructor default_hud path and original rect, no additional constructor after Apply target; genuine cold/new native CUI creation has exactly actual chosen cop_v2/serafim selected XML path and real geometry. No claim about hot replacement. Require native actual log, no fabricated news, 300/0 and independent geometry/source comparison.",
+  "source_model": {
+    "path": "gate_alias_exact_model.cpp",
+    "sha256": "6f709a8fdf15512ed03fb329e3cfe7ab6f49520f2de9037861daaca0ffa59bb2",
+    "execution": "pending standalone compile (not required ahead of pilot)"
+  },
+  "required_fixture_patches": [
+    "F33-08 and F33-15 exact source-only fixtures (new immutable seal adds only test alias gate)",
+    "Actual test-only observer bin after independent review/root GO; do not modify current production/pilot source"
+  ]
+}

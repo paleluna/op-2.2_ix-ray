@@ -1,0 +1,67 @@
+local function rect(w)local r=Frect();w:GetAbsoluteRect(r);return r end
+local function click_geometry(t,w,x,y,text)
+ assert(t and t:IsAlive() and t:IsShown() and w and w:IsAlive() and w:IsShown() and w:IsEnabled() and finite(x) and finite(y) and x>=0 and x<1024 and y>=0 and y<768 and physical_clear(),"native pointer or input gate")
+ local r=rect(w);local clip=rect(t);assert(x>r.x1 and x<r.x2 and y>r.y1 and y<r.y2 and x>clip.x1 and x<clip.x2 and y>clip.y1 and y<clip.y2,"reviewed cursor outside actual widget/receiver")
+ if text then assert(trim(w:GetText())==trim(text) and trim(text)~="","actual localized native button changed")end
+ return r
+end
+local function prepare_hover(t,w,x,y,label,gate,text)
+ click_geometry(t,w,x,y,text)
+ SetCursorPosition(vector2():set(x,y));local p=GetCursorPosition();assert(math.abs(p.x-x)<.1 and math.abs(p.y-y)<.1,"native cursor readback")
+ S.pending={receiver=t,widget=w,x=x,y=y,label=label,gate=gate,text=text,frame=frame()}
+ emit("A55_NATIVE_CURSOR_POSITION_ONLY label="..label.." frame="..frame().." hover_at_set="..tostring(w:IsCursorOverWindow()))
+end
+local function hover_ready(t,c)
+ assert(c and t==c.receiver,"actual native receiver changed after cursor position")
+ local w=c.widget;click_geometry(t,w,c.x,c.y,c.text)
+ local p=GetCursorPosition();assert(math.abs(p.x-c.x)<.1 and math.abs(p.y-c.y)<.1,"actual cursor moved after prepare")
+ if frame()==c.frame or not w:IsCursorOverWindow() or not t:IsCursorOverWindow() then return false end
+ if not c.hover_logged then c.hover_logged=true;emit("A55_NATIVE_HOVER_READY actual_widget="..c.label.." prepare_frame="..c.frame.." hover_frame="..frame())end
+ return true
+end
+local function click_hovered(t,c)
+ assert(hover_ready(t,c),"actual native hover absent at click")
+ native(DIK_keys.MOUSE_1)
+ emit("A55_NATIVE_CLICK_DISPATCH actual_widget="..c.label.." frame="..frame())
+end
+local function wallet_text(t,tag)
+ local aw=t:FindStatic("op22_a55_actor_wallet");local pw=t:FindStatic("op22_a55_partner_wallet")
+ if not aw or not pw or not aw:IsShown() or not pw:IsShown() then return nil end
+ return trim(aw:GetText()),trim(pw:GetText())
+end
+local function state_matches(a,t,n,tag,sold,bought)
+ local z=S.baseline;assert(z,"native baseline missing")
+ local missing=sold and not bought;local inv,slots,active,money,condition=snapshot(a,missing);local partner,seen,beer=partner_snapshot(n);local nw=n:money()
+ assert(finite(money) and finite(nw) and money>=0 and nw>=0,"native wallet unavailable")
+ local aw,pw=wallet_text(t,tag);if not aw then return false end
+ assert(aw==tostring(money).." RU" and (pw==tostring(nw).." RU" or not(sold or bought) and pw=="? RU"),"actual wallet UI/native mismatch")
+ local delta=(sold or bought) and S.sale_price or 0;if bought then delta=delta-S.buy_price end
+ local expected=missing and z.actor_without or z.inv;local expartner=missing and z.partner_plus or z.partner
+ assert(inv==expected and slots==z.slots and active==z.active and money==z.money+delta and nw==z.other-delta and partner==expartner,"actual custody/placement/condition/active item/wallet/other partner inventory changed")
+ assert((missing and seen[TARGET] and beer==1) or (not missing and not seen[TARGET] and beer==z.partner_beer_count),"actual target duplicate or wrong partner state")
+ assert(receipt_flags(a,"ACTOR_FLAGS_CHECK")==S.story,"actual tracked story flag changed")
+ return true
+end
+local function baseline(a,t,n,tag,label)
+ if not S.baseline then
+  local inv,slots,active,money,condition=snapshot(a,false);local partner,seen,beer=partner_snapshot(n);local nw=n:money()
+  assert(finite(money) and finite(nw) and money>=0 and nw>=0 and finite(condition) and not seen[TARGET],"native baseline money/item unavailable")
+  local aw,pw=wallet_text(t,tag);if not aw then return false end
+  assert(aw==tostring(money).." RU" and (pw==tostring(nw).." RU" or pw=="? RU"),"actual wallet UI/native mismatch")
+  S.baseline={inv=inv,actor_without=without_target(inv),slots=slots,active=active,money=money,other=nw,partner=partner,partner_plus=plus_target(partner,condition),partner_beer=beer>0,partner_beer_count=beer,finite_wallet=pw~="? RU",condition=condition}
+  emit("BASELINE native actor_wallet="..money.." partner_wallet="..nw.." partner="..n:id().." finite_wallet="..tostring(S.baseline.finite_wallet).." partner_beer_count="..beer.." inventory="..inv.." slots="..slots.." active="..active)
+ end
+ if not state_matches(a,t,n,tag,S.sold==true,S.bought==true)then return false end
+ emit(label.." actual_native_owner_conditions_and_wallet_exact=true")
+ return true
+end
+local function in_panel(tag,verb,x,y)
+ if not finite(x) or not finite(y) then return false end
+ if verb=="confirm" or verb=="sale_confirm" or verb=="buy_confirm" then return x==0 and y==0 end
+ local bag=verb=="select_bag" or verb=="offer" or verb=="sale_select_bag" or verb=="sale_offer"
+ local partner=verb=="select_partner_bag" or verb=="buy_offer";local r
+ if tag=="op22_a55_trade_wide" then r=bag and {118,305,366,715} or partner and {663,305,911,715} or {394,297,643,461}
+ elseif tag=="op22_a55_trade_standard" then r=bag and {49,307,310,717} or partner and {733,305,977,715} or {376,297,679,461}
+ else return false end
+ return x>r[1]+1 and x<r[3]-1 and y>r[2]+1 and y<r[4]-1
+end

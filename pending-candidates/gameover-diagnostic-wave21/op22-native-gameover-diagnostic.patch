@@ -1,0 +1,160 @@
+--- a/src/xrGame/ui/UIGameTutorial.h
++++ b/src/xrGame/ui/UIGameTutorial.h
+@@ -7,6 +7,9 @@
+ class CUIXml;
+ class IUISequenceVideoItem;
+ 
++// Diagnostic only; existing OP loading compatibility opt-in.
++bool OP22GameOverDiagnosticsEnabled();
++
+ class CUISequencer final :
+ 	public pureFrame,
+ 	public pureRender,
+@@ -21,6 +24,8 @@
+ 	CUISequenceItem*		GetNextItem			();
+ 	shared_str				m_start_lua_function;
+ 	shared_str				m_stop_lua_function;
++	bool m_op22_gameover_diagnostics = false;
++	u8 m_op22_gameover_trace_mask = 0;
+ 
+ public:
+ 	IInputReceiver*			m_pStoredInputReceiver;
+@@ -36,6 +41,16 @@
+ 	CUIWindow*				MainWnd				()				{return m_UIWindow;}
+ 	bool					IsActive			()				{return !!m_flags.test(etsActive);}
+ 	bool					Need3DRender		();
++
++	bool OP22GameOverDiagnostic() const { return m_op22_gameover_diagnostics; }
++	bool OP22GameOverTraceOnce(u8 bit)
++	{
++		if (!m_op22_gameover_diagnostics || (m_op22_gameover_trace_mask & bit))
++			return false;
++		m_op22_gameover_trace_mask |= bit;
++		return true;
++	}
++	enum OP22GameOverTrace : u8 { op22Suppressed=1, op22Rendered=2, op22Hidden=4, op22Visible=8, op22Timer=16, op22Stop=32, op22ItemStop=64, op22Destroy=128 };
+ 
+ 
+ 	const char*					m_name;
+--- a/src/xrGame/Actor.cpp
++++ b/src/xrGame/Actor.cpp
+@@ -1522,6 +1522,8 @@
+ 	{
+ 		cam_Set				(eacFreeLook);
+ 		CurrentGameUI()->HideShownDialogs();
++		if (OP22GameOverDiagnosticsEnabled())
++			Msg("~ [OP22 GAMEOVER] actor_die id=%u frame=%u", unsigned(ID()), unsigned(Device.dwFrame));
+ 		start_tutorial		("game_over");
+ 	} else
+ 	{
+--- a/src/xrGame/level_script.cpp
++++ b/src/xrGame/level_script.cpp
+@@ -1063,7 +1063,11 @@
+ 
+ void start_tutorial(const char* name)
+ {
++	const bool op22GameOver = name && xr_strcmp(name, "game_over") == 0 && OP22GameOverDiagnosticsEnabled();
++	if (op22GameOver)
++		Msg("~ [OP22 GAMEOVER] start_request frame=%u loading=%d previous=%p", unsigned(Device.dwFrame), int(load_screen_renderer.IsActive()), static_cast<void*>(g_tutorial));
+ 	if (load_screen_renderer.IsActive()) {
++		if (op22GameOver) Msg("~ [OP22 GAMEOVER] start_skipped loading renderer active");
+ 		return;
+ 	}
+ 
+--- a/src/xrGame/ui/UIGameTutorial.cpp
++++ b/src/xrGame/ui/UIGameTutorial.cpp
+@@ -20,6 +20,13 @@
+ 
+ extern ENGINE_API bool bShowPauseString;
+ 
++bool OP22GameOverDiagnosticsEnabled()
++{
++	return pSettings && pSettings->section_exist("op22_compatibility") &&
++		pSettings->line_exist("op22_compatibility", "legacy_loading_pause") &&
++		pSettings->r_bool("op22_compatibility", "legacy_loading_pause");
++}
++
+ CUISequenceItem::CUISequenceItem(CUISequencer* owner) :
+ 	m_owner(owner) 
+ { 
+@@ -103,6 +110,8 @@
+ 
+ bool CUISequenceItem::Stop(bool bForce)
+ {
++	if (m_owner->OP22GameOverTraceOnce(CUISequencer::op22ItemStop))
++		Msg("~ [OP22 GAMEOVER] item_stop force=%d stop_callbacks=%u", int(bForce), unsigned(m_stop_lua_functions.size()));
+ 	CallFunctions(m_stop_lua_functions);
+ 	return true;
+ }
+@@ -120,6 +129,8 @@
+ 	
+ 	
+ 	m_name						= tutor_name;
++	m_op22_gameover_diagnostics = tutor_name && xr_strcmp(tutor_name, "game_over") == 0 && OP22GameOverDiagnosticsEnabled();
++	m_op22_gameover_trace_mask = 0;
+ 	m_UIWindow					= new CUIWindow();
+ 
+ 	CUIXml uiXml;
+@@ -184,6 +195,8 @@
+ 
+ 
+ 	m_flags.set					(etsActive, true);
++	if (OP22GameOverDiagnostic())
++		Msg("~ [OP22 GAMEOVER] attached this=%p items=%u priority=%d shown=%d frame=%u", static_cast<void*>(this), unsigned(m_sequencer_items.size()), render_prio, int(m_UIWindow->IsShown()), unsigned(Device.dwFrame));
+ 	m_flags.set					(etsStoredPauseState, Device.Paused());
+ 	
+ 	if(m_flags.test(etsNeedPauseOn) && !m_flags.test(etsStoredPauseState))
+@@ -239,6 +252,8 @@
+ 
+ void CUISequencer::Destroy()
+ {
++	if (OP22GameOverTraceOnce(op22Destroy))
++		Msg("~ [OP22 GAMEOVER] destroy this=%p frame=%u", static_cast<void*>(this), unsigned(Device.dwFrame));
+ 	if(m_stop_lua_function.size())
+ 		CallFunction(m_stop_lua_function);
+ 
+@@ -266,6 +281,8 @@
+ 
+ void CUISequencer::Stop()
+ {
++	if (OP22GameOverTraceOnce(op22Stop))
++		Msg("~ [OP22 GAMEOVER] stop this=%p frame=%u items=%u", static_cast<void*>(this), unsigned(Device.dwFrame), unsigned(m_sequencer_items.size()));
+ 	if(m_sequencer_items.size())
+ 	{ 
+ 		if (m_flags.test(etsPlayEachItem))
+@@ -342,17 +359,35 @@
+ 	VERIFY(m_sequencer_items.front());
+ 	m_sequencer_items.front()->Update		();
+ 	m_UIWindow->Update			();
++	if (OP22GameOverDiagnostic() && !m_sequencer_items.empty())
++	{
++		const auto* item = dynamic_cast<CUISequenceSimpleItem*>(m_sequencer_items.front());
++		if (item && item->m_UIWindow)
++		{
++			const bool shown = item->m_UIWindow->IsShown();
++			if (OP22GameOverTraceOnce(shown ? op22Visible : op22Hidden))
++				Msg("~ [OP22 GAMEOVER] item_visibility shown=%d frame=%u time_start=%.3f", int(shown), unsigned(Device.dwFrame), double(item->m_time_start));
++			if (item->m_time_start >= 0.0f && OP22GameOverTraceOnce(op22Timer))
++				Msg("~ [OP22 GAMEOVER] item_timer_started time_start=%.3f length=%.3f", double(item->m_time_start), double(item->m_time_length));
++		}
++	}
+ }
+ 
+ static u32 g_tutorial_render_frame = 0;
++static void* g_op22_tutorial_render_owner = nullptr; // Diagnostic identity only; never dereferenced.
+ void CUISequencer::OnRender	()
+ {
+ 	if (g_tutorial_render_frame == Device.dwFrame)
+ 	{
++		if (OP22GameOverTraceOnce(op22Suppressed))
++			Msg("~ [OP22 GAMEOVER] render_suppressed frame=%u this=%p first_owner=%p", unsigned(Device.dwFrame), static_cast<void*>(this), g_op22_tutorial_render_owner);
+ 		return;
+ 	}
+ 
+ 	g_tutorial_render_frame = Device.dwFrame;
++	g_op22_tutorial_render_owner = this;
++	if (OP22GameOverTraceOnce(op22Rendered))
++		Msg("~ [OP22 GAMEOVER] render_admitted frame=%u this=%p shown=%d", unsigned(Device.dwFrame), static_cast<void*>(this), int(m_UIWindow->IsShown()));
+ 
+ 	if (m_UIWindow->IsShown())
+ 	{

@@ -1,0 +1,97 @@
+{
+  "status": "PENDING_EXACT_5_LUA_SYNTAX_AND_14_MOCK_GUARD_CASES_PASS_NO_RUNTIME",
+  "scope": "Genuine old Cordon seed; two separately labeled authorized same-level native approach placements only; real native Doctor UI choices1,3 with exact widget text or current screenshot review, real original reward. Real native inventory open then exact actor-owned potion through native Eat API, no claim of physical click. No forced flags, item grants, cross-level direct teleport or artificial outcome. Stop partial if any guard fails. Do not equate old-save ownership with fresh campaign.",
+  "source_aliases": {
+    "configs": "_op22_wave24_safeuiprobe_configs_a19",
+    "scripts": "_op22_wave23_npcprobe_scripts_a13",
+    "system_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "fsgame_sha256": "811980b78751e6f3953e6af5c9c0c366be4db89a305cf4d7e7375a785a06d75d"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave24_doctorprobe_a26",
+    "scripts": "_op22_wave24_doctorprobe_scripts_a26",
+    "configs": "_op22_wave24_doctorprobe_configs_a26",
+    "fsgame": "fsgame_wave24_doctorprobe_a26.ltx",
+    "fsgame_sha256": "971d14dbc37c5d2e9202dd768c1821cd4c1b9c20d72eeac6aeeae4579dce34ba"
+  },
+  "seed": {
+    "source_path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "size": 3933410,
+    "target_name": "doctor_probe_seed.scop",
+    "objects": 33252,
+    "actor_health_update": 0.46146851778030396,
+    "actor_id": 0,
+    "actor_owned_count": 17,
+    "actor_medkits": 2,
+    "actor_flags": {
+      "zvezdochet_talk_start": true,
+      "helping_fox": false,
+      "kordon_doctor_dialog_start": false,
+      "peshera_go": false,
+      "arhara_shaxter_start": false,
+      "save_prohibited": false,
+      "teleport_started": false
+    },
+    "actor_position": [
+      -35.563835,
+      -10.145457,
+      -68.100388
+    ],
+    "doctor_story_id": 9503,
+    "doctor_server_id": 6347,
+    "stash_server_id": 6137,
+    "stash_initial_children": 0,
+    "no_quest_potion_box_artifact_or_sniper": true,
+    "known_info_registry_source": "chunk9 REGISTRY_CHUNK_DATA first CInfoPortionRegistry, u32 owner count, u16 owner/u32 per-owner count, stringZ then u64 receive_time. Native actual v6/v137 LZO data, 39 owners actor0 24 flags; read-only hash before/after."
+  },
+  "modules": [
+    {
+      "path": "op22_doctorprobe_a26.script",
+      "sha256": "3658c2b8c516efa218b9fd44ec347b68de9d2a03caada0aafa196d214e87ad63"
+    },
+    {
+      "path": "op22_a26_autopause.script",
+      "sha256": "8ecbe86a389bda87c58635242005c9058d6fce700b6dfd4bfe99faa4fa5cfb7c"
+    }
+  ],
+  "script_patch": {
+    "path": "op22-gamedata-a26-doctor-hooks.patch",
+    "sha256": "2d0ecbfcc894fd1680eb108001b5774394de704e688d38bc61b863e5db0feb62",
+    "files": [
+      {
+        "path": "binders/bind_actor.script",
+        "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+        "after": "d305e58fad1a53af5f8803f683cdbaeddd7c8fbcc5426d90947fb55072264cf5"
+      },
+      {
+        "path": "autopause.script",
+        "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+        "after": "ce018ee3a51a01747612983c5ec10207d62502fc4d96ed148c5e325b81674ce4"
+      },
+      {
+        "path": "___ixr_engine_callbacks.script",
+        "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+        "after": "8e50ac8f1bb46fc60aec3c8a42607988458c9c37df9f05dd571b41aea779604f"
+      }
+    ]
+  },
+  "config_patch": {
+    "path": "ui/talk_16.xml",
+    "before_sha256": "b766b5f90e38d9ef6489022fc6ef2a405f31cac041c0fbed19226e385ce1a450",
+    "after_sha256": "ff62aa0fe0427caeedf1cd5f43628288eda5a5f9ff5415cf3a93b92120906dd6",
+    "patch": "op22-gamedata-a26-talk-names.patch",
+    "patch_sha256": "63f9fdc6dee5a2f6d55b8a7b6816966787a225874de52768f9ff248f98b41c1b",
+    "scope": "Same two existing name-only UI nodes as A27; no layout/style changes"
+  },
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "expected_core_sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+  "test": {
+    "path": "verify_doctorprobe.py",
+    "sha256": "ea9d9a85807b0f4fd350c840af32f3c332fb706412fcd6d3a8534f62cf58e36a",
+    "actual_lua_dll_syntax_pass": 5,
+    "mock_cases": 14,
+    "actual_runtime": false
+  },
+  "runtime_gate": "Root explicit GO only; physical UI not used; if actual automatic text row unavailable, current screenshot A26:step:frame:digit:hash reviewed command. Original native cold autopause completion, actor safe. No retry placement after failed actual readback. Native original transition autosave externally verify exact same-ID custody with saved registry and flags, not marker alone."
+}

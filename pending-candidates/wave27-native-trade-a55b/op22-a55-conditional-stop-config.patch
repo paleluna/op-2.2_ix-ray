@@ -1,0 +1,7 @@
+--- a/gamedata/configs/system.ltx
++++ b/gamedata/configs/system.ltx
+@@ -434,3 +434,4 @@
+ legacy_safe_progress_d3dx = true ; Wave24 isolated A19: original narrow D3DX conversion for ui/safe_progress on INVALIDCALL.
+ legacy_dynamic_restrictor_uninitialized_load = true ; Isolated test opt-in: recover generated restrictor saved before first logic initialization.
+ legacy_safe_trader_actor_exclusion = true ; Isolated OP opt-in: exclude exact actual player actor before safe trader profiles.
++legacy_script_dialog_stop = true ; Wave27 sealed native STOP compatibility only.

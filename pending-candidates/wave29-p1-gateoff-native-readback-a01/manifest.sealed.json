@@ -1,0 +1,115 @@
+{
+  "status": "SEALED_EXACT_P1_OBSERVER_BIN_MENU_ONLY_NEGATIVE_SCALE_REGISTRY_SANITY",
+  "source_p0_normal_receipt": {
+    "path": "docs/WAVE29_P0_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json",
+    "sha256": "3711409f5b7c4c6fad4afe6ac9b0f8878b86e3dbc93137d14e6411b21ed009ff"
+  },
+  "aliases": {
+    "app": "_appdata_ixray_wave29_p1_gateoff_a01",
+    "scripts_reused_read_only": "_op22_wave29_p0_ui_normal_scripts_a01",
+    "config_reused_read_only": "_op22_wave29_p0_ui_normal_configs_a01",
+    "fsgame": "fsgame_wave29_p1_gateoff_a01.ltx"
+  },
+  "source_scripts": {
+    "count": 704,
+    "canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068"
+  },
+  "source_config": {
+    "count": 5318,
+    "canonical_sha256": "0a82e77568b66f0a87a1f08f91fe0e4067a312dee5a65674064ac29d50dec7dd",
+    "system_sha256": "ca5143c447b5ab5f7b8f495b4800ca26c0c2460645e89cf2e78a8f925aeb8f87",
+    "legacy_ui_profiles": true,
+    "P1_widget_scale_observer_full_roster_gates_absent": true,
+    "new_scale_descriptor_absent": true
+  },
+  "source_user_seed_sha256": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64",
+  "fsgame_sha256": "67a97de7f1e02f6a959bd4f99e11a86b2e01ccf1af00df9e647ace834549fce0",
+  "fsgame_exact_delta": "app alias only; scripts/config reuse frozen P0 read-only",
+  "command": "run_string (function() local c=get_console() local g=getfenv(0)[string.char(71,101,116,84,101,120,116,117,114,101,73,110,102,111)] local d=g('ui_scale_one','ui_hud_map') local u=g('ui_hud_map','ui_scale_one') local function same(x,y) local a,b=x:get_rect(),y:get_rect() return x:get_file_name()==y:get_file_name() and a.x1==b.x1 and a.y1==b.y1 and a.x2==b.x2 and a.y2==b.y2 end local k=0 for _,a in ipairs({'red','green','yellow'}) do for _,b in ipairs({'2','3','21'}) do local id='ui_scale_'..a..'_'..b if same(g(id,'ui_scale_one'),d) and same(g(id,'ui_hud_map'),u) then k=k+1 end end end local r,s=d:get_rect(),u:get_rect() log1(string.format('op22_p1_gateoff absent=%d hud=%s inv=%s art=%s base=%s rect=%g,%g,%g,%g atlas=%s rect=%g,%g,%g,%g',k,c:get_string('g_current_hud'),c:get_string('g_current_inventory'),c:get_string('hud_art_panel_visible'),d:get_file_name(),r.x1,r.y1,r.x2,r.y2,u:get_file_name(),s.x1,s.y1,s.x2,s.y2)) end)();quit",
+  "expected_marker": "op22_p1_gateoff absent=9 hud=default_hud inv=default_medium art=on base=ui\\ui_inventory2 rect=344,39,384,218 atlas=op22_skin\\huds\\default_hud\\textures\\ui\\ui_hud rect=1024,0,1373,241",
+  "native_bin": "bin_ixray_wave29_p1_ui_widgets_scale_observer_candidate_a01",
+  "native_stage_sha256": "e8c6dcddd6c4ce7364cca25bbadb12cb77d35ec113b3663f88ab7cc47adc1260",
+  "native_bin_files_all58_independent_rehashed": {
+    "alsoft.ini": "ef595b0e5a62a584098c1347c579a12c337bd09998d4ce12ca212ea079ae9b1b",
+    "amd_ags_x64.dll": "68190fb5fcea4e8f1d39f90109e7c496f90395df682216901e180517f8503320",
+    "d3dcompiler_47.dll": "5c9b1848cf5bf5c9c0e31390b495bed9da865e26aa4d0480c01ea7f6cd489884",
+    "discord_game_sdk.dll": "a6b6d7df00a58dc50248d91048578d0fe52182286b487ef89a961fd10467dbd1",
+    "DLSS-LICENSE.txt": "d4216e39ebef5f9b50a6712ebb37beeb5379862a67733a9999c651f21592aaf0",
+    "ffx_backend_dx11_x64.dll": "b9eea14fe0444236a0d493d1ff5b965d3da88f9e38256ca2ebe24ab46c0a6dbb",
+    "ffx_fsr3upscaler_x64.dll": "d2a08178c8f3217d58ca06156e0788ce8fedb4a9ff552c611cb287333aeaa20b",
+    "imgui.dll": "e1114112c4ced038d72325ac1207d471c8792a1837f052d09fb3509a26c7156a",
+    "imgui.pdb": "2420cac1b8000d24faca857c3cb6c16b0b7acf5dc3d0a51ece369c53dcc4eac4",
+    "libogg.dll": "8887b8c05c0c71aa5b649d3afcc6961ac6b0d994926284b026ee6c29212ee969",
+    "libtheora.dll": "939424b0098e52ae400906cb6f7576734e4504a8fa0ba0d29b7e7d637251a9bf",
+    "libvorbis.dll": "35ce658b9c1f2951948ec20a55525f6cf89f34d4f6361ca939c9edac01ea821a",
+    "libvorbisfile.dll": "bb388a65b2cad6e401a823b1f0d38ae09ef011b9a22a5220aa1207e91f0587a6",
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "luabind.dll": "c0fa4633dd311ea88bfc5dc0ae84161d4b45e6be3a6202d8df925bb1de50edfe",
+    "luabind.pdb": "28c1c990d18bd2b53940fefae707cafa628c964910e7a53d634140c2a2302e46",
+    "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+    "nvngx_dlss.dll": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e",
+    "nvtt.dll": "6250f933f35a93e949bc5968d170bca9062b868defb7e0704312cbe6c1039449",
+    "OpenAL32.dll": "131f9641cd1d5ea9a5f460785d4a30c021a78eb223b35d65cae467a8c658ad96",
+    "OptickCore.dll": "22bd8071a1d6c69b9c75fb172db3afc96c0f7fd865710d6ad61249b3e4879d73",
+    "RedImageTool.dll": "489de06c05fa84d9bb03584aa5d1b113501dc53bb57fd147195b7b01b6c0e320",
+    "SDL3.dll": "8a533748829b50ced9c9cb4a1e6fe141bd67e851665abd0e5cee47002ca7b9f3",
+    "SDL3.pdb": "3e8808b92e5ffdbc11745f67580e6b6f2744ed7dae3f7b6be0898624aae73c29",
+    "soft_oal.dll": "333d1a8b34192405934229c5a50b3636d56e10b88ff3b871b1138822e770ac4f",
+    "steam_api64.dll": "eb17909a76668cf9ae0b92a618a34a50f6c73d3a6787cb4dd8ce36a8b10bfb75",
+    "tbb12.dll": "fcd2547972bc2960fcf850b0319f0cd4f8fb38527f888f263a20989f1cdfc89e",
+    "xrCompress.exe": "c3eea1b9b18e50b1d6abd44c1072f2674ab9db45ee8f37954a7356c6d4b6ae6e",
+    "xrCompress.pdb": "d00244ef512ce441771d9e559353708b7d18713cd6f2746c7b5a579011928898",
+    "xrCore.dll": "ed5a1521dd25213d1b7d2273fef75336457d795969f8bbf6f1afc0432586e1cc",
+    "xrCore.pdb": "ab6379dd2f3da86786372a013eaac704e32408d8e452b0f8440473bf8a17820f",
+    "xrCrashDumpHelper.exe": "53dae778a8eda969434c1a705927bc840e9e509c0d234bbf8637798e0f86ab0d",
+    "xrCrashDumpHelper.pdb": "e1de22d53eb58f07a1eea5a2a75dc762280ca543e8838e50987592592dfddd6c",
+    "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+    "xrEngine.pdb": "e9cf914e3177e258767c7b5193591d0386f1445af39795bb3ef2c9232e3b31d6",
+    "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+    "xrEngineCore.pdb": "6d21f8ab4772d79b3c0d78e21cbac77b51f935c650f6e695607be86fe28baab2",
+    "xrGame.dll": "5b5a683cd3fd012d4bc191d666dc982388608ee09fc19f0b3f2b11dec7694c90",
+    "xrGame.pdb": "3eb6a1d8c24f7f49b6fcdbe21b9a823d03ed364f27170dc011bb0a383d1636f5",
+    "xrNetServer.dll": "b6a4cb538db5d6116f4e2be2efa47d61868d65e7160d436be14349909fbf6cc3",
+    "xrNetServer.pdb": "5beb9658017204df17af08c15373f28211e46aac70086ebd41e9dd9e8c1b31c2",
+    "xrPhysics.dll": "da22726cf8c7045336d431ceeaadb8d9ea81fa10ac324003a458ad6d59d5fa22",
+    "xrPhysics.pdb": "e1409c58041ff26d212284326e03f1ebcf3865b96883f4c7907e4a2077acdd7a",
+    "xrRender_R1.dll": "40a6e86642a9cb193a16bc998c30f37b8dd3f363c07dac90e9df8b622185d274",
+    "xrRender_R1.pdb": "a27cc4cb282ad791f95ca3f10783b34288c446480851bcccf3e77331efec1619",
+    "xrRender_R2.dll": "47ab8d39bf010ac73902d2f7ac0b69f562bb18a275ce5ff2c0dc74bafc760efe",
+    "xrRender_R2.pdb": "934333105adb9da2db9176a2cb28dda4726c29e5943cd8028cdac42567afadbe",
+    "xrRender_R4.dll": "ef0d3e074b44aea3fa96faf7557bedb79fd97e72be67b4d83eff0c6fcf18d522",
+    "xrRender_R4.pdb": "eb74b171fa7aa48f81bc9f9f9f9415ea0da7b770fbb3c1b2def5143281892ee3",
+    "xrRHI.dll": "aa44123d3c9455d55aba0103e03a1a2f290b13a4c57f02bd1233c8debeff3779",
+    "xrRHI.pdb": "3b296ad4787f078b82ff9f6f340d1e4e43cdb4752961442956111b41c86a81b1",
+    "xrScripts.dll": "9b096237cdae6e7dd2015a99fa3315286b1cef51154eae560d19b6a912998dbf",
+    "xrScripts.pdb": "efbb8a5c77b1153a864e778bfc285d07c602151ad4174767931e7ca56891611e",
+    "xrSound.dll": "4dc295a8e19ebdf66032363212b71b84fc70da9f218c3e175e8fc5d58e22d0f8",
+    "xrSound.pdb": "bc143daf1db8cb259ad945586c68ce69c073a62f6d1db0e647bace03a06e6080",
+    "xrUI.dll": "f71bf2f7db1eef9d15a50a7f1c5cc382c89a5fd085c5c782df6bde6f676a94f2",
+    "xrUI.pdb": "241e588578d4e0af38dae525d9195bb2bf55a56256e244fb47c84afa2501e1c4",
+    "yaml-cpp.dll": "8b0d7aa32a11e14b342f8e71f96acc2631348294eecae29da581c361980b168f"
+  },
+  "syntax_and_model": {
+    "actual_p1_lua51_dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "all4_model_pass": true,
+    "cases": [
+      {
+        "case": "all_missing",
+        "actual_shipped_Lua_DLL_model_output": "op22_p1_gateoff absent=9 hud=default_hud inv=default_medium art=on base=ui\\ui_inventory2 rect=344,39,384,218 atlas=op22_skin\\huds\\default_hud\\textures\\ui\\ui_hud rect=1024,0,1373,241"
+      },
+      {
+        "case": "real_one_present",
+        "actual_shipped_Lua_DLL_model_output": "op22_p1_gateoff absent=8 hud=default_hud inv=default_medium art=on base=ui\\ui_inventory2 rect=344,39,384,218 atlas=op22_skin\\huds\\default_hud\\textures\\ui\\ui_hud rect=1024,0,1373,241"
+      },
+      {
+        "case": "false_same_as_one_fallback",
+        "actual_shipped_Lua_DLL_model_output": "op22_p1_gateoff absent=8 hud=default_hud inv=default_medium art=on base=ui\\ui_inventory2 rect=344,39,384,218 atlas=op22_skin\\huds\\default_hud\\textures\\ui\\ui_hud rect=1024,0,1373,241"
+      },
+      {
+        "case": "false_same_as_hud_fallback",
+        "actual_shipped_Lua_DLL_model_output": "op22_p1_gateoff absent=8 hud=default_hud inv=default_medium art=on base=ui\\ui_inventory2 rect=344,39,384,218 atlas=op22_skin\\huds\\default_hud\\textures\\ui\\ui_hud rect=1024,0,1373,241"
+      }
+    ]
+  },
+  "acceptance": "exact expected marker once, no Lua/fatal/missing texture errors, no P1_WIDGET observer markers, native explicit menu quit1 natural, no saves, frozen P0 scripts/config rehash after. No actual widget gameplay/gate-off visual claim (main menu only). Runner sole launch after root GO."
+}

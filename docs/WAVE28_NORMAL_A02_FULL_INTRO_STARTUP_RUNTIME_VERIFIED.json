@@ -1,0 +1,133 @@
+{
+  "test": "Wave28 latest qualified normal separate a02 full intro startup",
+  "status": "PASS scoped actual latest normal startup/post-intro HUD/world, full authored intro configuration and aligned native slot block duration, official smoke PASS; clean normal a01 remains pristine",
+  "native_run": {
+    "pid": 5316,
+    "started": "2026-12-24T16:36:42.3845020+03:00",
+    "finished": "2026-12-24T16:41:12.2023103+03:00",
+    "elapsed_seconds": 269.8178083,
+    "exit_code": 0,
+    "natural_exit": true,
+    "launch_sha256": "4096e59e204f5a57b51459a53479dd0fa75f8edd0e91c66263b77f28e447cbde",
+    "normal_a01_empty": true,
+    "remaining_engine_pids": [],
+    "save_files": [
+      {
+        "name": "all.scop",
+        "bytes": 4091363,
+        "sha256": "13ea13cd94338adc669f04e5ba9494fc9012de09a9334b311e67d6bd411df4f6"
+      }
+    ]
+  },
+  "normal_a01_stage_sha256": "f35a8beaf2ab2aac0d2a59dcd37b61141b989cf9b7c1b4b066c4684a172f1bbb",
+  "normal_durable_stage_sha256": "2dcda63e2e9774fdcd49c9eb1db3b5ccd7290f6a5d10e827cb55ff2332a6011d",
+  "smoke_stage_receipt_sha256": "65070b8985391cf8f17d640d917af370d2e2dee32abb5b1df10abe07b1c4bfd2",
+  "launch_receipt_sha256": "4096e59e204f5a57b51459a53479dd0fa75f8edd0e91c66263b77f28e447cbde",
+  "run_status_sha256": "146dea6a184e9a9ae2b8e42e562a7bdc899dd1da0e8c973deb5f528b5c026e21",
+  "new_bin_stage_sha256": "20a20fdbd4f3399c1db00513bf17f64b037bbb2d13a7426a8f8a59ca65570f22",
+  "normal_a01_post_smoke_verification": {
+    "app_empty": true,
+    "scripts_count": 704,
+    "scripts_canonical": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "config_count": 5270,
+    "config_canonical": "136183e7153c8f0c7eb23a5579bf710c59317e6d2506796c15d98019709f7c23",
+    "all58_bin_exact": true
+  },
+  "smoke_a02_post_runtime": {
+    "config_authored_drift_only": {},
+    "scripts_equal_a01": true,
+    "native_initial_save_only": {
+      "name": "all.scop",
+      "bytes": 4091363,
+      "sha256": "13ea13cd94338adc669f04e5ba9494fc9012de09a9334b311e67d6bd411df4f6"
+    }
+  },
+  "log": {
+    "name": "ixray-2026.12.24-16.36.43-denis.log",
+    "bytes": 32350,
+    "sha256": "286b1af0a3ef405996b1e4ab14c6ac672dd4946a9d6bf72f9c002dc1dfbe31a0",
+    "lines": 727,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 13110 ms": [
+        711
+      ],
+      "[OP22 LOADING]": [
+        712
+      ],
+      "intro_start intro_logo": [
+        369
+      ],
+      "intro_delete ::update_logo_intro": [
+        370
+      ],
+      "intro_start intro_game": [
+        713
+      ],
+      "intro_delete ::update_game_intro": [
+        714
+      ],
+      "Set slots blocked: activating slot [-1], Frame[125]": [
+        715
+      ],
+      "Set slots blocked: activating prev slot [6], Frame[4655]": [
+        717
+      ],
+      "[autotest] frames=300 errors=0": [
+        724
+      ],
+      "[autotest] RESULT: PASS": [
+        727
+      ],
+      "FATAL ERROR": [],
+      "SCRIPT RUNTIME ERROR": [],
+      "[LUA] Error:": [],
+      "STACK TRACE": []
+    }
+  },
+  "csv": {
+    "name": "autotest.csv",
+    "bytes": 20979,
+    "sha256": "9356a7831f30d42f6dfeb276a81b471eaa2d6f4fdaca22fb2c862eaa865e28bf",
+    "rows": 300
+  },
+  "authored_intro": {
+    "full_ui_movies_sha256": "9132f50b29600b093cfe468d35f70799b105ffdbdf8f844d7b8e64989cccb44f",
+    "native_slot_block_frame": 125,
+    "native_slot_restore_frame": 4655,
+    "delta_frames": 4530,
+    "at_configured_30fps_seconds": 151.0,
+    "duration_corroboration": "Independent source/media metadata original intro_dream2 approx121s and wakeup29.5s, aligns exact native blocked interval151s. No direct per-video on_stop native marker; actual world/HUD after interval observed, no FAST shortened intro or synthetic inputs."
+  },
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "bytes": 8294418,
+      "sha256": "242121bdde3144a86c7c5de1d526b75dc0329a86ae29796fb804581238a3b133",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "lossless_rgb_png_sha256": "2e2ef4caf4dc46f0ad750a70d47fa0c13ef1b10b5153bd7467495a4029d6b479",
+      "png_path": ".local\\reports\\runtime\\wave28-normal-smoke-a02-autotest_0000.png"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "f4420be1b302fcf9ed8cc8c496463b10a50fa6bb21747cae73e4171c9bb65c7a",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "lossless_rgb_png_sha256": "ac4d689383f142a7816bf3358271b5ce7064a1681e623ce43560265a78971157",
+      "png_path": ".local\\reports\\runtime\\wave28-normal-smoke-a02-autotest_0150.png"
+    }
+  ],
+  "visual_scope": "Both actual native final TGA RGB lossless PNG previews manually viewed: real Cordon road/world landscape, player bolt/HUD/map/hot slots and armed NPC standing before actor, PDA message. Normal post-intro gameplay world not loading/pause. Visible drunken-effect ghosting/post-processing and debug menu cosmetic fidelity not accepted by this smoke.",
+  "limits": [
+    "Normal a01 never launched and remains empty/pristine; smoke a02 separate exact normal copy no synthetic quest actions, fixture seeds or test hooks.",
+    "No full storyline, physical input or exact video/audio frame fidelity claim; no direct on_stop video marker. Runtime normal post-intro startup and duration corroboration only."
+  ]
+}

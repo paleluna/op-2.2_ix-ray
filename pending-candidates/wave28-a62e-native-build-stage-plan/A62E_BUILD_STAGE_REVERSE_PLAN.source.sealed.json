@@ -1,0 +1,64 @@
+{
+  "status": "SEALED_A62E_SOURCE_ONLY_BUILD_STAGE_AND_REVERSE_PLAN_CURRENT_PRECONDITIONS_PASS_NO_ACTIVE_CAS_BUILD_OR_LAUNCH",
+  "source_manifest": "pending-candidates\\wave28-a62e-native-addon-return-breadcrumbs\\manifest.source.sealed.json",
+  "source_manifest_sha256": "217ea09b1ef97836443b994e41008e014271772cbb983a4a1a049a2035894d0a",
+  "base_pure_P1_stage_receipt": ".local\\reports\\runtime\\wave29-p1-pure-bin-stage-verified.json",
+  "base_pure_P1_stage_sha256": "2f78f6e9add208d99587faa9cf5f7a3eb2fc13145311be77e4d1ebd4884b337a",
+  "base_pure_P1_native_receipt_mode": "isolated pure V5+P1 production widgets/scale source; observer marker absent. Runtime A62e uses frozen Wave28 test config so P0/P1 opt-in gates absent; do not claim new diagnostic binary byte-identical to earlier Wave27b. Future full33 pilot must complete first; re-check current source if additional native changes.",
+  "base_pure_P1_manifest_sha256": "574710b4c5f62d82b7d496a6100de9f3afdc7841356a06051b36ff3ea2cfabc8",
+  "base_pure_P1_actual_five_source_postimages": {
+    "src/xrGame/ui/UIMainIngameWnd.cpp": "b8c076a491bde6ce6cd27f4d787b459031065da7e47ac4a9e48f89224c96a017",
+    "src/xrGame/ui/UIMainIngameWnd.h": "13cd2c5b7b8bda6517b03468a1e6e7f4b6c1814ee8e5852adb2a9f181e17e29f",
+    "src/xrGame/MainMenu.cpp": "03309693dcfa8d516bf4e30d9d94f14c5c6581b4334386154f468099d06bd4b1",
+    "src/xrUI/UITextureMaster.cpp": "57c8c7b2fd3d79e0a81dbfe447a0f5606db31000455c79823f74c0bd721101ab",
+    "src/xrUI/UITextureMaster.h": "c2f3016b46e934ef18b14515cea13c04e9a7e9bde7be07fb7918d48a7f8195d3"
+  },
+  "current_three_source_CAS_preconditions": [
+    {
+      "target": "src/xrGame/WeaponMagazined.cpp",
+      "before": "8a336095477ecdffda45597e037a36bb3cb595f732544154bc957ff61adb195c",
+      "after": "794153c1ff14664dfc9aa6bcef8decad0fa33c20e415aaa8fe276750179589e6",
+      "postimage": "WeaponMagazined.cpp.postimage"
+    },
+    {
+      "target": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "before": "dc955ecf2b736e66b6d0c492692095a0a5d6d625bc9092a1f636709e65d17b66",
+      "after": "d888bfb5bd89140e8ad706739c003270898cff30aafab01577a78153c0a1075d",
+      "postimage": "script_game_object_inventory_owner.cpp.postimage"
+    },
+    {
+      "target": "src/xrGame/Op22AddonNativeReturnProbe.h",
+      "before": null,
+      "after": "5c3dd8d7e4be0e6410c76d2514eaf803cc16253e5f092b716b967260a1782bb4",
+      "postimage": "Op22AddonNativeReturnProbe.h.postimage"
+    }
+  ],
+  "all18_payload_hashes_verified": true,
+  "base_all58_bin_hashes_verified": true,
+  "base_all58_bytes": 801124331,
+  "base_source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "base_native_observer_and_A62e_marker_absent": true,
+  "build_tool_path": "tools\\build_ixray.ps1",
+  "build_tool_sha256": "109f79250b7ee6887ae7156080708cdec9353e655d03267499895511676ce1eb",
+  "build_exact_command": "tools/build_ixray.ps1 -SourceRoot .local/ixray-source -BuildOnly -FreshGameLink -Configuration RelWithDebInfo -Parallel 1 -CompilerJobs 2 -Execute -Confirm:$false",
+  "unique_target_bin": "C:\\project\\ОП-2.2. dev\\bin_ixray_wave29_a62e_native_return_diag_candidate_a01",
+  "target_bin_name": "bin_ixray_wave29_a62e_native_return_diag_candidate_a01",
+  "currently_absent": true,
+  "procedure": [
+    "Runner only after parent exact GO and full33/P1 pilot. No active engine/build. Verify currently canonical pure source chain, exact 5 pure P1 native files, 2 original native preimages and new header absence, all18 source payload hashes and all58 actual base pure P1 staged files. Never overwrite pure P1 normal or observer bins. If additional native production source changed, stop and update actual base receipt before building.",
+    "Create unique .local/native-exact-backup/a62e-native-return-<actual timestamp>; record verified absolute paths within .local/ixray-source and expected before/after hashes for each of three native files; store both original raw bytes and target raw postimages; header absence explicitly recorded. No copy of entire source, no recursive delete/move, no other paths. Verify all specs preflight before writing first; compare-and-swap exact raw source bytes in one transaction, on failure restore only known changed files if actual after hash matches.",
+    "Run established full x64 RelWithDebInfo BuildOnly FreshGameLink, never deploy/launch. Capture launcher status, exact compiler raw log and exit0, no concurrent engine/build, actual resulting PE/PDB pairing. Candidate diagnostic only.",
+    "From actual pure P1 stage baseline copy exact58 filenames to fresh unique diagnostic target; use actual build output xrGame DLL/PDB (expected sole changes), other56 exact pure P1 bytes unless independent reviewer traces a necessary dependency. Compute actual all58 file hashes, 9 exact PE/PDB GUID/age pairs, actual native A62E marker present and P1_WIDGET observer marker absent. Hold if unexpected other changed binary, missing symbol/hash, or gate absent. Do not select older active diagnostic bin or deploy production.",
+    "After successful isolated stage or failure, compare-and-swap reverse each of two modified source files using exact current postimage then original backup; verify restored exact preimage hashes. Remove only exact new header path whose SHA matches isolated header, with resolved path checked inside intended source, not recursive. Restore all 5 pure P1 source hashes and verify registered native chain inventory; no source marker or test header left. If unknown concurrent source change, stop and ask root/recover safely, never overwrite. Source restored even if build failed; .local/build diagnostic xrGame artifact is NOT production and future pure build requires FreshGameLink. Old staged production binaries unchanged.",
+    "Seal A62e actual final manifest with actual new bin name, 58 hashes, build/log/stage raw/durable receipts and source reverse receipt; bind exact actual A62e source manifest and independent native checker c756916b…48e7. New frozen fixture alias a62e source bytes/genuine seed remain exact; root+reviewer GO before stage/launch. One native run only; no named save/cold before actual attachment mechanism independent proof. Do not ship diagnostic source or binary."
+  ],
+  "future_actual_build_fields": {
+    "source_CAS_receipt_sha256": null,
+    "native_build_status_sha256": null,
+    "native_build_log_sha256": null,
+    "native_stage_sha256": null,
+    "source_reverse_receipt_sha256": null,
+    "actual_new_bin_hashes": null
+  },
+  "hold": "Plan only. Current preconditions verified read-only, no native source/active build/profile modified and no launch. Runner rechecks all current exact data when root authorizes."
+}

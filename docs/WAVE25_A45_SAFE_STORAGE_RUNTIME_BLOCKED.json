@@ -1,0 +1,163 @@
+{
+  "test": "Wave25 A45 representative native virtual SafeBinder store deposit (no quest endpoint injection)",
+  "status": "BLOCKED confirmed real native script API failure before safe registration; scoped INCONCLUSIVE, official autotest FAIL 300/22 natural exit1",
+  "manifest_sha256": "d5e1797ca4a533f15d4419cddb6451493a9e3c32ecf91a4a0f00717b963ca002",
+  "stage_receipt_sha256": "f19a8b212f96d194a0cdfd7a3a7ba5fe4c14ad11de695534f5b34b13e471bf9d",
+  "launch_receipt_sha256": "0ef35847dc63c0e07d4289b4b546ce3dd9c694d3eeee42390481e7cd1b78f03d",
+  "run_status_sha256": "5fc460885dae15938e5211b855b811c9ff8a7d26a3cc78645f2c114995966039",
+  "native_run": {
+    "pid": 7288,
+    "started": "2026-12-24T15:00:44.1857834+03:00",
+    "finished": "2026-12-24T15:03:10.0035849+03:00",
+    "elapsed_seconds": 145.8178015,
+    "exit_code": 1,
+    "natural_exit": true,
+    "launch_sha256": "0ef35847dc63c0e07d4289b4b546ce3dd9c694d3eeee42390481e7cd1b78f03d",
+    "source_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "copy_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "remaining_engine_pids": [],
+    "save_files": [
+      {
+        "name": "safe_probe_seed.scop",
+        "bytes": 3933410,
+        "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+      }
+    ]
+  },
+  "log": {
+    "name": "ixray-2026.12.24-15.00.45-denis.log",
+    "bytes": 50532,
+    "sha256": "d0f945693f4514e74c70e6eefc6a9e55c942198e8127d4981af1499f1abb3bdf",
+    "lines": 947,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 8728 ms": [
+        714
+      ],
+      "[OP22 LOADING]": [
+        715
+      ],
+      "[autotest] frames=300 errors=22": [
+        944
+      ],
+      "[autotest] RESULT: FAIL": [
+        947
+      ],
+      "FATAL ERROR": [
+        733,
+        764,
+        844,
+        878
+      ],
+      "[LUA] Error:": [
+        721,
+        805,
+        829,
+        925
+      ],
+      "attempt to call method 'profile_name' (a nil value)": [
+        721,
+        771,
+        805,
+        829,
+        885,
+        925
+      ],
+      "[string \"op22_a34_safe_storage\"]:66:": [
+        721,
+        723,
+        771,
+        773,
+        805,
+        807
+      ],
+      "[string \"safe_stealmanager\"]:447:": [
+        829,
+        831,
+        885,
+        887,
+        925,
+        927
+      ],
+      "[string \"safe_stealmanager\"]:501:": [
+        832,
+        888,
+        928
+      ],
+      "[string \"callback_use\"]:105:": [
+        833,
+        889,
+        929
+      ],
+      "OP22 A34 STORAGE INCONCLUSIVE": [
+        941
+      ]
+    }
+  },
+  "csv": {
+    "name": "autotest.csv",
+    "bytes": 20979,
+    "sha256": "e1a83ea9fb32f425be0c945334b489972d21b6cfcb1b2278046fd6dc03a4664f",
+    "rows": 300
+  },
+  "probe": {
+    "name": "op22_a34_storage.probe",
+    "bytes": 909,
+    "sha256": "7de8a4ba58769aa8b57807f87070fd9f87831421ac6694cd6bdc468e864c7217",
+    "lines": [
+      "TRADER_DISTANCE profile=escape_trader id=5297 dist=219.7537689209",
+      "TRADER_DISTANCE profile=esc_soldier_commander id=5539 dist=225.75637817383",
+      "TRADER_DISTANCE profile=esc_akim id=6399 dist=745.02655029297",
+      "STAGED_SINGLE_AUTHORED_PREREQUISITE treasure_item id=1194 no final safe/flags",
+      "NATIVE_KEY kINVENTORY dik=12 frame=132",
+      "NATIVE_EAT_REQUEST exact authored prerequisite with actual native inventory receiver",
+      "INCONCLUSIVE [string \"op22_a34_safe_storage\"]:167: actual native phase timeout spawn_wait | stack traceback: | \t[C]: in function 'assert' | \t[string \"op22_a34_safe_storage\"]:167: in function 'tick_inner' | \t[string \"op22_a34_safe_storage\"]:285: in function <[string \"op22_a34_safe_storage\"]:285> | \t[C]: in function 'xpcall' | \t[string \"op22_a34_safe_storage\"]:285: in function 'tick' | \t[string \"bind_actor\"]:365: in function 'f' | \t[string \"autopause\"]:65: in function <[string \"autopause\"]:64>"
+    ]
+  },
+  "autopause": {
+    "name": "op22_a34_autopause.probe",
+    "bytes": 472,
+    "sha256": "e2332b4eff7db73e83e75af4df55946469dfd241d145ef5674a8d40b557c5e7f",
+    "lines": [
+      "PAUSE_READY actual child/sound/paused frame=112 level=l01_escape play_sounds=true sound=1.000000/1.000000/1.000000",
+      "PAUSE_CAPTURE_REQUEST frame=112 epoch=1798113658",
+      "DIRECT_REAL_RECEIVER_DISPATCH once frame=127 dik=44 original OnKeyboard WINDOW_KEY_PRESSED; not SDL",
+      "DIRECT_RECEIVER_RETURN consumed=true; await original state restoration",
+      "AUTOPAUSE_REAL_RESUME_PASS frame=130 actor=0 level=l01_escape native not paused/HUD/no receiver, original handlers+volumes restored"
+    ]
+  },
+  "saves": [
+    {
+      "name": "safe_probe_seed.scop",
+      "bytes": 3933410,
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+    }
+  ],
+  "source_seed_unchanged": true,
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "bytes": 8294418,
+      "sha256": "a8ae28a51d5caa0f21b8a6de81605a6dba35e3cc21a3b1a014d15d9f626c710a"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "f0f66654b8bfa801ebf4b4bb76fd2210f03efe66cacca2e96dd2114d30b9cb13"
+    }
+  ],
+  "confirmed_actual_execution": [
+    "Original loaded checkpoint after standard native pause resume.",
+    "Fixture staged one authored treasure_item ID1194, open native inventory and actual Eat request.",
+    "Protected ALife iterator probe trader_gate line66 raised profile_name nil; original safe_stealmanager line447 traderIsClose -> line501 SpawnStorage -> callback_use line105 -> original use callback -> CInventory::Eat raised same missing method.",
+    "Two distinct LUA error sites, each duplicate log record; official 22 errors count is native logger total not number of distinct defects.",
+    "No manager registration or physical safe, no UI transfer or named save."
+  ],
+  "limits": [
+    "Actual offending iterator object identity not yet proven; no binding fix authorized until original/current parity and passive diagnostic.",
+    "No valid post save or token; no cold phase.",
+    "Original/reference, normal Wave25 a01, previous files untouched; no production patch or physical SDL claim."
+  ]
+}

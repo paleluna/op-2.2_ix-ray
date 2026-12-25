@@ -1,0 +1,805 @@
+{
+  "test": "Wave23 a17 fresh FAST gated native safe UI synthetic fixture",
+  "status": "FAIL_OFFICIAL_AUTOTEST; NATIVE_BINDING_STATE_PASS; CLIPPER_VISUAL_PASS; REAL_SAFE_TRANSFER_PENDING",
+  "launch": "2026-12-24T13:00:35.9888365+03:00",
+  "pid": 17268,
+  "end": "2026-12-24T13:02:21.7252182+03:00",
+  "elapsed_seconds": 105.7293686,
+  "exit_code": 1,
+  "arguments": "-r2 -fsltx fsgame_wave23_safeuinew_a17.ltx -autotest -autotest_frames 1800 -autotest_warmup 600 -autotest_timeout 240 -autotest_hash -autotest_shot 60 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(all/single/alife/new) client(localhost)",
+  "stage_receipt_sha256": "a9c8cca52b05ce395c0031c9c845906f6c8fd141836e176a06c1059cecf19c85",
+  "fsgame_sha256": "c152baab6cc65e532c845c33af580053e96e36522a535a62f9a9d3feee3da27c",
+  "xrGame_sha256": "25c920542b5aa9eba9791d13c86dae1824ed654e65dd3965d0e1f24543554ff3",
+  "xrEngine_sha256": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+  "module_sha256": "3a975e708ed796d2afe4c4461e2e013e00f415bd7332a190132d541844eacd9c",
+  "profile_initial_empty": true,
+  "normal_generated_saves": [
+    {
+      "name": "all.scop",
+      "sha256": "58b481588b8d4687626285edf2bd95598758ad55957eb329407323e3800713b9",
+      "bytes": 4089815
+    }
+  ],
+  "log": {
+    "relative_path": "_appdata_ixray_wave23_safeuinew_a17\\logs\\ixray-2026.12.24-13.00.36-denis.log",
+    "sha256": "333c5c70ad2e2d2eb00c9e0ccf7cb3efa3da2f2531d6d5f1abe4ac8d3f5739a5",
+    "bytes": 748926,
+    "markers_lines": {
+      "Game Loading Timer: Started": [
+        377
+      ],
+      "Game Loading Timer: Finished": [
+        714
+      ],
+      "~ [OP22 LOADING]": [
+        715
+      ],
+      "~ [autotest] frames=1800 errors=1495": [
+        9443
+      ],
+      "~ [autotest] RESULT: FAIL": [
+        9446
+      ],
+      "=== D3D TEXTURE LOAD ERROR ===": [
+        729
+      ],
+      "File: ui\\safe_progress": [
+        730
+      ],
+      "bytes_need = 6286896, mSize = 4194304, vl_Count = 224532": [
+        756,
+        785,
+        814,
+        843,
+        872,
+        901,
+        930,
+        959,
+        988,
+        1017,
+        1046,
+        1075,
+        1104,
+        1133,
+        1162,
+        1191,
+        1220,
+        1249,
+        1278,
+        1307,
+        1336,
+        1365,
+        1394,
+        1423,
+        1452,
+        1481,
+        1510,
+        1539,
+        1568,
+        1597,
+        1626,
+        1655,
+        1684,
+        1713,
+        1743,
+        1772,
+        1801,
+        1830,
+        1859,
+        1888,
+        1917,
+        1946,
+        1975,
+        2004,
+        2033,
+        2062,
+        2091,
+        2120,
+        2149,
+        2178,
+        2207,
+        2236,
+        2265,
+        2294,
+        2323,
+        2352,
+        2381,
+        2410,
+        2439,
+        2468,
+        2497,
+        2526,
+        2555,
+        2584,
+        2613,
+        2642,
+        2671,
+        2700,
+        2729,
+        2758,
+        2787,
+        2816,
+        2845,
+        2874,
+        2903,
+        2932,
+        2961,
+        2990,
+        3019,
+        3048,
+        3077,
+        3106,
+        3135,
+        3164,
+        3193,
+        3222,
+        3251,
+        3280,
+        3309,
+        3338,
+        3367,
+        3396,
+        3425,
+        3454,
+        3484,
+        3513,
+        3542,
+        3571,
+        3600,
+        3629,
+        3658,
+        3687,
+        3716,
+        3745,
+        3774,
+        3803,
+        3832,
+        3861,
+        3890,
+        3919,
+        3948,
+        3977,
+        4006,
+        4035,
+        4064,
+        4093,
+        4122,
+        4151,
+        4180,
+        4209,
+        4238,
+        4267,
+        4296,
+        4325,
+        4354,
+        4383,
+        4412,
+        4441,
+        4470,
+        4499,
+        4528,
+        4557,
+        4586,
+        4615,
+        4644,
+        4673,
+        4702,
+        4731,
+        4760,
+        4789,
+        4818,
+        4847,
+        4876,
+        4905,
+        4934,
+        4963,
+        4992,
+        5021,
+        5050,
+        5079,
+        5108,
+        5137,
+        5166,
+        5195,
+        5225,
+        5254,
+        5283,
+        5312,
+        5341,
+        5370,
+        5399,
+        5428,
+        5457,
+        5486,
+        5515,
+        5544,
+        5573,
+        5602,
+        5631,
+        5660,
+        5689,
+        5718,
+        5747,
+        5776,
+        5805,
+        5834,
+        5863,
+        5892,
+        5921,
+        5950,
+        5979,
+        6008,
+        6037,
+        6066,
+        6095,
+        6124,
+        6153,
+        6182,
+        6211,
+        6240,
+        6269,
+        6298,
+        6327,
+        6356,
+        6385,
+        6414,
+        6443,
+        6472,
+        6501,
+        6530,
+        6559,
+        6588,
+        6617,
+        6646,
+        6675,
+        6704,
+        6733,
+        6762,
+        6791,
+        6820,
+        6849,
+        6878,
+        6907,
+        6936,
+        6966,
+        6995,
+        7024,
+        7053,
+        7082,
+        7111,
+        7140,
+        7169,
+        7198,
+        7227,
+        7256,
+        7285,
+        7314,
+        7343,
+        7372,
+        7401,
+        7430,
+        7459,
+        7488,
+        7517,
+        7546,
+        7575,
+        7604,
+        7633,
+        7662,
+        7691,
+        7720,
+        7749,
+        7778,
+        7807,
+        7836,
+        7865,
+        7894,
+        7923,
+        7952,
+        7981,
+        8010,
+        8039,
+        8068,
+        8097,
+        8126,
+        8155,
+        8184,
+        8213,
+        8242,
+        8271,
+        8300,
+        8329,
+        8358,
+        8387,
+        8416,
+        8445,
+        8474,
+        8503,
+        8532,
+        8561,
+        8590,
+        8619,
+        8648,
+        8677,
+        8707,
+        8736,
+        8765,
+        8794,
+        8823,
+        8852,
+        8881,
+        8910,
+        8939,
+        8968,
+        8997,
+        9026,
+        9055,
+        9084,
+        9113,
+        9142,
+        9171,
+        9200,
+        9229,
+        9258,
+        9287,
+        9316,
+        9345,
+        9374,
+        9403
+      ]
+    },
+    "fatal_field_counts": {
+      "FATAL ERROR": 299,
+      "SCRIPT RUNTIME ERROR": 0,
+      "STACK TRACE": 299
+    },
+    "autotest_errors": 1495
+  },
+  "probe": {
+    "relative_path": "_appdata_ixray_wave23_safeuinew_a17\\op22_safe_ui_wave23_a17.probe",
+    "sha256": "ed6a36e17c39328c7fa65ac9755f1f6a8e3aca2f111da001f302c12327aed2ad",
+    "bytes": 1335,
+    "markers": [
+      "OP22_SAFE_UI_SESSION=wave23_a17",
+      "[OP22-SAFE-UI] MODULE_LOADED",
+      "[OP22-SAFE-UI] MODULE_LOADED",
+      "[OP22-SAFE-UI] ACTOR_TICK_BEGIN frame=55",
+      "[OP22-SAFE-UI] WAIT_READY reason=hud_hidden frame=205",
+      "[OP22-SAFE-UI] WAIT_READY stable_start frame=1007",
+      "[OP22-SAFE-UI] READY_HUD stable_frames=90 frame=1097",
+      "[OP22-SAFE-UI] PASS_PROGRESS native range 0..6000, negative/fractional/max/overflow readback",
+      "[OP22-SAFE-UI] LIST_BEGIN page=34 pos=0 min=0 max=47 rows=48",
+      "[OP22-SAFE-UI] LIST_END page=34 pos=14 min=0 max=47 rows=48",
+      "[OP22-SAFE-UI] LIST_MIDDLE page=34 pos=2 min=0 max=47 rows=48",
+      "[OP22-SAFE-UI] LIST_RETURN page=34 pos=0 min=0 max=47 rows=48",
+      "[OP22-SAFE-UI] PASS_LIST native page/current, begin/end/position/return, selection; 48 test rows",
+      "[OP22-SAFE-UI] PASS_RECT x1=10 y1=20 x2=40 y2=60",
+      "[OP22-SAFE-UI] PASS_CLIPPER_STATE false/true/false; visual clipping requires separate actual capture",
+      "[OP22-SAFE-UI] CAPTURE_PHASE CLIPPED_BEGIN frame=1097",
+      "[OP22-SAFE-UI] RENDER_END page=34 pos=14 min=0 max=47 rows=48",
+      "[OP22-SAFE-UI] CAPTURE_PHASE UNCLIPPED_END frame=1217",
+      "[OP22-SAFE-UI] RENDER_RETURN page=34 pos=0 min=0 max=47 rows=48",
+      "[OP22-SAFE-UI] CAPTURE_PHASE CLIPPED_RETURN frame=1337",
+      "[OP22-SAFE-UI] PASS_NATIVE_SAFE_UI_BINDINGS synthetic widgets only; no genuine safe/transfer/persistence verdict",
+      "[OP22-SAFE-UI] CLOSED reason=complete"
+    ],
+    "verdict": "all native API state checks and cleanup pass; no genuine safe/transfer verdict"
+  },
+  "csv": {
+    "relative_path": "_appdata_ixray_wave23_safeuinew_a17\\logs\\autotest.csv",
+    "sha256": "ddea69dfa93520c8079b950c32d508c7040af7cdce14189cdd3533d6ca566c98",
+    "rows": 1800,
+    "first_device_frame": 711,
+    "last_device_frame": 2510
+  },
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "sample_index": 0,
+      "device_frame": 711,
+      "render_hash": "c0efda1d",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "8aa5d89fd9f9fe8233a84fd387d52d6dec3f2e9f30d76481ada5fab8acfcc95d"
+    },
+    {
+      "name": "autotest_0060.tga",
+      "sample_index": 60,
+      "device_frame": 771,
+      "render_hash": "8d9056ab",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "1dc0a7847759bf049dc81977fc0f27c5bd27d7df2cd7e4fb26d6cf741532e9b3"
+    },
+    {
+      "name": "autotest_0120.tga",
+      "sample_index": 120,
+      "device_frame": 831,
+      "render_hash": "f0f9525d",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "d926ae27f442ac37c7e7c1c0de7e6e2f32c0260e4bd8a21e62284db120238314"
+    },
+    {
+      "name": "autotest_0180.tga",
+      "sample_index": 180,
+      "device_frame": 891,
+      "render_hash": "451f5de3",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "22f6eb2fafbda5ac524eb36a164cea2d06ba03e90ad13d3c143595e53bc4b7d8"
+    },
+    {
+      "name": "autotest_0240.tga",
+      "sample_index": 240,
+      "device_frame": 951,
+      "render_hash": "cc22df2f",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "154dced9002a4854bfdabd368998a7378a67a636cfa93021149182f35eae3ffa"
+    },
+    {
+      "name": "autotest_0300.tga",
+      "sample_index": 300,
+      "device_frame": 1011,
+      "render_hash": "ac746129",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "6f37829da64efd1302d6f2867085a79c302c8f66f8cb40530cfcb30dd289cd8e"
+    },
+    {
+      "name": "autotest_0360.tga",
+      "sample_index": 360,
+      "device_frame": 1071,
+      "render_hash": "e3a81f82",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "321e510f70759206d65eb7a6aedf8e6a7767f07bd8fdaca38ba9c8c092f4bd04"
+    },
+    {
+      "name": "autotest_0420.tga",
+      "sample_index": 420,
+      "device_frame": 1131,
+      "render_hash": "76ee5e10",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "6aad37cac54a2c0fbd7d6f32b6cfe36d4b4aeccbfd1bee26cb736514d116097f",
+      "visual_observation": "CLIPPED_BEGIN visual yellow text clipped before green neighbor, list visible"
+    },
+    {
+      "name": "autotest_0480.tga",
+      "sample_index": 480,
+      "device_frame": 1191,
+      "render_hash": "9cb7dc7a",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "36f39b757ed0830ccfbb3f2fadbcc02495edfe682449473704e7f8de236660cb"
+    },
+    {
+      "name": "autotest_0540.tga",
+      "sample_index": 540,
+      "device_frame": 1251,
+      "render_hash": "c84b1407",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "18bf4b8b6fd0e86228d9c00069f4264b204ff961e6daadf7d7025c6898911ea3",
+      "visual_observation": "UNCLIPPED_END visual yellow text overlaps green neighbor; list visible"
+    },
+    {
+      "name": "autotest_0600.tga",
+      "sample_index": 600,
+      "device_frame": 1311,
+      "render_hash": "d1cf2fd6",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "a592728cc58929b80fd045d4ca66adea74342183b86962e0bb0eaa2e995369b5"
+    },
+    {
+      "name": "autotest_0660.tga",
+      "sample_index": 660,
+      "device_frame": 1371,
+      "render_hash": "22653154",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "0e21b8c2dcae498377877496001b18178364cbae02d36efa7398a96a07c9ac25",
+      "visual_observation": "CLIPPED_RETURN visual yellow text clipped before green neighbor, list visible; clipping restored"
+    },
+    {
+      "name": "autotest_0720.tga",
+      "sample_index": 720,
+      "device_frame": 1431,
+      "render_hash": "16f54817",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "9deb3cf4f55a5405ff29cb505fa6589f543dbc0f5c8469913bd36a854e2e9f29"
+    },
+    {
+      "name": "autotest_0780.tga",
+      "sample_index": 780,
+      "device_frame": 1491,
+      "render_hash": "ffda4dfb",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "c636d01cae7d471f375d5f15fcb20d9dcfb8442a36adf73753e4fde01d8d3c65"
+    },
+    {
+      "name": "autotest_0840.tga",
+      "sample_index": 840,
+      "device_frame": 1551,
+      "render_hash": "1c861a2c",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "8fcb49f6aadde21fbbb7c40dae2efae0210fac5af6ddfb4cfbf1bfc14e78d189"
+    },
+    {
+      "name": "autotest_0900.tga",
+      "sample_index": 900,
+      "device_frame": 1611,
+      "render_hash": "65288cae",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "29fb2b1717466ec8d2c169fbe5b8cd2b0fa3ff7b7dda2b7deaf9c45aabaa3cfd"
+    },
+    {
+      "name": "autotest_0960.tga",
+      "sample_index": 960,
+      "device_frame": 1671,
+      "render_hash": "b0cd6e8a",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "acdbbbf88b6eeaf9f963e595430e7526d363667134c8080570ba7f2c50ec463c"
+    },
+    {
+      "name": "autotest_1020.tga",
+      "sample_index": 1020,
+      "device_frame": 1731,
+      "render_hash": "15556f52",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "c0766c28f1a7f22fa794440a3ae5c9778648acab695b6fa81ceba698ee7306f5"
+    },
+    {
+      "name": "autotest_1080.tga",
+      "sample_index": 1080,
+      "device_frame": 1791,
+      "render_hash": "8221c99e",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "a9ece2ba647c179fb0a174c07e2e40dab9deea11248ac92da9afcd374a6faa10"
+    },
+    {
+      "name": "autotest_1140.tga",
+      "sample_index": 1140,
+      "device_frame": 1851,
+      "render_hash": "72ca674b",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "77183abb1e31095a07c8adbd5e4740ca6bd97ffeb41494aa97d78c67ca5a9bff"
+    },
+    {
+      "name": "autotest_1200.tga",
+      "sample_index": 1200,
+      "device_frame": 1911,
+      "render_hash": "abd66933",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "20ac0cb789339b5bfbf4a003f8ef14853e8e2b616751cc5ddbac9ba4fd5ec17e"
+    },
+    {
+      "name": "autotest_1260.tga",
+      "sample_index": 1260,
+      "device_frame": 1971,
+      "render_hash": "b3724b7d",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "c070ecbb6a48e07fd8ba7ed65b97522aa2fb32ab806b812dbebbd7f5f30bd4f0"
+    },
+    {
+      "name": "autotest_1320.tga",
+      "sample_index": 1320,
+      "device_frame": 2031,
+      "render_hash": "978c94c5",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "97c1f242700ad7f3f709602f277df41d9398b92b4725abe1154728ea9a1cdb6a"
+    },
+    {
+      "name": "autotest_1380.tga",
+      "sample_index": 1380,
+      "device_frame": 2091,
+      "render_hash": "b5ab7c89",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "e184c5786f98748df7e18e206ede7dfaca520d57bfce007a6698144bb25fd22f"
+    },
+    {
+      "name": "autotest_1440.tga",
+      "sample_index": 1440,
+      "device_frame": 2151,
+      "render_hash": "99038bd9",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "af35ca8735934a8e744c592edee27d9522b13d8034f6642e7a4093e791cbb059"
+    },
+    {
+      "name": "autotest_1500.tga",
+      "sample_index": 1500,
+      "device_frame": 2211,
+      "render_hash": "c1cdd5e2",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "a5075122b74e0c15123a7d21f17356a5e8ba14e204a3cb951095fda4ed7ef457"
+    },
+    {
+      "name": "autotest_1560.tga",
+      "sample_index": 1560,
+      "device_frame": 2271,
+      "render_hash": "fe43b3b3",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "1de63ce520af97160c73269c530e223bef632bff2ba0faa034a3d0b9796c5568"
+    },
+    {
+      "name": "autotest_1620.tga",
+      "sample_index": 1620,
+      "device_frame": 2331,
+      "render_hash": "d5142c7d",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "23a06c1adc9d2f57c3c97b0d3cdc54355b9ff669bc7280328735830b1ea525ea"
+    },
+    {
+      "name": "autotest_1680.tga",
+      "sample_index": 1680,
+      "device_frame": 2391,
+      "render_hash": "41b96c87",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "6801eb6f507137404fe3336fff17464ae2e867def3ac5b9132c993e6c74fff4c"
+    },
+    {
+      "name": "autotest_1740.tga",
+      "sample_index": 1740,
+      "device_frame": 2451,
+      "render_hash": "3aa9d5b6",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "16edd60a5d3052196c88ba85b6a74e821214222582d2fb92bd1ae8994cef4f72"
+    }
+  ],
+  "visual_inspection": "Actual 1:1 original screenshot crop of phases 420/540/660 inspected using image tool: yellow text clipped to parent before intact green neighbor, unclip yellow overlapping green, clipped return restored. Synthetic clipper rendering PASS. Whole-frame contact images show Cordon world, right synthetic list and green/yellow labels; frame-buffer fatal and safe_progress texture errors prevent a full clean visual progress/frame verdict. No actual storage transfer, quest or persistence verification.",
+  "first_fatal": {
+    "line": 750,
+    "expression": "(bytes_need<=mSize) && vl_Count",
+    "function": "_VertexStream::Lock",
+    "file": "src/Layers/xrRender/R_DStreams.cpp",
+    "line_native": 61,
+    "bytes_need": 6286896,
+    "mSize": 4194304,
+    "vl_Count": 224532,
+    "stack": "dxUIRender::StartPrimitive -> CUIFrameWindow::DrawElements:215 -> CUIFrameWindow::Draw -> CUIWindow::Draw -> CDialogHolder::DoRenderDialogs"
+  },
+  "exact_authored_frame": {
+    "xml": "ui/safe_storage_viewer.xml storage_inv:background_frame width327 height690",
+    "atlas": "ui/ui_common.xml ui_icons_PDA_dialog_frame all nine tiles4x4",
+    "render_scale": [
+      1.875,
+      1.40625
+    ],
+    "interior_px": [
+      605.125,
+      962.3125
+    ],
+    "tiles": [
+      152,
+      241
+    ],
+    "verts": 224532,
+    "bytes_at_28": 6286896,
+    "active_real_path": "nsafe/safe_storageviewer.script:607-609 actual InitFrame storage and background, identical XML; genuine UI not opened yet"
+  },
+  "separate_texture_error": {
+    "asset": "gamedata/textures/ui/safe_progress.dds",
+    "sha256": "ebc863820fe00932938a7a1b12fb040151062226598d68635b07ad7d50eafeef",
+    "bytes": 3968,
+    "dimensions": [
+      320,
+      10
+    ],
+    "fourcc": "DXT5",
+    "mips": 0,
+    "D3D_error": "0x8876086C D3DERR_INVALIDCALL",
+    "real_ui_ref": "safe_storage_viewer.xml frame_filling:progress texture ui\\safe_progress"
+  },
+  "next": "Original UIFrameWindow decomp/render semantics before patch; separate D3D9 non-block-aligned BC texture diagnostic. No production/source edits or rerun."
+}

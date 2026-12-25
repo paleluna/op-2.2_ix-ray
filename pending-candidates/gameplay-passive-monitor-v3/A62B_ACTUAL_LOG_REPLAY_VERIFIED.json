@@ -1,0 +1,37 @@
+{
+  "status": "MONITOR_V3_REAL_A62B_LOG_REPLAY_AUTHORED_ABORT_CLASSIFICATION_PASS",
+  "source_script_sha256": "416c5a65505c226def0d0a560757902eaba4e32ef1fbb86214cf4b25d49f78a8",
+  "source_v2_sha256": "384cce6e63f4116e55df6a360d0aacc8787213be3a4f9583632f501a3222b9e2",
+  "native_log_sha256": "5f958aec5e68c3f77dfef161d141a4eb4a5f93a2c68a1ed3f4605f2c6d845a1f",
+  "native_log_bytes": 36004,
+  "actual_count": 136,
+  "first_native_line": 693,
+  "first_byte_offset": 32011,
+  "last_native_line": 831,
+  "last_byte_offset": 35710,
+  "exact_all_offsets": true,
+  "native_fatal_count": 0,
+  "raw_first_line": "! Unknown command: crash",
+  "first_preceding_context": [
+    {
+      "byte_offset": 31772,
+      "line": "OP22 A62B ADDON A62B_NATIVE_TRANSFER_CUSTODY_PASS id=48255 parent=0 actor_owned=true"
+    },
+    {
+      "byte_offset": 31858,
+      "line": "OP22 A62B ADDON A62B_NATIVE_SP_ATTACH_REQUEST weapon=48257 item=48255 actual_CanAttach_Attach_no_setters_no_fire"
+    },
+    {
+      "byte_offset": 31972,
+      "line": "* loading script callback_drop.script"
+    }
+  ],
+  "replay_counts": {
+    "error": 9,
+    "error_context": 193,
+    "resource": 32,
+    "save_load": 1,
+    "authored_abort": 136
+  },
+  "limits": "Offline replay timestamps measure read time not original game event time; no actual rate claim. V3 real future live per-sample delta yields observed rate, startup/backfill called out. V2 A62b actual full log and native exit0; authored abort indication not proof engine process crash."
+}

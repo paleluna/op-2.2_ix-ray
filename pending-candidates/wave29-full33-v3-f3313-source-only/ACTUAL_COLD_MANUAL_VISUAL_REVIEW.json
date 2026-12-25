@@ -1,0 +1,44 @@
+{
+  "case": "F33-13",
+  "mode": "cold_restore",
+  "reviewer": "max_quest_persistence",
+  "scope": "Independent actual 6 native PNG contact sheet review plus full-resolution target HUD and inventory and restored Default HUD/inventory. Original Overhaul 2 visible clock, health/quick/ammo and transparent original six zero atlas regions preserved, same already-qualified Default Medium inventory retained. Original callback lifecycle not physical mouse. Native raw/CFG/official separately bound. No claim all gameplay states or positive PDA contacts.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "25b450876597567108350ee04ce08a8d24312316ad9940216fe8c41e6f0d0ff4",
+      "visual_reviewed": true,
+      "visual_observation": "Actual cold-loaded Overhaul 2 at full resolution before restore: minimal square map and yellow 08:22, red HP/green lower child status and five refs lower-left, readable orange ammo icon and 2/15 right. No unwanted image from six original zero rectangles."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "aa6ad04044afea8e4c1797ad788fb5fef90d439c4bcf0ed70918bc6958988667",
+      "visual_reviewed": true,
+      "visual_observation": "Actual cold Default Medium inventory at full resolution: same actor, red/green scales, center gear and shotgun, right belt, wide lower bag and item counts; 7.5/80.0,08:22,40 RU."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "9280583cc797cccb745ca9a309fb75fc9a54b53c153cc6abf0f3f9ac67b6d58c",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original Default HUD preview and description selected in native options for restore, ornate map/quick/health preview visible."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "80a9e10ca8845b94aa31d52440ad32e1e3e9da427dca5ea43854c19ed7bdd956",
+      "visual_reviewed": true,
+      "visual_observation": "Actual matching original Default Medium inventory preview and description, selected existing same style; no new inventory style or hot rebuild claim."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "4e143e01e860e4d14ee14d3a8bdd1ea63a2af1e535b652d744e6198158630b75",
+      "visual_reviewed": true,
+      "visual_observation": "After actual native restore at full resolution, ornate Default HUD minimap and yellow08:23 reappear, five refs beneath, left health and right 2/15 readable; native cold save notification visible."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "60ed56bb64927490f8a2648ed86f7e795a4777c90cae883668438dd489bd0a41",
+      "visual_reviewed": true,
+      "visual_observation": "Actual restored Default Medium inventory full resolution unchanged in geometry and visible item counts, actor/equipment/belt, wide bag and 7.5/80.0,08:23,40 RU."
+    }
+  ]
+}

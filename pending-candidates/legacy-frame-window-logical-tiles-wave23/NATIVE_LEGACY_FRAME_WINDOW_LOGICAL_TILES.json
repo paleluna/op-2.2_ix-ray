@@ -1,0 +1,38 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "160c12d69ad696fa5be5dd32cc1199f8ed3eba72fd818520b584d77d7bb7b205",
+  "files": [
+    {
+      "file": "src/xrUI/Widgets/UIFrameWindow.cpp",
+      "before_sha256": "23cb972d2829382afb81037228c53651f0db567612c04ae36135554fdfada46d",
+      "after_sha256": "aed31e3c34b69a8c53c6d14ccb2bce69ad4c58df632e648d3b29b468367c8896"
+    }
+  ],
+  "scope": "Default-off op22_compatibility.legacy_frame_window_logical_tiles only. Logical frame geometry; existing UV clipping then scale emitted positions per-axis, exact preflight and bounded local batches. Stock branch and global buffer/scissor unchanged. Invalid/non-progressing/excessive >1M tiles hide affected frame only. No source or runtime mutation.",
+  "status": "EXACT_SOURCE_PREIMAGE_AND_POSTIMAGE_CREATED_MSVC_EXTRACTED_MODEL_PASS_RUNTIME_PENDING",
+  "requires_native_patches": [
+    {
+      "name": "legacy-window-focus",
+      "manifest_sha256": "2e39d6c276ce93cb020964b9b0751003456406cabdc41ef8b1301c4673bed869",
+      "patch_sha256": "80274dd28e25c62407513f1c5d8d8d303e3bad1c5ab45bf018474b0486324853"
+    }
+  ],
+  "focused_model": {
+    "status": "MSVC extracted native source PASS 15 focused geometry, partial UV, stock, batching, rejection tests; actual engine render pending",
+    "test_sha256": "d982535f69492948afc97844d1b5090839e0fd1f8077781af203290b5b839d57",
+    "active_source_unchanged": true
+  },
+  "original_decomp": {
+    "sha256": "5925245a354098fe92a3f2d4ee57c9bfec131a22bf96c402b940a3169f0b39cb",
+    "addresses": [
+      "FUN_180b1e060",
+      "FUN_180b1dc20",
+      "FUN_180b1de90",
+      "FUN_180b38c30",
+      "FUN_180b37750",
+      "FUN_180b17380",
+      "FUN_180aa30a0"
+    ],
+    "proof": "Raw logical frame sizes determine tile density; screen scale applied by component static item after counts; original nine separate region renders."
+  }
+}

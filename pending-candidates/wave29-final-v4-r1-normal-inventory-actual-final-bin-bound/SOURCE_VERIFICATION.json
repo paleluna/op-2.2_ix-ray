@@ -1,0 +1,85 @@
+{
+  "status": "ACTUAL_V3_NATIVE_LUA_SYNTAX_AND_EXACT_EXTRACTED_MODEL_PASS_SOURCE_ONLY",
+  "syntax_sha256": {
+    "___ixr_engine_callbacks.postimage.script": "349e5ec7f49e422742136e9a96f7e35952e50f1b699c8179bbf4a9b12dc0b1a3",
+    "autopause.postimage.script": "6bd52b92ba537259e6c2d46f28741824700cce074b687f3fc500218ee84c7102",
+    "binders_bind_actor.postimage.script": "be3513b9a339421547dd25c49512dc454cbb5d285c4091f76de60d8f0488964a",
+    "op22_r1_autopause.script": "3a84e0c684708b415769f38e8f3f9e1d45e1f78a568de318d58d63eff1f2ba19",
+    "op22_r1_regression.script": "ee7eecd9e353d917b4d4d2325f539367ffeea729d7ab48f92156582b1973f2b1",
+    "r1_exact_guard_model.lua": "12a72e529a3403bacfd176b08258ff53581c12dbccf535e1f999734ee033a7b4"
+  },
+  "native_Lua_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "actual_existing_seed_raw_sha256": "b58d526634b19b4e05284aaedaf11467e93cbd01cfdf588a057b463ef3349192",
+  "actual_extracted_mock_source_assertions_pass": 22,
+  "readonly_trace_model_from_existing_actor_signature_only": {
+    "profile": "default_hud/default_medium",
+    "roster": [
+      18,
+      15
+    ],
+    "scale_ids": [
+      "green_2",
+      "green_21",
+      "green_3",
+      "red_2",
+      "red_21",
+      "red_3",
+      "yellow_2",
+      "yellow_21",
+      "yellow_3"
+    ],
+    "native_custody17": true,
+    "native_two_actual_I_actions": [
+      [
+        "open",
+        "130",
+        "12"
+      ],
+      [
+        "close",
+        "160",
+        "12"
+      ]
+    ],
+    "actual_inventory_geometry": "0.00,355.00,1024.00,767.00",
+    "native_frames": [
+      100,
+      135,
+      165
+    ],
+    "captures": [
+      {
+        "label": "world_before",
+        "frame": 100,
+        "epoch": 1000,
+        "clock": "08:22"
+      },
+      {
+        "label": "inventory_open",
+        "frame": 135,
+        "epoch": 1002,
+        "clock": "08:22"
+      },
+      {
+        "label": "world_after",
+        "frame": 165,
+        "epoch": 1004,
+        "clock": "08:22"
+      }
+    ],
+    "physical_SDL": false,
+    "no_movement_use_save_claim": true
+  },
+  "invalid_trace_cases_rejected": {
+    "bad_roster": "native exact default profile/atlas absent",
+    "bad_scale": "all nine actual scales mismatch",
+    "no_open_lock": "actual selected original geometry/lock absent",
+    "bad_bag": "actual selected original geometry/lock absent",
+    "changed_custody": "actual native inventory changed",
+    "same_frame": "native actual distinct frame order",
+    "missing_done": "actual native R1 pass absent",
+    "duplicate_resume": "actual original resume/fixture readiness failure"
+  },
+  "source_current_exact_reverse_hooks_metadata": true,
+  "native_build_stage_launch": false
+}

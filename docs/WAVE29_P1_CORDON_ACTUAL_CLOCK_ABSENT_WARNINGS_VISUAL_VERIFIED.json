@@ -1,0 +1,74 @@
+{
+  "status": "PASS_CORDON_ACTUAL_NATIVE_P1_CLOCK_MINUTE_TRANSITION_AND_BASELINE_ABSENT_WARNINGS_VISUAL",
+  "actual_official_run_status_sha256": "ba2d8303d0e897d4bc16cc28a1087c798237d8ecd03d3d12cfd6ab37e7c485e0",
+  "actual_independent_native_verify_sha256": "2b4d27896a75ae6355b33cb2aa867b8175008863494c8d91cbb158bb9afba126",
+  "conversion_manifest_sha256": "51d3d59b4f91e74fa6ff6e021232788f531a2f2ff28c56895874c26269339887",
+  "official": {
+    "measured_frames": 360,
+    "errors": 0,
+    "exit_code": 0,
+    "natural_exit": true,
+    "elapsed_seconds": 34.8701951
+  },
+  "actor_state_scope": {
+    "no_detector": true,
+    "no_outfit": true,
+    "no_belt": true,
+    "radiation": 0,
+    "actual_native_total": 7.47000027,
+    "actual_independent_total": 7.47000027,
+    "base_capacity": 80,
+    "actual_scale_atlas_count": 9
+  },
+  "native_exact_frame_joins": 7,
+  "independent_visual_frames": [
+    {
+      "source_path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_p1_widgetprobe_a01\\logs\\autotest_0059.tga",
+      "source_tga_sha256": "9a96f4eacbcf6cb5b2d5e5398c88773dc3365a456926a42116aa1760aa5d4398",
+      "source_rgba_pixels_sha256": "022d650cd72880a646091584e99eaf70a04d694fb096b2e46846da7cee594698",
+      "png_path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-p1-cordon-visual-lossless\\autotest_0059_lossless.png",
+      "png_sha256": "0c5995142cce101f64c805fa2622d118cf70607f2d5ad393657e1f3d1a9b55b0",
+      "width": 1920,
+      "height": 1080,
+      "scope": "Lossless format encoding, RGBA pixel order only; no editing/cropping/rescaling or generated visual. Native top-left TGA source unchanged.",
+      "device_frame": 170,
+      "official_csv_frame": 59,
+      "native_clock": "08:23",
+      "visual_clock_visible": "08:23",
+      "actual_visual_review": true,
+      "observations": [
+        "Original CoP minimap and native clock below map clearly legible 08:23",
+        "Actual live scene with five empty quick slots, red health bar, weapon panel",
+        "No inappropriate red radiation danger, weight or exoskeleton indicator for exact genuine absent/zero actor state",
+        "Top File/View/Game/Debug/Scripting strip is diagnostic rendering only; prior low-contrast CoP ammo panel not claimed fixed"
+      ]
+    },
+    {
+      "source_path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_p1_widgetprobe_a01\\logs\\autotest_0284.tga",
+      "source_tga_sha256": "cf670b2cb839c33bdff41ecbdd9505be2b871844627e59212850ff350e052fc9",
+      "source_rgba_pixels_sha256": "aaf63f29395725147a2ff80301bff270fed7878069a31dd08cb3d26fb115c472",
+      "png_path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-p1-cordon-visual-lossless\\autotest_0284_lossless.png",
+      "png_sha256": "fc2e337ffb9d75ce90a93e837acb5b3106749714a397f25965eecdf1788a72c3",
+      "width": 1920,
+      "height": 1080,
+      "scope": "Lossless format encoding, RGBA pixel order only; no editing/cropping/rescaling or generated visual. Native top-left TGA source unchanged.",
+      "device_frame": 395,
+      "official_csv_frame": 284,
+      "native_clock": "08:24",
+      "visual_clock_visible": "08:24",
+      "actual_visual_review": true,
+      "observations": [
+        "Original CoP minimap and native clock below map clearly legible 08:24",
+        "Actual live scene with five empty quick slots, red health bar, weapon panel",
+        "No inappropriate red radiation danger, weight or exoskeleton indicator for exact genuine absent/zero actor state",
+        "Top File/View/Game/Debug/Scripting strip is diagnostic rendering only; prior low-contrast CoP ammo panel not claimed fixed"
+      ]
+    }
+  ],
+  "scope_limit": [
+    "Genuine Cordon baseline only; actual clock rendered and natural minute change, native zero radiation bar readback; no positive detector/radiation/weight/artefact proof",
+    "No exoskeleton positive claim (separate run), no full UI parity or physical input proof",
+    "Diagnostic overlay/software-render output includes debug menu bar; not normal presentation",
+    "TGA→PNG only lossless format encoding, no pixel modification or additional screenshot; all source native hashes bound and raw archive preserved by runner"
+  ]
+}

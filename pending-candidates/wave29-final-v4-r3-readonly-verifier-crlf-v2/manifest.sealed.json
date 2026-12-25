@@ -1,0 +1,16 @@
+{
+  "status": "SEALED_READ_ONLY_CRLF_SOURCE_CORRECTION_ONLY_NO_RUNTIME_CLAIM",
+  "original_final_manifest_sha256": "eadcbd7ff43e27ff28c74c33cf26646e743525c4a213591a3fc82bd342a521ca",
+  "original_verifier_sha256": "54e0a29e676d339807a592ae9a5540b55bc3dc4308888e13be6f5fe50f7952fb",
+  "corrected_verifier_sha256": "fb550e995ac26127f30364316b6bf3c1b48ef2834b9417d155a52eeb5f744293",
+  "delta": "trace inputs normalize CRLF to LF only; raw hashes and all predicates unchanged; exact reverse verified",
+  "unchanged_raw_helpers": {},
+  "test_model_not_runtime": true,
+  "LF_previous_equals_CRLF_corrected": true,
+  "negative_model_results": [
+    "missing/duplicate ^R3_ACTUAL_CAVE_LOAD_PASS frame=(\\d+) actor=0 hp=([0-9.]+) level=peshera owned2=true original_HUD=true$",
+    "missing/duplicate ^R3_COLD_WRAPPER frame=(\\d+) raw_hp=0\\.602753878 level=peshera no_level=true no_alife=true$",
+    "original autopause/fixture readiness failure"
+  ],
+  "actual_runtime_receipt": null
+}

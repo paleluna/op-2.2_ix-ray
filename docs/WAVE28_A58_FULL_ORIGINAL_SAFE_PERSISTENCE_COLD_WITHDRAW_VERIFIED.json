@@ -1,0 +1,674 @@
+{
+  "test": "A58 separate actual native cold load of exact A58 deposit, original withdraw+close+map+final native save",
+  "status": "FULL_SCOPED_ORIGINAL_SAFE_CREATION_DEPOSIT_SAVE_COLD_RELOAD_WITHDRAW_FINAL_SAVE_AND_THREE_RAW_VERIFIERS_PASS",
+  "cold_manifest_sha256": "3472c497700e930d65221521ce917f2754f1de1d47b306ee9e12e97367da6bd2",
+  "source_deposit_receipt_sha256": "ea38d8d9b3a528faa5fcfd1edc95b2b1b685ece52d09c7ba8fa255e46bc44f55",
+  "stage_receipt_sha256": "3f6a437188c2c1627db7e3a55e90aa83ab0f3595822ecf840feb73031dfb4ef7",
+  "cold_preflight_receipt_sha256": "4977aad4faff5d77896c81b4f839ce8c0216c0ca932c7fceafd9ab66553a74ae",
+  "launch_receipt_sha256": "67879a7f8e188c7a673f7e364dec8c60bfaab00e5f13b4add595ba349960ff4f",
+  "run_status_sha256": "59f52974e9b348757cf36d07fd05ab384a4a1b68cda81b4d1c51211b9bff034f",
+  "native_run": {
+    "pid": 18792,
+    "started": "2026-12-24T16:16:38.3399151+03:00",
+    "finished": "2026-12-24T16:18:03.6746872+03:00",
+    "elapsed_seconds": 85.3347721,
+    "exit_code": 0,
+    "natural_exit": true,
+    "launch_sha256": "67879a7f8e188c7a673f7e364dec8c60bfaab00e5f13b4add595ba349960ff4f",
+    "source_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "copy_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "post_sha256": "eee0f8ca7f591122f64188cd096a0c0899659b73e4ddfe5630213061dc5e23e4",
+    "token_sha256": "394cc6ed624f9f4405caafbca7b9d9bc28ef1e9ba25cf8074dceb02fda1b691a",
+    "post_probe_sha256": "3ef50b2940912703b9f7b6295ac2e2f35787bd3cfcd291cb4fb3794daf692af8",
+    "remaining_engine_pids": [],
+    "save_files": [
+      {
+        "name": "safe_probe_post.dds",
+        "bytes": 65664,
+        "sha256": "8f652553660f22e0a75aaa8b95af59dcad1e08854211c5c4539d35d687c68945"
+      },
+      {
+        "name": "safe_probe_post.scop",
+        "bytes": 3934657,
+        "sha256": "eee0f8ca7f591122f64188cd096a0c0899659b73e4ddfe5630213061dc5e23e4"
+      },
+      {
+        "name": "safe_probe_seed.scop",
+        "bytes": 3933410,
+        "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+      },
+      {
+        "name": "safe_probe_withdrawn.dds",
+        "bytes": 65664,
+        "sha256": "ed7bb29fb45870079a5e450100cdda998389a75ee9e8ad0fc5ca2db0589ffad9"
+      },
+      {
+        "name": "safe_probe_withdrawn.scop",
+        "bytes": 3936959,
+        "sha256": "8a62cbb602baccd6c801d54ae346f82a527d3c36abdac3417cdb745b747dd779"
+      }
+    ]
+  },
+  "native_candidate_stage_sha256": "58d85de73203c6448f0cb484c4c7f59cf200570a3be8dbb5f85ad1c6e890d38d",
+  "new_bin_hashes": {
+    "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+    "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+    "xrGame.dll": "c994c8427e0558f50f19580edb3db0ade11e41a9797a3450188ddde263ec53e3",
+    "xrUI.dll": "789a133ad137865fa025e7e498aa5b71ee2801ab0076a4c71851072790299658",
+    "xrRender_R2.dll": "27dad210bc739aea20c5d13dd0c6170b2c5c227afcafecfed5f63df113a9200d",
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b"
+  },
+  "pure_text_fix": {
+    "status": "SEALED_PENDING_LOCAL_SAFE_TEXT_PERMISSIVE_V2_EXACT_PREFIX_REDECODE_NO_ACTIVE_WRITE_NO_LAUNCH",
+    "source_path": "nsafe/safe_storageviewer.script",
+    "before": "a0a27acbbb83c4221cc359568e0d155d47bdc7958d8a4ba13e8e49272edb4d4f",
+    "after": "8655ab67646286c4ce5537dab5875242d7fbb7f45fcb991e0d7eca10b67ffb03",
+    "postimage": "safe_storageviewer.postimage.script",
+    "patch_sha256": "1b13e87fb6beb9a24c78dfd894307013c1cdc583a371bc759bffdec0b0ed3bde",
+    "feature_gate": "legacy_safe_text_utf8_permissive",
+    "default_off": true,
+    "exact_original_fold_delta_sha256": "efb8c889c6e00d4eeb02074bb7989e5a7e09000fc645fd1ee9faa4bf36f3f380",
+    "actual_a56b_receipt_sha256": "52bddb2517661c2d10be0997270b18f18819372e4bd4ec57eeb2fa2a09bd1b80",
+    "source_only_two_local_regions_reverse_exact": true,
+    "actual_model_sha256": "4990f28ceaed6b7e357a459dd17e6338cc1a7af9967599e50e60a8069cd1fcba",
+    "scope": "Only malformed operand path in original SafeStorageViewer map-hint prefix grouping, old permissive codepoint boundaries and fold identity deltas, exact raw bytes preserved; existing valid strict native path untouched. No global UTF8 or C++ modifications; adjacent UI storage viewer not changed.",
+    "prior_a57_production_manifest_sha256": "8fea895196c21e7e79ca0f3855e57647e5c2ece0b4d94e013eee355e90a26824",
+    "prior_a57_pure_after_sha256": "f3d1371b6aa6777f029c1344e4a0db75edb968b9426018d9fbe22277c138246b",
+    "prefix_boundary_redecode_exact": true,
+    "malformed_boundary_model": "desc F08041, sw F0 matches prefix F0 and strips one byte80 yielding A; same desc vs valid C7A0 does not match"
+  },
+  "log": {
+    "name": "ixray-2026.12.24-16.16.39-denis.log",
+    "bytes": 41073,
+    "sha256": "a7de8504e850e6186f7906270fdb34f4cff2aae7863ec9476c42e03750db47f4",
+    "lines": 776,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "[OP22 LOADING]": [
+        724
+      ],
+      "A57_LEGACY_SAFE_TEXT_GATE_BOUND true": [
+        728
+      ],
+      "A54_NATIVE_STOP_SYMBOL_BOUND": [
+        729
+      ],
+      "COLD_KEYVALS_NATIVE_PASS storage=1228": [
+        730
+      ],
+      "A53_NATIVE_STOP_REGISTRATION_OBSERVE": [
+        735
+      ],
+      "ORIGINAL_VIRTUAL_WITHDRAW_PASS old_id=39196 new_id=2503": [
+        750
+      ],
+      "A54_ORIGINAL_CLOSEVIEWER_PRE_HIDE phase=begin": [
+        755
+      ],
+      "A58_NATIVE_ORIGINAL_MAP_HINT_ELIGIBILITY": [
+        756
+      ],
+      "A54_ORIGINAL_CLOSEVIEWER_PRE_HIDE phase=end": [
+        758
+      ],
+      "A53_ORIGINAL_REAL_RECEIVER_RETURN": [
+        759
+      ],
+      "NATIVE_NAMED_SAVE_REQUEST safe_probe_withdrawn": [
+        762
+      ],
+      "COLD_WITHDRAW_SAVE_PUBLISHED bytes=3936959 new_id=2503": [
+        770
+      ],
+      "[autotest] frames=300 errors=0": [
+        773
+      ],
+      "[autotest] RESULT: PASS": [
+        776
+      ],
+      "FATAL ERROR": [],
+      "[LUA] Error:": [],
+      "invalid UTF-8 code": []
+    }
+  },
+  "csv": {
+    "name": "autotest.csv",
+    "bytes": 20979,
+    "sha256": "e2735a0ec981b991c1850f6de2d9c976f5e97004673d90f514fb6090879edaa3",
+    "rows": 300
+  },
+  "probe": {
+    "name": "op22_a34_storage.probe",
+    "bytes": 13107,
+    "sha256": "3ef50b2940912703b9f7b6295ac2e2f35787bd3cfcd291cb4fb3794daf692af8",
+    "cold_appended_lines": [
+      "A57_LEGACY_SAFE_TEXT_GATE_BOUND true",
+      "A54_NATIVE_STOP_SYMBOL_BOUND event_value=107 gate=true",
+      "COLD_KEYVALS_NATIVE_PASS storage=1228 old_id_absent=true count=1 condition100 section=energy_drink",
+      "NATIVE_USE exact safe ray id=1228 distance=1.6710925102234",
+      "A53_NATIVE_STOP_REGISTRATION_OBSERVE safe_id=1228 viewer_name=StorageViewer event_value=107 event_type=number callback_count=1",
+      "ORIGINAL_STORAGE_VIEWER_CONSTRUCTED native_safe_id=1228",
+      "A53_NATIVE_STOP_EVENT_AT_OPEN viewer_name=StorageViewer event_value=107 event_type=number registration_observed=1",
+      "NATIVE_KEY kUSE dik=9 frame=159",
+      "REAL_STORAGE_UI_OPEN id=1228 actual_group=6 section=energy_drink",
+      "A51_CURSOR_POSITION_ONLY label=withdraw_row frame=201 cursor=841.500,92.500 row=686.000,83.000,997.000,102.000 clip=686.000,64.000,1010.000,728.000 hover_at_set=false",
+      "A51_NATIVE_HOVER_READY label=withdraw_row prepared_frame=201 hover_frame=202 cursor=841.500,92.500 row_hover=true clip_hover=true",
+      "A51_REAL_ROW_HOVER index=1 focus=1 selected=-1 section=energy_drink",
+      "A51_NATIVE_CLICK_DISPATCH label=withdraw_row frame=203",
+      "A51_NATIVE_FIRST_SELECTION before=-1 after=1 expected=1 hover=true focus=1",
+      "ORIGINAL_REGISTERED_DOUBLECLICK_CALLBACK direction=withdraw index=1 section=energy_drink count=1 condition=100",
+      "A51_NATIVE_CLICK_DISPATCH label=withdraw_row frame=204",
+      "ORIGINAL_VIRTUAL_WITHDRAW_PASS old_id=39196 new_id=2503 parent0=true condition100 count1 storage_empty=true",
+      "A53_CLOSE_GATE before_original_receiver frame=222 actor_talking=false can_save=false client_actor_cant_move=true client_biznes_remove_special_item=true client_paused_on_load=false client_save_prohibited=true client_ui_rukzak=true client_ui_rukzak_hide=false close_begin=0 close_end=0 gameplay=false hud=false indicators=false no_receiver=false no_save=false paused=false precache=0 registration_mapped=true registration_observed=1 same_viewer=false server_actor_cant_move=true server_biznes_remove_special_item=true server_paused_on_load=false server_save_prohibited=true server_ui_rukzak=true server_ui_rukzak_hide=false stop_value=107 timer_ok=true top=StorageViewer tutorial=false no_save_type=boolean stop_event=107 stop_event_type=number",
+      "A53_ORIGINAL_REAL_RECEIVER_ESC_DISPATCH once frame=222 dik=41 no_direct_close_callback",
+      "A53_CLOSE_GATE ORIGINAL_CLOSEVIEWER_begin frame=222 actor_talking=false can_save=false client_actor_cant_move=true client_biznes_remove_special_item=true client_paused_on_load=false client_save_prohibited=true client_ui_rukzak=true client_ui_rukzak_hide=false close_begin=1 close_end=0 gameplay=false hud=false indicators=false no_receiver=false no_save=false paused=false precache=0 registration_mapped=true registration_observed=1 same_viewer=false server_actor_cant_move=true server_biznes_remove_special_item=true server_paused_on_load=false server_save_prohibited=true server_ui_rukzak=true server_ui_rukzak_hide=false stop_value=107 timer_ok=true top=StorageViewer tutorial=false no_save_type=boolean stop_event=107 stop_event_type=number",
+      "A54_ORIGINAL_CLOSEVIEWER_PRE_HIDE phase=begin actual_shown=true actual_receiver=StorageViewer",
+      "A58_NATIVE_ORIGINAL_MAP_HINT_ELIGIBILITY direction=withdraw storage=1228 spot_type=habar_location_safe native_spot_count=1 native_id_ok=true native_id_type=number native_id=1228 native_get_type=SKIPPED_UNINITIALIZED_MEMBER raw_arg_len=13 raw_arg_hex=cff3f1f2eee920f0feeae7e0ea raw_arg_expected=true native_hint_ok=true native_hint_len=13 native_hint_hex=cff3f1f2eee920f0feeae7e0ea native_hint_equals_original=true original_map_call_completed=true raw_packet_verification_required=true",
+      "A53_CLOSE_GATE ORIGINAL_CLOSEVIEWER_end frame=222 actor_talking=false can_save=false client_actor_cant_move=false client_biznes_remove_special_item=false client_paused_on_load=false client_save_prohibited=false client_ui_rukzak=false client_ui_rukzak_hide=true close_begin=1 close_end=1 gameplay=false hud=false indicators=false no_receiver=false no_save=false paused=false precache=0 registration_mapped=true registration_observed=1 same_viewer=false server_actor_cant_move=false server_biznes_remove_special_item=false server_paused_on_load=false server_save_prohibited=false server_ui_rukzak=false server_ui_rukzak_hide=true stop_value=107 timer_ok=true top=StorageViewer tutorial=false no_save_type=boolean stop_event=107 stop_event_type=number",
+      "A54_ORIGINAL_CLOSEVIEWER_PRE_HIDE phase=end actual_shown=true actual_receiver=StorageViewer",
+      "A53_ORIGINAL_REAL_RECEIVER_RETURN ok=true consumed=true",
+      "A53_CLOSE_GATE immediate_after_receiver frame=222 actor_talking=false can_save=true client_actor_cant_move=false client_biznes_remove_special_item=false client_paused_on_load=false client_save_prohibited=false client_ui_rukzak=false client_ui_rukzak_hide=true close_begin=1 close_end=1 gameplay=true hud=true indicators=false no_receiver=true no_save=false paused=false precache=0 registration_mapped=true registration_observed=1 same_viewer=false server_actor_cant_move=false server_biznes_remove_special_item=false server_paused_on_load=false server_save_prohibited=false server_ui_rukzak=false server_ui_rukzak_hide=true stop_value=107 timer_ok=true top=<none> tutorial=false no_save_type=boolean stop_event=107 stop_event_type=number",
+      "A53_CLOSE_GATE after_close frame=223 actor_talking=false can_save=true client_actor_cant_move=false client_biznes_remove_special_item=false client_paused_on_load=false client_save_prohibited=false client_ui_rukzak=false client_ui_rukzak_hide=true close_begin=1 close_end=1 gameplay=true hud=true indicators=true no_receiver=true no_save=false paused=false precache=0 registration_mapped=true registration_observed=1 same_viewer=false server_actor_cant_move=false server_biznes_remove_special_item=false server_paused_on_load=false server_save_prohibited=false server_ui_rukzak=false server_ui_rukzak_hide=true stop_value=107 timer_ok=true top=<none> tutorial=false no_save_type=boolean stop_event=107 stop_event_type=number",
+      "NATIVE_NAMED_SAVE_REQUEST safe_probe_withdrawn",
+      "COLD_WITHDRAW_SAVE_PUBLISHED bytes=3936959 new_id=2503 actual virtual state passed"
+    ],
+    "deposit_prefix_sha256": "44a84688643c2c9d86218c92ce999d6051d052543c302ade931e7ac360495068"
+  },
+  "autopause": {
+    "name": "op22_a34_autopause.probe",
+    "bytes": 944,
+    "sha256": "cbba9ae1a7b190a4b06690d3c3e2dba33b5537990f414fa21152c9ad42462c46",
+    "lines": [
+      "PAUSE_READY actual child/sound/paused frame=112 level=l01_escape play_sounds=true sound=1.000000/1.000000/1.000000",
+      "PAUSE_CAPTURE_REQUEST frame=112 epoch=1798117930",
+      "DIRECT_REAL_RECEIVER_DISPATCH once frame=127 dik=44 original OnKeyboard WINDOW_KEY_PRESSED; not SDL",
+      "DIRECT_RECEIVER_RETURN consumed=true; await original state restoration",
+      "AUTOPAUSE_REAL_RESUME_PASS frame=130 actor=0 level=l01_escape native not paused/HUD/no receiver, original handlers+volumes restored",
+      "PAUSE_READY actual child/sound/paused frame=112 level=l01_escape play_sounds=true sound=1.000000/1.000000/1.000000",
+      "PAUSE_CAPTURE_REQUEST frame=112 epoch=1798118213",
+      "DIRECT_REAL_RECEIVER_DISPATCH once frame=127 dik=44 original OnKeyboard WINDOW_KEY_PRESSED; not SDL",
+      "DIRECT_RECEIVER_RETURN consumed=true; await original state restoration",
+      "AUTOPAUSE_REAL_RESUME_PASS frame=130 actor=0 level=l01_escape native not paused/HUD/no receiver, original handlers+volumes restored"
+    ]
+  },
+  "actual_close_frame": 222,
+  "actual_safe_id": 1228,
+  "actual_new_item_id": 2503,
+  "actual_close_gate": {
+    "before": {
+      "frame": "222",
+      "actor_talking": "false",
+      "can_save": "false",
+      "client_actor_cant_move": "true",
+      "client_biznes_remove_special_item": "true",
+      "client_paused_on_load": "false",
+      "client_save_prohibited": "true",
+      "client_ui_rukzak": "true",
+      "client_ui_rukzak_hide": "false",
+      "close_begin": "0",
+      "close_end": "0",
+      "gameplay": "false",
+      "hud": "false",
+      "indicators": "false",
+      "no_receiver": "false",
+      "no_save": "false",
+      "paused": "false",
+      "precache": "0",
+      "registration_mapped": "true",
+      "registration_observed": "1",
+      "same_viewer": "false",
+      "server_actor_cant_move": "true",
+      "server_biznes_remove_special_item": "true",
+      "server_paused_on_load": "false",
+      "server_save_prohibited": "true",
+      "server_ui_rukzak": "true",
+      "server_ui_rukzak_hide": "false",
+      "stop_value": "107",
+      "timer_ok": "true",
+      "top": "StorageViewer",
+      "tutorial": "false",
+      "no_save_type": "boolean",
+      "stop_event": "107",
+      "stop_event_type": "number"
+    },
+    "entry": {
+      "frame": "222",
+      "actor_talking": "false",
+      "can_save": "false",
+      "client_actor_cant_move": "true",
+      "client_biznes_remove_special_item": "true",
+      "client_paused_on_load": "false",
+      "client_save_prohibited": "true",
+      "client_ui_rukzak": "true",
+      "client_ui_rukzak_hide": "false",
+      "close_begin": "1",
+      "close_end": "0",
+      "gameplay": "false",
+      "hud": "false",
+      "indicators": "false",
+      "no_receiver": "false",
+      "no_save": "false",
+      "paused": "false",
+      "precache": "0",
+      "registration_mapped": "true",
+      "registration_observed": "1",
+      "same_viewer": "false",
+      "server_actor_cant_move": "true",
+      "server_biznes_remove_special_item": "true",
+      "server_paused_on_load": "false",
+      "server_save_prohibited": "true",
+      "server_ui_rukzak": "true",
+      "server_ui_rukzak_hide": "false",
+      "stop_value": "107",
+      "timer_ok": "true",
+      "top": "StorageViewer",
+      "tutorial": "false",
+      "no_save_type": "boolean",
+      "stop_event": "107",
+      "stop_event_type": "number"
+    },
+    "end": {
+      "frame": "222",
+      "actor_talking": "false",
+      "can_save": "false",
+      "client_actor_cant_move": "false",
+      "client_biznes_remove_special_item": "false",
+      "client_paused_on_load": "false",
+      "client_save_prohibited": "false",
+      "client_ui_rukzak": "false",
+      "client_ui_rukzak_hide": "true",
+      "close_begin": "1",
+      "close_end": "1",
+      "gameplay": "false",
+      "hud": "false",
+      "indicators": "false",
+      "no_receiver": "false",
+      "no_save": "false",
+      "paused": "false",
+      "precache": "0",
+      "registration_mapped": "true",
+      "registration_observed": "1",
+      "same_viewer": "false",
+      "server_actor_cant_move": "false",
+      "server_biznes_remove_special_item": "false",
+      "server_paused_on_load": "false",
+      "server_save_prohibited": "false",
+      "server_ui_rukzak": "false",
+      "server_ui_rukzak_hide": "true",
+      "stop_value": "107",
+      "timer_ok": "true",
+      "top": "StorageViewer",
+      "tutorial": "false",
+      "no_save_type": "boolean",
+      "stop_event": "107",
+      "stop_event_type": "number"
+    },
+    "after": {
+      "frame": "222",
+      "actor_talking": "false",
+      "can_save": "true",
+      "client_actor_cant_move": "false",
+      "client_biznes_remove_special_item": "false",
+      "client_paused_on_load": "false",
+      "client_save_prohibited": "false",
+      "client_ui_rukzak": "false",
+      "client_ui_rukzak_hide": "true",
+      "close_begin": "1",
+      "close_end": "1",
+      "gameplay": "true",
+      "hud": "true",
+      "indicators": "false",
+      "no_receiver": "true",
+      "no_save": "false",
+      "paused": "false",
+      "precache": "0",
+      "registration_mapped": "true",
+      "registration_observed": "1",
+      "same_viewer": "false",
+      "server_actor_cant_move": "false",
+      "server_biznes_remove_special_item": "false",
+      "server_paused_on_load": "false",
+      "server_save_prohibited": "false",
+      "server_ui_rukzak": "false",
+      "server_ui_rukzak_hide": "true",
+      "stop_value": "107",
+      "timer_ok": "true",
+      "top": "<none>",
+      "tutorial": "false",
+      "no_save_type": "boolean",
+      "stop_event": "107",
+      "stop_event_type": "number"
+    },
+    "stable": {
+      "frame": "223",
+      "actor_talking": "false",
+      "can_save": "true",
+      "client_actor_cant_move": "false",
+      "client_biznes_remove_special_item": "false",
+      "client_paused_on_load": "false",
+      "client_save_prohibited": "false",
+      "client_ui_rukzak": "false",
+      "client_ui_rukzak_hide": "true",
+      "close_begin": "1",
+      "close_end": "1",
+      "gameplay": "true",
+      "hud": "true",
+      "indicators": "true",
+      "no_receiver": "true",
+      "no_save": "false",
+      "paused": "false",
+      "precache": "0",
+      "registration_mapped": "true",
+      "registration_observed": "1",
+      "same_viewer": "false",
+      "server_actor_cant_move": "false",
+      "server_biznes_remove_special_item": "false",
+      "server_paused_on_load": "false",
+      "server_save_prohibited": "false",
+      "server_ui_rukzak": "false",
+      "server_ui_rukzak_hide": "true",
+      "stop_value": "107",
+      "timer_ok": "true",
+      "top": "<none>",
+      "tutorial": "false",
+      "no_save_type": "boolean",
+      "stop_event": "107",
+      "stop_event_type": "number"
+    }
+  },
+  "actual_map_readback": {
+    "storage": "1228",
+    "spot_type": "habar_location_safe",
+    "native_spot_count": "1",
+    "native_id_ok": "true",
+    "native_id_type": "number",
+    "native_id": "1228",
+    "native_get_type": "SKIPPED_UNINITIALIZED_MEMBER",
+    "raw_arg_len": "13",
+    "raw_arg_hex": "cff3f1f2eee920f0feeae7e0ea",
+    "raw_arg_expected": "true",
+    "native_hint_ok": "true",
+    "native_hint_len": "13",
+    "native_hint_hex": "cff3f1f2eee920f0feeae7e0ea",
+    "native_hint_equals_original": "true",
+    "original_map_call_completed": "true",
+    "raw_packet_verification_required": "true"
+  },
+  "saves": [
+    {
+      "name": "safe_probe_seed.scop",
+      "bytes": 3933410,
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+    },
+    {
+      "name": "safe_probe_post.scop",
+      "bytes": 3934657,
+      "sha256": "eee0f8ca7f591122f64188cd096a0c0899659b73e4ddfe5630213061dc5e23e4"
+    },
+    {
+      "name": "safe_probe_withdrawn.scop",
+      "bytes": 3936959,
+      "sha256": "8a62cbb602baccd6c801d54ae346f82a527d3c36abdac3417cdb745b747dd779"
+    },
+    {
+      "name": "safe_probe_post.dds",
+      "bytes": 65664,
+      "sha256": "8f652553660f22e0a75aaa8b95af59dcad1e08854211c5c4539d35d687c68945"
+    },
+    {
+      "name": "safe_probe_withdrawn.dds",
+      "bytes": 65664,
+      "sha256": "ed7bb29fb45870079a5e450100cdda998389a75ee9e8ad0fc5ca2db0589ffad9"
+    }
+  ],
+  "actual_named_post": {
+    "name": "safe_probe_post.scop",
+    "bytes": 3934657,
+    "sha256": "eee0f8ca7f591122f64188cd096a0c0899659b73e4ddfe5630213061dc5e23e4"
+  },
+  "actual_named_final": {
+    "name": "safe_probe_withdrawn.scop",
+    "bytes": 3936959,
+    "sha256": "8a62cbb602baccd6c801d54ae346f82a527d3c36abdac3417cdb745b747dd779"
+  },
+  "actual_token": {
+    "name": "op22_a34_storage.expect",
+    "bytes": 21,
+    "sha256": "394cc6ed624f9f4405caafbca7b9d9bc28ef1e9ba25cf8074dceb02fda1b691a",
+    "text": "A34 1228 39196 40 6"
+  },
+  "source_seed_unchanged": true,
+  "deposit_post_unchanged": true,
+  "deposit_artifacts_archive": {
+    "files": 331,
+    "bytes": 95225032,
+    "all_hashes_unchanged": true
+  },
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "bytes": 8294418,
+      "sha256": "c26b16a9f26d5bf6a8364c50472ad59e83c206a3d1bd4f13bbf4d151f49a2974"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "67c72ee204912ec2d8e27214f982fab6b53ae4b7160bc34700b7b685d5c551a8"
+    }
+  ],
+  "independent_raw_cse": {
+    "verifier_sha256": "baebb2f2b0b15ca6719bed8e2383b67c1338139f6d577a1f7c5e440821b258ec",
+    "result": {
+      "status": "NATIVE_DEPOSIT_COLD_WITHDRAW_PACKET_CUSTODY_PASS",
+      "deposit": {
+        "sha256": "eee0f8ca7f591122f64188cd096a0c0899659b73e4ddfe5630213061dc5e23e4",
+        "objects": 33266,
+        "safe_id": 1228,
+        "old_item_absent": true,
+        "actor_owned": {
+          "1": "device_torch",
+          "2": "device_pda",
+          "6033": "wpn_pm",
+          "6034": "wpn_toz34_short",
+          "6098": "ammo_20x76_buck",
+          "6099": "ammo_9x18_fmj",
+          "39193": "ammo_9x18_pmm",
+          "39194": "ammo_12x76_dart",
+          "39195": "bandage",
+          "39198": "beer_a",
+          "45821": "wpn_pm",
+          "46343": "ammo_12x70_buck",
+          "46344": "medkit",
+          "46345": "bandage",
+          "46346": "bandage",
+          "46848": "medkit"
+        },
+        "wallet_runtime_expected": 40,
+        "group_runtime_expected": 6
+      },
+      "withdrawal": {
+        "sha256": "8a62cbb602baccd6c801d54ae346f82a527d3c36abdac3417cdb745b747dd779",
+        "objects": 33274,
+        "safe_id": 1228,
+        "new_item": {
+          "id": 2503,
+          "section": "energy_drink",
+          "condition": 1.0,
+          "upgrades": [],
+          "mass_flag": 0,
+          "weight": 0.33000001311302185,
+          "radiation": 0.0,
+          "state_sha": "7bb80751fd7036f125ec9b203622ed4f4e8a25ce10a6030c1e3e761fdcfedc82"
+        },
+        "actor_owned": {
+          "1": "device_torch",
+          "2": "device_pda",
+          "6033": "wpn_pm",
+          "6034": "wpn_toz34_short",
+          "6098": "ammo_20x76_buck",
+          "6099": "ammo_9x18_fmj",
+          "39193": "ammo_9x18_pmm",
+          "39194": "ammo_12x76_dart",
+          "39195": "bandage",
+          "39198": "beer_a",
+          "45821": "wpn_pm",
+          "46343": "ammo_12x70_buck",
+          "46344": "medkit",
+          "46345": "bandage",
+          "46346": "bandage",
+          "46848": "medkit",
+          "2503": "energy_drink"
+        }
+      },
+      "note": "Actual original registered callback, native virtual state before and after cold load, and original normal UI flags require separate runtime markers."
+    }
+  },
+  "independent_raw_marshal": {
+    "verifier_sha256": "cd6a530e6789a1972c487ecda8e26bcfc0e5fcf68162a2a641250d30c8a96c9d",
+    "result": {
+      "seed": {
+        "native_save_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+        "native_bytes": 3933410,
+        "native_registry_objects": 33252,
+        "marshal_chunk_bytes": 4796002,
+        "marshal_chunk_sha256": "fb974572e7672950e4f61adea5b0ebbfc4c496eb16385143523ec04c3f0dfc4a",
+        "parsed_values": 114067,
+        "parsed_tables": 16752,
+        "parse_mode": "pure data-only structure; any unsupported executable/persisted type fails closed",
+        "native_virtual_storages_absent": true,
+        "native_storage_config_absent": true,
+        "registered_original_storage_ids": []
+      },
+      "deposit": {
+        "native_save_sha256": "eee0f8ca7f591122f64188cd096a0c0899659b73e4ddfe5630213061dc5e23e4",
+        "native_bytes": 3934657,
+        "native_registry_objects": 33266,
+        "marshal_chunk_bytes": 4797034,
+        "marshal_chunk_sha256": "df3155c26a24328047bbfe534ab0f5edf662c8a84ad2c26097adaef6c3bfba37",
+        "parsed_values": 114177,
+        "parsed_tables": 16757,
+        "parse_mode": "pure data-only structure; any unsupported executable/persisted type fails closed",
+        "physical_safe_id_expected_from_native_packet": 1228,
+        "storage_key": "storage_1228",
+        "registered_original_afar_id": 1228,
+        "registered_afar_count": 1,
+        "original_ui_tool": "string_ui",
+        "virtual_items": [
+          {
+            "section": "energy_drink",
+            "group": 6,
+            "itype": 6,
+            "condition_quantized": 100,
+            "count": 1,
+            "virtual_uuid_sha256": "b5696895ba8aa6d1d69b2e6e43836fb0891106833bc9b271ead5b75a6f3a005d",
+            "original_native_item_ids_absent": true
+          }
+        ],
+        "virtual_tuple_count": 1,
+        "computed_original_capacity_bytes": 24
+      },
+      "withdrawal": {
+        "native_save_sha256": "8a62cbb602baccd6c801d54ae346f82a527d3c36abdac3417cdb745b747dd779",
+        "native_bytes": 3936959,
+        "native_registry_objects": 33274,
+        "marshal_chunk_bytes": 4797802,
+        "marshal_chunk_sha256": "c1691e57d8116c23fa4c4e3f5bda1c0ca6250895fd1efb009aa2a4385663e81f",
+        "parsed_values": 114267,
+        "parsed_tables": 16755,
+        "parse_mode": "pure data-only structure; any unsupported executable/persisted type fails closed",
+        "physical_safe_id_expected_from_native_packet": 1228,
+        "storage_key": "storage_1228",
+        "registered_original_afar_id": 1228,
+        "registered_afar_count": 1,
+        "original_ui_tool": "string_ui",
+        "virtual_items": [],
+        "virtual_tuple_count": 0,
+        "computed_original_capacity_bytes": 0
+      },
+      "status": "ACTUAL_NATIVE_RAW_MARSHAL_DEPOSIT_AND_COLD_WITHDRAW_TUPLE_PASS"
+    }
+  },
+  "independent_raw_map": {
+    "receipt_sha256": "cc1120c618cca37c4c30fafbb01399061cfcabfc33b25dc2a53ec2662dd9e38d",
+    "result": {
+      "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave28_safestorage_a58\\savedgames\\safe_probe_withdrawn.scop",
+      "sha256": "8a62cbb602baccd6c801d54ae346f82a527d3c36abdac3417cdb745b747dd779",
+      "bytes": 3936959,
+      "objects": 33274,
+      "registry_chunk": 9,
+      "registry_offset": 12228585,
+      "registry_bytes": 45544,
+      "boundaries": {
+        "info": {
+          "groups": 39,
+          "end": 6354
+        },
+        "relations": {
+          "groups": 1,
+          "end": 6376
+        },
+        "news": {
+          "groups": 1,
+          "end": 10597
+        },
+        "specific": {
+          "groups": 1361,
+          "end": 44647
+        },
+        "map": {
+          "groups": 1,
+          "records": 1,
+          "start": 44647,
+          "end": 44700,
+          "next_task_groups": 1
+        }
+      },
+      "status": "PASS_NATIVE_SERIALIZED_SAFE_MAP_EMPTY_HINT_AFTER_NATURAL_COLD_WITHDRAW",
+      "direction": "withdraw",
+      "official_run_receipt_sha256": "59f52974e9b348757cf36d07fd05ab384a4a1b68cda81b4d1c51211b9bff034f",
+      "native_log_sha256": "a7de8504e850e6186f7906270fdb34f4cff2aae7863ec9476c42e03750db47f4",
+      "native_exit": 0,
+      "official_frames": 300,
+      "official_errors": 0,
+      "probe_sha256": "3ef50b2940912703b9f7b6295ac2e2f35787bd3cfcd291cb4fb3794daf692af8",
+      "verifier_sha256": "37b505b3ca7ca677a5524712c093807a3847390f9ce46312d9db6e4a96884329",
+      "cold_manifest_sha256": "3472c497700e930d65221521ce917f2754f1de1d47b306ee9e12e97367da6bd2",
+      "deposit_raw_receipt_sha256": "5519d97b02cb9412464a07535bb08e4c4e09e8bea205bbc507c015984cbd3aaf",
+      "deposit_post_sha256": "eee0f8ca7f591122f64188cd096a0c0899659b73e4ddfe5630213061dc5e23e4",
+      "seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "original_empty_authored_text": {
+        "file": "ui_st_op22_root_rus_058_ae0176da7145.xml",
+        "sha256": "ae0176da71451c1c7bb291da1a6017415b5c9f022be4c81e052ab426c75527a2",
+        "raw_hex": "cff3f1f2eee920f0feeae7e0ea",
+        "raw_equals_actual_map_and_runtime_arg": true
+      },
+      "target": {
+        "group": 1,
+        "id": 1228,
+        "spot_type": "habar_location_safe",
+        "user_defined": 0,
+        "reserved": 0,
+        "flags": 161,
+        "serializable": true,
+        "hint_enabled": true,
+        "owner_task_hex": "",
+        "raw_hint_hex": "cff3f1f2eee920f0feeae7e0ea",
+        "raw_len": 13,
+        "raw_sha256": "686af049b773181a39e660943e06082b27c40f7a0ff3574d4881025a8ee82e4a",
+        "registry_record_offset": 44657,
+        "registry_record_end": 44700
+      }
+    }
+  },
+  "confirmed_actual_execution": [
+    "Separate native process loaded exact saved safe+virtual tuple, same safe1228 original manager same, actor wallet40 intact, old ID39196 absent. Real native row hover/registered doubleclick withdrew new ID2503 parent0 condition1.0, virtual empty.",
+    "Original native STOP107 frame222 CloseViewer begin/end once before hide, original flags restored, HUD/gameplay/indicators/receiver/can_save stable after.",
+    "Actual native exact map key count1/id1228 original empty authored CP1251 raw13 equals GetHint, persisted same raw13/flags161. One named final save; all three independent raw CSE, MARSHAL and map PASS. Official native300/0 exit0 in both separate processes."
+  ],
+  "limits": [
+    "Scoped actual safe custody using one authored prerequisite from genuine Cordon save; not full Tolik story or all game mechanics. New native STOP null guard gate robustness candidate separate rebuild required before final normal promotion. Original/reference and normal Wave25/Wave26 a01 untouched. No physical SDL claim."
+  ]
+}

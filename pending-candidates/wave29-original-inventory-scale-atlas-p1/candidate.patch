@@ -1,0 +1,94 @@
+diff --git a/src/xrGame/MainMenu.cpp b/src/xrGame/MainMenu.cpp
+--- a/src/xrGame/MainMenu.cpp
++++ b/src/xrGame/MainMenu.cpp
+@@ -180,7 +180,12 @@
+             Msg("! OP22 invalid selected HUD atlas");
+         }
+     }
+-    if (inv.Enabled()) inv.Commit();
++    if (inv.Enabled())
++    {
++        inv.Commit();
++        if (!CUITextureMaster::ApplyOp22InventoryScaleAtlas())
++            Msg("! OP22 invalid original inventory scale atlas");
++    }
+ }
+ 
+ extern ENGINE_API bool	bShowPauseString;
+diff --git a/src/xrUI/UITextureMaster.cpp b/src/xrUI/UITextureMaster.cpp
+--- a/src/xrUI/UITextureMaster.cpp
++++ b/src/xrUI/UITextureMaster.cpp
+@@ -104,6 +104,62 @@
+     }
+     return true;
+ }
++bool CUITextureMaster::ApplyOp22InventoryScaleAtlas()
++{
++    if (!LegacyUIProfilesEnabled() || !Op22InventoryProfiles().Enabled() || !pSettings ||
++        !pSettings->line_exist("op22_compatibility","legacy_ui_profile_scale_atlas")) return true;
++    const char* gate = pSettings->r_string("op22_compatibility","legacy_ui_profile_scale_atlas");
++    if (!gate || xr_strcmp(gate,"true") != 0) return true;
++    // Original common (not per-skin) inventory atlas. These nine regions
++    // are absent from the current base registry; never replace the whole atlas.
++    CUIXml xml;
++    if (!xml.Load(CONFIG_PATH,"ui\\op22_profiles\\inventory","op22_scale_atlas.xml")) return false;
++    const shared_str file = xml.Read("file_name",0,"");
++    if (!file.size() || xr_strcmp(file.c_str(),"ui\\ui_inventory2") != 0) return false;
++    string_path dds;
++    if (!FS.exist(dds,_game_textures_,file.c_str(),".dds")) return false;
++    struct Region { const char* id; int x,y,w,h; };
++    static constexpr Region authored[] = {
++        {"ui_scale_red_2",1035,965,197,14},
++        {"ui_scale_green_2",1035,986,197,14},
++        {"ui_scale_yellow_2",1035,1007,197,14},
++        {"ui_scale_red_3",1119,697,14,197},
++        {"ui_scale_green_3",1140,697,14,197},
++        {"ui_scale_yellow_3",1161,697,14,197},
++        {"ui_scale_red_21",1035,902,189,13},
++        {"ui_scale_green_21",1035,923,189,13},
++        {"ui_scale_yellow_21",1035,944,189,13},
++    };
++    const int count=xml.GetNodesNum("",0,"texture");
++    if (count != int(std::size(authored))) return false;
++    xr_map<shared_str,TEX_INFO> next;
++    for (int i=0;i<count;++i)
++    {
++        const shared_str id = xml.ReadAttrib("texture",i,"id","");
++        if (!id.size()) return false;
++        const auto* region=std::find_if(std::begin(authored),std::end(authored),
++            [&](const Region& r){ return xr_strcmp(id.c_str(),r.id)==0; });
++        if (region==std::end(authored)) return false;
++        if (xml.ReadAttribFlt("texture",i,"x",-1.f)!=region->x ||
++            xml.ReadAttribFlt("texture",i,"y",-1.f)!=region->y ||
++            xml.ReadAttribFlt("texture",i,"width",-1.f)!=region->w ||
++            xml.ReadAttribFlt("texture",i,"height",-1.f)!=region->h) return false;
++        TEX_INFO t;
++        t.file=file;
++        t.rect.set(float(region->x),float(region->y),float(region->x+region->w),float(region->y+region->h));
++        if (!next.emplace(id,t).second) return false;
++        // Fail closed on a conflicting pre-existing region. Exact existing
++        // registrations are idempotent, unrelated IDs never touched.
++        if (const auto old=m_textures.find(id); old!=m_textures.end())
++        {
++            const auto& a=old->second;
++            if (a.file!=t.file || a.rect.x1!=t.rect.x1 || a.rect.y1!=t.rect.y1 ||
++                a.rect.x2!=t.rect.x2 || a.rect.y2!=t.rect.y2) return false;
++        }
++    }
++    for (auto& entry : next) m_textures.emplace(entry.first,entry.second);
++    return true;
++}
+ void CUITextureMaster::ParseShTexInfo(const char* xml_file)
+ {
+ 	CUIXml						xml;
+diff --git a/src/xrUI/UITextureMaster.h b/src/xrUI/UITextureMaster.h
+--- a/src/xrUI/UITextureMaster.h
++++ b/src/xrUI/UITextureMaster.h
+@@ -39,6 +39,7 @@
+ 	static void ParseShTexInfo			(const char* xml_file);
+ 	static void ParseShTexInfoLegacy	(const char* xml_file); // for SoC
+     static bool ApplyOp22HudAtlas(const Op22UIProfile& profile);
++    static bool ApplyOp22InventoryScaleAtlas();
+ 	static void FreeTexInfo				();
+ 	static void FreeCachedShaders		();
+ 

@@ -1,0 +1,41 @@
+{
+  "status": "SEALED_SOURCE_ONLY_V4_MSG01_COLD_OBSERVE_EXACT_NATIVE_VERIFIER_NO_STAGE_NO_LAUNCH",
+  "prior_parser_sha256": "85b1fe4d74a2b45b1ae2eeb7f5fa3d92f0073a86679186c4ef5315fd799690f6",
+  "new_parser_sha256": "9e4efd5d040975420e951d115f2fa2d8639bcafc6eff11ddcccbff0618694202",
+  "new_parser": "pending-candidates/wave29-full-roster-qualification-plan/verify_full33_v4_msg01_cold_observe_native.py",
+  "source_observer_sha256": "6aeb42346d77a933d6afff06c0da88bc40f1304a170d805d881ae5b4e6dde796",
+  "source_observer_config_overlay_sha256": "b60d635505a118beec41749af056b4ea87af11df6a0887e8554ac0fd3977c66c",
+  "source_plan_index_sha256": "9364aa741a4a21707b0b6a0d72beda626dd5862ca6e8dd18a0f1beffa133940f",
+  "actual_cfg_bound": [
+    {
+      "case": "F33-08",
+      "path": "pending-candidates/wave29-full33-v4-msg01-cold-only-fixture-plan/F33_08_MSG01_COLD_ONLY_SOURCE_PLAN.json",
+      "sha256": "814af3a73a6f189ad64afeba4ff3a54c96671746c5d8b8e35ad37495bcac74ff",
+      "actual_cfg_bound_path": "pending-candidates/wave29-full33-v4-msg01-cold-only-fixture-plan/F33_08_MSG01_COLD_ONLY_CFG_BOUND.json",
+      "actual_cfg_bound_sha256": "9e4de887930c5224a96691490d22abdb6edfd56574717211717137b0b4b3a096",
+      "archived_cfg_sha256": "f98d95ade3988b202061ce379f5f0dcdf3cb88799e6142caa1bc9d0457209d50"
+    },
+    {
+      "case": "F33-15",
+      "path": "pending-candidates/wave29-full33-v4-msg01-cold-only-fixture-plan/F33_15_MSG01_COLD_ONLY_SOURCE_PLAN.json",
+      "sha256": "33b5b72390c98a4a0fe99ae8c2759cbeeb279e63796d1c87cf977951101347c2",
+      "actual_cfg_bound_path": "pending-candidates/wave29-full33-v4-msg01-cold-only-fixture-plan/F33_15_MSG01_COLD_ONLY_CFG_BOUND.json",
+      "actual_cfg_bound_sha256": "447ffa52ecba86a9f116806551e0fb013aad03c6774cdd1e38f44e53737b25c2",
+      "archived_cfg_sha256": "a0067d0ac3215ea12aac508d298453db31813c95e6bc01db890e402bb6119482"
+    }
+  ],
+  "model_results": [
+    {
+      "status": "PASS_PARSER_MODEL_ONLY_NOT_RUNTIME",
+      "case": 8,
+      "checks": 10
+    },
+    {
+      "status": "PASS_PARSER_MODEL_ONLY_NOT_RUNTIME",
+      "case": 15,
+      "checks": 10
+    }
+  ],
+  "actual_native_bin_stage_sha256": null,
+  "scope": "New V4 specific aliases only, exact original V3 committed warm cfg provenance, actual V4 pure equivalent target+one observer gate, exact native constructor path/rect from actual log/300/0/official launch and cfg unchanged. No warm actual observer, no message text/pixels, no production/stage."
+}

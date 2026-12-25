@@ -1,0 +1,203 @@
+{
+  "test": "Wave24 a27 genuine native first quest revised attempt",
+  "status": "PASS actual authored first quest dialogue and observed reward/task/spawns; PARTIAL terminal save not reached; official smoke PASS",
+  "pid": 13264,
+  "started_msk": "2026-12-24T13:51:56.1747911+03:00",
+  "ended_msk": "2026-12-24T13:55:26.3708463+03:00",
+  "elapsed_seconds": 210.1896551,
+  "exit_code": 0,
+  "natural_exit": true,
+  "stage_receipt_sha256": "ec7ae94ad381139d41b1ea57abe294b0051969551a3219acd499cae6c088a301",
+  "launch_receipt_sha256": "ef9ca58c95a7d6a38427eb809298b849547572cdd846345fc3794ead8575f312",
+  "args": "-fsltx fsgame_wave24_questprobe_a27.ltx -r2 -autotest -autotest_warmup 5400 -autotest_frames 300 -autotest_timeout 300 -autotest_hash -autotest_shot 150 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(all/single/alife/new) client(localhost)",
+  "fsgame_sha256": "cdf4f245a531038e87352cb88b59b737c3cfe8dfbbcdc43a5bdaf51b8cf283e1",
+  "profile_initial_empty": true,
+  "log": {
+    "name": "ixray-2026.12.24-13.51.57-denis.log",
+    "bytes": 33487,
+    "sha256": "978454a5668de2d698d25986254e4c4c6402d256d5cc18202de36850956e06fa",
+    "lines": 746,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 13001 ms": [
+        716
+      ],
+      "[OP22 LOADING]": [
+        717
+      ],
+      "[autotest] frames=300 errors=0": [
+        743
+      ],
+      "[autotest] RESULT: PASS": [
+        746
+      ],
+      "FATAL ERROR": [],
+      "SCRIPT RUNTIME ERROR": [],
+      "STACK TRACE": []
+    }
+  },
+  "csv": {
+    "bytes": 20979,
+    "sha256": "6806974e4de3d47997e9d6cd659f80954ebe400f7358eefc99c7c6027db83782",
+    "rows": 300
+  },
+  "probe": {
+    "sha256": "3b0a03ffc8a61d903dbc8e89e4be1e4eee7c7e4ffb43017c634bc167a5a0a262",
+    "native_navigation_requests": 111,
+    "eligible": [
+      "NATIVE_USE_ELIGIBLE npc=6407 center=1.9934 ray=1.9612 pulses=111"
+    ],
+    "talk": [
+      "NATIVE_TALK_OPEN partner=6407 named_questions_answers=true",
+      "NATIVE_TALK_OPEN partner=6407 named_questions_answers=true",
+      "NATIVE_TALK_OPEN partner=6407 named_questions_answers=true",
+      "NATIVE_TALK_OPEN partner=6407 named_questions_answers=true"
+    ],
+    "choices": [
+      "CHOICE_AUTO_TEXT_MATCH step=1 expected_id=zvezdochet_talk_0 actual_number=1 screenshot_frame=1338",
+      "CHOICE_AUTO_TEXT_MATCH step=2 expected_id=zvezdochet_talk_2 actual_number=1 screenshot_frame=1372",
+      "CHOICE_AUTO_TEXT_MATCH step=3 expected_id=zvezdochet_talk_4 actual_number=1 screenshot_frame=1406",
+      "CHOICE_AUTO_TEXT_MATCH step=4 expected_id=zvezdochet_talk_6 actual_number=1 screenshot_frame=1440"
+    ],
+    "presses": [
+      "CHOICE_PRESS step=1 digit=1 dik=30 expected_id=zvezdochet_talk_0 provenance=auto_exact_native_widget screenshot_sha256=verify_after_capture",
+      "CHOICE_PRESS step=2 digit=1 dik=30 expected_id=zvezdochet_talk_2 provenance=auto_exact_native_widget screenshot_sha256=verify_after_capture",
+      "CHOICE_PRESS step=3 digit=1 dik=30 expected_id=zvezdochet_talk_4 provenance=auto_exact_native_widget screenshot_sha256=verify_after_capture",
+      "CHOICE_PRESS step=4 digit=1 dik=30 expected_id=zvezdochet_talk_6 provenance=auto_exact_native_widget screenshot_sha256=verify_after_capture"
+    ],
+    "release": [
+      "CHOICE_RELEASE step=1 ok=true",
+      "CHOICE_RELEASE step=2 ok=true",
+      "CHOICE_RELEASE step=3 ok=true",
+      "CHOICE_RELEASE step=4 ok=true"
+    ],
+    "observed": [
+      "QUEST_STATE_OBSERVED flag=true med=1 pm=1 task_objectives=3 reviewed_choices=4"
+    ],
+    "terminal": [
+      "ZVEZQUEST_DONE PARTIAL reason=postquest_ui_not_closed native_use=true reviewed_choices=4 release_ok=true cleanup=0"
+    ],
+    "fallback_files": 0
+  },
+  "story_observer": {
+    "sha256": "aefe606d5a4981a971c61f923a3e0ce460045f9b98535002d8d49861d5050002",
+    "snapshot_count": 2,
+    "after_quest": [
+      "SNAPSHOT_BEGIN=AFTER_QUEST time=61815 frame=1453 level=l01_escape",
+      "info.x_first_run=true",
+      "info.global_dialogs=true",
+      "info.zvezdochet_talk_start=true",
+      "info.helping_fox=false",
+      "info.kordon_doctor_dialog_start=false",
+      "info.peshera_go=false",
+      "info.arhara_shaxter_start=false",
+      "info.encyclopedy=false",
+      "info.open_door_sidor=false",
+      "info.save_prohibited=false",
+      "info.teleport_started=false",
+      "info.biznes_remove_special_item=false",
+      "info.agroprom_military_case=false",
+      "task.storyline_eliminate_gunslinger=present objectives=3 [0:in_progress,1:in_progress,2:in_progress]",
+      "item.device_pda=count=1 IDs=2:2:device_pda:device_pda0002:parent=0:client_present",
+      "item.snp_pda1=count=0 IDs=",
+      "item.medkit=count=1 IDs=39450:39450:medkit:medkit39450:parent=0:client_present",
+      "item.wpn_pm=count=1 IDs=39449:39449:wpn_pm:wpn_pm39449:parent=0:client_present",
+      "item.snotvornoe_tele=count=0 IDs=",
+      "item.shaxter_tele=count=0 IDs=",
+      "item.esc_wounded_flash=count=0 IDs=",
+      "item.af_dik_1=count=0 IDs=",
+      "item.af_part_monolit=count=0 IDs=",
+      "item.af_power_3=count=0 IDs=",
+      "item.wpn_usas20=count=0 IDs=",
+      "item.exo_military_outfit=count=0 IDs=",
+      "item.wpn_eagle_mark=count=0 IDs=",
+      "item.af_vyvert_green=count=0 IDs=",
+      "item.karta_peschera=count=0 IDs=",
+      "item.device_torch=count=1 IDs=1:1:device_torch:device_torch0001:parent=0:client_present",
+      "item.hand_radio=count=0 IDs=",
+      "story.1=absent",
+      "story.3=5285:m_trader:escape_trader:parent=65535:client_present",
+      "story.4=5937:stalker_antisniper:esc_shustryi:parent=65535:server_only",
+      "story.6=5345:stalker_antisniper:esc_wolf:parent=65535:server_only",
+      "story.9=5376:stalker_antisniper:esc_novice_attacker1:parent=65535:server_only",
+      "story.17=5461:space_restrictor:esc_fabrika_bandit_space_restrictor:parent=65535:client_present",
+      "story.91=absent",
+      "story.9503=6348:stalker_trader:doktor1:parent=65535:server_only",
+      "story.9999=37536:stalker_trader:peshera_shaxter:parent=65535:server_only",
+      "story.9799=absent",
+      "story.17000=absent",
+      "story.17001=absent",
+      "story.17002=absent",
+      "named.esc_zvezdochet=6407:stalker_sakharov:esc_zvezdochet:parent=65535:client_present",
+      "named.doktor1=6348:stalker_trader:doktor1:parent=65535:server_only",
+      "named.escape_trader=5285:m_trader:escape_trader:parent=65535:client_present",
+      "named.esc_wolf=5345:stalker_antisniper:esc_wolf:parent=65535:server_only",
+      "named.peshera_shaxter=37536:stalker_trader:peshera_shaxter:parent=65535:server_only",
+      "named.l01_escape_inventory_box_0003=6130:inventory_box:l01_escape_inventory_box_0003:parent=65535:client_present",
+      "restrictor.buusty_dialog.koshmar_peshera=count=1 IDs=39451:space_restrictor:space_restrictor39451:parent=65535:server_only:pos_exact=true:ini_exact=true:graph_exact=true:node_exact=true",
+      "restrictor.arhara_dialog.moroz_sms=count=1 IDs=39452:space_restrictor:space_restrictor39452:parent=65535:server_only:pos_exact=true:ini_exact=true:graph_exact=true:node_exact=true",
+      "restrictor.arhara_dialog.kanal_sms=count=1 IDs=39453:space_restrictor:space_restrictor39453:parent=65535:server_only:pos_exact=true:ini_exact=true:graph_exact=true:node_exact=true",
+      "restrictor.arhara_dialog.garbage_adren_sms=count=1 IDs=39454:space_restrictor:space_restrictor39454:parent=65535:server_only:pos_exact=true:ini_exact=true:graph_exact=true:node_exact=true",
+      "restrictor.arhara_dialog.gar_naemn_grup1_sms=count=1 IDs=39455:space_restrictor:space_restrictor39455:parent=65535:server_only:pos_exact=false:ini_exact=true:graph_exact=true:node_exact=true",
+      "restrictor.arhara_dialog.lysyi_sms=count=1 IDs=39456:space_restrictor:space_restrictor39456:parent=65535:server_only:pos_exact=true:ini_exact=true:graph_exact=true:node_exact=true",
+      "restrictor.arhara_dialog.sidor_piyn_sms1=count=0 IDs=",
+      "registry_scanned=32814",
+      "SNAPSHOT_END=AFTER_QUEST"
+    ],
+    "restrictor_summary": "six count1 expected phrase6 creations, all exact INI/graph/node, five positions exact and gar_naemn_grup1_sms pos_exact=false; sidor_piyn count0; do not claim seventh or all six positions exact"
+  },
+  "captures": [
+    {
+      "name": "ss_denis_12-24-26_13-52-56_(Кордон)_1.png",
+      "sha256": "8d55ed73efb2d6fa9243aee885ebe23e29fa9fb5436238fd2d65ca11ba15479a",
+      "bytes": 3010436,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "name": "ss_denis_12-24-26_13-52-57_(Кордон)_2.png",
+      "sha256": "246e84655508f0d92956f0dcd8ec31392eb33e517c08b68abd31ca9022e8cae4",
+      "bytes": 3049908,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "name": "ss_denis_12-24-26_13-52-58_(Кордон)_3.png",
+      "sha256": "005962cfa0fb2a6b46d24f7923cfa4da80db416756bf48b23b80d98b58d30384",
+      "bytes": 3124283,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "name": "ss_denis_12-24-26_13-52-59_(Кордон)_4.png",
+      "sha256": "d83dfa1bbc6824afa0dde5a72466d74c279a464a7b812c41d0c0bf163d3eb948",
+      "bytes": 3710130,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    }
+  ],
+  "visual_review": "Actual fourth native PNG independently visualized: original Zvezdochet response, directions to Doctor and final numbered thanks for medkit/advice/PM visible. Other three PNG exact hashes preserved; graph agent independently reviewed as available.",
+  "generated_saves": [
+    {
+      "name": "all.scop",
+      "sha256": "62e3a7e25ac746f561c0b15c2e09b8f9627976be6236a7ac0f2b8d8ecf92e8ee",
+      "bytes": 4089904
+    }
+  ],
+  "limits": [
+    "Only initial all.scop persisted; postquest menu remained open, no F5 or post-dialogue save; a30 follow-up pending.",
+    "Original native quest event via four exact widget text matches and actual accelerator, not state seeding; no fallback command writes or OS input.",
+    "Six created native restrictor identities actual, one position differs, seventh absent; investigate original authored scope before claiming defect.",
+    "Not full campaign, physical control, later quest persistence."
+  ]
+}

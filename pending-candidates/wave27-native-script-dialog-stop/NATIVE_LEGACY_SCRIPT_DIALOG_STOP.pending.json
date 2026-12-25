@@ -1,0 +1,57 @@
+{
+  "schema": "pending-native-patch-v1",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "native_prior_verified_groups": 123,
+  "native_prior_verified_paths": 192,
+  "gate": "legacy_script_dialog_stop",
+  "default": "absent/off; exact true opt-in",
+  "scope": "Original OP STOP only; append unique symbolic107, no START or legacy numeric86/87 remap. Native actual self-sender before removal with same exact registered callback. Same pointer reentrancy/lifetime guard, nested distinct close and stock paths retained. No gamedata/source/build/stage active changes.",
+  "proof": {
+    "path": "docs/WAVE25_A53B_SAFE_STOP_DIALOG_ROOT_CAUSE_VERIFIED.json",
+    "sha256": "c38132f73798a40ea053170b41ea0cdae7bd021c6aa7239980734051a0e4a118"
+  },
+  "patch_sha256": "209ed698522dac660f429f82927380268ffc14d812fb98e4692baa24b72f7771",
+  "files": [
+    {
+      "file": "src/xrGame/ui/UIScriptWnd.cpp",
+      "before_sha256": "a1d16c511f8d01943f31f34ef51617fe9d57c293958c8a5f450f9ec47e4ccbb7",
+      "after_sha256": "60f1451f55cd16412cda3c5cd02de5729ef906ea7588886251a735fba75491de"
+    },
+    {
+      "file": "src/xrGame/ui/UIScriptWnd.h",
+      "before_sha256": "2ca4b1e542a4ecec9efaa2e673602c5715e9c8f21bc3c9ff24a88fee482fbc8a",
+      "after_sha256": "b4c774d0b57e8acd121c0b4713bb11e6d880fc088e3c211d6fa34d0863332d24"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIDialogHolder.cpp",
+      "before_sha256": "ea05c7ec358f6c8f6a593fbb9bb7d38640f5c2c4ae0747165cd69df877d353c9",
+      "after_sha256": "5f209b9b1b8194c9f8e0fdf89ed387a15a2bb9f175783997f1fc3646b12070b4"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIDialogHolder.h",
+      "before_sha256": "75ef144659bad599731f01e1e952b73ac2261a2057ba50bd656d9f4e6a4af7e1",
+      "after_sha256": "bac5eb31e1ea99f85025febc70a1388be1f3a70ef2dbfef185fb9e34092b45a3"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIDialogWnd.cpp",
+      "before_sha256": "2fed7ae28a3cf65632c92a30e9db9fcdef8dc8db46334605fa87547a65a61db5",
+      "after_sha256": "609023f0ff591693ff2ea5bdf53f26884488578cf1af509c8a31d0132222b3d6"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIDialogWnd.h",
+      "before_sha256": "b478ba4e438a33a0ab1ca24529ebfe66ae23e67c1e812bb1a06e140ffb8d7d2d",
+      "after_sha256": "a39f683116b40d0479a65cb3e854ce48fa0bd025c6f1b8b537f81f84dfe69dee"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIMessages.h",
+      "before_sha256": "2e93cd15036b6a96f8d069827afb9e0ac1fe0984cf5ef6bd970e0cf958f7eb25",
+      "after_sha256": "b058cfe11a558a808ca271c09f34c25afbd5c07b2e4b26d8c309f13fd17197c0"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIWindow_script.cpp",
+      "before_sha256": "4f8c11b85938af50b2e698519f55890bf630a2eea9b7afd4bee16a7af7c3a326",
+      "after_sha256": "21b6e42c6507ac7c60143e9b024e7c20fd837aaeb3ed0e4d368821e627bffdcd"
+    }
+  ],
+  "status": "pending source exact replay + enum/export identity; isolated model and native build/runtime approval still required"
+}

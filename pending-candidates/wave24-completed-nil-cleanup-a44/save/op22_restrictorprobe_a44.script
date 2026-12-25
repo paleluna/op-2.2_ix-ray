@@ -1,0 +1,358 @@
+-- Wave24 a44 isolated generic native ALife/restrictor contract, no quest writes.
+local APP="_appdata_ixray_wave24_restrictorprobe_a44"
+local SCRIPTS="_op22_wave24_restrictorprobe_scripts_a44"
+local CONFIG="_op22_wave24_restrictorprobe_configs_a44"
+local MARK=APP.."/op22_restrictorprobe_a44.probe"
+local run={phase="init",done=false,started=false,ticks=0,stable=0,pressed={},enters=0,exits=0,releases=0,pulses=0}
+local ALLOW={kFWD=true}
+local function norm(s)
+    if type(s)~="string" then return "" end
+    s=s:gsub("\\","/"):lower():gsub("/+$","")
+    while s:sub(1,2)=="./" do s=s:sub(3) end
+    return s
+end
+local function guard()
+    local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+    local function exact(n,rel)
+        if not fs:path_exist(n) then return false end
+        local p=norm(fs:update_path(n,""))
+        return p==rel or (root~="" and p==root.."/"..rel)
+    end
+    return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and
+        exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and
+        exact("$screenshots$",APP.."/screenshots") and exact("$logs$",APP.."/logs") and
+        exact("$game_settings$",APP.."/settings") and save_extension()==".scop"
+end
+local function emit(s)
+    assert(guard(),"action probe alias refused")
+    local f=assert(io.open(MARK,"a"));f:write(s.."\n");f:close()
+end
+local function now() return device().dwtime_continual end
+local function frame() return device().frame end
+local function finite(n) return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function point(a)
+    local p=a:position();if not p or not finite(p.x) or not finite(p.y) or not finite(p.z) then return end
+    return {x=p.x,y=p.y,z=p.z}
+end
+local function distance(a,b)
+    return math.sqrt((a.x-b.x)^2+(a.y-b.y)^2+(a.z-b.z)^2)
+end
+local function horizontal(a,b) return math.sqrt((a.x-b.x)^2+(a.z-b.z)^2) end
+local function actor_ready(a)
+    return level.present() and db and db.actor and a and a:id()==0 and a:id()==db.actor:id() and a:alive() and level.name()=="l01_escape" and
+        game_is_running() and app_ready() and device().precache_frame==0 and
+        not game.has_active_tutorial() and not a:is_talking()
+end
+local function live(a)
+    return actor_ready(a) and not device():is_paused()
+end
+local function normal(a)
+    return live(a) and level.is_ui_shown() and not level.main_input_receiver() and
+        not a:has_info("actor_cant_move") and not a:has_info("paused_on_load") and
+        not is_god_mode() and get_console():get_bool("g_no_clip")==false
+end
+local function real(a,mask) return a:get_movement_state(EMovementStates.eReal,mask) end
+local function wish(a,mask) return a:get_movement_state(EMovementStates.eWishful,mask) end
+local function quiet(a)
+    return not real(a,EMoveCommand.mcAnyMove) and not real(a,EMoveCommand.mcSprint) and
+        not real(a,EMoveCommand.mcJumpSeq) and not wish(a,EMoveCommand.mcSprint) and not wish(a,EMoveCommand.mcJump) and not wish(a,EMoveCommand.mcAnyMove)
+end
+local function clear_keys()
+    for _,n in ipairs({"kFWD","kBACK","kL_STRAFE","kR_STRAFE","kLEFT","kRIGHT","kUP","kDOWN","kJUMP",
+        "kCROUCH","kACCEL","kINVENTORY","kQUIT","kUSE","kPDA","kQUICK_SAVE","kQUICK_LOAD","kWPN_FIRE","kWPN_ZOOM"}) do
+        local id=key_bindings[n]
+        if type(id)=="number" and any_binded_key_for_action_pressed_c(id)~=false then return false end
+    end
+    for _,n in ipairs({"DIK_MOUSE_1","DIK_MOUSE_2","DIK_MOUSE_3","DIK_X"}) do
+        local k=DIK_keys[n];if type(k)~="number" or key_state(k)~=false then return false end
+    end
+    return true
+end
+local function bound(name)
+    if not ALLOW[name] then return end
+    local id=key_bindings[name]
+    if type(id)~="number" or level.is_block_action(id)~=false or any_binded_key_for_action_pressed_c(id)~=false then return end
+    for slot=0,1 do
+        local k=bind_to_dik(id,slot)
+        if type(k)=="number" and k>0 and dik_to_bind(k)==id and key_state(k)==false then
+            return k,id
+        end
+    end
+end
+local function release_all()
+    local ok=true;local n=0
+    for k in pairs(run.pressed) do
+        local released=pcall(level.release_action,k);ok=ok and released;n=n+1
+    end
+    run.pressed={}
+    return ok,n
+end
+local function press(name,with_hold)
+    if not guard() or not clear_keys() then return false,"scope_or_physical_input" end
+    local k,id=bound(name);if not k then return false,"binding_or_block" end
+    run.pressed[k]=true
+    local ok,err=pcall(level.press_action,k)
+    if not ok then release_all();return false,tostring(err) end
+    if with_hold then
+        local held,msg=pcall(level.hold_action,k)
+        if not held then release_all();return false,tostring(msg) end
+    else
+        local released=release_all()
+        if not released then return false,"release_error" end
+    end
+    emit(string.format("ACTION_REQUEST name=%s action=%d dik=%d hold=%s frame=%d",name,id,k,tostring(with_hold==true),frame()))
+    return true
+end
+local function condition_safe(a)
+    local hp,rad,psy=a.health,a.radiation,a.psy_health
+    if not finite(hp) or not finite(rad) or not finite(psy) or hp<.25 or rad>.20 or psy<.50 or not a:alive() then
+        return false,"invalid_or_dead_condition"
+    end
+    if a:enemy_see_actor()~=false then return false,"enemy_visibility" end
+    if run.hp and hp<run.hp-.003 or run.rad and rad>run.rad+.015 or run.psy and psy<run.psy-.015 then
+        emit(string.format("CONDITION_ABORT hp=%.9f rad=%.9f psy=%.9f previous_hp_max=%.9f previous_rad_min=%.9f previous_psy_max=%.9f",hp,rad,psy,run.hp,run.rad,run.psy))
+        return false,"actual_damage_or_exposure"
+    end
+    run.hp=math.max(run.hp or hp,hp);run.rad=math.min(run.rad or rad,rad);run.psy=math.max(run.psy or psy,psy)
+    return true
+end
+local function safe_movement(a)
+    local ok,why=condition_safe(a);if not ok then return false,why end
+    local p=point(a);if not p then return false,"invalid_position" end
+    if not amk_anoms or type(amk_anoms.get_nearest_anomaly_for_pos)~="function" or type(amk_anoms.is_anomaly)~="function" or
+        type(db.zone_by_name)~="table" or type(db.creatures)~="table" or type(isAliveEntity)~="function" then return false,"risk_registry_unavailable" end
+    local _,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(a:position())
+    if not finite(d) or d<3 then return false,"registered_anomaly_margin" end
+    for _,z in pairs(db.zone_by_name) do
+        if z and amk_anoms.is_anomaly(z:clsid()) then
+            local q=point(z);if not q or distance(p,q)<6 then return false,"online_anomaly_margin" end
+        end
+    end
+    for _,o in pairs(db.creatures) do
+        if o and o:id()~=a:id() and isAliveEntity(o) then
+            local q=point(o);if not q then return false,"unknown_creature_position" end
+            local d=distance(p,q)
+            if d<1.0 then return false,"collision_margin_"..o:id() end
+            if d<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy) then return false,"hostile_margin_"..o:id() end
+        end
+    end
+    return true
+end
+
+-- Fixture-owned disposable object; original sr_idle condition/dispatch, never a quest flag or reward.
+-- Two real actor boundary crossings: on_actor_inside -> sr_idle@wait_outside, then on_actor_outside -> nil.
+local SID=32024044
+local RADIUS=.22
+local INI="[logic]\nactive = sr_idle\n[sr_idle]\non_actor_inside = sr_idle@wait_outside %=op22_restrictorprobe_a44.on_enter%\n[sr_idle@wait_outside]\non_actor_outside = nil %=op22_restrictorprobe_a44.on_exit%"
+local function idof(o) return o and o.id or -1 end
+local function owned(a)
+    local t={}
+    a:iterate_inventory(function(dummy,item)
+        if item then t[#t+1]=tostring(item:id())..":"..tostring(item:section()) end
+        return false
+    end,a)
+    table.sort(t);return table.concat(t,",")
+end
+local function object_matches(o)
+    return o and o.id==run.id and o:section_name()=="space_restrictor" and o:get_ini_lua_string()==INI
+end
+local function raw_packet(o)
+    local p=net_packet();p:w_begin(0);o:STATE_Write(p)
+    local expected=2+18+#INI+1+8+19
+    if p:w_tell()~=expected then return false,"packet_size" end
+    p:r_seek(2);local g=p:r_u16();p:r_float();p:r_u32();local n=p:r_u32();p:r_u32()
+    local ini=p:r_stringZ();local sid=p:r_u32();local ssid=p:r_u32()
+    local c=p:r_u8();local typ=p:r_u8()
+    if c~=1 or typ~=0 then return false,"shape_count_type" end
+    local x,y,z,rad=p:r_float(),p:r_float(),p:r_float(),p:r_float();local rt=p:r_u8()
+    local valid=p:r_eof() and g==run.gv and n==run.lv and sid==SID and ini==INI and
+        math.abs(x)<.0001 and math.abs(y)<.0001 and math.abs(z)<.0001 and math.abs(rad-RADIUS)<.0001
+    return valid,string.format("graph=%d node=%d story=%d spawnstory=%d count=%d type=%d radius=%.4f restrictor_type=%d exact_ini=%s eof=%s",g,n,sid,ssid,c,typ,rad,rt,tostring(ini==INI),tostring(p:r_eof()))
+end
+local function codec_read(o)
+    local codec=m_netpk.get(o,1);if not codec or not codec:isOk() then return false end
+    local d=codec:get()
+    if type(d)~="table" or not d.shapes or d.shapes:count()~=1 then return false end
+    local v=d.shapes:get(1):getTable()
+    return v.type==0 and v.offset and math.abs(v.offset.x)<.0001 and math.abs(v.offset.y)<.0001 and
+        math.abs(v.offset.z)<.0001 and math.abs(v.radius-RADIUS)<.0001 and d.game_vertex_id==run.gv and d.level_vertex_id==run.lv
+end
+local function scan()
+    local matches,ids=0,0
+    alife():iterate_alife_objects(function(o)
+        if o and o.id==run.id then ids=ids+1;if object_matches(o) then matches=matches+1 end end
+    end)
+    return ids,matches
+end
+local function client_zone()
+    local z=run.id and level.object_by_id(run.id)
+    if not z or z:id()~=run.id then return end
+    return z
+end
+local function callback_facts(actor,zone,expected)
+    if not guard() or run.done or not run.id or not actor or not db.actor or actor:id()~=db.actor:id() or
+        not zone or zone:id()~=run.id then return false end
+    local o=server_object(run.id)
+    if not object_matches(o) then return false end
+    local inside=zone:inside(actor:position())
+    if inside~=expected then return false end
+    return true
+end
+function on_enter(actor,zone)
+    run.enters=run.enters+1
+    local ok=callback_facts(actor,zone,true)
+    local p=actor and point(actor)
+    if not ok or run.enters~=1 or run.outside_samples<3 or run.phase~="move" or not p then run.invalid="callback_enter_bad_state" end
+    if guard() then emit(string.format("NATIVE_SR_IDLE_ENTER id=%s count=%d verified_inside=%s phase=%s displacement=%.5f frame=%d",tostring(run.id),run.enters,tostring(ok),run.phase,p and run.origin and distance(p,run.origin) or -1,frame())) end
+end
+function on_exit(actor,zone)
+    run.exits=run.exits+1
+    local ok=callback_facts(actor,zone,false)
+    if not ok or run.exits~=1 or run.enters~=1 or run.phase~="move" then run.invalid="callback_exit_bad_state" end
+    if guard() then emit(string.format("NATIVE_SR_IDLE_EXIT id=%s count=%d verified_outside=%s phase=%s frame=%d",tostring(run.id),run.exits,tostring(ok),run.phase,frame())) end
+end
+local function finish(reason,pass)
+    if run.done then return end
+    run.done=true;local ok,n=release_all()
+    if guard() then emit(string.format("A44_DONE %s reason=%s id=%s enters=%d exits=%d releases=%d pulses=%d cleanup_keys=%s key_count=%d",pass and "PASS" or "PARTIAL",reason,tostring(run.id),run.enters,run.exits,run.releases,run.pulses,tostring(ok),n)) end
+end
+local function save_exists(name)
+    local f=io.open(APP.."/savedgames/"..name..".scop","rb");if not f then return false end
+    local b=f:read(12);local n=f:seek("end");f:close()
+    return b and #b==12 and b:sub(1,8)=="\255\255\255\255\6\0\0\0" and n and n>12
+end
+local function request_save(a,name)
+    if not u3_utils or type(u3_utils.can_save)~="function" or not u3_utils.can_save() or a:has_info("save_prohibited") then return false,"original_save_gate" end
+    if save_exists(name) then return false,"save_exists" end
+    get_console():execute("save "..name)
+    emit("NATIVE_SAVE_REQUEST "..name.." frame="..frame());return true
+end
+local function create_probe(a)
+    local f=io.open(APP.."/savedgames/restrictor_probe_seed.scop","rb");if not f then return false,"exact_seed_missing" end;local n=f:seek("end");f:close();if n~=3933410 then return false,"exact_seed_length" end
+    if story_object(SID) then return false,"test_story_id_exists" end
+    local p=point(a);local d=device().cam_dir
+    if not p or not d or not finite(d.x) or not finite(d.z) or not finite(d.y) or math.abs(d.y)>.75 then return false,"camera_geometry" end
+    local norm=math.sqrt(d.x*d.x+d.z*d.z);if norm<.3 then return false,"camera_horizontal" end
+    local ray=level.get_target_dist();if not finite(ray) or ray<1.3 then return false,"obstruction" end
+    run.origin=p;run.dx=d.x/norm;run.dz=d.z/norm
+    run.center={x=p.x+.62*run.dx,y=p.y,z=p.z+.62*run.dz}
+    local v=vector():set(run.center.x,run.center.y,run.center.z)
+    run.lv=level.vertex_id(v);run.gv=a:game_vertex_id()
+    if not finite(run.lv) or run.lv<0 or run.lv>=4294967295 or not finite(run.gv) or run.gv<0 or run.gv>=65535 then return false,"vertex_invalid" end
+    local vp=level.vertex_position(run.lv)
+    if not vp or not finite(vp.x) or not finite(vp.y) or not finite(vp.z) or distance(run.center,{x=vp.x,y=vp.y,z=vp.z})>1.5 then return false,"vertex_geometry" end
+    local player_items=owned(a);run.inventory=player_items
+    local se=create("space_restrictor",v,run.lv,run.gv)
+    if not se or not finite(se.id) or se:section_name()~="space_restrictor" then return false,"create_failed" end
+    run.id=se.id
+    se:set_ini_lua_string(INI)
+    se:add_shape(RADIUS)
+    ai:assign_story_id(run.id,SID)
+    if idof(story_object(SID))~=run.id then return false,"story_registration" end
+    local valid,detail=raw_packet(se)
+    local codec=codec_read(se);local ids,matches=scan()
+    emit(string.format("SERVER_CREATE_READBACK id=%d exact_raw=%s exact_codec=%s registry_ids=%d matching=%d center=%.4f,%.4f,%.4f %s",run.id,tostring(valid),tostring(codec),ids,matches,run.center.x,run.center.y,run.center.z,detail))
+    return valid and codec and ids==1 and matches==1,"native_create_readback"
+end
+local function identity_after_release()
+    local current=server_object(run.id);local client=level.object_by_id(run.id)
+    local story=story_object(SID);local ids,matches=scan()
+    local storage=db.storage and db.storage[run.id]
+    local zone=run.name and db.zone_by_name and db.zone_by_name[run.name]
+    return not current and not client and not story and ids==0 and matches==0 and not storage and not zone, 
+      string.format("server=%s client=%s story=%s registry_ids=%d matches=%d storage=%s zone=%s",tostring(current~=nil),tostring(client~=nil),tostring(story~=nil),ids,matches,tostring(storage~=nil),tostring(zone~=nil))
+end
+local function step(a)
+    if run.done or not guard() then return end
+    if not run.started then run.started=true;run.start=now();run.outside_samples=0;emit("A44_BEGIN synthetic disposable restrictor native activation only") end
+    if now()-run.start>120000 then finish("bounded_timeout");return end
+    if run.invalid then finish(run.invalid);return end
+    if run.phase=="init" then
+        if not normal(a) or not quiet(a) or not clear_keys() then run.stable=0;return end
+        local safe,why=safe_movement(a);if not safe then finish(why);return end
+        run.stable=run.stable+1;if run.stable<45 then return end
+        run.phase="wait_client";run.phase_time=now()
+        local ok,reason=create_probe(a);if not ok then finish(reason);return end
+        return
+    end
+    if not normal(a) then finish("native_readiness_lost");return end
+    local p=point(a);if not p then finish("invalid_position");return end
+    if owned(a)~=run.inventory then finish("actor_inventory_changed");return end
+    local ok,why=safe_movement(a);if not ok then finish(why);return end
+    if distance(run.origin,p)>1.35 or math.abs(p.y-run.origin.y)>.22 then finish("movement_bound");return end
+    if run.phase=="wait_client" then
+        local z=client_zone()
+        if not z then if now()-run.phase_time>8000 then finish("client_not_registered") end;return end
+        if z:inside(a:position()) or run.enters~=0 then finish("initial_actor_not_outside");return end
+        run.name=z:name()
+        local registered=db.zone_by_name and db.zone_by_name[run.name]
+        if not registered or registered:id()~=run.id or not db.storage or not db.storage[run.id] then
+            if now()-run.phase_time>8000 then finish("client_binder_registry_absent") end;return end
+        run.outside_samples=run.outside_samples+1
+        if run.outside_samples<5 then return end
+        emit(string.format("CLIENT_REGISTERED id=%d name=%s initial_inside=false outside_samples=%d storage=true",run.id,run.name,run.outside_samples))
+        local saved,why=request_save(a,"op22_a44_pending");if not saved then finish("pending_"..why);return end
+        run.phase="wait_save_before";run.phase_time=now();return
+    end
+    if run.phase=="wait_save_before" then
+        local z=client_zone()
+        if not z or z:inside(a:position()) or run.enters~=0 then finish("outside_before_save_lost");return end
+        if not save_exists("op22_a44_pending") then if now()-run.phase_time>10000 then finish("pending_save_timeout") end;return end
+        emit("NATIVE_SAVE_OBSERVED op22_a44_pending")
+        run.phase="move";run.phase_time=now();run.next_frame=frame()+2;return
+    end
+    if run.phase=="move" then
+        if run.exits==1 then
+            local released=release_all();if not released then finish("input_release_failed");return end
+            local z=client_zone();local st=db.storage and db.storage[run.id]
+            if not z or z:inside(a:position()) or not st or st.active_section~=nil or st.active_scheme~=nil or st.ini_filename~="<customdata>" or st.section_logic~="logic" then finish("native_completed_nil_not_observed");return end
+            emit("NATIVE_COMPLETED_NIL_READBACK id="..run.id.." active_section=nil active_scheme=nil ini=<customdata> logic=logic frame="..frame())
+            run.phase="wait_original_release";run.phase_time=now();return
+        end
+        local z=client_zone();if not z then finish("client_disappeared_before_completion");return end
+        local inside=z:inside(a:position())
+        if run.enters>1 or run.exits>1 then finish("duplicate_callback");return end
+        if next(run.pressed) then
+            local released=release_all();if not released then finish("input_release_failed");return end
+            emit(string.format("MOVE_SAMPLE pulse=%d inside=%s displacement=%.5f enter=%d exit=%d",run.pulses,tostring(inside),distance(p,run.origin),run.enters,run.exits))
+            run.next_frame=frame()+1;return
+        end
+        if now()-run.phase_time>20000 or run.pulses>=110 then finish("boundary_not_reached");return end
+        if frame()<run.next_frame then return end
+        local d=device().cam_dir;local horizontal_norm=d and math.sqrt(d.x*d.x+d.z*d.z)
+        if not horizontal_norm or horizontal_norm<.3 or (d.x*run.dx+d.z*run.dz)/horizontal_norm<.97 then finish("camera_direction_changed");return end
+        local ray=level.get_target_dist();if not finite(ray) or ray<.5 then finish("close_obstruction");return end
+        local sent,err=press("kFWD",true);if not sent then finish(err);return end
+        run.pulses=run.pulses+1
+        if not wish(a,EMoveCommand.mcFwd) then finish("native_wish_missing");return end
+        return
+    end
+    if run.phase=="wait_original_release" then
+        local valid,detail=identity_after_release()
+        if not valid then
+            if now()-run.phase_time>8000 then emit("ORIGINAL_RELEASE_INCOMPLETE "..detail);finish("original_registry_release_incomplete") end
+            return
+        end
+        if not quiet(a) or not clear_keys() then return end
+        if run.releases==0 then run.releases=1;emit("NATIVE_ORIGINAL_AUTO_RELEASE_ABSENT id="..run.id.." observed_disposal=1 manual_release=false "..detail)end
+        if run.enters~=1 or run.exits~=1 then finish("completed_nil_effect_count");return end
+        local saved,why=request_save(a,"op22_a44_released");if not saved then finish("released_"..why);return end
+        run.phase="wait_save_after";run.phase_time=now();return
+    end
+    if run.phase=="wait_save_after" then
+        local valid=identity_after_release();if not valid or run.enters~=1 or run.exits~=1 or run.releases~=1 then finish("post_release_invariant");return end
+        if not save_exists("op22_a44_released") then if now()-run.phase_time>10000 then finish("released_save_timeout") end;return end
+        emit("NATIVE_SAVE_OBSERVED op22_a44_released")
+        finish("dynamic_enter_exit_completed_nil_original_release_pending_and_released_save",true);return
+    end
+end
+function tick(a)
+    if run.done or not guard() then return end
+    if op22_a44_autopause.failed() then finish("original_autopause_failed");return end
+    if not op22_a44_autopause.completed() then op22_a44_autopause.gameplay_ready(a);return end
+    local ok,err=pcall(step,a)
+    if not ok then emit("FIXTURE_ERROR "..tostring(err));finish("exception") end
+end
+function abort(a)
+    if run.started and guard() and not run.done then finish("actor_binder_destroy") end
+end

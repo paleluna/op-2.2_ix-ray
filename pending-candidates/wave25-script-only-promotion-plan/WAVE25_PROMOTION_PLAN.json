@@ -1,0 +1,50 @@
+{
+  "status": "PENDING_WAVE25_SCRIPT_ONLY_A43_SAVE_COLD_PASS_AND_ROOT_APPROVAL_REQUIRED",
+  "scope": "Two OP-specific script changes only, default gate absent/off. Native chain, all prior patches, binaries, main original, all existing saves and test fixtures unchanged. No promotion or deployment. Config true only in explicitly selected new isolated release-candidate config clone after root approval; no diagnostics/observer/autopause fixture hook in normal scripts.",
+  "patch_file_proposed": "patches/op22-gamedata-legacy-dynamic-restrictor-uninitialized-load.patch",
+  "manifest_file_proposed": "patches/GAMEDATA_LEGACY_DYNAMIC_RESTRICTOR_UNINITIALIZED_LOAD.json",
+  "patch_sha256": "8bc19bc5afa4ab73cec6452ecff3405c19dc69ae2fbf3dce77688d3d52f2f792",
+  "source_v2_manifest_sha256": "9d11ed108183b1849179200de8ca4868325085b50cf055a31cbb90a583456631",
+  "files": [
+    {
+      "file": "gamedata/scripts/binders/bind_restrictor.script",
+      "before_sha256": "f7c6a8e9ef4f67517dcff68eee664c2af882d1c52655e892be1e5cd79d4fa1c5",
+      "after_sha256": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c"
+    },
+    {
+      "file": "gamedata/scripts/xr_logic.script",
+      "before_sha256": "098fee48bf44ccdeedba41ba7864771affb7926a93b5867a8c6854167edc9a66",
+      "after_sha256": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b"
+    }
+  ],
+  "verified_current_dev_preimages": true,
+  "normal_scripts_source": "_op22_wave23_npcprobe_scripts_a13",
+  "normal_scripts_count": 704,
+  "normal_scripts_canonical_before": "b07ceaf05a38242b9fc9a01ae02bc9c2402bb554f1a6dba9403d78a40f48f5b1",
+  "normal_scripts_expected_canonical_after": "ce63d094cef56fba9b9ceb92839cb8394220efaf4c1a7b1fcb246869368377d2",
+  "native_chain_groups_expected": 123,
+  "native_chain_unique_paths_expected": 192,
+  "native_chain_verifier_source_sha256": "81699aa474fb5713e16abd219535140cb08fb6e8b48a638e1f647fc9bba55231",
+  "evidence": {
+    "a40_receipt_sha256": "5b8df7d3529c8a5ad28393a39910b7b606027e57fa1eb5d868f7be8a0fa54b8f",
+    "a42_receipt_sha256": "4a58b9c351747d14ae80f9a985f2c6494e636250b49dc9a9278794208218b5fc",
+    "a43_native_save_receipt_sha256": null,
+    "a43_cold_reload_receipt_sha256": null,
+    "model_contracts": 30
+  },
+  "config_gate": {
+    "key": "legacy_dynamic_restrictor_uninitialized_load",
+    "default": "absent or false",
+    "verified_a42_clone_gate_true_system_sha256": "0a75b112eeab6e28f39a4c7d062bcf5caefeac799e8bb16312a019b6a518ce13",
+    "verified_a42_prior_system_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "actual_dev_system_sha256_read_only": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+    "note": "Actual live DEV system hash differs from A30 diagnostic clone; never apply A42 config patch to shared DEV blindly. Clone final approved normal config and rebase sole new flag with exact pre/post canonical hashes; retain existing prior flags and non-test profile. A30 talk XML aliases/FAST intro not release artifacts."
+  },
+  "required_next": [
+    "A43 actual new ordinary save uses exact restored six original IDs and delayed Sidor once, same actor task/gifts, native save packet contains proper initialized metadata for 39459/39460.",
+    "A43 separate cold load from new save preserves same seven restrictors and task/gifts, uses initialized loaded branch not recovery for two IDs, no duplicate delayed Sidor.",
+    "Record exact receipts; root approve promotion. Publish exact scripts-only patch and GAMEDATA manifest in patches; no native ORDER/build modification.",
+    "Read-only deploy_gamedata_exact_patch.py --verify on DEV only. Apply only if explicit final approval, no process and verified current preimages; tool backup/atomic rollback. Alternatively build new isolated clean normal scripts alias only.",
+    "After authorized application, rerun native read-only chain verifier, exact normal script canonical 704 files and previous binary hashes, verify gate default absent/off. No original game writes, no Git commit/push."
+  ]
+}

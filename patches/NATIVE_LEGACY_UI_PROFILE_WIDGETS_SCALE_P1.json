@@ -1,0 +1,56 @@
+{
+  "status": "SCOPED_RUNTIME_VERIFIED_COMPATIBILITY_PATCH",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "files": [
+    {
+      "file": "src/xrGame/MainMenu.cpp",
+      "before_sha256": "7481fb283a37fa2e94554132d00d81e9f99227c00151c8d9ee3b6dbef5f513f4",
+      "after_sha256": "03309693dcfa8d516bf4e30d9d94f14c5c6581b4334386154f468099d06bd4b1"
+    },
+    {
+      "file": "src/xrGame/ui/UIMainIngameWnd.cpp",
+      "before_sha256": "b65385820a5653569d1f3c881d50228d11042df9bea35e7c04fe5820072a98fc",
+      "after_sha256": "b8c076a491bde6ce6cd27f4d787b459031065da7e47ac4a9e48f89224c96a017"
+    },
+    {
+      "file": "src/xrGame/ui/UIMainIngameWnd.h",
+      "before_sha256": "136f10dcee42643603a32080c051ac0be53a0b3048726a0bc8b92d2cd6c78298",
+      "after_sha256": "13cd2c5b7b8bda6517b03468a1e6e7f4b6c1814ee8e5852adb2a9f181e17e29f"
+    },
+    {
+      "file": "src/xrUI/UITextureMaster.cpp",
+      "before_sha256": "c0e2460e5b8bf2afc552c85d576724b55c36c487fc27d38aed5c10a7a32918db",
+      "after_sha256": "57c8c7b2fd3d79e0a81dbfe447a0f5606db31000455c79823f74c0bd721101ab"
+    },
+    {
+      "file": "src/xrUI/UITextureMaster.h",
+      "before_sha256": "a2e9d4fd2a0c05c27c52b86e99c2311de74983a1d1ab7571ea4bed3ff49e4469",
+      "after_sha256": "c2f3016b46e934ef18b14515cea13c04e9a7e9bde7be07fb7918d48a7f8195d3"
+    }
+  ],
+  "patch_sha256": "a9dde5a9c2804f351e1039c28fc0dbc2c1f32f4cc1635aec447f130ac28396b9",
+  "scope": "Original clock native natural minute transitions and exact source readback/visual, absent detector/radiation warnings, exact live mass and display cap, charged Exo hidden warning, actual nine common atlas IDs and actual default vertical/Project X horizontal positive red/green bars. Zero rad empty. Positive detector/belt/low-charge/danger/high-weight actual gameplay not covered; original exact source/model only. No full33 or all gameplay claims. Production pure, no native observer or full33.",
+  "feature_gates": [
+    "legacy_ui_profile_widgets exact true",
+    "legacy_ui_profile_scale_atlas exact true"
+  ],
+  "validation": {
+    "qualification_manifest_sha256": "b2149de7c7529b5659ab5bf3bf6e5745f43f3caec196446dab653a1df1bea6a6",
+    "combined_source_manifest_sha256": "574710b4c5f62d82b7d496a6100de9f3afdc7841356a06051b36ff3ea2cfabc8",
+    "actual_qualified_receipts": {
+      "docs/WAVE29_P1_WIDGET_SCALE_OBSERVER_NATIVE_BUILD_STAGE_VERIFIED.json": "3f58ded24d0c8060e55e2e13da7500b16ef075446cd823144e0de18b5f72ad8c",
+      "docs/WAVE29_P1_WIDGET_SCALE_GATE_OFF_MENU_NATIVE_VERIFIED.json": "002cb95050f067b156b58cb155fdbd8b2a4f921cec202215dd8d5ad006b27bf1",
+      "docs/WAVE29_P1_CORDON_EXO_ACTUAL_WIDGET_KNOWN_STATE_ATLAS_VISUAL_VERIFIED.json": "8a5f3c360dcb1547f8d4bbf588b9186416c9575b6d98c67a88ef7c5ed43bee94",
+      "docs/WAVE29_P1_SCALE_ACTUAL_NATIVE_INSTANCE_CANCEL_APPLY_RAW_CFG_PASS.json": "f0af4079cc8d8b7fa57a8b660891893df61ac984a8957430630522d6cdea57dd",
+      "pending-candidates/wave29-p1-scale-visual-native-regression-a01/P1_ACTUAL_SCALE_NATIVE_PIXEL_INDEPENDENT_VERIFIED.json": "b7aaffe273957daab23ead7e1fbb698a6bd7131a54a5349078559c0b0e43d13c",
+      "docs/WAVE29_P1_PURE_WIDGET_SCALE_NO_OBSERVER_NATIVE_BUILD_STAGE_VERIFIED.json": "622c5f4b618b5b043d55c704a8985da3c3538ba3be2903fab60ddc9c8420bdfb",
+      ".local/reports/runtime/wave29-p1-pure-bin-stage-verified.json": "2f78f6e9add208d99587faa9cf5f7a3eb2fc13145311be77e4d1ebd4884b337a",
+      "docs/WAVE29_P1_PURE_CORDON_NATIVE_PROFILE_SCALE_SMOKE_VERIFIED.json": "aa94b8a10f5b433745cc5dd8265fba1ea5f24b0380e4e238d40221df526756b6",
+      "docs/WAVE29_P1_PURE_NORMAL_SMOKE_ACTUAL_VISUAL_VERIFIED.json": "d2d7459623e77e797ad9e4c140584baad5dd5880eb0a71df66552f7c7d17feb5"
+    }
+  },
+  "prior_native_groups": 125,
+  "prospective_native_groups": 126,
+  "prospective_unique_paths": 206,
+  "prospective_operations": 385
+}

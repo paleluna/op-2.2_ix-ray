@@ -1,0 +1,68 @@
+{
+  "case": "F33-01",
+  "mode": "warm",
+  "reviewer": "max_trade_native",
+  "scope": "Independent actual game PNG review of all ten captures (contact sheet review plus full resolution critical target HUD/inventory). V3 affected Advancer ammo/icon/type legibility actual. Preview/Cancel/Apply through original live selector callbacks; no physical mouse claim. Raw custody/atlas/CFG/native official bound separately; no full gameplay or all-roster claim.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "2f5bed8e166d9dd4876e817748314dbd386bee0c180c88dafe76bffab4a6b804",
+      "visual_reviewed": true,
+      "visual_observation": "Default HUD visible: broad upper-left minimap with yellow 08:23, five quick refs directly underneath, lower-left red health and lower-right ammo icon/type/2/15."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "bb8ef5efa3d68c72001e875ecef86dea6ca4ef1b79664561693bbdb8dc4b50b0",
+      "visual_reviewed": true,
+      "visual_observation": "Default Medium actual bag full-width lower, actor left, weapons center, right belt area; same visible custody row and 7.5/80.0,40 RU, vertical red-green scales."
+    },
+    {
+      "label": "cancel_hud_preview",
+      "sha256": "6eafe9227aff7bb15a8b3fbbd206022110ac869325c1f9720700b1a90738b59d",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Advancer original preview selected from HUD list; preview screenshot and profile description visible, art/options context intact."
+    },
+    {
+      "label": "cancel_inventory_preview",
+      "sha256": "34227cc93b96cd572376691d2454228d807fac0a4c0e3d7255ca22ad875363b6",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Alternative Dark list row and authored dark preview/descriptive text visible; right weapons and lower full-width bag."
+    },
+    {
+      "label": "cancel_hud",
+      "sha256": "dc573acd84bc06429d64a8ac39115a3d207684873ac22821eca72f0b9621614e",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel returns actual Default HUD/map/quick/health/ammo layout, no Advancer visual remains; native save toast visible."
+    },
+    {
+      "label": "cancel_inventory",
+      "sha256": "e8fbff6fbd81598ca3488162eeebf5aa69a4e9a4650488996e38e485873de923",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel returns actual Default Medium original inventory geometry and same visible item row, 7.5/80.0 and 40 RU."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "6eafe9227aff7bb15a8b3fbbd206022110ac869325c1f9720700b1a90738b59d",
+      "visual_reviewed": true,
+      "visual_observation": "Advancer preview selected again; native PNG byte-identical to earlier preview, exact capture reviewed."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "4563a186479f915687f5d1ca301d64343eceba0639a4b5b301b246327b37e3fa",
+      "visual_reviewed": true,
+      "visual_observation": "Alternative Dark preview selected again; original dark preview and same authored description and style list visible."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "ea3fdf0af5a58830ce36ffb88dfe688392fcbcf2fd887ae6b508df4650043e8a",
+      "visual_reviewed": true,
+      "visual_observation": "Actual applied Advancer square top-left map and white clock08:24, lower-left stance and 5 empty refs, lower-right black framed HP/stamina/ammo. Orange ammo icon visible and 12x70 др. (1), 2/15 legible; corrected V3 affected weapon layer visible, no color/geometry issue."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "76713693c055874a0b05414ffd845210ded2049ba0d2051f8cbc7513e2c1b33e",
+      "visual_reviewed": true,
+      "visual_observation": "Actual applied Alternative Dark dark transparent left actor panel and right vertically stacked weapons, full-width lower bag; red/green vertical scales and empty radiation; same actual item row, 7.5/80.0,08:24,40 RU."
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "status": "ACTUAL_F3307_V3_PAIRED_WARM_COLD_PASSIVE_MONITOR_SUMMARY_ONLY",
+  "case": "F33-07",
+  "native_stage_sha256": "b6752266431a93b00ddfd0314bd282ae2d3fcb8d4b6dadc063355f1d52ed7ec0",
+  "helper_sha256": "91ca09686fb559ce51531722d7df28e3f1fa5455cf3e354afe041e850c915656",
+  "prior_warm_single_receipt_sha256": "09edf1e1adf745ca13ae273ad023bada6d5d19ac74be8c2eda27ef41be0d3523",
+  "resource_warning_baseline_sha256": "470d09f4dba96c2fb24738d0d2dbbbd13292bbb2751b8636e7d8a56e4bacccc3",
+  "actual_records": [
+    {
+      "case": "F33-07",
+      "phase": "warm",
+      "pid": 22400,
+      "native_exit": 0,
+      "natural_exit": true,
+      "native_frames": 300,
+      "native_errors": 0,
+      "monitor_samples": 12,
+      "monitor_elapsed_s": 55.004,
+      "zero_unread_bytes": true,
+      "counter_order": [
+        "first",
+        "last",
+        "min",
+        "max",
+        "last_minus_first"
+      ],
+      "counter_trends": {
+        "private_bytes": [
+          3395977216,
+          3683139584,
+          3395977216,
+          3710468096,
+          287162368
+        ],
+        "working_set_bytes": [
+          3140595712,
+          3411857408,
+          3140595712,
+          3445018624,
+          271261696
+        ],
+        "handles": [
+          586,
+          587,
+          586,
+          593,
+          1
+        ],
+        "threads": [
+          82,
+          79,
+          79,
+          83,
+          -3
+        ]
+      },
+      "new_warning_names": {
+        "texture": [],
+        "shader": [],
+        "catalog": []
+      },
+      "baseline_warning_count_deltas": {
+        "texture": {},
+        "shader": {},
+        "catalog": {}
+      },
+      "warning_category_count_deltas": {},
+      "other_atlas_or_unresolved_warnings": [],
+      "authored_abort_count": 0,
+      "native_observer_markers": 0,
+      "atlas_phase_count": 12,
+      "actual_atlas_profiles_region_counts": {
+        "asket_v2": [
+          84
+        ],
+        "default_hud": [
+          84
+        ]
+      },
+      "actual_fixture_terminal_markers": [
+        "P0_UI_DONE PASS_WARM_CANCEL_APPLY actual_original_ui_callbacks=true physical_input_proven=false captures=10 native_profile_and_visual_review_required=true"
+      ],
+      "native_log_sha256": "c6fb8778f07273f51effeccfadd16ecf738d82dfa8bd2ce5a7563145571cfeeb",
+      "actual_probe_sha256": "5e0102ef0031ce3f796f62450d83d963942cb21d948536da897ed5509449df23",
+      "actual_run_status_sha256": "6f8188965b2a40cbd8faf35f7755f1d75904da1b592b9b39553490dee3916fdf",
+      "monitor_session": ".local\\reports\\runtime\\gameplay-monitor\\ixray-monitor-20261224T225115Z-pid22400-32d15d91",
+      "monitor_payload_sha256": {
+        "session.json": "b792893bfe9c40541e1e3c51acf3755da816cfb876871db21000cd7d0d3bcaff",
+        "summary.json": "653dcfbc0323df4482897dcd7856e5564d0acf3b131c1ec5cbc4c19de3a5d831",
+        "samples.csv": "0eb28b762c56c741bd044ae253b4624b205f7b7b05773da5ae47bc012e3ca804",
+        "events.jsonl": "358b4ac932b09a9f3253342c899ac47061b03d36653fa75681afab047d2836fe"
+      },
+      "warning_baseline_sha256": "470d09f4dba96c2fb24738d0d2dbbbd13292bbb2751b8636e7d8a56e4bacccc3",
+      "scope": "Passive diagnostic, exact actual run only. Raw monitor/log retained. Visual/quest/custody and all33 acceptance separate. No optimization, no FPS/leak inference.",
+      "native_build": "Full33 V3 exact candidate",
+      "native_stage_sha256": "b6752266431a93b00ddfd0314bd282ae2d3fcb8d4b6dadc063355f1d52ed7ec0"
+    },
+    {
+      "case": "F33-07",
+      "phase": "cold_restore",
+      "pid": 22856,
+      "native_exit": 0,
+      "natural_exit": true,
+      "native_frames": 300,
+      "native_errors": 0,
+      "monitor_samples": 10,
+      "monitor_elapsed_s": 45.003,
+      "zero_unread_bytes": true,
+      "counter_order": [
+        "first",
+        "last",
+        "min",
+        "max",
+        "last_minus_first"
+      ],
+      "counter_trends": {
+        "private_bytes": [
+          3534966784,
+          3599822848,
+          3534966784,
+          3601444864,
+          64856064
+        ],
+        "working_set_bytes": [
+          3276464128,
+          3338612736,
+          3276464128,
+          3346546688,
+          62148608
+        ],
+        "handles": [
+          588,
+          593,
+          588,
+          593,
+          5
+        ],
+        "threads": [
+          82,
+          82,
+          82,
+          82,
+          0
+        ]
+      },
+      "new_warning_names": {
+        "texture": [],
+        "shader": [],
+        "catalog": []
+      },
+      "baseline_warning_count_deltas": {
+        "texture": {},
+        "shader": {},
+        "catalog": {}
+      },
+      "warning_category_count_deltas": {},
+      "other_atlas_or_unresolved_warnings": [],
+      "authored_abort_count": 0,
+      "native_observer_markers": 0,
+      "atlas_phase_count": 19,
+      "actual_atlas_profiles_region_counts": {
+        "asket_v2": [
+          84
+        ],
+        "default_hud": [
+          84
+        ]
+      },
+      "actual_fixture_terminal_markers": [
+        "P0_UI_DONE PASS_WARM_CANCEL_APPLY actual_original_ui_callbacks=true physical_input_proven=false captures=10 native_profile_and_visual_review_required=true",
+        "P0_UI_DONE PASS_COLD_PERSIST_RESTORE actual_original_ui_callbacks=true physical_input_proven=false captures=6 native_profile_and_visual_review_required=true"
+      ],
+      "native_log_sha256": "65b8e8714aa1885be392297efde1cc23c1d55a28bdece13f330684a0238e4a16",
+      "actual_probe_sha256": "c54056967a82a094539a20033c0995d0f7b4231176488ad0f821f28f1aa3a77f",
+      "actual_run_status_sha256": "78c63951bf560a3049cae42a6b7b2d10e4309f120a9b162da5cf94a84bcbe2df",
+      "monitor_session": ".local\\reports\\runtime\\gameplay-monitor\\ixray-monitor-20261224T225324Z-pid22856-9bf2a185",
+      "monitor_payload_sha256": {
+        "session.json": "ecbea765daefaad55afd6fdd36117e238d312edbe7001567be1dc63b3e3e4594",
+        "summary.json": "d14a083601994234f986166fcf3e2148b37d37bdd6f7c1c5f4949e6d61127bfc",
+        "samples.csv": "5e3178c6aa2fe6a82c80db713755a1502bab2cc00673d2da689120255c6f28a8",
+        "events.jsonl": "2634ec682f24efd5c8a0b7cb066a3157c6a5cafca48049d160bfbbf673769a46"
+      },
+      "warning_baseline_sha256": "470d09f4dba96c2fb24738d0d2dbbbd13292bbb2751b8636e7d8a56e4bacccc3",
+      "scope": "Passive diagnostic, exact actual run only. Raw monitor/log retained. Visual/quest/custody and all33 acceptance separate. No optimization, no FPS/leak inference.",
+      "native_build": "Full33 V3 exact candidate",
+      "native_stage_sha256": "b6752266431a93b00ddfd0314bd282ae2d3fcb8d4b6dadc063355f1d52ed7ec0"
+    }
+  ],
+  "aggregate": {
+    "runs": 2,
+    "native_frames_sum": 600,
+    "native_errors_sum": 0,
+    "actual_monitor_samples_sum": 22,
+    "total_observed_seconds_sum": 100.007,
+    "new_warning_categories": [],
+    "new_exact_resource_or_shader_names": [],
+    "authored_abort_count": 0
+  },
+  "scope": "Actual independent V3 passive monitor pair only, native/log scope; visual and raw/custody/cold gameplay certification separate by designated reviewers. No performance/leak claim."
+}

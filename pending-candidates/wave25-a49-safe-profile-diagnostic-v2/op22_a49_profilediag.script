@@ -1,0 +1,34 @@
+-- A49 passive diagnostic only. No profile invocation, setter, creation, or change to original branch.
+local APP="_appdata_ixray_wave25_safestorage_a49b"
+local seen={}
+local function emit(s)
+ local f=assert(io.open(APP.."/op22_a49_profilediag.probe","a"));f:write(s.."\n");f:close()
+end
+function observe(o,source)
+ if not op22_a34_autopause.guard() then return end
+ local ok,why=pcall(function()
+  assert(source=="fixture" or source=="original","unexpected source")
+  assert(o and type(o.id)=="number","no server ID")
+  local k=source..":"..o.id;if seen[k] then return end
+  local a=db and db.actor;local aid=a and a:id() or -1;local aidcls=a and a:clsid() or -1
+  local aso=aid>=0 and server_object(aid) or nil
+  local aname=aso and aso:name() or "<unavailable>"
+  local asection=aso and aso:section_name() or "<unavailable>"
+  local aprofile=aso and type(aso.profile_name) or "<unavailable>"
+  emit(string.format("PROFILE_CANDIDATE source=%s id=%d name=%q section=%q clsid=%s class_actor=%s class_stalker=%s profile_type=%s actor_id=%s actor_name=%q actor_section=%q actor_clsid=%s actor_profile_type=%s same_actor=%s",source,o.id,tostring(o:name()),tostring(o:section_name()),tostring(o:clsid()),tostring(o:clsid()==clsid.actor),tostring(o:clsid()==clsid.script_stalker),type(o.profile_name),tostring(aid),tostring(aname),tostring(asection),tostring(aidcls),tostring(aprofile),tostring(o.id==aid)))
+  local function compare(label,get,client)
+   local pass,desc=pcall(function()
+    local q=get();if not q then return "present=false" end
+    local qid=client and q:id() or q.id
+    local sec=client and q:section() or q:section_name()
+    return string.format("present=true id=%s name=%q section=%q clsid=%s profile_type=%s same_native_id=%s",tostring(qid),tostring(q:name()),tostring(sec),tostring(q:clsid()),type(q.profile_name),tostring(qid==o.id))
+   end)
+   emit("PROFILE_POINTER_COMPARE source="..source.." candidate_id="..o.id.." lookup="..label.." "..(pass and desc or "lookup_error="..tostring(desc):gsub("[\r\n]"," ")))
+  end
+  compare("server_object",function()return server_object(o.id)end,false)
+  compare("alife_object_true",function()return alife():object(o.id,true)end,false)
+  compare("client_object",function()return level.object_by_id(o.id)end,true)
+  seen[k]=true
+ end)
+ if not ok then pcall(emit,"A49_OBSERVER_ERROR "..tostring(why):gsub("[\r\n]"," "))end
+end

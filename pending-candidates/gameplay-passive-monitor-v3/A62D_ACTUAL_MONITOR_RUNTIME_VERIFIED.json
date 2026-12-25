@@ -1,0 +1,74 @@
+{
+  "status": "ACTUAL_A62D_SCOPED_PASSIVE_MONITOR_PASS_DIAGNOSTIC_MECHANISM_PARTIAL",
+  "pid": 21828,
+  "official_run_receipt": ".local\\reports\\runtime\\wave28-addonprobe-a62d-attach-run-status.json",
+  "official_receipt_sha256": "95a6deddc6f9df0af683ccea4139d949985ac02e7a5470e75a93bd87e1a3e4b4",
+  "native_log_sha256": "00f39ff004828936a91cb85e9386eb9246e9ee40479595a141ab1a972c5e8b61",
+  "monitor_source_sha256": "416c5a65505c226def0d0a560757902eaba4e32ef1fbb86214cf4b25d49f78a8",
+  "local_session": ".local\\reports\\runtime\\gameplay-monitor\\ixray-monitor-20261224T211538Z-pid21828-d5cf633e",
+  "exact_payload_sha256": {
+    "events.jsonl": "b80bdf756cd20df7d17d939e62a240d03f0fde6cc3045d5ef758cc289272cbf9",
+    "samples.csv": "7368e93d7bdbfa5ac222f70fc3b908eccfb8cd60a67543b24452dc7e8acfe45c",
+    "session.json": "e5f0a7c8f8970747a0d035e8209922d2d2d4632b3af82bcbb0dbca582b6164e4",
+    "summary.json": "63284b24aa14d8d4ed2527e96525425a0d3085e4c2c8b0a81889279601f4886f"
+  },
+  "samples": 17,
+  "elapsed_s": 80.006,
+  "zero_unread_bytes": true,
+  "authored_abort_count": 0,
+  "native_official": {
+    "natural_exit": true,
+    "exit_code": 0,
+    "frames": 300,
+    "errors": 0
+  },
+  "actual_counter_ranges": {
+    "private_bytes": {
+      "min": 1268928512,
+      "max": 2210250752,
+      "first": 1268928512,
+      "last": 2204954624
+    },
+    "working_set_bytes": {
+      "min": 1009053696,
+      "max": 1955606528,
+      "first": 1009053696,
+      "last": 1944068096
+    },
+    "handles": {
+      "min": 552,
+      "max": 571,
+      "first": 552,
+      "last": 567
+    },
+    "threads": {
+      "min": 76,
+      "max": 79,
+      "first": 78,
+      "last": 76
+    }
+  },
+  "classified_error_resource_counts": {
+    "monitor_started": 1,
+    "log_found": 1,
+    "error": 9,
+    "error_context": 186,
+    "resource": 32,
+    "save_load": 1,
+    "monitor_stopped": 1
+  },
+  "distinct_error_resource_lines": {
+    "! SpawnManager: failed to spawn [30_mm_mgun] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf": 1,
+    "! SpawnManager: failed to spawn [lightning] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\physics\\lightning.ogf": 1,
+    "! SpawnManager: failed to spawn [medwed_small] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\monsters\\medwed\\mutant_medwed_small.ogf": 1,
+    "! SpawnManager: failed to spawn [playboy12_7] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\dynamics\\devices\\item_delp1.ogf": 1,
+    "! SpawnManager: failed to spawn [stationary_gauss_turret] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf": 1,
+    "! SpawnManager: failed to spawn [stationary_mgun] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf": 1,
+    "! SpawnManager: failed to spawn [stationary_turret] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf": 1,
+    "! Cannot open script file [user.ltx]": 1,
+    "! Can't load nvapi64.dll": 1,
+    "! Bumpmap texture not found": 26,
+    "! Detail texture not found": 6
+  },
+  "scope": "Actual no Watchdog abort outside original guard vs prior A62c 136; native addon call return/installed state still unobserved, no named save, no leak/performance conclusion. No intervention."
+}

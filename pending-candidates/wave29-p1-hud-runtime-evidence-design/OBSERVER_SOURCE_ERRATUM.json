@@ -1,0 +1,21 @@
+{
+  "source_contract_sha256": "31a8e419788a44fb092eefdbcaa97759dcfae4bd789a01898308bd31a42ce4a8",
+  "observer_manifest_sha256": "c1a8e9441705c617d8166f74b5d1eba0ccbfdaa220f627656bcc1d7c375f18bb",
+  "corrections": [
+    {
+      "old_text": "warning parent==m_UIIcons",
+      "actual_contract": "CUIScrollView::AddWindow attaches to m_pad; HasPad(), HasWindow(item), actual child count and native ancestry reach scroll view. Direct parent equality is not expected. Hidden item removed from pad; old stored color can remain.",
+      "source": "src\\xrUI\\Widgets\\UIScrollView.cpp",
+      "sha256": "d0d408bdf12cee12a28ecb9384889ebdf9f0a20168871b360766b47d2b4de815"
+    },
+    {
+      "old_text": "positive danger >= double .7 needs confirm",
+      "actual_contract": "Combined P1 exact postimage uses static_cast<double>(radiation) >= .7 per original reference; verifier must reproduce exact promoted f32 threshold, not approximate .7f.",
+      "combined_sha256": "574710b4c5f62d82b7d496a6100de9f3afdc7841356a06051b36ff3ea2cfabc8"
+    },
+    {
+      "actual_contract": "Bound observer total8 samples/process \u22651500ms, no more than one per actual qualifying frame; per-profile/seed separate native run if additional positive cases. Draw receipt same owner/frame, actual screenshot stable separate. Initial warning geometry may be one frame late until native list layout settles, use stable later sample and screenshot."
+    }
+  ],
+  "scope": "Append-only correction, older design and source candidate intact; no active source/build/stage."
+}

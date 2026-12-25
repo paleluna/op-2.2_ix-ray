@@ -1,0 +1,680 @@
+{
+  "status": "PENDING_SOURCE_ONLY_MECHANICS_LATEST_ORIGINAL_DEFAULT_PROFILE_GEOMETRY_PLAN",
+  "actual_P1_normal": {
+    "path": "C:\\git\\op-2.2_ix-ray\\docs\\WAVE29_P1_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json",
+    "sha256": "69122988dbe61da8c034fa9e93df72922c173f6fdba176d8ffb7cac45903d093",
+    "bytes": 2519
+  },
+  "prospective_Full33_V2_source": {
+    "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave29-original-ui-full33-bridge-source-v2\\manifest.sealed.json",
+    "sha256": "b90fc1fceea388446f5d4babfffd3d06b457fe0013aeb727c18ad5e3ad91411d",
+    "bytes": 158408
+  },
+  "prospective_Full33_V3_source": null,
+  "final_native_bin": null,
+  "full33_scope": "Full33 still pending visual qualification; future V3 exact source/config/bin stage mandatory. Current default_hud/default_medium geometry actual in multiple native F33-01/02/03 baselines. Source metadata exact profile XML, not old base inventory_new. Never transplant coarse old geometry.",
+  "profile_seed": {
+    "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave29-full33-f3301-source-only\\user.ltx.seed",
+    "sha256": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64",
+    "bytes": 193
+  },
+  "native_CUI_anchors": [
+    "src/xrUI/Op22UIProfiles.cpp:138-163,186-190 profile ResolveXml only inventory_new/hud whitelist, trade and talk unchanged base XML.",
+    "src/xrGame/ui/UIInventoryWnd.cpp:304-322 actual root+bag names, :378-386 native bag local under UIBagWnd and physical slot mapping.",
+    "src/xrGame/ui/UIActorMenuBase.cpp:131-174 indexes inventory_slot_wnd/slot by native physical slot, attaches root.",
+    "A60b-v3 controller:325-333 old fixed bounds remain exact only because talk/trade XML still byte-identical to latest base; confirm actual panel and distinct native hover for each newly reviewed screenshot."
+  ],
+  "payloads": {
+    "a61d_inventory_new.xml.metadata_only.postimage": {
+      "sha256": "ef26db00ddfd2e234ecc501d6ad2656486f6d31245be91b8c7ba80eae17a3e07",
+      "bytes": 21619
+    },
+    "a61d_inventory_new_16.xml.metadata_only.postimage": {
+      "sha256": "56a44045740aab2b043077e4f2b31af9192cbb056f06b066dc37666bc3096088",
+      "bytes": 21698
+    },
+    "a61d_inventory_new_21.xml.metadata_only.postimage": {
+      "sha256": "b60bda4de3d31847f4443782aec14028b66b2811e457d134b0f6982d1aba0018",
+      "bytes": 21709
+    },
+    "a64c_inventory_new.xml.metadata_only.postimage": {
+      "sha256": "3312d403232655596db8d523bc66feb43e44931155a29599e99290e7537efbc0",
+      "bytes": 21619
+    },
+    "a64c_inventory_new_16.xml.metadata_only.postimage": {
+      "sha256": "da56f7111c737e9809eeb2f026f464fe2e11ca773c98699a6dea39e485ff2f06",
+      "bytes": 21698
+    },
+    "a64c_inventory_new_21.xml.metadata_only.postimage": {
+      "sha256": "e8432bdb071c1f441bad8f8b90eccd7bd95dfbe9cb73ad7d623960fe4d730834",
+      "bytes": 21709
+    }
+  },
+  "cases": [
+    {
+      "old_fixture": {
+        "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a61c-slot14-lifecycle\\manifest.sealed.json",
+        "sha256": "e051ece15482bec961c8982820174539c4ae4f1976f068a98730ada11e7df185",
+        "bytes": 16760
+      },
+      "proposed_case": "A61d",
+      "proposed_aliases": {
+        "app": "_appdata_ixray_wave29_slot14probe_a61d",
+        "scripts": "_op22_wave29_slot14probe_scripts_a61d",
+        "config": "_op22_wave29_slot14probe_configs_a61d",
+        "fsgame": "fsgame_wave29_slot14probe_a61d.ltx"
+      },
+      "source_scripts_count": 704,
+      "source_scripts_hash": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+      "proposed_scripts_count": 706,
+      "proposed_scripts_hash": "868cf1526ebfad75aba515592c5eca3fefe36e5e05b66dedef0fb6d2f760bd75",
+      "script_alias_metadata_reverse_exact": [
+        {
+          "target": "autopause.script",
+          "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a61c-slot14-lifecycle\\autopause.postimage.script",
+            "sha256": "b5e50932eba0549e2766f4a42bdd254903616c1ad53bad3acb6916e09bda2ed3",
+            "bytes": 5989
+          },
+          "proposed_post_sha256": "b5e50932eba0549e2766f4a42bdd254903616c1ad53bad3acb6916e09bda2ed3",
+          "reverse_exact": true
+        },
+        {
+          "target": "___ixr_engine_callbacks.script",
+          "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a61c-slot14-lifecycle\\___ixr_engine_callbacks.postimage.script",
+            "sha256": "3c74244ab6694611967cfd6b80d5387ab17a83191ed70676134690a9c2a561f2",
+            "bytes": 6595
+          },
+          "proposed_post_sha256": "3c74244ab6694611967cfd6b80d5387ab17a83191ed70676134690a9c2a561f2",
+          "reverse_exact": true
+        },
+        {
+          "target": "binders/bind_actor.script",
+          "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a61c-slot14-lifecycle\\binders_bind_actor.postimage.script",
+            "sha256": "aec2500973354f0f22bf5be245e2163ded1ac7d172b484a4ea9034c393b87671",
+            "bytes": 30137
+          },
+          "proposed_post_sha256": "aec2500973354f0f22bf5be245e2163ded1ac7d172b484a4ea9034c393b87671",
+          "reverse_exact": true
+        },
+        {
+          "target": "op22_a39_autopause.script",
+          "before": null,
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a61c-slot14-lifecycle\\op22_a39_autopause.script",
+            "sha256": "ccbd28bbbff3f9900e4360727024a147739d75bb2bf2bce188590a7df9099e73",
+            "bytes": 6859
+          },
+          "proposed_post_sha256": "c4cdd9f858c1de1eff0b2a317c51326a4b5c9cbb83cc4e0d9ce5753da1584019",
+          "reverse_exact": true
+        },
+        {
+          "target": "op22_a39_slot14_lifecycle.script",
+          "before": null,
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a61c-slot14-lifecycle\\op22_a39_slot14_lifecycle.script",
+            "sha256": "487ee2ce795635fba5b33c54c30c0bcfd418d0134e21cec15ee2f709bd53cb7a",
+            "bytes": 17242
+          },
+          "proposed_post_sha256": "95c87c8a65457a10bda3463b9c6734be7ae4bfa848f0a08417a0ae169fe2ae27",
+          "reverse_exact": true
+        }
+      ],
+      "source_configs_count": 5675,
+      "source_configs_hash": "5ed6e8f1b6ee39dde58eb5d156d4f273a5d3549b592a678faaf80de2f1358f9b",
+      "proposed_configs_count": 5675,
+      "proposed_configs_hash_v2_only": "6bcb9d6ae113ef5b7b3dc455702b7632f02667cb36caada52ca0ff67a6451406",
+      "config_deltas": [
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+          "before": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+          "after": "ef26db00ddfd2e234ecc501d6ad2656486f6d31245be91b8c7ba80eae17a3e07",
+          "payload": "a61d_inventory_new.xml.metadata_only.postimage",
+          "reverse_byte_exact": true,
+          "native_original_logical_geometry": {
+            "root": [
+              0.0,
+              0.0,
+              1024.0,
+              768.0
+            ],
+            "bag_parent": [
+              0.0,
+              355.0,
+              1024.0,
+              412.0
+            ],
+            "bag_list_local": [
+              8.0,
+              34.0,
+              1010.0,
+              382.0
+            ],
+            "bag_list_absolute": [
+              8.0,
+              389.0,
+              1010.0,
+              382.0
+            ],
+            "slot2": [
+              530.0,
+              16.0,
+              126.0,
+              80.0
+            ],
+            "slot14": [
+              370.0,
+              114.0,
+              313.0,
+              96.0
+            ],
+            "cell_size": [
+              32.0,
+              28.0
+            ],
+            "rows": 13,
+            "cols": 31
+          }
+        },
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+          "before": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+          "after": "56a44045740aab2b043077e4f2b31af9192cbb056f06b066dc37666bc3096088",
+          "payload": "a61d_inventory_new_16.xml.metadata_only.postimage",
+          "reverse_byte_exact": true,
+          "native_original_logical_geometry": {
+            "root": [
+              0.0,
+              0.0,
+              1024.0,
+              768.0
+            ],
+            "bag_parent": [
+              0.0,
+              355.0,
+              1024.0,
+              412.0
+            ],
+            "bag_list_local": [
+              8.0,
+              30.0,
+              1010.0,
+              382.0
+            ],
+            "bag_list_absolute": [
+              8.0,
+              385.0,
+              1010.0,
+              382.0
+            ],
+            "slot2": [
+              532.0,
+              15.0,
+              126.0,
+              80.0
+            ],
+            "slot14": [
+              394.0,
+              110.0,
+              234.0,
+              94.0
+            ],
+            "cell_size": [
+              26.0,
+              34.0
+            ],
+            "rows": 11,
+            "cols": 38
+          }
+        },
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+          "before": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+          "after": "b60bda4de3d31847f4443782aec14028b66b2811e457d134b0f6982d1aba0018",
+          "payload": "a61d_inventory_new_21.xml.metadata_only.postimage",
+          "reverse_byte_exact": true,
+          "native_original_logical_geometry": {
+            "root": [
+              0.0,
+              0.0,
+              1024.0,
+              768.0
+            ],
+            "bag_parent": [
+              0.0,
+              352.0,
+              1024.0,
+              412.0
+            ],
+            "bag_list_local": [
+              143.0,
+              28.0,
+              739.0,
+              384.0
+            ],
+            "bag_list_absolute": [
+              143.0,
+              380.0,
+              739.0,
+              384.0
+            ],
+            "slot2": [
+              524.0,
+              17.0,
+              126.0,
+              80.0
+            ],
+            "slot14": [
+              428.0,
+              110.0,
+              313.0,
+              96.0
+            ],
+            "cell_size": [
+              19.0,
+              32.0
+            ],
+            "rows": 12,
+            "cols": 38
+          }
+        }
+      ],
+      "seed_contract": {
+        "source": "_appdata_ixray_wave20_globalwnd_a04/savedgames/12334.scop",
+        "name": "slot14_probe_seed.scop",
+        "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+        "bytes": 3933410
+      },
+      "prior_review_protocol": "A39:seq:frame:verb:exact_full_ID:x:y:actual_native_png_sha256; each of four current screenshots externally independently reviewed, exact actual visible native icon/context label only; no guessed clicks.; actual current native screenshot target reviewed externally, exact SHA/coords, cursor wait distinct frame and actual receiver hover. No CUA required. All four commands only after verified actual screenshot.",
+      "scope": "Source-only rebase plan; new V3 flag/bin not yet bound."
+    },
+    {
+      "old_fixture": {
+        "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a64b-weapon-ui\\manifest.sealed.json",
+        "sha256": "44f375b39212daf13fce97e5c14a3b121e5e79c43e88e6dce5e6f077f2fe6b65",
+        "bytes": 18909
+      },
+      "proposed_case": "A64c",
+      "proposed_aliases": {
+        "app": "_appdata_ixray_wave29_weaponprobe_a64c",
+        "scripts": "_op22_wave29_weaponprobe_scripts_a64c",
+        "config": "_op22_wave29_weaponprobe_configs_a64c",
+        "fsgame": "fsgame_wave29_weaponprobe_a64c.ltx"
+      },
+      "source_scripts_count": 704,
+      "source_scripts_hash": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+      "proposed_scripts_count": 706,
+      "proposed_scripts_hash": "be172f6ca71a05da1eb8a461175ba0c9c48bf0b5307d89e8bd89b0cf6850cf89",
+      "script_alias_metadata_reverse_exact": [
+        {
+          "target": "autopause.script",
+          "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a64b-weapon-ui\\autopause.postimage.script",
+            "sha256": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+            "bytes": 5990
+          },
+          "proposed_post_sha256": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+          "reverse_exact": true
+        },
+        {
+          "target": "___ixr_engine_callbacks.script",
+          "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a64b-weapon-ui\\___ixr_engine_callbacks.postimage.script",
+            "sha256": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+            "bytes": 6596
+          },
+          "proposed_post_sha256": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+          "reverse_exact": true
+        },
+        {
+          "target": "binders/bind_actor.script",
+          "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a64b-weapon-ui\\binders_bind_actor.postimage.script",
+            "sha256": "ec70cfdec703f106645832e702e07d7b253ecb799736efda889fc3be77ce3dd8",
+            "bytes": 30138
+          },
+          "proposed_post_sha256": "ec70cfdec703f106645832e702e07d7b253ecb799736efda889fc3be77ce3dd8",
+          "reverse_exact": true
+        },
+        {
+          "target": "op22_a24b_autopause.script",
+          "before": null,
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a64b-weapon-ui\\op22_a24b_autopause.script",
+            "sha256": "69c8552d72e46a756f519abeb10d5f237ca92c4d429aa2bcc9886f598f8a5bb1",
+            "bytes": 6864
+          },
+          "proposed_post_sha256": "2c20d1663f68f43a7a7443c9412a3a9b9ec89c5707b65fdd16a0b3ee3fa8222c",
+          "reverse_exact": true
+        },
+        {
+          "target": "op22_a24b_weapon_lifecycle.script",
+          "before": null,
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a64b-weapon-ui\\op22_a24b_weapon_lifecycle.script",
+            "sha256": "ea13f66db9e1e53e48e05c8dedc790dcf65ae040eef8675d8822b67ffbfa8fda",
+            "bytes": 23241
+          },
+          "proposed_post_sha256": "47db7418f4e18eaf25fd2372f778d766f8f7d7f8fa856aeff0e826a018cdeeef",
+          "reverse_exact": true
+        }
+      ],
+      "source_configs_count": 5675,
+      "source_configs_hash": "5ed6e8f1b6ee39dde58eb5d156d4f273a5d3549b592a678faaf80de2f1358f9b",
+      "proposed_configs_count": 5675,
+      "proposed_configs_hash_v2_only": "dead99af21bbc9e1a14005800f2b0fd7c904c4418cab0d8f862fa85f13f50517",
+      "config_deltas": [
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+          "before": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+          "after": "3312d403232655596db8d523bc66feb43e44931155a29599e99290e7537efbc0",
+          "payload": "a64c_inventory_new.xml.metadata_only.postimage",
+          "reverse_byte_exact": true,
+          "native_original_logical_geometry": {
+            "root": [
+              0.0,
+              0.0,
+              1024.0,
+              768.0
+            ],
+            "bag_parent": [
+              0.0,
+              355.0,
+              1024.0,
+              412.0
+            ],
+            "bag_list_local": [
+              8.0,
+              34.0,
+              1010.0,
+              382.0
+            ],
+            "bag_list_absolute": [
+              8.0,
+              389.0,
+              1010.0,
+              382.0
+            ],
+            "slot2": [
+              530.0,
+              16.0,
+              126.0,
+              80.0
+            ],
+            "slot14": [
+              370.0,
+              114.0,
+              313.0,
+              96.0
+            ],
+            "cell_size": [
+              32.0,
+              28.0
+            ],
+            "rows": 13,
+            "cols": 31
+          }
+        },
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+          "before": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+          "after": "da56f7111c737e9809eeb2f026f464fe2e11ca773c98699a6dea39e485ff2f06",
+          "payload": "a64c_inventory_new_16.xml.metadata_only.postimage",
+          "reverse_byte_exact": true,
+          "native_original_logical_geometry": {
+            "root": [
+              0.0,
+              0.0,
+              1024.0,
+              768.0
+            ],
+            "bag_parent": [
+              0.0,
+              355.0,
+              1024.0,
+              412.0
+            ],
+            "bag_list_local": [
+              8.0,
+              30.0,
+              1010.0,
+              382.0
+            ],
+            "bag_list_absolute": [
+              8.0,
+              385.0,
+              1010.0,
+              382.0
+            ],
+            "slot2": [
+              532.0,
+              15.0,
+              126.0,
+              80.0
+            ],
+            "slot14": [
+              394.0,
+              110.0,
+              234.0,
+              94.0
+            ],
+            "cell_size": [
+              26.0,
+              34.0
+            ],
+            "rows": 11,
+            "cols": 38
+          }
+        },
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+          "before": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+          "after": "e8432bdb071c1f441bad8f8b90eccd7bd95dfbe9cb73ad7d623960fe4d730834",
+          "payload": "a64c_inventory_new_21.xml.metadata_only.postimage",
+          "reverse_byte_exact": true,
+          "native_original_logical_geometry": {
+            "root": [
+              0.0,
+              0.0,
+              1024.0,
+              768.0
+            ],
+            "bag_parent": [
+              0.0,
+              352.0,
+              1024.0,
+              412.0
+            ],
+            "bag_list_local": [
+              143.0,
+              28.0,
+              739.0,
+              384.0
+            ],
+            "bag_list_absolute": [
+              143.0,
+              380.0,
+              739.0,
+              384.0
+            ],
+            "slot2": [
+              524.0,
+              17.0,
+              126.0,
+              80.0
+            ],
+            "slot14": [
+              428.0,
+              110.0,
+              313.0,
+              96.0
+            ],
+            "cell_size": [
+              19.0,
+              32.0
+            ],
+            "rows": 12,
+            "cols": 38
+          }
+        }
+      ],
+      "seed_contract": {
+        "name": "weapon_probe_seed.scop",
+        "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+        "bytes": 3933410,
+        "source": "_appdata_ixray_wave20_globalwnd_a04/savedgames/12334.scop"
+      },
+      "prior_review_protocol": "A24B:seq:frame:verb:id:x:y:lowercase_native_PNG_sha256. Actual new per-step screenshot and true native ID/condition, 45s each. Distinct later frame/actual receiver hover, receiver same, exact slot pre/post readback, no guessed clicks. 4 reviewed original phases, only named save, cold on exact post/token.",
+      "scope": "Source-only rebase plan; new V3 flag/bin not yet bound."
+    },
+    {
+      "old_fixture": {
+        "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-native-trade-a60b-v3-pending\\A60B_V3_NATIVE_TRADE_MANIFEST.sealed.json",
+        "sha256": "0e546d8d174369424e7ee70cbb720cc4eb548789e29adfc40b70221041b14a54",
+        "bytes": 29392
+      },
+      "proposed_case": "A60c",
+      "proposed_aliases": {
+        "app": "_appdata_ixray_wave29_tradeprobe_a60c",
+        "scripts": "_op22_wave29_tradeprobe_scripts_a60c",
+        "config": "_op22_wave29_tradeprobe_configs_a60c",
+        "fsgame": "fsgame_wave29_tradeprobe_a60c.ltx"
+      },
+      "source_scripts_count": 704,
+      "source_scripts_hash": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+      "proposed_scripts_count": 706,
+      "proposed_scripts_hash": "d4855b7b53083cdaea7fa7a624d6fb4a79e7a12beb78482645b0c37d227dce05",
+      "script_alias_metadata_reverse_exact": [
+        {
+          "target": "autopause.script",
+          "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-native-trade-a60b-v3-pending\\autopause.postimage.script",
+            "sha256": "affe74fc7e67432e18e074c3e49745c2a90177022ed8d38b99b04724ebcb1c34",
+            "bytes": 5989
+          },
+          "proposed_post_sha256": "affe74fc7e67432e18e074c3e49745c2a90177022ed8d38b99b04724ebcb1c34",
+          "reverse_exact": true
+        },
+        {
+          "target": "___ixr_engine_callbacks.script",
+          "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-native-trade-a60b-v3-pending\\___ixr_engine_callbacks.postimage.script",
+            "sha256": "ff36041913cab17b57933df2b3097b118a3512e3d73b9bf825b4a5fafd18b7ac",
+            "bytes": 6595
+          },
+          "proposed_post_sha256": "ff36041913cab17b57933df2b3097b118a3512e3d73b9bf825b4a5fafd18b7ac",
+          "reverse_exact": true
+        },
+        {
+          "target": "binders/bind_actor.script",
+          "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-native-trade-a60b-v3-pending\\binders_bind_actor.postimage.script",
+            "sha256": "2d063372f7d5db3bc5e53e91d6986c17bd89150c80529146d9faae9273f137be",
+            "bytes": 30133
+          },
+          "proposed_post_sha256": "2d063372f7d5db3bc5e53e91d6986c17bd89150c80529146d9faae9273f137be",
+          "reverse_exact": true
+        },
+        {
+          "target": "op22_a55_autopause.script",
+          "before": null,
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-native-trade-a60b-v3-pending\\op22_a55_autopause.script",
+            "sha256": "8b05072aa72e40b19eef09bb58cd04176ff0eeede6dc1067abf941f321d71598",
+            "bytes": 6865
+          },
+          "proposed_post_sha256": "649ef1eef95917141ee4dfc433a87133569d74ea69225567ba1b16c921c4f5d8",
+          "reverse_exact": true
+        },
+        {
+          "target": "op22_a55_native_trade.script",
+          "before": null,
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-native-trade-a60b-v3-pending\\op22_a55_native_trade.script",
+            "sha256": "127b4979e7357164d31dde2a69a79bbfef42777a4579bd08dc210dabb3923a51",
+            "bytes": 39915
+          },
+          "proposed_post_sha256": "de347b1716402af0f8e1cc2cdb913dabeb0ce4863ba6abd071a04ea9ae66ace4",
+          "reverse_exact": true
+        }
+      ],
+      "source_configs_count": 5675,
+      "source_configs_hash": "5ed6e8f1b6ee39dde58eb5d156d4f273a5d3549b592a678faaf80de2f1358f9b",
+      "proposed_configs_count": 5675,
+      "proposed_configs_hash_v2_only": "be3146da32db3cb85a37a3e38e331fba9052a8cf69bcaeddd66242bdb7612239",
+      "config_deltas": [
+        {
+          "target": "ui/trade_16.xml",
+          "before": "f50cd450221cf3351836eaec144b3a45144e5ae844f0d6e8c82679aad10fe777",
+          "after": "6b8a98cd9059f80e70e7e5f07f1fc880d3746016628c85ef53c2058fb947d0ff",
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-native-trade-a60b-v3-pending\\ui_trade_16.postimage.xml",
+            "sha256": "6b8a98cd9059f80e70e7e5f07f1fc880d3746016628c85ef53c2058fb947d0ff",
+            "bytes": 5710
+          },
+          "geometry_unchanged_trade_original": true
+        },
+        {
+          "target": "ui/trade.xml",
+          "before": "12afd15a2f96214db0cd8dad0a47911674bb484851ebf0aea5b4af6d24dfc284",
+          "after": "0b076daa841369d68ea3e8203261fd84be7a1e0cdec1004f78c1b623fc79e175",
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-native-trade-a60b-v3-pending\\ui_trade.postimage.xml",
+            "sha256": "0b076daa841369d68ea3e8203261fd84be7a1e0cdec1004f78c1b623fc79e175",
+            "bytes": 5614
+          },
+          "geometry_unchanged_trade_original": true
+        },
+        {
+          "target": "ui/talk_16.xml",
+          "before": "b766b5f90e38d9ef6489022fc6ef2a405f31cac041c0fbed19226e385ce1a450",
+          "after": "6912927d57bd71f16dd03ab705001ce1b76d9ec75fbc5910bbfd0a626e20dcb0",
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-native-trade-a60b-v3-pending\\ui_talk_16.postimage.xml",
+            "sha256": "6912927d57bd71f16dd03ab705001ce1b76d9ec75fbc5910bbfd0a626e20dcb0",
+            "bytes": 5722
+          },
+          "geometry_unchanged_trade_original": true
+        },
+        {
+          "target": "ui/talk.xml",
+          "before": "3a4f3b260d31ea6d3337d9d760a2b2d74b0266d8f6158f2b17e46043d5788755",
+          "after": "4b9446b51224e7718fca13a9615f183180254f682009b5e416950a13c6237236",
+          "source_payload": {
+            "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-native-trade-a60b-v3-pending\\ui_talk.postimage.xml",
+            "sha256": "4b9446b51224e7718fca13a9615f183180254f682009b5e416950a13c6237236",
+            "bytes": 5635
+          },
+          "geometry_unchanged_trade_original": true
+        }
+      ],
+      "seed_contract": {
+        "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+        "name": "trade_probe_seed.scop",
+        "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+        "bytes": 3933410
+      },
+      "prior_review_protocol": "A55:seq:frame:verb:39198:x:y:<actual SHA256>:actor_offer:partner_offer. Native screenshots actual PNG review, exact unique beer cell and selected Pivo tooltip, both offers; externally hash-verified. Distinct-frame panel/control hover and native click, two clicks in separate frames within <200ms. 1..5 cancellation. Optional exact A55:sale_only:<seed SHA> or A55:sale_buyback:<seed SHA> intent file, cancel PASS required. 6..9 separate sale, 10..13 same actual item optional buyback, 14 Leave. No guessed gate. New exact fresh A60b-v3 alias only; actual candidate eligibility and preserved safety bounds precede any GUI. Independent PNG seq/time correlation only if unique; otherwise no action. Root/child metadata identity and actual restore must verify; no generic CUIDialogWnd equality.",
+      "scope": "Source-only rebase plan; new V3 flag/bin not yet bound."
+    }
+  ],
+  "execution_scope": [
+    "Explicit initial user.ltx default_hud/default_medium from actual standard F33 seed; original settings on, 1920x1080 native R2. Never rely on fallback default(Dark).",
+    "A61d: actual authored slot14 item placement, native exact ID/context Ruck and Equip via old nonce guard, no fixed pixel position. Current logical slot14_16 rect [394,110,234,94], physical item icon from screenshot and readbacks, ruck x8,y385 local->absolute, native current UI/hover then exact token.",
+    "A64c: short shotgun physical slot2 actual rect [532,15,126,80] in _16, real PM45821 exact native condition separates other PM6033, reviewed native context then equip and actual reload/cold raw. No direct state/imaging guess.",
+    "A60c: same exact genuine seed beer39198 and eligibility/safe candidate selection; no forced gate, no money/item setter, actual finite wallet and exact item. Original base trade/talk files unchanged; old guard in_panel must still match actual native clip/widget; no relaxed hazard/owner/price. Cold seed load no intro: do not copy FAST ui_movies unless actual old fixture guard requires exact hash; explicit final review.",
+    "For selected item tokens convert actual 1920x1080 screenshot to virtual x=px*1024/1920,y=py*768/1080, choose clearly within unique correct visible cell or actual context menu, not merely static plan rectangle. Distinct-frame actual hover and same retained/fresh native nonce, no CUA/direct callbacks, no clicks without exact new screenshot SHA/verb/ID/frame.",
+    "Finalizer must rebind new accepted normal pure scripts/full33 V3 config and bin, rehash actual aliases, run syntax Lua/model and raw seed/post/cold verifiers before root GO. Old staged/profile evidence remains frozen."
+  ]
+}

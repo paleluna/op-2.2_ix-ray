@@ -1,0 +1,67 @@
+{
+  "schema": "op22-native-runtime-receipt-v1",
+  "iteration": "A62",
+  "status": "INCONCLUSIVE_PRE_ACTION_SAFETY",
+  "native_official": {
+    "frames": 300,
+    "errors": 0,
+    "exit_code": 0,
+    "natural_exit": true,
+    "elapsed_s": 87.1143002
+  },
+  "manifest": {
+    "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a62-addon-lifecycle\\manifest.sealed.json",
+    "bytes": 12066,
+    "sha256": "50a9015536d2935639fecfacf12837fc3780642d688bc16f99e0312f760c8406"
+  },
+  "records": [
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave28-addonprobe-a62-stage.json",
+      "bytes": 4635,
+      "sha256": "80da73b2980198634801ee4611ff53d97cafa1740e45f648aaf8602eb35b0b45"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave28-addonprobe-a62-attach-launch.json",
+      "bytes": 956,
+      "sha256": "d97ea0a09ade386a34197c3f505e70f3816800f63a037ca7ffa05012b23a25ee"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave28-addonprobe-a62-attach-run-status.json",
+      "bytes": 724,
+      "sha256": "db2625a2fabd8f9a8539b9b088890a1ad8d3d46ce5927dbb492e905629675bdc"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62\\op22_a62_addon.probe",
+      "bytes": 615,
+      "sha256": "e987014e9003ce05e73de6f8a7741a1d0e47417626061d2b90eac78291255f4c"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62\\op22_a62_autopause.probe",
+      "bytes": 466,
+      "sha256": "2dd2cdbe78668b761969550b9ba5d0f7f86695c9fe7d6a8f2eb944e0c6e4674f"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62\\logs\\ixray-2026.12.24-23.03.34-denis.log",
+      "bytes": 32862,
+      "sha256": "cc295cc1d8757e02ce3137f0b7e4382a8a3bb08d82f4d510cde7fe4842af9701"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62\\logs\\autotest.csv",
+      "bytes": 21279,
+      "sha256": "5f03506c58b4809179e75c433d50d87d39ad6b7ca51613601b756d9690791b05"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62\\savedgames\\addon_probe_seed.scop",
+      "bytes": 3939915,
+      "sha256": "af2ef53465e16fb53b7882c2c426dc44ae189eb2c897a8200a121912ee7b6ced"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave24_caveprobe_a25\\savedgames\\cave_probe_collected.scop",
+      "bytes": 3939915,
+      "sha256": "af2ef53465e16fb53b7882c2c426dc44ae189eb2c897a8200a121912ee7b6ced"
+    }
+  ],
+  "seed_only": true,
+  "safety_cause": "Independently parsed genuine actor HP 5.20%, below minimum 27%; no lowering guards. Probe conjunct failed before any transfer or attach; no named save or cold launch. No native addon compatibility verdict.",
+  "normal_a01_empty": true
+}

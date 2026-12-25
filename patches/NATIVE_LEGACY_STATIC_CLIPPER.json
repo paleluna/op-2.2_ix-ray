@@ -1,0 +1,23 @@
+{
+  "scope": "native legacy CUIStatic per-widget clip flag and actual nested scissor covering texture children text; state exact active UI, no explicit rect API",
+  "patch_sha256": "688228ec895c63a9afa16229bd163568fcd8c8f0c2126a85a4d03fba37794a81",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "requires_legacy_safe_ui_active_bindings": "032be00445169310145ec37c1a44a6b7e742f9dfa8d0c41aac050676e2273a59",
+  "files": [
+    {
+      "file": "src/xrUI/Widgets/UIStatic.h",
+      "before_sha256": "5567b2c91b5ce3e353bb15d6346e110a73e7081b8d3303e96b55b55bb39e99bf",
+      "after_sha256": "2945e919609930681553a4ce603f0e3180c5c681ef2f3e925210446ccbfb4ae3"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIStatic.cpp",
+      "before_sha256": "61288d4cf5b2f07bc8c1e4f683a5402a8232b3eeba9fce92313ae087769196f8",
+      "after_sha256": "fb55e1667902834f7f423901488274d6cf8c2871eef506fe509c8797eac486a7"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIStatic_script.cpp",
+      "before_sha256": "62fa089a22ccd017d6908e843a653b194487bf9d18bd61d58cbe7f6db96d7101",
+      "after_sha256": "eb7439384cc649a40a03eca1f89f915ded70ce41ea3218a834ba2131afdf91d2"
+    }
+  ]
+}

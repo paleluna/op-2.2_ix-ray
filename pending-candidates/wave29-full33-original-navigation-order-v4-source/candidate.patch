@@ -1,0 +1,46 @@
+diff --git a/src/xrGame/ui/UIMainIngameWnd.cpp b/src/xrGame/ui/UIMainIngameWnd.cpp
+--- a/src/xrGame/ui/UIMainIngameWnd.cpp
++++ b/src/xrGame/ui/UIMainIngameWnd.cpp
+@@ -807,6 +807,22 @@
+ 	m_navigationHud->DrawNavigationHud();
+ }
+ 
++namespace
++{
++bool Op22OracleNavigationAfterRoot()
++{
++    // Original OP HUD draws its ordinary root children before the zone map.
++    // Only the verified Oracle composite hides the original map clock in IX.
++    if (!pSettings || !LegacyUIProfilesEnabled() || !LegacyUIFullRosterEnabled() ||
++        !pSettings->line_exist("op22_compatibility", "legacy_ui_profile_navigation_draw_order")) return false;
++    const char* gate = pSettings->r_string("op22_compatibility", "legacy_ui_profile_navigation_draw_order");
++    if (!gate || xr_strcmp(gate, "true") != 0) return false;
++    const auto* profile = Op22HudProfiles().Applied();
++    const char* name = profile ? profile->GetName() : nullptr;
++    return name && xr_strcmp(name, "oracle_new") == 0;
++}
++}
++
+ void CUIMainIngameWnd::Draw()
+ {
+ 	CActor* pActor = Level().CurrentViewEntity() ? Level().CurrentViewEntity()->cast_actor() : nullptr;
+@@ -841,12 +857,18 @@
+ 	UIMotionIcon->SetNoise((s16)(0xffff&iFloor(pActor->m_snd_noise*100)));
+ 	UIMotionIcon->Draw();
+ 
+-	DrawNavigationHud();
++    const bool op22NavigationAfterRoot = Op22OracleNavigationAfterRoot() &&
++        m_op22LegacyProfileWidgets && m_op22HudClock && UIZoneMap && !IsCompassBarMode();
++    if (!op22NavigationAfterRoot)
++        DrawNavigationHud();
+ 
+ 	bool tmp = UIMotionIcon->IsShown();
+ 	UIMotionIcon->Show(false);
+ 	CUIWindow::Draw();
+ 	UIMotionIcon->Show(tmp);
++
++    if (op22NavigationAfterRoot)
++        DrawNavigationHud();
+ 
+ 	RenderQuickInfos();		
+ }

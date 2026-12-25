@@ -1,0 +1,86 @@
+{
+  "status": "NATIVE_FULL33_V4_MSG01_TEST_ONLY_BUILD_STAGE_PASS_AND_EXACT_SOURCE_REVERSED_NO_RUNTIME_OR_REGISTRATION",
+  "schema": "op22-native-build-stage-durable-v1",
+  "records": [
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\wave29-full33-v4-msg01-source-stage.json",
+      "bytes": 2081,
+      "sha256": "1cc5be7668e74eb45d35f38f92147d3427d11c5e8ccebff4b5efb288e263a725"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\wave29-full33-v4-msg01-build-launch.json",
+      "bytes": 785,
+      "sha256": "d36a2221174d707af0ccf3463c4514bcd6d2900c49933e5068ecd80d9206c528"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\wave29-full33-v4-msg01-build-status.json",
+      "bytes": 840,
+      "sha256": "5e7beb2cfcea6dab9793651507fd0de9908671c089324abd60178d0e4fc0c3c8"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\wave29-full33-v4-msg01-build-verified-r1.json",
+      "bytes": 4789,
+      "sha256": "a3a1ce795d217e6d987ed96f20de82159efa00d428c948e3b7cca9aedf51890b"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\wave29-full33-v4-msg01-build-verified.json",
+      "bytes": 5347,
+      "sha256": "2a22fc57cd29610165d17fa3e56adbd85dbfec16792bfe2936ce063875270e94"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-full33-v4-msg01-bin-stage-raw.json",
+      "bytes": 9222,
+      "sha256": "521ccf6272b80d71fdbfb47ec60ff36df332553fa7dd0c6d05273c1711528bfe"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-full33-v4-msg01-bin-stage-verified.json",
+      "bytes": 22858,
+      "sha256": "fca08859e0d84cc6abe48bb94b48a188789a124864f56abe1a6bd398026b81b3"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\wave29-full33-v4-msg01-source-reversed.json",
+      "bytes": 1736,
+      "sha256": "5541ba9edaf9a7a35588d6f958932be093e9a96536b9ccedd036a7ea643c7f32"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\20261225-025001-build.log",
+      "bytes": 3874,
+      "sha256": "0bfa0e88c21c027bf5ba3c2f915f3da7ddf599d8ecb57611b45d3d71a7359517"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-full33-v4-bin-stage-verified.json",
+      "bytes": 21894,
+      "sha256": "96b5199f49d9786062419811c3ac9855d3386ecd6cd5e625cf76b42222021fc5"
+    }
+  ],
+  "native_build": {
+    "exit0": true,
+    "elapsed_seconds": 83.7224332,
+    "finished": "2026-12-25T02:51:25.2294430+03:00",
+    "fresh_xrGame": true,
+    "official_full_solution": true
+  },
+  "observer_bin": {
+    "path": "C:\\project\\\u041e\u041f-2.2. dev\\bin_ixray_wave29_full33_ui_profiles_v4_msg01_observer_candidate_a01",
+    "files": 58,
+    "bytes": 801177579,
+    "PE_PDB_pairs": 9,
+    "changed_from_pure_V4": {
+      "xrGame.dll": {
+        "old": "b23e3a9a9b2ad8ae2be7ce2791b3f8ce4eee0a901cf810325c3efdbcd58b988f",
+        "new": "0b9312c0261436033e2cf0c52945ea7fc6d331ca382a71cd6ec5b0b836bafbdd"
+      },
+      "xrGame.pdb": {
+        "old": "9813ecd38125300473e918e73ef58324f10437e97a8dbbbaf0d56dd7fa338a1e",
+        "new": "85b876f7c96be4207ae8de60fb5b869a9bb3c32e05b7c4ae9757db5f01ae9b51"
+      }
+    },
+    "unchanged_from_V4": 56
+  },
+  "observer_source_exact_reverse": true,
+  "pure_V4_bin_pristine": true,
+  "canonical_native_126_206_385_preserved": true,
+  "prior_patches_415_preserved": true,
+  "scope": "Test-only native messages constructor observer for exact two fresh aliases, no state writes. Isolated actual cold_observe tests still pending. Source restored exactly to pure V4; observer never ship or register.",
+  "timestamp": "2026-12-25T02:53:22.603159+03:00"
+}

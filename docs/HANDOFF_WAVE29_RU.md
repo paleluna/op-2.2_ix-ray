@@ -34,3 +34,9 @@ git clone https://github.com/ixray-team/ixray-1.6-stcop.git .local/ixray-source
 git -C .local/ixray-source checkout --detach ebfe2458295a73b4e3e1c011576a5f621f629ce4
 python tools/verify_native_patch_chain.py --restore-clean
 ~~~
+
+## Постоянный интерактивный путеводитель проекта
+
+После переноса Git-репозитория запустить `OPEN_GUIDE.cmd` или открыть [guide/index.html](../guide/index.html) двойным щелчком. Путеводитель автономный и не требует установки сервера. Настроить локальные пути DEV и оригинала в настройках путеводителя. Содержимое строится из существующих отчетов, графов, исходных документов и истории Git; не считать кандидаты подтвержденным прохождением.
+
+После каждого значимого этапа адаптации обязательны обновление первичных отчетов, пересборка `python -B tools/build_guide.py` и проверка `python -B tools/verify_guide.py`. Для галереи передавать только подтвержденные локальные пути игровых файлов после завершения копирования; не изменять игру. Полный порядок: [guide/MAINTENANCE_RU.md](../guide/MAINTENANCE_RU.md) и [AGENTS.md](../AGENTS.md).

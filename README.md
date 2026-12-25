@@ -1,3 +1,7 @@
+[Открыть путеводитель проекта (локальный HTML)](guide/index.html) · [Инструкция сопровождения](guide/MAINTENANCE_RU.md) · [Актуальная передача Wave29](docs/HANDOFF_WAVE29_RU.md)
+
+**Локальный запуск:** двойной щелчок по `OPEN_GUIDE.cmd` или `guide/index.html`. Без интернета. Путеводитель пересобирается из проекта: `python -B tools/build_guide.py`, проверка: `python -B tools/verify_guide.py`.
+
 [Начать здесь — Wave19, перенос на новый ПК и текущий вылет](docs/HANDOFF_WAVE19_RU.md)
 
 # OP-2.2 → IX-Ray compatibility research graph

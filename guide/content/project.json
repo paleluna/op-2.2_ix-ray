@@ -1,0 +1,2801 @@
+[
+  {
+    "id": "guide-overview",
+    "title": "Что уже сделано и где мы сейчас",
+    "section": "home",
+    "subsection": "Текущее состояние",
+    "category": "Текущее состояние",
+    "status": "partial",
+    "priority": "P0",
+    "summary": "Wave29 Full33 V4 — актуальная квалифицированная сборка интерфейса; общая готовность игры ещё не подтверждена.",
+    "body": "Цель проекта — новая полноценная кампания ОП-2.2 на IX-Ray, а не только запуск главного меню. Старые сохранения оригинального ОП не входят в область адаптации.\n\nНа 25.12.2026 зафиксированы 127 нативных групп, 207 путей, 391 последовательное изменение и 66 групп gamedata. Старые этапы сохраняются для диагностики и не являются новой текущей сборкой.\n\n- UI: 18 HUD и 15 вариантов инвентаря, 34 последних принятых фазы переключений и повторных запусков; отдельные точечные тесты V4 завершены.\n- Механики: есть реальные подтверждения перехода Кордон → Пещера, сейфов, диалогов, отдельных сохранений, аптечки и радиации. Это не сертификат прохождения всей кампании.\n- Следующий обязательный тест A61d: холодная загрузка сохранения со слотами, затем обычный чистый запуск V4, сохранение, повторная загрузка и регрессии.\n\nНе считайте число патчей или тестов процентом готовности. Смотрите последние записи журнала в его конце: верхние разделы содержат архивные контрольные точки.",
+    "details": {
+      "Актуальный этап": "Wave29 Full33 V4 normal a01",
+      "Статус": "Квалифицированный этап размещения файлов, не полный игровой тест",
+      "Точка продолжения": "A61d cold; потом чистая V4 и ключевые регрессии",
+      "Источники": "Актуальный handoff и CURRENT_WORK (последние записи)"
+    },
+    "tags": [
+      "Wave29",
+      "Full33",
+      "прогресс",
+      "совместимость"
+    ],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Текущий перенос и следующий тест",
+        "href": "../docs/HANDOFF_WAVE29_RU.md"
+      },
+      {
+        "label": "Журнал проекта",
+        "href": "../compatibility-audit/CURRENT_WORK.md"
+      },
+      {
+        "label": "Матрица проверок",
+        "href": "../compatibility-audit/LATEST_VERIFICATION_MATRIX.md"
+      },
+      {
+        "label": "Область приёмки",
+        "href": "../compatibility-audit/PORT_ACCEPTANCE_SCOPE.md"
+      }
+    ],
+    "related": [
+      "guide-normal-launch",
+      "guide-acceptance",
+      "guide-next-step",
+      "guide-full33"
+    ]
+  },
+  {
+    "id": "guide-next-step",
+    "title": "Ближайшие задачи после переноса",
+    "section": "home",
+    "subsection": "Ближайшие задачи",
+    "category": "Ближайшие задачи",
+    "status": "pending",
+    "priority": "P0",
+    "summary": "Проверить перенесённый набор, холодную A61d и затем нормальный запуск; не накатывать Wave20 заново.",
+    "body": "Порядок работы:\n1. Убедиться, что перенос завершён; сверить SHA256 бинарников, fsgame, конфигов, скриптов и тестовых сохранений. Основную установку не трогать.\n2. Провести A61d cold на отдельном тестовом профиле. Исправлять расхождения только при реальном доказательстве.\n3. Провести чистый нормальный V4 smoke с оригинальным вступлением, обычным управлением, F5 и отдельной загрузкой.\n4. Перепроверить quickdrag/quickuse, ремонт, торговлю, установку аддонов, экзоскелет и контейнеры, также родные предупреждения HUD.\n5. Снять измеримые показатели задержек, загрузки и памяти. Поздний ALife/сюжет/фотоаппарат — отдельный этап после механических проверок, в соответствии с актуальным планом владельца.\n\nОбычный профиль должен дожидаться разрешённого старта; искусственные тестовые сохранения в него не переносить.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Handoff A61d",
+        "href": "../docs/HANDOFF_WAVE29_RU.md"
+      },
+      {
+        "label": "Актуальная стартовая точка",
+        "href": "../compatibility-audit/STORY_NAVIGATION/START_HERE.md"
+      },
+      {
+        "label": "Отчёт A61d",
+        "href": "../docs/WAVE29_FINAL_V4_A61D_NATIVE_SLOT14_CONTEXT_HOTKEY_SAVE_VERIFIED.json"
+      }
+    ],
+    "related": [
+      "guide-cold-a61d",
+      "guide-save-profile",
+      "guide-performance",
+      "guide-story-runtime"
+    ]
+  },
+  {
+    "id": "guide-acceptance",
+    "title": "Что означает «игра адаптирована»",
+    "section": "home",
+    "subsection": "Прогресс адаптации",
+    "category": "Прогресс адаптации",
+    "status": "reference",
+    "priority": "",
+    "summary": "Различаем подготовленный патч, сборку, локальную проверку, игровой эксперимент и полную приёмку.",
+    "body": "Стабильный результат — чистая новая кампания на IX-Ray с работоспособными важными механиками, корректным сохранением и загрузкой, естественным прохождением сюжета и без вмешательства в оригинальную игру.\n\n- Подготовлено: есть найденный контракт и изменение либо кандидат; это ещё не работающая механика.\n- Проверено статически: исходные пути, SHA, формат или модель совпадают, однако игру этим не доказали.\n- Нативно проверено: конкретный процесс и сценарий подтвердили конкретное действие, указанная граница теста остаётся.\n- Полностью принято: пройдены все заранее объявленные регрессии и игровые условия, без искусственных флагов.\n\nНе скрывать ошибку пустой заглушкой, ложным callback или глобальным отключением функции. Старые ОП .sav исключены; новые IX-Ray .scop обязательны.",
+    "details": {},
+    "tags": [
+      "PASS",
+      "PARTIAL",
+      "scope",
+      "качество"
+    ],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Область проекта",
+        "href": "../compatibility-audit/PORT_ACCEPTANCE_SCOPE.md"
+      },
+      {
+        "label": "Матрица подтверждений",
+        "href": "../compatibility-audit/LATEST_VERIFICATION_MATRIX.md"
+      },
+      {
+        "label": "README",
+        "href": "../README.md"
+      }
+    ],
+    "related": [
+      "guide-overview",
+      "guide-test-evidence",
+      "guide-api"
+    ]
+  },
+  {
+    "id": "guide-normal-launch",
+    "title": "Ручной запуск Wave29 Full33 V4",
+    "section": "launch",
+    "subsection": "Запуск игры",
+    "category": "Запуск игры",
+    "status": "pending",
+    "priority": "P0",
+    "summary": "Обычный профиль a01 подготовлен и квалифицирован по размещению файлов; фактического запуска на нём ещё нет.",
+    "body": "Используйте только после завершения переноса, проверки файлов и согласованной готовности. В PowerShell перейдите в актуальную DEV-папку. Замените значение $Dev своим путём, например через настройки путеводителя можно скопировать папку. Команда работает из DEV-каталога.\n\nНе запускайте старые Wave15/19/25/28, observer-кандидаты, FAST-тесты или другой fsgame вместо обычного проекта. В обычном профиле исходные пользовательские настройки, полный оригинальный ролик, нет тестовых сохранений и наблюдателей.\n\nФлаг -r2 означает рендерер R2. Знакомое имя теста R1 inventory не означает, что он использовал рендерер R1.",
+    "details": {
+      "Бинарник": "bin_ixray_wave29_full33_ui_profiles_v4_candidate_a01/xrEngine.exe",
+      "fsgame": "fsgame_wave29_full33_ui_normal_a01.ltx",
+      "Профиль": "_appdata_ixray_wave29_full33_ui_normal_a01",
+      "Состав": "58 бинарников/файлов; 704 scripts; 5675 configs",
+      "Режим": "Обычная новая игра (без FAST и observer)"
+    },
+    "tags": [],
+    "paths": [
+      {
+        "label": "Папка текущего bin",
+        "path": "bin_ixray_wave29_full33_ui_profiles_v4_candidate_a01",
+        "scope": "dev"
+      },
+      {
+        "label": "Файл fsgame",
+        "path": "fsgame_wave29_full33_ui_normal_a01.ltx",
+        "scope": "dev"
+      },
+      {
+        "label": "Папка обычного профиля",
+        "path": "_appdata_ixray_wave29_full33_ui_normal_a01",
+        "scope": "dev"
+      }
+    ],
+    "commands": [
+      {
+        "label": "Обычный запуск (после проверки)",
+        "text": "$Dev = '<путь к DEV-папке>'\nSet-Location -LiteralPath $Dev\n& '.\\bin_ixray_wave29_full33_ui_profiles_v4_candidate_a01\\xrEngine.exe' -fsltx fsgame_wave29_full33_ui_normal_a01.ltx -r2"
+      }
+    ],
+    "links": [
+      {
+        "label": "Точная инструкция старта",
+        "href": "../compatibility-audit/STORY_NAVIGATION/START_HERE.md"
+      },
+      {
+        "label": "Подтверждённое размещение",
+        "href": "../docs/WAVE29_FULL33_V4_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json"
+      }
+    ],
+    "related": [
+      "guide-cold-a61d",
+      "guide-save-profile",
+      "guide-launch-config",
+      "guide-overview"
+    ]
+  },
+  {
+    "id": "guide-cold-a61d",
+    "title": "Следующий тест: A61d cold",
+    "section": "launch",
+    "subsection": "Тестовые запускаторы",
+    "category": "Тестовые запускаторы",
+    "status": "pending",
+    "priority": "P0",
+    "summary": "Создание сохранения и горячие клавиши подтверждены; холодная загрузка отдельным процессом ещё ожидается.",
+    "body": "Сохраняйте связку post, seed и op22_a39_slot14.expect. SHA256 post: 1f99989d72dce0c96a9629db2e9d31711385ecdfcb36d8f74c4b56fe58df53e3. Не повторяйте подготовку, если настоящий post уже перенесён и совпадает.\n\nТест только для отдельного профиля. Перед пуском сверить наличие файлов, закрыть другие экземпляры движка. Должны появиться новые записи COLD_NATIVE_SLOT_CUSTODY_PASS, NATIVE_HOTKEY4_PASS, NATIVE_HOTKEY2_PASS (cold=true), затем COLD_SLOT14_LIFECYCLE_PASS. Проверить 18 предметов и исходные ID в их слотах, лог, код завершения, SHA файла сохранения.\n\nКоманда подготовлена по данным handoff и манифеста; на втором ПК данный cold ещё не подтверждён. Не использовать её для обычного прохождения.",
+    "details": {},
+    "tags": [],
+    "paths": [
+      {
+        "label": "Тестовый fsgame",
+        "path": "fsgame_wave29_slot14probe_a61d.ltx",
+        "scope": "dev"
+      },
+      {
+        "label": "Тестовый профиль",
+        "path": "_appdata_ixray_wave29_slot14probe_a61d",
+        "scope": "dev"
+      },
+      {
+        "label": "Отчёты и исходный тест",
+        "path": "pending-candidates/wave29-a61d-latest-default-ui-source-only",
+        "scope": "repo"
+      }
+    ],
+    "commands": [
+      {
+        "label": "A61d cold (только после проверки файлов)",
+        "text": "$Dev = '<путь к DEV-папке>'\nSet-Location -LiteralPath $Dev\n& '.\\bin_ixray_wave29_full33_ui_profiles_v4_candidate_a01\\xrEngine.exe' -fsltx fsgame_wave29_slot14probe_a61d.ltx -r2 -autotest -autotest_warmup 7200 -autotest_frames 300 -autotest_timeout 360 -autotest_hash -autotest_cmd 'rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(slot14_probe_post/single/alife/load) client(localhost)'"
+      }
+    ],
+    "links": [
+      {
+        "label": "Передача и cold-критерии",
+        "href": "../docs/HANDOFF_WAVE29_RU.md"
+      },
+      {
+        "label": "Фактический save-тест",
+        "href": "../docs/WAVE29_FINAL_V4_A61D_NATIVE_SLOT14_CONTEXT_HOTKEY_SAVE_VERIFIED.json"
+      },
+      {
+        "label": "Манифест отдельного теста",
+        "href": "../pending-candidates/wave29-a61d-latest-default-ui-source-only/manifest.binary_bound.sealed.json"
+      }
+    ],
+    "related": [
+      "guide-normal-launch",
+      "guide-equipping",
+      "guide-save-load",
+      "guide-test-evidence"
+    ]
+  },
+  {
+    "id": "guide-launch-config",
+    "title": "Настройки запуска и fsgame",
+    "section": "launch",
+    "subsection": "Настройки запуска",
+    "category": "Настройки запуска",
+    "status": "reference",
+    "priority": "",
+    "summary": "fsgame.ltx определяет, откуда игра читает ресурсы и куда пишет настройки, сохранения и логи.",
+    "body": "Не смешивайте реальные игровые данные с тестовым окружением. Для каждой ветки IX-Ray указан свой fsgame, appdata и алиасы scripts/configs. В .ltx файле fsgame проверьте, какие каталоги привязаны к $app_data_root$, $game_scripts$, $game_config$, где лежит базовая gamedata. -fsltx задаёт выбранный fsgame, -r2 — рендерер. Предпочтителен чистый нормальный профиль, а тестовые observer-бинарники нужны только для объявленного опыта.\n\nВ профиле привычный user.ltx хранит ваши настройки, savedgames — сейвы, logs — журнал. На момент классификации чистая a01 имеет только 7 исходных строк user.ltx, без сейвов. После будущего запуска нормальные файлы могут появиться; не сбрасывайте живой игровой профиль ради теста.\n\nНикогда не удаляйте автопаузу/вступление в обычном режиме: это часть исходной механики.",
+    "details": {},
+    "tags": [],
+    "paths": [
+      {
+        "label": "Актуальный fsgame",
+        "path": "fsgame_wave29_full33_ui_normal_a01.ltx",
+        "scope": "dev"
+      },
+      {
+        "label": "Настройки нормального профиля",
+        "path": "_appdata_ixray_wave29_full33_ui_normal_a01/user.ltx",
+        "scope": "dev"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "label": "Манифест а01",
+        "href": "../docs/WAVE29_FULL33_V4_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json"
+      },
+      {
+        "label": "Актуальная инструкция",
+        "href": "../compatibility-audit/STORY_NAVIGATION/START_HERE.md"
+      }
+    ],
+    "related": [
+      "guide-normal-launch",
+      "guide-save-profile",
+      "guide-core-formats"
+    ]
+  },
+  {
+    "id": "guide-transfer",
+    "title": "Как перенести проект на другой ПК",
+    "section": "launch",
+    "subsection": "Перенос проекта",
+    "category": "Перенос проекта",
+    "status": "reference",
+    "priority": "P0",
+    "summary": "Сначала Git, затем базовая DEV-копия и нужные локальные артефакты; не переписывать существующую игру.",
+    "body": "Git хранит патчи, исследования, инструменты и документацию, но не полный исходный код IX-Ray, локальные PDB/бинарники, игровые архивы или все скриншоты. После клонирования/слияния актуальной ветки отдельно перенесите подходящую базу DEV и файлы конкретной сборки. Проверьте свободное место и контрольные суммы. Исторический архив Wave29-A61d.zip, если он имеется, не содержит базовых игровых ресурсов; исходная DEV-копия необходима.\n\nПути другого компьютера в старых отчётах — исторические, а не обязательное расположение новой установки. Не используйте --restore-clean на уже изменённом рабочем дереве IX-Ray. Если исходники DEV и движка не совпадают с текущей цепочкой, сохраните старую копию, затем восстановите новую рядом или по точной дельте с резервом.\n\nНа 25.12 локальный аудит обнаружил рабочие исходники Wave19 при репозитории Wave29; 50 путей требуют синхронизации, а не повторной адаптации с нуля.",
+    "details": {},
+    "tags": [],
+    "paths": [
+      {
+        "label": "Исходники IX-Ray (локальные, игнорируются Git)",
+        "path": ".local/ixray-source",
+        "scope": "repo"
+      },
+      {
+        "label": "Перенесённый обычный профиль",
+        "path": "_appdata_ixray_wave29_full33_ui_normal_a01",
+        "scope": "dev"
+      }
+    ],
+    "commands": [
+      {
+        "label": "Клонировать репозиторий в текущий каталог",
+        "text": "git clone https://github.com/paleluna/op-2.2_ix-ray.git"
+      }
+    ],
+    "links": [
+      {
+        "label": "Официальный handoff",
+        "href": "../docs/HANDOFF_WAVE29_RU.md"
+      },
+      {
+        "label": "README и восстановление",
+        "href": "../README.md"
+      },
+      {
+        "label": "Публичный репозиторий",
+        "href": "https://github.com/paleluna/op-2.2_ix-ray"
+      }
+    ],
+    "related": [
+      "guide-source-build",
+      "guide-normal-launch",
+      "guide-project-trees",
+      "guide-wave-history"
+    ]
+  },
+  {
+    "id": "guide-source-build",
+    "title": "Сборка IX-Ray: инструменты и закреплённые исходники",
+    "section": "launch",
+    "subsection": "Сборка и инструменты",
+    "category": "Сборка и инструменты",
+    "status": "reference",
+    "priority": "",
+    "summary": "Источники восстанавливаются по точному upstream-коммиту и последовательной native-цепочке.",
+    "body": "Для Windows подтверждена рабочая среда MSVC 19.44, CMake 3.31.6, Windows SDK, MSBuild и компоненты C++ x64. На другом ПК сначала проверьте окружение по build preflight. Основа исходников — upstream 1.6-stcop, ebfe2458295a73b4e3e1c011576a5f621f629ce4.\n\nНа новой чистой копии можно восстановить native-цепочку. Для уже подготовленного дерева первым шагом является проверка без --restore-clean. Команда с --restore-clean применима только к отдельной чистой базе; не уничтожайте изменения старой сборки. Далее CMake/MSVC собирают DLL/EXE, проверяются совпадения PE/PDB и стадирование. Нельзя считать компиляцию доказательством работы в игре.\n\nПоследняя V4: 58 файлов, 9 совпадающих пар PE/PDB, стадирование и контрольные суммы подтверждены на прежней машине.",
+    "details": {},
+    "tags": [],
+    "paths": [
+      {
+        "label": "Проверщик native-цепочки",
+        "path": "tools/verify_native_patch_chain.py",
+        "scope": "repo"
+      },
+      {
+        "label": "Скрипт сборки",
+        "path": "tools/build_ixray.ps1",
+        "scope": "repo"
+      },
+      {
+        "label": "Проверка среды",
+        "path": "tools/build_preflight.py",
+        "scope": "repo"
+      }
+    ],
+    "commands": [
+      {
+        "label": "Проверка существующего дерева",
+        "text": "python tools/verify_native_patch_chain.py"
+      },
+      {
+        "label": "Восстановление только новой чистой копии",
+        "text": "git clone https://github.com/ixray-team/ixray-1.6-stcop.git .local/ixray-source\ngit -C .local/ixray-source checkout --detach ebfe2458295a73b4e3e1c011576a5f621f629ce4\npython tools/verify_native_patch_chain.py --restore-clean"
+      }
+    ],
+    "links": [
+      {
+        "label": "Описание окружения",
+        "href": "../docs/BUILD_ENVIRONMENT.json"
+      },
+      {
+        "label": "Отчёт V4 сборки",
+        "href": "../docs/WAVE29_FULL33_V4_NATIVE_BUILD_STAGE_VERIFIED.json"
+      },
+      {
+        "label": "Передача",
+        "href": "../docs/HANDOFF_WAVE29_RU.md"
+      }
+    ],
+    "related": [
+      "guide-transfer",
+      "guide-patch-chain",
+      "guide-test-evidence"
+    ]
+  },
+  {
+    "id": "guide-project-trees",
+    "title": "Как устроены каталоги проекта",
+    "section": "structure",
+    "subsection": "Дерево каталогов",
+    "category": "Дерево каталогов",
+    "status": "reference",
+    "priority": "",
+    "summary": "Git-репозиторий ведёт исследования и патчи; DEV устанавливает и запускает игровые файлы.",
+    "body": "Три разных корня:\n- Репозиторий — исходная история адаптации: patches, docs, compatibility-audit, tests, tools, pending-candidates, graphify-out, bin_decompiled.\n- DEV — единственная рабочая игровая копия для изменений и тестов. Здесь обычная gamedata, отдельно выбранные bin/scripts/configs и appdata.\n- Оригинал — эталон поведения и ресурсов только для сравнения. Его файлы не изменяем.\n\nВнутри репозитория .local содержит локальную сборку и тяжёлые отчёты, не передаваемые в Git. Автоматический индекс путеводителя перечисляет реально отслеживаемые файлы, а ссылку на локальный путь удобно копировать после настройки корней.",
+    "details": {},
+    "tags": [],
+    "paths": [
+      {
+        "label": "Документация",
+        "path": "docs",
+        "scope": "repo"
+      },
+      {
+        "label": "Патчи",
+        "path": "patches",
+        "scope": "repo"
+      },
+      {
+        "label": "Проверки",
+        "path": "tests",
+        "scope": "repo"
+      },
+      {
+        "label": "Инструменты",
+        "path": "tools",
+        "scope": "repo"
+      },
+      {
+        "label": "Подготовленные кандидаты",
+        "path": "pending-candidates",
+        "scope": "repo"
+      },
+      {
+        "label": "Игровые данные",
+        "path": "gamedata",
+        "scope": "dev"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "label": "README",
+        "href": "../README.md"
+      },
+      {
+        "label": "Проектные временные данные",
+        "href": "../docs/PROJECT_TEMP_STORAGE_PLAN.md"
+      }
+    ],
+    "related": [
+      "guide-active-files",
+      "guide-temp-files",
+      "guide-transfer",
+      "guide-core-formats"
+    ]
+  },
+  {
+    "id": "guide-active-files",
+    "title": "Какие файлы читает обычная V4",
+    "section": "structure",
+    "subsection": "Активные файлы",
+    "category": "Активные файлы",
+    "status": "reference",
+    "priority": "",
+    "summary": "Только согласованная пара bin/fsgame/scripts/configs; архивные и тестовые каталоги не смешиваются с ней.",
+    "body": "На момент подтверждения normal a01 выбран один чистый набор:\n- bin_ixray_wave29_full33_ui_profiles_v4_candidate_a01 — 58 файлов, 801174507 байт.\n- _op22_wave29_full33_ui_normal_scripts_a01 — 704 файла.\n- _op22_wave29_full33_ui_normal_configs_a01 — 5675 файлов.\n- _appdata_ixray_wave29_full33_ui_normal_a01 — исходный user.ltx; на момент stage сейвов нет.\n- fsgame_wave29_full33_ui_normal_a01.ltx — задаёт соответствующие алиасы.\n\nЭто набор проверенного размещения на прежней машине. На новом носителе надо повторить сверку хешей, прежде чем запускать; .local-отчёты сами по себе не подтверждают местную игру.",
+    "details": {},
+    "tags": [],
+    "paths": [
+      {
+        "label": "Активный bin",
+        "path": "bin_ixray_wave29_full33_ui_profiles_v4_candidate_a01",
+        "scope": "dev"
+      },
+      {
+        "label": "Скрипты",
+        "path": "_op22_wave29_full33_ui_normal_scripts_a01",
+        "scope": "dev"
+      },
+      {
+        "label": "Конфиги",
+        "path": "_op22_wave29_full33_ui_normal_configs_a01",
+        "scope": "dev"
+      },
+      {
+        "label": "Appdata",
+        "path": "_appdata_ixray_wave29_full33_ui_normal_a01",
+        "scope": "dev"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "label": "Сверка состава",
+        "href": "../docs/WAVE29_FULL33_V4_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json"
+      },
+      {
+        "label": "Текущий нормальный старт",
+        "href": "../compatibility-audit/STORY_NAVIGATION/START_HERE.md"
+      }
+    ],
+    "related": [
+      "guide-launch-config",
+      "guide-project-trees",
+      "guide-full33"
+    ]
+  },
+  {
+    "id": "guide-temp-files",
+    "title": "Временные, тестовые и архивные файлы",
+    "section": "structure",
+    "subsection": "Временные каталоги",
+    "category": "Временные каталоги",
+    "status": "reference",
+    "priority": "",
+    "summary": "Не каждый большой файл нужен для обычной игры; отдельно храним доказательства и локальные сборки.",
+    "body": "В .local/reports/runtime находятся точные логи, снимки, тестовые профили и отчёты. В .local/ixray-source — локальное исходное дерево. Они не входят в Git. pending-candidates фиксирует подготовленные изменения и модели, а не заявления о включении в нормальную сборку. packed содержит подлежащие восстановлению большие графы.\n\nИсторический work/bench от 22.12 — старая копия приблизительно 43,2 ГиБ из исходных архивов; это не зависимость Wave29. Удалять дубли имеет смысл только после подтверждения полного оригинала на доступном носителе. Логи и уникальные исходники/сейвы сначала сохранить. Не очищайте текущую работу наугад и не переносите активные процессы.",
+    "details": {},
+    "tags": [],
+    "paths": [
+      {
+        "label": "Локальные отчёты (при наличии)",
+        "path": ".local/reports/runtime",
+        "scope": "repo"
+      },
+      {
+        "label": "Архивы графов",
+        "path": "packed",
+        "scope": "repo"
+      },
+      {
+        "label": "Кандидаты",
+        "path": "pending-candidates",
+        "scope": "repo"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "label": "План временного хранения",
+        "href": "../docs/PROJECT_TEMP_STORAGE_PLAN.md"
+      },
+      {
+        "label": "README",
+        "href": "../README.md"
+      }
+    ],
+    "related": [
+      "guide-project-trees",
+      "guide-transfer",
+      "guide-test-evidence"
+    ]
+  },
+  {
+    "id": "guide-core-formats",
+    "title": "Игровые файлы и их назначение",
+    "section": "structure",
+    "subsection": "Скрипты, конфиги, текстуры и модели",
+    "category": "Скрипты, конфиги, текстуры и модели",
+    "status": "reference",
+    "priority": "",
+    "summary": "От Lua и XML до OGF, DDS, OGG, all.spawn и сцепления локаций.",
+    "body": "Разные типы данных:\n- .script и .lua: правила, диалоги, обработчики, привязки и игровая логика.\n- .ltx: настройки INI-подобного формата, параметры секций, наследование, includes.\n- .xml: описания UI, диалогов, заданий и языковых строк.\n- .dds: текстуры, в том числе UI-атласы и прозрачность.\n- .ogf: модели и связанные ресурсы; .ogg: звуковые файлы.\n- all.spawn, game.graph, level.ai, level.cform: исходная география, серверные объекты, связанные графы и коллизии.\n- .scop: новый формат сохранений IX-Ray, отдельный от старого ОП .sav.\n\nСначала найти действительную ссылку на файл/секцию. Не подменять ресурс просто по похожему имени; правильная семантика важнее отсутствия ошибки в логе.",
+    "details": {},
+    "tags": [],
+    "paths": [
+      {
+        "label": "Игровые конфиги",
+        "path": "gamedata/config",
+        "scope": "original"
+      },
+      {
+        "label": "Скрипты",
+        "path": "gamedata/scripts",
+        "scope": "original"
+      },
+      {
+        "label": "Текстуры",
+        "path": "gamedata/textures",
+        "scope": "original"
+      },
+      {
+        "label": "Модели",
+        "path": "gamedata/meshes",
+        "scope": "original"
+      },
+      {
+        "label": "Звуки",
+        "path": "gamedata/sounds",
+        "scope": "original"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "label": "Матрица ресурсов",
+        "href": "../compatibility-audit/RESOURCE_FORMAT_MATRIX.csv"
+      },
+      {
+        "label": "Аудит моделей",
+        "href": "../compatibility-audit/OGF_RESOURCE_WAVE7_AUDIT.md"
+      },
+      {
+        "label": "Аудит локаций",
+        "href": "../compatibility-audit/ALL_LEVEL_RESOURCE_AUDIT.md"
+      }
+    ],
+    "related": [
+      "guide-dds",
+      "guide-xml",
+      "guide-ltx",
+      "guide-lua",
+      "guide-models",
+      "guide-audio",
+      "guide-maps"
+    ]
+  },
+  {
+    "id": "guide-full33",
+    "title": "Все исходные HUD и варианты инвентаря Full33",
+    "section": "interface",
+    "subsection": "Варианты интерфейса",
+    "category": "Варианты интерфейса",
+    "status": "verified",
+    "priority": "",
+    "summary": "18 HUD, 15 вариантов инвентаря, 34 принятых фазы переключений и перезапусков.",
+    "body": "Это наиболее масштабная завершённая часть текущего UI. 17 сочетаний покрыли исходные 18 HUD и 15 вариантов инвентаря (не все 270 возможных пар), проверены переключение, preview, Cancel/Apply, сохранение выбора, холодная загрузка, атласы и геометрия. 272 кадра прошли визуальное рассмотрение; 27 055 строк нативного реестра.\n\nFull33 V3 исправила читаемость HUD и порядок наложения некоторых областей; V4 — часы Oracle New. В обычной сборке отсутствуют тестовые observer-метки. Тесты в основном 1920×1080; пользовательские 1920×1200, ультраширокие варианты, прочие состояния виджетов и физический ввод нужно проверить отдельно.\n\nНе заменяйте комплект XML в обычной V4 отдельными файлами от старых веток. Сохраняйте связку native + gamedata.",
+    "details": {
+      "HUD": "18",
+      "Варианты инвентаря": "15",
+      "Принятых фаз": "34",
+      "Визуально проверенных кадров": "272",
+      "Новых XML": "356"
+    },
+    "tags": [
+      "HUD",
+      "Full33",
+      "skin",
+      "инвентарь",
+      "Oracle",
+      "CoP",
+      "Serafim"
+    ],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Справка по оригинальным профилям",
+        "href": "../compatibility-audit/ORIGINAL_UI_PROFILE_REFERENCE.json"
+      },
+      {
+        "label": "Полная квалификация normal a01",
+        "href": "../docs/WAVE29_FULL33_V4_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json"
+      },
+      {
+        "label": "Визуальные граничные случаи",
+        "href": "../compatibility-audit/FULL33_ORIGINAL_VISUAL_EDGE_CHEATSHEET.md"
+      }
+    ],
+    "related": [
+      "guide-normal-launch",
+      "guide-hud",
+      "guide-inventory-ui",
+      "guide-main-menu",
+      "guide-scaling"
+    ]
+  },
+  {
+    "id": "guide-main-menu",
+    "title": "Главное меню: разметка и управление",
+    "section": "interface",
+    "subsection": "Главное меню",
+    "category": "Главное меню",
+    "status": "partial",
+    "priority": "",
+    "summary": "Главное меню связано с XML, скриптами, нативным C++ и атласами текстур.",
+    "body": "Главное меню — не один рисунок. Оно состоит из описаний элементов, кнопок, кадров, подписей и связанных обработчиков. Игровая галерея позволяет находить конкретные элементы и координаты в текстурных атласах; если реальная исходная DDS недоступна, превью не подменяется выдуманной картинкой.\n\nВ старых волнах исправлены варианты меню и настроек, native gate-off V4 подтвердил меню без включённых Full33-флагов: 2 HUD/3 инвентаря штатного набора, 9 шкал. Это контроль обратной совместимости, не замена нормального профиля с полным набором.\n\nДля оценки изменения внешнего вида сравнивать все исходные варианты разрешений, не менять прямоугольники текста и не нарушать обработчики кнопок.",
+    "details": {},
+    "tags": [],
+    "paths": [
+      {
+        "label": "XML меню (база оригинала)",
+        "path": "gamedata/config/ui/ui_mm_main.xml",
+        "scope": "original"
+      },
+      {
+        "label": "Атлас главного меню",
+        "path": "gamedata/textures/ui/ui_mainmenu.dds",
+        "scope": "original"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "label": "Native меню без Full33",
+        "href": "../docs/WAVE29_FULL33_V4_GATE_OFF_MENU_NATIVE_VERIFIED.json"
+      },
+      {
+        "label": "Аудит UI",
+        "href": "../compatibility-audit/UI_COMPAT_EVIDENCE_WAVE9.md"
+      },
+      {
+        "label": "Настройки и геометрия",
+        "href": "../compatibility-audit/OPTIONS_ASPECT_BRIDGE_EVIDENCE.md"
+      }
+    ],
+    "related": [
+      "guide-full33",
+      "guide-xml",
+      "guide-dds",
+      "guide-scaling"
+    ]
+  },
+  {
+    "id": "guide-hud",
+    "title": "HUD: индикаторы, иконки и состояния",
+    "section": "interface",
+    "subsection": "HUD",
+    "category": "HUD",
+    "status": "partial",
+    "priority": "",
+    "summary": "Стили подтверждены, некоторые положительные состояния предупреждений и пользовательские масштабы ещё требуют регрессии.",
+    "body": "HUD читается из реальных XML/атласов; разные варианты могут иметь особые позиции часов, боезапаса, предметов и состояний игрока. В адаптации проверено 35 исходных zero/OOB областей атласов: не все выглядящие подозрительно координаты нужно исправлять. V4 устранила ошибку отображения часов Oracle; CoP v2 и Serafim получили отдельные холодные проверки создания окна сообщений. Пиксели нового текста в окне сообщений этими тестами не доказаны.\n\nWave14 отдельно подтвердил отображение восстановления здоровья при настоящей аптечке. P1 проверял радиоактивность/состояние экзоскелета и работу шкал в ограниченных сценариях. Позитивные состояния перегруза, всех предупреждений, низкого заряда и детектора требуют отдельных тестов.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Оригинальные слои HUD",
+        "href": "../compatibility-audit/ORIGINAL_HUD_AMMO_LAYERING_EVIDENCE.md"
+      },
+      {
+        "label": "Граничные случаи Full33",
+        "href": "../compatibility-audit/FULL33_ORIGINAL_VISUAL_EDGE_CHEATSHEET.md"
+      },
+      {
+        "label": "Wave14 здоровье и HUD",
+        "href": "../docs/RUNTIME_TEST_93_WAVE14_LEGACY_HUD_CONDITION_NATIVE_HEAL_QUICKSAVE_PASS.json"
+      },
+      {
+        "label": "P1 виджеты и шкалы",
+        "href": "../docs/WAVE29_P1_SCALE_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json"
+      }
+    ],
+    "related": [
+      "guide-full33",
+      "guide-quick-slots",
+      "guide-conditions",
+      "guide-scaling"
+    ]
+  },
+  {
+    "id": "guide-inventory-ui",
+    "title": "Инвентарь: открытие, сетка, контекстные действия",
+    "section": "interface",
+    "subsection": "Инвентарь",
+    "category": "Инвентарь",
+    "status": "partial",
+    "priority": "P0",
+    "summary": "Открытие/закрытие и контекстные действия на чистой V4 подтверждены, cold и физический drag ещё ждут проверки.",
+    "body": "Фактический R1-сценарий V4 запускался с R2: две разные нативные команды I, блокировка движения при открытии и восстановление HUD после закрытия. 17 исходных предметов, 32 слота и 4 быстрые привязки остались неизменны. A61d отдельно показал четыре контекстных действия и сохранение размещения 18 предметов без изменения исходного seed.\n\nЭто не физическое аппаратное перетаскивание и не доказательство всех исходных функций инвентаря. Quickdrag и quickuse подготовлены изолированно; ремонт через drag, экипированные предметы торговли и Nano остаются предметом тестирования.\n\nДля проверки новой разметки фиксируйте конкретный профиль, начальную и конечную раскладку, сохранение, холодный reload, скриншоты и лог.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Открытие/закрытие V4",
+        "href": "../docs/WAVE29_FINAL_V4_R1_NATIVE_INVENTORY_OPEN_CLOSE_VERIFIED.json"
+      },
+      {
+        "label": "A61d контекст и F-key",
+        "href": "../docs/WAVE29_FINAL_V4_A61D_NATIVE_SLOT14_CONTEXT_HOTKEY_SAVE_VERIFIED.json"
+      },
+      {
+        "label": "Аудит слотов",
+        "href": "../compatibility-audit/SLOT_AND_UI_EVIDENCE.md"
+      },
+      {
+        "label": "Проектирование drag autotest",
+        "href": "../compatibility-audit/OP22_NATIVE_DRAG_AUTOTEST_DESIGN.md"
+      }
+    ],
+    "related": [
+      "guide-cold-a61d",
+      "guide-quick-slots",
+      "guide-equipping",
+      "guide-repair-ui",
+      "guide-trade"
+    ]
+  },
+  {
+    "id": "guide-pda",
+    "title": "КПК: вкладки, сломанный режим и окна",
+    "section": "interface",
+    "subsection": "КПК",
+    "category": "КПК",
+    "status": "partial",
+    "priority": "",
+    "summary": "Штатный и аварийный сценарии КПК подтверждены историческими нативными тестами.",
+    "body": "Wave9: были открыты семь вкладок КПК и штатно закрыты. Wave14 отдельно подтвердил обычный цикл открытия/закрытия, а затем узкое восстановление сломанного КПК (оригинальная картинка неисправности, корректное закрытие и возвращение HUD). Геометрия и обработчики окна относятся к специфическим классам C++/Lua.\n\nНе считать семь вкладок доказательством всех текстовых состояний, заданий и сломанного состояния после сохранения. Повторите цикл в финальной V4, сохраните лог, проверяйте повторные открытия и отсутствие двойных событий.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Семь вкладок",
+        "href": "../docs/RUNTIME_TEST_67_WAVE9_PDA_SEVEN_TABS_VERIFIED.json"
+      },
+      {
+        "label": "Обычный КПК",
+        "href": "../docs/RUNTIME_TEST_101_WAVE14_NORMAL_PDA_NATIVE_LIFECYCLE_PASS.json"
+      },
+      {
+        "label": "Сломанный КПК",
+        "href": "../docs/RUNTIME_TEST_106_WAVE14_BROKEN_PDA_FRECT_NATIVE_RECOVERY_PASS.json"
+      },
+      {
+        "label": "Аудит диалога и КПК",
+        "href": "../compatibility-audit/DIALOG_PDA_EVIDENCE_WAVE9.md"
+      }
+    ],
+    "related": [
+      "guide-inventory-ui",
+      "guide-dialogs",
+      "guide-scaling"
+    ]
+  },
+  {
+    "id": "guide-dialogs",
+    "title": "Диалоги, темы и закрытие окон",
+    "section": "interface",
+    "subsection": "Диалоги",
+    "category": "Диалоги",
+    "status": "partial",
+    "priority": "",
+    "summary": "Настоящий диалог Звездочёта, награды и задача были подтверждены в Wave24; другие ветки не объявлены готовыми.",
+    "body": "Диалоги определяются XML и исходными Lua-обработчиками: условие доступности, фраза, эффекты и динамические темы. Не ставьте info-флаги искусственно ради того, чтобы открыть неизвестную тему. В оригинале после завершения ветки окно тем может остаться открытым; закрывайте штатной командой, затем сохраняйте.\n\nВ Wave24 исследованы действительные первые 4 выбора Звездочёта, выдача наград и постановка задачи. Холодная проверка рестрикторов отдельно завершена. Repair SetPriority, force_reload и правильный жизненный цикл окна изучены в исходном совместимом контракте. Поздние ремонтные темы, торговцы и остальные ветки требуют обычного прохождения.\n\nДля нового бага сохраните точную фразу и порядок действий, а не только последнюю ошибку в логе.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Реальный квест с сохранением",
+        "href": "../docs/WAVE24_A30_GENUINE_QUEST_SAVE_RUNTIME_VERIFIED.json"
+      },
+      {
+        "label": "Аудит диалогов",
+        "href": "../compatibility-audit/DIALOG_PDA_EVIDENCE_WAVE9.md"
+      },
+      {
+        "label": "Оригинальные механики",
+        "href": "../compatibility-audit/ORIGINAL_MECHANICS_REFERENCE.md"
+      }
+    ],
+    "related": [
+      "guide-story-early",
+      "guide-trade",
+      "guide-pda",
+      "guide-repair-ui"
+    ]
+  },
+  {
+    "id": "guide-repair-ui",
+    "title": "Ремонт предметов и перетаскивание",
+    "section": "interface",
+    "subsection": "Ремонт и интерактивные элементы",
+    "category": "Ремонт и интерактивные элементы",
+    "status": "partial",
+    "priority": "P1",
+    "summary": "Визуальная настройка проверена; оригинальный ремонт через физический drop-контракт ещё не завершён.",
+    "body": "Исходный ремонт использует контекст окна и реальные действия над предметами. В историческом тесте Wave15 показана подготовка/визуальный результат, но физический drop и полный фактический ремонт с расходованием ресурса не доказаны. Не вырезайте условия ремонта лишь потому, что старый тест не достиг его легально.\n\nПосле проверки финального инвентаря нужен ограниченный сценарий: законное наличие предмета и расходника, оригинальное действие, проверка результата/исходного ограничения и изменения в инвентаре, отдельное сохранение. Отрицательный сценарий должен оставаться отрицательным.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Исторический частичный тест ремонта",
+        "href": "../docs/RUNTIME_TEST_117_WAVE15_OUTFIT_REPAIR_SETUP_VISUAL_PHYSICAL_DEFERRED.json"
+      },
+      {
+        "label": "Кандидат drop",
+        "href": "../pending-candidates/legacy-outfit-repair-drop"
+      },
+      {
+        "label": "Оригинальная логика",
+        "href": "../compatibility-audit/ORIGINAL_MECHANICS_REFERENCE.md"
+      }
+    ],
+    "related": [
+      "guide-inventory-ui",
+      "guide-quick-slots",
+      "guide-dialogs"
+    ]
+  },
+  {
+    "id": "guide-icons-fonts",
+    "title": "Иконки предметов, шрифты и локализация",
+    "section": "interface",
+    "subsection": "Иконки и шрифты",
+    "category": "Иконки и шрифты",
+    "status": "partial",
+    "priority": "",
+    "summary": "Реальные строки и часть исходных областей атласов проверены; новые изображения не генерировались взамен оригинала.",
+    "body": "Расположение предметной иконки определяется связанным атласом и параметрами секции; UI-элементы имеют собственные идентификаторы, размеры и позиции. При изменении не путайте пиксельные координаты области текстуры и положение виджета на экране. Устаревший JPEG с расширением DDS, найденный при аудите, нельзя считать валидной DDS только по имени.\n\nИсторический нативный тест проверял 34 794 русских строки; шрифт и фактическую ширину текста нужно дополнительно смотреть в соответствующем окне. Исходный шрифт/ресурс зарядного устройства сверялся отдельно.\n\nГалерея связывает DDS с XML и инструкциями редактирования там, где сами файлы доступны.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Нативная проверка локализации",
+        "href": "../docs/RUNTIME_TEST_73_NATIVE_LOCALIZATION_VERIFIED.json"
+      },
+      {
+        "label": "Иконки HUD",
+        "href": "../docs/HUD_ICONS_BUILD_VERIFIED.json"
+      },
+      {
+        "label": "Эталон шрифта зарядного устройства",
+        "href": "../compatibility-audit/CHARGER_ORIGINAL_FONT_REGISTRY_EVIDENCE.md"
+      },
+      {
+        "label": "Атлас NPC",
+        "href": "../compatibility-audit/AEM_UI_NPC_ATLAS_EVIDENCE.md"
+      }
+    ],
+    "related": [
+      "guide-dds",
+      "guide-xml",
+      "guide-hud",
+      "guide-knowledge-localization"
+    ]
+  },
+  {
+    "id": "guide-scaling",
+    "title": "Разрешения и масштабирование интерфейса",
+    "section": "interface",
+    "subsection": "Разметка и масштабирование",
+    "category": "Разметка и масштабирование",
+    "status": "partial",
+    "priority": "P1",
+    "summary": "Матрица Full33 в основном проверена на 1920×1080; другие пропорции требуют отдельной проверки.",
+    "body": "Разметка может зависеть от формата экрана. В исходных UI-файлах встречаются отдельные варианты 16:9, ультраширокий и базовый; не предполагайте, что один XML управляет всеми. Выбирайте реально загруженный файл и проверяйте границы текстурного атласа, позицию дочернего элемента, clipping, читаемость и курсор.\n\nНа 1920×1080 подтверждены профили Full33 в отобранных сочетаниях. V4 не прошла отдельную полную матрицу на пользовательских 1920×1200. Нужны скриншоты одинаковых окон на различных разрешениях, сравнение попадания курсора и отсутствия обрезки, без автоматического растягивания всех координат.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Масштаб нативных UI-элементов",
+        "href": "../docs/WAVE29_P1_SCALE_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json"
+      },
+      {
+        "label": "Аудит альтернативного аспекта",
+        "href": "../compatibility-audit/OPTIONS_ASPECT_BRIDGE_EVIDENCE.md"
+      },
+      {
+        "label": "Поведение окна сообщений",
+        "href": "../compatibility-audit/MESSAGE_BOX_ASPECT_BRIDGE_EVIDENCE.md"
+      }
+    ],
+    "related": [
+      "guide-main-menu",
+      "guide-full33",
+      "guide-xml",
+      "guide-dds"
+    ]
+  },
+  {
+    "id": "guide-loading-ui",
+    "title": "Загрузка, автопауза и оригинальное вступление",
+    "section": "interface",
+    "subsection": "Загрузочные экраны",
+    "category": "Загрузочные экраны",
+    "status": "partial",
+    "priority": "P0",
+    "summary": "Полный оригинальный intro и HUD подтверждены в отдельном Wave28 smoke; чистая V4 ещё ожидает общего теста.",
+    "body": "Когда новая игра загружается, важно восстановить и штатный экран/ролик, и правильное управление после него. В Wave19 обычная загрузка блокировалась на Global_Wnd, поэтому исправление Wave20 было точечным, с сохранением исходной логики. Нативный Wave28 запуск с полным оригинальным intro закончился 300/0 и выходом 0. Это отдельный профиль на предыдущей версии.\n\nНе вырезайте загрузочные картинки, ролики, автопаузу или авторские таймеры ради быстрого теста. Для быстрых изолированных проверок существуют отдельные заранее маркированные профили; в нормальной V4 нужно подтвердить исходное вступление, управление, HUD и последующие сохранения.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Оригинальная загрузка Wave28",
+        "href": "../docs/WAVE28_NORMAL_A02_FULL_INTRO_STARTUP_RUNTIME_VERIFIED.json"
+      },
+      {
+        "label": "Реальный игровой переход Wave20",
+        "href": "../docs/WAVE20_A04_RUNTIME_VERIFIED.json"
+      },
+      {
+        "label": "Квалифицированное размещение V4",
+        "href": "../docs/WAVE29_FULL33_V4_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json"
+      }
+    ],
+    "related": [
+      "guide-normal-launch",
+      "guide-story-runtime",
+      "guide-acceptance"
+    ]
+  },
+  {
+    "id": "guide-controls",
+    "title": "Управление и сохранение раскладки",
+    "section": "interface",
+    "subsection": "Настройки управления",
+    "category": "Настройки управления",
+    "status": "partial",
+    "priority": "",
+    "summary": "В исторических тестах проверены Preview/Cancel/Apply и сохранение раскладки; финальная V4 требует обычной регрессии.",
+    "body": "Меню управления связывает действие двигателя и назначенную клавишу. Wave15 прошёл 153 × 4 проверки значений, реальный цикл preview/cancel/apply, сохранил нужную раскладку. Более поздние кандидаты восстанавливали 5 быстрых ссылок. Не смешивайте наличие экспортов Lua и фактическую физическую клавиатуру.\n\nВ финальной V4 есть нативные команды отдельных горячих клавиш A61d, но не полный физический SDL cycle всех действий. Нужен ручной тест меню, отмена, применение, перезапуск, новый профиль и восстановление исходного назначения без изменений чужих настроек.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Wave15 управление",
+        "href": "../docs/RUNTIME_TEST_113_WAVE15_DEFAULT_CONTROLS_NATIVE_TRANSACTION_VISUAL_PASS.json"
+      },
+      {
+        "label": "Клавиатурный аудит",
+        "href": "../compatibility-audit/KEYBOARD_PROBE.md"
+      },
+      {
+        "label": "Имена действий",
+        "href": "../compatibility-audit/ID_TO_ACTION_NAME_EVIDENCE.md"
+      }
+    ],
+    "related": [
+      "guide-quick-slots",
+      "guide-normal-launch",
+      "guide-inventory-ui"
+    ]
+  },
+  {
+    "id": "guide-quick-slots",
+    "title": "Быстрые слоты: назначение и использование",
+    "section": "interface",
+    "subsection": "Инвентарь и быстрые слоты",
+    "category": "Инвентарь и быстрые слоты",
+    "status": "pending",
+    "priority": "P0",
+    "summary": "Quickdrag и quickuse подготовлены отдельно, но не имеют конечного runtime-подтверждения на V4.",
+    "body": "Исходный OP имеет пять быстрых ссылок, особый HUD и реакцию при использовании. Ранее были выполнены карты API и нативные кандидаты. На актуальной цепочке A61d доказал реальные контекстные действия, hotkeys и запись в слоты тестового сохранения, но не drag назначения быстрого предмета, не все use/consume варианты и не холодную загрузку.\n\nПровести точный тест без искусственных инъекций событий: назначить допустимый предмет штатно, проверить неразрешённое действие, фактическое потребление/сохранение, reload и соответствующий HUD. Тестовые драйверы не поставляются в normal.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Подготовленный Quickdrag V4",
+        "href": "../pending-candidates/wave29-native-quickdrag-full33-v4-runtime-source-bound-a01"
+      },
+      {
+        "label": "Контракт Quickuse",
+        "href": "../pending-candidates/wave29-quickslot-use-source-contract-a01"
+      },
+      {
+        "label": "A61d",
+        "href": "../docs/WAVE29_FINAL_V4_A61D_NATIVE_SLOT14_CONTEXT_HOTKEY_SAVE_VERIFIED.json"
+      }
+    ],
+    "related": [
+      "guide-inventory-ui",
+      "guide-controls",
+      "guide-cold-a61d"
+    ]
+  },
+  {
+    "id": "guide-equipping",
+    "title": "Экипировка и физические слоты",
+    "section": "mechanics",
+    "subsection": "Экипировка",
+    "category": "Экипировка",
+    "status": "partial",
+    "priority": "P0",
+    "summary": "Нативные контекстные действия и сохранение размещения на V4 A61d подтверждены; холодная загрузка ещё нет.",
+    "body": "Слот — часть состояния персонажа и инвентаря, не только позиция иконки. Оригинальный автоматический выбор, возможность убрать и экипировать предмет должны совпадать с поведением OP. A61d: отдельный V4 профиль показал четыре проверенных контекстных действия, сохранение владельцев и ID предметов, два hotkey readback и 18 предметов в сохранении. Источник seed не изменён.\n\nCold A61d должен подтвердить ту же раскладку в новом нативном процессе. Не принимать тестовый save за обычную кампанию. Обработчики Nano и полная торговля экипированными предметами остаются неподтверждёнными.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "A61d контекст и save",
+        "href": "../docs/WAVE29_FINAL_V4_A61D_NATIVE_SLOT14_CONTEXT_HOTKEY_SAVE_VERIFIED.json"
+      },
+      {
+        "label": "Механика слота/окна",
+        "href": "../compatibility-audit/SLOT_AND_UI_EVIDENCE.md"
+      },
+      {
+        "label": "Аудит инвентаря",
+        "href": "../compatibility-audit/INVENTORY_NARROW_EVIDENCE.md"
+      }
+    ],
+    "related": [
+      "guide-inventory-ui",
+      "guide-cold-a61d",
+      "guide-exoskeleton",
+      "guide-trade"
+    ]
+  },
+  {
+    "id": "guide-game-equipment-addons",
+    "title": "Игровое оружие и аддоны: учёт предметов",
+    "section": "mechanics",
+    "subsection": "Оружие",
+    "category": "Оружие",
+    "status": "partial",
+    "priority": "P1",
+    "summary": "Подтверждена сохранность предметов NPC при смене версий; фактическое штатное прикрепление аддона ещё не принято.",
+    "body": "Это описание виртуальных предметов OP-2.2, не реальных устройств. Native API хранит сведения о владении и состоянии игровых предметов. В Wave21/23 устранён обнаруженный дефект: при загрузке NPC могли терять экипировку. Сравнение показало сохранность предметов и владельцев в проверенном сценарии.\n\nA62: изолированные варианты проверки аддона наблюдали реальную передачу и владение предметами, но не полный подтверждённый результат native Attach с корректным возвратом и состоянием после сохранения. Watchdog преждевременно завершал часть тестов; это не автоматическое доказательство дефекта всей механики.\n\nСледующий шаг — повтор штатной игровой операции с допустимым предметом в финальной версии и контроль сохранения/перезапуска. Не убирать ограничения исходного игрового сценария ради зелёного отчёта.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Wave23 сохранность NPC",
+        "href": "../docs/WAVE23_A13_NPC_OWNERSHIP_AUTOTEST_RUNTIME.json"
+      },
+      {
+        "label": "A62B частичный результат",
+        "href": "../docs/WAVE28_A62B_NATIVE_ADDON_CUSTODY_ATTACH_PARTIAL_SCRIPT_ABORT.json"
+      },
+      {
+        "label": "A62D остаток проверки",
+        "href": "../docs/WAVE28_A62D_NATIVE_ADDON_OUTSIDE_WATCHDOG_QUIET_NO_RETURN_PARTIAL.json"
+      }
+    ],
+    "related": [
+      "guide-npc",
+      "guide-equipping",
+      "guide-save-load"
+    ]
+  },
+  {
+    "id": "guide-exoskeleton",
+    "title": "Экзоскелет и батареи",
+    "section": "mechanics",
+    "subsection": "Экипировка",
+    "category": "Экипировка",
+    "status": "partial",
+    "priority": "P1",
+    "summary": "Подтверждены отдельные исторические операции с зарядом, весом, установкой, движением и сохранением.",
+    "body": "Экзоскелет в ОП связывает экипировку, заряд батареи, ограничения движения и виджеты HUD. Wave12 проверил действительные установку и извлечение батареи, изменение заряда при движении/прыжке, сохранение и загрузку. Wave14 позднее отдельно перепроверил бег и некоторые состояния. В P1 сравнивались отображение заряда, веса и состояния HUD на живом экзоскелете.\n\nНужно повторить репрезентативные состояния (есть заряд, низкий заряд, разряд, снятие) на final V4. Не считать собственно наличие виджета подтверждением всех ограничений движения и сохранения заряда.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Эталон ABI зарядки",
+        "href": "../compatibility-audit/EXO_CHARGE_ABI_AUDIT.md"
+      },
+      {
+        "label": "Нативные установка, движение, save/load",
+        "href": "../docs/RUNTIME_TEST_84_WAVE12_EXO_V136_PHYSICAL_ATTACH_MOVEMENT_RELOAD_EJECTION_VERIFIED.json"
+      },
+      {
+        "label": "Wave14 бег",
+        "href": "../docs/RUNTIME_TEST_109_WAVE14_EXO_SPRINT_ONLY_RETRY_VERIFIED.json"
+      },
+      {
+        "label": "P1 HUD экзоскелета",
+        "href": "../docs/WAVE29_P1_CORDON_EXO_ACTUAL_WIDGET_KNOWN_STATE_ATLAS_VISUAL_VERIFIED.json"
+      }
+    ],
+    "related": [
+      "guide-equipping",
+      "guide-hud",
+      "guide-conditions",
+      "guide-chargers"
+    ]
+  },
+  {
+    "id": "guide-artifacts",
+    "title": "Артефакты и контейнеры GBOX",
+    "section": "mechanics",
+    "subsection": "Артефакты",
+    "category": "Артефакты",
+    "status": "partial",
+    "priority": "P1",
+    "summary": "Реальные операции хранения и сохранения подтверждены в старых волнах; регрессия в final V4 остаётся.",
+    "body": "GBOX — игровой класс контейнера. Он должен сохранять настоящий предмет, исходный идентификатор и состояние при переходе из активной локации в фоновое состояние и обратно. Исторический тест Wave3 проверил GBOX/INI, Wave15 — оригинальную безопасную операцию в контейнере с действительным предметом, успешные insert/eject/reseal. В v137 проверены собственные поля радиации и состояния предмета.\n\nНекоторые артефакты действуют при поднятии по оригинальным скриптам; падение здоровья на авторском событии нельзя маскировать как ошибку движка. Нужен безопасный повтор в V4 с обычным предметом, сохранением и cold reload. Не создавать дополнительные предметы в рабочем профиле ради тестирования.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "GBOX/INI сохранение",
+        "href": "../docs/RUNTIME_TEST_34_GBOX_INI_SAVE_LOAD_VERIFIED.json"
+      },
+      {
+        "label": "Грязный GBOX save/load",
+        "href": "../docs/RUNTIME_TEST_37_GBOX_DIRTY_SAVE_LOAD.json"
+      },
+      {
+        "label": "Реальный цикл Wave15",
+        "href": "../docs/RUNTIME_TEST_99_WAVE15_ORIGINAL_BENIGN_CONTAINER_FULL_SCOPED_PASS.json"
+      },
+      {
+        "label": "Оригинальный эффект pickup",
+        "href": "../docs/RUNTIME_TEST_96_WAVE15_CONTAINER_SAFETY_ABORT_ORIGINAL_PICKUP_EFFECT.json"
+      }
+    ],
+    "related": [
+      "guide-radiation",
+      "guide-save-load",
+      "guide-safes",
+      "guide-chargers"
+    ]
+  },
+  {
+    "id": "guide-health",
+    "title": "Медицина и здоровье игрока",
+    "section": "mechanics",
+    "subsection": "Медицина и здоровье",
+    "category": "Медицина и здоровье",
+    "status": "verified",
+    "priority": "",
+    "summary": "Отдельный actual V4 A65cv2 подтвердил настоящий эффект аптечки и наблюдение обычной радиации.",
+    "body": "В A65cv2 настоящая аптечка дала изменение здоровья, её исходный объект исчез из client/server. Наблюдались 145 отсчётов нативного планировщика, реальная положительная и отрицательная радиация, затем возврат к нулю; выход 0, 300 кадров без зарегистрированных ошибок. Тестер не подменял здоровье:setter или искусственным hit.\n\nЭто ограниченная проверка обычной аптечки; она не охватывает все лекарства, болезни, психическое здоровье, пищу или долговременный лечебный эффект. Новая игровая кампания должна сохранять естественную логику лечения.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Финальный V4 A65cv2",
+        "href": "../docs/WAVE29_FINAL_V4_A65CV2_NATIVE_MEDKIT_SIGNED_RADIATION_VERIFIED.json"
+      },
+      {
+        "label": "Wave14 аптечка и квиксейв",
+        "href": "../docs/RUNTIME_TEST_93_WAVE14_LEGACY_HUD_CONDITION_NATIVE_HEAL_QUICKSAVE_PASS.json"
+      }
+    ],
+    "related": [
+      "guide-radiation",
+      "guide-conditions",
+      "guide-death",
+      "guide-save-load"
+    ]
+  },
+  {
+    "id": "guide-radiation",
+    "title": "Радиация: предмет, воздействие и состояние",
+    "section": "mechanics",
+    "subsection": "Радиация",
+    "category": "Радиация",
+    "status": "verified",
+    "priority": "",
+    "summary": "Фактические положительные/отрицательные значения и очистка на V4 подтверждены в узком сценарии.",
+    "body": "Радиация предмета и радиация персонажа — разные состояния. В Wave13 исследовано сохранение знакового значения радиации и обычного состояния предмета по точному формату v137. В V4 A65cv2 измерены обе знаковые стороны настоящего обычного воздействия и очистка; модель cadence сверена отдельно с нативными отсчётами.\n\nЭтот тест не включает все болезни, особые скрипты, психическое здоровье, антизомби-реакции, все артефакты или утечки в длительных игровых сессиях. Сравнивать следует реальные значения и действие исходных расходников, а не только отсутствие красного предупреждения на HUD.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Wave13 signed item condition",
+        "href": "../docs/RUNTIME_TEST_87_WAVE13_V137_SIGNED_ITEM_CONDITION_RELOAD_VERIFIED.json"
+      },
+      {
+        "label": "V4 обычная радиация",
+        "href": "../docs/WAVE29_FINAL_V4_A65CV2_NATIVE_MEDKIT_SIGNED_RADIATION_VERIFIED.json"
+      }
+    ],
+    "related": [
+      "guide-health",
+      "guide-artifacts",
+      "guide-hud"
+    ]
+  },
+  {
+    "id": "guide-conditions",
+    "title": "Голод, выносливость и ограничения движения",
+    "section": "mechanics",
+    "subsection": "Голод и выносливость",
+    "category": "Голод и выносливость",
+    "status": "partial",
+    "priority": "",
+    "summary": "Оригинальные ограничения движения восстановлены; положительное влияние еды подтверждено историческим тестом.",
+    "body": "В ОП голод и нагрузка влияют на движения/действия и отображаются в HUD. Wave15 реальным сценарием подтверждал положительное изменение здоровья при еде, с оговоркой области теста. Существующий эталон движения задаёт исходные ограничения вместо их удаления. Дополнительные состояния экзоскелета требуют отдельного теста.\n\nПроверяйте нормальный и пограничный сценарии на финальной сборке, сохранение значений после reload, видимые предупреждения и совпадение исходных правил. Не вводите сторонние здоровье/выносливость напрямую для имитации нормальной игры.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Wave15 сытость и здоровье",
+        "href": "../docs/RUNTIME_TEST_115_WAVE15_SATIETY_POSITIVE_HEALTH_NATIVE_SCOPED_PASS.json"
+      },
+      {
+        "label": "Чекпойнт ограничения движения",
+        "href": "../compatibility-audit/CHECKPOINT_16.md"
+      },
+      {
+        "label": "Документация movement",
+        "href": "../docs/CODEX_ACTOR_MOVEMENT_RESTRICTION.md"
+      }
+    ],
+    "related": [
+      "guide-health",
+      "guide-exoskeleton",
+      "guide-hud"
+    ]
+  },
+  {
+    "id": "guide-trade",
+    "title": "Торговля, экономика и экипированные предметы",
+    "section": "mechanics",
+    "subsection": "Экономика и торговля",
+    "category": "Экономика и торговля",
+    "status": "partial",
+    "priority": "P1",
+    "summary": "Контракты торговых окон изучены; финальная торговля экипированными предметами не подтверждена.",
+    "body": "У исходной торговли есть правила доступности, списка предложения, отмены операции, денег и фактического перемещения предмета к правильному владельцу. Опция показывать экипированные предметы не означает автоматически разрешённую продажу. Отмена сделки не должна изменять состояние экипировки, если игрок отказался.\n\nA60 остановился раньше настоящего открытия торгового окна из-за проверочного условия безопасности; это INCONCLUSIVE, а не доказанный дефект торговца. Есть статические узкие кандидаты и отдельные реальные исторические проверки money context. Следует тестировать обычную доступную торговлю и отказ/успех, сохранность баланса и предметов после перезапуска.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "A60 остановлен до торговли",
+        "href": "../docs/WAVE28_A60_TRADE_APPROACH_SAFETY_PARTIAL_EARLY_STOP.json"
+      },
+      {
+        "label": "Исторический тест денег",
+        "href": "../docs/RUNTIME_TEST_105_WAVE15_MONEY_CONTEXT_SINGLE_CANCEL_ALL_ORIGINAL_AUTOCLOSE.json"
+      },
+      {
+        "label": "Аудит торговли экипировкой",
+        "href": "../pending-candidates/legacy-trade-equipped-controls-audit"
+      },
+      {
+        "label": "Узкий кандидат отмены",
+        "href": "../pending-candidates/legacy-trade-offer-cancel"
+      }
+    ],
+    "related": [
+      "guide-equipping",
+      "guide-inventory-ui",
+      "guide-vendors",
+      "guide-save-load"
+    ]
+  },
+  {
+    "id": "guide-npc",
+    "title": "NPC и мутанты: состояние и владение предметами",
+    "section": "mechanics",
+    "subsection": "NPC и мутанты",
+    "category": "NPC и мутанты",
+    "status": "partial",
+    "priority": "",
+    "summary": "Исторические реальные тесты подтвердили устранение потери экипировки NPC; позднее поведение ещё не покрыто.",
+    "body": "A-Life разделяет серверное и клиентское состояние виртуальных персонажей. Источник предмета, его владелец, ID и состояние должны переживать переходы между локациями и reload. Wave21 FAST и Wave23 A13 подтвердили исправление наблюдавшейся потери NPC экипировки в конкретном сценарии; не доказано всё позднее поведение, баланс и взаимодействия.\n\nДля мутантов, группы и опасных состояний используют отдельные нативные наблюдения вне основной кампании. Не удалять персонажа или обходить его исходную логику ради тестовой галочки. Перед следующими исправлениями сравнить обычный сейв и runtime-лог.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Wave21 NPC ownership",
+        "href": "../docs/WAVE21_FAST_A05_NPC_OWNERSHIP_RUNTIME.json"
+      },
+      {
+        "label": "Wave23 проверка NPC",
+        "href": "../docs/WAVE23_A13_NPC_OWNERSHIP_AUTOTEST_RUNTIME.json"
+      },
+      {
+        "label": "Достижимость smart group",
+        "href": "../compatibility-audit/SMART_TERRAIN_GROUP_REACHABILITY_AUDIT.md"
+      }
+    ],
+    "related": [
+      "guide-ai",
+      "guide-story-runtime",
+      "guide-save-load"
+    ]
+  },
+  {
+    "id": "guide-ai",
+    "title": "A-Life, smart terrain и группы",
+    "section": "mechanics",
+    "subsection": "ИИ",
+    "category": "ИИ",
+    "status": "pending",
+    "priority": "P2",
+    "summary": "Нужны реальные same-member циклы online/offline и reload; статический анализ не равен игровой приёмке.",
+    "body": "Online — объект активен в игровой области, offline — существует в серверной симуляции вне активной области; не связь с интернетом. Скриптовые схемы smart terrain управляют работой групп и переходами. Аудит разделил реальных вызывающих и дремлющий respawnerUpdate: случайная активация последнего не является исправлением.\n\nПодготовлен отдельный пассивный план наблюдения за original smart group, но реальный цикл с тем же участником и сохранением после reload пока не подтверждён. Кандидат проверки устаревших smart terrain ID не входит в текущую каноническую цепочку. Не считать его уже внедрённым.\n\nПоздний ALife/сюжет отложены до репрезентативных механических проверок.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Аудит достижимости",
+        "href": "../compatibility-audit/SMART_TERRAIN_GROUP_REACHABILITY_AUDIT.md"
+      },
+      {
+        "label": "Контракт теста",
+        "href": "../compatibility-audit/ORIGINAL_SMART_GROUP_RUNTIME_TEST_CONTRACT.json"
+      },
+      {
+        "label": "План native-наблюдения",
+        "href": "../pending-candidates/wave28-alife-smart-group-passive-plan"
+      }
+    ],
+    "related": [
+      "guide-npc",
+      "guide-story-runtime",
+      "guide-restrictions",
+      "guide-api"
+    ]
+  },
+  {
+    "id": "guide-transport",
+    "title": "Транспорт и другие редкие механики",
+    "section": "mechanics",
+    "subsection": "Транспорт",
+    "category": "Транспорт",
+    "status": "pending",
+    "priority": "",
+    "summary": "Отдельного настоящего транспортного runtime-теста в текущем плане не подтверждено.",
+    "body": "Если в обычной кампании появляется транспорт, нужно проверять именно его исходные параметры, допустимые действия и привязки Lua → C++. Маршрут проверки определяется реальным доступом в игре, а не искусственной выдачей предмета/сюжетного флага.\n\nСуществующие графы помогают искать скрипты и конфиги по именам; отсутствие найденной ошибки или наличие секции в конфиге не подтверждает работоспособность. В текущем срезе транспорта нет среди принятых финальных механических тестов.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Очередь API",
+        "href": "../compatibility-audit/API_ACTION_QUEUE.csv"
+      },
+      {
+        "label": "Исходный эталон механик",
+        "href": "../compatibility-audit/ORIGINAL_MECHANICS_REFERENCE.md"
+      },
+      {
+        "label": "Матрица проверок",
+        "href": "../compatibility-audit/LATEST_VERIFICATION_MATRIX.md"
+      }
+    ],
+    "related": [
+      "guide-api",
+      "guide-story-runtime",
+      "guide-acceptance"
+    ]
+  },
+  {
+    "id": "guide-safes",
+    "title": "Персональные сейфы и предметы тайников",
+    "section": "mechanics",
+    "subsection": "Тайники",
+    "category": "Тайники",
+    "status": "verified",
+    "priority": "P1",
+    "summary": "Wave28: проверен конкретный оригинальный цикл создания, хранения, сохранения, cold-загрузки и выдачи.",
+    "body": "Реальный сценарий A58 создал персональный сейф, поместил игровой предмет, штатно закрыл окно, сохранил состояние, загрузил в новом процессе и выдал предмет; три независимых raw-проверки CSE/Marshal/map подтвердили результат. A59 повторил холодную выдачу на чистой сборке предыдущей ветки. Original safe UI восстановлен с собственными диапазонами скролла/полосы и узкими поправками текста.\n\nОграничение: проверены конкретные операции Wave27b/28, не весь мир тайников и не полная регрессия final V4. Повторить репрезентативный сценарий с тем же носителем данных и не смешивать тестовый профиль с ordinary.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "A58 создание, cold и извлечение",
+        "href": "../docs/WAVE28_A58_FULL_ORIGINAL_SAFE_PERSISTENCE_COLD_WITHDRAW_VERIFIED.json"
+      },
+      {
+        "label": "A58 сохранение",
+        "href": "../docs/WAVE28_A58_ORIGINAL_SAFE_DEPOSIT_SAVE_NATIVE_RAW_VERIFIED.json"
+      },
+      {
+        "label": "A59 регрессия",
+        "href": "../docs/WAVE28_A59_WAVE27B_COLD_SAFE_REGRESSION_VERIFIED.json"
+      },
+      {
+        "label": "Marshal",
+        "href": "../compatibility-audit/MARSHAL_STORAGE_EVIDENCE.md"
+      }
+    ],
+    "related": [
+      "guide-artifacts",
+      "guide-save-load",
+      "guide-inventory-ui"
+    ]
+  },
+  {
+    "id": "guide-chargers",
+    "title": "Зарядные устройства и контейнеры",
+    "section": "mechanics",
+    "subsection": "Прочие механики",
+    "category": "Прочие механики",
+    "status": "partial",
+    "priority": "",
+    "summary": "Реальные переносы предметов, заряд, закрытие и сохранение были подтверждены в прошлых волнах.",
+    "body": "GBOX и зарядное устройство используют оригинальную сетку, собственные привязки/шкалы, состояние энергии, принадлежность предметов и сохранение. В Wave14 реальный цикл зарядного устройства: четыре передачи предметов, исходный Quit, корректность атласа. Отдельно Wave3 подтвердил зарядное устройство при offline, исторически проверено сохранение.\n\nНужна повторная проверка в V4 после переноса, включая исходные ограничения, сохранение и холодную загрузку. Не подменять контейнер обычным рюкзаком только для обхода проблемы.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Wave14 четыре передачи",
+        "href": "../docs/RUNTIME_TEST_94_WAVE14_NATIVE_CHARGER_QUIT_ATLAS_PASS_CONTAINER_SAFETY_ABORT.json"
+      },
+      {
+        "label": "Ранний offline зарядки",
+        "href": "../docs/RUNTIME_TEST_39_CHARGER_OFFLINE_VERIFIED.json"
+      },
+      {
+        "label": "Исходный шрифт зарядного UI",
+        "href": "../compatibility-audit/CHARGER_ORIGINAL_FONT_REGISTRY_EVIDENCE.md"
+      }
+    ],
+    "related": [
+      "guide-artifacts",
+      "guide-save-load",
+      "guide-exoskeleton"
+    ]
+  },
+  {
+    "id": "guide-save-load",
+    "title": "Сохранения и повторная загрузка",
+    "section": "mechanics",
+    "subsection": "Сохранения и загрузка",
+    "category": "Сохранения и загрузка",
+    "status": "partial",
+    "priority": "P0",
+    "summary": "Новые IX .scop успешно проверялись в отдельных сценариях; all-campaign и A61d cold ещё не приняты.",
+    "body": "Старые .sav оригинального OP не требуется импортировать. Основной критерий — новые IX-Ray .scop с корректным состоянием предметов, задания, динамической географии и управления. Исторически доказаны GBOX, сейф, переход в Пещеру, свежий cold и выбранные рестрикторы. A61d на V4 подтвердил запись сохранения; загрузка этого файла новым процессом следующий шаг.\n\nДля диагностики сначала сохраните отдельную неизменяемую контрольную точку с SHA256, затем выполните действие, повторно сохраните и загрузите. Сравнивайте независимым разбором фактического состояния и видимым результатом. Не путать профиль обычной кампании с синтетическим регрессионным стендом.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Реальная загрузка в Пещере",
+        "href": "../docs/WAVE21_A05_A06_RUNTIME_VERIFIED.json"
+      },
+      {
+        "label": "A43 рестрикторы после cold",
+        "href": "../docs/WAVE24_A43_RESTRICTOR_PERSISTENCE_COLD_RUNTIME_VERIFIED.json"
+      },
+      {
+        "label": "A61d V4",
+        "href": "../docs/WAVE29_FINAL_V4_A61D_NATIVE_SLOT14_CONTEXT_HOTKEY_SAVE_VERIFIED.json"
+      },
+      {
+        "label": "Область приёмки",
+        "href": "../compatibility-audit/PORT_ACCEPTANCE_SCOPE.md"
+      }
+    ],
+    "related": [
+      "guide-save-profile",
+      "guide-cold-a61d",
+      "guide-death",
+      "guide-restrictions"
+    ]
+  },
+  {
+    "id": "guide-death",
+    "title": "Смерть, экран Game Over и здоровье в сохранении",
+    "section": "mechanics",
+    "subsection": "Сохранения и здоровье",
+    "category": "Сохранения и здоровье",
+    "status": "verified",
+    "priority": "",
+    "summary": "Wave22/23 подтвердили конкретные естественные смерти, экран смерти и исправление здоровья в превью сохранения.",
+    "body": "При ручной игре Wave20 обнаружилось отсутствие оригинального экрана смерти и ошибочное 0% здоровья в cold-превью сейва при ненулевом реальном значении. Отдельный Wave22 A07 воспроизвёл две естественные смерти с оригинальным экраном и загрузкой места. Wave23 A10 сравнил превью со значением, содержащимся в исходном пакете; значение совпало.\n\nЭто отдельные исторические нативные доказательства. Перепроверить сценарий в final V4, если обычный порядок загрузки/настройки изменился; не подменять естественную смерть прямым setter.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Wave22 A07",
+        "href": "../docs/WAVE22_A07_RUNTIME_VERIFIED.json"
+      },
+      {
+        "label": "Wave23 A10",
+        "href": "../docs/WAVE23_A10_PREVIEWTEST_VERIFIED.json"
+      }
+    ],
+    "related": [
+      "guide-health",
+      "guide-save-load",
+      "guide-story-runtime"
+    ]
+  },
+  {
+    "id": "guide-camera",
+    "title": "Фотоаппарат и сюжетные эффекты",
+    "section": "mechanics",
+    "subsection": "Прочие механики",
+    "category": "Прочие механики",
+    "status": "planned",
+    "priority": "P2",
+    "summary": "Кандидат фотоаппарата исследовался, но намеренно не входит в канонический этап; ожидает обычного сюжетного теста.",
+    "body": "Авторские задания на фото требуют реального появления камеры в сюжете, правильного владения/состояния и допустимого исходного события. A63 на отдельной V4-ветке достиг частичного исходного состояния, но не прошёл полный исходный цикл. Кандидат был откатан с отдельной проверкой исходников.\n\nНе переносить диагностический bin в ordinary, не присваивать искусственные фото-результаты/флаги. В сюжетной части следует отметить настоящее событие, сохранить исходный результат и провести повторный запуск.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "A63 частичный тест",
+        "href": "../docs/WAVE29_A63_CAMERA_FIXTURE_CUSTODY_PARTIAL_DEFERRED.json"
+      },
+      {
+        "label": "Отчёт отката",
+        "href": "../docs/WAVE29_CAMERA_DEFERRED_QUALIFIED_WAVE28_SOURCE_RESTORED.json"
+      },
+      {
+        "label": "Эталон механики фотографий",
+        "href": "../compatibility-audit/ORIGINAL_MECHANICS_REFERENCE.md"
+      }
+    ],
+    "related": [
+      "guide-story-runtime",
+      "guide-api",
+      "guide-acceptance"
+    ]
+  },
+  {
+    "id": "guide-story-map",
+    "title": "Интерактивная карта сюжета",
+    "section": "story",
+    "subsection": "Карта сюжета",
+    "category": "Карта сюжета",
+    "status": "verified",
+    "priority": "",
+    "summary": "Существующий автономный STORY_MAP.html соединяет 146 023 узла и 225 429 связей.",
+    "body": "Откройте карту отдельной страницей: подходят ID задания, русский короткий заголовок, NPC, флаг, callback и локация. Клик по узлу показывает входящие/исходящие связи и исходные строки. Типы связей различаются по происхождению; @0x… у all.spawn — смещение исходного пакета, а не идентификатор игрового экземпляра.\n\nКарта содержит 1143 зарегистрированные карточки задач и все 65 локаций. Проверка 5037 исходных файлов и 169 локализаций по SHA подтверждает статический индекс; это не автоматическое прохождение сюжета. JavaScript проверялся в симулированном DOM, а не как реальный игровой мир. Не загружаем тяжёлую карту в каждую страницу путеводителя — открывайте по ссылке.",
+    "details": {
+      "Узлов": "146 023",
+      "Связей": "225 429",
+      "Карточек заданий": "1143",
+      "Локаций": "65",
+      "Переходов": "115"
+    },
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Открыть офлайн-карту",
+        "href": "../compatibility-audit/STORY_NAVIGATION/STORY_MAP.html"
+      },
+      {
+        "label": "Как читать карту",
+        "href": "../compatibility-audit/STORY_NAVIGATION/README.md"
+      },
+      {
+        "label": "Результат проверки",
+        "href": "../compatibility-audit/STORY_NAVIGATION/VERIFICATION_V2.json"
+      }
+    ],
+    "related": [
+      "guide-story-early",
+      "guide-quest-families",
+      "guide-maps",
+      "guide-graph-main"
+    ]
+  },
+  {
+    "id": "guide-story-early",
+    "title": "Ранний сюжетный маршрут",
+    "section": "story",
+    "subsection": "Сюжетные ветки",
+    "category": "Сюжетные ветки",
+    "status": "partial",
+    "priority": "P2",
+    "summary": "Кордон → Пещера уже был реальным переходом; полный естественный сбор, Шахтёр и возврат ждут сюжетного прохождения.",
+    "body": "В раннем маршруте встречаются Звездочёт, Доктор, Пещера, Шахтёр, возвращение на Кордон, Сидорович, дальнейшие задания Свалки и Агропрома. Это практические ориентиры, а не единственная обязательная линейная цепочка.\n\nНа Wave20 пользователь прошёл настоящий переход Кордон → Пещера, переход занял 7,686 с, тёплая загрузка 5,004 с. Wave21 — cold Пещеры. В Wave24 настоящий диалог Звездочёта с наградами и заданием, затем сохранение. Отдельный тест A25 набора предметов Пещеры был staged/ограниченным, не естественным полным сбором или выходом. Не засчитывать его в обычную кампанию.\n\nИсследуйте реальные условия и сохраняйте воспроизводимый сейв перед отказом.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Главы и ориентиры",
+        "href": "../compatibility-audit/STORY_NAVIGATION/CHAPTERS.md"
+      },
+      {
+        "label": "P0 ранний маршрут",
+        "href": "../compatibility-audit/STORY_NAVIGATION/P0_ROUTE_CHECKPOINTS.md"
+      },
+      {
+        "label": "Реальный переход Wave20",
+        "href": "../docs/WAVE20_A04_RUNTIME_VERIFIED.json"
+      },
+      {
+        "label": "Частичный сбор Пещеры",
+        "href": "../docs/WAVE24_A25_CAVE_COLLECTION_RUNTIME_VERIFIED.json"
+      }
+    ],
+    "related": [
+      "guide-story-map",
+      "guide-story-runtime",
+      "guide-restrictions",
+      "guide-quest-families"
+    ]
+  },
+  {
+    "id": "guide-quest-families",
+    "title": "Задания, зависимости и условия начала",
+    "section": "story",
+    "subsection": "Квесты и зависимости",
+    "category": "Квесты и зависимости",
+    "status": "reference",
+    "priority": "",
+    "summary": "1 143 карточки задач, 10 авторских семейств, 635 установленных зависимостей между задачами.",
+    "body": "Поискать можно по исходному ID и названию. Для задания смотрите precondition, callback, флаг, нужный предмет и действие завершения. Статический анализ выводит прямые или совпадающие флаги, условные/лексические связи, но не полный обязательный порядок всех задач. 624 карточки имеют нативную привязку к цели/дающему NPC, у 15 есть подсказки, 504 остаются без известной локации — честно отмечены.\n\nНе создавать недостающие сюжетные флаги автоматически: реальный путь или точный оригинальный контракт важнее предполагаемой последовательности. Для каждого нового затруднения фиксируйте настоящую фразу, этап, ID, целевую локацию и файл сохранения.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Семейства квестов",
+        "href": "../compatibility-audit/STORY_NAVIGATION/QUEST_FAMILIES.md"
+      },
+      {
+        "label": "Карточки (JSON)",
+        "href": "../compatibility-audit/STORY_NAVIGATION/task_cards.json"
+      },
+      {
+        "label": "Зависимости",
+        "href": "../compatibility-audit/STORY_NAVIGATION/quest_dependencies.json"
+      },
+      {
+        "label": "Критерии проверки",
+        "href": "../compatibility-audit/STORY_NAVIGATION/VERIFICATION_V2.json"
+      }
+    ],
+    "related": [
+      "guide-story-map",
+      "guide-characters",
+      "guide-vendors",
+      "guide-story-early"
+    ]
+  },
+  {
+    "id": "guide-characters",
+    "title": "Персонажи, предметы и привязка квеста",
+    "section": "story",
+    "subsection": "Персонажи и квестовые предметы",
+    "category": "Персонажи и квестовые предметы",
+    "status": "reference",
+    "priority": "",
+    "summary": "Навигатор выводит действительные нативные привязки NPC, переходов, рестрикторов и сюжетных кандидатов.",
+    "body": "В статической карте 2262 нативных NPC, 1467 рестрикторов и 676 сюжетных кандидатов. Точное имя, секция, story_id и all.spawn offset помогают различить похожих персонажей. Не считайте кандидата, найденного по одной строке, подтверждённым участником квеста.\n\nПоказательный пример: в настоящем раннем диалоге Звездочёта зафиксированы четыре выбора, награды и задача. Оригинальный Доктор/Шахтёр использует действительные предметы и проверку их количества; требования смотрите в связанных авторских скриптах, а не обходите. Настоящее квестовое получение и возврат предметов проверяются в игре с исходным состоянием.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Локации и NPC",
+        "href": "../compatibility-audit/STORY_NAVIGATION/LOCATIONS.md"
+      },
+      {
+        "label": "Эталон механик",
+        "href": "../compatibility-audit/ORIGINAL_MECHANICS_REFERENCE.md"
+      },
+      {
+        "label": "Проверка графа и предикатов",
+        "href": "../compatibility-audit/STORY_NAVIGATION/VERIFICATION_V2.json"
+      }
+    ],
+    "related": [
+      "guide-story-map",
+      "guide-quest-families",
+      "guide-story-early",
+      "guide-npc"
+    ]
+  },
+  {
+    "id": "guide-maps",
+    "title": "Локации и переходы: полный статический аудит",
+    "section": "story",
+    "subsection": "Локации",
+    "category": "Локации",
+    "status": "verified",
+    "priority": "",
+    "summary": "65 локаций статически проверены; ядро карт не требуется массово конвертировать.",
+    "body": "Проверены 65/65 исходных локаций и 650/650 основных файлов. 390 записей подтверждены размером и CRC, для 260 больших файлов — заголовок и размер. В географическом аудите более 30,9 млн ячеек GCT. Нативный индекс знает 115 переходов. Для конкретного маршрута различайте доступность ресурса и авторское открытие перехода — закрытый сюжетный переход не обязательно дефект.\n\nОткрыть LOCATIONS.md и перейти к отдельной локации: там NPC, переходы, рестрикторы, задачи и геометрические привязки. Ресурсные дефекты проверять по точной ошибке, не пересобирать карту из-за гипотезы. Статический PASS не подтверждает FPS, столкновения и все переходы при живой игре.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Аудит всех локаций",
+        "href": "../compatibility-audit/ALL_LEVEL_RESOURCE_AUDIT.md"
+      },
+      {
+        "label": "Перечень результатов",
+        "href": "../compatibility-audit/ALL_LEVEL_RESOURCE_AUDIT.csv"
+      },
+      {
+        "label": "Локации в навигаторе",
+        "href": "../compatibility-audit/STORY_NAVIGATION/LOCATIONS.md"
+      },
+      {
+        "label": "Пещера ресурсы",
+        "href": "../compatibility-audit/PESHERA_RESOURCE_EVIDENCE.md"
+      }
+    ],
+    "related": [
+      "guide-story-map",
+      "guide-story-runtime",
+      "guide-models",
+      "guide-weather"
+    ]
+  },
+  {
+    "id": "guide-vendors",
+    "title": "Циклические задания торговцев",
+    "section": "story",
+    "subsection": "Задания торговцев",
+    "category": "Задания торговцев",
+    "status": "reference",
+    "priority": "",
+    "summary": "2 557 числовых секций циклических заданий, 98 торговцев и 305 уникальных шаблонов.",
+    "body": "Динамические задания торговцев могут создаваться из шаблонов, поэтому не все представляются отдельной ручной веткой. Проверка установила непрерывное перечисление 2 557 секций и отсутствие пропущенных ссылок на шаблоны в этом каталоге. Условия и доступность в живой игре всё ещё зависят от авторского сценария.\n\nИспользуйте VENDOR_TASKS.md для практической навигации и карта → фильтр Vendor для поиска. Не путать число 2 557 с количеством подтверждённых в runtime квестов.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Циклические задания",
+        "href": "../compatibility-audit/STORY_NAVIGATION/VENDOR_TASKS.md"
+      },
+      {
+        "label": "Данные торговцев",
+        "href": "../compatibility-audit/STORY_NAVIGATION/vendor_task_metadata.json"
+      },
+      {
+        "label": "Проверка каталога",
+        "href": "../compatibility-audit/STORY_NAVIGATION/VERIFICATION_V2.json"
+      }
+    ],
+    "related": [
+      "guide-trade",
+      "guide-quest-families",
+      "guide-story-map"
+    ]
+  },
+  {
+    "id": "guide-restrictions",
+    "title": "Рестрикторы: состояние, сохранение и одноразовое завершение",
+    "section": "story",
+    "subsection": "Условия и скрипты",
+    "category": "Условия и скрипты",
+    "status": "partial",
+    "priority": "P1",
+    "summary": "A43 подтвердил сохранение семи объектов; естественная одноразовая очистка остаётся отдельной задачей.",
+    "body": "Рестриктор — событие/зона с определёнными условиями и авторскими действиями. Проблема раннего A33: при сохранении до первого initialize_obj состояние новой динамической зоны могло быть ошибочно принято за завершённое nil и потеряться. Точечное исправление разделяет эти случаи, сохраняя исходную очистку после завершения.\n\nWave24 A43: реальный F5 и отдельный cold сохранили семь точных ID и исходное состояние. A47 создал отдельный одноразовый рестриктор, записал вход, но не дошёл до подтверждения exit/release. Не отключать всю очистку, просто чтобы избежать потери нужного объекта.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Эталон оригинала",
+        "href": "../compatibility-audit/ORIGINAL_MECHANICS_REFERENCE.md"
+      },
+      {
+        "label": "A43 запись",
+        "href": "../docs/WAVE24_A43_RESTRICTOR_PERSISTENCE_SAVE_RUNTIME_VERIFIED.json"
+      },
+      {
+        "label": "A43 cold",
+        "href": "../docs/WAVE24_A43_RESTRICTOR_PERSISTENCE_COLD_RUNTIME_VERIFIED.json"
+      },
+      {
+        "label": "A47 частичный cleanup",
+        "href": "../docs/WAVE25_A47_COMPLETED_NIL_CLEANUP_RUNTIME_PARTIAL.json"
+      }
+    ],
+    "related": [
+      "guide-ai",
+      "guide-story-early",
+      "guide-save-load"
+    ]
+  },
+  {
+    "id": "guide-story-runtime",
+    "title": "Сюжетное прохождение: что реально проверено",
+    "section": "story",
+    "subsection": "Прогресс проверки",
+    "category": "Прогресс проверки",
+    "status": "partial",
+    "priority": "P2",
+    "summary": "Настоящее начало, Кордон–Пещера, выбранные сохранения и рестрикторы подтверждены; полная кампания ещё впереди.",
+    "body": "На момент актуального handoff:\n- Wave20 — фактический ручной переход в Пещеру, cold подтверждён новой проверкой Wave21.\n- Wave22 — естественные смерти, экран смерти и загрузка.\n- Wave24 — реальные диалоги, задача и сохранение, A43 подтверждён.\n- Wave28 — отдельный full intro/normal smoke. Wave29 normal a01 ещё не запускается до финальных механических тестов.\n- Фотоаппарат и поздние сюжетные механики отложены. Полная цепочка, Шахтёр и выход из Пещеры обычным способом не подтверждены.\n\nНастоящая сюжетная проверка — новая чистая кампания, последовательная фиксация ошибок, естественные флаги и реальные сейвы. Не подменять проходку staged проверками.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "История runtime",
+        "href": "../compatibility-audit/STORY_NAVIGATION/RUNTIME_PROGRESS.md"
+      },
+      {
+        "label": "План ранней проверки",
+        "href": "../compatibility-audit/STORY_NAVIGATION/NAVIGATION_CHECKLIST.md"
+      },
+      {
+        "label": "Текущий старт",
+        "href": "../compatibility-audit/STORY_NAVIGATION/START_HERE.md"
+      }
+    ],
+    "related": [
+      "guide-story-early",
+      "guide-next-step",
+      "guide-normal-launch",
+      "guide-camera"
+    ]
+  },
+  {
+    "id": "guide-known-errors",
+    "title": "Известные и исправленные несовместимости",
+    "section": "testing",
+    "subsection": "Ошибки и регрессии",
+    "category": "Ошибки и регрессии",
+    "status": "partial",
+    "priority": "P0",
+    "summary": "Список статусов важнее общего счётчика: фиксируем именно подтверждённые отказы.",
+    "body": "Некоторые ключевые реальные блокеры и текущее состояние:\n- Wave19: Global_Wnd при новой игре; Wave20 подтвердил прохождение точки и переход.\n- Потеря NPC экипировки при загрузке: отдельные Wave21/23 проверки подтвердили исправление наблюдавшегося сценария.\n- Экран смерти и 0% превью: Wave22/23 проверили реальные случаи.\n- A33: новые динамические рестрикторы неправильно очищались при загрузке до первого init; A43 подтвердил сохранение.\n- Wave29: cold A61d, quickdrag/quickuse, ремонт/drop, торговля, Attach, поздние NPC/сюжет пока открыты.\n\nЭто навигация, не исчерпывающий bug tracker. В актуальном журнале конец содержит настоящее состояние; статическую очередь нельзя принимать за число реальных вылетов.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Очередь runtime",
+        "href": "../compatibility-audit/RUNTIME_PRIORITY_QUEUE.csv"
+      },
+      {
+        "label": "Матрица доказательств",
+        "href": "../compatibility-audit/LATEST_VERIFICATION_MATRIX.md"
+      },
+      {
+        "label": "Журнал",
+        "href": "../compatibility-audit/CURRENT_WORK.md"
+      },
+      {
+        "label": "Текущий handoff",
+        "href": "../docs/HANDOFF_WAVE29_RU.md"
+      }
+    ],
+    "related": [
+      "guide-test-evidence",
+      "guide-reproduce",
+      "guide-next-step"
+    ]
+  },
+  {
+    "id": "guide-test-evidence",
+    "title": "Как читать результаты тестов",
+    "section": "testing",
+    "subsection": "Результаты тестирования",
+    "category": "Результаты тестирования",
+    "status": "reference",
+    "priority": "",
+    "summary": "300/0 — 300 официально измеренных кадров без зарегистрированных ошибок, а не гарантия всех механик или 300 FPS.",
+    "body": "Различайте четыре вида доказательств: статическая проверка исходных файлов и форматов; модель/локальное воспроизведение нативного исходника; build/stage и хеши DLL/PDB; фактическая игровая проверка с логом/сейвом/скриншотом. Только последний может доказать действие, которое действительно было выполнено.\n\nPASS должен иметь явно указанную область. PARTIAL/INCONCLUSIVE значит, что часть опыта остановлена или не достигнута, а не обязательно что функция сломана. Не переименовывайте тестовый профиль в обычную сборку; исторические отчёты остаются неизменными. \n\nРеальные отчёты часто указывают дополнительные raw-парсеры, контрольные SHA, принадлежность предмета и ограничения теста. Проверяйте всё вместе.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Матрица",
+        "href": "../compatibility-audit/LATEST_VERIFICATION_MATRIX.md"
+      },
+      {
+        "label": "A61d пример фактического отчёта",
+        "href": "../docs/WAVE29_FINAL_V4_A61D_NATIVE_SLOT14_CONTEXT_HOTKEY_SAVE_VERIFIED.json"
+      },
+      {
+        "label": "Stage пример",
+        "href": "../docs/WAVE29_FULL33_V4_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json"
+      },
+      {
+        "label": "Тестовые проверки",
+        "href": "../tests"
+      }
+    ],
+    "related": [
+      "guide-acceptance",
+      "guide-reproduce",
+      "guide-performance"
+    ]
+  },
+  {
+    "id": "guide-reproduce",
+    "title": "Как записать вылет или игровую ошибку",
+    "section": "testing",
+    "subsection": "Инструкция воспроизведения",
+    "category": "Инструкция воспроизведения",
+    "status": "reference",
+    "priority": "",
+    "summary": "Сохраните точное действие, профиль, лог, версию и отдельное исходное сохранение.",
+    "body": "1. Запишите сборку Wave, fsgame и профиль, рендерер, разрешение, точное время и действие.\n2. Если возможно, сохраните отдельный контрольный .scop до события, не перезаписывайте его.\n3. Скопируйте последние строки исходного лога и соответствующий дамп, сохраните SHA/имя артефакта. Сообщите, на каком переходе/персонаже/предмете произошла ошибка.\n4. Уточните, повторяется ли она после нового процесса. Не запускайте несколько экземпляров одновременно.\n5. Сравните с последней точкой журнала и известной ошибкой. Если это нарушение оригинальной механики, фиксируйте фактическое наблюдение; сначала определить причину, а не заглушать её.\n6. Внести узкую правку, повторить сценарий, контроль отрицательного случая и соседних механик.\n\nЛоги/дампы на диске не входят в Git автоматически. Путеводитель даёт пути к ним и существующим отчётам при наличии.",
+    "details": {},
+    "tags": [],
+    "paths": [
+      {
+        "label": "Логи обычного профиля",
+        "path": "_appdata_ixray_wave29_full33_ui_normal_a01/logs",
+        "scope": "dev"
+      },
+      {
+        "label": "Сохранения",
+        "path": "_appdata_ixray_wave29_full33_ui_normal_a01/savedgames",
+        "scope": "dev"
+      },
+      {
+        "label": "Локальные тестовые отчёты",
+        "path": ".local/reports/runtime",
+        "scope": "repo"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "label": "Очередь ошибок",
+        "href": "../compatibility-audit/RUNTIME_PRIORITY_QUEUE.csv"
+      },
+      {
+        "label": "Сохранение и передача",
+        "href": "../docs/HANDOFF_WAVE29_RU.md"
+      }
+    ],
+    "related": [
+      "guide-test-evidence",
+      "guide-passive-monitor",
+      "guide-save-profile"
+    ]
+  },
+  {
+    "id": "guide-save-profile",
+    "title": "Изолированные профили и сохранения",
+    "section": "testing",
+    "subsection": "Чек-листы тестирования",
+    "category": "Чек-листы тестирования",
+    "status": "reference",
+    "priority": "",
+    "summary": "Не тестируйте на единственном игровом сейве; обычная кампания и стенды должны быть разделены.",
+    "body": "До любого регрессионного запуска: сверить HEAD и staged bin, выбрать точный fsgame, проверить профиль и его seed, оригинальный аппаратный/разрешение и другие процессы. При необходимости создать отдельную обратимую рабочую копию тестового профиля, а не менять пользовательскую кампанию.\n\nПосле каждого значимого сценария сравнивайте исходный seed и полученные сохранения, при cold создавайте новый процесс. Normal a01 на момент квалификации чистый; тестовые A61d, A65cv2, warm/cold F33 и observer-профили имеют собственное назначение. Не объединять их с normal.",
+    "details": {},
+    "tags": [],
+    "paths": [
+      {
+        "label": "Обычный профиль",
+        "path": "_appdata_ixray_wave29_full33_ui_normal_a01",
+        "scope": "dev"
+      },
+      {
+        "label": "A61d профиль",
+        "path": "_appdata_ixray_wave29_slot14probe_a61d",
+        "scope": "dev"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "label": "Handoff A61d",
+        "href": "../docs/HANDOFF_WAVE29_RU.md"
+      },
+      {
+        "label": "Scope",
+        "href": "../compatibility-audit/PORT_ACCEPTANCE_SCOPE.md"
+      },
+      {
+        "label": "Normal stage",
+        "href": "../docs/WAVE29_FULL33_V4_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json"
+      }
+    ],
+    "related": [
+      "guide-normal-launch",
+      "guide-cold-a61d",
+      "guide-save-load",
+      "guide-reproduce"
+    ]
+  },
+  {
+    "id": "guide-passive-monitor",
+    "title": "Пассивный монитор игры и журнал",
+    "section": "testing",
+    "subsection": "Логи и дампы",
+    "category": "Логи и дампы",
+    "status": "partial",
+    "priority": "",
+    "summary": "Монитор v3 подготовлен для наблюдения за реально запущенным процессом, без изменения игровой логики.",
+    "body": "Пассивное наблюдение помогает собирать точные логи, ошибки и показатели процесса, привязанные к действительной сборке. Подготовленный attach-only инструмент предназначен для уже запущенной игры и отдельного журнала. Он не подтверждает FPS или утечку памяти сам по себе.\n\nНужны совпадающие сцены/настройки для сравнения производительности. Проверить работу монитора на текущем локальном комплекте, не внедрять наблюдатель в производственную V4 и не закрывать игру пользователя.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Пассивное наблюдение v3",
+        "href": "../pending-candidates/gameplay-passive-monitor-v3"
+      },
+      {
+        "label": "Текущая проверенная V4",
+        "href": "../docs/WAVE29_FULL33_V4_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json"
+      }
+    ],
+    "related": [
+      "guide-performance",
+      "guide-reproduce",
+      "guide-test-evidence"
+    ]
+  },
+  {
+    "id": "guide-patch-chain",
+    "title": "Патчи движка, данные и исходная версия",
+    "section": "adaptation",
+    "subsection": "Патчи движка и игровых данных",
+    "category": "Патчи движка и игровых данных",
+    "status": "verified",
+    "priority": "",
+    "summary": "127 нативных групп, 207 файлов, 391 последовательное изменение и 66 групп gamedata воспроизводятся от базы.",
+    "body": "Каноническая цепочка учитывает порядок изменений и точный SHA исходного/целевого состояния. Патчи движка лежат в patches, а не в бинарном графе. Изменения gamedata идут параллельно; конфиги и скрипты должны соответствовать именно бинарной версии. В V4 зарегистрированы 419 patch-файлов, прежние 415 побайтно сохранены. Независимый аудит воспроизвёл переходы от закреплённой версии.\n\nНе применяйте патч к похожей, но другой базе. Определить реальное исходное состояние, проверить манифест, сделать резервное состояние, применить/пересобрать и верифицировать локальный результат. Не перезаписывать старое рабочее дерево произвольным restore-clean.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Регистрация normal V4",
+        "href": "../docs/WAVE29_FULL33_V4_NORMAL_PATCH_GROUPS_REGISTERED.json"
+      },
+      {
+        "label": "Каноническая проверка",
+        "href": "../pending-candidates/wave29-full33-v4-ui-normal-promotion-pending/NATIVE_CHAIN_127_OFFICIAL_VERIFIED.json"
+      },
+      {
+        "label": "Патчи",
+        "href": "../patches"
+      },
+      {
+        "label": "Проверщик",
+        "href": "../tools/verify_native_patch_chain.py"
+      }
+    ],
+    "related": [
+      "guide-source-build",
+      "guide-transfer",
+      "guide-api",
+      "guide-wave-history"
+    ]
+  },
+  {
+    "id": "guide-api",
+    "title": "Lua API: связь скриптов ОП с C++ IX-Ray",
+    "section": "adaptation",
+    "subsection": "Реализованные API и несовместимости",
+    "category": "Реализованные API и несовместимости",
+    "status": "partial",
+    "priority": "",
+    "summary": "Первоначальный AST-аудит сопоставил 96 866 вызовов Lua с 3167 регистрациями IX-Ray; патчи проверяются по контракту.",
+    "body": "В исходных ОП Lua-скриптах вызовы движка нередко зависят от нестандартных расширений оригинального xrGame.dll. По AST были выделены точные имена, владельцы методов, аргументы и реальные вызовы. В раннем снимке 49 сильных кандидатов на отсутствующий API и 32 подозрения по классу/владельцу; это кандидаты, не текущие реальные ошибки.\n\nВосстановлены отдельные story_id, assign_story_id, set_ini_lua_string, add_shape, операции времени, A-Life, инвентаря, callback и UI. Подтверждение зависит от каждой группы — регистрация/имя, нативная семантика, runtime. Непринятые на текущий срез: subst_alpha, BringToTop, кандидат stale terrain ID, Nano lifecycle, поздний on_state_change/фото. Сверяйте актуальную очередь, а не старые цифры.",
+    "details": {},
+    "tags": [
+      "Lua",
+      "C++",
+      "AST",
+      "luabind",
+      "story_id",
+      "add_shape",
+      "set_ini_lua_string",
+      "subst_alpha",
+      "BringToTop"
+    ],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Сравнительный индекс API",
+        "href": "../compatibility-audit/API_COMPARISON_ALL.csv"
+      },
+      {
+        "label": "Очередь",
+        "href": "../compatibility-audit/API_ACTION_QUEUE.csv"
+      },
+      {
+        "label": "Подтверждённые находки",
+        "href": "../compatibility-audit/VERIFIED_PRIORITY_FINDINGS.csv"
+      },
+      {
+        "label": "Ранний аудит",
+        "href": "../compatibility-audit/CHECKPOINT_01.md"
+      },
+      {
+        "label": "Бинарный мост OP",
+        "href": "../bin_decompiled/OP22_BINARY_API_BRIDGE.csv"
+      }
+    ],
+    "related": [
+      "guide-patch-chain",
+      "guide-graph-binary",
+      "guide-lua",
+      "guide-test-evidence"
+    ]
+  },
+  {
+    "id": "guide-cse",
+    "title": "CSE-пакеты и совместимость состояния",
+    "section": "adaptation",
+    "subsection": "Матрица совместимости",
+    "category": "Матрица совместимости",
+    "status": "partial",
+    "priority": "",
+    "summary": "Пакетный контракт восстанавливается по исходным байтам; 414 предметных записей v137 проходили byte roundtrip.",
+    "body": "CSE — серверные игровые объекты. Состояние при сохранении, спавне и переносе должно соответствовать порядку полей, их размерам и смыслу. В историческом v137 42/414 предметных записей имели неверные поля; после исправления настоящий набор 414 был побайтно восстановлен, плюс варианты полей. Аудит NPC/монстров, прочих предметов и Marshal отдельно искал смещения.\n\nПереносится новая IX-Ray кампания, не старый оригинальный ABI .sav. Любая будущая правка CSE должна пройти raw-декодирование известных записей, сохранение, новую загрузку и независимую проверку сущностей/владения. Не менять форматы массово, если ошибка найдена только в одном контракте.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Контракт CSE",
+        "href": "../compatibility-audit/CSE_PACKET_AUDIT.md"
+      },
+      {
+        "label": "План fixture",
+        "href": "../compatibility-audit/CSE_RUNTIME_FIXTURE_PLAN.md"
+      },
+      {
+        "label": "Marshal",
+        "href": "../compatibility-audit/MARSHAL_STORAGE_EVIDENCE.md"
+      },
+      {
+        "label": "Wave13 native item state",
+        "href": "../docs/RUNTIME_TEST_87_WAVE13_V137_SIGNED_ITEM_CONDITION_RELOAD_VERIFIED.json"
+      }
+    ],
+    "related": [
+      "guide-save-load",
+      "guide-patch-chain",
+      "guide-ai"
+    ]
+  },
+  {
+    "id": "guide-performance",
+    "title": "Производительность, загрузки и оптимизация",
+    "section": "adaptation",
+    "subsection": "Производительность и оптимизация",
+    "category": "Производительность и оптимизация",
+    "status": "planned",
+    "priority": "P2",
+    "summary": "Измерения пока не дают основания обещать ускорение; сначала обязательные проверки V4.",
+    "body": "Репрезентативные замеры: одинаковые сцены и сохранение, разрешение, рендерер, параметры графики, момент запуска и набор файлов. Измерять время до меню и управления, загрузку локации, frame time и низкие процентили, RAM/VRAM, дисковую активность, тяжелые update/timers. Тест 300/0 не FPS-бенчмарк.\n\nПосле базового измерения сначала устранить подтверждённое узкое место: слишком частый неизменный поиск, повторное сканирование, дорогие вызовы в кадровом update. Проверить, что кэш не портит живое состояние. Не снижать качество текстур, механику или баланс вслепую. Паковать gamedata после отдельного сравнения нагрузки и времени чтения, не при незаконченной игровой совместимости.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Список пользовательских задач",
+        "href": "../Пользовательские доработки.md"
+      },
+      {
+        "label": "Текущее планирование",
+        "href": "../compatibility-audit/CURRENT_WORK.md"
+      },
+      {
+        "label": "Пассивный монитор",
+        "href": "../pending-candidates/gameplay-passive-monitor-v3"
+      }
+    ],
+    "related": [
+      "guide-passive-monitor",
+      "guide-test-evidence",
+      "guide-dds",
+      "guide-normal-launch"
+    ]
+  },
+  {
+    "id": "guide-weather",
+    "title": "Освещение, погода и ресурсы",
+    "section": "adaptation",
+    "subsection": "Ресурсы и визуальные отличия",
+    "category": "Ресурсы и визуальные отличия",
+    "status": "partial",
+    "priority": "",
+    "summary": "Причина слишком тёмной игры в ранней ветке локализована и реальный R2 вид проверен.",
+    "body": "Wave12 исправил запуск с несоответствующей погодой/освещением: сравнивали одинаковое время на Кордоне, не меняя глобальную гамму, при выключенном фонаре. Важен исходный авторский цикл. В Пещере может быть штатно темнее, чем на открытой местности.\n\n31 234 заголовка ресурсов были проверены, 65 основных карт статически прошли аудит; это не визуальная приёмка всех сцен. Не заменяйте стандартные текстуры или звук случайными аналогами, если нет реального отсутствующего/некорректного ресурса. Проверить current V4 в естественных условиях и сохранить настройки сравнения.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Реальное R2 сравнение",
+        "href": "../docs/RUNTIME_TEST_86_CORRECTED_WEATHER_VISUAL.json"
+      },
+      {
+        "label": "Аудит погоды",
+        "href": "../compatibility-audit/EARLY_WEATHER_RESOURCE_AUDIT.md"
+      },
+      {
+        "label": "Матрица форматов",
+        "href": "../compatibility-audit/RESOURCE_FORMAT_MATRIX.csv"
+      }
+    ],
+    "related": [
+      "guide-maps",
+      "guide-performance",
+      "guide-dds",
+      "guide-acceptance"
+    ]
+  },
+  {
+    "id": "guide-dds",
+    "title": "DDS: текстурный атлас, прозрачность, HD",
+    "section": "knowledge",
+    "subsection": "Работа с DDS",
+    "category": "Работа с DDS",
+    "status": "reference",
+    "priority": "",
+    "summary": "DDS хранит размер, пиксельный формат, прозрачность и мип-уровни; элементы UI читаются по координатам XML.",
+    "body": "Изменение только в отдельной DEV-копии: найти реально используемый DDS; посмотреть его заголовок/сжатие/alpha; извлечь нужный прямоугольник атласа по XML; проверить исходные размеры и семантику прозрачности; подготовить изображение того же размера; согласовать дизайн; сохранить обратимую копию, изменить только целевую область, записать совместимый DDS, проверить XML и игру. Если файл действительно DXT5/BC3, формат сохраняет alpha; не менять его произвольно.\n\nДля HD при пропорциональном увеличении атласа в 2 раза обычно нужно масштабировать все используемые области/координаты атласа. Размер виджета на экране не обязан удваиваться. Для обводок, швов, растягиваемых панелей и mipmaps проверять граничные пиксели/все активные профили. Не растягивать изображение новым XML без замеров качества.\n\nВ галерее приведены реальные превью только доступных исходных элементов; проверяются размеры и координаты, не рисуется подмена недоступного файла.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Сводка ресурсов",
+        "href": "../compatibility-audit/RESOURCE_SUMMARY.json"
+      },
+      {
+        "label": "Исследование маленьких BC DDS",
+        "href": "../compatibility-audit/TINY_BC_DX9_EVIDENCE.md"
+      },
+      {
+        "label": "Атлас NPC",
+        "href": "../compatibility-audit/AEM_UI_NPC_ATLAS_EVIDENCE.md"
+      }
+    ],
+    "related": [
+      "guide-main-menu",
+      "guide-scaling",
+      "guide-icons-fonts",
+      "guide-performance"
+    ]
+  },
+  {
+    "id": "guide-xml",
+    "title": "XML: интерфейс, координаты и фразы",
+    "section": "knowledge",
+    "subsection": "Работа с XML",
+    "category": "Работа с XML",
+    "status": "reference",
+    "priority": "",
+    "summary": "XML описывает дерево окна, идентификаторы областей текстуры, виджеты и другие данные.",
+    "body": "Перед правкой найдите реально используемый XML и его вариант разрешения. Parse XML проверяет синтаксис, но не гарантирует, что родитель, имя атласа, размер, скриптовый callback или ресурс фактически существуют. У атласа x,y,width,height — пиксельный прямоугольник исходной DDS; у окна свои экранные координаты. Не смешивайте их.\n\nДля нового UI-элемента следите за прозрачностью, родителем, clipping, видимостью и интерактивной областью. Изменять одну область, сохранять прежние ID, затем сравнивать скриншоты разных аспектов и повторный запуск. В квестовых XML условия и фразы проверять с действительными Lua-обработчиками; не добавлять искусственный результат для прохождения.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Эталон UI-деклараций",
+        "href": "../compatibility-audit/ORIGINAL_UI_DECLARATIONS_MANIFEST.json"
+      },
+      {
+        "label": "Аспект настроек",
+        "href": "../compatibility-audit/OPTIONS_ASPECT_BRIDGE_EVIDENCE.md"
+      },
+      {
+        "label": "Эталон механик",
+        "href": "../compatibility-audit/ORIGINAL_MECHANICS_REFERENCE.md"
+      }
+    ],
+    "related": [
+      "guide-dds",
+      "guide-main-menu",
+      "guide-dialogs",
+      "guide-scaling"
+    ]
+  },
+  {
+    "id": "guide-ltx",
+    "title": "LTX и DLTX: параметры и наследование",
+    "section": "knowledge",
+    "subsection": "Работа с LTX",
+    "category": "Работа с LTX",
+    "status": "reference",
+    "priority": "",
+    "summary": "Секции и includes образуют связную систему; одинаково названный ключ не обязательно означает одинаковый контракт.",
+    "body": "LTX читается как секции и пары параметров, часто с наследованием; DLTX даёт направленные изменения/переопределения вместо монолитной замены. Сначала найдите секцию, исходный файл и реальные читающие значения места; сопоставьте тип, меру и допустимый диапазон. Не дублируйте параметры в новом файле без понимания порядка загрузки.\n\nСохраняйте старую форму и значение при отсутствии доказанного несоответствия. Проверяйте синтаксис, включает ли fsgame нужный каталог, и не изменён ли другой наследующий объект. Проектный config-аудит содержит ссылки на секции, отличия и переопределения.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "DLTX разрывы",
+        "href": "../compatibility-audit/CONFIG_DLTX_GAPS.csv"
+      },
+      {
+        "label": "Конфиги OP/IX",
+        "href": "../graphify-out/OP22_CONFIG_DIFF.csv"
+      },
+      {
+        "label": "Переопределения",
+        "href": "../graphify-out/OP22_DLTX_OVERRIDES.csv"
+      }
+    ],
+    "related": [
+      "guide-core-formats",
+      "guide-launch-config",
+      "guide-xml",
+      "guide-api"
+    ]
+  },
+  {
+    "id": "guide-lua",
+    "title": "Lua: скрипты, события и осторожная модификация",
+    "section": "knowledge",
+    "subsection": "Работа с Lua",
+    "category": "Работа с Lua",
+    "status": "reference",
+    "priority": "",
+    "summary": "Скрипт — логика оригинального мода; API-несовместимость не повод переписывать сюжет.",
+    "body": "Сначала найдите файл и функцию по имени/графу. Отследите реальный вызов, владельца объекта, аргументы, ожидаемый результат и оригинальную семантику. Различайте .lua и .script, файловую кодировку и порядок включения. AST даёт точные вызовы вместо комментариев или строк.\n\nПроверяйте синтаксис на той версии Lua, с которой запускается игра. Модель/компиляция не заменяет штатное действие и сравнение состояния. Для доработки применяйте узкий, обратимый патч; не добавляйте пустую заглушку, глобальный return true, искусственные story ID или здоровье ради прогона.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Фактические места вызова",
+        "href": "../compatibility-audit/LUA_CALL_SITES.csv"
+      },
+      {
+        "label": "Параметры API",
+        "href": "../compatibility-audit/API_PARAMETER_CHECK.csv"
+      },
+      {
+        "label": "Оригинальные Lua-регистрации",
+        "href": "../compatibility-audit/OP22_BINARY_REGISTRATIONS_REVIEWED.csv"
+      }
+    ],
+    "related": [
+      "guide-api",
+      "guide-xml",
+      "guide-test-evidence"
+    ]
+  },
+  {
+    "id": "guide-models",
+    "title": "Модели OGF и геометрические ресурсы",
+    "section": "knowledge",
+    "subsection": "Работа с моделями",
+    "category": "Работа с моделями",
+    "status": "reference",
+    "priority": "",
+    "summary": "OGF, level.ai, level.cform и graph требуют проверки реальной версии, костей и связей.",
+    "body": "Не заменяйте модель только по похожему имени. Нужно проверить формат заголовка, версию, визуальную ссылку, обязательные кости/подматериалы и допустимость карты. В исходном аудите 65 локаций статически прошли основной формат и размер; это не причина пересобирать все карты.\n\nДля новой недостающей геометрии сравнивать исходный архив и loose-файл, точное имя и лог вызова. Если проблема относится только к одной модели/ресурсу, исправлять её узко и воспроизводимо.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Аудит OGF",
+        "href": "../compatibility-audit/OGF_RESOURCE_WAVE7_AUDIT.md"
+      },
+      {
+        "label": "Матрица форматов",
+        "href": "../compatibility-audit/RESOURCE_FORMAT_MATRIX.csv"
+      },
+      {
+        "label": "Пионер texture evidence",
+        "href": "../compatibility-audit/PIONER_NPOT_EVIDENCE.md"
+      }
+    ],
+    "related": [
+      "guide-maps",
+      "guide-core-formats",
+      "guide-weather"
+    ]
+  },
+  {
+    "id": "guide-audio",
+    "title": "Звуки OGG, источники и частицы",
+    "section": "knowledge",
+    "subsection": "Работа со звуками",
+    "category": "Работа со звуками",
+    "status": "reference",
+    "priority": "",
+    "summary": "Аудит исходных ресурсов не нашёл оснований массово заменять аудио; необычный заголовок не всегда ошибка.",
+    "body": "Игра читает Ogg Vorbis, в том числе раздельные _l/_r дорожки. В исходном static-аудите 436 парных файлов присутствовали; девять имеют оригинальные нестандартные комментарии, а не след повреждения при распаковке. Для отслеживаемых активных звуков и частиц точечная проверка не нашла необходимости в подмене.\n\nОтсутствия ошибки в логах недостаточно для проверки реального звучания. Если звук молчит, сначала установить исходный ресурс, имя ссылок, язык и реальные пути загрузки, затем сравнить с оригиналом и проверяемым сценарием. Не перепаковывать оригинальную музыку или подменять звуки просто для исчезновения предупреждения.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Аудит звука и частиц",
+        "href": "../compatibility-audit/AUDIO_PARTICLE_RESOURCE_AUDIT.md"
+      },
+      {
+        "label": "Инвентарь ресурсов",
+        "href": "../compatibility-audit/RESOURCE_INVENTORY.csv"
+      }
+    ],
+    "related": [
+      "guide-core-formats",
+      "guide-maps",
+      "guide-test-evidence"
+    ]
+  },
+  {
+    "id": "guide-knowledge-localization",
+    "title": "Локализация, строки и кодировки",
+    "section": "knowledge",
+    "subsection": "Инструменты и практические примеры",
+    "category": "Инструменты и практические примеры",
+    "status": "reference",
+    "priority": "",
+    "summary": "Имена строк и их фактическое разрешение различаются; сохранение исходной кодировки обязательно.",
+    "body": "XML языковых строк связывает string ID с видимым текстом. Если надпись не отображается, проверьте ID, порядок активных файлов, нужную языковую папку, шрифт и геометрию. Не копируйте текст в чужие варианты наугад. Сохраняйте исходную кодировку (часть ОП использует Windows-1251); при работе с JSON или путеводителем используйте UTF-8.\n\nИсторический нативный тест проверял 34 794 русских строки в текущем на тот момент движке. Это полезный ориентир, но физическое отображение всех строк не подтверждено. Новые строки проверяйте в реальном окне с соответствующим разрешением.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Локализация нативного движка",
+        "href": "../docs/RUNTIME_TEST_73_NATIVE_LOCALIZATION_VERIFIED.json"
+      },
+      {
+        "label": "Эталон UTF8/Fold",
+        "href": "../compatibility-audit/ORIGINAL_UTF8_FOLD_DELTA.json"
+      },
+      {
+        "label": "Исследование языка",
+        "href": "../compatibility-audit/CURRENT_LANGUAGE_LIFETIME_EVIDENCE.md"
+      }
+    ],
+    "related": [
+      "guide-xml",
+      "guide-icons-fonts",
+      "guide-dds"
+    ]
+  },
+  {
+    "id": "guide-developer-tools",
+    "title": "Инструменты и воспроизводимая модификация",
+    "section": "knowledge",
+    "subsection": "Инструменты разработчика",
+    "category": "Инструменты разработчика",
+    "status": "reference",
+    "priority": "",
+    "summary": "Git/Fork, Python, MSVC/CMake, Graphify и Ghidra служат разным целям; готовая игра при этом отдельно.",
+    "body": "Python — проверки, разбор форматов, генераторы и подготовка патчей; MSVC/CMake — C++ сборка; Git/Fork — история; Graphify — навигация исходников; Ghidra — восстановление адресов/псевдокода оригинального бинарника. Псевдокод не является точным исходником и не заменяет проверку behavior.\n\nПример рабочего процесса: найти узкую проблему по журналу → установить исходный контракт → создать проверяемую правку → проверить манифест/форматы → собрать целевой набор → независимое воспроизведение реального действия → зафиксировать отчёт и актуализировать путеводитель. Не менять оригинальную установку и не публиковать бинарники/сырые логи/личные данные в Git.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Сборочная среда",
+        "href": "../docs/BUILD_ENVIRONMENT.json"
+      },
+      {
+        "label": "Инструменты",
+        "href": "../tools"
+      },
+      {
+        "label": "Тесты",
+        "href": "../tests"
+      },
+      {
+        "label": "Оригинальная декомпиляция",
+        "href": "../bin_decompiled/README.md"
+      }
+    ],
+    "related": [
+      "guide-source-build",
+      "guide-graph-main",
+      "guide-patch-chain",
+      "guide-wave-history"
+    ]
+  },
+  {
+    "id": "guide-graph-main",
+    "title": "Graphify: основная и целевая карта адаптации",
+    "section": "graphs",
+    "subsection": "Существующие графы Graphify",
+    "category": "Существующие графы Graphify",
+    "status": "reference",
+    "priority": "",
+    "summary": "Основной граф 347 053 узла / 865 738 связей; узкий граф адаптации 7 191 / 7 562.",
+    "body": "Основная карта соединяет исходники IX-Ray, Lua, конфиги, документы и результаты аудита. Для точного поиска открывайте graph-detail.html, введите фактическое имя метода/файла. Обзорные группы — свёртка, не замена детальному индексу. Большие JSON/JS передаются gzip-частями, воспроизводятся lossless; если не восстановлены, используйте restore_graphs.py, который проверяет хеши и не перезаписывает отличающийся локальный файл.\n\nДля повседневной работы сначала используйте небольшой граф compatibility-audit/graphify-out и текстовое описание, а затем переходите к точным ссылкам. Не загружать весь большой JSON в контекст или интерфейс путеводителя без необходимости.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [
+      {
+        "label": "Проверенное восстановление архивов",
+        "text": "python restore_graphs.py"
+      }
+    ],
+    "links": [
+      {
+        "label": "Основная детальная карта",
+        "href": "../graphify-out/graph-detail.html"
+      },
+      {
+        "label": "Целевой граф",
+        "href": "../compatibility-audit/graphify-out/graph-detail.html"
+      },
+      {
+        "label": "Документация Graphify",
+        "href": "../graphify-out/wiki/index.md"
+      },
+      {
+        "label": "Общее описание",
+        "href": "../README.md"
+      }
+    ],
+    "related": [
+      "guide-graph-binary",
+      "guide-graph-deps",
+      "guide-story-map"
+    ]
+  },
+  {
+    "id": "guide-graph-binary",
+    "title": "Оригинальный движок: бинарный граф",
+    "section": "graphs",
+    "subsection": "Связи движка и Lua",
+    "category": "Связи движка и Lua",
+    "status": "reference",
+    "priority": "",
+    "summary": "15 модулей, 71 326 узлов, 238 464 связи; декомпиляция оригинала — источник поведения, а не исходный код.",
+    "body": "Поиск методов оригинального xrGame и других DLL опирается на реальный адрес, бинарные регистрации Lua, исходные строки и псевдокод. Автоматическое FUN_* — адресный ярлык, не восстановленное подлинное имя. Бинарная карта имеет 71 326 узлов/238 464 связи, 58 711 внутренних функций, из них для 58 708 есть псевдокод; 3 оставлены как ассемблерные локальные данные.\n\nБинарный мост связывает 167 из 171 исторического кандидата API со строковыми ссылками; само совпадение строки не доказывает регистрацию. Сопоставьте вызывающего, регистрируемый тип, аргументы и runtime. Оригинальные бинарники и полный псевдокод не распространяются в Git.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Детальная карта оригинала",
+        "href": "../bin_decompiled/binary_graph/graph-detail.html"
+      },
+      {
+        "label": "Бинарный API-bridge",
+        "href": "../bin_decompiled/OP22_BINARY_API_BRIDGE.csv"
+      },
+      {
+        "label": "Индекс функций",
+        "href": "../bin_decompiled/FUNCTION_INDEX.csv"
+      },
+      {
+        "label": "Обзор декомпиляции",
+        "href": "../bin_decompiled/README.md"
+      }
+    ],
+    "related": [
+      "guide-api",
+      "guide-graph-main",
+      "guide-graph-deps"
+    ]
+  },
+  {
+    "id": "guide-graph-deps",
+    "title": "Зависимости скриптов, механик и сюжетных API",
+    "section": "graphs",
+    "subsection": "Зависимости скриптов и механик",
+    "category": "Зависимости скриптов и механик",
+    "status": "reference",
+    "priority": "",
+    "summary": "Используйте несколько графов по задаче, не считая одинаковые имена доказательством реального вызова.",
+    "body": "Для отсутствующего API начинать с LUA_CALL_SITES.csv, API_COMPARISON_ALL.csv и точной исходной регистрации. Для конфигов — OP22_CONFIG_DIFF.csv и включения/наследование. Для сюжетного сбоя — STORY_MAP и связи флагов/условий/callback. Для оригинального бинарного контракта — binary_graph. Эти слои дают разные виды доказательств.\n\nПерекрёстная навигация помогает найти связанный XML, Lua и класс C++ без широкого повторного сканирования. После новой принятой правки обновить очередь, отчет и связанные целевые графы; сохранить исторические материалы.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Вызовы Lua",
+        "href": "../compatibility-audit/LUA_CALL_SITES.csv"
+      },
+      {
+        "label": "Сравнение API",
+        "href": "../compatibility-audit/API_COMPARISON_ALL.csv"
+      },
+      {
+        "label": "Конфиги",
+        "href": "../graphify-out/OP22_CONFIG_DIFF.csv"
+      },
+      {
+        "label": "Сюжетная карта",
+        "href": "../compatibility-audit/STORY_NAVIGATION/STORY_MAP.html"
+      }
+    ],
+    "related": [
+      "guide-graph-main",
+      "guide-graph-binary",
+      "guide-story-map",
+      "guide-api"
+    ]
+  },
+  {
+    "id": "guide-wave-history",
+    "title": "История этапов Wave1–29",
+    "section": "history",
+    "subsection": "Хронология версий",
+    "category": "Хронология версий",
+    "status": "historical",
+    "priority": "",
+    "summary": "Движение от исследования и первого запуска к совместимости механик и Full33 V4.",
+    "body": "23.12: Graphify и Ghidra дали карту исходников/оригинала; затем первые методы Lua, story ID, restrictors, контейнеры GBOX и save/load. Wave9–14 последовательно уточнялись PDA, CSE, экзоскелет, окна, освещение, состояние актёра. Wave15–19 — быстрые слоты, управление, состояние предметов и исходная активация слота.\n\n24–25.12: Wave20 устранил препятствие новой игре, пользователь прошёл переход Кордон → Пещера. Wave21–23: NPC, смерть и health preview. Wave24–28: настоящий ранний квест/рестрикторы, персональные сейфы, полный intro. Wave29: 33 варианта UI, часы Oracle, pure normal V4, реальная аптечка/радиация и A61d сохранение. Cold A61d и final normal остаются открытыми.\n\nПолная хронология — в CURRENT_WORK, конец важнее архивного начала. Wave не процент готовности.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [],
+    "links": [
+      {
+        "label": "Длинный журнал",
+        "href": "../compatibility-audit/CURRENT_WORK.md"
+      },
+      {
+        "label": "Исторический README",
+        "href": "../README.md"
+      },
+      {
+        "label": "Актуальный handoff",
+        "href": "../docs/HANDOFF_WAVE29_RU.md"
+      }
+    ],
+    "related": [
+      "guide-overview",
+      "guide-git-history",
+      "guide-next-step"
+    ]
+  },
+  {
+    "id": "guide-git-history",
+    "title": "Git, Pull Requests и перенос между компьютерами",
+    "section": "history",
+    "subsection": "Git и Pull Requests",
+    "category": "Git и Pull Requests",
+    "status": "reference",
+    "priority": "",
+    "summary": "История проекта хранится в Git, а тяжёлые игровые файлы остаются локальными.",
+    "body": "Репозиторий paleluna/op-2.2_ix-ray содержит графы, патчи и доказательства в защищённых публикациях. На 25.12 после PR6 актуальный main 2a4ac20; старые Wave20–29 перенесены из другой машины в историю. Проверка актуальности — свежий git status/log, потом последняя запись журнала и SHA manifest, а не просто дата папки.\n\nВладелец ведёт коммиты, push и PR через Fork, обычные изменения локальных файлов отделены от публикации. Не добавлять в историю .local, игровые бинарники, сырые ресурсы/дампы и чужие личные данные. При переносе копируйте рабочую DEV и отдельно проверенный bin/fsgame, в Git не хранится целая игра.",
+    "details": {},
+    "tags": [],
+    "paths": [],
+    "commands": [
+      {
+        "label": "Проверить рабочее состояние",
+        "text": "git status --short --branch"
+      },
+      {
+        "label": "Посмотреть историю",
+        "text": "git log --oneline -20"
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub проекта",
+        "href": "https://github.com/paleluna/op-2.2_ix-ray"
+      },
+      {
+        "label": "Handoff Wave29",
+        "href": "../docs/HANDOFF_WAVE29_RU.md"
+      },
+      {
+        "label": "README",
+        "href": "../README.md"
+      }
+    ],
+    "related": [
+      "guide-transfer",
+      "guide-wave-history",
+      "guide-patch-chain"
+    ]
+  }
+]

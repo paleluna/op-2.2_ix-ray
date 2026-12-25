@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Локальный путеводитель по проекту ОП-2.2 → IX-Ray. Документация, история, тесты, механики и галерея ресурсов.">
+  <title>ОП-2.2 // Архив Зоны</title>
+  <link rel="icon" href="assets/zone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="data/catalog.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к содержимому</a>
+  <header class="topbar">
+    <div class="top-brand">
+      <button class="icon-button mobile-menu" id="toggle-nav" type="button" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="brand" href="#home" aria-label="ОП-2.2 | IX-Ray — главная"><img src="assets/zone.svg" alt="" width="42" height="42"><span><strong>ОП-2.2 <i>↗</i> IX-RAY</strong><small>ПРОЕКТНЫЙ КПК <b>//</b> АРХИВ ЗОНЫ</small></span></a>
+    </div>
+    <div class="search-wrap">
+      <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <input id="global-search" type="search" placeholder="Поиск по проекту, файлам, механикам…" aria-label="Глобальный поиск" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">Ctrl K</kbd>
+      <button id="clear-search" class="icon-button clear-search" aria-label="Очистить поиск" type="button" hidden>×</button>
+    </div>
+    <div class="top-tools">
+      <span class="offline"><i></i><span>ЛОКАЛЬНЫЙ<br><b>РЕЖИМ</b></span></span>
+      <button id="open-settings" class="icon-button settings" type="button" aria-label="Настроить пути проекта" title="Настройки путей"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3h4l.5 2.4 2 .8 2-1.3 2.8 2.8L20 9.7l.8 2 2.2.3v4l-2.4.4-.8 2 1.3 2-2.8 2.8-2-1.3-2 .8-.3 2.3h-4l-.5-2.4-2-.8-2 1.3-2.8-2.8L4 18.3l-.8-2L1 16v-4l2.4-.4.8-2L2.9 7.6l2.8-2.8 2 1.3 2-.8L10 3Z" transform="translate(1 0) scale(.92)"/><circle cx="12" cy="12" r="3.3"/></svg><span>Пути</span></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Навигация путеводителя">
+      <div class="sidebar-top"><span class="eyebrow"><span class="amber-dot"></span> БАЗА ЗНАНИЙ</span><button type="button" class="icon-button sidebar-close" id="close-nav" aria-label="Закрыть меню">×</button></div>
+      <nav id="primary-nav" aria-label="Разделы проекта"><div class="boot-message">Загрузка каталога…</div></nav>
+      <div class="sidebar-bottom">
+        <nav class="utility-nav" aria-label="Персональная навигация">
+          <a data-utility="favorites" href="#favorites"><span class="utility-icon">☆</span> Избранное <span data-count="favorites" class="nav-count">0</span></a>
+          <a data-utility="recent" href="#recent"><span class="utility-icon">◷</span> Недавно просмотренные <span data-count="recent" class="nav-count">0</span></a>
+        </nav>
+        <div class="sidebar-info"><div class="signal-line"><i></i><i></i><i></i><i></i></div><div><strong id="sidebar-build">СБОРКА · —</strong><small id="sidebar-commit">ЛОКАЛЬНЫЕ ДАННЫЕ</small></div></div>
+      </div>
+    </aside>
+    <button id="nav-overlay" class="nav-overlay" aria-label="Закрыть меню" hidden></button>
+
+    <main id="content" class="content" aria-busy="true">
+      <div class="content-inner">
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Путь к текущей странице"><span>Путеводитель</span></nav>
+        <section id="view" aria-live="polite">
+          <div class="boot-panel"><span class="eyebrow">ПРОВЕРКА КАТАЛОГА</span><h1>Архив Зоны</h1><p>Загружаем локальные материалы проекта...</p><div class="boot-scan"></div></div>
+        </section>
+        <footer class="content-footer"><span>ОП-2.2 <i>//</i> IX-Ray • Локальная энциклопедия проекта</span><span id="footer-data">Автономный режим · HTML + JavaScript</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="settings-dialog" class="panel-dialog" aria-labelledby="settings-heading">
+    <form id="settings-form">
+      <div class="dialog-header"><div><span class="eyebrow">ЛОКАЛЬНАЯ КОНФИГУРАЦИЯ</span><h2 id="settings-heading">Пути к проекту</h2></div><button class="icon-button dialog-close" data-close-dialog type="button" aria-label="Закрыть">×</button></div>
+      <p class="muted">Укажите каталоги на этом компьютере. Сайт использует их только для копирования полных путей. Игровые файлы не изменяются.</p>
+      <label class="field-label" for="path-repo">Git-репозиторий</label>
+      <input id="path-repo" class="path-input" type="text" placeholder="Автоматически: родитель guide" spellcheck="false">
+      <label class="field-label" for="path-dev">Рабочая копия игры (DEV)</label>
+      <input id="path-dev" class="path-input" type="text" placeholder="D:\Игры\ОП-2.2 dev" spellcheck="false">
+      <label class="field-label" for="path-original">Оригинальная игра</label>
+      <input id="path-original" class="path-input" type="text" placeholder="D:\Игры\OP-2.2" spellcheck="false">
+      <p class="field-note">Пути сохраняются в браузере (localStorage). На другом ПК настройте их заново. Пустое поле оставляет относительный путь.</p>
+      <div class="dialog-actions"><button class="button subtle" id="reset-paths" type="button">Сбросить</button><button class="button" data-close-dialog type="button">Отмена</button><button class="button primary" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-title">
+    <div class="dialog-header"><div><span class="eyebrow">ПРОСМОТР РЕСУРСА</span><h2 id="image-title">Изображение</h2></div><button class="icon-button dialog-close" data-close-dialog type="button" aria-label="Закрыть">×</button></div>
+    <div class="image-toolbar"><button class="button" id="zoom-out" type="button" aria-label="Уменьшить">−</button><output id="zoom-value">100%</output><button class="button" id="zoom-in" type="button" aria-label="Увеличить">+</button><button id="zoom-reset" class="button subtle" type="button">Сбросить</button><span class="muted">Прокрутка — просмотр в увеличении</span></div>
+    <div id="image-viewport" class="image-viewport"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="noscript">Для навигации и поиска требуется JavaScript. Включите его в браузере и снова откройте index.html.</div></noscript>
+</body>
+</html>

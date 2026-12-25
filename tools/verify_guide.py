@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 import hashlib
 import json
 import re
 import sys
 from collections import Counter
+from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path, PureWindowsPath
 from urllib.parse import unquote, urlsplit
@@ -54,6 +57,249 @@ def _portable_path(path: str) -> bool:
     if PureWindowsPath(path).is_absolute() or ":" in path:
         return False
     return ".." not in path.replace("\\", "/").split("/")
+
+
+
+REPORT_ID = re.compile(r"UR-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\Z")
+REPORT_TEXT_FIELDS = (
+    "title", "description", "steps", "actual", "expected", "build",
+    "location", "repeat", "save", "log",
+)
+REPORT_REQUIRED = {"schema", "id", "created_at", "updated_at", "type", "title"}
+REPORT_FIELDS = set(REPORT_TEXT_FIELDS) | {
+    "schema", "id", "created_at", "updated_at", "type", "attachments",
+}
+REPORT_MIMES = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp"}
+
+
+def _image_payload(data_url: str, mime: str, size: int) -> bytes:
+    """Check original report screenshot bytes without logging or displaying them."""
+    if mime not in REPORT_MIMES or type(size) is not int or not 0 < size <= 5 * 1024**2:
+        raise ValueError("Недопустимый формат или размер изображения.")
+    prefix = "data:" + mime + ";base64,"
+    if not isinstance(data_url, str) or not data_url.startswith(prefix):
+        raise ValueError("Изображение не является ожидаемым локальным data URL.")
+    if len(data_url) > len(prefix) + ((size + 2) // 3) * 4:
+        raise ValueError("Длина data URL превышает заявленную.")
+    try:
+        payload = base64.b64decode(data_url[len(prefix):], validate=True)
+    except (ValueError, binascii.Error):
+        raise ValueError("Некорректное Base64-изображение.") from None
+    if len(payload) != size:
+        raise ValueError("Размер скриншота не совпадает с заявленным.")
+    header_valid = (
+        mime == "image/png" and payload.startswith(b"\x89PNG\r\n\x1a\n")
+        or mime == "image/jpeg" and payload.startswith(b"\xff\xd8\xff")
+        or mime == "image/webp" and len(payload) >= 12 and payload[:4] == b"RIFF" and payload[8:12] == b"WEBP"
+    )
+    if not header_valid:
+        raise ValueError("Заголовок изображения не соответствует MIME.")
+    return payload
+
+
+def _report_timestamp(value):
+    if not isinstance(value, str) or "T" not in value:
+        raise ValueError("Некорректная дата ISO в исходной записи.")
+    date = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if date.tzinfo is None:
+        raise ValueError("В исходной дате отсутствует часовой пояс.")
+    return date
+
+
+def read_report_record(path: Path) -> tuple[dict, list[dict]]:
+    """Read, independently validate and hash source metadata and attachments."""
+    if path.is_symlink() or path.stat().st_size > 22 * 1024**2:
+        raise ValueError("JSON слишком велик.")
+    record = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(record, dict) or not REPORT_REQUIRED.issubset(record) or not set(record).issubset(REPORT_FIELDS):
+        raise ValueError("Набор полей записи не соответствует схеме op22-user-report-v1.")
+    rid = record.get("id")
+    if record.get("schema") != "op22-user-report-v1" or not isinstance(rid, str) or not REPORT_ID.fullmatch(rid):
+        raise ValueError("Некорректная схема или идентификатор записи.")
+    if path.name != rid + ".json":
+        raise ValueError("Имя файла не соответствует ID записи.")
+    if record["type"] not in {"idea", "planned", "bug", "incorrect"}:
+        raise ValueError("Неизвестный тип записи.")
+    if any(not isinstance(record.get(field, ""), str) for field in REPORT_TEXT_FIELDS) or not record["title"].strip():
+        raise ValueError("Некорректные текстовые поля записи.")
+    if _report_timestamp(record["updated_at"]) < _report_timestamp(record["created_at"]):
+        raise ValueError("Дата изменения предшествует созданию.")
+    attachments = record.get("attachments", [])
+    if not isinstance(attachments, list) or len(attachments) > 5:
+        raise ValueError("Недопустимый список изображений (максимум 5).")
+    expected = []
+    total = 0
+    for attachment in attachments:
+        if not isinstance(attachment, dict) or set(attachment) != {"name", "mime", "size", "dataUrl"}:
+            raise ValueError("Некорректные метаданные вложения.")
+        name, mime, size = (attachment[key] for key in ("name", "mime", "size"))
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("Имя изображения должно быть строкой.")
+        payload = _image_payload(attachment["dataUrl"], mime, size)
+        total += len(payload)
+        if total > 15 * 1024**2:
+            raise ValueError("Суммарный размер скриншотов больше 15 МиБ.")
+        expected.append({"sha256": hashlib.sha256(payload).hexdigest(),
+                         "mime": mime, "size": size, "ext": REPORT_MIMES[mime]})
+    # The canonical importer additionally validates exact image chunk structure,
+    # strict JSON keys/control characters and field length bounds, without writing.
+    from guide_user_reports import read_report as importer_read_report
+    importer_read_report(path)
+    return record, expected
+
+
+def _source_relative(link: str) -> str:
+    """Normalize a guide-relative source reference without following a URL."""
+    try:
+        parts = urlsplit(link.replace("\\", "/"))
+    except (ValueError, AttributeError):
+        return ""
+    if parts.scheme or parts.netloc:
+        return ""
+    path = unquote(parts.path)
+    if path.startswith("../guide/"):
+        path = path[len("../guide/"):]
+    if path.startswith("guide/"):
+        path = path[len("guide/"):]
+    if path.startswith("./"):
+        path = path[2:]
+    return path
+
+
+def verify_user_reports(repo_root, guide_root, entries_by_id, error, warn, counts, meta):
+    """Check that existing source reports are imported once and screenshots match."""
+    expected = {}
+    seen = set()
+    # The source repository is primary; staging may contain a verified copy or
+    # a separate generated guide. Identical bytes in both are not two reports.
+    for directory, anchor in ((repo_root / "guide" / "user-reports", repo_root),
+                              (guide_root / "user-reports", guide_root)):
+        directory_id = directory.resolve()
+        if directory.exists() and (directory.is_symlink() or not _inside(directory_id, anchor)):
+            error("Небезопасный путь к пользовательским отчётам.")
+            continue
+        if directory_id in seen:
+            continue
+        seen.add(directory_id)
+        if not directory.is_dir():
+            continue
+        for path in sorted(directory.glob("*.json")):
+            try:
+                if not _inside(path, directory_id):
+                    raise ValueError("Исходный JSON вне папки user-reports.")
+                record, attachments = read_report_record(path)
+                rid = record["id"]
+                source_sha = hashlib.sha256(path.read_bytes()).hexdigest()
+                if rid in expected:
+                    if source_sha != expected[rid]["source_sha"]:
+                        error(f"{path.name}: разные исходные файлы имеют один ID.")
+                    continue
+                expected[rid] = {"filename": path.name, "source_sha": source_sha,
+                                 "record": record, "attachments": attachments}
+            except (OSError, ValueError, TypeError, ImportError, json.JSONDecodeError):
+                # Do not echo the original text, paths from the report or screenshots.
+                error(f"{path.name}: некорректный исходный JSON пользовательского отчёта. См. правила схемы.")
+    actual = {entry_id for entry_id in entries_by_id if entry_id.startswith("user-report-")}
+    expected_ids = {"user-report-" + rid for rid in expected}
+    missing = expected_ids - actual
+    extra = actual - expected_ids
+    if missing:
+        error("Нет карточек для исходных сообщений: " + ", ".join(sorted(missing)))
+    if extra:
+        error("Карточки без действительного исходного JSON: " + ", ".join(sorted(extra)))
+
+    image_count = 0
+    for rid, wanted in expected.items():
+        entry_id = "user-report-" + rid
+        entry = entries_by_id.get(entry_id)
+        if not entry:
+            continue
+        if entry.get("title") != wanted["record"]["title"].strip() or entry.get("section") != "backlog":
+            error(f"{entry_id}: заголовок или раздел не соответствует исходному сообщению.")
+        if (entry.get("details") or {}).get("Проверка разработчиком") != "Не проводилась":
+            error(f"{entry_id}: импортированный отчёт ошибочно представлен как результат технической проверки.")
+        source_reference = "user-reports/" + wanted["filename"]
+        found_source = any(_source_relative(link.get("href", "")) == source_reference
+                           for link in entry.get("links") or [] if isinstance(link, dict))
+        if not found_source:
+            error(f"{entry_id}: нет ссылки на собственный исходный JSON.")
+        imgs = entry.get("images") or []
+        if not isinstance(imgs, list) or len(imgs) != len(wanted["attachments"]):
+            error(f"{entry_id}: количество превью не совпадает с вложениями исходного сообщения.")
+            continue
+        for image, attachment in zip(imgs, wanted["attachments"]):
+            if not isinstance(image, dict):
+                error(f"{entry_id}: некорректное описание превью.")
+                continue
+            src = image.get("src", "")
+            try:
+                if not isinstance(src, str):
+                    raise ValueError
+                if src.startswith("data:"):
+                    payload = _image_payload(src, attachment["mime"], attachment["size"])
+                else:
+                    parts = urlsplit(src.replace("\\", "/"))
+                    if parts.scheme or parts.netloc:
+                        raise ValueError
+                    rel = unquote(parts.path)
+                    filename = PureWindowsPath(rel).name
+                    expected_name = re.escape(rid) + r"-\d{2}-" + attachment["sha256"][:16] + r"\." + attachment["ext"]
+                    if not rel.startswith("previews/user-reports/") or not re.fullmatch(expected_name, filename):
+                        raise ValueError
+                    path = (guide_root / rel).resolve()
+                    if not _inside(path, guide_root / "previews" / "user-reports") or not path.is_file():
+                        raise ValueError
+                    if path.stat().st_size != attachment["size"]:
+                        raise ValueError
+                    payload = path.read_bytes()
+                if hashlib.sha256(payload).hexdigest() != attachment["sha256"]:
+                    raise ValueError
+                # Metadata is part of the current generated preview contract.
+                for field in ("sha256", "mime", "size"):
+                    if image.get(field) != attachment[field]:
+                        raise ValueError
+                image_count += 1
+            except (OSError, ValueError, TypeError):
+                error(f"{entry_id}: превью не соответствует исходному снимку.")
+
+    counts["user_report_sources"] = len(expected)
+    counts["user_report_cards"] = len(actual)
+    counts["user_report_previews"] = image_count
+
+    # The canonical manual parser excludes the template and copied empty blocks.
+    manual_file = repo_root / "compatibility-audit" / "PLAYER_BUG_REPORTS.md"
+    wanted_manual = set()
+    if manual_file.is_file():
+        try:
+            from guide_user_reports import manual_entries
+            manual_rows, manual_warnings = manual_entries(repo_root)
+            wanted_manual = {entry["id"] for entry in manual_rows}
+            if manual_warnings:
+                error("Ручной журнал содержит предупреждения импорта; требуется проверить исходные записи.")
+        except (OSError, ValueError, ImportError):
+            error("Не удалось прочитать ручной журнал игровых ошибок.")
+        for journal_id in ("guide-player-bug-journal-reference", "guide-player-bug-journal-backlog"):
+            if journal_id not in entries_by_id:
+                error("Нет обязательной карточки исходного журнала: " + journal_id)
+    actual_manual = {entry_id for entry_id in entries_by_id if re.fullmatch(r"player-bug-BUG-\d+", entry_id)}
+    if wanted_manual != actual_manual:
+        error("Карточки ручных сообщений не совпадают с фактическими записями игрока.")
+    counts["manual_bug_reports"] = len(actual_manual)
+    report_meta = meta.get("userReports") if isinstance(meta, dict) else None
+    if not isinstance(report_meta, dict):
+        error("В каталоге отсутствует сводка импорта пользовательских отчётов.")
+    else:
+        ids = report_meta.get("ids")
+        combined = actual | actual_manual
+        if (report_meta.get("imported") != len(actual)
+                or report_meta.get("manual") != len(actual_manual)
+                or report_meta.get("count") != len(combined)
+                or not isinstance(ids, list)
+                or len(ids) != len(combined)
+                or set(ids) != combined):
+            error("Сводка импорта пользовательских отчётов не соответствует карточкам.")
+        if report_meta.get("warningCount") != 0:
+            error("Генератор сообщил о пропущенных пользовательских отчётах; проверить журнал импорта.")
 
 
 class HTMLAssets(HTMLParser):
@@ -125,6 +371,11 @@ def verify(repo_root: Path, guide_root: Path, require_menu_previews: bool = Fals
                 target = guide_root / logical.relative_to(repo_root / "guide")
             else:
                 target = logical
+        if not asset and not target.exists():
+            # A staged guide may reference the original report kept in the repo.
+            original = (repo_root / "guide" / path).resolve()
+            if _inside(original, repo_root / "guide" / "user-reports") and original.is_file():
+                target = original
         if asset and not _inside(target, guide_root):
             error(f"{context}: ресурс должен находиться внутри guide/ ({url}).")
             return None
@@ -290,6 +541,8 @@ def verify(repo_root: Path, guide_root: Path, require_menu_previews: bool = Fals
         counts["backlog_cards"] = len(expected & actual)
     except (OSError, ImportError) as exc:
         error("Не удалось перепроверить исходный список пожеланий: " + str(exc))
+
+    verify_user_reports(repo_root, guide_root, entries_by_id, error, warn, counts, meta)
 
     for entry_id in sorted(GALLERY_IDS):
         if entry_id not in entries_by_id:

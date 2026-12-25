@@ -635,12 +635,17 @@ def normalize(row: T) -> T:
 def optional_modules(root: Path, output: Path, dev: Path | None, orig: Path | None) -> list[T]:
     result=[]
     # These are sibling, project-owned modules; import only their expected API.
-    for module_name, callback in [("guide_backlog","build_backlog"),("guide_gallery","build_gallery")]:
+    for module_name, callback in [("guide_backlog","build_backlog"),("guide_gallery","build_gallery"),("guide_user_reports","build_user_reports")]:
         if not Path(__file__).with_name(module_name+".py").is_file():
             continue
         mod=__import__(module_name)
         fn=getattr(mod,callback)
-        result.extend(fn(root) if module_name=="guide_backlog" else fn(root,output,dev_root=dev,original_root=orig))
+        if module_name=="guide_backlog":
+            result.extend(fn(root))
+        elif module_name=="guide_user_reports":
+            result.extend(fn(root,output))
+        else:
+            result.extend(fn(root,output,dev_root=dev,original_root=orig))
     return result
 
 
@@ -693,8 +698,21 @@ def build(root: Path, output: Path, content: Path, dev: Path | None, orig: Path 
                 meta["next"]=[first[:500],"Сверить точные условия с "+current_handoff]
     curated=load_content(content)
     optional=optional_modules(root,output,dev,orig)
+    # User reports and attachments have their own bounded, validated importer.
+    # repo_files already excludes guide/, so no JSON/base64 or PNG duplication.
+    # The player journal is deliberately not generically indexed: its template
+    # above «Записи игрока» is an example, not a bug or searchable actual record.
+    json_report_ids=[e["id"] for e in optional if e["id"].startswith("user-report-UR-")]
+    manual_report_ids=[e["id"] for e in optional if e["id"].startswith("player-bug-BUG-")]
+    journal_card=next((e for e in optional if e["id"]=="guide-player-bug-journal-reference"),{})
+    warning_count=int(journal_card.get("details",{}).get("Предупреждения","0"))
+    meta["userReports"]={"imported":len(json_report_ids),"manual":len(manual_report_ids),
+                         "count":len(json_report_ids)+len(manual_report_ids),
+                         "warningCount":warning_count,"ids":json_report_ids+manual_report_ids}
+    stats.append({"label":"Записи игрока","value":pretty_num(meta["userReports"]["count"])})
     budget=TextBudget()
-    file_rows=[file_entry(root,rel,budget) for rel in sorted(rels,key=entry_priority)]
+    indexable_rels=[rel for rel in rels if rel!="compatibility-audit/PLAYER_BUG_REPORTS.md"]
+    file_rows=[file_entry(root,rel,budget) for rel in sorted(indexable_rels,key=entry_priority)]
     extras=[home_card(root,rels,stage_rel,stage,meta),*folder_cards(root,rels),*git_cards(root),*task_cards(root,rels)]
     entries=[normalize(row) for row in [*curated,*optional,*extras,*file_rows]]
     ids=set()
@@ -711,7 +729,7 @@ def build(root: Path, output: Path, content: Path, dev: Path | None, orig: Path 
                          "subsections":[{"id":s,"title":s} for s in labels]})
     meta["stats"].extend([{"label":"Карточки путеводителя","value":pretty_num(len(entries))},
                           {"label":"Файлов с полным текстом","value":pretty_num(budget.full)}])
-    meta["searchScope"]={"files":len(rels),"fullTextFiles":budget.full,"excerptFiles":budget.partial,
+    meta["searchScope"]={"files":len(indexable_rels),"fullTextFiles":budget.full,"excerptFiles":budget.partial,
                          "metadataOnlyFiles":budget.metadata,"indexBudgetBytes":TOTAL_TEXT_BUDGET,
                          "readBytesApprox":TOTAL_TEXT_BUDGET-budget.left,
                          "note":"Полный текст для небольших документов и отчётов; очень большие файлы и исходники индексированы фрагментами или по имени/пути. Все карточки доступны по поиску. Большие графы открываются отдельно."}

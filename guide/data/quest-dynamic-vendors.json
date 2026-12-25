@@ -1,0 +1,329 @@
+{
+  "scope": "Static exact source anchors read from current pure V4 config/scripts; not runtime. Source aliases not stored as absolute paths. graph_vertex index from repository. No assignment from comments or positional guessing. amk.spawn_item has game_vertex before level_vertex, create uses reverse order.",
+  "game_graph_sha256": "5c7a14b0797150e1770767b7a02609acc84ca20babfd7acf94a566eed00fc35d",
+  "source_sha256": {
+    "scripts/buusty_dialog.script": "7eab8b8ffc2134fd32e703263aec4873e08981849aa7fb11d7481eb82a655910",
+    "configs/creatures/spawn_sections.ltx": "aa5b95d36e45151c7888ed721ea108180eb468cc21898d513e302eb5828ac45b",
+    "scripts/akill/izdelie_gp.script": "703b4a2c634468cfef6e4050981c53136defbb3ab62e4b3bfa10cdf5c2318af4",
+    "scripts/dialogs_charge_exo.script": "899808cf5e1056b252bb48bd211e1186fb1e885be2a0492ca83d89fee9ec386f",
+    "scripts/snp.script": "f8b058bb110c29bcb283486056b639e816423385ba55c010c6ec751d8c949b6f",
+    "configs/creatures/spawn_sections_snp.ltx": "d81e29231cb80c53ca1b3b480987280d2da4492ac8d7b04e651e6d4d82934139",
+    "scripts/flamethrower.script": "a01f71a09f0884b60e9e0e28cb97ac9b316167092c61fd8cad6b9a45ac5da615"
+  },
+  "dynamic_vendor_spawn": {
+    "19812": [
+      {
+        "story_number": 19812,
+        "section": "aaz_upi_torg",
+        "level": "jupiter",
+        "game_vertex": 3725,
+        "npc_profile": "npc_profile:aaz_upi",
+        "spawn_source": "scripts/buusty_dialog.script",
+        "spawn_line": 938,
+        "spawn_text": "local obj = create(\"aaz_upi_torg\",xyz(-12.37338924408,23.103647232056,245.67727661133),695048,3725)",
+        "assignment_line": 939,
+        "assignment_text": "ai:assign_story_id(obj.id,19812)",
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 4442,
+        "profile_text": "character_profile\t= aaz_upi",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      }
+    ],
+    "21005": [
+      {
+        "story_number": 21005,
+        "section": "akill_npc",
+        "level": "pripyat",
+        "game_vertex": 3765,
+        "npc_profile": "npc_profile:akill_npc",
+        "spawn_source": "scripts/akill/izdelie_gp.script",
+        "spawn_line": 31,
+        "spawn_text": "local obj = create(\"akill_npc\",xyz(133.46839904785,4.9044389724731,-188.2385559082),361172,3765)",
+        "assignment_line": 32,
+        "assignment_text": "ai:assign_story_id(obj.id,21005)",
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 1999,
+        "profile_text": "character_profile = akill_npc",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      }
+    ],
+    "19815": [
+      {
+        "story_number": 19815,
+        "section": "stalker_alexandrych",
+        "level": "marsh",
+        "game_vertex": 3379,
+        "npc_profile": "npc_profile:alexandrych_marsh",
+        "spawn_source": "scripts/buusty_dialog.script",
+        "spawn_line": 1822,
+        "spawn_text": "local obj = create(\"stalker_alexandrych\",xyz(-155.71984863281,0.81847321987152,87.442039489746),67186,3379)",
+        "assignment_line": 1823,
+        "assignment_text": "ai:assign_story_id(obj.id,19815)",
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 4790,
+        "profile_text": "character_profile\t= alexandrych_marsh",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      }
+    ],
+    "30171": [
+      {
+        "story_number": 30171,
+        "section": "npc_winsor",
+        "level": "l58_forgotten",
+        "game_vertex": 9331,
+        "npc_profile": "npc_profile:npc_winsor",
+        "spawn_source": "scripts/dialogs_charge_exo.script",
+        "spawn_line": 259,
+        "spawn_text": "local npc=create(\"npc_winsor\", xyz(191.118,4.616,-229.632),383517,9331)",
+        "assignment_line": 260,
+        "assignment_text": "ai:assign_story_id(npc.id,30171)",
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 8379,
+        "profile_text": "character_profile = npc_winsor",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      }
+    ],
+    "19813": [
+      {
+        "story_number": 19813,
+        "section": "pri_dimak",
+        "level": "pripyat",
+        "game_vertex": 3765,
+        "npc_profile": "npc_profile:pri_dimak",
+        "spawn_source": "scripts/buusty_dialog.script",
+        "spawn_line": 650,
+        "spawn_text": "local obj = create(\"pri_dimak\",xyz(144.669998168945,-0.100000001490116,-190.339996337891),374276,3765)",
+        "assignment_line": 651,
+        "assignment_text": "ai:assign_story_id(obj.id,19813)",
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 4436,
+        "profile_text": "character_profile\t= pri_dimak",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      }
+    ],
+    "30124": [
+      {
+        "story_number": 30124,
+        "section": "himik_zl",
+        "level": "puzir",
+        "game_vertex": 2885,
+        "npc_profile": "npc_profile:himik_trup",
+        "spawn_source": "scripts/buusty_dialog.script",
+        "spawn_line": 1624,
+        "spawn_text": "local obj = amk.spawn_item(\"himik_zl\",xyz(197.03,-0.71,17.89),2885,346216)",
+        "assignment_line": 1625,
+        "assignment_text": "ai:assign_story_id(obj.id,30124)",
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 4724,
+        "profile_text": "character_profile\t= himik_trup",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      }
+    ],
+    "30117": [
+      {
+        "story_number": 30117,
+        "section": "prigorshnya_zl",
+        "level": "puzir",
+        "game_vertex": 2885,
+        "npc_profile": "npc_profile:prigorshnya_zl",
+        "spawn_source": "scripts/buusty_dialog.script",
+        "spawn_line": 1616,
+        "spawn_text": "local obj = amk.spawn_item(\"prigorshnya_zl\",xyz(189.0817565918,2.5856230258942,27.851757049561),2885,342596)",
+        "assignment_line": 1617,
+        "assignment_text": "ai:assign_story_id(obj.id,30117)",
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 4730,
+        "profile_text": "character_profile\t= prigorshnya_zl",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      }
+    ],
+    "19903": [
+      {
+        "story_number": 19903,
+        "section": "resident_evil_zaton",
+        "level": "zaton",
+        "game_vertex": 3686,
+        "npc_profile": "npc_profile:resident_evil",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 1142,
+        "spawn_text": "obj = create(\"resident_evil_zaton\",xyz(125.20777893066,-7.3201112747192,181.31158447266),1181686,3686)",
+        "assignment_line": 1143,
+        "assignment_text": "ai:assign_story_id(obj.id,19903)",
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 297,
+        "profile_text": "character_profile\t= resident_evil",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      },
+      {
+        "story_number": 19903,
+        "section": "resident_evil_jupiter",
+        "level": "jupiter",
+        "game_vertex": 3708,
+        "npc_profile": "npc_profile:resident_evil",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 1175,
+        "spawn_text": "obj = create(\"resident_evil_jupiter\",xyz(-223.96179199219,-3.5705282688141,78.559143066406),337165,3708)",
+        "assignment_line": 1177,
+        "assignment_text": "ai:assign_story_id(obj.id,19903)",
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 303,
+        "profile_text": "character_profile\t= resident_evil",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      },
+      {
+        "story_number": 19903,
+        "section": "resident_evil_zaton",
+        "level": "zaton",
+        "game_vertex": 3686,
+        "npc_profile": "npc_profile:resident_evil",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 2081,
+        "spawn_text": "obj = create(\"resident_evil_zaton\",xyz(125.20777893066,-7.3201112747192,181.31158447266),1181686,3686)",
+        "assignment_line": 2082,
+        "assignment_text": "ai:assign_story_id(obj.id,19903)",
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 297,
+        "profile_text": "character_profile\t= resident_evil",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      }
+    ],
+    "19926": [
+      {
+        "story_number": 19926,
+        "section": "bibliofrend_talk_black_zaton",
+        "level": "zaton",
+        "game_vertex": 3686,
+        "npc_profile": "npc_profile:bibliofrend_talk_black",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 33,
+        "spawn_text": "local obj = create(\"bibliofrend_talk_black_zaton\",xyz(124.68988037109,-7.3328924179077,177.81799316406),1180494,3686)",
+        "assignment_line": 35,
+        "assignment_text": "ai:assign_story_id(obj.id,19926)",
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 315,
+        "profile_text": "character_profile\t= bibliofrend_talk_black",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      },
+      {
+        "story_number": 19926,
+        "section": "bibliofrend_talk_zaton",
+        "level": "zaton",
+        "game_vertex": 3686,
+        "npc_profile": "npc_profile:bibliofrend_talk",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 256,
+        "spawn_text": "local obj = create(\"bibliofrend_talk_zaton\",xyz(124.68988037109,-7.3328924179077,177.81799316406),1180494,3686)",
+        "assignment_line": 257,
+        "assignment_text": "ai:assign_story_id(obj.id,19926)",
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 309,
+        "profile_text": "character_profile\t= bibliofrend_talk",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      },
+      {
+        "story_number": 19926,
+        "section": "bibliofrend_talk_zaton",
+        "level": "zaton",
+        "game_vertex": 3686,
+        "npc_profile": "npc_profile:bibliofrend_talk",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 1145,
+        "spawn_text": "obj = create(\"bibliofrend_talk_zaton\",xyz(124.68988037109,-7.3328924179077,177.81799316406),1180494,3686)",
+        "assignment_line": 1146,
+        "assignment_text": "ai:assign_story_id(obj.id,19926)",
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 309,
+        "profile_text": "character_profile\t= bibliofrend_talk",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      }
+    ],
+    "19907": [
+      {
+        "story_number": 19907,
+        "section": "proper70_jupiter",
+        "level": "jupiter",
+        "game_vertex": 3708,
+        "npc_profile": "npc_profile:proper70",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 1173,
+        "spawn_text": "obj = create(\"proper70_jupiter\",xyz(-227.50967407227,-3.3744874000549,79.343292236328),331133,3708)",
+        "assignment_line": 1174,
+        "assignment_text": "ai:assign_story_id(obj.id,19907)",
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 433,
+        "profile_text": "character_profile\t= proper70",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      },
+      {
+        "story_number": 19907,
+        "section": "proper70_zaton",
+        "level": "zaton",
+        "game_vertex": 3686,
+        "npc_profile": "npc_profile:proper70",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 2083,
+        "spawn_text": "obj = create(\"proper70_zaton\",xyz(126.26544952393,-7.3198008537292,176.6022644043),1182876,3686)",
+        "assignment_line": 2085,
+        "assignment_text": "ai:assign_story_id(obj.id,19907)",
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 439,
+        "profile_text": "character_profile\t= proper70",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      }
+    ],
+    "30173": [
+      {
+        "story_number": 30173,
+        "section": "katana_npc",
+        "level": "l37_kurchatov",
+        "game_vertex": 4259,
+        "npc_profile": "npc_profile:katana_npc",
+        "spawn_source": "scripts/buusty_dialog.script",
+        "spawn_line": 5474,
+        "spawn_text": "local npc=create(\"katana_npc\", xyz(61.80,-5.06,96.77),96998,4259)",
+        "assignment_line": 5475,
+        "assignment_text": "ai:assign_story_id(npc.id,30173)",
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 8939,
+        "profile_text": "character_profile\t= katana_npc",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      }
+    ],
+    "481516": [
+      {
+        "story_number": 481516,
+        "section": "gar_stalker_flame_quest23",
+        "level": "l02_garbage",
+        "game_vertex": 359,
+        "npc_profile": "npc_profile:gar_stalker_flame_quest",
+        "spawn_source": "scripts/flamethrower.script",
+        "spawn_line": 207,
+        "spawn_text": "local obj = create(\"gar_stalker_flame_quest23\",xyz(24.86,0.40,209.75),198510,359)",
+        "assignment_line": 208,
+        "assignment_text": "ai:assign_story_id(obj.id,481516)",
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 614,
+        "profile_text": "character_profile    = gar_stalker_flame_quest",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      }
+    ],
+    "30175": [
+      {
+        "story_number": 30175,
+        "section": "sci_prof_lucenko",
+        "level": "l46_science_station",
+        "game_vertex": 5650,
+        "npc_profile": "npc_profile:sci_prof_lucenko",
+        "spawn_source": "scripts/buusty_dialog.script",
+        "spawn_line": 5683,
+        "spawn_text": "local npc=create(\"sci_prof_lucenko\",xyz(-187.13,8.97,190.41),76396,5650)",
+        "assignment_line": 5684,
+        "assignment_text": "ai:assign_story_id(npc.id,30175)",
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 9024,
+        "profile_text": "character_profile\t= sci_prof_lucenko",
+        "evidence": "условный авторский динамический спавн; не подтверждает текущую игровую позицию/доступность задания"
+      }
+    ]
+  }
+}

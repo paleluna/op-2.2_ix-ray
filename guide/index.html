@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/zone.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script defer src="data/catalog.js"></script>
+  <script defer src="assets/user-reports.js"></script>
   <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -55,6 +56,35 @@
     </main>
   </div>
 
+  <dialog id="user-report-dialog" class="panel-dialog report-dialog" aria-labelledby="report-heading">
+    <form id="user-report-form">
+      <div class="dialog-header"><div><span class="eyebrow">ДНЕВНИК РАЗРАБОТКИ</span><h2 id="report-heading">Добавить доработку</h2></div><button class="icon-button dialog-close" data-close-dialog type="button" aria-label="Закрыть">×</button></div>
+      <p class="report-form-note" id="report-form-note">Запись сразу появится в путеводителе. Сначала она сохраняется в браузере; чтобы передать её в репозиторий, сохрани отдельный JSON после создания карточки.</p>
+      <div class="report-form-grid">
+        <label class="report-field"><span>Тип записи <b>*</b></span><select name="type" id="report-type" required><option value="idea">Идеи</option><option value="planned">Запланированные</option><option value="bug">Баги</option><option value="incorrect">Некорректная работа</option></select></label>
+        <label class="report-field"><span>Сборка / версия</span><input id="report-build" name="build" type="text" maxlength="600" placeholder="Например, Wave29 V4"></label>
+        <label class="report-field report-wide"><span>Название <b>*</b></span><input id="report-title" name="title" type="text" maxlength="360" required placeholder="Коротко: что нужно сделать или исправить"></label>
+        <label class="report-field report-wide"><span>Описание <b>*</b></span><textarea id="report-description" name="description" rows="4" maxlength="32000" required placeholder="Расскажи, что заметил или какую доработку хочешь."></textarea></label>
+        <label class="report-field"><span>Локация / контекст</span><input id="report-location" name="location" type="text" maxlength="600" placeholder="Локация, меню, NPC, предмет…"></label>
+        <label class="report-field"><span>Повторяемость</span><select id="report-repeat" name="repeat"><option value="">Не указано</option><option>Всегда</option><option>Иногда</option><option>Один раз</option><option>Не удалось повторить</option></select></label>
+        <label class="report-field report-wide"><span>Шаги воспроизведения</span><textarea id="report-steps" name="steps" rows="3" maxlength="32000" placeholder="1. Открыть…&#10;2. Выбрать…"></textarea></label>
+        <label class="report-field"><span>Что получилось сейчас</span><textarea id="report-actual" name="actual" rows="3" maxlength="32000" placeholder="Фактическое поведение"></textarea></label>
+        <label class="report-field"><span>Что должно получиться</span><textarea id="report-expected" name="expected" rows="3" maxlength="32000" placeholder="Ожидаемое поведение"></textarea></label>
+        <label class="report-field report-wide"><span>Сохранение: имя или путь</span><input id="report-save-path" name="save" type="text" maxlength="2000" placeholder="Необязательно, путь к сейву перед ошибкой"></label>
+        <label class="report-field report-wide"><span>Лог / подробности ошибки</span><textarea id="report-log" name="log" rows="3" maxlength="4000" placeholder="Вставь фрагмент лога, ошибку или путь к нему"></textarea></label>
+      </div>
+      <div id="report-dropzone" class="report-dropzone" tabindex="0" aria-label="Добавить скриншоты">
+        <span class="eyebrow">СКРИНШОТЫ</span><strong>Перетащи изображения сюда или вставь через Ctrl+V</strong>
+        <span class="muted">PNG, JPEG, WebP · до 5 файлов · 5 МиБ каждый · 15 МиБ суммарно</span>
+        <button id="pick-report-files" type="button" class="button subtle report-file-button">Выбрать файлы</button>
+        <input id="report-files" name="files" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+      </div>
+      <div id="report-attachments" class="report-attachments" aria-live="polite"></div>
+      <div id="report-form-error" class="report-warning" role="alert" hidden></div>
+      <div class="dialog-actions"><button class="button" data-close-dialog type="button">Отмена</button><button id="submit-user-report" class="button primary" type="submit">Добавить доработку</button></div>
+    </form>
+  </dialog>
+  <input id="report-import-files" type="file" accept=".json,application/json" multiple hidden>
   <dialog id="settings-dialog" class="panel-dialog" aria-labelledby="settings-heading">
     <form id="settings-form">
       <div class="dialog-header"><div><span class="eyebrow">ЛОКАЛЬНАЯ КОНФИГУРАЦИЯ</span><h2 id="settings-heading">Пути к проекту</h2></div><button class="icon-button dialog-close" data-close-dialog type="button" aria-label="Закрыть">×</button></div>

@@ -1,0 +1,7 @@
+--- a/gamedata/configs/system.ltx
++++ b/gamedata/configs/system.ltx
+@@ -432,3 +432,4 @@
+ save_menu_health_diagnostics = true ; Isolated Wave22 deathprobe only; preview health diagnostics.
+ legacy_frame_window_logical_tiles = true ; Wave24 isolated A19: original OP logical frame tiling before screen scaling.
+ legacy_safe_progress_d3dx = true ; Wave24 isolated A19: original narrow D3DX conversion for ui/safe_progress on INVALIDCALL.
++legacy_dynamic_restrictor_uninitialized_load = true ; Isolated test opt-in: recover generated restrictor saved before first logic initialization.

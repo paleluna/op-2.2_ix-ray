@@ -1,0 +1,17 @@
+{
+  "status": "pending optional actual menu-only live export smoke, no staging or launch",
+  "native_patch_manifest_sha256": "3e6de0611cfc5b6cfd46184daffdc3de362e5cb4f89e0e3b7cde871a8ce80091",
+  "source_contracts": {
+    "src/xrEngine/Autotest.cpp": "9efbca41d50e20d29c59686f9d35695eb51a49750c056b02dd8f643593f21ecd",
+    "src/xrEngine/XR_IOConsole.cpp": "e687f45368d1e5096f185a7b053b34dc919a1a6e3cb15c7730ccfd46ffea4272",
+    "src/xrEngine/xr_ioc_cmd.h": "f40beb63d2b0574ea6471b1c891cdae0dc8c90b460bbcb7d68f52db9c259b938",
+    "src/xrGame/console_commands.cpp": "bb90af0934122ba75b3d71e43b7137c46bee6d78573a1a0357387cdf94623358",
+    "src/xrScripts/script_engine_script.cpp": "d69c4510bcd6564c660361c7f90677573692f29dca2118f643332380a6077d25"
+  },
+  "required_config": "exact isolated Wave26 normal config or byte-exact clone; legacy_script_dialog_stop absent; fresh unique app alias, no seed saves, no active source/base/original changes",
+  "command_line_last": "-autotest_cmd run_string log1(string.format('op22_stop_gateoff stop=%s start=%s map_hide=%s map_select=%s down=%s move=%s key=%s click=%s track=%s quick=%s',type(ui_events[string.upper('window_stop_dialog')]),type(ui_events[string.upper('window_start_dialog')]),type(ui_events[string.upper('map_hide_hint')]),type(ui_events[string.upper('map_select_spot')]),tostring(ui_events[string.upper('window_lbutton_down')]),tostring(ui_events[string.upper('window_mouse_move')]),tostring(ui_events[string.upper('window_key_pressed')]),tostring(ui_events[string.upper('button_clicked')]),tostring(ui_events[string.upper('track_value_changed')]),tostring(ui_events[string.upper('inventory_to_quick_slot_1')])));quit",
+  "expected_exact_native_log_substring": "op22_stop_gateoff stop=nil start=nil map_hide=nil map_select=nil down=0 move=6 key=10 click=17 track=93 quick=101",
+  "map_note": "MAP_HIDE_HINT=86 and MAP_SELECT_SPOT=87 are native enums, not old/new Lua exports; compiler static_assert proves unchanged native IDs, actual Lua nil for both; exported controls 0/6/10/17/93/101 must remain.",
+  "console_note": "run_string lowercases args by default; only lowercase source names and runtime string.upper for symbol lookup. Native Autotest FrameBegin executes in active main menu, semicolon separates real run_string and quit; no level/start/save command. Require actual marker exactly once and no Lua/FATAL; native menu-only quit can end before official frame samples. Do not claim gameplay or 300-frame pass.",
+  "on_gate_control": "A54 actual native gate=true must prove STOP107, exact callback once actual shown before holder teardown; this absent case is negative control only."
+}

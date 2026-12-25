@@ -1,0 +1,714 @@
+{
+  "status": "SEALED_ACTUAL_NATIVE_FULL33_BIN_BOUND_PENDING_ROOT_GO_NO_STAGE_NO_LAUNCH",
+  "case": "F33-17",
+  "target_pair": [
+    "cop",
+    "project_x_medium"
+  ],
+  "baseline_pair": [
+    "default_hud",
+    "default_medium"
+  ],
+  "mode": [
+    "warm",
+    "cold_restore"
+  ],
+  "source_exact_full33_seal_sha256": "411fd0817ff8331f38805e40a73789464ca7b218b472af79917a7dd8e84c10c6",
+  "source_exact_v3_config_overlay_sha256": "0b7ad0a9aab3f4b5bc6bff1bca43e36f71bfa62550d392930ac13c8906a6c7c4",
+  "supplemental_v3_retest": "Original CoP P0 affected native weapon order control, not new roster profile.",
+  "source_P1_seal_sha256": "574710b4c5f62d82b7d496a6100de9f3afdc7841356a06051b36ff3ea2cfabc8",
+  "source_V5_fixture_seal_sha256": "7ea08a6509d36f80641fcb57390932bde60fd0530a9ec8899c6c98e30fd41a48",
+  "matrix_sha256": "a2b544c1149d51fd3f0bc06517b44fddadb4ebf971c96d299b498d959cd70a8c",
+  "case_machine_sha256": "584d37306661eb08cb11cad660030f86093e0f861a086fb1b163e5f83f170709",
+  "future_actual_full33_bin": "bin_ixray_wave29_full33_ui_profiles_v3_candidate_a01",
+  "future_actual_full33_stage_receipt_sha256": "b6752266431a93b00ddfd0314bd282ae2d3fcb8d4b6dadc063355f1d52ed7ec0",
+  "future_actual_P1_qualification_receipt": {
+    "path": "C:\\git\\op-2.2_ix-ray\\docs\\WAVE29_P1_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json",
+    "sha256": "69122988dbe61da8c034fa9e93df72922c173f6fdba176d8ffb7cac45903d093"
+  },
+  "aliases": {
+    "app": "_appdata_ixray_wave29_uiprofile_f3317v3a01",
+    "scripts": "_op22_wave29_uiprofile_scripts_f3317v3a01",
+    "configs": "_op22_wave29_uiprofile_configs_f3317v3a01",
+    "fsgame": "fsgame_wave29_uiprofile_f3317v3a01.ltx"
+  },
+  "source_actual_scripts": {
+    "path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave29_p0_ui_normal_scripts_a01",
+    "count": 704,
+    "canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068"
+  },
+  "source_full33_config_expected": {
+    "count": 5675,
+    "canonical_sha256": "55ee5544384cbb5f29ce216774243722cfe2fdaf31f563578e8e07b25c15be2f",
+    "actual_full33_stage_required": true
+  },
+  "timing_policy": {
+    "warm": {
+      "warmup": 1350,
+      "frames": 300,
+      "timeout_seconds": 140
+    },
+    "cold_restore": {
+      "warmup": 1050,
+      "frames": 300,
+      "timeout_seconds": 120
+    },
+    "fps": 30
+  },
+  "target_scripts": {
+    "count": 706,
+    "canonical_sha256": "fbc9b2a7560e4dbe77238d81d3f70df0a22b409d2a500407d0b56bb9573659d0"
+  },
+  "target_config": {
+    "count": 5675,
+    "canonical_sha256": "31943d6f57c5fd24a15affe8a1e4268a58d2ce8f1265104f79bc2ddcc701a1d3"
+  },
+  "script_delta": [
+    {
+      "target": "ui/ui_main_menu.script",
+      "pre_sha256": "42888961f4e1d1b9ea9c7fe12faebd2311dcfc5f91682a25a4ee4b234c37f0b3",
+      "post_sha256": "65a8fd90eee6e46e97114bda9c99da2a1df5eb7834d0534fa4e699dea8579966",
+      "payload": "ui_ui_main_menu.postimage.script"
+    },
+    {
+      "target": "ui/ui_mm_opt_main.script",
+      "pre_sha256": "dc0e21f800664cba343cb0fbd6bd316c884ea1ff9dfae4e296edd242cf06cbae",
+      "post_sha256": "42a32eaab5552593ce91151575ef662c73149f0c3d1ef51fc899a1ce3d07cd05",
+      "payload": "ui_ui_mm_opt_main.postimage.script"
+    },
+    {
+      "target": "ui/ui_mm_opt_creator.script",
+      "pre_sha256": "fa06497f1937760b77a31ac33dd7be787513764b9074033ba11ccc57bfede2f7",
+      "post_sha256": "3e3fabbdfab925aaf30f7288c1c7adec9567bb7273c0f414477277a0b82f11d8",
+      "payload": "ui_ui_mm_opt_creator.postimage.script"
+    },
+    {
+      "target": "ui/ui_mm_opt_huds.script",
+      "pre_sha256": "953297dd468c1cd57cf2bcdeadea788c07b289dfc7aba6789ee6043b45fdd0a3",
+      "post_sha256": "8d992cac8a1e9e5984f6384598d1444f56ca3564be8c8afb5136f14c087eee31",
+      "payload": "ui_ui_mm_opt_huds.postimage.script"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "pre_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "post_sha256": "049ce76397279e03bc34575b6647091df02e7f35dd6a5a6bbb4aa7e08c84fa7a",
+      "payload": "binders_bind_actor.postimage.script"
+    },
+    {
+      "target": "autopause.script",
+      "pre_sha256": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "post_sha256": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+      "payload": "autopause.postimage.script"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "pre_sha256": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "post_sha256": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+      "payload": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "op22_a24b_autopause.script",
+      "pre_sha256": null,
+      "post_sha256": "42c30358ce8d0fddeba7d7a0258a82a2599b0bbe097fcda178b4d1f6a1c80d02",
+      "payload": "op22_a24b_autopause.script"
+    },
+    {
+      "target": "op22_uiprofile_p0.script",
+      "pre_sha256": null,
+      "post_sha256": "7413d5e4f868f194e99b793226660518ec216c5486773b6ea8e92da8582e7be6",
+      "payload": "op22_uiprofile_p0.script"
+    }
+  ],
+  "metadata_delta": [
+    {
+      "target": "ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+      "pre_sha256": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+      "post_sha256": "29e242c807191b4254f126120873ec613120628a203652b0c43560dbd920d594",
+      "payload": "ui_default_medium_inventory_new.xml.postimage.xml",
+      "name_only": true
+    },
+    {
+      "target": "ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+      "pre_sha256": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+      "post_sha256": "b2d3c14c382f0804e57907c1d195bcafe4decb8ff9f86fdc4bbf30a6781bd000",
+      "payload": "ui_default_medium_inventory_new_16.xml.postimage.xml",
+      "name_only": true
+    },
+    {
+      "target": "ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+      "pre_sha256": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+      "post_sha256": "b7f6d69f15f1ce8d4039225636f285b9fd5af6fc8ddbab55bb8ddd8355fd0ad7",
+      "payload": "ui_default_medium_inventory_new_21.xml.postimage.xml",
+      "name_only": true
+    },
+    {
+      "target": "ui/op22_profiles/inventory/project_x_medium/inventory_new.xml",
+      "pre_sha256": "29ca535615db613300c859a121c2148a74ad11f538aa1aaedd6960bf44798035",
+      "post_sha256": "abe0d09b9a24cf4f656be0f4936d33ab1114b29995cdc4c6909c06b3ccf6cc3d",
+      "payload": "ui_project_x_medium_inventory_new.xml.postimage.xml",
+      "name_only": true
+    },
+    {
+      "target": "ui/op22_profiles/inventory/project_x_medium/inventory_new_16.xml",
+      "pre_sha256": "af51fa3a746829ff13bc2cf3fcffe3b77b5c5967445b4db62fb7882b8a368c9f",
+      "post_sha256": "0566720df715c73f35606b228e81b3c8f2a7e844f2d6f624cf4869a571936e12",
+      "payload": "ui_project_x_medium_inventory_new_16.xml.postimage.xml",
+      "name_only": true
+    },
+    {
+      "target": "ui/op22_profiles/inventory/project_x_medium/inventory_new_21.xml",
+      "pre_sha256": "c606b5014f7ab1752876e50d066f9d58751b5f6d6f171a4f1c1737ee743c1fdc",
+      "post_sha256": "b60c5bd3f13bb3851cfe33969f0973c94d6a334dd9358b997988c459e304b8c4",
+      "payload": "ui_project_x_medium_inventory_new_21.xml.postimage.xml",
+      "name_only": true
+    }
+  ],
+  "actual_lua_syntax_initial_V5_DLL": {
+    "path": "C:\\project\\\u041e\u041f-2.2. dev\\bin_ixray_wave29_p0_ui_profiles_v5_candidate_a01\\lua51.dll",
+    "sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "chunks": 9,
+    "extracted_models": 7,
+    "repeat_with_actual_full33_bin": true
+  },
+  "native_prior_parser_real_seed": {
+    "status": "PASS_GENUINE_SEED_CUSTODY_QUICK_REFERENCE_READONLY",
+    "models": 8,
+    "seed": {
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "bytes": 3933410,
+      "object_count": 33252,
+      "owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "45821": "wpn_pm",
+        "46346": "bandage",
+        "46344": "medkit",
+        "6099": "ammo_9x18_fmj",
+        "6098": "ammo_20x76_buck",
+        "46345": "bandage",
+        "46343": "ammo_12x70_buck",
+        "46848": "medkit",
+        "6034": "wpn_toz34_short",
+        "6033": "wpn_pm",
+        "39194": "ammo_12x76_dart",
+        "39193": "ammo_9x18_pmm",
+        "39195": "bandage",
+        "39196": "energy_drink",
+        "39198": "beer_a"
+      },
+      "placement": {
+        "1": {
+          "raw_hex": "28a1",
+          "type": 1,
+          "slot": 10,
+          "base": 10,
+          "client_data_bytes": 28
+        },
+        "2": {
+          "raw_hex": "2081",
+          "type": 1,
+          "slot": 8,
+          "base": 8,
+          "client_data_bytes": 40
+        },
+        "45821": {
+          "raw_hex": "0823",
+          "type": 3,
+          "slot": 2,
+          "base": 2,
+          "client_data_bytes": 45
+        },
+        "46346": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "46344": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "6099": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "6098": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "46345": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "46343": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "46848": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "6034": {
+          "raw_hex": "0821",
+          "type": 1,
+          "slot": 2,
+          "base": 2,
+          "client_data_bytes": 45
+        },
+        "6033": {
+          "raw_hex": "0803",
+          "type": 3,
+          "slot": 0,
+          "base": 2,
+          "client_data_bytes": 45
+        },
+        "39194": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "39193": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "39195": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "39196": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "39198": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        }
+      },
+      "quick": {
+        "chunk_present": false,
+        "refs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "raw_hex": null
+      }
+    }
+  },
+  "seed": {
+    "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+    "name": "ui_profile_seed.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "bytes": 3933410
+  },
+  "native_visual_protocol": {
+    "warm": [
+      "baseline_hud",
+      "baseline_inventory",
+      "cancel_hud_preview",
+      "cancel_inventory_preview",
+      "cancel_hud",
+      "cancel_inventory",
+      "apply_hud_preview",
+      "apply_inventory_preview",
+      "apply_hud",
+      "apply_inventory"
+    ],
+    "cold": [
+      "baseline_hud",
+      "baseline_inventory",
+      "apply_hud_preview",
+      "apply_inventory_preview",
+      "apply_hud",
+      "apply_inventory"
+    ],
+    "atlas_count": {
+      "default_hud": 84,
+      "cop": 86
+    },
+    "atlas_readback": "All actual native registered rows via two distinct exact registry fallback anchors; direct map getter only after proof. Native background rect via real CUIStatic; filename not exported.",
+    "physical_mouse_proven": false
+  },
+  "payloads": {
+    "op22_uiprofile_p0.script": {
+      "sha256": "7413d5e4f868f194e99b793226660518ec216c5486773b6ea8e92da8582e7be6",
+      "bytes": 33511
+    },
+    "op22_a24b_autopause.script": {
+      "sha256": "42c30358ce8d0fddeba7d7a0258a82a2599b0bbe097fcda178b4d1f6a1c80d02",
+      "bytes": 7083
+    },
+    "ui_ui_main_menu.postimage.script": {
+      "sha256": "65a8fd90eee6e46e97114bda9c99da2a1df5eb7834d0534fa4e699dea8579966",
+      "bytes": 7838
+    },
+    "ui_ui_mm_opt_main.postimage.script": {
+      "sha256": "42a32eaab5552593ce91151575ef662c73149f0c3d1ef51fc899a1ce3d07cd05",
+      "bytes": 11593
+    },
+    "ui_ui_mm_opt_creator.postimage.script": {
+      "sha256": "3e3fabbdfab925aaf30f7288c1c7adec9567bb7273c0f414477277a0b82f11d8",
+      "bytes": 45309
+    },
+    "ui_ui_mm_opt_huds.postimage.script": {
+      "sha256": "8d992cac8a1e9e5984f6384598d1444f56ca3564be8c8afb5136f14c087eee31",
+      "bytes": 4688
+    },
+    "binders_bind_actor.postimage.script": {
+      "sha256": "049ce76397279e03bc34575b6647091df02e7f35dd6a5a6bbb4aa7e08c84fa7a",
+      "bytes": 30129
+    },
+    "autopause.postimage.script": {
+      "sha256": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+      "bytes": 5990
+    },
+    "___ixr_engine_callbacks.postimage.script": {
+      "sha256": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+      "bytes": 6596
+    },
+    "ui_default_medium_inventory_new.xml.postimage.xml": {
+      "sha256": "29e242c807191b4254f126120873ec613120628a203652b0c43560dbd920d594",
+      "bytes": 21687
+    },
+    "ui_default_medium_inventory_new_16.xml.postimage.xml": {
+      "sha256": "b2d3c14c382f0804e57907c1d195bcafe4decb8ff9f86fdc4bbf30a6781bd000",
+      "bytes": 21766
+    },
+    "ui_default_medium_inventory_new_21.xml.postimage.xml": {
+      "sha256": "b7f6d69f15f1ce8d4039225636f285b9fd5af6fc8ddbab55bb8ddd8355fd0ad7",
+      "bytes": 21777
+    },
+    "ui_project_x_medium_inventory_new.xml.postimage.xml": {
+      "sha256": "abe0d09b9a24cf4f656be0f4936d33ab1114b29995cdc4c6909c06b3ccf6cc3d",
+      "bytes": 21703
+    },
+    "ui_project_x_medium_inventory_new_16.xml.postimage.xml": {
+      "sha256": "0566720df715c73f35606b228e81b3c8f2a7e844f2d6f624cf4869a571936e12",
+      "bytes": 21810
+    },
+    "ui_project_x_medium_inventory_new_21.xml.postimage.xml": {
+      "sha256": "b60c5bd3f13bb3851cfe33969f0973c94d6a334dd9358b997988c459e304b8c4",
+      "bytes": 21804
+    },
+    "fsgame_wave29_uiprofile_f3317v3a01.ltx": {
+      "sha256": "849883bb461b5e36ef8085da9aeb3b477810bf8e8185f6bcb74933d09d0c4e4d",
+      "bytes": 2615
+    },
+    "user.ltx.seed": {
+      "sha256": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64",
+      "bytes": 193
+    },
+    "op22_uiprofile_mode.warm.txt": {
+      "sha256": "855fe6882de49825c98850b11d8e573f0485ac8c48c2e0c2ba2fa4459ead2365",
+      "bytes": 5
+    },
+    "op22_uiprofile_mode.cold_restore.txt": {
+      "sha256": "ab9dff8ac79c84ef80f9e4651bf3cbe30e619783509ad18a20e8e5570d7022da",
+      "bytes": 13
+    },
+    "verify_f3317_native_custody.py": {
+      "sha256": "15fa3a92ebd654fcf652d853a06d60dbb6f96b65d9febd186423d364660725be",
+      "bytes": 5520
+    },
+    "verify_f3317_user_ltx.py": {
+      "sha256": "dbfe431535d96fc16f3a493f7ae42ff132069bca8a6317e00e60e2740d384e3c",
+      "bytes": 1809
+    },
+    "f3317_native_atlas_extracted_model.lua": {
+      "sha256": "b50bb2c23c95a8ffe2305928dbaf3192096397e334278a5552780444827ae381",
+      "bytes": 13495
+    }
+  },
+  "source_limits": [
+    "Source only; actual P1 qualification, full33 exact native build/seal, stock gate-off and actual roster readback before warm GO",
+    "Exact original V5 registered menu callback/custody/can_save guard retained; no fake state",
+    "Warm same isolated profile exact original Cancel/Apply, actual native visual/cfg/raw; cold real process same exact committed cfg; no software-generated visuals",
+    "No active source, production, original or DEV writes or game launch",
+    "After first actual qualification later batch plan not yet implemented"
+  ],
+  "source_only_manifest_sha256": "4f54f749174b81ea62c866d08292bc3e4013765ea7e312e0115def170c11d5d7",
+  "all16_source_index_sha256": "2e0decbf8f40767af825a89612fa07eae5ec03fa41b67d3fb63affb9ae6bf7d2",
+  "actual_full33_native_stage": {
+    "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-full33-v3-bin-stage-verified.json",
+    "sha256": "b6752266431a93b00ddfd0314bd282ae2d3fcb8d4b6dadc063355f1d52ed7ec0",
+    "file_count": 58,
+    "bytes": 801173995,
+    "all58_rehashed": true,
+    "exact_source_manifest_sha256": "411fd0817ff8331f38805e40a73789464ca7b218b472af79917a7dd8e84c10c6",
+    "exact_patch_sha256": "7f2e961689b3e0b442f7f92dc9e2e13f1832dc3a926d340620c96a069cb7b567",
+    "PE": {
+      "xrEngine.exe": {
+        "sha256": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+        "bytes": 9019904,
+        "machine": "AMD64"
+      },
+      "xrGame.dll": {
+        "sha256": "963d2af560efd9a3eca0a8616e68eb7c7faa507b7f72a64682c6ecf7f7701575",
+        "bytes": 29010432,
+        "machine": "AMD64"
+      },
+      "xrUI.dll": {
+        "sha256": "f1b9fa7aa5211ba784fc5a0d49904133ee92d542ec7dcddbbd7982d6e91fcedd",
+        "bytes": 2789888,
+        "machine": "AMD64"
+      },
+      "lua51.dll": {
+        "sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+        "bytes": 552960,
+        "machine": "AMD64"
+      }
+    }
+  },
+  "actual_full33_gateoff_receipt": {
+    "path": "C:\\git\\op-2.2_ix-ray\\docs\\WAVE29_FULL33_V3_GATE_OFF_MENU_NATIVE_VERIFIED.json",
+    "sha256": "a7079981c6b258cdcc3ddb2a7b53dabb89886826ab3a85489b192c2cb63943cd"
+  },
+  "actual_full33_Lua_syntax_and_model": {
+    "op22_uiprofile_p0.script": {
+      "sha256": "7413d5e4f868f194e99b793226660518ec216c5486773b6ea8e92da8582e7be6",
+      "syntax": true,
+      "executed_model": false
+    },
+    "op22_a24b_autopause.script": {
+      "sha256": "42c30358ce8d0fddeba7d7a0258a82a2599b0bbe097fcda178b4d1f6a1c80d02",
+      "syntax": true,
+      "executed_model": false
+    },
+    "ui_ui_main_menu.postimage.script": {
+      "sha256": "65a8fd90eee6e46e97114bda9c99da2a1df5eb7834d0534fa4e699dea8579966",
+      "syntax": true,
+      "executed_model": false
+    },
+    "ui_ui_mm_opt_main.postimage.script": {
+      "sha256": "42a32eaab5552593ce91151575ef662c73149f0c3d1ef51fc899a1ce3d07cd05",
+      "syntax": true,
+      "executed_model": false
+    },
+    "ui_ui_mm_opt_creator.postimage.script": {
+      "sha256": "3e3fabbdfab925aaf30f7288c1c7adec9567bb7273c0f414477277a0b82f11d8",
+      "syntax": true,
+      "executed_model": false
+    },
+    "ui_ui_mm_opt_huds.postimage.script": {
+      "sha256": "8d992cac8a1e9e5984f6384598d1444f56ca3564be8c8afb5136f14c087eee31",
+      "syntax": true,
+      "executed_model": false
+    },
+    "binders_bind_actor.postimage.script": {
+      "sha256": "049ce76397279e03bc34575b6647091df02e7f35dd6a5a6bbb4aa7e08c84fa7a",
+      "syntax": true,
+      "executed_model": false
+    },
+    "autopause.postimage.script": {
+      "sha256": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+      "syntax": true,
+      "executed_model": false
+    },
+    "___ixr_engine_callbacks.postimage.script": {
+      "sha256": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+      "syntax": true,
+      "executed_model": false
+    },
+    "f3317_native_atlas_extracted_model.lua": {
+      "sha256": "b50bb2c23c95a8ffe2305928dbaf3192096397e334278a5552780444827ae381",
+      "syntax": true,
+      "executed_model": true
+    }
+  },
+  "actual_full33_native_raw_seed": {
+    "status": "PASS_GENUINE_SEED_CUSTODY_QUICK_REFERENCE_READONLY",
+    "models": 8,
+    "seed": {
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "bytes": 3933410,
+      "object_count": 33252,
+      "owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "45821": "wpn_pm",
+        "46346": "bandage",
+        "46344": "medkit",
+        "6099": "ammo_9x18_fmj",
+        "6098": "ammo_20x76_buck",
+        "46345": "bandage",
+        "46343": "ammo_12x70_buck",
+        "46848": "medkit",
+        "6034": "wpn_toz34_short",
+        "6033": "wpn_pm",
+        "39194": "ammo_12x76_dart",
+        "39193": "ammo_9x18_pmm",
+        "39195": "bandage",
+        "39196": "energy_drink",
+        "39198": "beer_a"
+      },
+      "placement": {
+        "1": {
+          "raw_hex": "28a1",
+          "type": 1,
+          "slot": 10,
+          "base": 10,
+          "client_data_bytes": 28
+        },
+        "2": {
+          "raw_hex": "2081",
+          "type": 1,
+          "slot": 8,
+          "base": 8,
+          "client_data_bytes": 40
+        },
+        "45821": {
+          "raw_hex": "0823",
+          "type": 3,
+          "slot": 2,
+          "base": 2,
+          "client_data_bytes": 45
+        },
+        "46346": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "46344": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "6099": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "6098": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "46345": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "46343": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "46848": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "6034": {
+          "raw_hex": "0821",
+          "type": 1,
+          "slot": 2,
+          "base": 2,
+          "client_data_bytes": 45
+        },
+        "6033": {
+          "raw_hex": "0803",
+          "type": 3,
+          "slot": 0,
+          "base": 2,
+          "client_data_bytes": 45
+        },
+        "39194": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "39193": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 13
+        },
+        "39195": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "39196": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        },
+        "39198": {
+          "raw_hex": "0003",
+          "type": 3,
+          "slot": 0,
+          "base": 0,
+          "client_data_bytes": 14
+        }
+      },
+      "quick": {
+        "chunk_present": false,
+        "refs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "raw_hex": null
+      }
+    }
+  },
+  "stage_limits": "Only source/actual binary prerequisites bound. Exact target config tree and test metadata must be independently preflighted at new fixture stage; no stage/launch or runtime PASS."
+}

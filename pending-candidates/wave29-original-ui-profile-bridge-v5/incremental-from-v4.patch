@@ -1,0 +1,30 @@
+diff --git a/src/xrGame/console_commands.cpp b/src/xrGame/console_commands.cpp
+--- a/src/xrGame/console_commands.cpp
++++ b/src/xrGame/console_commands.cpp
+@@ -2647,6 +2647,17 @@
+ 	void Save(IWriter*) override {}
+ };
+ 
++// Original options getter accepts only "on"/"1", unlike modern Boolean
++// Status "true"/"false". Scope the original token spelling to this actual alias.
++class CCC_Op22HudArtPanel final : public CCC_Boolean
++{
++public:
++    CCC_Op22HudArtPanel(const char* name, bool* state) : CCC_Boolean(name,state) {}
++    void Status(TStatus& S) override
++    {
++        xr_strcpy(S, GetValue() ? "on" : "off");
++    }
++};
+ void CCC_RegisterCommands()
+ {
+ 	// options
+@@ -2733,7 +2744,7 @@
+         auto& inv = Op22InventoryProfiles(); inv.Initialize();
+         if (hud.Enabled()) { CMD3(CCC_Token, "g_current_hud", hud.SelectedPtr(), hud.Tokens()); }
+         if (inv.Enabled()) { CMD3(CCC_Token, "g_current_inventory", inv.SelectedPtr(), inv.Tokens()); }
+-        if (hud.Enabled()) { CMD2(CCC_Boolean, "hud_art_panel_visible", &g_artefacts_on_hud); }
++        if (hud.Enabled()) { CMD2(CCC_Op22HudArtPanel, "hud_art_panel_visible", &g_artefacts_on_hud); }
+     }
+     // Original OP HUD options use independent state (old masks collide with IX).
+     CMD3(CCC_Mask32, "hud_qs_panel_visible", &g_op22QuickHudFlags, Op22QuickHudVisible);

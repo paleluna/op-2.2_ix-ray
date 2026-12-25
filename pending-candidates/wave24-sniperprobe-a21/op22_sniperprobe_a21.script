@@ -1,0 +1,242 @@
+-- Wave24 a21 isolated actual Cordon gameplay probe. Static allowlist, no OS input.
+local APP="_appdata_ixray_wave24_sniperprobe_a21"
+local SCRIPTS="_op22_wave24_sniperprobe_scripts_a21"
+local CONFIG="_op22_wave24_sniperprobe_configs_a21"
+local MARK=APP.."/op22_sniperprobe_a21.probe"
+local run={phase="init",done=false,started=false,ticks=0,stable=0,pressed={},shot=false,debug=false}
+local ALLOW={kWPN_2=true,kWPN_4=true,kWPN_FIRE=true}
+local function norm(s)
+    if type(s)~="string" then return "" end
+    s=s:gsub("\\","/"):lower():gsub("/+$","")
+    while s:sub(1,2)=="./" do s=s:sub(3) end
+    return s
+end
+local function guard()
+    local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+    local function exact(n,rel)
+        if not fs:path_exist(n) then return false end
+        local p=norm(fs:update_path(n,""))
+        return p==rel or (root~="" and p==root.."/"..rel)
+    end
+    return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and
+        exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and
+        exact("$screenshots$",APP.."/screenshots") and exact("$logs$",APP.."/logs") and
+        exact("$game_settings$",APP.."/settings") and save_extension()==".scop"
+end
+local function emit(s)
+    assert(guard(),"action probe alias refused")
+    local f=assert(io.open(MARK,"a"));f:write(s.."\n");f:close()
+end
+local function now() return device().dwtime_continual end
+local function frame() return device().frame end
+local function finite(n) return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function point(a)
+    local p=a:position();if not p or not finite(p.x) or not finite(p.y) or not finite(p.z) then return end
+    return {x=p.x,y=p.y,z=p.z}
+end
+local function distance(a,b)
+    return math.sqrt((a.x-b.x)^2+(a.y-b.y)^2+(a.z-b.z)^2)
+end
+local function horizontal(a,b) return math.sqrt((a.x-b.x)^2+(a.z-b.z)^2) end
+local function actor_ready(a)
+    return level.present() and db and db.actor and a and a:id()==db.actor:id() and a:alive() and
+        game_is_running() and app_ready() and device().precache_frame==0 and
+        not game.has_active_tutorial() and not a:is_talking()
+end
+local function live(a)
+    return actor_ready(a) and not device():is_paused()
+end
+local function normal(a)
+    return live(a) and level.is_ui_shown() and not level.main_input_receiver() and
+        not a:has_info("actor_cant_move") and not a:has_info("paused_on_load") and
+        not is_god_mode() and get_console():get_bool("g_no_clip")==false
+end
+local function real(a,mask) return a:get_movement_state(EMovementStates.eReal,mask) end
+local function wish(a,mask) return a:get_movement_state(EMovementStates.eWishful,mask) end
+local function quiet(a)
+    return not real(a,EMoveCommand.mcAnyMove) and not real(a,EMoveCommand.mcSprint) and
+        not real(a,EMoveCommand.mcJumpSeq) and not wish(a,EMoveCommand.mcSprint) and not wish(a,EMoveCommand.mcJump) and not wish(a,EMoveCommand.mcAnyMove)
+end
+local function clear_keys()
+    for _,n in ipairs({"kFWD","kBACK","kL_STRAFE","kR_STRAFE","kLEFT","kRIGHT","kUP","kDOWN","kJUMP",
+        "kCROUCH","kACCEL","kINVENTORY","kWPN_2","kWPN_4","kQUIT","kUSE","kPDA","kQUICK_SAVE","kQUICK_LOAD","kWPN_FIRE","kWPN_ZOOM"}) do
+        local id=key_bindings[n]
+        if type(id)=="number" and any_binded_key_for_action_pressed_c(id)~=false then return false end
+    end
+    for _,n in ipairs({"DIK_MOUSE_1","DIK_MOUSE_2","DIK_MOUSE_3","DIK_X"}) do
+        local k=DIK_keys[n];if type(k)~="number" or key_state(k)~=false then return false end
+    end
+    return true
+end
+local function bound(name)
+    if not ALLOW[name] then return end
+    local id=key_bindings[name]
+    if type(id)~="number" or level.is_block_action(id)~=false or any_binded_key_for_action_pressed_c(id)~=false then return end
+    for slot=0,1 do
+        local k=bind_to_dik(id,slot)
+        if type(k)=="number" and k>0 and dik_to_bind(k)==id and key_state(k)==false then
+            return k,id
+        end
+    end
+end
+local function release_all()
+    local ok=true;local n=0
+    for k in pairs(run.pressed) do
+        local released=pcall(level.release_action,k);ok=ok and released;n=n+1
+    end
+    run.pressed={}
+    return ok,n
+end
+local function press(name,with_hold)
+    if not guard() or not clear_keys() then return false,"scope_or_physical_input" end
+    local k,id=bound(name);if not k then return false,"binding_or_block" end
+    run.pressed[k]=true
+    local ok,err=pcall(level.press_action,k)
+    if not ok then release_all();return false,tostring(err) end
+    if with_hold then
+        local held,msg=pcall(level.hold_action,k)
+        if not held then release_all();return false,tostring(msg) end
+    else
+        local released=release_all()
+        if not released then return false,"release_error" end
+    end
+    emit(string.format("ACTION_REQUEST name=%s action=%d dik=%d hold=%s frame=%d",name,id,k,tostring(with_hold==true),frame()))
+    return true
+end
+
+local SID,SNAME=47370,"snp_kordon147370"
+local function sniper()
+    local s=level.object_by_id(SID)
+    if s and s:id()==SID and s:section()=="snp_kordon1" and s:name()==SNAME then return s end
+end
+local function actor_weapon(w)
+    if not w then return false end
+    local id,sec=w:id(),w:section()
+    return (sec=="wpn_pm" and (id==45821 or id==6033)) or (sec=="wpn_toz34_short" and id==6034)
+end
+local function ammo(w)
+    if not actor_weapon(w) then return nil end
+    local n=w:get_ammo_in_magazine_and_chamber()
+    if finite(n) and n>=0 and n%1==0 then return n end
+end
+local function debug_toggle()
+    local k=DIK_keys.DIK_RETURN
+    if type(k)~="number" or k<=0 or key_state(k)~=false or dik_to_bind(k)~=key_bindings.kNOTBINDED then return false end
+    run.pressed[k]=true
+    local ok=pcall(level.press_action,k)
+    local released=release_all()
+    return ok and released
+end
+local function finish(a,reason,result)
+    if run.done then return end
+    run.done=true
+    local ok,n=true,0
+    if guard() and level.present() and a and db and db.actor and a:id()==db.actor:id() then
+        ok,n=release_all()
+        if run.debug and normal(a) and clear_keys() then
+            local toggled=debug_toggle();run.debug=not toggled;ok=ok and toggled
+        end
+    end
+    if run.started and guard() then emit(string.format("SNIPERPROBE_DONE %s reason=%s release_ok=%s cleanup=%d shots_requested=%d debug_restored=%s requires_native_hit_log=true",result or "INCOMPLETE",tostring(reason),tostring(ok),n,run.shot and 1 or 0,tostring(not run.debug))) end
+end
+local function tick_inner(a)
+    if run.done or not a then return end
+    if not guard() then run.done=true;return end
+    if not run.started then
+        local prior=io.open(MARK,"r");if prior then prior:close();run.done=true;return end
+        run.started=true;run.start=now();emit("SNIPERPROBE_BEGIN a21 genuine_prior_cordon_save target=47370 no_injected_state=true")
+    end
+    run.ticks=run.ticks+1
+    if now()-run.start>45000 or run.ticks>1800 then finish(a,"timeout");return end
+    -- Observe verified original load-pause handling, never bypass it.
+    if not op22_a21_autopause.gameplay_ready(a) or not op22_a21_autopause.completed() or not normal(a) then
+        if run.phase~="init" then finish(a,"readiness_lost") end
+        return
+    end
+    if level.name()~="l01_escape" or a:id()~=0 or not clear_keys() then finish(a,"unexpected_level_or_input");return end
+    local s=sniper()
+    if not s or not s:alive() or not finite(s.health) or not finite(a.health) then
+        if run.phase~="init" then finish(a,"target_or_health_unavailable") end
+        return
+    end
+    local ap,sp=point(a),point(s);if not ap or not sp then finish(a,"position_unavailable");return end
+    local dist=distance(ap,sp)
+    if run.phase=="init" then
+        if not quiet(a) then run.stable=0;return end
+        run.stable=run.stable+1;if run.stable<6 then return end
+        if distance(ap,{x=-40.83609,y=-10.06231,z=-69.68557})>3 or dist>160 or dist<3 or math.abs(s.health-1)>.0001 then finish(a,"save_context_mismatch");return end
+        run.hp0=a.health;run.target_hp0=s.health
+        emit(string.format("TARGET_BASELINE id=%d name=%s distance=%.6f actor_hp=%.9f target_hp=%.9f",s:id(),s:name(),dist,a.health,s.health))
+        local w=a:active_item()
+        if actor_weapon(w) and (ammo(w) or 0)>0 then run.weapon=w:id();run.phase="aim";run.phase_time=now();return end
+        -- Only select an existing authored firearm already occupying its native slot.
+        local p,t=a:item_in_slot(2),a:item_in_slot(14)
+        local chosen,key
+        if actor_weapon(p) and (ammo(p) or 0)>0 and (not w or w:id()~=p:id()) then chosen,key=p,"kWPN_2"
+        elseif actor_weapon(t) and (ammo(t) or 0)>0 and (not w or w:id()~=t:id()) then chosen,key=t,"kWPN_4" end
+        if not chosen then finish(a,"no_loaded_existing_slotted_firearm");return end
+        run.weapon=chosen:id()
+        local sent,why=press(key,false);if not sent then finish(a,why);return end
+        run.phase="equip";run.phase_time=now();return
+    end
+    if not run.shot and (a.health<run.hp0-.02 or math.abs(s.health-run.target_hp0)>.0001) then finish(a,"ambient_health_changed");return end
+    if run.phase=="equip" then
+        local w=a:active_item()
+        if actor_weapon(w) and w:id()==run.weapon and (ammo(w) or 0)>0 then emit("EXISTING_FIREARM_EQUIPPED id="..w:id());run.phase="aim";run.phase_time=now();return end
+        if now()-run.phase_time>3500 then finish(a,"equip_timeout");return end
+        return
+    end
+    if run.phase=="aim" then
+        local w=a:active_item()
+        if not actor_weapon(w) or w:id()~=run.weapon or (ammo(w) or 0)<=0 or not quiet(a) then finish(a,"weapon_or_motion_invalid");return end
+        -- Native first-person camera interpolation only, no actor transform change.
+        local pos=s:position()
+        if not run.aim_time or now()-run.aim_time>500 then a:actor_look_at_point(vector():set(pos.x,pos.y+1.0,pos.z));run.aim_time=now() end
+        local look=level.get_target_obj();local raydist=level.get_target_dist()
+        if look and look:id()==SID and look:name()==SNAME and finite(raydist) and raydist>0 and raydist<160 then
+            if run.last_ray_frame~=frame() then run.ray_frames=(run.ray_frames or 0)+1;run.last_ray_frame=frame() end
+            if run.ray_frames>=3 then
+                if not run.debug then run.debug=debug_toggle();if not run.debug then finish(a,"debug_toggle_unavailable");return end;run.debug_frame=frame();return end
+                if frame()<=run.debug_frame then return end
+                run.ammo0=ammo(w);run.target_hp0=s.health
+                if not run.ammo0 or run.ammo0<=0 or run.shot then finish(a,"fire_guard");return end
+                emit(string.format("FIRE_BEFORE id=%d weapon_id=%d ammo=%d target_hp=%.9f ray_distance=%.6f frame=%d",SID,w:id(),run.ammo0,s.health,raydist,frame()))
+                run.shot=true
+                local sent,why=press("kWPN_FIRE",true);if not sent then finish(a,why);return end
+                run.phase="release";run.fire_frame=frame();return
+            end
+        else run.ray_frames=0 end
+        -- No verified path from this old save: do not advance blindly on unverified terrain.
+        if now()-run.phase_time>8000 then finish(a,"no_stable_exact_target_ray_path_unverified");return end
+        return
+    end
+    if run.phase=="release" then
+        if frame()<=run.fire_frame then return end
+        local released,n=release_all();emit("FIRE_RELEASE released="..n.." ok="..tostring(released))
+        if not released then finish(a,"release_failed");return end
+        run.phase="observe";run.phase_time=now();return
+    end
+    if run.phase=="observe" then
+        local w=a:active_item();local n=actor_weapon(w) and w:id()==run.weapon and ammo(w) or nil
+        if not n then finish(a,"weapon_lost_after_fire");return end
+        local delta=run.ammo0-n;local hpdelta=run.target_hp0-s.health
+        if delta>1 then finish(a,"more_than_one_round_consumed");return end
+        if delta==1 and hpdelta>0 then
+            emit(string.format("FIRE_AFTER ammo=%d ammo_delta=%d target_hp=%.9f hp_delta=%.9f actor_hp=%.9f target_distance=%.6f",n,delta,s.health,hpdelta,a.health,dist))
+            finish(a,"actual_ammo_and_health_delta_native_log_pending","OBSERVED_HIT");return
+        end
+        if now()-run.phase_time>3000 then
+            emit(string.format("FIRE_AFTER ammo=%d ammo_delta=%d target_hp=%.9f hp_delta=%.9f actor_hp=%.9f",n,delta,s.health,hpdelta,a.health))
+            finish(a,"no_confirmed_hit_native_log_required");return
+        end
+    end
+end
+function tick(a)
+    if run.done then return end
+    local ok,err=pcall(tick_inner,a)
+    if not ok then pcall(finish,a,"probe_error:"..tostring(err));run.done=true end
+end
+function abort(a)
+    if run.done or not run.started then return end
+    pcall(finish,a,"actor_destroy")
+end

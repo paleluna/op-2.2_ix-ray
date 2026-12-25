@@ -1,0 +1,141 @@
+{
+  "status": "ACTUAL_NATIVE_QUEUE_CREATE_SAVE_RELOAD_PASS",
+  "source_unchanged": true,
+  "native_runner": {
+    "runner_sha": "b0e9e8fef94a8d0ee18ad178d9b1fa904ad334435d327fd01b4b01648a7be9d5",
+    "log_sha": "18165cf9272edff8315700251b0e87761c8c0f99b35cdba577333204f32d080f",
+    "elapsed_seconds": 161.7,
+    "native_runner_exit": 0,
+    "actual_bin": "bin_ixray_wave15",
+    "exact_stage_sha": "21af6860eb7b87c9041e1995c60111a791fcd2990f4d087b39550950a29fa3d4",
+    "exact_game_sha": "0a86a1a3098abc2bdfb567cb5af35f2e737b9d0d88056d66daf3e204a051eaa2"
+  },
+  "actual_observe_sha": "6308fa8392e2f60c099cfba380e7d74d17021fab1f752fdcfa6420df41290242",
+  "records": [
+    {
+      "label": "old",
+      "id": "1",
+      "lo": 0,
+      "hi": 77,
+      "cursor": 1,
+      "preview": 42,
+      "sequence_sha": "77e0287f7a805fa68aee66b980b2640b602182e6462e296d96ef10c9bf954b6e",
+      "distinct_values": 78
+    },
+    {
+      "label": "new1",
+      "id": "U3GUDN53-PYPR-P8TN-8XPF-5NAHU1HE",
+      "lo": 0,
+      "hi": 77,
+      "cursor": 37,
+      "preview": 30,
+      "sequence_sha": "23e8770f7b10eaf5ffaf9ac8caa143f17ac358a015fbd15916913a7f3a1e5e4a",
+      "distinct_values": 78
+    },
+    {
+      "label": "new2",
+      "id": "SIU8FFP5-4V4C-QHRS-AWGK-ACI9HBOU",
+      "lo": 2,
+      "hi": 2,
+      "cursor": 1,
+      "preview": 2,
+      "sequence_sha": "10a5bfb70e68c4683f9118d854514c8965b243d5629e1206cbf6cc7fee8a3d91",
+      "distinct_values": 1
+    }
+  ],
+  "actual_output_save": "op22_prerandom_q1501_out.scop",
+  "actual_saved_raw_proof": {
+    "save_sha": "513885d7ee0edd8daebfe52eebe46ba96ea25ebe7b8d98359d373c389293849a",
+    "marshal_sha": "0a7a52c5d049da37f1099d660168f199e67ad803f173915c31e397ec4528589d",
+    "queues_table_sha": "08bcbdba418eed4db7d3c0a5d9967fd7fba5698ab33b5542dc2a4446bfc8ef55",
+    "references_table_sha": "bb1ccd8108c33a44263ba91e9cbcefc3f91e6afb30cc8a566de22543a5ea6344",
+    "marshal_bytes": 1108583
+  },
+  "wave15_exact_stage": {
+    "bin": "bin_ixray_wave15",
+    "chain_sha": "0611b6fa4ba9a41207b15ed971877b91a0fc547b359b07bb2a7907b39f639ff7",
+    "stage_sha": "21af6860eb7b87c9041e1995c60111a791fcd2990f4d087b39550950a29fa3d4",
+    "verified_sha": "f305f513f404271c59acd33c199089e35ead67320fd778c81a09c35a8897ef52",
+    "build_patch": "wave15-frozen97-native-patch-groups-shotgun-slot14-satiety-outfit-repair",
+    "engine_sha": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "game_sha": "0a86a1a3098abc2bdfb567cb5af35f2e737b9d0d88056d66daf3e204a051eaa2",
+    "lua_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "pdbs": {
+      "xrEngine.pdb": "7416150a2f964b00cad6fe01e11b1c1b3655b86e48676cab41578648c385c762",
+      "xrGame.pdb": "93991f6b0427cd0968c0c56522dba84ca26cfa744d1c7a7bd3eba993892d8f99",
+      "xrScripts.pdb": "96f3e30c05149198edfb2a320afd33828ca36963dd1f108b4cfd70c6580fbc52",
+      "xrCore.pdb": "d0ea3f7ac8496329b7fe051c80cb2c1cf11553b88c4ed32c84eb33a0b95e5651",
+      "xrEngineCore.pdb": "a84c4efa0321b879674b2c0da7f736bda00e640a42c24c00e6bca2dfd83b2885",
+      "xrUI.pdb": "1161a36afac01bd37dc9e8c86892922ab92f0338366c939438de57a5c749015c",
+      "xrRender_R2.pdb": "38fd19b4c400eaf5a69c2406733adea56e73cdd02cd2217d6c7856822717c470"
+    },
+    "codeview": {
+      "xrEngine.exe": {
+        "pdb": "xrEngine.pdb",
+        "guid": "d07a1d8f-36b5-43ec-8f68-bb97daa96ec3",
+        "age": 3
+      },
+      "xrGame.dll": {
+        "pdb": "xrGame.pdb",
+        "guid": "d7bd2b4f-eac7-4d58-99ce-f7a46757d103",
+        "age": 1
+      },
+      "xrScripts.dll": {
+        "pdb": "xrScripts.pdb",
+        "guid": "9ee5c1be-cccc-4cd8-9d79-f9229d2d95cf",
+        "age": 8
+      },
+      "xrCore.dll": {
+        "pdb": "xrCore.pdb",
+        "guid": "b3cbb119-5d07-4921-8a53-69a02aab8d55",
+        "age": 2
+      },
+      "xrEngineCore.dll": {
+        "pdb": "xrEngineCore.pdb",
+        "guid": "22015da6-c523-4758-b8bc-b6a1093be760",
+        "age": 5
+      },
+      "xrUI.dll": {
+        "pdb": "xrUI.pdb",
+        "guid": "443aefdd-2377-4bfd-84b6-ac75e51eb019",
+        "age": 1
+      },
+      "xrRender_R2.dll": {
+        "pdb": "xrRender_R2.pdb",
+        "guid": "e75c411b-34fe-4086-b51e-6b2382aef11d",
+        "age": 6
+      }
+    },
+    "checked_files": {
+      "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+      "xrGame.dll": "0a86a1a3098abc2bdfb567cb5af35f2e737b9d0d88056d66daf3e204a051eaa2",
+      "xrScripts.dll": "bdc53bbc540193e2e38402375f5b69e77b978088baf129879c5416ea03148a59",
+      "xrCore.dll": "14a6136b8af4b2f9394af51ab8a9a37aaa7ff85b796f0646b05a647cf9a15e1b",
+      "xrEngineCore.dll": "d127428f40b59d15c84f75d34bd65c0a97a8222c9ef7104fec05ffbfa6c9898d",
+      "xrUI.dll": "9799b70e8b26ccabe9c974013577b373f840ff6cecd79ba7b453fc52ccdb86c7",
+      "xrRender_R2.dll": "ea546841cd73341fc72a3fdef5bfa769d09100089343724d36bd5aaa25e0e520",
+      "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+      "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+      "xrEngine.pdb": "7416150a2f964b00cad6fe01e11b1c1b3655b86e48676cab41578648c385c762",
+      "xrGame.pdb": "93991f6b0427cd0968c0c56522dba84ca26cfa744d1c7a7bd3eba993892d8f99",
+      "xrScripts.pdb": "96f3e30c05149198edfb2a320afd33828ca36963dd1f108b4cfd70c6580fbc52",
+      "xrCore.pdb": "d0ea3f7ac8496329b7fe051c80cb2c1cf11553b88c4ed32c84eb33a0b95e5651",
+      "xrEngineCore.pdb": "a84c4efa0321b879674b2c0da7f736bda00e640a42c24c00e6bca2dfd83b2885",
+      "xrUI.pdb": "1161a36afac01bd37dc9e8c86892922ab92f0338366c939438de57a5c749015c",
+      "xrRender_R2.pdb": "38fd19b4c400eaf5a69c2406733adea56e73cdd02cd2217d6c7856822717c470"
+    }
+  },
+  "paired_mode": "clone-old-all",
+  "clone_system_sha": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+  "manifest_sha": "ea421bfbe0cc6362428cfb721530e3ee6078d2fc956995950e2a03eb3a780f8f",
+  "native_reload_runner": {
+    "runner_sha": "a37e85122dd25faca2824724f042c1e7947f8f68cdb75e1985736e4df5de8984",
+    "log_sha": "a321cf8677f9fbeb5d7670a2f2cdf241dd30559bae04b23add73360c835e5f4d",
+    "elapsed_seconds": 162.5,
+    "native_runner_exit": 0,
+    "actual_bin": "bin_ixray_wave15",
+    "exact_stage_sha": "21af6860eb7b87c9041e1995c60111a791fcd2990f4d087b39550950a29fa3d4",
+    "exact_game_sha": "0a86a1a3098abc2bdfb567cb5af35f2e737b9d0d88056d66daf3e204a051eaa2"
+  },
+  "actual_reload_observe_sha": "a73ba49d5137821662c02e06d25d0e8c93b23553ca34ebea01e24cb53c0bd7a8"
+}

@@ -1,0 +1,40 @@
+{
+  "tag": "money01",
+  "bin": "bin_ixray_wave14",
+  "appdata": "_appdata_ixray_grid_money01",
+  "scripts": "_op22_grid_scripts_money01",
+  "fsgame": "fsgame_grid_money01.ltx",
+  "config_sha": "06a786ea9ab1e94943b39104dc91a7b51e1cc5edc7166de8f70a247d994afa48",
+  "config_clone_alias": "_op22_grid_configs_money01",
+  "seed_name": "op22_grid_money01_seed",
+  "seed_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "seed_size": 2150016,
+  "engine_sha": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+  "game_sha": "5e774e941ab49687635189aa1c530ee571e90bf5d0e410c70cb8929d03590c25",
+  "lua_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "production_candidate_sha": "fa0f8dcd95d3dce625ce32e8d8642578bb33b4cd88e2de7c5322d9cdc7c9cdb2",
+  "config_param_before_sha": "5eb4276bab0d05bd508cb7851f6cb917e66a0b0a260e1993e8afb730774dc7fe",
+  "config_param_after_sha": "7d11e48b3538696582ebf122a0d332b726818849d30da803fc36aafc5755b12e",
+  "payloads": {
+    "actor_menu.script": {
+      "before": "41da00fd6a7177495c670e5152fd1dde1d63bf2b9189ceac3e67bcd94887e2fc",
+      "after": "cfa4c169253fb00728cf7f15d50457d8056df78fa4e90f451079c41195c1e847"
+    },
+    "binders/bind_actor.script": {
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "cfa021d5f3237a7be0d6f931ec249c77152d9bc8b9f14b1af3c62765f95dc81a"
+    },
+    "op22_money_context_probe.script": {
+      "before": null,
+      "after": "b3f109568d274311e36d7482900512c11e8fab91c119d11c76685eabd4d039ff"
+    }
+  },
+  "seed_proof_sha": "a8250de2676c42843e0efffcc83f3597b24720cdcf0ee902edbd647c6c7b5f8e",
+  "result": "EXACT_NATIVE_LUA_DLL_SYNTAX_AND_READONLY_ISOLATED_PLAN_PASS",
+  "scope": "No game launch or live writes. Native actual physical runtime untested; logical paths and exact hashes only. Current native UIListBox immediate selection on focus; native mouse click requires verified selected tag and actual native selected item rectangle. First row scan never clicks unverified action and cancels non-money menus by native outside click.",
+  "fixture_files_sha256": {
+    "money_context_fixture.py": "e109d7dd82d94169208525269ae212bcf5b6512e5716b848cef66830c24b3f98",
+    "op22_money_context_probe.script": "a8c30a0f35fbdbf57edea08299f1dd0e30494c1e4af884317a96c8413f606c88",
+    "run_money_context.ps1": "8e2e4dbe802dbe6c253eacde45794dbad9f41cb58b2033817207d2e735607844"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "case": "F33-12",
+  "mode": "warm",
+  "reviewer": "max_trade_native",
+  "scope": "Actual Overhaul HUD and Project X Light original preview, Cancel and Apply, yellow clock and readable ammo; no forced radiation/other positive warnings, no physical-input claim.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "d0a011db603e6a9c2f63958b2a8cae3c18018a04a138332522635754563ece4d",
+      "visual_reviewed": true,
+      "visual_observation": "Default HUD ornate top-left map, refs, lower corner bars and ammo."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "bd02cdad95f71e79f750dbe06e73a5c15665d985391b36cb7962d2147ade1f86",
+      "visual_reviewed": true,
+      "visual_observation": "Default Medium original wide lower bag with left actor/vertical status."
+    },
+    {
+      "label": "cancel_hud_preview",
+      "sha256": "beaf7753c5bce8289ae12fa036fac4341f1eb6eea1c375ce0f3edd17b3fddc62",
+      "visual_reviewed": true,
+      "visual_observation": "Original Overhaul preview and actual selected authored row."
+    },
+    {
+      "label": "cancel_inventory_preview",
+      "sha256": "81a1fb124478693b7d37f87bd9bd2d84382d52f7b93ae9e957a0163bcf9ef477",
+      "visual_reviewed": true,
+      "visual_observation": "Project X Light original tall right bag preview and selected row."
+    },
+    {
+      "label": "cancel_hud",
+      "sha256": "cef8514652b28e530dd301ee393fcc6bbd1fa445b380229e22f3d95b73a9b29d",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel retains default ornate HUD and ammo."
+    },
+    {
+      "label": "cancel_inventory",
+      "sha256": "2cfa95f5ec5542f942c252efa856ab51500ebea750db3569951b1c2c4b0024f0",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel retains Default Medium wide bag and same visual inventory."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "beaf7753c5bce8289ae12fa036fac4341f1eb6eea1c375ce0f3edd17b3fddc62",
+      "visual_reviewed": true,
+      "visual_observation": "Actual selected Overhaul preview repeated."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "81a1fb124478693b7d37f87bd9bd2d84382d52f7b93ae9e957a0163bcf9ef477",
+      "visual_reviewed": true,
+      "visual_observation": "Actual selected Project X Light preview repeated."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "e60532a23e6704b1189a6d50e513e289daac96947fe6bb43b527f4e46af09f49",
+      "visual_reviewed": true,
+      "visual_observation": "Overhaul native minimal map top-left with yellow08:23; lower-left red HP and five refs, lower-right readable 2/15 and shell."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "8ab6b64a100a59fe3289c265f6d19c533e2de778a3ab41dd62b47b9f3dab137c",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Project X Light translucent left equipment, central actor with horizontal bars, tall right bag, 7.5/80 and40 RU."
+    }
+  ]
+}

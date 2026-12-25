@@ -1,0 +1,52 @@
+--- a/src/xrUI/Widgets/UIWindow.h
++++ b/src/xrUI/Widgets/UIWindow.h
+@@ -57,6 +57,7 @@
+ 	virtual void			DetachChild			(CUIWindow* pChild);
+ 	virtual bool			TryDetachChild		(CUIWindow* pChild);
+ 	virtual bool			IsChild				(CUIWindow* pChild) const;
++	bool					BringToTop(CUIWindow* pChild);
+ 	virtual void			DetachAll			();
+ 	int						GetChildNum			() 
+ 	{
+--- a/src/xrUI/Widgets/UIWindow.cpp
++++ b/src/xrUI/Widgets/UIWindow.cpp
+@@ -1,5 +1,6 @@
+ #include "stdafx.h"
+ #include "UIWindow.h"
++#include <algorithm>
+ #include "../UICursor.h"
+ 
+ #include "../Include/xrRender/DebugRender.h"
+@@ -276,6 +277,22 @@
+ 	xrCriticalSectionGuard guard(csUi);
+ 	R_ASSERT(std::find(m_ChildWndList.begin(), m_ChildWndList.end(), pChild) == m_ChildWndList.end());
+ 	m_ChildWndList.push_back(pChild);
++}
++
++bool CUIWindow::BringToTop(CUIWindow* pChild)
++{
++	if (!pChild)
++		return false;
++
++	xrCriticalSectionGuard guard(csUi);
++	const auto found = std::find(m_ChildWndList.begin(), m_ChildWndList.end(), pChild);
++	if (found == m_ChildWndList.end())
++		return false;
++
++	// Original OP moves an existing direct child to the end of the draw list.
++	// Reorder in place: no detach/attach, delete, capture or parent change.
++	std::rotate(found, found + 1, m_ChildWndList.end());
++	return true;
+ }
+ 
+ void CUIWindow::DetachChild(CUIWindow* pChild)
+--- a/src/xrUI/Widgets/UIWindow_script.cpp
++++ b/src/xrUI/Widgets/UIWindow_script.cpp
+@@ -194,6 +194,7 @@
+ 		.def(							constructor<>())
+ 		.def("AttachChild",				&CUIWindow::AttachChild, adopt<2>())
+ 		.def("DetachChild",				&CUIWindow::DetachChild)
++		.def("BringToTop", &CUIWindow::BringToTop)
+ 		.def("SetAutoDelete",			&CUIWindow::SetAutoDelete)
+ 		.def("IsAutoDelete",			&CUIWindow::IsAutoDelete)
+ 		.def("IsAlive",					&CUIWindow::IsAlive_script)

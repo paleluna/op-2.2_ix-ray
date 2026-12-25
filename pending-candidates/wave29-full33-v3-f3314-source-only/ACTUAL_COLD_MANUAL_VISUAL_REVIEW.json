@@ -1,0 +1,44 @@
+{
+  "case": "F33-14",
+  "mode": "cold_restore",
+  "reviewer": "max_trade_native",
+  "scope": "Actual persisted Overhaul Light/default_medium then original default HUD restore. Authored offscreen HP/armor/rad intentional, yellow clock and ammo visible. No physical input claim.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "8366686717e783e702b0094884e5a7af4b4c6e9a88579bef4680fefe341c47e7",
+      "visual_reviewed": true,
+      "visual_observation": "Cold Overhaul Light persisted minimal map upper-left yellow08:22, no authored offscreen HP/armor/rad, bottom-left refs and right readable2/15."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "8b39697d32de0310b84ac87a206aa588af685023b273a60755c8e868d6eebc92",
+      "visual_reviewed": true,
+      "visual_observation": "Cold original Default Medium wide bag, actor with vertical red/green bars, center equipment and same visual items."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "9280583cc797cccb745ca9a309fb75fc9a54b53c153cc6abf0f3f9ac67b6d58c",
+      "visual_reviewed": true,
+      "visual_observation": "Original Default HUD authored preview selected for restore."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "80a9e10ca8845b94aa31d52440ad32e1e3e9da427dca5ea43854c19ed7bdd956",
+      "visual_reviewed": true,
+      "visual_observation": "Original Default Medium authored inventory preview selected for restore."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "96079391461975e608cd8aa60a9f869b0f2a1b7d8a41befce2fd276a8eb80f03",
+      "visual_reviewed": true,
+      "visual_observation": "Restored ornate original Default HUD map, refs, lower bars and ammo."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "d92e0c9a88457124ca9925ac35d81f4308e1c38cbb36936649f26842efd5e957",
+      "visual_reviewed": true,
+      "visual_observation": "Restored original Default Medium wide bag/actor/vertical status and same visual custody."
+    }
+  ]
+}

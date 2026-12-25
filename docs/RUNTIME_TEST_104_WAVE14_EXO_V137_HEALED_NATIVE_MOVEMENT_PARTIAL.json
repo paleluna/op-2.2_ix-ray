@@ -1,0 +1,233 @@
+{
+  "status": "ACTUAL_WAVE14_V137_HEALED_PHYSICAL_EXO_NATIVE_MOVEMENT_6_OF_9_PASS_SPRINT_FIXTURE_BINDING_INCONCLUSIVE",
+  "scope": "Controlled already-equipped disposable Exo from genuine report84 native IX physical save; actual native original actor medkit and F5, then exact isolated current-v137 read-only movement. No story/progression, position/health setter, combat, or old OP save. Six scoped phases PASS; three sprint actions not sent because missing Lua enum name, not a demonstrated sprint gameplay bug.",
+  "prior_actual_report84_source_sha": "165107c923ee97aedc82ae3341b5b6c64b61a6ef1fd55fb0b79c8a11123640bb",
+  "actual_checkpoint_seal": {
+    "status": "ACTUAL_HEALTHY_CHARGED_CANONICAL_V137_CHECKPOINT_PASS",
+    "source_sha": "165107c923ee97aedc82ae3341b5b6c64b61a6ef1fd55fb0b79c8a11123640bb",
+    "output_sha": "6d63bfbf98193b8227c500e8e4fea0433874245a6d0834a17053da052853c54c",
+    "output_relative": "_appdata_ixray_exo_mv14_mv1401_seed/savedgames/paleluna - \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 [1].scop",
+    "output_bytes": 2189883,
+    "medkit_consumed": true,
+    "raw_output": {
+      "sha": "6d63bfbf98193b8227c500e8e4fea0433874245a6d0834a17053da052853c54c",
+      "env": {
+        "top_chunks": {
+          "0x0": 4,
+          "0xa": 1097139,
+          "0x5": 16,
+          "0x1": 197700,
+          "0x2": 7226259,
+          "0x9": 40516,
+          "0xc": 2
+        },
+        "objects": 33251,
+        "first_section": "actor",
+        "max_spawn_packet": 3684,
+        "max_update_packet": 70,
+        "spawn_name": "all",
+        "status": "structural envelope validated, nested entity/script formats not verified"
+      },
+      "actor_health": 0.36878955364227295,
+      "actor_update_health": 0.36878955364227295,
+      "owned": {
+        "1": "device_torch",
+        "2": "device_pda",
+        "1189": "exo_military_outfit",
+        "1227": "bread",
+        "39450": "wpn_pm"
+      },
+      "exo": {
+        "id": 1189,
+        "section": "exo_military_outfit",
+        "condition": 0.9999995827674866,
+        "upgrades": [],
+        "mass_flag": 1,
+        "weight": 18.0,
+        "radiation": 0.0,
+        "state_sha": "7e49a956bab0ea35bd326113ff9733b3743848d10681f5472f8a7bf392c51fc2",
+        "battery_section": "akkumulytor",
+        "q8": 204
+      },
+      "medkit_absent": true
+    },
+    "manifest_sha": "7c93f0864485485ccf817a509dd1ed36564cb4c6686be598ce4b3fee46b494c4",
+    "probe_sha": "e473dd1d7dc94629dd3fb0eaa9f9409c6644ec96dee016a2925e229c7a6b442f",
+    "runner": {
+      "report_sha": "e78c54f1a155eff8da52a116f5b939afa90614847f35436c73cc82c6985d677b",
+      "log_sha": "f8b87f324c73423c4f24f09720878c9532a5c834189a7adc8dee53d00a461358",
+      "condition_spawn": {
+        "line": 611,
+        "prior_disable": 1,
+        "after_disable": 0,
+        "god": 0,
+        "text": "~ [OP22 CONDITION] actor=0 legacy HUD independent condition-disable=1->0 god=0"
+      }
+    },
+    "terminal": "CHECKPOINT_DONE PASS medkit_dispatches=1 quicksave_dispatches=1 no_story_writes=true no_actor_setters=true external_native_save_verification_required=true reason=ordinary_F5_dispatched_actual_file_external_check"
+  },
+  "actual_movement_evidence": {
+    "status": "ACTUAL_NATIVE_MOVEMENT_PARTIAL",
+    "results": {
+      "CHARGED_WALK": "PASS",
+      "CHARGED_SPRINT": "INCONCLUSIVE",
+      "CHARGED_JUMP": "PASS",
+      "ORDINARY_MASK_JUMP": "PASS",
+      "ORDINARY_MASK_SPRINT": "INCONCLUSIVE",
+      "DEPLETED_JUMP": "PASS",
+      "DEPLETED_SPRINT": "INCONCLUSIVE",
+      "DEPLETED_WALK": "PASS",
+      "INVENTORY_INFO": "PASS"
+    },
+    "details": {
+      "CHARGED_WALK": "CHARGED_WALK_PASS pulses=2 real_move=true real_sprint=false real_jump=false warning_seen=false charge_before=0.799999654 charge_after=0.799998105 delta=0.000001550 max_pulse_delta=0.000000775 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=true walk_matched_delta=0.000000775 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=0 mask_restore_count=0 section=akkumulytor native_raw_q8=204 power_before=1.0000000 power_after=1.0000000 power_delta=0.0000000 distance=0.00930 reason=native real walk and one directional impulse cost matched within float32 tolerance",
+      "CHARGED_SPRINT": "CHARGED_SPRINT_INCONCLUSIVE pulses=0 real_move=false real_sprint=false real_jump=false warning_seen=false charge_before=0.799998105 charge_after=0.799998105 delta=0.000000000 max_pulse_delta=0.000000000 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=0 mask_restore_count=0 section=akkumulytor native_raw_q8=204 power_before=1.0000000 power_after=1.0000000 power_delta=0.0000000 distance=0.00000 reason=native binding/press/hold unavailable",
+      "CHARGED_JUMP": "CHARGED_JUMP_PASS pulses=1 real_move=false real_sprint=false real_jump=true warning_seen=false charge_before=0.799998105 charge_after=0.799548090 delta=0.000450015 max_pulse_delta=0.000450015 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=true jump_matched_delta=0.000450015 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=0 mask_restore_count=0 section=akkumulytor native_raw_q8=204 power_before=1.0000000 power_after=0.9838422 power_delta=0.0161578 distance=0.00000 reason=one charged native jump; exact original cost and real jump required",
+      "ORDINARY_MASK_JUMP": "ORDINARY_MASK_JUMP_PASS pulses=1 real_move=false real_sprint=false real_jump=false warning_seen=true charge_before=0.799548090 charge_after=0.799548090 delta=0.000000000 max_pulse_delta=0.000000000 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=1 mask_restore_count=1 section=akkumulytor native_raw_q8=204 power_before=1.0000000 power_after=1.0000000 power_delta=0.0000000 distance=0.00033 reason=actual public mask warning and no jump/charge drain; not natural hunger progression",
+      "ORDINARY_MASK_SPRINT": "ORDINARY_MASK_SPRINT_INCONCLUSIVE pulses=0 real_move=false real_sprint=false real_jump=false warning_seen=false charge_before=0.799548090 charge_after=0.799548090 delta=0.000000000 max_pulse_delta=0.000000000 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=1 mask_restore_count=1 section=akkumulytor native_raw_q8=204 power_before=1.0000000 power_after=1.0000000 power_delta=0.0000000 distance=0.00000 reason=native binding/press/hold unavailable",
+      "DEPLETED_JUMP": "DEPLETED_JUMP_PASS pulses=1 real_move=false real_sprint=false real_jump=false warning_seen=true charge_before=0.000000000 charge_after=0.000000000 delta=0.000000000 max_pulse_delta=0.000000000 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=0 mask_restore_count=0 section=akkumulytor native_raw_q8=0 power_before=1.0000000 power_after=1.0000000 power_delta=0.0000000 distance=0.00006 reason=installed depleted battery native warning and jump denial",
+      "DEPLETED_SPRINT": "DEPLETED_SPRINT_INCONCLUSIVE pulses=0 real_move=false real_sprint=false real_jump=false warning_seen=false charge_before=0.000000000 charge_after=0.000000000 delta=0.000000000 max_pulse_delta=0.000000000 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=0 mask_restore_count=0 section=akkumulytor native_raw_q8=0 power_before=1.0000000 power_after=1.0000000 power_delta=0.0000000 distance=0.00000 reason=native binding/press/hold unavailable",
+      "DEPLETED_WALK": "DEPLETED_WALK_PASS pulses=3 real_move=true real_sprint=false real_jump=false warning_seen=false charge_before=0.000000000 charge_after=0.000000000 delta=0.000000000 max_pulse_delta=0.000000000 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=0 mask_restore_count=0 section=akkumulytor native_raw_q8=0 power_before=1.0000000 power_after=0.9996957 power_delta=0.0003043 distance=0.03032 reason=real depleted walk with observed total power fall; exact extra penalty attribution not claimed",
+      "INVENTORY_INFO": "INVENTORY_INFO_PASS native inventory close returned real info false; independent CanMove freeze not proved because original UI captures inputs"
+    },
+    "terminal": "MOVEMENT_TEST_DONE PARTIAL CHARGED_WALK=PASS CHARGED_SPRINT=INCONCLUSIVE CHARGED_JUMP=PASS ORDINARY_MASK_JUMP=PASS ORDINARY_MASK_SPRINT=INCONCLUSIVE DEPLETED_JUMP=PASS DEPLETED_SPRINT=INCONCLUSIVE DEPLETED_WALK=PASS INVENTORY_INFO=PASS ACTOR_CANT_MOVE_NATIVE_GATE_INDEPENDENT_NOT_PROVED modal_input_not_forwarded=true no_story_writes=true source_save_read_only=true reason=all scoped phases completed",
+    "actual_probe_sha": "b8af51765077f78117f8f46922f6a38a147411e786b02601e7ca91011f8e80da",
+    "current_v137_seed_sha": "6d63bfbf98193b8227c500e8e4fea0433874245a6d0834a17053da052853c54c",
+    "actual_runner": {
+      "report_sha": "1f61b0a54b3bb9d45c4a63d804d4521dfff76d34a608525d20892b3a8f68eced",
+      "log_sha": "6dfdebe82490aca147147dbefc759993220732b8417b5b11f36b2ba2e44f8f30",
+      "condition_spawn": {
+        "line": 615,
+        "prior_disable": 1,
+        "after_disable": 0,
+        "god": 0,
+        "text": "~ [OP22 CONDITION] actor=0 legacy HUD independent condition-disable=1->0 god=0"
+      }
+    },
+    "scope": "Read-only current v137 physical checkpoint; ordinary native input. Inventory modal does not prove direct native CanMove gate. Fixture-only masks and depletion, no story/health writes. No exact frame-count/sprint attribution."
+  },
+  "actual_checkpoint_probe_lines": [
+    "CHECKPOINT_INPUT_PASS exo=1189 equipped=true raw_q8=204 mass=18 medkit=39451 original_unique=true health=0.06442250 power=1.00000000 satiety=0.98439753",
+    "CHECKPOINT_NATIVE_INPUT action=kUSE_MEDKIT dik=47 press_ok=true release_ok=true",
+    "CHECKPOINT_MEDKIT_REAL_PASS id=39451 absent_server=true absent_inventory=true health_before=0.06442250 health_after=0.36884660 delta=0.30442410",
+    "CHECKPOINT_NATIVE_INPUT action=kQUICK_SAVE dik=62 press_ok=true release_ok=true",
+    "CHECKPOINT_QUICKSAVE_REQUEST health=0.36885500 power=1.00000000 satiety=0.88389677 equipped_exo=1189 raw_q8=204 medkit_consumed=true epoch=1798052928 frame=625",
+    "CHECKPOINT_DONE PASS medkit_dispatches=1 quicksave_dispatches=1 no_story_writes=true no_actor_setters=true external_native_save_verification_required=true reason=ordinary_F5_dispatched_actual_file_external_check"
+  ],
+  "actual_movement_probe_lines": [
+    "CONSUMED_ID_HISTORY old_battery=1127 currently=absent loose_actor_battery_count=0",
+    "MOVEMENT_INPUT_PASS exo=1189 native_q8=204 client_charge=0.799999654 mass=18.000000 condition=1.000000 power=1.0000000 satiety=0.8832467 health=0.3745332 god_mode=false noclip=false actor_cant_move=false no_loose_battery=true postquest_read_only=true original_UI_layout=legacy",
+    "NATIVE_INVENTORY_OPEN_REQUEST bound_dik=12 normal legacy UI",
+    "NATIVE_INVENTORY_INFO_SET original_ui_inventory=true actor_cant_move=true native_legacy_receiver=true root_rect=0,0,1024,768 selected_id_export_unavailable=true no_story_writes=true",
+    "INVENTORY_INFO_PASS native inventory close returned real info false; independent CanMove freeze not proved because original UI captures inputs",
+    "CHARGED_WALK_PASS pulses=2 real_move=true real_sprint=false real_jump=false warning_seen=false charge_before=0.799999654 charge_after=0.799998105 delta=0.000001550 max_pulse_delta=0.000000775 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=true walk_matched_delta=0.000000775 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=0 mask_restore_count=0 section=akkumulytor native_raw_q8=204 power_before=1.0000000 power_after=1.0000000 power_delta=0.0000000 distance=0.00930 reason=native real walk and one directional impulse cost matched within float32 tolerance",
+    "CHARGED_SPRINT_INCONCLUSIVE pulses=0 real_move=false real_sprint=false real_jump=false warning_seen=false charge_before=0.799998105 charge_after=0.799998105 delta=0.000000000 max_pulse_delta=0.000000000 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=0 mask_restore_count=0 section=akkumulytor native_raw_q8=204 power_before=1.0000000 power_after=1.0000000 power_delta=0.0000000 distance=0.00000 reason=native binding/press/hold unavailable",
+    "CHARGED_JUMP_PASS pulses=1 real_move=false real_sprint=false real_jump=true warning_seen=false charge_before=0.799998105 charge_after=0.799548090 delta=0.000450015 max_pulse_delta=0.000450015 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=true jump_matched_delta=0.000450015 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=0 mask_restore_count=0 section=akkumulytor native_raw_q8=204 power_before=1.0000000 power_after=0.9838422 power_delta=0.0161578 distance=0.00000 reason=one charged native jump; exact original cost and real jump required",
+    "ORDINARY_MASK_JUMP_PASS pulses=1 real_move=false real_sprint=false real_jump=false warning_seen=true charge_before=0.799548090 charge_after=0.799548090 delta=0.000000000 max_pulse_delta=0.000000000 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=1 mask_restore_count=1 section=akkumulytor native_raw_q8=204 power_before=1.0000000 power_after=1.0000000 power_delta=0.0000000 distance=0.00033 reason=actual public mask warning and no jump/charge drain; not natural hunger progression",
+    "ORDINARY_MASK_SPRINT_INCONCLUSIVE pulses=0 real_move=false real_sprint=false real_jump=false warning_seen=false charge_before=0.799548090 charge_after=0.799548090 delta=0.000000000 max_pulse_delta=0.000000000 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=1 mask_restore_count=1 section=akkumulytor native_raw_q8=204 power_before=1.0000000 power_after=1.0000000 power_delta=0.0000000 distance=0.00000 reason=native binding/press/hold unavailable",
+    "DEPLETED_FIXTURE_SETUP exo=1189 before=0.799548090 native_state_update_q8=0 installed_section_retained=true public_update_charge_only=true no_story_writes=true",
+    "DEPLETED_JUMP_PASS pulses=1 real_move=false real_sprint=false real_jump=false warning_seen=true charge_before=0.000000000 charge_after=0.000000000 delta=0.000000000 max_pulse_delta=0.000000000 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=0 mask_restore_count=0 section=akkumulytor native_raw_q8=0 power_before=1.0000000 power_after=1.0000000 power_delta=0.0000000 distance=0.00006 reason=installed depleted battery native warning and jump denial",
+    "DEPLETED_SPRINT_INCONCLUSIVE pulses=0 real_move=false real_sprint=false real_jump=false warning_seen=false charge_before=0.000000000 charge_after=0.000000000 delta=0.000000000 max_pulse_delta=0.000000000 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=0 mask_restore_count=0 section=akkumulytor native_raw_q8=0 power_before=1.0000000 power_after=1.0000000 power_delta=0.0000000 distance=0.00000 reason=native binding/press/hold unavailable",
+    "DEPLETED_WALK_PASS pulses=3 real_move=true real_sprint=false real_jump=false warning_seen=false charge_before=0.000000000 charge_after=0.000000000 delta=0.000000000 max_pulse_delta=0.000000000 expected_moving_cost=0.000000750 expected_additive_sprint_floor=0.000002030 expected_jump_cost=0.000450000 real_jump_cost_match=false jump_matched_delta=0.000000000 real_walk_cost_match=false walk_matched_delta=0.000000000 real_sprint_additive_seen=false sprint_observed_delta=0.000000000 mask_set_count=0 mask_restore_count=0 section=akkumulytor native_raw_q8=0 power_before=1.0000000 power_after=0.9996957 power_delta=0.0003043 distance=0.03032 reason=real depleted walk with observed total power fall; exact extra penalty attribution not claimed",
+    "MOVEMENT_TEST_DONE PARTIAL CHARGED_WALK=PASS CHARGED_SPRINT=INCONCLUSIVE CHARGED_JUMP=PASS ORDINARY_MASK_JUMP=PASS ORDINARY_MASK_SPRINT=INCONCLUSIVE DEPLETED_JUMP=PASS DEPLETED_SPRINT=INCONCLUSIVE DEPLETED_WALK=PASS INVENTORY_INFO=PASS ACTOR_CANT_MOVE_NATIVE_GATE_INDEPENDENT_NOT_PROVED modal_input_not_forwarded=true no_story_writes=true source_save_read_only=true reason=all scoped phases completed"
+  ],
+  "controlled_pids": [
+    9148,
+    21912
+  ],
+  "controlled_pids_gracefully_closed": true,
+  "native_runner_checkpoint": {
+    "test": "wave14-exomove-mv1401-seed",
+    "bin": "bin_ixray_wave14",
+    "command": "-fsltx fsgame_exo_mv14_mv1401_seed.ltx -silent_error_mode -start server(op22_exo_mv14_mv1401_seed_input/single/alife/load) client(localhost)",
+    "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "natural_exit": true,
+    "ended_by_test": false,
+    "termination_reason": "natural_exit",
+    "elapsed_seconds": 68.9,
+    "exit_code": 0,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-22.08.02-paleluna.log",
+    "log_sha256": "F8B87F324C73423C4F24F09720878C9532A5C834189A7ADC8DEE53D00A461358",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [],
+    "fatal_fields": [],
+    "stack": [],
+    "reached_new_game": false
+  },
+  "native_runner_movement": {
+    "test": "wave14-exomove-mv1401-run",
+    "bin": "bin_ixray_wave14",
+    "command": "-fsltx fsgame_exo_mv14_mv1401_run.ltx -silent_error_mode -start server(op22_exo_mv14_mv1401_run_input/single/alife/load) client(localhost)",
+    "engine_sha256": "CAC182DA501EDE56BBBCC464FDDE1241B9E2F320819699BAF71F248DA4E04B52",
+    "natural_exit": true,
+    "ended_by_test": false,
+    "termination_reason": "natural_exit",
+    "elapsed_seconds": 59.4,
+    "exit_code": 0,
+    "log_present": true,
+    "log_file": "ixray-2026.12.23-22.11.04-paleluna.log",
+    "log_sha256": "6DFDEBE82490ACA147147DBEFC759993220732B8417B5B11F36B2BA2E44F8F30",
+    "dltx_errors": 0,
+    "callbacks": [],
+    "class_registration": [],
+    "fatal_fields": [],
+    "stack": [],
+    "reached_new_game": false
+  },
+  "isolated_source_and_copy_invariants": {
+    "original_source_sha": "165107c923ee97aedc82ae3341b5b6c64b61a6ef1fd55fb0b79c8a11123640bb",
+    "checkpoint_input_copy_sha": "165107c923ee97aedc82ae3341b5b6c64b61a6ef1fd55fb0b79c8a11123640bb",
+    "current_v137_actual_output_sha": "6d63bfbf98193b8227c500e8e4fea0433874245a6d0834a17053da052853c54c",
+    "current_v137_movement_input_copy_sha": "6d63bfbf98193b8227c500e8e4fea0433874245a6d0834a17053da052853c54c",
+    "movement_output_saves": 0
+  },
+  "manifest_checkpoint_sha": "7c93f0864485485ccf817a509dd1ed36564cb4c6686be598ce4b3fee46b494c4",
+  "manifest_movement_sha": "4869c2ad886b251075ce903167b3ff65b4adf2f031a1f4652e9918dfc6735e57",
+  "checkpoint_seal_sha": "5fa88946086a12e5a6e1604b34634dd52a9a6a4d702f5a7f52b26b1191d2c837",
+  "movement_external_evidence_sha": "3dd8692214c2cc827eac28ba46ed47711a0ee0d4c77453652a1a6dd761cd7972",
+  "live_tree_integrity_scope": "Both actual external checker runs passed original pinned Wave14 PE/PDB and exact live script/config tree hashes ed00/520aa; checked before root future data deployment.",
+  "sprint_fixture_only_root_cause": {
+    "actual_profile_binding": "bind sprint_toggle kX",
+    "actual_profile_after_close_sha": "39f0a38038d4b142f1b2350e6c8e886e111faf958463ff61eb3f096c55a68e47",
+    "native_action_header": {
+      "path": "src/xrEngine/xr_level_controller.h",
+      "sha": "8f90580f82214e1a3a83851086387b02a61850029e92af500c899ad6b058dcce",
+      "enum_ordinal": 7,
+      "name": "kSPRINT_TOGGLE"
+    },
+    "actual_native_dispatch_registry": "src/xrEngine/xr_level_controller.cpp:23 sprint_toggle \u2192 kSPRINT_TOGGLE",
+    "native_actor_input": {
+      "path": "src/xrGame/ActorInput.cpp",
+      "sha": "fe2ba117831feabfb42291b69c41a197a1f62758a223802efbe4bdc3ad8f0ebd",
+      "line": 168,
+      "ordinary_behavior": "mstate_wishful ^= mcSprint when Holder()==nullptr"
+    },
+    "actual_Lua_binding_registrator": {
+      "path": "src/xrGame/key_binding_registrator_script.cpp",
+      "sha": "4b13360fa30562fa7603bb2a25948041c11ad2e9c7f57ef02d06dd961eb5497e",
+      "kSPRINT_TOGGLE_export_absent": true,
+      "DIK_X_export": "value(\"DIK_X\", int(SDL_SCANCODE_X))"
+    },
+    "active_DEV_original_Lua_kSPRINT_TOGGLE_calls_scan": 0,
+    "fixture_reason": "bound(name) resolves key_bindings[name]; missing name yields nil before native input. All three sprint markers pulses=0. Correct test-only via exact 7 ordinal + actual published DIK_X binding/dik_to_bind and blocked/key-state guards. No native export changed."
+  },
+  "proved": [
+    "legitimate original medkit unique ID39451 consumed from native server and inventory; health +0.30442410",
+    "ordinary real F5 produced canonical v137 raw actor STATE and UPDATE health .3687895536; native Exo1189 raw charge204 and override mass18 persisted; medkit absent, original other 5 items retained",
+    "actual exact current-v137 reload, native HUD condition marker 1\u21920 god0",
+    "native legacy inventory actual real information set and clear",
+    "charged ordinary walk exact observed .00000155 total two pulses and real movement; original one directional impulse cost .00000075 within float32 tolerance",
+    "charged single ordinary jump real native jump and .000450015 cost compared original .00045",
+    "ordinary mask jump denied actual warning with temporary original published mask API and restoration",
+    "installed depleted zero charge native STATE/UPDATE and section retained; actual jump denied warning",
+    "depleted real walk allowed and total power fall .0003043, no distinct fallback penalty attribution"
+  ],
+  "not_proved": [
+    "All three sprint scenarios: genuinely not sent, fixture omitted exported native action name",
+    "Independent direct CanMove freeze when original actor_cant_move set outside modal UI; original modal captures native keys",
+    "Natural starvation cause for ordinary mask tests; temporary fixture-only public mask",
+    "Exact total depleted walking energy attribution, long route or campaign gameplay, no visual screenshot claim"
+  ]
+}

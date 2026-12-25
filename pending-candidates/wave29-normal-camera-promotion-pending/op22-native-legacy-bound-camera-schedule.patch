@@ -1,0 +1,46 @@
+--- a/src/xrGame/Weapon.cpp
++++ b/src/xrGame/Weapon.cpp
+@@ -1652,6 +1652,32 @@
+ 	}
+ };
+ 
++bool CWeapon::register_schedule() const
++{
++    // IX intentionally does not schedule ordinary weapons. OP's authored
++    // camera is a WP_SVD with a genuine Lua binder requiring native ticks.
++    const auto section = *cNameSect();
++    if (!section || xr_strcmp(section, "wpn_fot") != 0 || CLS_ID != TEXT2CLSID("WP_SVD"))
++        return false;
++
++    // The existing physics-holder flag is set before base net_Spawn and
++    // clears only after inherited net_Destroy unregisters. Do not depend
++    // on a mutable Lua binder pointer or current parent/active-item state.
++    if (!inherited::register_schedule())
++        return false;
++
++    if (!pSettings || !pSettings->section_exist("op22_compatibility") ||
++        !pSettings->line_exist("op22_compatibility", "legacy_bound_camera_schedule"))
++        return false;
++    const char* gate = pSettings->r_string("op22_compatibility", "legacy_bound_camera_schedule");
++    if (!gate || xr_strcmp(gate, "true") != 0)
++        return false;
++    if (!pSettings->section_exist(section) || !pSettings->line_exist(section, "script_binding"))
++        return false;
++    const char* binding = pSettings->r_string(section, "script_binding");
++    return binding && xr_strcmp(binding, "bind_fot.init") == 0;
++}
++
+ void CWeapon::shedule_Update	(u32 dT)
+ {
+ 	PROF_EVENT("CWeapon::shedule_Update")
+--- a/src/xrGame/Weapon.h
++++ b/src/xrGame/Weapon.h
+@@ -74,7 +74,7 @@
+ 
+ 	virtual void			UpdateCL			();
+ 	virtual void			shedule_Update		(u32 dt);
+-	virtual bool			register_schedule() const {return false;};
++	virtual bool			register_schedule() const;
+ 	virtual void			renderable_Render	();
+ 	virtual void			render_hud_mode		();
+ 	virtual bool			need_renderable		();

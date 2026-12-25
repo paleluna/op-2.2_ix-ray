@@ -1,0 +1,63 @@
+{
+  "status": "PENDING_EXACT_REPLAY_NATIVE_LUA_SYNTAX_PASS_NO_LAUNCH",
+  "scope": "A38 corrected isolated representative camera-state test; complete original intro + no pending retry/run timer + actual 90 stable frames and 2s before one explicitly synthetic authored camera; allow natural pickup foto_ohota_start and both original task grants (110/14) and autosave settle, 90 stable frames and 2s before ordinary native bound slot2 show/hide. All original photo completion info and photo counter unchanged, no Fire/manual flag grants or production edits. Missing callback only if actual mapped state4/6 and original binder update observed after exact actions; count corresponding handler during action phases only.",
+  "source_aliases": {
+    "configs": "_op22_wave24_safeuiprobe_configs_a19",
+    "scripts": "_op22_wave23_npcprobe_scripts_a13",
+    "system_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "fsgame_sha256": "811980b78751e6f3953e6af5c9c0c366be4db89a305cf4d7e7375a785a06d75d"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave24_cameraprobe_a38",
+    "scripts": "_op22_wave24_cameraprobe_scripts_a38",
+    "configs": "_op22_wave24_cameraprobe_configs_a38",
+    "fsgame": "fsgame_wave24_cameraprobe_a38.ltx",
+    "fsgame_sha256": "101e88850c9a96e23717fc1e03edfb696b0319c9360eb47aba4138e85f5fc679"
+  },
+  "seed": "none; genuine fresh new game FAST; no camera in authorized a04 Cordon/all, a13 initial/post or a27 all saves checked read-only",
+  "authored_config": {
+    "path": "weapons/w_fot.ltx",
+    "sha256": "99d40788d1b66823e9783e07ebe7eeb516d792e382c68ac055fb90f9e63162db",
+    "authored_section": "wpn_fot",
+    "script_binding": "bind_fot.init",
+    "slot": 1,
+    "native_physical_slot": 2,
+    "ammo_elapsed": 0
+  },
+  "module": {
+    "path": "op22_a38_camera_probe.script",
+    "sha256": "be46cdf70acdb5bd9e1076b4cb9c874cae4b3d420d8ff668ef6de96972e9b139"
+  },
+  "script_patch": {
+    "path": "op22-gamedata-a38-camera-hooks.patch",
+    "sha256": "9bbc26a12999aec7bd839787eb432323a837d5f7d4b00c144756f5da3efd5236",
+    "files": [
+      {
+        "path": "binders/bind_actor.script",
+        "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+        "after": "18f3fc9edf60942db56af0df66d9c144d58b4789398881e913dfd0d233262fdd"
+      },
+      {
+        "path": "binders/bind_fot.script",
+        "before": "bd3051624cd504445b2dbe75aacf53a1b0338438849ae91a398ea9fa6bcf01f5",
+        "after": "1f0dcebb63da11ec927fa7e29d939262beb8d70ad66924b815a649ae8ac1b7f7"
+      }
+    ]
+  },
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "expected_core_sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+  "test": {
+    "actual_lua_dll_syntax_pass": 3,
+    "actual_runtime": false,
+    "mock_cases": "pending independent verifier"
+  },
+  "source_proof": {
+    "original_pseudocode_sha256": "5925245a354098fe92a3f2d4ee57c9bfec131a22bf96c402b940a3169f0b39cb",
+    "order": "FUN_180907390 -> FUN_180671890 -> FUN_180907d20 original callback before setter; original wrapper vtable+0x60; active bind_fot states Showing/Hidden clear HUD text. IX HudItem.cpp240-253 directly delivers/set state without binder callback; existing legacy weapon-state getter only reads state; no generic fix before reproduced evidence.",
+    "actual_a31_receipt_sha256": "f2eba2cc9d257004cff34f46fc46e9752229b2e029dc669cbc113101ed83cb5c",
+    "actual_a31_authored_autosave_sha256": "49b1905a39c9b3cd30aa097649d9ec45c5c7655342c4765c6fe157dca186a0e2",
+    "photo_protected_flags_count": 134,
+    "task_xml_sha256": "16d49935184d3a5d0dd8aed0be09191ae9121395ec31aa5cbb34fb08536fb465"
+  },
+  "runtime_gate": "Root exact GO only; no original game or source edits. If original task pickup/intro readiness/slot/binder or actual showing/hidden not observed, PARTIAL. No full photo quest claim."
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "op22-native-runtime-receipt-v1",
+  "iteration": "A62b",
+  "status": "PARTIAL_NATIVE_CUSTODY_ATTACH_REQUEST_ORIGINAL_SCRIPT_ABORT_PATH_INCONCLUSIVE",
+  "native_official": {
+    "frames": 300,
+    "errors": 0,
+    "exit_code": 0,
+    "natural_exit": true,
+    "elapsed_s": 84.695959
+  },
+  "manifest": {
+    "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a62b-addon-lifecycle\\manifest.sealed.json",
+    "bytes": 11415,
+    "sha256": "06a542f24d8e4f3b352b850de9e6fc6aa551a18ece528892ce48c03219c5c2d6"
+  },
+  "records": [
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave28-addonprobe-a62b-stage.json",
+      "bytes": 1975,
+      "sha256": "a101114432180f3969aac7aa18bbceb2d8279806e673082510dda811ca96b817"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave28-addonprobe-a62b-attach-launch.json",
+      "bytes": 957,
+      "sha256": "a7f2e3276c6d29bf2e6a03c4e565e19d51a03f6681631bcd6ed2e64c635c00f3"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave28-addonprobe-a62b-attach-run-status.json",
+      "bytes": 723,
+      "sha256": "5812e64523fd1079eb9aef93aadcb4fe9c77db205d17ee21d9c4b0ad5a6dd46f"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62b\\op22_a62_addon.probe",
+      "bytes": 592,
+      "sha256": "bb5f2ac9618b4fa9fbea9274960f5611e4648632f82281e4bd171c463c43935a"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62b\\op22_a62_autopause.probe",
+      "bytes": 466,
+      "sha256": "272c5e02e05878d9fac7badf503eb6c52b4fbaaf1fc41329c7ec1fada91c0115"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62b\\logs\\ixray-2026.12.24-23.12.19-denis.log",
+      "bytes": 36004,
+      "sha256": "5f958aec5e68c3f77dfef161d141a4eb4a5f93a2c68a1ed3f4605f2c6d845a1f"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62b\\logs\\autotest.csv",
+      "bytes": 21279,
+      "sha256": "f494c3b5634b0cd462bb7b73eba006bdad243160166698e74ad0fdb47c3a711c"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62b\\savedgames\\addon_probe_seed.scop",
+      "bytes": 3939958,
+      "sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave24_caveprobe_a25\\savedgames\\cave_probe_seed.scop",
+      "bytes": 3939958,
+      "sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634"
+    }
+  ],
+  "seed_only": true,
+  "proven_scope": "Actual live healthy actor HP60.542%, registered original Cave box48149 exact108 at3.006m, actual existing item48257 native owner0 slot14 and item48255 native owner0, original negative48256 untouched at transfer gate. Both explicitly staged native transfers verified, not UI pickup. Native attach request only.",
+  "unknown_command_crash": {
+    "count": 136,
+    "first_line": 693,
+    "last_line": 831,
+    "attach_request_line": 691,
+    "callback_drop_load_line": 692
+  },
+  "failure": "Original callback_drop script loaded immediately after native attach request, then repeated Unknown command: crash; no resumed fixture marker/timeout/attach pass, token or named save. Exact abort/source cause and native attachment readback require passive diagnostic. Do not equate render autotest pass with functioning native add-on. No cold.",
+  "normal_a01_empty": true
+}

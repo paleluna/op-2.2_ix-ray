@@ -1,0 +1,96 @@
+{
+  "status": "exact separated normal Wave26 candidate staged, not launched; verified scoped actual safe native creation/open and subsequent in-memory deposit in isolated fixtures; no transfer persistence or Wave26 full intro smoke claim",
+  "manifest_sha256": "2c62bb505d801185ffd895198b45147a782c12db5beb1548cab9e17789484330",
+  "stage_receipt_sha256": "ee05ca5782503c27f12f7f98d2204abef8ccb9d70f290337a5fa871d7f739148",
+  "stage": {
+    "status": "exact new Wave26 normal a01 candidate, scoped safe native creation/open fix, original full intro pristine and not launched",
+    "timestamp": "2026-12-24T15:25:36.084759+03:00",
+    "sealed_manifest_sha256": "2c62bb505d801185ffd895198b45147a782c12db5beb1548cab9e17789484330",
+    "source_wave25_full_intro_receipt_sha256": "43c4cd73f5ef7bd64684c98bfeb4ee53df7be445a731739f5b0b1a3e83638b25",
+    "actual_a50b_spawn_open_receipt_sha256": "95ba1aed2a38be54b6d15a2428d1c01a8dc4153e6ccf12785d3aae76ba7c9d29",
+    "registered_repo_patch": {
+      "path": "patches/op22-gamedata-legacy-safe-trader-actor-exclusion.patch",
+      "sha256": "567943f67a582e1f790c061b318280db610d7d13f741064d9a37b44215c24077"
+    },
+    "registered_repo_manifest": {
+      "path": "patches/GAMEDATA_LEGACY_SAFE_TRADER_ACTOR_EXCLUSION.json",
+      "sha256": "5d172b0d8d25ab5c505832f66806f997ac8070de222ac23cb0b66bc4b99fe465"
+    },
+    "prior_patch_inventory_sha256": "f085597fe6bbe1977fbb0dcb8b33b25fa211fa947803a815741d0e9f98315b41",
+    "prior_gamedata_groups_exact": 61,
+    "prior_patch_files_exact": 401,
+    "prior_native_groups_exact": 123,
+    "native_source_replay": {
+      "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+      "patches": 123,
+      "files": 192,
+      "status": "exact PASS",
+      "output_sha256": "6faf1d3bb74f589f346f861a32752ef647462fa42830e4453ffd00ff3eb22018"
+    },
+    "config": {
+      "source": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave25_normal_configs_a01",
+      "target": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave26_normal_configs_a01",
+      "source_count": 5270,
+      "source_canonical": "4c73a5dba5f22ff1a7e13383ef9200ebdcc3c0d2cfe1927c59d47400b385edd3",
+      "count": 5270,
+      "canonical": "20be3fb848faaa3aa2f80afbc264f0cba2181bea3d72f3b82bcc0f506cde40c9",
+      "exact_delta": [
+        {
+          "target": "system.ltx",
+          "before": "5e41938433474a3d27d1cebd112c7b341edd9daafe587d9f74ee8b0a4630cbfb",
+          "after": "4ff92d0a54e7cae483a4cd942f54f885de0fc87cfaf8b43bcb579cf4c79d966e",
+          "postimage": "system.ltx.postimage",
+          "reason": "append sole new functional gate, prior Wave25 normal config retained"
+        }
+      ],
+      "talk_16_original": "b766b5f90e38d9ef6489022fc6ef2a405f31cac041c0fbed19226e385ce1a450"
+    },
+    "scripts": {
+      "source": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave25_normal_scripts_a01",
+      "target": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave26_normal_scripts_a01",
+      "source_count": 704,
+      "source_canonical": "ce63d094cef56fba9b9ceb92839cb8394220efaf4c1a7b1fcb246869368377d2",
+      "count": 704,
+      "canonical": "3d89ea925d573637ae8462a664174a6ebab78bff39478fb645633a1f0e6714ef",
+      "exact_one_delta": [
+        {
+          "target": "nsafe/safe_stealmanager.script",
+          "before": "334efd15c625ac0cbb69629c76a0da28b49ab910d818f49febfaa937009ea89f",
+          "after": "62bc7e83a2529f619e86e5ebded27261916b15d2ed0dfa7ec16a416134cd1748",
+          "postimage": "safe_stealmanager.postimage.script"
+        }
+      ],
+      "actual_lua_syntax_pass": true
+    },
+    "fsgame": {
+      "source": "C:\\project\\\u041e\u041f-2.2. dev\\fsgame_wave25_normal_a01.ltx",
+      "source_sha256": "ef6ab573df72de64bcdad449bc68284068fb9320c7d035e1ecf4a6f2f3a924f1",
+      "target": "C:\\project\\\u041e\u041f-2.2. dev\\fsgame_wave26_normal_a01.ltx",
+      "sha256": "04de683aaaec5e0f975d1de0323780ad28c32705133a20c012368505d3237045",
+      "exact_three_aliases_only": true
+    },
+    "bin": "C:\\project\\\u041e\u041f-2.2. dev\\bin_ixray_wave24_safeui_candidate_a19",
+    "bin_hashes": {
+      "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+      "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+      "xrGame.dll": "25c920542b5aa9eba9791d13c86dae1824ed654e65dd3965d0e1f24543554ff3"
+    },
+    "profile_initial_empty": true,
+    "no_test_fixture_hooks": true,
+    "prior_sources_unchanged": true,
+    "original_game_unmodified": true,
+    "game_launched": false
+  },
+  "manual_launch_working_directory": "C:\\project\\\u041e\u041f-2.2. dev",
+  "manual_launch_exe": "C:\\project\\\u041e\u041f-2.2. dev\\bin_ixray_wave24_safeui_candidate_a19\\xrEngine.exe",
+  "manual_launch_args": "-fsltx fsgame_wave26_normal_a01.ltx -r2",
+  "source_wave25_full_intro_receipt_sha256": "43c4cd73f5ef7bd64684c98bfeb4ee53df7be445a731739f5b0b1a3e83638b25",
+  "source_a50b_spawn_open_receipt_sha256": "95ba1aed2a38be54b6d15a2428d1c01a8dc4153e6ccf12785d3aae76ba7c9d29",
+  "source_a51_deposit_close_partial_receipt_sha256": "5219b7bd0d887db56e2a2f215cd66f28e17f737ebf6ddc6c517055479dc598af",
+  "limitations": [
+    "New Wave26 normal alias source/copy exact, pristine empty profile; never launched. Full authored intro exact source bytes proven Wave25 a02 smoke only.",
+    "Only verified one-script gate actor exclusion added; prior restricted replay and renderer/input patches retained. No diagnostics/test hooks.",
+    "A51 native actual deposit in memory; no named save/cold/withdraw, original close/save gate pending A53. No full story or physical SDL claim.",
+    "Old Wave25 normal a01 remains pristine, existing original game untouched."
+  ]
+}

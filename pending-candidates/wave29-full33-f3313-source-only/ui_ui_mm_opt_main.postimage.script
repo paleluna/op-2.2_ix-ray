@@ -1,0 +1,381 @@
+-- file:		UI_MM_OPT_MAIN.script
+-- created:		01.07.2005
+-- description:	options dialog
+-- author:		Serge Vynnychenko
+local f = getFS()
+
+class "options_dialog" (CUIScriptWnd)
+
+function options_dialog:__init() super()
+   self:SetFont(GetFontMedium()) --set base font for dialog.
+
+	self.m_preconditions	= {}
+	
+    self:InitControls()
+    self:InitCallBacks()
+end
+
+function options_dialog:__finalize()
+    if self.op22_defaults_pending then
+        COptionsManager():CancelDefaultControls()
+        self.op22_defaults_pending=false
+    end
+end
+
+-- IX native Options bindings: only construct real controls for available console commands.
+-- Missing controls render a noninteractive status label instead, so no false value,
+-- no absent-command options registration, and no zero-denominator float slider.
+function options_dialog:InitAvailableOption(xml,factory,path,parent)
+	local entry=xml:ReadAttribute(path..":options_item",0,"entry")
+	assert(entry and entry~="","OP22 native option entry missing: "..path)
+	if get_console():get_string(entry)~=nil then
+		return xml[factory](xml,path,parent)
+	end
+	log("! OP22 native option unavailable: [%s] not registered",entry)
+	-- Real original embedded checkbox caption uses its XML-selected font. Do
+	-- not convert its Cyrillic bytes through a different font. Separate ASCII
+	-- N/A label owns no settings item and is aligned beside the caption.
+	local embedded=xml:NodeExist(path..":text",0)
+	if embedded then
+		local caption=xml:InitStatic(path,parent)
+		caption:SetTextColor(255,156,156,156)
+		caption:Enable(false)
+	end
+	local status=CUIStatic()
+	xml:InitWindow(path,0,status)
+	local p=status:GetWndPos()
+	if embedded or path=="tab_sound:track_mm_volume" then
+		status:SetWndPos(280,p.y)
+		status:SetWidth(160)
+	else
+		status:SetWidth(math.max(status:GetWidth(),245))
+	end
+	status:SetAutoDelete(true)
+	status:SetFont(GetFontMedium())
+	status:SetTextColor(255,156,156,156)
+	status:SetText("[IX-Ray: N/A]")
+	status:Enable(false)
+	parent:AttachChild(status)
+	return nil
+end
+
+function options_dialog:InitControls()	
+	self:Init(0,0,1024,768)
+	self:Enable(true)
+	
+	local xml = CScriptXmlInit()
+	xml:ParseFile("ui_mm_opt.xml")
+	
+
+	--xml:InitStatic("back_video", self)
+	xml:InitStatic("background", self)
+	--xml:InitStatic("rug_video", self)
+	self.dialog = xml:InitStatic("main_dialog:dialog", self)
+	
+	xml:InitStatic("main_dialog:cap_options", self.dialog)
+		
+	self.dlg_video = ui_mm_opt_video.opt_video()
+	self.dlg_video:InitControls(55,74, xml, self)
+	self.dialog:AttachChild(self.dlg_video)
+
+	self.dlg_sound = ui_mm_opt_sound.opt_sound()
+	self.dlg_sound:InitControls(55,74, xml, self)
+	self.dlg_sound:Show(false)
+	self.dialog:AttachChild(self.dlg_sound)
+	
+	self.dlg_controls = ui_mm_opt_controls.opt_controls()
+	self.dlg_controls:InitControls(55,74, xml, self)
+	self.dlg_controls:Show(false)
+	self.dialog:AttachChild(self.dlg_controls)
+
+	self.dlg_video_adv = ui_mm_opt_video_adv.opt_video_adv()
+	self.dlg_video_adv:InitControls(55,74, xml, self)
+	self.dlg_video_adv:Show(false)
+	self.dialog:AttachChild(self.dlg_video_adv)
+	
+	self.gen_opt=ui_mm_opt_creator.COptCreator(55,74,738,416,self)
+	self.gen_opt:generate_controls()
+	self.gen_opt:hide()
+	self.dialog:AttachChild(self.gen_opt)
+
+	local btn
+	btn = xml:Init3tButton("main_dialog:btn_accept", self.dialog)
+	self:Register(btn, "btn_accept")
+	btn = xml:Init3tButton("main_dialog:btn_cancel", self.dialog)
+	self:Register(btn, "btn_cancel")
+	
+	self.tab = xml:InitTab("main_dialog:tab", self.dialog)
+	self:Register(self.tab, "tab")
+	 
+	
+	self.message_box = CUIMessageBoxEx()
+	
+	self.b_r2_restart_shown		= false
+end
+
+function options_dialog:UpdateControls()
+	local opt = COptionsManager()
+	if self.op22_defaults_pending then
+		opt:CancelDefaultControls()
+		self.op22_defaults_pending=false
+	end
+
+	opt:SetCurrentValues("mm_opt_video_preset")
+	opt:SaveBackupValues("mm_opt_video_preset")
+
+	opt:SetCurrentValues("mm_opt_video")
+	opt:SaveBackupValues("mm_opt_video")
+	
+	opt:SetCurrentValues("mm_opt_video_adv")
+	opt:SaveBackupValues("mm_opt_video_adv")
+
+	opt:SetCurrentValues("mm_opt_sound")
+	opt:SaveBackupValues("mm_opt_sound")
+
+	opt:SetCurrentValues("mm_opt_controls")
+
+	opt:SetCurrentValues("key_binding")
+	opt:SaveBackupValues("key_binding")
+
+	-- The IX renderer console list contains the actual available choices, not OP hardware tiers.
+	if not op22_renderer_selection_available() then
+		if self.combo_r2:GetSize() > 0 then self.combo_r2:SetCurrentID(0) end
+		self.combo_r2:Enable(false)
+	end
+
+	self:UpdateDependControls()
+	self.gen_opt:load_values()
+end
+
+function options_dialog:UpdateDependControls()
+	
+	local _current_id = op22_renderer_mode_by_id(self.combo_r2:CurrentID())
+
+	for i,j in pairs(self.m_preconditions) do
+		j				(i, _current_id)
+	end
+--[[	
+	if self.combo_r2:CurrentID()==1 then
+		self.ch_r2_sun:Enable			(true)
+		self.ch_r2_sun_det:Enable		(true)
+	else
+		self.ch_r2_sun:Enable			(false)
+		self.ch_r2_sun_det:Enable		(false)
+	end
+]]
+end
+
+function options_dialog:InitCallBacks()
+	self:AddCallback("tab",					ui_events.TAB_CHANGED,		self.OnTabChange,			self)
+	self:AddCallback("btn_advanced_graphic",ui_events.BUTTON_CLICKED,	self.OnBtnAdvGraphic,		self)
+	self:AddCallback("btn_accept",			ui_events.BUTTON_CLICKED,	self.OnBtnAccept,			self)
+	self:AddCallback("btn_cancel",			ui_events.BUTTON_CLICKED,	self.OnBtnCancel,			self)
+	self:AddCallback("btn_default_graphic",	ui_events.BUTTON_CLICKED,	self.OnBtnDefGraph,			self)	
+	self:AddCallback("btn_default_sound",	ui_events.BUTTON_CLICKED,	self.OnBtnDefSound,			self)	
+	self:AddCallback("combo_r2",			ui_events.LIST_ITEM_SELECT,	self.OnR2changed,			self)	
+	self:AddCallback("combo_preset",		ui_events.LIST_ITEM_SELECT,	self.OnPresetChanged,		self)	
+	self:AddCallback("btn_simply_graphic",	ui_events.BUTTON_CLICKED,	self.OnSimplyGraphic,		self)	
+	self:AddCallback("btn_keyb_default",	ui_events.BUTTON_CLICKED,	self.OnBtnDefault,			self)
+end
+
+function options_dialog:OnBtnDefault()
+    -- Preview only. Real keyboard/gamepad/console/quick-slot reset requires Accept.
+    if not self.dlg_controls.op22_reset_default_available then
+        log("! OP22 keyboard default reset unavailable: global bindings left unchanged")
+        return false
+    end
+    if not COptionsManager():StageDefaultControls() then
+        log("! OP22 cannot preview the current default controls file; bindings left unchanged")
+        return false
+    end
+    self.op22_defaults_pending=true
+    return true
+end
+
+function options_dialog:OnPresetChanged()	
+	local opt					= COptionsManager()
+	opt:SetCurrentValues		("mm_opt_video")
+	opt:SetCurrentValues		("mm_opt_video_adv")
+end
+
+function options_dialog:OnR2changed()	
+
+	self:UpdateDependControls				()
+	
+	if false==self.b_r2_restart_shown then
+		self.b_r2_restart_shown			 = true
+		self.message_box:Init			("message_box_restart_game")
+		self:GetHolder():start_stop_menu(self.message_box,true)
+	end
+	
+end
+
+function options_dialog:OnBtnDefGraph()
+	local opt = COptionsManager()
+	opt:SendMessage2Group("mm_opt_video","set_default_value")
+end
+
+function options_dialog:OnBtnDefSound()	
+	local opt = COptionsManager()
+	opt:SendMessage2Group("mm_opt_sound","set_default_value")
+end
+
+function options_dialog:OnBtnAccept()
+	local opt = COptionsManager()
+	if self.op22_defaults_pending then
+		if not opt:CommitDefaultControls() then
+			log("! OP22 default controls changed; reset again before applying")
+			return false
+		end
+		self.op22_defaults_pending=false
+	end
+	
+	opt:SaveValues("mm_opt_video_preset")
+	opt:SaveValues("key_binding")
+	opt:SaveValues("mm_opt_video")
+	opt:SaveValues("mm_opt_video_adv")
+	opt:SaveValues("mm_opt_sound")	
+	opt:SaveValues("mm_opt_controls")
+	opt:OptionsPostAccept()	
+	self.gen_opt:save_values()
+	self:GetHolder():start_stop_menu	(self.owner, true) --new(show main window)
+	self:GetHolder():start_stop_menu	(self,true)
+	self.owner:Show						(true)
+	console:execute("cfg_save")
+end
+
+function options_dialog:OnBtnCancel()
+	local opt = COptionsManager()
+	if self.op22_defaults_pending then
+		opt:CancelDefaultControls()
+		self.op22_defaults_pending=false
+	end
+	-- Return controls UI to actual live bindings; no native binding command executed.
+	opt:SetCurrentValues("key_binding")
+	opt:SaveBackupValues("key_binding")
+	opt:UndoGroup("mm_opt_video_preset")
+	opt:UndoGroup("mm_opt_video")
+	opt:UndoGroup("mm_opt_video_adv")
+	opt:UndoGroup("mm_opt_sound")
+	opt:OptionsPostAccept()
+	self.gen_opt:cancel_values()	
+	self:GetHolder():start_stop_menu	(self.owner, true) --new(show main window)
+	self:GetHolder():start_stop_menu	(self,true)
+	self.owner:Show						(true)
+end
+
+function options_dialog:OnTabChange()
+	self.dlg_video:Show		(false)
+	self.dlg_sound:Show		(false)
+	self.dlg_controls:Show	(false)
+	self.dlg_video_adv:Show	(false)
+	
+	self.gen_opt:hide()
+	
+	local i = self.tab:GetActiveIndex()
+	if i == 0 then
+		self.dlg_video:Show(true)		
+	elseif i == 1 then
+		self.dlg_sound:Show(true)
+	elseif i == 2 then
+		self.gen_opt:show()
+	elseif i == 3 then
+		self.dlg_controls:Show(true)
+	end
+end
+
+function options_dialog:OnBtnAdvGraphic()
+	self.dlg_video:Show		(false)
+	self.dlg_video_adv:Show	(true)
+end
+
+function options_dialog:OnSimplyGraphic()
+	self.dlg_video:Show		(true)
+	self.dlg_video_adv:Show	(false)
+end
+
+function options_dialog:OnKeyboard(dik, keyboard_action)
+	local res = CUIScriptWnd.OnKeyboard(self,dik,keyboard_action)
+	
+	if res==false then
+	
+		local bind = dik_to_bind(dik)
+		
+		if keyboard_action == ui_events.WINDOW_KEY_PRESSED then
+			if dik == DIK_keys.DIK_ESCAPE then
+				if self.dlg_video_adv:IsShown() then
+					self.dlg_video_adv:Show	(false)
+					self.dlg_video:Show		(true)
+				else
+					self:OnBtnCancel()
+				end
+			end	
+		
+		end
+	end
+	   
+	return res
+end
+
+function options_dialog:Update()
+	CUIScriptWnd.Update(self)
+	op22_uiprofile_p0.options_tick(self)
+end
+
+-- чтение опций
+function GetOption(option)
+	return f:exist("$game_settings$", option..".ltx") ~= nil
+end
+
+function GodHudUpdate()
+	local txt = ""
+	
+	if db.god.u[1] then
+		local start_time=tonumber(get_value("god_start_time",0))
+		local start_level=get_value("god_start_level","")
+		if start_time==0 then
+			abort("! invalid internal data for db.god.u[1]")
+		end
+		local diff=game.seconds()-start_time
+		if diff > 1800 or (start_level=="" or start_level~=level.name()) then --20 минут безсмертия
+			db.god.u[1] = false
+			snp.invul_off()
+			del_value("god_start_time")
+			del_value("god_start_level")
+		else
+			local color="%c[green]"
+			if diff >= 500 and diff <= 1100 then
+				color="%c[yellow]"
+			elseif diff > 1100 and diff <= 1800 then
+				color="%c[red]"
+			end
+			txt = txt..color..translate("ui_god_im").."%c[default] \\n"
+		end
+	end
+	if db.god.u[2] then
+		txt = txt..translate("ui_god_ai").."\\n"
+	end
+	if db.god.u[3] then
+		txt = txt..translate("ui_god_sj").."\\n"
+	end
+	if db.god.u[4] then
+		txt = txt..translate("ui_god_co").."\\n"
+	end
+	if db.god.u[5] then
+		txt = txt..translate("ui_god_do").."\\n"
+	end
+	if db.god.u[6] then
+		txt = txt..translate("ui_god_te").."\\n"
+	end
+	
+	if txt == "" then
+		hud:RemoveCustomStatic("god_static")
+	else
+		if not hud:GetCustomStatic("god_static") then
+			hud:AddCustomStatic("god_static", true):wnd():SetText(txt)
+		else
+			hud:GetCustomStatic("god_static"):wnd():SetText(txt)
+		end
+	end
+end
+

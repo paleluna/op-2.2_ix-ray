@@ -1,0 +1,101 @@
+{
+  "status": "exact_deployed_source_chain_verified_not_built",
+  "baseline_native_count": 104,
+  "baseline_paths": 174,
+  "new_groups": 3,
+  "unique_modified_paths": 5,
+  "groups": [
+    {
+      "key": "legacy-quick-hud-display",
+      "ident": "LEGACY_QUICK_HUD_DISPLAY",
+      "patch_sha": "0ac4abfd576a41b79d086d123f181f006abae4282e861fffa60090428a5386c6",
+      "manifest_sha": "618ff328fd64bc22ffa5cf38022e21d317a2d1e981d688dd606236a1239232f7",
+      "steps": [
+        {
+          "file": "src/xrGame/ui/UIMainIngameWnd.h",
+          "before_sha256": "bca108b5be7efd9c6a89f0f81f904671a3132690289450cc93ccf9af7f191a00",
+          "after_sha256": "94110c5ccb1ba988289bc55a0d31cf9d275a4799cccd8ef76856de33da27b07a"
+        },
+        {
+          "file": "src/xrGame/ui/UIMainIngameWnd.cpp",
+          "before_sha256": "78987b45777eb61f918572a0b1054c75eb9c5c7f36cc8256047931db8d3fc917",
+          "after_sha256": "4e0686ccee57647780d2d8aee06675e855bb779ad9c722570ad4cd32464726a8"
+        },
+        {
+          "file": "src/xrGame/console_commands.cpp",
+          "before_sha256": "b19944b99d8dc3dc4c9521ef66586ae1449f2a769e9c5f1e465c655e461c154e",
+          "after_sha256": "350b06e4d2630a0dda12076bf1ddff8b5ea85993ef3f0333ac31dd9979de7f4d"
+        }
+      ]
+    },
+    {
+      "key": "legacy-game-item-state",
+      "ident": "LEGACY_GAME_ITEM_STATE",
+      "patch_sha": "2ea9ef9f7f7f01abd86676ac7fd30fc0055a1adebcaf3780d09ad8e22a582fa7",
+      "manifest_sha": "4ebb7382065aade3adca5bf74a35a3110a2063e00a649967d5df0ee168bf752f",
+      "steps": [
+        {
+          "file": "src/xrGame/script_game_object_script.cpp",
+          "before_sha256": "d20c9a676c902794ec53ccf63d79d2560b6c9b5492ee824c3e95c364b6476d7f",
+          "after_sha256": "741a2f9e6ea0a17717261aa53bf0ef49af76dae42b6c087139567b3a1f29869c"
+        }
+      ]
+    },
+    {
+      "key": "legacy-quick-hud-animation",
+      "ident": "LEGACY_QUICK_HUD_ANIMATION",
+      "patch_sha": "a88ac952854603a32dd4e0d43a2d82bc9cf37429ef84b491bc99e712f4ae835e",
+      "manifest_sha": "1c4ea703417584ca3d36efedbe78a10fab92b3b73b20ff3d96dfb48b08c7852c",
+      "steps": [
+        {
+          "file": "src/xrGame/ui/UIMainIngameWnd.h",
+          "before_sha256": "94110c5ccb1ba988289bc55a0d31cf9d275a4799cccd8ef76856de33da27b07a",
+          "after_sha256": "0b4e1f56c5d15229d221701fc9dd9175ace47b73f78b63447325abea2ed292a6"
+        },
+        {
+          "file": "src/xrGame/ui/UIMainIngameWnd.cpp",
+          "before_sha256": "4e0686ccee57647780d2d8aee06675e855bb779ad9c722570ad4cd32464726a8",
+          "after_sha256": "cd893d3bcdf151c06b09164d1d7f6d5b248e70659af203fd5a246a5e7f62d980"
+        },
+        {
+          "file": "src/xrGame/console_commands.cpp",
+          "before_sha256": "350b06e4d2630a0dda12076bf1ddff8b5ea85993ef3f0333ac31dd9979de7f4d",
+          "after_sha256": "bb90af0934122ba75b3d71e43b7137c46bee6d78573a1a0357387cdf94623358"
+        },
+        {
+          "file": "src/xrGame/ActorInput.cpp",
+          "before_sha256": "6931ec479c45635aa1b7d67dd93afc5baaaf378cf3a6d6c11446c7fb90d67f22",
+          "after_sha256": "ebcefeb27b4292ef6e4f148099641b58701818d3459b90b71cb1ff0508186b9c"
+        }
+      ]
+    }
+  ],
+  "git_head": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "chain_before_sha": "f7677786fb8ae229005f71e544b21346b633633912acbdc045e05968279b8823",
+  "chain_after_sha": "285b82f3f832960c8eda1b7451800d98610176266d7561b2801587d3316a3e91",
+  "source_before_after": {
+    "src/xrGame/ui/UIMainIngameWnd.h": {
+      "before": "bca108b5be7efd9c6a89f0f81f904671a3132690289450cc93ccf9af7f191a00",
+      "after": "0b4e1f56c5d15229d221701fc9dd9175ace47b73f78b63447325abea2ed292a6"
+    },
+    "src/xrGame/ui/UIMainIngameWnd.cpp": {
+      "before": "78987b45777eb61f918572a0b1054c75eb9c5c7f36cc8256047931db8d3fc917",
+      "after": "cd893d3bcdf151c06b09164d1d7f6d5b248e70659af203fd5a246a5e7f62d980"
+    },
+    "src/xrGame/console_commands.cpp": {
+      "before": "b19944b99d8dc3dc4c9521ef66586ae1449f2a769e9c5f1e465c655e461c154e",
+      "after": "bb90af0934122ba75b3d71e43b7137c46bee6d78573a1a0357387cdf94623358"
+    },
+    "src/xrGame/script_game_object_script.cpp": {
+      "before": "d20c9a676c902794ec53ccf63d79d2560b6c9b5492ee824c3e95c364b6476d7f",
+      "after": "741a2f9e6ea0a17717261aa53bf0ef49af76dae42b6c087139567b3a1f29869c"
+    },
+    "src/xrGame/ActorInput.cpp": {
+      "before": "6931ec479c45635aa1b7d67dd93afc5baaaf378cf3a6d6c11446c7fb90d67f22",
+      "after": "ebcefeb27b4292ef6e4f148099641b58701818d3459b90b71cb1ff0508186b9c"
+    }
+  },
+  "cumulative_native_groups": 107,
+  "cumulative_distinct_paths": 176,
+  "source_backup": ".local/wave17-source-preimage-backup"
+}

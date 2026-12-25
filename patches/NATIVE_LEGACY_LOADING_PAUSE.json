@@ -1,0 +1,20 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "8e31ba04ba06bf3628db949e8b219652173ea4bc73eb7ed59ff9a9224c5a1a3c",
+  "requires_native_patches": [
+    {
+      "name": "legacy-activate-slot",
+      "manifest_sha256": "870088835addd98621ee8a96fe38122e9d00de7ada4d61d516d0eb3d65d53dba",
+      "patch_sha256": "cd835fc1ad9fdc703132126f5fc5ad26a2be9be530260c0e36dc8b5dd77e6421"
+    }
+  ],
+  "files": [
+    {
+      "file": "src/xrGame/GamePersistent.cpp",
+      "before_sha256": "ee27367bf434400c38c3d4c2f0fced5ce6cf8c24c221b986454c69482d0f9174",
+      "after_sha256": "1e7ca6dbd21137aa43d5f87691590d9caee06d673f26236043e84ae9c3e94175"
+    }
+  ],
+  "scope": "Explicit OP single-player opt-in to omit IX-specific game_loaded wait-for-key sequencer, which is absent from original OP XML. Only in existing native ready/keypress/load-screen-input gate; at completed precache, clear current event before existing update_game_loaded, which actually stops renderer, signals native load-screen readiness and starts original intro_game if new; preserve original Lua autopause and real input, generic IX unchanged. No XML stub, no fake key, no save mutation.",
+  "status": "EXACT_SOURCE_PREIMAGE_AND_POSTIMAGE_CREATED_UNBUILT_NOT_RUNTIME_VERIFIED"
+}

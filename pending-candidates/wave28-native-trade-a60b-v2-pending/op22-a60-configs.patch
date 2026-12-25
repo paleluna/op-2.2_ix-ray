@@ -1,0 +1,247 @@
+--- a/gamedata/configs/ui/trade_16.xml
++++ b/gamedata/configs/ui/trade_16.xml
+@@ -15,7 +15,7 @@
+ 		<texture_offset x="4" y="0"/>
+ 	</static_icon>
+ 
+-	<main x="0" y="0" width="1024" height="768"/>
++	<main x="0" y="0" width="1024" height="768"><window_name>op22_a55_trade_wide</window_name></main>
+ 
+ 	<gamepad_legend x="0" y="730" width="1024" height="30" spacing="5">
+ 		<auto_static x="0" y="0" width="22" height="30">
+@@ -47,20 +47,22 @@
+ 		<texture>ui\ui_bottom_background</texture>
+ 	</bottom_background>
+ 
+-	<button x="381" y="705" width="131" height="48" stretch="1">
++	<button x="381" y="705" width="131" height="48" stretch="1"><window_name>op22_a55_trade_perform</window_name>
+ 		<texture>ui_button_main01</texture>
+ 		<text font="graffiti22" r="238" g="153" b="26" align="c">ui_st_trade</text>
+ 	</button>
+ 	<button x="522" y="705" width="131" height="48" stretch="1">
++		<window_name>op22_a55_trade_leave</window_name>
+ 		<texture>ui_button_main01</texture>
+ 		<text font="graffiti22" r="238" g="153" b="26" align="c">ui_st_leave</text>
+ 	</button>
+ 
+-	<our_bag_static x="100" y="270" width="270" height="450" stretch="1">
++	<our_bag_static x="100" y="270" width="270" height="450" stretch="1"><window_name>op22_a55_actor_bag_panel</window_name>
+ 		<texture width="305" height="455">ui\ui_dg_inventory_exchange_trade</texture>
+ 	</our_bag_static>
+ 	
+ 	<our_money_static x="20" y="-17" width="100" height="46" stretch="1">
++		<window_name>op22_a55_actor_wallet</window_name>
+ 		<texture>ui_hud_frame_moneyNumber</texture>
+ 		<text align="c" vert_align="c" y="3" font="graffiti22" r="238" g="155" b="23" complex_mode="0"/>
+ 	</our_money_static>
+@@ -70,11 +72,12 @@
+ 			unlimited="1" group_similar="1" condition_progress_bar="1"/>
+ 
+ 
+-	<others_bag_static x="645" y="270" width="270" height="455" stretch="1">
++	<others_bag_static x="645" y="270" width="270" height="455" stretch="1"><window_name>op22_a55_partner_bag_panel</window_name>
+ 		<texture mirror="h" width="305" height="455">ui\ui_dg_inventory_exchange_trade</texture>
+ 	</others_bag_static>
+ 
+ 	<other_money_static x="140" y="-17" width="100" height="46" stretch="1">
++		<window_name>op22_a55_partner_wallet</window_name>
+ 	<texture>ui_hud_frame_moneyNumber</texture>
+ 		<text align="c" vert_align="c" y="3" font="graffiti22" r="238" g="155" b="23" complex_mode="0"/>
+ 	</other_money_static>
+@@ -83,7 +86,7 @@
+ 			cell_width="29" cell_height="39" rows_num="10" cols_num="8" 
+ 			unlimited="1" group_similar="1" condition_progress_bar="1"/>
+ 
+-	<static x="370" y="260" width="280" height="212" stretch="1">
++	<static x="370" y="260" width="280" height="212" stretch="1"><window_name>op22_a55_actor_offer_panel</window_name>
+ 		<texture width="350" height="210">ui\ui_trade_list_back</texture>
+ 	</static>
+ 
+@@ -93,7 +96,7 @@
+ 			group_similar="1" unlimited="1" condition_progress_bar="1"/>
+ 
+ 
+-	<static x="370" y="480" width="280" height="212" stretch="1">
++	<static x="370" y="480" width="280" height="212" stretch="1"><window_name>op22_a55_partner_offer_panel</window_name>
+ 		<texture width="350" height="210">ui\ui_trade_list_back</texture>
+ 	</static>
+ 
+--- a/gamedata/configs/ui/trade.xml
++++ b/gamedata/configs/ui/trade.xml
+@@ -14,7 +14,7 @@
+ 		<texture>ui_charinfo_right</texture>
+ 	</static_icon>
+ 
+-	<main x="0" y="0" width="1024" height="768"/>
++	<main x="0" y="0" width="1024" height="768"><window_name>op22_a55_trade_standard</window_name></main>
+ 
+ 	<gamepad_legend x="0" y="730" width="1024" height="30" spacing="5">
+ 		<auto_static x="0" y="0" width="22" height="30">
+@@ -47,21 +47,23 @@
+ 	</bottom_background>
+ 
+ 	<!-- BUTTONS -->
+-	<button x="350" y="705" width="157" height="48"  hR="255" hB="83" hG="179" highlight_text="1">
++	<button x="350" y="705" width="157" height="48"  hR="255" hB="83" hG="179" highlight_text="1"><window_name>op22_a55_trade_perform</window_name>
+ 		<texture>ui_button_main01</texture>
+ 		<text font="graffiti22" r="238" g="153" b="26" align="c">ui_st_trade</text>
+ 	</button>
+ 	<button x="570" y="705" width="157" height="48"  hR="255" hB="83" hG="179" highlight_text="1">
++		<window_name>op22_a55_trade_leave</window_name>
+ 		<texture>ui_button_main01</texture>
+ 		<text font="graffiti22" r="238" g="153" b="26" align="c">ui_st_leave</text>
+ 	</button>
+ 
+ 	<!-- OUR BAG -->
+-	<our_bag_static x="20" y="270" width="290" height="450">
++	<our_bag_static x="20" y="270" width="290" height="450"><window_name>op22_a55_actor_bag_panel</window_name>
+ 		<texture>ui\ui_dg_inventory_exchange_trade</texture>
+ 	</our_bag_static>
+ 	
+ 	<our_money_static x="0" y="-17" width="119" height="46">
++		<window_name>op22_a55_actor_wallet</window_name>
+ 	<texture>ui_hud_frame_moneyNumber</texture>
+ 		<text align="c" vert_align="c" y="3" font="graffiti22" r="238" g="155" b="23" complex_mode="0"/>
+ 	</our_money_static>
+@@ -72,12 +74,13 @@
+ 
+ 
+ 	<!-- OTHERS BAG -->
+-	<others_bag_static x="715" y="270" width="262" height="455">
++	<others_bag_static x="715" y="270" width="262" height="455"><window_name>op22_a55_partner_bag_panel</window_name>
+ 		<texture mirror="h" width="305" height="455">ui\ui_dg_inventory_exchange_trade</texture>
+ 	<texture_offset x="-10" y="0"/>
+ 	</others_bag_static>
+ 
+ 	<other_money_static x="168" y="-17" width="119" height="46">
++		<window_name>op22_a55_partner_wallet</window_name>
+ 	<texture>ui_hud_frame_moneyNumber</texture>
+ 		<text align="c" vert_align="c" y="3" font="graffiti22" r="238" g="155" b="23" complex_mode="0"/>
+ 	</other_money_static>
+@@ -87,7 +90,7 @@
+ 			group_similar="1" unlimited="1" condition_progress_bar="1"/>
+ 
+ 	<!-- OUR TRADE -->
+-	<static x="338" y="260" width="347" height="212">
++	<static x="338" y="260" width="347" height="212"><window_name>op22_a55_actor_offer_panel</window_name>
+ 		<texture>ui\ui_trade_list_back</texture>
+ 	</static>
+ 
+@@ -98,7 +101,7 @@
+ 
+ 
+ 	<!-- OTHERS TRADE -->
+-	<static x="338" y="480" width="347" height="212">
++	<static x="338" y="480" width="347" height="212"><window_name>op22_a55_partner_offer_panel</window_name>
+ 		<texture>ui\ui_trade_list_back</texture>
+ 	</static>
+ 
+--- a/gamedata/configs/ui/talk_16.xml
++++ b/gamedata/configs/ui/talk_16.xml
+@@ -38,6 +38,7 @@
+ 	</bottom_background>
+ 	<!-- BUTTONS -->
+ 	<button x="447" y="726" width="131" height="48" hR="255" hB="83" hG="179" highlight_text="1" stretch="1">
++		<window_name>op22_a55_talk_trade</window_name>
+ 		<texture>ui_button_main01</texture>
+ 		<text align="c"	font="graffiti22" r="238" g="153" b="26">ui_st_trade</text>
+ 	</button>
+--- a/gamedata/configs/ui/talk.xml
++++ b/gamedata/configs/ui/talk.xml
+@@ -37,6 +37,7 @@
+ 	</bottom_background>
+ 
+ 	<button x="437" y="726" width="157" height="48" hR="255" hB="83" hG="179" highlight_text="1">
++		<window_name>op22_a55_talk_trade</window_name>
+ 		<texture>ui_button_main01</texture>
+ 		<text align="c"	font="graffiti22" r="238" g="153" b="26">ui_st_trade</text>
+ 	</button>
+--- a/gamedata/configs/ui/ui_movies.xml
++++ b/gamedata/configs/ui/ui_movies.xml
+@@ -1548,50 +1548,47 @@
+             </auto_static>
+         </global_wnd>
+ 
+-        <item type="video">
+-            <sound>dreams\intro_dream2</sound>
++        <item type="image">
++            <length_sec>0.25</length_sec>
++            <pause_state>on</pause_state>
++            <function_on_stop>intro_dream.on_stop</function_on_stop>
++            <main_wnd x="0" y="0" width="1" height="1"/>
++        </item>
++    </intro_dream2>
++
++<bad_day>
++        <play_each_item>1</play_each_item>
++        <global_wnd x="0" y="0" width="1024" height="768">
++            <auto_static x="0" y="0" width="1024" height="768" stretch="1">
++                <window_name>back</window_name>
++                <texture>intro\intro_back</texture>
++            </auto_static>
++        </global_wnd>
++
++        <item type="video">
++            <sound>dreams\bad_day</sound>
+             <pause_state>on</pause_state>
+ 			<can_be_stopped>on</can_be_stopped>
+-            <function_on_stop>intro_dream.on_stop</function_on_stop>
+-            <video_wnd x="0" y="0" width="1024" height="768" stretch="1">
+-                <texture x="0" y="0" width="720" height="480">dreams\intro_dream2</texture>
+-            </video_wnd>
+-        </item>
+-    </intro_dream2>
+-
+-<bad_day>
+-        <play_each_item>1</play_each_item>
+-        <global_wnd x="0" y="0" width="1024" height="768">
+-            <auto_static x="0" y="0" width="1024" height="768" stretch="1">
+-                <window_name>back</window_name>
+-                <texture>intro\intro_back</texture>
+-            </auto_static>
+-        </global_wnd>
+-
+-        <item type="video">
+-            <sound>dreams\bad_day</sound>
++            <video_wnd x="0" y="0" width="1024" height="768" stretch="1">
++                <texture x="0" y="0" width="720" height="480">dreams\bad_day</texture>
++            </video_wnd>
++        </item>
++    </bad_day>
++
++<prostokvashino>
++        <play_each_item>1</play_each_item>
++        <global_wnd x="0" y="0" width="1024" height="768">
++            <auto_static x="0" y="0" width="1024" height="768" stretch="1">
++                <window_name>back</window_name>
++                <texture>intro\intro_back</texture>
++            </auto_static>
++        </global_wnd>
++
++        <item type="video">
++            <sound>dreams\prostokvashino</sound>
+             <pause_state>on</pause_state>
+ 			<can_be_stopped>on</can_be_stopped>
+             <video_wnd x="0" y="0" width="1024" height="768" stretch="1">
+-                <texture x="0" y="0" width="720" height="480">dreams\bad_day</texture>
+-            </video_wnd>
+-        </item>
+-    </bad_day>
+-
+-<prostokvashino>
+-        <play_each_item>1</play_each_item>
+-        <global_wnd x="0" y="0" width="1024" height="768">
+-            <auto_static x="0" y="0" width="1024" height="768" stretch="1">
+-                <window_name>back</window_name>
+-                <texture>intro\intro_back</texture>
+-            </auto_static>
+-        </global_wnd>
+-
+-        <item type="video">
+-            <sound>dreams\prostokvashino</sound>
+-            <pause_state>on</pause_state>
+-			<can_be_stopped>on</can_be_stopped>
+-            <video_wnd x="0" y="0" width="1024" height="768" stretch="1">
+                 <texture x="0" y="0" width="720" height="480">dreams\prostokvashino</texture>
+             </video_wnd>
+         </item>

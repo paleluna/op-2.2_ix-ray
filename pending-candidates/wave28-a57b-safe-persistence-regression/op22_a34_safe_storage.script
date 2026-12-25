@@ -1,0 +1,433 @@
+-- A34 representative SafeBinder/StorageViewer lifecycle. One explicitly staged authored prerequisite only.
+local APP="_appdata_ixray_wave28_safestorage_a57b"
+local TARGET=39196
+local SECTION="energy_drink"
+local TOKEN=APP.."/op22_a34_storage.expect"
+local POST=APP.."/savedgames/safe_probe_post.scop"
+local FINAL=APP.."/savedgames/safe_probe_withdrawn.scop"
+local S={phase="waiting",done=false,failed=false,steps=0}
+local BASE={[1]="device_torch",[2]="device_pda",[45821]="wpn_pm",[46346]="bandage",[46344]="medkit",[6099]="ammo_9x18_fmj",[6098]="ammo_20x76_buck",[46345]="bandage",[46343]="ammo_12x70_buck",[46848]="medkit",[6034]="wpn_toz34_short",[6033]="wpn_pm",[39194]="ammo_12x76_dart",[39193]="ammo_9x18_pmm",[39195]="bandage",[39196]="energy_drink",[39198]="beer_a"}
+local function guard() return op22_a34_autopause.guard() end
+local function emit(s)
+ assert(guard(),"A34 alias mismatch");local f=assert(io.open(APP.."/op22_a34_storage.probe","a"));f:write(s.."\n");f:close();if type(SemiLog)=="function" then SemiLog("OP22 A34 STORAGE "..s)end
+end
+local function size(p)local f=io.open(p,"rb");if not f then return nil end;local n=f:seek("end");f:close();return n end
+local function time()return device().dwtime_continual end
+local function later(ms) S.next=time()+ms end
+local function phase(p,timeout,delay)S.phase=p;S.deadline=time()+timeout;later(delay or 0)end
+local function finite(v)return type(v)=="number" and v==v and math.abs(v)<10000000 end
+local function iid(o)return o and o:id() or 65535 end
+local function native(k)
+ assert(type(k)=="number" and k>0 and key_state(k)==false,"native key unavailable")
+ local act=dik_to_bind(k);assert(type(act)~="number" or level.is_block_action(act)==false,"native key blocked")
+ local ok=pcall(level.press_action,k);local rel=pcall(level.release_action,k);assert(ok and rel,"native input dispatch failed")
+end
+local function key(name)
+ local act=key_bindings[name];assert(type(act)=="number" and level.is_block_action(act)==false and any_binded_key_for_action_pressed_c(act)==false,"native binding blocked "..name)
+ for i=0,1 do local k=bind_to_dik(act,i);if type(k)=="number" and k>0 and dik_to_bind(k)==act and key_state(k)==false then native(k);emit("NATIVE_KEY "..name.." dik="..k.." frame="..device().frame);return end end
+ error("native unpressed key missing "..name)
+end
+local function inv(a)
+ local t={};local bolt=false
+ a:iterate_inventory(function(_,o)
+  local id=o:id();local so=server_object(id)
+  if not so and o:section()=="bolt" and not bolt and iid(o:parent())==0 and iid(a:item_in_slot(6))==id and o:clsid()==clsid.obj_bolt then
+   local q=level.object_by_id(id);assert(q and q:id()==id and q:section()=="bolt" and iid(q:parent())==0 and q:clsid()==clsid.obj_bolt,"unverified transient bolt");bolt=true
+  else
+   assert(not t[id] and so and so.parent_id==0 and so:section_name()==o:section() and iid(o:parent())==0,"actual inventory ownership mismatch");t[id]=o
+  end
+  return false
+ end,a);return t
+end
+local function exact_inventory(a,kind)
+ local t=inv(a);local count=0;local target=nil
+ for id,o in pairs(t)do
+  count=count+1
+  if kind=="withdrawn" and o:section()==SECTION then assert(not target and id~=TARGET,"withdrawal must be a new actual native ID");target=o
+  elseif kind=="prereq" and o:section()=="treasure_item" then assert(id==S.prereq,"unexpected authored prerequisite")
+  else assert(BASE[id]==o:section() and ((kind~="stored" and kind~="withdrawn") or id~=TARGET),"unexpected actual persistent item "..id)end
+ end
+ for id,sec in pairs(BASE)do if id~=TARGET or (kind~="stored" and kind~="withdrawn")then assert(t[id] and t[id]:section()==sec,"actual persistent item absent "..id)end end
+ assert(count==(kind=="prereq" and 18 or kind=="stored" and 16 or 17),"actual persistent inventory count differs")
+ return t,target
+end
+local function safety(a)
+ assert(a and a:id()==0 and a:alive() and level.name()=="l01_escape" and a.health>=.25 and a.radiation<=.2 and a.psy_health>=.5 and not is_god_mode() and not get_console():get_bool("g_no_clip") and a:enemy_see_actor()==false and not has_info("peshera_go"),"unsafe actual actor/level")
+ local p=a:position();assert(p and finite(p.x) and finite(p.y) and finite(p.z),"actual actor position invalid")
+ if not S.origin then S.origin={x=p.x,y=p.y,z=p.z};S.hp=a.health end
+ assert(math.sqrt((p.x-S.origin.x)^2+(p.y-S.origin.y)^2+(p.z-S.origin.z)^2)<4 and a.health>=S.hp-.015,"actual damage/displacement");S.hp=math.max(S.hp,a.health)
+end
+local function manager()return safe_StealManager.GetStealManagerClass()end
+-- Original OP excludes runtime actor name "single_player". IX legacy save can expose
+-- actual player ID 0 as an empty-name actor wrapper without a trader profile method.
+-- Opt-in only: exclude exact actual actor identity, never an unknown NPC or trader.
+local function op22_legacy_safe_actor_exclusion(alifeObj,id)
+    local s,k = "op22_compatibility", "legacy_safe_trader_actor_exclusion"
+    return config and config:section_exist(s) and config:line_exist(s,k) and config:r_string(s,k)=="true" and
+        db and db.actor and db.actor:id()==0 and id==0 and alifeObj and alifeObj.id==0 and
+        alifeObj:clsid()==clsid.actor and alifeObj:section_name()=="actor"
+end
+
+local function trader_gate(a)
+ local reg={escape_trader=true,esc_akim=true,esc_soldier_commander=true};local seen=0;local actor_skipped=0;local profiles=0;local found={};local failure=nil
+ alife():iterate_alife_objects(function(o)
+  if failure then return end
+  local ok,why=pcall(function()
+   seen=seen+1;assert(seen<=65536,"registry bound")
+   if o and op22_legacy_safe_actor_exclusion(o,o.id) then
+    emit("A50_FIXTURE_ACTUAL_ACTOR_EXCLUDED id="..o.id.." clsid="..o:clsid().." name="..string.format("%q",o:name()).." real_profile_type="..type(o.profile_name));actor_skipped=actor_skipped+1
+   elseif o and ((iAmStalker[o:clsid()] and o:name()~="single_player") or o:section_name()=="m_trader")then
+    local name=o:profile_name():lower();profiles=profiles+1
+    if reg[name] then
+     local d=a:position():distance_to(o.position);assert(finite(d) and d>68,"actual configured trader within protected region or invalid distance")
+     emit("TRADER_DISTANCE profile="..name.." id="..o.id.." dist="..d);found[name]=(found[name] or 0)+1
+    end
+   end
+  end)
+  if not ok then failure=tostring(why) end
+ end)
+ assert(not failure,"native trader registry scan rejected: "..tostring(failure))
+ assert(actor_skipped==1 and profiles>0 and found.escape_trader==1 and found.esc_akim==1 and found.esc_soldier_commander==1,"exact actual actor exclusion or legitimate trader profile scan incomplete")
+ emit("A50_FIXTURE_TRADER_SCAN_COMPLETE actor_skipped="..actor_skipped.." real_profiles="..profiles.." configured_traders=3")
+ assert(manager().enable and manager().firstSpawn and not has_info("peshera_go"),"original storage manager not in initial state")
+end
+local function storage_raw()
+ local v=alife_storage_manager.get_state().op22_values
+ return v and v.storages and v.storages["storage_"..S.storage]
+end
+local function storage_table()
+ local t=storage_raw();assert(type(t)=="table","original storage keyvals table unavailable");return t
+end
+local function virtual_count(expected)
+ local t=storage_table();local groups=0;local itype=nil
+ for i,group in pairs(t)do for _,v in pairs(group)do groups=groups+1;assert(v.section==SECTION and v.params.count==1 and v.params.condition==100 and v.params.itype==i,"unexpected actual virtual storage item");itype=i end end
+ assert(groups==expected,"actual virtual storage group count differs");return itype
+end
+local function registered()
+ local a=manager().registeredStorages[safe_StealManager.traderDistanceState.afar]
+ return a or {}
+end
+local function storage_live()
+ local so=server_object(S.storage);local o=level.object_by_id(S.storage)
+ if so and so.section_name and so:section_name()=="m_inventory_box" and so.parent_id==65535 and o and o:id()==S.storage and o:section()=="m_inventory_box" then return o,so end
+end
+local function top_view()
+ local v=S.viewer;local t=level.main_input_receiver()
+ if v and v:IsAlive() and v:IsShown() and t and t:IsAlive() and t:IsShown() and t:WindowName()=="StorageViewer" and v:WindowName()=="StorageViewer" and v.binderObject and v.binderObject.object:id()==S.storage then return v end
+end
+function viewer_close_registration(v)
+ if not guard() or S.failed or S.done or not S.storage then return end
+ local ok,why=pcall(function()
+  if v and v.binderObject and v.binderObject.object and v.binderObject.object:id()==S.storage then
+   S.close_registration=(S.close_registration or 0)+1;S.close_registration_mapped=type(ui_events.WINDOW_STOP_DIALOG)=="number" and ui_events.WINDOW_STOP_DIALOG==107
+   emit("A53_NATIVE_STOP_REGISTRATION_OBSERVE safe_id="..S.storage.." viewer_name="..tostring(v:WindowName()).." event_value="..tostring(ui_events.WINDOW_STOP_DIALOG).." event_type="..type(ui_events.WINDOW_STOP_DIALOG).." callback_count="..S.close_registration)
+  end
+ end)
+ if not ok then S.close_observer_error=tostring(why);pcall(emit,"A53_REGISTRATION_OBSERVER_ERROR "..S.close_observer_error)end
+end
+function viewer_open(v)
+ if not guard() or S.failed or S.done or not S.storage then return end
+ if v and v.binderObject and v.binderObject.object and v.binderObject.object:id()==S.storage then S.viewer=v;emit("ORIGINAL_STORAGE_VIEWER_CONSTRUCTED native_safe_id="..S.storage);emit("A53_NATIVE_STOP_EVENT_AT_OPEN viewer_name="..tostring(v:WindowName()).." event_value="..tostring(ui_events.WINDOW_STOP_DIALOG).." event_type="..type(ui_events.WINDOW_STOP_DIALOG).." registration_observed="..tostring(S.close_registration))end
+end
+local function row_data(v,direction,list,index)
+ local row=list:GetItem(index);if not row or row.separator then return nil end
+ local source=direction=="deposit" and v.ActorInventory or v.storage_data
+ local d=source[row.itype] and source[row.itype][row.iindex]
+ if not d or d.section~=SECTION or not d.params or d.params.count~=1 or d.params.condition~=100 then return nil end
+ if direction=="deposit" then local n=0;for id in pairs(d.itemsIds or {})do n=n+1;if id~=TARGET then return nil end end;if n~=1 then return nil end end
+ return row,d
+end
+function callback_entry(v,direction)
+ if not guard() or S.done or S.failed or not S.storage or v~=S.viewer then return end
+ local l=direction=="deposit" and v.actor_inv.list or v.storage_inv.list
+ local i=l:GetSelectedItem();local row,d=row_data(v,direction,l,i)
+ if S.phase=="double" and row and direction==S.direction then S.callback_count=(S.callback_count or 0)+1;emit("ORIGINAL_REGISTERED_DOUBLECLICK_CALLBACK direction="..direction.." index="..i.." section="..d.section.." count="..d.params.count.." condition="..d.params.condition)
+ else S.failed=true;emit("INCONCLUSIVE unexpected actual transfer callback direction="..direction) end
+end
+local function rect(w)local r=Frect();w:GetAbsoluteRect(r);return r end
+local function click_geometry(v,w,clip)
+ assert(top_view()==v and w:IsAlive() and w:IsShown() and w:IsEnabled() and clip:IsAlive() and clip:IsShown() and clip:IsEnabled(),"real native UI element or clip not ready")
+ local r=rect(w);local x=(r.x1+r.x2)/2;local y=(r.y1+r.y2)/2;local a=rect(clip)
+ assert(x>a.x1 and x<a.x2 and y>a.y1 and y<a.y2 and x>=0 and x<1024 and y>=0 and y<768,"native row not visible in list")
+ return x,y,r,a
+end
+local function prepare_click(v,w,clip,label)
+ clip=clip or v;local x,y,r,a=click_geometry(v,w,clip)
+ SetCursorPosition(vector2():set(x,y));local p=GetCursorPosition();assert(math.abs(p.x-x)<.1 and math.abs(p.y-y)<.1,"actual cursor not at selected row")
+ S.pending_click={widget=w,clip=clip,label=label,x=x,y=y,frame=device().frame}
+ emit(string.format("A51_CURSOR_POSITION_ONLY label=%s frame=%d cursor=%.3f,%.3f row=%.3f,%.3f,%.3f,%.3f clip=%.3f,%.3f,%.3f,%.3f hover_at_set=%s",label,device().frame,p.x,p.y,r.x1,r.y1,r.x2,r.y2,a.x1,a.y1,a.x2,a.y2,tostring(w:IsCursorOverWindow())))
+end
+local function hover_ready(v,w,clip,label)
+ clip=clip or v;local c=S.pending_click;assert(c and c.widget==w and c.clip==clip and c.label==label,"actual prepared widget/clip changed")
+ local x,y=click_geometry(v,w,clip);assert(math.abs(x-c.x)<.1 and math.abs(y-c.y)<.1,"actual prepared widget moved")
+ local p=GetCursorPosition();assert(math.abs(p.x-c.x)<.1 and math.abs(p.y-c.y)<.1,"cursor moved after prepared native position")
+ if device().frame==c.frame or not w:IsCursorOverWindow() or not clip:IsCursorOverWindow() then return false end
+ if not c.hover_logged then c.hover_logged=true;emit(string.format("A51_NATIVE_HOVER_READY label=%s prepared_frame=%d hover_frame=%d cursor=%.3f,%.3f row_hover=true clip_hover=true",label,c.frame,device().frame,p.x,p.y)) end
+ return true
+end
+local function click_hovered(v,w,clip,label)
+ assert(hover_ready(v,w,clip,label),"actual native hover unavailable at click")
+ native(DIK_keys.MOUSE_1)
+ emit(string.format("A51_NATIVE_CLICK_DISPATCH label=%s frame=%d",label,device().frame))
+end
+local function find_row(v,l,direction)
+ local hit=nil;local n=l:GetSize();assert(n>=0 and n<=500,"native list bound")
+ for i=0,n-1 do if row_data(v,direction,l,i) then assert(not hit,"ambiguous actual native row");hit=i end end
+ return hit
+end
+local function actual_group(v,direction)
+ local source=direction=="deposit" and v.ActorInventory or v.storage_data
+ local hit=nil
+ for i,g in pairs(source)do for _,d in pairs(g)do if d.section==SECTION and d.params.count==1 and d.params.condition==100 then assert(not hit,"ambiguous storage grouping");hit=i end end end
+ assert(hit==6 or hit==9,"ordinary food/medical group not verified");return hit
+end
+local function menu_inventory()
+ local w=level.main_input_receiver();if not w or not w:IsAlive() or not w:IsShown() then return false end
+ local r=rect(w);return not ActorMenu.get_actor_menu() and math.abs(r.x1)<.05 and math.abs(r.y1)<.05 and math.abs(r.x2-1024)<.05 and math.abs(r.y2-768)<.05
+end
+local function aim(a)
+ local o=storage_live();if not o then return end
+ local d=a:position():distance_to(o:position());assert(d<3.5,"actual storage target moved outside bounded native scope")
+ if d<1.1 and S.steps<30 then
+  local act=key_bindings.kBACK;assert(type(act)=="number" and level.is_block_action(act)==false and any_binded_key_for_action_pressed_c(act)==false,"native backward action blocked")
+  local k=nil;for i=0,1 do local q=bind_to_dik(act,i);if type(q)=="number" and q>0 and dik_to_bind(q)==act and key_state(q)==false then k=q;break end end
+  assert(k,"actual unpressed backward binding unavailable");S.steps=S.steps+1;S.move_key=k;S.move_frame=device().frame
+  local p=pcall(level.press_action,k);local h=pcall(level.hold_action,k);assert(p and h,"native backward one-frame pulse failed");later(100);return
+ end
+ local q=level.get_target_obj();local rd=level.get_target_dist();local h=ActorMenu.get_maingame();local prompt=h and h.UIStaticQuickHelp
+ local function clean(x)return type(x)=="string" and x:gsub("%s*%b()%s*$","") or "" end
+ if q and q:id()==S.storage and finite(rd) and rd>0 and rd<=3 and prompt and prompt:IsShown() and clean(prompt:GetText())==clean(game.translate_string("st_search_treasure")) then
+  emit("NATIVE_USE exact safe ray id="..S.storage.." distance="..rd);phase("opening",12000,500);key("kUSE");return
+ end
+ S.aims=(S.aims or 0)+1;assert(S.aims<=20,"actual native safe ray/prompt not found");a:actor_look_at_point(o:center());later(300)
+end
+local function write_token()
+ assert(not size(TOKEN),"existing expectation token")
+ local f=assert(io.open(TOKEN,"w"));f:write(string.format("A34 %d %d %d %d\n",S.storage,TARGET,S.wallet,S.group));f:close()
+end
+local function read_token()
+ local f=assert(io.open(TOKEN,"r"));local x=f:read("*a");f:close()
+ local id,old,w,g=x:match("^A34 (%d+) (%d+) (%d+) (%d+)%s*$")
+ assert(id and tonumber(old)==TARGET and (tonumber(g)==6 or tonumber(g)==9),"invalid sealed expectation");S.storage=tonumber(id);S.wallet=tonumber(w);S.group=tonumber(g)
+end
+local function close_state(a)
+ local top=level.main_input_receiver();local name="<none>";if top then local ok,n=pcall(function()return top:WindowName()end);name=ok and tostring(n) or "<unavailable>" end
+ local timer_ok=Timer and type(Timer.has)=="function";local no_save=nil;if timer_ok then no_save=Timer:has("no_save") end
+ local game_ready=op22_a34_autopause.gameplay_ready(a);local can_save=u3_utils.can_save();local hud=level.is_ui_shown();local indicators=level.indicators_shown()
+ local s={top=name,no_receiver=(top==nil),same_viewer=(top==S.viewer),hud=hud,indicators=indicators,gameplay=game_ready,can_save=can_save,timer_ok=timer_ok,no_save=no_save,paused=device():is_paused(),precache=device().precache_frame,actor_talking=a:is_talking(),tutorial=game.has_active_tutorial(),close_begin=S.close_begin or 0,close_end=S.close_end or 0,observer_error=S.close_observer_error}
+ local names={"save_prohibited","biznes_remove_special_item","ui_rukzak","ui_rukzak_hide","actor_cant_move","paused_on_load"}
+ for _,n in ipairs(names) do s["server_"..n]=has_info(n);s["client_"..n]=a:has_info(n) end
+ s.stop_value=ui_events.WINDOW_STOP_DIALOG;s.registration_observed=S.close_registration or 0;s.registration_mapped=S.close_registration_mapped==true
+ local parts={};for k,v in pairs(s)do parts[#parts+1]=k.."="..tostring(v)end;table.sort(parts)
+ local text=table.concat(parts," ").." no_save_type="..type(no_save).." stop_event="..tostring(ui_events.WINDOW_STOP_DIALOG).." stop_event_type="..type(ui_events.WINDOW_STOP_DIALOG)
+ return s,text
+end
+local function close_readback(a,label,always)
+ local s,text=close_state(a)
+ if always or S.close_last~=text then S.close_last=text;emit("A53_CLOSE_GATE "..label.." frame="..device().frame.." "..text) end
+ return s
+end
+local function close_observe(v,which)
+ if not guard() or S.done or S.failed or S.phase~="close" or v~=S.viewer then return end
+ local ok,why=pcall(function()
+  assert(v and v.binderObject and v.binderObject.object and v.binderObject.object:id()==S.storage,"actual closure identity mismatch")
+  if which=="begin" then S.close_begin=(S.close_begin or 0)+1 else S.close_end=(S.close_end or 0)+1 end
+  local s=close_readback(db.actor,"ORIGINAL_CLOSEVIEWER_"..which,true)
+  assert(v:IsShown() and s.top=="StorageViewer" and not s.no_receiver,"actual original CloseViewer not dispatched before holder removal/hide")
+  emit("A54_ORIGINAL_CLOSEVIEWER_PRE_HIDE phase="..which.." actual_shown=true actual_receiver=StorageViewer")
+ end)
+ if not ok then S.close_observer_error=tostring(why);pcall(emit,"A53_CLOSE_OBSERVER_ERROR "..S.close_observer_error)end
+end
+function viewer_map_hint(v,spot_type,text)
+ if not guard() or S.done or S.failed or S.phase~="close" or v~=S.viewer then return end
+ local ok,why=pcall(function()
+  assert(v and v.binderObject and v.binderObject.object and v.binderObject.object:id()==S.storage and S.close_begin==1 and (S.close_end or 0)==0,"actual original map hint receiver mismatch")
+  assert(type(text)=="string" and #text>0 and #text<=1024 and type(spot_type)=="string","actual original map hint invalid")
+  assert(has_map_spot(S.storage,spot_type)==1,"actual native serializable map spot absent")
+  local count,actual,problem=0,nil,nil
+  level.map_manager():MapLocationsForEach(spot_type,S.storage,function(loc)
+   local pass,err=pcall(function()assert(loc and loc:ObjectID()==S.storage and loc:GetType()==spot_type,"native map identity mismatch");count=count+1;actual=loc:GetHint() end)
+   if not pass then problem=tostring(err)end
+   return false
+  end)
+  assert(not problem and count==1 and actual==text,"actual native map hint identity/count/raw readback mismatch: "..tostring(problem))
+  if S.direction=="deposit" then
+   local expected=string.char(221,237,229,240,227,229,242,232,247,229,241,234,232,233,32,237,224,239,232,242,238,234,32,34,78,111,110,32,83,116,111,112,34)
+   local p=string.find(actual,expected,1,true);assert(p and not string.find(actual,expected,p+#expected,true),"actual original map hint lost/duplicated raw translated item name")
+  else assert(actual==translate("txt_safe_empty_storage"),"actual original empty map hint mismatch") end
+  local hex={};for i=1,#actual do hex[#hex+1]=string.format("%02x",string.byte(actual,i))end
+  S.hint_seen=(S.hint_seen or 0)+1;assert(S.hint_seen==1,"actual duplicate map hint")
+  S.hint_ok=true;emit("A57_ACTUAL_ORIGINAL_MAP_HINT_PASS direction="..S.direction.." storage="..S.storage.." native_spot_count="..count.." raw_len="..#actual.." raw_hex="..table.concat(hex).." original_map_call_completed=true native_hint_equals_original=true")
+ end)
+ if not ok then S.hint_error=tostring(why);pcall(emit,"A57_MAP_HINT_OBSERVER_ERROR "..S.hint_error)end
+end
+function viewer_close_begin(v)close_observe(v,"begin")end
+function viewer_close_end(v)close_observe(v,"end")end
+local function save_ready(a)
+ local s=close_readback(a,"after_close",false)
+ return s.no_receiver and s.gameplay and s.can_save and s.hud and s.timer_ok and s.no_save==false and S.hint_seen==1 and S.hint_ok==true and not S.hint_error and
+     s.close_begin==1 and s.close_end==1 and not s.observer_error and s.stop_value==107 and s.registration_observed==1 and s.registration_mapped and
+     s.server_save_prohibited==false and s.client_save_prohibited==false and
+     s.server_biznes_remove_special_item==false and s.client_biznes_remove_special_item==false and
+     s.server_ui_rukzak_hide==true and s.client_ui_rukzak_hide==true and
+     s.server_ui_rukzak==false and s.client_ui_rukzak==false
+end
+
+local function tick_inner(a)
+ if not op22_a34_autopause.completed() then op22_a34_autopause.gameplay_ready(a);return end
+ safety(a)
+ if S.deadline then assert(time()<=S.deadline,"actual native phase timeout "..S.phase)end
+ if S.next and time()<S.next then return end
+ if S.phase=="waiting" then
+  if not S.native_stop_checked then
+   local section,key="op22_compatibility","legacy_script_dialog_stop"
+   assert(config and config:section_exist(section) and config:line_exist(section,key) and config:r_string(section,key)=="true","actual native stop gate not enabled")
+   assert(type(ui_events.WINDOW_STOP_DIALOG)=="number" and ui_events.WINDOW_STOP_DIALOG==107,"actual native appended STOP symbolic event absent/incorrect")
+   assert(config:line_exist(section,"legacy_safe_text_utf8_permissive") and config:r_string(section,"legacy_safe_text_utf8_permissive")=="true","actual legacy safe text gate not enabled")
+   emit("A57_LEGACY_SAFE_TEXT_GATE_BOUND true")
+   S.native_stop_checked=true;emit("A54_NATIVE_STOP_SYMBOL_BOUND event_value="..ui_events.WINDOW_STOP_DIALOG.." gate=true")
+  end
+  if not op22_a34_autopause.gameplay_ready(a) then return end
+  assert(size(APP.."/savedgames/safe_probe_seed.scop")==3933410,"genuine seed size mismatch")
+  assert((size(TOKEN) and size(POST)) or (not size(TOKEN) and not size(POST)),"partial output/token; no overwrite")
+  assert(not size(FINAL),"withdrawal output exists")
+  if size(POST) then
+   S.direction="withdraw";read_token();assert(a:money()==S.wallet,"cold wallet mismatch");exact_inventory(a,"stored");assert(virtual_count(1)==S.group,"cold actual keyvals group mismatch");local o=storage_live();assert(o and #registered()==1 and registered()[1]==S.storage,"cold actual storage registration mismatch")
+   emit("COLD_KEYVALS_NATIVE_PASS storage="..S.storage.." old_id_absent=true count=1 condition100 section="..SECTION);phase("aim",15000,0);return
+  end
+  S.direction="deposit";S.wallet=a:money();trader_gate(a);assert(#registered()==0,"unexpected existing registered storage")
+  local t=exact_inventory(a,"seed");assert(math.abs(t[TARGET]:condition()-1)<.001 and not a:item_in_belt(TARGET) and not a:item_in_slot(t[TARGET]),"actual target not ordinary ruck item")
+  local p=assert(create("treasure_item",a:position(),a:level_vertex_id(),a:game_vertex_id(),a:id()),"explicit disposable prerequisite creation failed")
+  S.prereq=p.id;assert(p:section_name()=="treasure_item" and p.parent_id==0,"actual new prerequisite identity incorrect");emit("STAGED_SINGLE_AUTHORED_PREREQUISITE treasure_item id="..S.prereq.." no final safe/flags")
+  phase("prereq_wait",10000,500);return
+ end
+ if S.phase=="prereq_wait" then
+  local q=level.object_by_id(S.prereq);if not q then return end
+  exact_inventory(a,"prereq");assert(op22_a34_autopause.gameplay_ready(a),"genuine HUD unavailable");phase("inventory",10000,500);key("kINVENTORY");return
+ end
+ if S.phase=="inventory" then
+  if not menu_inventory() then return end
+  local q=assert(level.object_by_id(S.prereq),"actual owned prerequisite unavailable");assert(q:section()=="treasure_item" and iid(q:parent())==0 and server_object(S.prereq).parent_id==0,"actual prerequisite custody mismatch")
+  phase("spawn_wait",15000,750);emit("NATIVE_EAT_REQUEST exact authored prerequisite with actual native inventory receiver");a:eat(q);return
+ end
+ if S.phase=="spawn_wait" then
+  local r=registered();if #r==0 then return end;assert(#r==1,"unexpected native storage registrations");S.storage=r[1]
+  local q,so=storage_live();if not q then return end
+  assert(a:position():distance_to(so.position)<1.5 and a:money()==S.wallet,"original safe position/wallet mismatch")
+  local old=server_object(S.prereq);local live=level.object_by_id(S.prereq)
+  if (old and old:section_name()=="treasure_item") or (live and live:section()=="treasure_item") or type(storage_raw())~="table" then return end
+  exact_inventory(a,"seed")
+  local mp=m_netpk.get(so);assert(mp:isOk(),"actual SafeBinder native packet unavailable");local data=mp:get()
+  assert(data.fixed_bones=="link" and data.physic_type==0 and math.abs(data.mass-1000)<.01,"actual original safe physics packet mismatch")
+  emit("ORIGINAL_SAFE_PHYSICS_READBACK fixed_bones=link physic_type=0 mass=1000")
+  assert(virtual_count(0)==nil,"original new safe not empty");emit("ORIGINAL_NATIVE_SAFE_SPAWN_PASS id="..S.storage.." registered_afar=true wallet_unchanged=true prerequisite_consumed=true")
+  phase("aim",16000,500);return
+ end
+ if S.phase=="aim" then if op22_a34_autopause.gameplay_ready(a) then aim(a) end;return end
+ if S.phase=="opening" then
+  local v=top_view();if not v then return end
+  assert(has_info("save_prohibited") and has_info("biznes_remove_special_item") and has_info("ui_rukzak"),"original StorageViewer constructor flags missing")
+  S.group=actual_group(v,S.direction);emit("REAL_STORAGE_UI_OPEN id="..S.storage.." actual_group="..S.group.." section="..SECTION)
+  get_console():execute("screenshot op22_a34_"..S.direction.."_open");phase("filter",12000,500);return
+ end
+ if S.phase=="filter" or S.phase=="filter_hover" or S.phase=="filter_open" or S.phase=="filter_row_wait" or S.phase=="filter_row_hover" or S.phase=="scroll" or S.phase=="first_hover" or S.phase=="first" or S.phase=="double" then
+  local v=assert(top_view(),"actual original storage UI lost");local ctl=S.direction=="deposit" and v.actor_inv or v.storage_inv;local l=ctl.list
+  if S.phase=="filter" then
+   local i=find_row(v,l,S.direction)
+   if i then S.index=i;l:ScrollToPos(i);phase("scroll",8000,400);return end
+   assert(ctl.filter.index~=S.group,"intended actual row missing from correct filter")
+   prepare_click(v,ctl.filter,v,"filter");phase("filter_hover",8000,0);return
+  end
+  if S.phase=="filter_hover" then
+   if not hover_ready(v,ctl.filter,v,"filter") then return end
+   click_hovered(v,ctl.filter,v,"filter");S.pending_click=nil;phase("filter_open",8000,400);return
+  end
+  if S.phase=="filter_open" then
+   local f=ctl.filter.list_frame;assert(f and f:IsShown(),"actual filter dropdown not open");local row=f.list:GetItem(S.group)
+   assert(row and row.desc==translate("txt_safe_filter_"..S.group),"actual filter row label mismatch");f.list:ScrollToPos(S.group);phase("filter_row_wait",8000,400);return
+  end
+  if S.phase=="filter_row_wait" then
+   local f=ctl.filter.list_frame;assert(f and f:IsShown(),"actual filter dropdown closed");local row=f.list:GetItem(S.group)
+   assert(row and row.desc==translate("txt_safe_filter_"..S.group),"actual filter row changed after scroll");prepare_click(v,row,f.list,"filter_row");phase("filter_row_hover",8000,0);return
+  end
+  if S.phase=="filter_row_hover" then
+   local f=ctl.filter.list_frame;assert(f and f:IsShown(),"actual filter dropdown closed");local row=f.list:GetItem(S.group)
+   assert(row and row.desc==translate("txt_safe_filter_"..S.group),"actual prepared filter row changed");if not hover_ready(v,row,f.list,"filter_row") then return end
+   click_hovered(v,row,f.list,"filter_row");S.pending_click=nil;phase("filter",8000,500);return
+  end
+  if S.phase=="scroll" then
+   local row=row_data(v,S.direction,l,S.index);assert(row,"actual exact row changed before native click");prepare_click(v,row,l,S.direction.."_row");phase("first_hover",5000,0);return
+  end
+  if S.phase=="first_hover" then
+   local row=row_data(v,S.direction,l,S.index);assert(row and not v.shiftPressed and not v.controlPressed,"actual prepared row/modifier changed")
+   if not hover_ready(v,row,l,S.direction.."_row") then return end
+   emit("A51_REAL_ROW_HOVER index="..S.index.." focus="..tostring(l:GetFocusedItem()).." selected="..tostring(l:GetSelectedItem()).." section="..SECTION)
+   get_console():execute("screenshot op22_a51_"..S.direction.."_row_hover");S.hover_screenshot_frame=device().frame;phase("first",5000,0);return
+  end
+  if S.phase=="first" then
+   local row=row_data(v,S.direction,l,S.index);assert(row and not v.shiftPressed and not v.controlPressed,"exact row or modifier invalid")
+   if device().frame==S.hover_screenshot_frame then return end
+   assert(hover_ready(v,row,l,S.direction.."_row"),"actual row hover lost before first click")
+   S.click_time=time();S.click_frame=device().frame;S.callback_count=0;local before=l:GetSelectedItem();click_hovered(v,row,l,S.direction.."_row")
+   local after=l:GetSelectedItem();emit("A51_NATIVE_FIRST_SELECTION before="..tostring(before).." after="..tostring(after).." expected="..S.index.." hover="..tostring(row:IsCursorOverWindow()).." focus="..tostring(l:GetFocusedItem()))
+   assert(after==S.index and row_data(v,S.direction,l,S.index),"first actual native click did not select exact row")
+   S.phase="double";S.next=nil;S.deadline=S.click_time+200;return
+  end
+  if device().frame==S.click_frame then return end
+  local row=row_data(v,S.direction,l,S.index)
+  assert(row and l:GetSelectedItem()==S.index and time()-S.click_time<200,"exact distinct-frame native doubleclick timing/row not proven")
+  assert(hover_ready(v,row,l,S.direction.."_row"),"actual row hover lost during native doubleclick");click_hovered(v,row,l,S.direction.."_row");S.pending_click=nil;assert(S.callback_count==1 and not S.failed,"original native registered transfer callback absent");phase("transfer_wait",10000,600);return
+ end
+ if S.phase=="transfer_wait" then
+  local v=assert(top_view(),"actual storage UI closed before readback")
+  if S.direction=="deposit" then
+   local old=server_object(TARGET);if old and old:section_name()==SECTION then return end
+   exact_inventory(a,"stored");assert(virtual_count(1)==S.group and v.binderDataSize==string.len(SECTION)+12,"actual virtual deposit/capacity mismatch")
+   emit("ORIGINAL_VIRTUAL_DEPOSIT_PASS old_id="..TARGET.." removed=true count=1 condition100 section="..SECTION)
+  else
+   if virtual_count(0)~=nil then return end
+   local _,q=exact_inventory(a,"withdrawn");assert(q and math.abs(q:condition()-1)<.001,"actual new item condition differs")
+   S.new_id=q:id();assert(v.binderDataSize==0,"actual virtual capacity not cleared")
+   emit("ORIGINAL_VIRTUAL_WITHDRAW_PASS old_id="..TARGET.." new_id="..S.new_id.." parent0=true condition100 count1 storage_empty=true")
+  end
+  get_console():execute("screenshot op22_a34_"..S.direction.."_result")
+  assert(v==top_view() and not S.close_requested,"actual visible storage receiver not exact or already dispatched")
+  local k=DIK_keys.DIK_ESCAPE;assert(type(k)=="number" and key_state(k)==false,"native ESC not available")
+  assert(type(v.OnKeyboard)=="function" and v:GetHolder(),"actual original receiver/holder unavailable")
+  phase("close",18000,0);S.close_requested=true;close_readback(a,"before_original_receiver",true)
+  emit("A53_ORIGINAL_REAL_RECEIVER_ESC_DISPATCH once frame="..device().frame.." dik="..k.." no_direct_close_callback")
+  local ok,res=pcall(function()return v:OnKeyboard(k,ui_events.WINDOW_KEY_PRESSED)end)
+  emit("A53_ORIGINAL_REAL_RECEIVER_RETURN ok="..tostring(ok).." consumed="..tostring(res));assert(ok and res==true,"actual original receiver did not consume ESC")
+  close_readback(a,"immediate_after_receiver",true);return
+ end
+ if S.phase=="close" then
+  if not save_ready(a) then return end
+  assert(a:money()==S.wallet,"actual wallet changed unexpectedly")
+  if S.direction=="deposit" then
+   exact_inventory(a,"stored");assert(virtual_count(1)==S.group and not size(POST),"actual persisted keyvals mismatch")
+   emit("NATIVE_NAMED_SAVE_REQUEST safe_probe_post");get_console():execute("save safe_probe_post")
+  else
+   exact_inventory(a,"withdrawn");assert(virtual_count(0)==nil and not size(FINAL),"actual post withdrawal state mismatch")
+   emit("NATIVE_NAMED_SAVE_REQUEST safe_probe_withdrawn");get_console():execute("save safe_probe_withdrawn")
+  end
+  phase("save_wait",20000,750);return
+ end
+ if S.phase=="save_wait" then
+  local n=size(S.direction=="deposit" and POST or FINAL);if not n or n<100000 then return end
+  if S.last_size~=n then S.last_size=n;later(750);return end
+  if S.direction=="deposit" then write_token();emit("DEPOSIT_SAVE_PUBLISHED bytes="..n.." cold reload required")
+  else emit("COLD_WITHDRAW_SAVE_PUBLISHED bytes="..n.." new_id="..S.new_id.." actual virtual state passed")end
+  S.done=true;return
+ end
+end
+function tick(a)
+ if not guard() then return end
+ if S.move_key and device().frame~=S.move_frame then
+  local k=S.move_key;S.move_key=nil;local ok=pcall(level.release_action,k)
+  if not ok then S.failed=true;emit("INCONCLUSIVE native movement release failed");return end
+ end
+ if S.done or S.failed then return end
+ if op22_a34_autopause.failed() then S.failed=true;emit("INCONCLUSIVE original autopause failed");return end
+ local ok,err=xpcall(function()tick_inner(a)end,(debug and debug.traceback) or tostring)
+ if not ok then if S.move_key then pcall(level.release_action,S.move_key);S.move_key=nil end;S.failed=true;emit("INCONCLUSIVE "..tostring(err):gsub("[\r\n]+"," | "))end
+end

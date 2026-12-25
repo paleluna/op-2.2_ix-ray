@@ -1,0 +1,55 @@
+{
+  "status": "ACTUAL_WAVE15_SATIETY_PASSIVE_INCONCLUSIVE",
+  "scope": "Actual exact staged native build and fresh immutable seed load; passive inventory/equipped-restoration-source gate aborted before any rate measurement. No satiety health or power rate runtime claim; no confirmed gameplay defect. No fixture input, items, actor setters, or save.",
+  "fixture": "pending-candidates/legacy-satiety/satiety_passive_fixture.py",
+  "profile": "passive-home-rat25",
+  "native": {
+    "chain_sha": "0611b6fa4ba9a41207b15ed971877b91a0fc547b359b07bb2a7907b39f639ff7",
+    "stage_sha": "21af6860eb7b87c9041e1995c60111a791fcd2990f4d087b39550950a29fa3d4",
+    "verified_sha": "f305f513f404271c59acd33c199089e35ead67320fd778c81a09c35a8897ef52",
+    "patch": "wave15-frozen97-native-patch-groups-shotgun-slot14-satiety-outfit-repair",
+    "engine_sha": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "game_sha": "0a86a1a3098abc2bdfb567cb5af35f2e737b9d0d88056d66daf3e204a051eaa2",
+    "lua_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c"
+  },
+  "seed_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "raw_input_hp": 0.39644449949264526,
+  "raw_actor_owned": {
+    "1": "device_torch",
+    "2": "device_pda",
+    "39450": "wpn_pm"
+  },
+  "live_schema_sha": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+  "live_system_sha": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+  "clone_schema_sha": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+  "clone_system_sha": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+  "manifest_sha": "6eeefe8e7f5adfe64f3df18f80e041e56d61d80fe2eac6fbcdc8e882fd5a1803",
+  "probe_sha": "6f563556b79336747c8fa919b9b69cc6bcdb654245ab25e5bfa53f088e705d9e",
+  "runtime_log_sha": "1e245215004810817c4f529077cbd69a4e6e61ded8f3a8b3e820ef7c89b5fa09",
+  "runner_sha": "16e273fc2c6f5a5b3123d4c17320c7daacb1e2ce4fe907d07b57feda906c0551",
+  "runner": {
+    "native_exit_code": 0,
+    "natural_exit": true,
+    "ended_by_test": false,
+    "termination_reason": "natural_exit",
+    "elapsed_seconds": 101.9,
+    "dltx_errors": 0,
+    "callback_errors": 0,
+    "lua_runtime_errors": 0,
+    "stack_frames": 0,
+    "exact_pid": 18308,
+    "graceful_close_verified": true
+  },
+  "terminal": [
+    "SATIETY_PASSIVE_PARTIAL reason=inventory_changed_or_equipped_restore_source hp=0.425611287 satiety=0.890090883 power=1.000000000 native_hits=0 samples=0 no_input=true no_actor_setters=true no_items=true no_save=true"
+  ],
+  "rate_result": null,
+  "samples": [],
+  "external_checker_exit_code": 0,
+  "live_tree_unchanged": true,
+  "clone_tree_unchanged": true,
+  "seed_unchanged": true,
+  "no_new_save": true,
+  "actual_inventory_count_or_ids_not_logged": true,
+  "next": "Compare actual actor-owned IDs, native belt/outfit state and authoritative CSE inventory in independent slot14 diagnostic; do not lower or bypass this passive safety gate. No retry until cause proven."
+}

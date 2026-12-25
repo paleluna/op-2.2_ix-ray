@@ -1,0 +1,21 @@
+diff --git a/gamedata/configs/system.ltx b/gamedata/configs/system.ltx
+--- a/gamedata/configs/system.ltx
++++ b/gamedata/configs/system.ltx
+@@ -424,4 +424,5 @@
+ legacy_hud_condition = true ; Original OP HUD visibility and condition rules are independent.
+ legacy_food_psy_health = true ; Original OP consumables may restore signed psy-health immediately.
+ legacy_satiety = true ; Original OP flat power and signed satiety health recovery.
+-legacy_shotgun_slot = true ; OP inventory slot 13, physical IX slot 14; original keys 4-7.
++legacy_shotgun_slot = true ; OP inventory slot 13, physical IX slot 14; original keys 4-7.
++legacy_quick_slots = true ; Five original OP quick-slot references, separate from modern IX slots.
+diff --git a/gamedata/configs/ixray_settings/default_controls_soc.ltx b/gamedata/configs/ixray_settings/default_controls_soc.ltx
+--- a/gamedata/configs/ixray_settings/default_controls_soc.ltx
++++ b/gamedata/configs/ixray_settings/default_controls_soc.ltx
+@@ -2,3 +2,7 @@
+ bind map kM
+ bind_gamepad use_bandage cDPAD_LEFT
+ bind_gamepad use_medkit cDPAD_RIGHT
++bind use_quick_slot0 kINSERT
++bind use_quick_slot1 kHOME
++bind use_quick_slot2 kDELETE
++bind use_quick_slot3 kEND

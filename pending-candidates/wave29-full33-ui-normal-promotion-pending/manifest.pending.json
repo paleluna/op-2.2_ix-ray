@@ -1,0 +1,93 @@
+{
+  "status": "HOLD_SOURCE_ONLY_EXACT_FULL33_PROMOTION_PLAN_PENDING_COMPLETE_ACTUAL_NATIVE_VISUAL_QUALIFICATION_NO_REGISTER_NO_STAGE_NO_COMMIT",
+  "source_full33_manifest_sha256": "b90fc1fceea388446f5d4babfffd3d06b457fe0013aeb727c18ad5e3ad91411d",
+  "p1_normal_registered_sha256": "954e1124be94befd58786031f96fc05c2068d3f28220d8a0e2e41bfa59ccde29",
+  "p1_pristine_stage_sha256": "69122988dbe61da8c034fa9e93df72922c173f6fdba176d8ffb7cac45903d093",
+  "prior_patch_inventory": {
+    "path": "pending-candidates/wave29-full33-ui-normal-promotion-pending/PRIOR_PATCH_INVENTORY_415.json",
+    "sha256": "8383f08b463e85f856637b682f47edf207cdb149980cf450df4ff7f1b99eefd1",
+    "count": 415,
+    "current_exact": true
+  },
+  "prior_order_sha256": "89a85f8cf6f54a9483da5a10b1f57ee53732b55f68b942641301e1907c68a829",
+  "root_manifest_sha256": "b9c9d72bcd71c39b624ba894307016a023688adf59b5bca4f4cc2f4e43311a81",
+  "prior_native_groups": 126,
+  "prior_native_paths": 206,
+  "prior_native_operations": 385,
+  "prior_gamedata_groups": 65,
+  "prospective_native_groups": 127,
+  "prospective_native_paths": 206,
+  "prospective_native_operations": 389,
+  "prospective_gamedata_groups": 66,
+  "prospective_patch_files": 419,
+  "native": {
+    "pending_manifest": "pending-candidates/wave29-full33-ui-normal-promotion-pending/NATIVE_MANIFEST.pending.json",
+    "sha256": "3ecdd6f35a03847cb55cf859c2027c6e2ccd9c107266067e64b6c5993166902c",
+    "exact_candidate_patch": "pending-candidates/wave29-original-ui-full33-bridge-source-v2/candidate.patch",
+    "patch_sha256": "df7add6e2a4803a0e67da3f4b47edce88020b38d20edc93350aeefcfd719f100",
+    "canonical_manifest_name_if_qualified": "patches/NATIVE_LEGACY_UI_PROFILE_FULL_ROSTER.json",
+    "canonical_patch_name_if_qualified": "patches/op22-native-legacy-ui-profile-full-roster.patch",
+    "current_four_temporary_postimages_exact": true
+  },
+  "gamedata": {
+    "pending_manifest_path": "pending-candidates/wave29-full33-ui-normal-promotion-pending/GAMEDATA_MANIFEST.pending.json",
+    "pending_manifest_sha256": "2c472df3aba33fd790ff3d6c6bc6b70140e0c4bc3987a08cddfd839898c2d384",
+    "pending_patch_path": "pending-candidates/wave29-full33-ui-normal-promotion-pending/gamedata_full33.pending.patch",
+    "patch_sha256": "91b535ffc5f9a9b5cc6943f56595347f804dd45b40a1469e7f2f77508a5f9845",
+    "canonical_manifest_name_if_qualified": "patches/GAMEDATA_ORIGINAL_UI_PROFILE_GEOMETRY_FULL_ROSTER.json",
+    "canonical_patch_name_if_qualified": "patches/op22-gamedata-original-ui-profile-geometry-full-roster.patch",
+    "replay_357_exact": true
+  },
+  "aliases": {
+    "app": "_appdata_ixray_wave29_full33_ui_normal_a01",
+    "scripts": "_op22_wave29_full33_ui_normal_scripts_a01",
+    "config": "_op22_wave29_full33_ui_normal_configs_a01",
+    "fsgame": "fsgame_wave29_full33_ui_normal_a01.ltx"
+  },
+  "scripts": {
+    "source": "_op22_wave29_p1_ui_normal_scripts_a01",
+    "count": 704,
+    "canonical_before": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "canonical_after": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "exact_delta": []
+  },
+  "config": {
+    "source": "_op22_wave29_p1_ui_normal_configs_a01",
+    "source_count": 5319,
+    "canonical_before": "bf55b455b022314966078274877dffe1d60e7ab7c5e638fdfa58ae31569d4d2a",
+    "target_count": 5675,
+    "canonical_after": "5ed6e8f1b6ee39dde58eb5d156d4f273a5d3549b592a678faaf80de2f1358f9b",
+    "added_count": 356,
+    "sole_system_gate_delta": {
+      "pre_sha256": "3efabaccd19c243a581dfee969b89c4f5127c856977a91ecb65f47a7ac6b594c",
+      "post_sha256": "9609aaa4656d3d906e63dea973d4cfd867e32fef89e4416f2696ee3d270886c3",
+      "payload": "pending-candidates/wave29-original-ui-full33-bridge-source-v1/system.ltx",
+      "one_new_gate": "legacy_ui_profile_full_roster = true only"
+    },
+    "full_intro_sha256": "9132f50b29600b093cfe468d35f70799b105ffdbdf8f844d7b8e64989cccb44f",
+    "pristine_params_sha256": "f46c0b94fb18a00c53db754d17b3031ede236707b832b23a25e0d7255d6eaaaf"
+  },
+  "fsgame": {
+    "payload": "pending-candidates/wave29-full33-ui-normal-promotion-pending/fsgame_wave29_full33_ui_normal_a01.ltx",
+    "sha256": "c01e9df62f340ee862920343cdb243c3d903263c8fcea57eae49177d8bf83f51",
+    "source": "fsgame_wave29_p1_ui_normal_a01.ltx",
+    "source_sha256": "2b2062b53d3aa3e5ff23dd22b010f6dd1c01cd837b2631607575921a6d6bcb78",
+    "reverse_exact": true
+  },
+  "user_seed": {
+    "payload": "pending-candidates/wave29-full33-ui-normal-promotion-pending/user.ltx",
+    "sha256": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64",
+    "scope": "original seven preference lines default_hud/default_medium, not a save or runtime cfg"
+  },
+  "required_actual_before_any_registration": [
+    "Actual pure Full33 bin exact 58 PE/PDB and independent source/model review",
+    "Full extension data with gate absent, actual 2+3 native roster, default selected pair/atlas/P1 scale preservation",
+    "Actual gate-on 18/15 roster and all 16 case warm selection/Cancel/Apply/geometry/atlas/visual/custody/cfg tests; representative original geometry every layout family; all actual full roster native atlas load including original zero/OOB cases",
+    "Actual separate cold jobs for selected style persistence and original cold message layouts cop_v2/serafim (no hot log reset); if test-only native observer used, separate pure binary poststrip build and real smoke",
+    "Every actual review receipt exact and failures resolved or profile scope explicitly held, no unsupported qualification claim; user/root explicit GO after final review"
+  ],
+  "native_actual_stage_sha256": null,
+  "actual_runtime_receipts": null,
+  "do_not_modify_normal_prior_or_original": true,
+  "no_git_commit_push": true
+}

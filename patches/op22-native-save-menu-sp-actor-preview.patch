@@ -1,0 +1,119 @@
+--- a/src/xrGame/alife_object_registry.h
++++ b/src/xrGame/alife_object_registry.h
+@@ -25,7 +25,7 @@
+ 			void					save					(IWriter &memory_stream, CSE_ALifeDynamicObject *object, u32 &object_count);
+ 
+ public:
+-	static	CSE_ALifeDynamicObject	*get_object				(IReader &file_stream);
++	static	CSE_ALifeDynamicObject	*get_object				(IReader &file_stream, bool single_actor_preview = false);
+ 
+ public:
+ 									CALifeObjectRegistry	(const char* section);
+--- a/src/xrGame/alife_object_registry.cpp
++++ b/src/xrGame/alife_object_registry.cpp
+@@ -10,6 +10,10 @@
+ #include "alife_object_registry.h"
+ #include "ai_debug.h"
+ #include "xrServer_Objects_ALife_Items.h"
++#include "actor_mp_server.h"
++#include "../xrEngine/IGame_Persistent.h"
++#include <cmath>
++#include <cstring>
+ 
+ CALifeObjectRegistry::CALifeObjectRegistry	(const char* section)
+ {
+@@ -94,7 +98,32 @@
+ 	Msg							("* %d objects are successfully saved",object_count);
+ }
+ 
+-CSE_ALifeDynamicObject *CALifeObjectRegistry::get_object		(IReader &file_stream)
++// Exact v137 CSE_ALifeCreatureActor::UPDATE_Write wire shape, including
++// M_UPDATE. CSE_ActorMP always emits 38 bytes instead. Reject unknown or
++// malformed shapes rather than routing them through a different decoder.
++static bool is_sp_actor_preview_update(const NET_Packet& packet)
++{
++	constexpr u32 base_size = 63;
++	if (packet.B.count < base_size)
++		return false;
++	float health = 0.f;
++	std::memcpy(&health, packet.B.data + sizeof(u16), sizeof(health));
++	if (!std::isfinite(health))
++		return false;
++	u16 body_count = 0;
++	std::memcpy(&body_count, packet.B.data + 61, sizeof(body_count));
++	if (body_count == 0)
++		return packet.B.count == base_size;
++	if (body_count == 1)
++		return packet.B.count == base_size + 1 + 5 * sizeof(Fvector) + 4 * sizeof(float);
++	if (packet.B.count < base_size + 1)
++		return false;
++	const u32 dead_size = 24u + u32(packet.B.data[base_size]) * body_count;
++	return dead_size <= sizeof(CSE_ALifeCreatureActor::m_DeadBodyData) &&
++		packet.B.count == base_size + 1 + dead_size;
++}
++
++CSE_ALifeDynamicObject *CALifeObjectRegistry::get_object		(IReader &file_stream, bool single_actor_preview)
+ {
+ 	NET_Packet				tNetPacket;
+ 	u16						u_id;
+@@ -123,7 +152,20 @@
+ 	file_stream.r			(tNetPacket.B.data,tNetPacket.B.count);
+ 	tNetPacket.r_begin		(u_id);
+ 	R_ASSERT2				(M_UPDATE==u_id,"Invalid packet ID (!= M_UPDATE)");
+-	tpALifeDynamicObject->UPDATE_Read(tNetPacket);
++	// A cold ALife save preview can get CSE_ActorMP from the shared factory.
++	// MP STATE_Read delegates to SP, but the MP UPDATE wire protocol differs.
++	// Preserve factory ownership; only exact v137 SP-shaped UPDATE packets
++	// qualify. Never change global game type or the normal live load path.
++	CSE_ActorMP* mp_actor_preview = single_actor_preview && g_pGamePersistent &&
++		g_pGamePersistent->GameType() == eGameIDNoGame &&
++		tpALifeDynamicObject->ID == 0 && tpALifeDynamicObject->ID_Parent == u16(-1) &&
++		tpALifeDynamicObject->m_wVersion == 137 && xr_strcmp(s_name, "actor") == 0 &&
++		is_sp_actor_preview_update(tNetPacket)
++		? dynamic_cast<CSE_ActorMP*>(tpALifeDynamicObject) : nullptr;
++	if (mp_actor_preview)
++		mp_actor_preview->CSE_ALifeCreatureActor::UPDATE_Read(tNetPacket);
++	else
++		tpALifeDynamicObject->UPDATE_Read(tNetPacket);
+ 	// Only after legacy STATE and the separately bounded UPDATE have both
+     // been parsed, normalize actual item entities for current native Lua
+     // STATE_Write/Read and live updates (including Exo and old v135 saves).
+--- a/src/xrGame/saved_game_wrapper.cpp
++++ b/src/xrGame/saved_game_wrapper.cpp
+@@ -131,6 +131,10 @@
+ 		return;
+ 	}
+ 
++	// valid_saved_game consumed the two magic/version u32s. Re-read only
++	// the version, leaving the same cursor before source_count.
++	stream->seek(sizeof(u32));
++	const u32 preview_outer_version = stream->r_u32();
+ 	u32							source_count = stream->r_u32();
+ 	void						*source_data = xr_malloc(source_count);
+ 	const xr_scope_exit FreeSource([&] { xr_free(source_data); });
+@@ -139,6 +143,16 @@
+ 
+ 	IReader						reader(source_data,source_count);
+ 	m_dev_mode = read_dev_mode(reader);
++	bool current_sp_preview_format = false;
++	if (preview_outer_version == 6)
++	{
++		IReader* preview_header = reader.open_chunk(ALIFE_CHUNK_DATA);
++		if (preview_header)
++		{
++			current_sp_preview_format = preview_header->length() == sizeof(u32) && preview_header->r_u32() == 6;
++			preview_header->close();
++		}
++	}
+ 
+ 	{
+ 		CALifeTimeManager		time_manager(alife_section);
+@@ -150,7 +164,7 @@
+ 		R_ASSERT2				(reader.find_chunk(OBJECT_CHUNK_DATA),"Can't find chunk OBJECT_CHUNK_DATA!");
+ 		u32						count = reader.r_u32();
+ 		VERIFY					(count > 0);
+-		CSE_ALifeDynamicObject	*object = CALifeObjectRegistry::get_object(reader);
++		CSE_ALifeDynamicObject	*object = CALifeObjectRegistry::get_object(reader, current_sp_preview_format);
+ 		VERIFY					(object->ID == 0);
+ 		CSE_ALifeCreatureActor	*actor = smart_cast<CSE_ALifeCreatureActor*>(object);
+ 		VERIFY					(actor);

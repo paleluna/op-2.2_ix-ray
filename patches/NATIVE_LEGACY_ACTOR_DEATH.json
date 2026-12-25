@@ -1,0 +1,30 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "605c974dd26ad0bbfd1813a9d1a2e1218d5c31cdba00245f64cf768846c46e1c",
+  "requires_native_patches": [
+    {
+      "name": "gameover-diagnostic",
+      "manifest_sha256": "f9fa34cf8897bddd7a6b93896c5de500e065c0763f76bd0477d5ead59740f0f2",
+      "patch_sha256": "6e95e5f585e18b577d1ff3403bba676d38e069f1b15f557ac4189e998c772cb9"
+    }
+  ],
+  "files": [
+    {
+      "file": "src/xrGame/Entity.cpp",
+      "before_sha256": "d79b7cf59d583913746c56d2582dea2c6d819f97a87d0481596a77ab10949315",
+      "after_sha256": "58622ff71812ee0cf80454030a618a27aa9bc1138f14b4d17d326e49ccc4e2b2"
+    }
+  ],
+  "scope": "Single-player actor only, preserve isGodMode branch, registered callback, explicit bypass, RegisterPlayerDeath/use_HolderEx ordering. Default absent or false preserves existing IX behavior. With true and absent callback after detach, guard already completed death then fall through existing killer/death time/GE_DIE path. No direct CActor::Die or tutorial call.",
+  "status": "EXACT_SOURCE_PREIMAGE_AND_POSTIMAGE_CREATED_MSVC_EXTRACTED_MODEL_PASS_19_RUNTIME_PENDING",
+  "focused_model": {
+    "status": "exact extracted MSVC release-style model PASS; actual engine runtime pending",
+    "output": "PASS 19 exact extracted KillEntity modeled cases",
+    "candidate_entity_sha256": "58622ff71812ee0cf80454030a618a27aa9bc1138f14b4d17d326e49ccc4e2b2",
+    "candidate_system_sha256": "0bdfee093403d7e9fdc86325d506011e8c2da6bb41ce105a4435483a6c8ebb0c",
+    "extracted_function_sha256": "63c4ef012de448a550bce78261a1ad84374c319261559ee249d96ec7b16ff514",
+    "probe_cpp_sha256": "89cb8c2d83f6577a4496ab9ffe590346a8d035f235f34cc6bc2f6d219dabbf01",
+    "probe_exe_sha256": "a33b1a34d41de6e35794f5dd17f5cecae87c99f156a5e1fb0a8e67fdb6b9c819",
+    "sources_unchanged": true
+  }
+}

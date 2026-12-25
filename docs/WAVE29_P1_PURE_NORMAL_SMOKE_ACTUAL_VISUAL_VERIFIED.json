@@ -1,0 +1,81 @@
+{
+  "status": "PASS_ACTUAL_PURE_P1_NO_OBSERVER_DEFAULT_HUD_CLOCK_VISUAL_NATIVE_SMOKE",
+  "source_manifest_sha256": "dbd6b6e8eafdc395c8faf829c1d024ff1c590eb8f0b61ea35ca5e196cf6de7d9",
+  "actual_stage_receipt_sha256": "ae84784a4f9607a9b322cb6bbc260f1113ba6825a0c81fff402ec60d7a453612",
+  "actual_run_status_sha256": "f74a1912529375aaad02beea30c251c77972bd3555a1bbe4a869c8ae3ed06175",
+  "actual_probe_sha256": "a0df5a7b6bca52247a53737e04fa9f4b7d28975c29d180191bd9bc57172472b9",
+  "official": {
+    "frames": 300,
+    "errors": 0,
+    "exit_code": 0,
+    "natural_exit": true,
+    "elapsed_seconds": 36.3626846
+  },
+  "native_pure_no_observer": true,
+  "native_profile_pair": [
+    "default_hud",
+    "default_medium"
+  ],
+  "native_roster": [
+    2,
+    3
+  ],
+  "native_scale_registry_count": 9,
+  "native_art_alias_on": true,
+  "native_actor_17": true,
+  "native_screenshot_clock_frames": [
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_p1_puresmoke_a01\\screenshots\\ss_denis_12-25-26_00-29-57_(Кордон)_1.png",
+      "sha256": "32feab441186d94bd6793b6264b6353ef74bace99d41aa64e3febb9f777d6ce9",
+      "width": 1920,
+      "height": 1080,
+      "marker_frame": null,
+      "native_readback_clock": null,
+      "actual_visual_clock": null,
+      "visual_reviewed": false,
+      "observation": "Separate actual original autopause capture, not used as clock proof"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_p1_puresmoke_a01\\screenshots\\ss_denis_12-25-26_00-29-59_(Кордон)_2.png",
+      "sha256": "a6efadf8f0526c76e751913eb96ab1e4fea8c0922d636a87a16ba0e2d531c376",
+      "width": 1920,
+      "height": 1080,
+      "marker_frame": 176,
+      "native_readback_clock": "08:23",
+      "actual_visual_clock": "08:23",
+      "visual_reviewed": true,
+      "observation": "Actual original default_hud rectangular bronze minimap and yellow 08:23 clock at expected logical (21,141), rendered around screen x39,y202; five empty quick panels, native shotgun/ammo/HP HUD, no debug observer bar"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_p1_puresmoke_a01\\screenshots\\ss_denis_12-25-26_00-30-00_(Кордон)_3.png",
+      "sha256": "e32633524be04ed2cc5a8e856688a79bbe8954c5ea7d0f14710afc808a5a92d0",
+      "width": 1920,
+      "height": 1080,
+      "marker_frame": 221,
+      "native_readback_clock": "08:23",
+      "actual_visual_clock": "08:23",
+      "visual_reviewed": true,
+      "observation": "Actual original default_hud rectangular bronze minimap and yellow 08:23 clock at expected logical (21,141), rendered around screen x39,y202; five empty quick panels, native shotgun/ammo/HP HUD, no debug observer bar"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_p1_puresmoke_a01\\screenshots\\ss_denis_12-25-26_00-30-02_(Кордон)_4.png",
+      "sha256": "433e6c7bb181c4eb3d813994dca18fd4974750988b69fc4eb0322a0f0a365bdc",
+      "width": 1920,
+      "height": 1080,
+      "marker_frame": 266,
+      "native_readback_clock": "08:23",
+      "actual_visual_clock": "08:23",
+      "visual_reviewed": true,
+      "observation": "Actual original default_hud rectangular bronze minimap and yellow 08:23 clock at expected logical (21,141), rendered around screen x39,y202; five empty quick panels, native shotgun/ammo/HP HUD, no debug observer bar"
+    }
+  ],
+  "seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+  "unchanged_seed_only": true,
+  "actual_user_ltx_sha256": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64",
+  "scope": [
+    "Actual pure binary default-hud clock visible at 3 native known frames/time readbacks, no native observer/debug strip; all same 08:23, not minute-transition proof in this short run",
+    "Prior observer Cordon and Exo actual natural minute-transition verified separately, previous actual P1 scale original Cancel/Apply raw/cfg and visual separate",
+    "No positive radiation/detector/overload or low-charge warning claim, no full33 roster or full campaign, no physical SDL input",
+    "No new saves or mutations, actual native snapshots only"
+  ]
+}

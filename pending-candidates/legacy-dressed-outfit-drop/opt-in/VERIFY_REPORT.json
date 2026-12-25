@@ -1,0 +1,49 @@
+{
+  "result": "EXACT_WAVE17_LEGACY_DRESSED_OUTFIT_DROP_OPT_IN_REVISION_REPLAY_PASS_UNBUILT",
+  "supersedes_source_candidate": "0a8a7cb846b5707b4fa2d96af2bf88730293223dc1c2707b05c456de28a276a4",
+  "native_patch_sha256": "bffce9bef5cf79dd8808163ac2ac7819a22529ebd0ba6c6cbb15f2297a693d35",
+  "native_files": [
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase.h",
+      "before_sha256": "c37a90b538b80c9f8907e369855dfb5c36fa553b7aff7e4a1d2db41131905d63",
+      "after_sha256": "6ecc0b9531af5d6323168a6e8663d4bdad962a71a70c10dc5f123cfb1b27d833"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase.cpp",
+      "before_sha256": "d17b308420297867c35fc2c53613f9dabfe07b53f7e2aa90f23bad13c4ad4257",
+      "after_sha256": "0c7a7518e04a947e4b6f9eacb0949f19fdc13783383ae39e48cc27ddf0d74a32"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_props.cpp",
+      "before_sha256": "d71d38005366ade2230cb20e28dd5a065507c5d426089010ac8c8726976b899b",
+      "after_sha256": "6e3cfda04d2ff2557c4b673cafc1b2cf5ee2cbfef61bd6883a90f6c1c9b726fa"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_callbacks.cpp",
+      "before_sha256": "7b8bcdc8cd40ad4f2b98603392062b67e74e3753981a8de695a866061d04eca6",
+      "after_sha256": "f59f0a0761d0e3a068e9b170196783012af4ad6664afaf49dc1203d2f91ede85"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_events.cpp",
+      "before_sha256": "8dec51a4d8f1512ea4d264218fd963bedbfc9c978e8ee9769df3bbc3a28f7f12",
+      "after_sha256": "d7e42905301898fdc7a8f55fca40dc397002509b0bb06a3d4dea5d3ebb9f7fb5"
+    }
+  ],
+  "gamedata_patch_sha256": "ee827b85620932d00ad8281d2f7fe34c009279af90eb1fab7d2321138c79ca0d",
+  "gamedata_files": [
+    {
+      "file": "gamedata/configs/system.ltx",
+      "before_sha256": "e315f7955f866b9d96dabb2d1f396b2e26c17a0344727c71272bc1f115a92a43",
+      "after_sha256": "fdf26bc3a8ffb3ac667d4033e1a6d2a377394744b4d603b397740bc70fad2864"
+    }
+  ],
+  "isolated_wave17_config_before_sha256": "e315f7955f866b9d96dabb2d1f396b2e26c17a0344727c71272bc1f115a92a43",
+  "live_config_checked_unchanged_sha256": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+  "opt_in_scope_cases": 131072,
+  "absent_false_no_op_cases": 122880,
+  "enabled_complete_scope_count": 1,
+  "original_prior_source_proof_sha256": "e30a32200237285e9473efe6d02669abb749cb0d2c7e5461ce25664119b45d60",
+  "limits": "All five previous guarded routes preserved; only dedicated opt-in gating added. No source/live/isolated game changes, no native build/runtime, no modern/other inventory or direct script forced-drop restriction.",
+  "native_manifest_sha256": "3409365f8f51c00029898bda4af4bd60008e65892eaba5576e5bbca4f4d20a37",
+  "gamedata_manifest_sha256": "71ba345f125de208412ebaba70f36fbbb6f54eb13d4aad5218b2df20fec594ad"
+}

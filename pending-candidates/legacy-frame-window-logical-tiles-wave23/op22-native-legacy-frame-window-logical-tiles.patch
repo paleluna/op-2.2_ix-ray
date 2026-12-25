@@ -1,0 +1,203 @@
+--- a/src/xrUI/Widgets/UIFrameWindow.cpp
++++ b/src/xrUI/Widgets/UIFrameWindow.cpp
+@@ -3,6 +3,16 @@
+ #include "UITextureMaster.h"
+ #include "UIStatic.h"
+ 
++namespace
++{
++bool LegacyFrameWindowLogicalTiles()
++{
++    return pSettings && pSettings->section_exist("op22_compatibility") &&
++        pSettings->line_exist("op22_compatibility", "legacy_frame_window_logical_tiles") &&
++        pSettings->r_bool("op22_compatibility", "legacy_frame_window_logical_tiles");
++}
++}
++
+ void draw_rect(Fvector2 LTp, Fvector2 RBp, Fvector2 LTt, Fvector2 RBt, u32 clr, Fvector2 const& ts);
+ 
+ CUIFrameWindow::CUIFrameWindow()
+@@ -18,7 +28,8 @@
+ {
+ 	Fvector2 size			= sz;
+ 	Fvector2 size_test		= sz;
+-	UI().ClientToScreenScaled(size_test);
++	const bool logicalTiles = LegacyFrameWindowLogicalTiles();
++	if (!logicalTiles) UI().ClientToScreenScaled(size_test);
+ 
+ 	if(m_bTextureVisible)
+ 	{// fit to min size
+@@ -28,12 +39,12 @@
+ 
+ 		if(size_test.x<min_size.x)
+ 		{
+-			UI().ClientToScreenScaledWidth(min_size.x);
++			if (!logicalTiles) UI().ClientToScreenScaledWidth(min_size.x);
+ 			size.x			= min_size.x;
+ 		}
+ 		if(size_test.y<min_size.y)
+ 		{
+-			UI().ClientToScreenScaledHeight(min_size.y);
++			if (!logicalTiles) UI().ClientToScreenScaledHeight(min_size.y);
+ 			size.y			= min_size.y;
+ 		}
+ 	}
+@@ -181,6 +192,158 @@
+ 
+ 	Frect						rect;
+ 	GetAbsoluteRect				(rect);
++
++    if (LegacyFrameWindowLogicalTiles())
++    {
++        // SoC computes tile density in logical coordinates, scaling only the
++        // emitted positions. Atlas UVs (including partial tiles) stay raw.
++        const auto reject = [&](const char* reason)
++        {
++            Msg("! legacy frame window %s: %s", dbg_tex_name.c_str(), reason);
++            m_bTextureVisible = false;
++        };
++        if (!_valid(rect) || !_valid(ts) || !(ts.x > 0.0f && ts.y > 0.0f))
++        {
++            reject("invalid geometry or texture dimensions");
++            return;
++        }
++        for (int i = 0; i < fmMax; ++i)
++            if (!_valid(m_tex_rect[i]) || !(m_tex_rect[i].width() > 0.0f && m_tex_rect[i].height() > 0.0f))
++            {
++                reject("invalid frame tile");
++                return;
++            }
++        const Fvector2 back_len = {
++            rect.width() - m_tex_rect[fmLT].width() - m_tex_rect[fmRT].width(),
++            rect.height() - m_tex_rect[fmLT].height() - m_tex_rect[fmRB].height()};
++        if (!_valid(back_len) || back_len.x < -EPS_L || back_len.y < -EPS_L)
++        {
++            reject("frame smaller than corners");
++            return;
++        }
++        const auto walk = [&](auto&& emit)
++        {
++            const auto quad = [&](const Frect& cell, int part)
++            {
++                Fvector2 LTp, RBp, LTt, RBt;
++                get_points(cell, part, LTp, RBp, LTt, RBt);
++                return emit(LTp, RBp, LTt, RBt);
++            };
++            const auto line = [&](Frect cell, int part, bool horizontal)
++            {
++                float& cursor = horizontal ? cell.lt.x : cell.lt.y;
++                const float end = horizontal ? cell.rb.x : cell.rb.y;
++                while (cursor + EPS_L < end)
++                {
++                    Fvector2 LTp, RBp, LTt, RBt;
++                    get_points(cell, part, LTp, RBp, LTt, RBt);
++                    const float next = horizontal ? RBp.x : RBp.y;
++                    if (!(next > cursor) || !emit(LTp, RBp, LTt, RBt)) return false;
++                    cursor = next;
++                }
++                return true;
++            };
++        
++            Frect tmp                   = rect;
++            if (!quad(tmp, fmLT)) return false;
++        
++            tmp.lt.x                    = rect.lt.x;
++            tmp.lt.y                    = rect.rb.y - m_tex_rect[fmLB].height();
++            if (!quad(tmp, fmLB)) return false;
++        
++            tmp.lt.x                    = rect.rb.x - m_tex_rect[fmRT].width();
++            tmp.lt.y                    = rect.lt.y;;
++            if (!quad(tmp, fmRT)) return false;
++        
++            tmp.lt.x                    = rect.rb.x - m_tex_rect[fmRB].width();
++            tmp.lt.y                    = rect.rb.y - m_tex_rect[fmRB].height();
++            if (!quad(tmp, fmRB)) return false;
++        
++            if(back_len.x>0.0f)
++            {
++                tmp.lt                  = rect.lt;
++                tmp.lt.x                += m_tex_rect[fmLT].width();
++                tmp.rb.x                = rect.rb.x-m_tex_rect[fmRT].width();
++                tmp.rb.y                = rect.lt.y+m_tex_rect[fmT].height();
++                if (!line(tmp, fmT, true)) return false;
++        
++                tmp.lt.x                = rect.lt.x+m_tex_rect[fmLT].width();
++                tmp.lt.y                = rect.rb.y-m_tex_rect[fmB].height();
++                tmp.rb.x                = rect.rb.x-m_tex_rect[fmRT].width();
++                tmp.rb.y                = rect.rb.y;
++                if (!line(tmp, fmB, true)) return false;
++            }
++        
++            if(back_len.y>0.0f)
++            {
++                tmp.lt                  = rect.lt;
++                tmp.lt.y                += m_tex_rect[fmLT].height();
++                tmp.rb.x                = rect.lt.x+m_tex_rect[fmL].width();
++                tmp.rb.y                = rect.rb.y-m_tex_rect[fmLB].height();
++                if (!line(tmp, fmL, false)) return false;
++        
++                tmp.lt.x                = rect.rb.x-m_tex_rect[fmR].width();
++                tmp.lt.y                = rect.lt.y+m_tex_rect[fmRT].height();;
++                tmp.rb.x                = rect.rb.x;
++                tmp.rb.y                = rect.rb.y-m_tex_rect[fmRB].height();
++                if (!line(tmp, fmR, false)) return false;
++            }
++        
++            if(back_len.x>0.0f && back_len.y>0.0f)
++            {
++                tmp.lt.x                = rect.lt.x+m_tex_rect[fmLT].width();
++                tmp.lt.y                = rect.lt.y+m_tex_rect[fmLT].height();
++                tmp.rb.x                = rect.rb.x-m_tex_rect[fmRB].width();
++                tmp.rb.y                = rect.rb.y-m_tex_rect[fmRB].height();
++                while (tmp.lt.x + EPS_L < tmp.rb.x)
++                {
++                    if (!line(tmp, fmBK, false)) return false;
++                    const float previous = tmp.lt.x;
++                    tmp.lt.x = std::min(tmp.lt.x + m_tex_rect[fmBK].width(), tmp.rb.x);
++                    if (!(tmp.lt.x > previous)) return false;
++                }
++            }
++            return true;
++        };
++        // Exact preflight; batch larger valid frames within the existing VB.
++        // Bound malformed geometry without changing global buffer capacity.
++        const u32 maxQuads = UIRender->VBuffMaxSize() / (6u * 32u);
++        constexpr u32 maxFrameQuads = 1000000u;
++        u32 quads = 0;
++        if (!maxQuads || !walk([&](Fvector2 LTp, Fvector2 RBp, Fvector2 LTt, Fvector2 RBt)
++        {
++            UI().ClientToScreenScaled(LTp);
++            UI().ClientToScreenScaled(RBp);
++            if (quads >= maxFrameQuads || !_valid(LTp) || !_valid(RBp) || !_valid(LTt) || !_valid(RBt) ||
++                RBp.x < LTp.x || RBp.y < LTp.y || RBt.x < LTt.x || RBt.y < LTt.y) return false;
++            ++quads;
++            return true;
++        }) || !quads)
++        {
++            reject("non-progressing or excessive logical frame tiling");
++            return;
++        }
++        u32 emitted = 0, batch = 0;
++        const bool complete = walk([&](Fvector2 LTp, Fvector2 RBp, Fvector2 LTt, Fvector2 RBt)
++        {
++            if (emitted >= quads) return false;
++            if (!batch)
++            {
++                batch = std::min(maxQuads, quads - emitted);
++                UIRender->StartPrimitive(batch * 6u, IUIRender::ptTriList, UI().m_currentPointType);
++            }
++            UI().ClientToScreenScaled(LTp);
++            UI().ClientToScreenScaled(RBp);
++            draw_rect(LTp, RBp, LTt, RBt, m_texture_color, ts);
++            ++emitted;
++            if (!--batch) UIRender->FlushPrimitive();
++            return true;
++        });
++        if (batch) UIRender->FlushPrimitive();
++        if (!complete || emitted != quads) reject("logical frame tile count changed during emission");
++        return;
++    }
++
+ 	UI().ClientToScreenScaled	(rect.lt);
+ 	UI().ClientToScreenScaled	(rect.rb);
+ 	

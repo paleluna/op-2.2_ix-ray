@@ -1,0 +1,79 @@
+{
+  "schema": "pending-native-patch-v1",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "native_prior_verified_groups": 123,
+  "native_prior_verified_paths": 192,
+  "gate": "legacy_script_dialog_stop",
+  "default": "absent/off; exact true opt-in",
+  "scope": "Original OP STOP only; append unique symbolic107, no START or legacy numeric86/87 remap. Native actual self-sender before removal with same exact registered callback. Same pointer reentrancy/lifetime guard, nested distinct close and stock paths retained. No gamedata/source/build/stage active changes. Additional minimal explicit blank-null LTX gate safely returns false; original exact true/false/absent semantics unchanged, other seven source postimages byte-identical.",
+  "proof": {
+    "path": "docs/WAVE25_A53B_SAFE_STOP_DIALOG_ROOT_CAUSE_VERIFIED.json",
+    "sha256": "c38132f73798a40ea053170b41ea0cdae7bd021c6aa7239980734051a0e4a118"
+  },
+  "patch_sha256": "cc41f0a594d1930c931997f81a134a745d9c7cca13da01bc65406eed8b08ddb7",
+  "files": [
+    {
+      "file": "src/xrGame/ui/UIScriptWnd.cpp",
+      "before_sha256": "a1d16c511f8d01943f31f34ef51617fe9d57c293958c8a5f450f9ec47e4ccbb7",
+      "after_sha256": "60f1451f55cd16412cda3c5cd02de5729ef906ea7588886251a735fba75491de"
+    },
+    {
+      "file": "src/xrGame/ui/UIScriptWnd.h",
+      "before_sha256": "2ca4b1e542a4ecec9efaa2e673602c5715e9c8f21bc3c9ff24a88fee482fbc8a",
+      "after_sha256": "b4c774d0b57e8acd121c0b4713bb11e6d880fc088e3c211d6fa34d0863332d24"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIDialogHolder.cpp",
+      "before_sha256": "ea05c7ec358f6c8f6a593fbb9bb7d38640f5c2c4ae0747165cd69df877d353c9",
+      "after_sha256": "5f209b9b1b8194c9f8e0fdf89ed387a15a2bb9f175783997f1fc3646b12070b4"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIDialogHolder.h",
+      "before_sha256": "75ef144659bad599731f01e1e952b73ac2261a2057ba50bd656d9f4e6a4af7e1",
+      "after_sha256": "bac5eb31e1ea99f85025febc70a1388be1f3a70ef2dbfef185fb9e34092b45a3"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIDialogWnd.cpp",
+      "before_sha256": "2fed7ae28a3cf65632c92a30e9db9fcdef8dc8db46334605fa87547a65a61db5",
+      "after_sha256": "3e5cad5071c74a8930bb7451bbc288b66e39dccb186c6cc1ee686d0e342ccd13"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIDialogWnd.h",
+      "before_sha256": "b478ba4e438a33a0ab1ca24529ebfe66ae23e67c1e812bb1a06e140ffb8d7d2d",
+      "after_sha256": "a39f683116b40d0479a65cb3e854ce48fa0bd025c6f1b8b537f81f84dfe69dee"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIMessages.h",
+      "before_sha256": "2e93cd15036b6a96f8d069827afb9e0ac1fe0984cf5ef6bd970e0cf958f7eb25",
+      "after_sha256": "b058cfe11a558a808ca271c09f34c25afbd5c07b2e4b26d8c309f13fd17197c0"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIWindow_script.cpp",
+      "before_sha256": "4f8c11b85938af50b2e698519f55890bf630a2eea9b7afd4bee16a7af7c3a326",
+      "after_sha256": "21b6e42c6507ac7c60143e9b024e7c20fd837aaeb3ed0e4d368821e627bffdcd"
+    }
+  ],
+  "status": "pending Wave27b robustness source exact; old Wave27 remains current runtime, no active apply/build/stage, no canonical registration. A57 actual save/cold proof required before root GO.",
+  "supersedes_wave27_pending_manifest_sha256": "3e6de0611cfc5b6cfd46184daffdc3de362e5cb4f89e0e3b7cde871a8ce80091",
+  "wave27_current_stage_sha256": "58d85de73203c6448f0cb484c4c7f59cf200570a3be8dbb5f85ad1c6e890d38d",
+  "incremental_delta": {
+    "file": "src/xrUI/Widgets/UIDialogWnd.cpp",
+    "before_sha256": "609023f0ff591693ff2ea5bdf53f26884488578cf1af509c8a31d0132222b3d6",
+    "after_sha256": "3e5cad5071c74a8930bb7451bbc288b66e39dccb186c6cc1ee686d0e342ccd13",
+    "patch_sha256": "9d6cfcde7a583b89e69c9c2a3417047146034aaec1771249beacd1e00cf86047"
+  },
+  "null_value_native_contract_sha256": {
+    "src/xrCore/Xr_ini.cpp": "571f89bd9a9c8be0029e45d9ce4f09daf6afaab75a7c18280be469e1a8297ce0",
+    "src/xrCore/_std_extensions.h": "10c928c22a4af9d0ca2722aa2e5f04ed9aa96c8b405bf022a4243db2036a79c6"
+  },
+  "model_receipt_sha256": "441ec6ae0b6acf652e726877f6e294bd8d33043a3bf1a20172e3162c4f6a2138",
+  "actual_prior_gateoff_control": {
+    "log_sha256": "687d59bbf562a2e50a5ac935ff9c881d6d25d5d4b08f5ae8e1836ae8629c267d",
+    "scope": "Actual gate absent menu export negative control PASS; no level/save, no frame pass."
+  },
+  "prior_actual_stop_dispatch": {
+    "a54_sha256": "510ff8f30c91a1e92858318b49b2cd7524b2ae7faee79faf74d61c27faa37f02",
+    "a56b_sha256": "52bddb2517661c2d10be0997270b18f18819372e4bd4ec57eeb2fa2a09bd1b80",
+    "scope": "Actual event107 once original pre-hide callback begin; separate string error remains until A57. No safe persistence claim."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Exact original OP physical slot query mapping at drrr/flight/quest/wounded-pistol predicate/Arny counter; one shared binocular constant, no global API translation, no slot/action/inventory gameplay changes. Dormant authored sak_mono_killed_right retains literal old slot1->physical2 even if item config inherited old rifle2; do not normalize by section.",
+  "patch_sha256": "80f9e2705b735a0afa0d71f0bd6e49aa7e48e85cb40ce88df823ced06fcf7c3d",
+  "files": [
+    {
+      "file": "gamedata/scripts/op22_compat.script",
+      "before_sha256": "a2dbb64d06a46e47716d60eb707e7f11590625af97c66a92fec1166e42179296",
+      "after_sha256": "5bf68bb9c4c405e17e9ba1995026a1bad30613fb3a98443b2fc9b8de80d46132"
+    },
+    {
+      "file": "gamedata/scripts/drrr.script",
+      "before_sha256": "6d6ab3e74adb2cc14bf73786da0b8bcc01ae57c181236c67dd29183ff1925977",
+      "after_sha256": "6d44098df7bc3783a0b9a70d48405dff217ea06713fb81eb58533a878ff3b753"
+    },
+    {
+      "file": "gamedata/scripts/fly.script",
+      "before_sha256": "cf8d823faaaf81b8701b8f1fb1a5a27c5d91e1b5ebc5e07fd9fb45570f273a03",
+      "after_sha256": "3a151fa0402825c4f841c000cb1edaae4e4c6a00a9e273ecc99cfbb7ea8aef27"
+    },
+    {
+      "file": "gamedata/scripts/xr_conditions.script",
+      "before_sha256": "8205c290608d545cad627e7790ed562e6426009124dd8f2fcdb166d1f651f549",
+      "after_sha256": "1ec95f62391ed2aa01765d3e06482007cfd378edf1ac40fd1a3c2a25f2349f49"
+    },
+    {
+      "file": "gamedata/scripts/akill/test_pistols.script",
+      "before_sha256": "4c907b44acc81ad4beb4578053b9ae47a9986fad331bdda4a86cd1f0614f2e70",
+      "after_sha256": "46095ed6f7ed5ffce2373565044cf7a3354d5441fd967db3cb8d0bd025c4cb45"
+    }
+  ],
+  "validation": {
+    "live_unchanged": true,
+    "native_engine_or_combat_run": false,
+    "verifier_sha": "2f6fa54e3f2a11cfb2ac410748c8680d573370414ab56e3228e6495f8ca660f5",
+    "lua_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "mock_checks": 53,
+    "status": "Exact byte replay, full candidate Lua syntax, CRC-verified original/archive + current flawed physical slot + corrected mock in actual Wave15 Lua DLL PASS; actual game untested"
+  }
+}

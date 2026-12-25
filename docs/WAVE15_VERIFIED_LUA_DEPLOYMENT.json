@@ -1,0 +1,39 @@
+{
+  "status": "deployed_exact_on_dev",
+  "scope": "Three independent exact already runtime-verified Lua-only fixes, no native paired config changes; original installation not modified.",
+  "groups": [
+    {
+      "operation": "apply",
+      "patch_sha256": "68c9ac2fe16eaf4e6db32b4d6ed913cf6b23baea7bdd3be845e624fd19276903",
+      "files": [
+        {
+          "file": "gamedata/scripts/m_netpk.script",
+          "sha256": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a"
+        }
+      ],
+      "evidence": "docs/RUNTIME_TEST_97_WAVE15_CSE_SKELETON_DETACHED_STATE_PASS_EXISTING_INCONCLUSIVE.json"
+    },
+    {
+      "operation": "apply",
+      "patch_sha256": "1d5a8fd473f8d9d57ce924377631985ab69b03193359590dcd33423218f63acd",
+      "files": [
+        {
+          "file": "gamedata/scripts/actor_menu.script",
+          "sha256": "fa0f8dcd95d3dce625ce32e8d8642578bb33b4cd88e2de7c5322d9cdc7c9cdb2"
+        }
+      ],
+      "evidence": "docs/RUNTIME_TEST_105_WAVE15_MONEY_CONTEXT_SINGLE_CANCEL_ALL_ORIGINAL_AUTOCLOSE.json"
+    },
+    {
+      "operation": "apply",
+      "patch_sha256": "f671d252fe1037e0daf935b500d5e84fc8134993528b5afa90cf56a6c2fdd241",
+      "files": [
+        {
+          "file": "gamedata/scripts/pda_addons.script",
+          "sha256": "7d6731d16988e8541c4debbd2721cd50da81647260d926173c97b13ac17a98d1"
+        }
+      ],
+      "evidence": "docs/RUNTIME_TEST_106_WAVE14_BROKEN_PDA_FRECT_NATIVE_RECOVERY_PASS.json"
+    }
+  ]
+}

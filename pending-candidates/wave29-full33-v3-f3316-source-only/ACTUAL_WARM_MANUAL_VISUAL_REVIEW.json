@@ -1,0 +1,68 @@
+{
+  "case": "F33-16",
+  "mode": "warm",
+  "reviewer": "max_trade_native",
+  "scope": "Actual original Stalker SHoC native visual and unchanged original Default Medium, selector Cancel/Apply. Transparent zero placeholders retained, black empty PDA contact frame expected zero count, no nonempty artifact/armor/rad claim or physical input.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "9985cbd35beff5c2a021e1669c8912c18e5708787f20f0f305a8ba01490aa02d",
+      "visual_reviewed": true,
+      "visual_observation": "Default ornate top-left map, refs, lower bars and ammo."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "7aa58bd8b4bba4c29b3bd640b030fa2ded3bbe484b612ae317b4d72598bf464e",
+      "visual_reviewed": true,
+      "visual_observation": "Default Medium wide lower bag, left actor vertical health/status and center equipment."
+    },
+    {
+      "label": "cancel_hud_preview",
+      "sha256": "f03ecf7078023122afe45d47078bef289439b7b0ad6d0531a42ee81bc5e39d74",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original Stalker SHoC preview selected with classic map and cyan motion."
+    },
+    {
+      "label": "cancel_inventory_preview",
+      "sha256": "80a9e10ca8845b94aa31d52440ad32e1e3e9da427dca5ea43854c19ed7bdd956",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original unchanged Default Medium inventory preview selected."
+    },
+    {
+      "label": "cancel_hud",
+      "sha256": "3cda76190f4374760c9098402b715d817129fe6635c279dfb3152edd65cf74c6",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel retains default ornate HUD and ammo."
+    },
+    {
+      "label": "cancel_inventory",
+      "sha256": "560980641a3df592c2bb81e98b59271542f19ae98404f84da7301296eb314e9a",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel retains original Default Medium wide bag and same visual custody."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "f03ecf7078023122afe45d47078bef289439b7b0ad6d0531a42ee81bc5e39d74",
+      "visual_reviewed": true,
+      "visual_observation": "Reselected original SHoC style preview."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "80a9e10ca8845b94aa31d52440ad32e1e3e9da427dca5ea43854c19ed7bdd956",
+      "visual_reviewed": true,
+      "visual_observation": "Reselected original Default Medium authored inventory preview."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "536d31f5e91e7230fdf1a35b5d6bc2c00907c8020563d969bf0033306c9ee59d",
+      "visual_reviewed": true,
+      "visual_observation": "Actual SHoC classic upper-left map yellow08:23, expected empty contact frame, lower-left cyan motion+refs, lower-right red HP and shell/ammo2/15 legible; transparent placeholders do not create opaque artifacts."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "370519494cdaf59cd154208a55dc7912656fe86c3e22dcf7557f3b8d46200f8f",
+      "visual_reviewed": true,
+      "visual_observation": "Actual default unchanged native wide bottom bag/left actor vertical bars/center equipment, 7.5/80 and40 RU."
+    }
+  ]
+}

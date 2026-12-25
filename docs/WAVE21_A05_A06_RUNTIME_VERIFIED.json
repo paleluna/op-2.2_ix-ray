@@ -1,0 +1,133 @@
+{
+  "test": "WAVE21_A05_A06_RUNTIME_VERIFIED",
+  "date": "2026-12-24",
+  "timezone": "UTC+03:00",
+  "status": "SCOPED FAST START AND PHYSICAL SAVE PASS; REAL COLD CAVE LOAD PASS; DEATH DIAGNOSTIC NOT REACHED/UNRESOLVED",
+  "candidate": {
+    "root": "C:\\project\\ОП-2.2. dev",
+    "bin": "bin_ixray_wave21_candidate_a05",
+    "xrGame_sha256": "07975237726a4da7ee6241afe11f8a6d8777b9b6fa2920916230a520647850c6",
+    "module_path_verified_in_a06": true,
+    "diagnostic_marker_strings_present": [
+      "actor_die",
+      "start_request",
+      "attached",
+      "render_admitted"
+    ],
+    "legacy_loading_pause_opt_in_verified": true,
+    "native_loading_marker_present": true
+  },
+  "fast_a05": {
+    "status": "SCOPED PASS, TEST ONLY",
+    "command": "\"C:\\project\\ОП-2.2. dev\\bin_ixray_wave21_candidate_a05\\xrEngine.exe\" -r2 -fsltx fsgame_wave21_fasttest_a05.ltx",
+    "fsgame_sha256": "435374c31e2260c698c4d221540e1a30a051ce09b817bf8807cc6bfdcda4ffdb",
+    "appdata_initial_empty": true,
+    "pid": 22236,
+    "launch_msk": "2026-12-24T11:54:10+03:00",
+    "r2_line": 26,
+    "fresh_user_ltx_absent_line": 49,
+    "new_game_start_line": 387,
+    "initial_native_world_save_line": 495,
+    "loading_ms": 33725,
+    "loading_end_line": 722,
+    "handoff_line": 723,
+    "intro_start_line": 724,
+    "intro_delete_line": 725,
+    "fast_test_video_scope": "Isolated FAST alias replaces intro_dream2 video item with 0.25s native image; authored callback/timers retained, no production movie verification",
+    "physical_F5_msk": "2026-12-24T12:05:28.5700083+03:00",
+    "physical_F5_save_line": 739,
+    "physical_F5_objects": 33394,
+    "physical_F5_size": 3940532,
+    "physical_F5_sha256": "dd231de77b6cb134ae175be6bebb36a4e0f1b4129ab6cfe17d474195bbe28753",
+    "controls_status": "User-performed F5 confirms accepted actual control; separate intro_dream2 log marker unobserved",
+    "exit_type": "orderly",
+    "exit_direct3d_line": 749,
+    "log": {
+      "profile": "_appdata_ixray_wave21_fasttest_a05",
+      "log_relative": "_appdata_ixray_wave21_fasttest_a05/logs/ixray-2026.12.24-11.54.12-denis.log",
+      "bytes": 33134,
+      "sha256": "39218fc1f52be901fcc1eb98e04a4fc4a743a362df4b20c0a9e19da1056db5e8",
+      "last_write_msk": "2026-12-24T12:07:02.1265917+03:00",
+      "line_count": 749,
+      "loading_handoff_count": 1,
+      "gameover_diagnostic_count": 0,
+      "global_wnd_fatal_count": 0,
+      "intro_diagnostic_count": 0,
+      "saves": [
+        {
+          "name": "all.scop",
+          "bytes": 4094529,
+          "sha256": "0267316b4f76198bf9937c0356f00c6ad386d9520c709d3d70adc90830feb7d0",
+          "last_write_msk": "2026-12-24T11:56:32.7738371+03:00"
+        },
+        {
+          "name": "denis - быстрое сохранение [1].scop",
+          "bytes": 3940532,
+          "sha256": "dd231de77b6cb134ae175be6bebb36a4e0f1b4129ab6cfe17d474195bbe28753",
+          "last_write_msk": "2026-12-24T12:05:28.5700083+03:00"
+        }
+      ]
+    }
+  },
+  "deathprobe_a06": {
+    "status": "COLD LOAD PASS; REPORTED DEATH SCREEN NOT SHOWN AND DIAGNOSTIC MARKERS ABSENT",
+    "command": "\"C:\\project\\ОП-2.2. dev\\bin_ixray_wave21_candidate_a05\\xrEngine.exe\" -r2 -fsltx fsgame_wave21_deathprobe_a06.ltx",
+    "fsgame_sha256": "e259834ab5db02ae4360caa4597151ccbc0efd50d8f4c3ac45e8c34dbdeb0561",
+    "profile": "normal a05 aliases, distinct a06 appdata; one genuine a04 Cave save copied, otherwise clean",
+    "pid": 19656,
+    "fresh_log": "2026-12-24T12:07:27+03:00",
+    "r2_line": 26,
+    "fresh_user_ltx_absent_line": 49,
+    "game_loading_start_line": 609,
+    "save_name": "denis - автоматическое сохранение.scop",
+    "save_origin": "a04 first Cordon-to-Cave actual autosave, copied unmodified",
+    "save_sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634",
+    "save_bytes": 3939958,
+    "save_loaded_line": 715,
+    "objects_loaded": 33341,
+    "save_read_seconds": 2.334,
+    "target_level": "peshera",
+    "level_hom_warning_line": 736,
+    "condition_line": 826,
+    "loading_end_line": 908,
+    "loading_ms": 10617,
+    "handoff_line": 909,
+    "cold_load_visual": "Root inspected genuine OP autopause image, dismissed by mouse click, normal HUD and in-Cave view restored, approx 60% health",
+    "natural_death_report_msk": "2026-12-24T12:09:48+03:00",
+    "natural_death_report": "User says died during normal play; root saw red vignette, rolled sideways camera, no HUD/text; no Esc before diagnostic check",
+    "last_active_log_time_msk": "2026-12-24T12:09:23.1654379+03:00",
+    "gameover_marker_count_after_clean_flush": 0,
+    "conclusion": "Correct staged xrGame and opt-in verified; no actor_die/start_request/attach/render markers even after orderly shutdown. Need trace earlier death/health/event delivery; absent markers alone cannot prove exact failure point or actor state.",
+    "closed_by": "Root Alt+F4 after user-reported death and visual observation",
+    "exit_type": "orderly; process absent 12:10:33",
+    "exit_direct3d_line": 932,
+    "shutdown_nonfatal_notes": "five SV:ge_destroy object not found warnings on disconnect; orderly level and Direct3D teardown",
+    "log": {
+      "profile": "_appdata_ixray_wave21_deathprobe_a06",
+      "log_relative": "_appdata_ixray_wave21_deathprobe_a06/logs/ixray-2026.12.24-12.07.27-denis.log",
+      "bytes": 37771,
+      "sha256": "09ae6fcf58118caa443db795306700f0ce8c879788aa6a6c96d478ed2effffa0",
+      "last_write_msk": "2026-12-24T12:10:23.5358578+03:00",
+      "line_count": 932,
+      "loading_handoff_count": 1,
+      "gameover_diagnostic_count": 0,
+      "global_wnd_fatal_count": 0,
+      "intro_diagnostic_count": 0,
+      "saves": [
+        {
+          "name": "denis - автоматическое сохранение.scop",
+          "bytes": 3939958,
+          "sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634",
+          "last_write_msk": "2026-12-24T12:01:25.7587200+03:00"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "FAST a05 is test-only, not normal cinematic proof.",
+    "No synthetic quest flags, actor health setter, or game edits by monitor.",
+    "No CActor::Die or game_over call demonstrated in a06; not proof of missing UI resources or wrong build.",
+    "Cold load verified from genuine a04 save in a06 using Wave21, not old legacy OP save migration.",
+    "No full campaign or resolved death/NPC gameplay claim."
+  ]
+}

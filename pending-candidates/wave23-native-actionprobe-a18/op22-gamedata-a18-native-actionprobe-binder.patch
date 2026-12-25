@@ -1,0 +1,18 @@
+--- a/gamedata/scripts/binders/bind_actor.script
++++ b/gamedata/scripts/binders/bind_actor.script
+@@ -362,6 +362,7 @@
+ 	end
+ 	amk.oau_watchdog = 0
+ 	amk.oau_reason=""
++	op22_native_actionprobe_a18.tick(self.object)
+ end
+ 
+ -- Àןהויע 200 לס
+@@ -550,6 +551,7 @@
+ end
+ 
+ function actor_binder:net_destroy()
++	op22_native_actionprobe_a18.abort(self.object)
+ 	actor_stats.remove_from_ranking(self.object:id())
+ 
+ 	db.del_actor(self.object)

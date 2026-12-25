@@ -1,0 +1,77 @@
+{
+  "patch_sha256": "3e31f35cc8f22d34bbeb178911649e64b8dc44957574987731dd0f57704d65ff",
+  "files": [
+    {
+      "file": "gamedata/scripts/ui/ui_mm_opt_creator.script",
+      "before_sha256": "0d502018b36062641f49e4be4c546c45b6cb4396c6cc3fec1a34f0f1e027fae1",
+      "after_sha256": "d6ef0a3aa734fec9e49cbed5afece39ff87d8f49bb55a410a87a24744b2457db"
+    }
+  ],
+  "scope": "Skip dirty flag only when Inventory nil AND native level.present()==false. Original console difficulty setter always first, current real inventory always marked even when no level; anomalous nil with level still original error; invalid false inventory and setter errors still propagate. New native actor CInventory constructor begins dirty. No broad pcall, fake global, native modification or settings rewrite.",
+  "source_manifest_sha256": "a45bd6e5bcb4830e811dce74f8e50503143abaace85c1b5d7d8a9a8c0fcc21a1",
+  "source_contract": {
+    "gamedata/scripts/_g.script": {
+      "sha256": "82f703aaec32582441c11fa4d034e048ab9a13b6ed2891dd804f04a98777729d",
+      "anchors": {
+        "Inventory = nil": [
+          33,
+          147
+        ]
+      }
+    },
+    "gamedata/scripts/binders/bind_actor.script": {
+      "sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "anchors": {
+        "function actor_binder:required_pre_init()": [
+          186
+        ],
+        "_G.Inventory = inventory.CInventory()": [
+          188
+        ]
+      }
+    },
+    "gamedata/scripts/inventory.script": {
+      "sha256": "3279c67d5b4c4aa21f28e71a09f1dcb3a0b2a6c045b8a3546b2c629a32e0301d",
+      "anchors": {
+        "function CInventory:__init()": [
+          5
+        ],
+        "self.need_update = true": [
+          7,
+          179,
+          188,
+          200
+        ]
+      }
+    },
+    "gamedata/scripts/ui/ui_mm_opt_creator.script": {
+      "sha256": "0d502018b36062641f49e4be4c546c45b6cb4396c6cc3fec1a34f0f1e027fae1",
+      "anchors": {
+        "setter_console_param(\"g_game_difficulty\",param_value)": [
+          172
+        ],
+        "_G.Inventory.need_update = true": [
+          173
+        ]
+      }
+    },
+    "ixray/src/xrGame/level_script.cpp": {
+      "sha256": "4f3f309dbde76a458f73bebc89b73f5eb21b955d269b1a746341be656ef18d1f",
+      "anchors": {
+        "bool is_level_present()": [
+          649
+        ],
+        "return (!!g_pGameLevel);": [
+          651
+        ],
+        "is_level_present),": [
+          2143
+        ]
+      }
+    }
+  },
+  "original_archive_manifest_sha": "9a3846f66ec58385a373844c91ecba10cebf636bf3e34039388235effe15ea8e",
+  "report": "docs/RUNTIME_TEST_113_WAVE15_DEFAULT_CONTROLS_NATIVE_TRANSACTION_VISUAL_PASS.json",
+  "report_sha256": "09866ea2f6e91cec1947943d3fc6494c75271041423f79194ffb51869e3483ea",
+  "verification": "Exact candidate-only Wave15 runtime test passed original standalone native options preview/Cancel/Apply, persisted stock 152 binds, 4 quick slots, all 7 renders visually verified. No physical input claim or live-level behavior test."
+}

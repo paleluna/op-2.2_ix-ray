@@ -1,0 +1,309 @@
+-- Wave29 A63 representative camera-state probe; wait complete original intro before synthetic camera pickup. Exactly original auto-task allowed, no Fire or manual quest writes.
+local APP="_appdata_ixray_wave29_cameraprobe_a63"
+local SCRIPTS="_op22_wave29_cameraprobe_scripts_a63"
+local CONFIG="_op22_wave29_cameraprobe_configs_a63"
+local MARK=APP.."/op22_cameraprobe_a63.probe"
+local run={phase="init",done=false,started=false,ticks=0,stable=0,pressed={},events={},spawned=false,binder_spawn=false,binder_update=false}
+local ALLOW={kWPN_2=true}
+local function note_update(b,f,t)
+ if b.last_frame==f then return false end
+ b.last_frame=f;b.count=(b.count or 0)+1;b.first_time=b.first_time or t;b.last_time=t;return true
+end
+local function update_ready(b,n,span) return (b.count or 0)>=n and b.first_time and b.last_time-b.first_time>=span end
+local function metrics()
+ return string.format("held_updates=%d active_updates=%d posthide_updates=%d held_span_ms=%d active_span_ms=%d posthide_span_ms=%d",run.held and run.held.count or 0,run.active and run.active.count or 0,run.posthide and run.posthide.count or 0,run.held and ((run.held.last_time or 0)-(run.held.first_time or 0)) or 0,run.active and ((run.active.last_time or 0)-(run.active.first_time or 0)) or 0,run.posthide and ((run.posthide.last_time or 0)-(run.posthide.first_time or 0)) or 0)
+end
+local function norm(s)
+    if type(s)~="string" then return "" end
+    s=s:gsub("\\","/"):lower():gsub("/+$","")
+    while s:sub(1,2)=="./" do s=s:sub(3) end
+    return s
+end
+local function guard()
+    local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+    local function exact(n,rel)
+        if not fs:path_exist(n) then return false end
+        local p=norm(fs:update_path(n,""))
+        return p==rel or (root~="" and p==root.."/"..rel)
+    end
+    return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and
+        exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and
+        exact("$screenshots$",APP.."/screenshots") and exact("$logs$",APP.."/logs") and
+        exact("$game_settings$",APP.."/settings") and save_extension()==".scop"
+end
+local function emit(s)
+    assert(guard(),"action probe alias refused")
+    local f=assert(io.open(MARK,"a"));f:write(s.."\n");f:close()
+end
+local function now() return device().dwtime_continual end
+local function frame() return device().frame end
+local function finite(n) return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function point(a)
+    local p=a:position();if not p or not finite(p.x) or not finite(p.y) or not finite(p.z) then return end
+    return {x=p.x,y=p.y,z=p.z}
+end
+local function distance(a,b)
+    return math.sqrt((a.x-b.x)^2+(a.y-b.y)^2+(a.z-b.z)^2)
+end
+local function horizontal(a,b) return math.sqrt((a.x-b.x)^2+(a.z-b.z)^2) end
+local function actor_ready(a)
+    return level.present() and db and db.actor and a and a:id()==db.actor:id() and a:alive() and
+        game_is_running() and app_ready() and device().precache_frame==0 and
+        not game.has_active_tutorial() and not a:is_talking()
+end
+local function live(a)
+    return actor_ready(a) and not device():is_paused()
+end
+local function normal(a)
+    return live(a) and level.is_ui_shown() and not level.main_input_receiver() and
+        not a:has_info("actor_cant_move") and not a:has_info("paused_on_load") and
+        not is_god_mode() and get_console():get_bool("g_no_clip")==false
+end
+local function real(a,mask) return a:get_movement_state(EMovementStates.eReal,mask) end
+local function wish(a,mask) return a:get_movement_state(EMovementStates.eWishful,mask) end
+local function quiet(a)
+    return not real(a,EMoveCommand.mcAnyMove) and not real(a,EMoveCommand.mcSprint) and
+        not real(a,EMoveCommand.mcJumpSeq) and not wish(a,EMoveCommand.mcSprint) and not wish(a,EMoveCommand.mcJump) and not wish(a,EMoveCommand.mcAnyMove)
+end
+local function clear_keys()
+    for _,n in ipairs({"kFWD","kBACK","kL_STRAFE","kR_STRAFE","kLEFT","kRIGHT","kUP","kDOWN","kJUMP",
+        "kCROUCH","kACCEL","kINVENTORY","kWPN_2","kQUIT","kUSE","kPDA","kQUICK_SAVE","kQUICK_LOAD","kWPN_FIRE","kWPN_ZOOM"}) do
+        local id=key_bindings[n]
+        if type(id)=="number" and any_binded_key_for_action_pressed_c(id)~=false then return false end
+    end
+    for _,n in ipairs({"DIK_MOUSE_1","DIK_MOUSE_2","DIK_MOUSE_3","DIK_X"}) do
+        local k=DIK_keys[n];if type(k)~="number" or key_state(k)~=false then return false end
+    end
+    return true
+end
+local function bound(name)
+    if not ALLOW[name] then return end
+    local id=key_bindings[name]
+    if type(id)~="number" or level.is_block_action(id)~=false or any_binded_key_for_action_pressed_c(id)~=false then return end
+    for slot=0,1 do
+        local k=bind_to_dik(id,slot)
+        if type(k)=="number" and k>0 and dik_to_bind(k)==id and key_state(k)==false then
+            return k,id
+        end
+    end
+end
+local function release_all()
+    local ok=true;local n=0
+    for k in pairs(run.pressed) do
+        local released=pcall(level.release_action,k);ok=ok and released;n=n+1
+    end
+    run.pressed={}
+    return ok,n
+end
+local function press(name,with_hold)
+    if not guard() or not clear_keys() then return false,"scope_or_physical_input" end
+    local k,id=bound(name);if not k then return false,"binding_or_block" end
+    run.pressed[k]=true
+    local ok,err=pcall(level.press_action,k)
+    if not ok then release_all();return false,tostring(err) end
+    if with_hold then
+        local held,msg=pcall(level.hold_action,k)
+        if not held then release_all();return false,tostring(msg) end
+    else
+        local released=release_all()
+        if not released then return false,"release_error" end
+    end
+    emit(string.format("ACTION_REQUEST name=%s action=%d dik=%d hold=%s frame=%d",name,id,k,tostring(with_hold==true),frame()))
+    return true
+end
+local function condition_safe(a)
+    local hp,rad,psy=a.health,a.radiation,a.psy_health
+    if not finite(hp) or not finite(rad) or not finite(psy) or hp<=0 or not a:alive() then
+        return false,"invalid_or_dead_condition"
+    end
+    if a:enemy_see_actor()~=false then return false,"enemy_visibility" end
+    if run.hp and hp<run.hp-.003 or run.rad and rad>run.rad+.015 or run.psy and psy<run.psy-.015 then
+        emit(string.format("CONDITION_ABORT hp=%.9f rad=%.9f psy=%.9f previous_hp_max=%.9f previous_rad_min=%.9f previous_psy_max=%.9f",hp,rad,psy,run.hp,run.rad,run.psy))
+        return false,"actual_damage_or_exposure"
+    end
+    run.hp=math.max(run.hp or hp,hp);run.rad=math.min(run.rad or rad,rad);run.psy=math.max(run.psy or psy,psy)
+    return true
+end
+
+local FLAGS={"bar_dolg_petrenko_electra_flash_start","dolgovyazyi_fot_upgrade","foto_anomaly_done","foto_anomaly_electra","foto_anomaly_fontan","foto_anomaly_holodec","foto_anomaly_karusel","foto_anomaly_oblako","foto_anomaly_puzyr","foto_anomaly_snow","foto_anomaly_tornado","foto_anomaly_tramplin","foto_anomaly_tuman","foto_anomaly_voronka","foto_anomaly_zharka","foto_ohota_arahnid","foto_ohota_arahnid_strong","foto_ohota_bear","foto_ohota_bear_big","foto_ohota_bee_micro","foto_ohota_biblik","foto_ohota_biblik_black","foto_ohota_biomassa","foto_ohota_boar","foto_ohota_burer","foto_ohota_burer_build","foto_ohota_burer_cop","foto_ohota_burer_electro","foto_ohota_burer_strong","foto_ohota_carlic","foto_ohota_cat","foto_ohota_chimera","foto_ohota_chimera_black","foto_ohota_chimera_electro","foto_ohota_chimera_prizrak","foto_ohota_chimera_red","foto_ohota_chimera_white","foto_ohota_chimera_wolf","foto_ohota_controler","foto_ohota_controler_babka","foto_ohota_controler_flame","foto_ohota_controler_senator","foto_ohota_dog_black","foto_ohota_dog_brown","foto_ohota_dog_doberman","foto_ohota_dog_fox","foto_ohota_dog_green","foto_ohota_dog_orange","foto_ohota_dog_red","foto_ohota_dog_shill","foto_ohota_dog_white","foto_ohota_dog_wolf","foto_ohota_done","foto_ohota_electro_polter","foto_ohota_end","foto_ohota_fire_chimera","foto_ohota_flesh","foto_ohota_flesh_swamp","foto_ohota_fly","foto_ohota_frog","foto_ohota_ghoul_strong","foto_ohota_gigant","foto_ohota_gigant_jumper","foto_ohota_gigant_red","foto_ohota_gigant_virus","foto_ohota_have","foto_ohota_izlom","foto_ohota_izlom_karlik","foto_ohota_izlom_master","foto_ohota_karlito","foto_ohota_kikimora","foto_ohota_kogot","foto_ohota_kogot_normal","foto_ohota_kogot_weak","foto_ohota_komar","foto_ohota_kontrik_electro","foto_ohota_kontroler_act","foto_ohota_lican","foto_ohota_molerat","foto_ohota_new_electro","foto_ohota_new_hell","foto_ohota_nosales","foto_ohota_oboroten","foto_ohota_polter","foto_ohota_polter_flame","foto_ohota_polter_tele","foto_ohota_polter_xray","foto_ohota_poltergeist_dd","foto_ohota_pseudodog_big","foto_ohota_psydog_brown","foto_ohota_psydog_grey","foto_ohota_psyonik","foto_ohota_rat","foto_ohota_rotan","foto_ohota_scelet_strong","foto_ohota_snork","foto_ohota_snork_jumper","foto_ohota_snork_nosach","foto_ohota_snork_stronger","foto_ohota_spider","foto_ohota_stinger","foto_ohota_sucker","foto_ohota_sucker_albinos","foto_ohota_sucker_boloto","foto_ohota_sucker_child","foto_ohota_sucker_hell","foto_ohota_sucker_normal","foto_ohota_tarakan","foto_ohota_tarakan_strong","foto_ohota_tushkan","foto_ohota_tushkan_strong","foto_ohota_vodjanoj","foto_ohota_volk","foto_ohota_volkodav","foto_ohota_vypolzen","foto_ohota_vypolzen_red","foto_ohota_winger","foto_ohota_zanoza","foto_ohota_zombie","foto_ohota_zombie_babka","foto_ohota_zombie_ghost","foto_ohota_zombie_hell15","foto_ohota_zombie_immortal","foto_ohota_zombie_morlok","foto_ohota_zombie_parazit","foto_ohota_zombie_plague","foto_ohota_zombie_plague_komar","foto_strelok_done","foto_strelok_start","fotograf_detector_start","petrenko_foto_embrion1","petrenko_foto_embrion2","volna_foto_start","zvezdochet_talk_start"}
+local function original_intro_complete(a)
+ return a:has_info("intro_dream_done") and Timer and type(Timer.has)=="function" and not Timer:has("op22_intro_dream_retry") and not Timer:has("run")
+end
+local function readiness(a)
+ local tutorial=game.has_active_tutorial();local top=level.main_input_receiver()
+ return string.format("frame=%d alive=%s running=%s app_ready=%s precache=%s paused=%s tutorial=%s hud=%s receiver=%s talking=%s actor_cant_move=%s paused_on_load=%s intro_done=%s intro_retry=%s run_timer=%s quiet=%s keys_clear=%s",frame(),tostring(a:alive()),tostring(game_is_running()),tostring(app_ready()),tostring(device().precache_frame),tostring(device():is_paused()),tostring(tutorial),tostring(level.is_ui_shown()),tostring(top~=nil),tostring(a:is_talking()),tostring(a:has_info("actor_cant_move")),tostring(a:has_info("paused_on_load")),tostring(a:has_info("intro_dream_done")),tostring(Timer and Timer:has("op22_intro_dream_retry")),tostring(Timer and Timer:has("run")),tostring(quiet(a)),tostring(clear_keys()))
+end
+local function wait_receipt(a,label)
+ if not run.last_wait or now()-run.last_wait>=1000 then run.last_wait=now();emit(label.." "..readiness(a)) end
+end
+local function original_photo_task(a)
+ if not a:has_info("foto_ohota_start") then return false end
+ local p=a:get_task("foto_ohota",false);local q=a:get_task("foto_anomaly",false)
+ return p and q and p:get_state()==task.in_progress and q:get_state()==task.in_progress and p:get_objectives_cnt()==110 and q:get_objectives_cnt()==14
+end
+local function flag_snapshot(a)local t={}for _,k in ipairs(FLAGS)do t[#t+1]=k..":"..tostring(a:has_info(k))end;t[#t+1]="foto_ohota_value:"..tostring(get_value("foto_ohota_value",0));return table.concat(t,",")end
+local function valid_camera(o)
+ return o and o:section()=="wpn_fot" and run.camera and o:id()==run.camera
+end
+local function native_gate()
+ local ini=system_ini();local sec="op22_compatibility"
+ return ini and ini:section_exist(sec) and ini:line_exist(sec,"legacy_bound_camera_schedule") and ini:r_string(sec,"legacy_bound_camera_schedule")=="true" and ini:section_exist("wpn_fot") and ini:line_exist("wpn_fot","script_binding") and ini:r_string("wpn_fot","script_binding")=="bind_fot.init"
+end
+local function camera_custody(o)
+ local cond=o:condition();local ammo=o:get_ammo_in_magazine()
+ if not finite(cond) or cond<0 or cond>1 or type(ammo)~="number" or ammo~=0 then return false,"invalid_camera_condition_or_ammo" end
+ if run.camera_condition==nil then
+  run.camera_condition=cond;run.camera_ammo=ammo;run.custody_ok=true
+  emit(string.format("A63_CAMERA_CUSTODY_BASELINE id=%d parent=0 condition=%.9f native_ammo=%d",o:id(),cond,ammo))
+ elseif math.abs(cond-run.camera_condition)>0.00001 or ammo~=run.camera_ammo then run.custody_ok=false;return false,"camera_condition_or_ammo_changed" end
+ return true
+end
+local function mark_state(o,n,where)
+ if type(n)~="number" then return end
+ if run.phase=="show_wait" and n==EWeaponStates.eShowing then run.showing=true end
+ if n~=run.last_state then emit(string.format("NATIVE_STATE_READBACK camera=%d state=%d frame=%d where=%s phase=%s",o:id(),n,frame(),where,run.phase));run.last_state=n end
+end
+local function finish(a,result,reason)
+ if run.done then return end;run.done=true
+ local ok,n=true,0;if guard() and level.present() then ok,n=release_all() end
+ if run.started and guard() and a then pcall(emit,"FINAL_READINESS "..readiness(a));pcall(function()emit("FINAL_AUTHOR_TASK foto_start="..tostring(a:has_info("foto_ohota_start")).." original_tasks="..tostring(original_photo_task(a)).." outcomes_unchanged="..tostring(run.flags and flag_snapshot(a)==run.flags))end)end
+ if run.started and guard() then emit(string.format("CAMERAPROBE_DONE %s reason=%s camera=%s spawn=%s update=%s native_showing=%s native_hidden=%s callback_showing=%d callback_hidden=%d flags_same=%s release_ok=%s cleanup=%d no_fire=true spawn_count=%d binder_updates=%d custody_same=%s ammo=%s binder_load=%s %s",result,reason,tostring(run.camera),tostring(run.binder_spawn),tostring(run.binder_update),tostring(run.showing==true),tostring(run.hidden==true),run.show_cb or 0,run.hide_cb or 0,tostring(run.flags and a and flag_snapshot(a)==run.flags),tostring(ok),n,run.spawn_count or 0,run.update_count or 0,tostring(run.custody_ok==true),tostring(run.camera_ammo),tostring(run.binder_load),metrics())) end
+end
+-- Exact original binder calls this observer before its untouched handler body. It is never invoked by controller.
+function observe(kind,o,state,qstate)
+ local ok,err=pcall(function()
+  if run.done or not run.spawned or not guard() or not valid_camera(o) then return end
+  if kind=="NET_SPAWN" then
+   run.spawn_count=(run.spawn_count or 0)+1;assert(run.spawn_count==1 and type(state)=="number" and state==0,"unexpected duplicate camera spawn or virtual ammo");run.binder_spawn=true;run.binder_load=state;emit("BINDER_NET_SPAWN actual_camera="..o:id().." binder_load="..state.." frame="..frame());return
+  end
+  if kind=="UPDATE" then
+   assert(run.binder_spawn and type(state)=="number" and state==run.binder_load and type(qstate)=="number" and finite(qstate) and qstate>=0,"actual scheduled update before spawn or virtual ammo/delta changed")
+   run.update_count=(run.update_count or 0)+1;if not run.binder_update then run.binder_update=true;emit("BINDER_FIRST_UPDATE actual_camera="..o:id().." delta="..qstate.." frame="..frame())end
+   local n=o:get_weapon_state();mark_state(o,n,"binder_update")
+   local a=db and db.actor;local parent=o:parent();local se=alife():object(o:id(),true);local slot=a and a:item_in_slot(2);local active=a and a:active_item()
+   if a and a:id()==0 and parent and parent:id()==0 and se and se.parent_id==0 and se:section_name()=="wpn_fot" and slot and slot:id()==o:id() then
+    local bucket=nil
+    if run.phase=="spawn_wait" and (not active or active:id()~=o:id()) and n==EWeaponStates.eHidden then bucket="held"
+    elseif run.phase=="show_wait" and active and active:id()==o:id() and (n==EWeaponStates.eIdle or n==EWeaponStates.eMagEmpty) then bucket="active"
+    elseif run.phase=="settle" and (not active or active:id()~=o:id()) and n==EWeaponStates.eHidden then bucket="posthide" end
+    if bucket then
+     run[bucket]=run[bucket] or {};if note_update(run[bucket],frame(),now()) then emit(string.format("A63_NATIVE_SCHEDULE_UPDATE bucket=%s id=%d parent=0 slot2=true state=%d active=%s delta=%d frame=%d count=%d binder_load=%d",bucket,o:id(),n,tostring(active and active:id()==o:id() or false),qstate,frame(),run[bucket].count,state))end
+    end
+   end
+   return
+  end
+  if kind=="STATE_CHANGE" and type(state)=="number" then
+   run.events[state]=(run.events[state] or 0)+1
+    if run.phase=="show_wait" and state==EWeaponStates.eShowing then run.show_cb=(run.show_cb or 0)+1 end
+    if run.phase=="hide_wait" and state==EWeaponStates.eHidden then run.hide_cb=(run.hide_cb or 0)+1 end
+   emit(string.format("ORIGINAL_HANDLER_ENTRY id=%d arg=%d native_state_before=%s query_result=%s frame=%d phase=%s",o:id(),state,tostring(o:get_weapon_state()),tostring(qstate),frame(),run.phase))
+  end
+ end)
+ if not ok and guard() then pcall(emit,"BINDER_OBSERVER_ERROR "..tostring(err));run.observer_failed=true end
+end
+local function camera()
+ local o=run.camera and level.object_by_id(run.camera);local se=run.camera and alife():object(run.camera,true)
+ if not valid_camera(o) or not o:parent() or o:parent():id()~=0 or not se or se.parent_id~=0 or se:section_name()~="wpn_fot" then return nil end
+ return o
+end
+local function state_tick(o)
+ local n=o:get_weapon_state();if type(n)~="number" then return nil end
+ mark_state(o,n,"actor_update")
+ return n
+end
+local function step(a)
+ if run.done or not a then return end;if not guard() then run.done=true;return end
+ if not run.started then local prior=io.open(MARK,"r");if prior then prior:close();run.done=true;return end;run.started=true;run.start=now();emit("CAMERAPROBE_BEGIN synthetic_camera_prerequisite_only=true no_fire=true") end
+ if now()-run.start>105000 then finish(a,"PARTIAL","timeout");return end
+ local ready=normal(a) and quiet(a) and clear_keys() and original_intro_complete(a)
+  if not ready then
+   run.baseline_frame=nil;run.settle_frame=nil
+   if run.phase=="init" then wait_receipt(a,"WAIT_ORIGINAL_INTRO");return end
+   if run.phase=="spawn_wait" and now()-run.phase_time<20000 then wait_receipt(a,"WAIT_AUTHORED_PICKUP_SETTLE");return end
+   finish(a,"PARTIAL","gameplay_readiness_lost_after_bounded_wait");return
+  end
+ if level.name()~="l01_escape" or a:id()~=0 or not condition_safe(a) then finish(a,"PARTIAL","level_or_condition_guard");return end
+ if run.observer_failed then finish(a,"PARTIAL","original_binder_observer_error");return end
+ if run.flags and flag_snapshot(a)~=run.flags then finish(a,"PARTIAL","quest_flags_changed");return end
+ if run.phase=="init" then
+  if not native_gate() then finish(a,"PARTIAL","exact_native_camera_gate_or_binding_missing");return end
+  if a:has_info("zvezdochet_talk_start") or a:has_info("foto_ohota_start") or a:has_info("foto_strelok_start") or a:has_info("fotograf_detector_start") or a:has_info("volna_foto_start") or a:has_info("bar_dolg_petrenko_electra_flash_start") or a:has_info("dolgovyazyi_fot_upgrade") then finish(a,"PARTIAL","unexpected_quest_context");return end
+  if not run.baseline_frame then run.baseline_frame=frame();run.baseline_time=now();return end
+   if frame()-run.baseline_frame<90 or now()-run.baseline_time<2000 then return end
+   emit("ORIGINAL_INTRO_COMPLETE_STABLE "..readiness(a))
+  if a:item_in_slot(2) then finish(a,"PARTIAL","required_actual_slot2_not_empty");return end
+  local seen,cams=0,0;alife():iterate_alife_objects(function(o)seen=seen+1;assert(seen<=65536,"registry bound");if o and o:section_name()=="wpn_fot" then cams=cams+1 end end)
+  if cams~=0 then finish(a,"PARTIAL","camera_already_exists_no_duplicate");return end
+  run.flags=flag_snapshot(a);run.spawned=true;assert(not a:has_info("foto_ohota_start") and get_value("foto_ohota_value",0)==0,"unexpected pre-seeded camera quest");assert(not a:get_task("foto_ohota",false) and not a:get_task("foto_anomaly",false),"unexpected preexisting photo task")
+  local created=alife():create("wpn_fot",a:position(),a:level_vertex_id(),a:game_vertex_id(),a:id())
+  if not created or created.parent_id~=0 or created:section_name()~="wpn_fot" then finish(a,"PARTIAL","native_authored_camera_creation_failed");return end
+  run.camera=created.id;emit("SYNTHETIC_OBJECT_PREREQUISITE actual_native_camera_id="..run.camera.." parent=0 original_section=wpn_fot inventory_slot2_required=true")
+  run.phase="spawn_wait";run.phase_time=now();return
+ end
+ local o=camera();if not o then if run.phase=="spawn_wait" and now()-run.phase_time<20000 then return end;finish(a,"PARTIAL","camera_server_client_identity_lost");return end
+ local n=state_tick(o);if not n then finish(a,"PARTIAL","state_query_unavailable");return end
+ local good,why=camera_custody(o);if not good then finish(a,"PARTIAL",why);return end
+ if run.phase=="spawn_wait" then
+  local sl=a:item_in_slot(2)
+  if not sl or sl:id()~=run.camera or not run.binder_spawn or not run.binder_update or n~=EWeaponStates.eHidden or not original_photo_task(a) then
+    run.settle_frame=nil
+    if now()-run.phase_time>20000 then finish(a,"PARTIAL","camera_slot_binder_or_original_photo_task_not_observed");return end
+    wait_receipt(a,"WAIT_ACTUAL_CAMERA_AND_TASKS");return
+   end
+   if not run.settle_frame then
+    run.settle_frame=frame();run.settle_time=now()
+    emit("NATIVE_EXPECTED_PICKUP_TASKS foto_ohota_start=true foto_ohota_objectives=110 foto_anomaly_objectives=14 photo_outcomes_unchanged=true synthetic_prerequisite_only=true")
+    return
+   end
+   if frame()-run.settle_frame<90 or now()-run.settle_time<2000 or not update_ready(run.held or {},3,500) then
+    if now()-run.phase_time>20000 then finish(a,"PARTIAL","repeated_native_held_schedule_update_not_observed");return end
+    return
+   end
+   emit("A63_HELD_SCHEDULE_PASS actor_owned_hidden_slot2_inactive=true "..metrics())
+   run.phase="show_wait";run.phase_time=now()
+   local sent,why=press("kWPN_2",false);if not sent then finish(a,"PARTIAL",why);return end
+   emit("NATIVE_CAMERA_EQUIP_REQUEST actual_slot2_id="..run.camera);state_tick(o);return
+ end
+ if run.phase=="show_wait" then
+  if n==EWeaponStates.eShowing then run.showing=true end
+  local active=a:active_item()
+  if run.showing and active and active:id()==run.camera and (n==EWeaponStates.eIdle or n==EWeaponStates.eMagEmpty) then
+   if not run.ready_since then run.ready_since=now();return end
+   if now()-run.ready_since<400 or not update_ready(run.active or {},2,100) then
+    if now()-run.phase_time>12000 then finish(a,"PARTIAL","active_native_schedule_update_not_observed");return end
+    return
+   end
+   emit("A63_ACTIVE_SCHEDULE_PASS actual_active_id="..run.camera.." "..metrics())
+   run.phase="hide_wait";run.phase_time=now()
+    local sent,why=press("kWPN_2",false);if not sent then finish(a,"PARTIAL",why);return end
+    emit("NATIVE_CAMERA_HIDE_REQUEST actual_active_id="..run.camera);state_tick(o);return
+  end
+  if now()-run.phase_time>12000 then finish(a,"PARTIAL","native_showing_and_active_not_observed");return end
+  return
+ end
+ if run.phase=="hide_wait" then
+  local active=a:active_item()
+  if n==EWeaponStates.eHidden and (not active or active:id()~=run.camera) then
+   run.hidden=true;run.phase="settle";run.phase_time=now();return
+  end
+  if now()-run.phase_time>12000 then finish(a,"PARTIAL","native_hidden_not_observed");return end
+  return
+ end
+ if run.phase=="settle" and now()-run.phase_time>=1000 then
+  if n~=EWeaponStates.eHidden or not original_photo_task(a) then finish(a,"PARTIAL","native_hidden_or_author_tasks_not_stable");return end
+  if not update_ready(run.posthide or {},2,300) then
+   if now()-run.phase_time>10000 then finish(a,"PARTIAL","posthide_native_schedule_update_not_observed");return end
+   return
+  end
+  local showing,hidden=run.show_cb or 0,run.hide_cb or 0
+  assert(run.spawn_count==1 and run.binder_update and run.showing and run.hidden and run.custody_ok and run.camera_ammo==0 and run.binder_load==0,"incomplete native scheduler custody")
+  emit("A63_NATIVE_SCHEDULE_ALL_PHASES_PASS parent=0 condition_same=true native_ammo=0 binder_load=0 no_fire=true "..metrics())
+  if showing==0 and hidden==0 then finish(a,"DISPATCH_MISSING_REPRODUCED","actual_native_schedule_all_phases_and_states_without_original_handler_entries")
+  elseif showing>0 and hidden>0 then finish(a,"HANDLER_OBSERVED","actual_native_schedule_all_phases_and_original_handler_entries_both_states")
+  else finish(a,"PARTIAL","mixed_or_incomplete_handler_evidence_after_schedule_pass")end
+ end
+end
+function tick(a)
+ if run.done then return end;local ok,err=pcall(step,a);if not ok then pcall(finish,a,"PARTIAL","probe_error:"..tostring(err));run.done=true end
+end
+function abort(a)if not run.done and run.started then pcall(finish,a,"PARTIAL","actor_teardown")end end

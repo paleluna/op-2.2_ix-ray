@@ -1,0 +1,68 @@
+{
+  "case": "F33-03",
+  "mode": "warm",
+  "reviewer": "max_trade_native",
+  "scope": "Actual V3 corrected CoP v3 ammo ordering + original registered menu callback lifecycle, all10 native PNG. Exact baseline source geometry, no XML/DDS color mutation. Prior V2 visual PARTIAL preserved; current V3 warm visual GO. Quantitative actual native PNG comparison separate evidence. No physical SDL click, nonempty quickrefs or full roster claim.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "62ea1441fa7cd86edf80bd985e5f34335ecb4f0181a95918b51b55179f533a86",
+      "visual_reviewed": true,
+      "visual_observation": "V3 baseline actual Default HUD rectangular upper-left, clock08:22, quicks below map, original health and weapon corners with clear ammo2/15."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "751a6a62310bcfd64ee2441fafb0c8c095d7b14ea25602146381bccc75a0f417",
+      "visual_reviewed": true,
+      "visual_observation": "V3 native baseline Default Medium broad bottom rucksack, center shotgun card, red partial HP green psy empty radiation; same actual item icon/quantities,7.5/80 and40RU."
+    },
+    {
+      "label": "cancel_hud_preview",
+      "sha256": "34ca13620a6717f038e4d939bc240ff1ec4c2c6f22e32d700a98472f8b39639e",
+      "visual_reviewed": true,
+      "visual_observation": "V3 native CoP v3 selected row and exact original preview, clear ammo icon/type count in authored artwork."
+    },
+    {
+      "label": "cancel_inventory_preview",
+      "sha256": "644e491df02c5d6652d7a1a10466ffddc19b335bff01607383db29e077f0baf4",
+      "visual_reviewed": true,
+      "visual_observation": "V3 native Alternative Medium selected row with authored mid-tone and right weapons preview."
+    },
+    {
+      "label": "cancel_hud",
+      "sha256": "20f3932be98e1e4594e9925c4a285c690c76c4fe792b1d3819974bde5025b509",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel actual Default HUD returned, yellow08:23 and clear original ammo2/15, original named save notice."
+    },
+    {
+      "label": "cancel_inventory",
+      "sha256": "dcfeefe10cacdb33597ca5efbd0ffa513342a0f4b0d37e7ece6699e059ce9a66",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel native Default Medium unchanged actual item count/order, red/green bars/empty third,7.5/80 40RU."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "34ca13620a6717f038e4d939bc240ff1ec4c2c6f22e32d700a98472f8b39639e",
+      "visual_reviewed": true,
+      "visual_observation": "Second actual CoP v3 preview exact byte-identical to reviewed first; distinct native marker and time."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "a1c998424d264e3de7908a271e6e297b50861e6f99f9c265dd03eacbb9208b82",
+      "visual_reviewed": true,
+      "visual_observation": "Second actual Alternative Medium preview visible original selected row and same artwork; independently reviewed new bytes."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "4fbda195ed698918aa5e1cf0961dea9368c9107830684c10cc9e122eef01c648",
+      "visual_reviewed": true,
+      "visual_observation": "FIXED actual CoP v3 round map, white08:23, five quicks bottom-left, red segmented HP and armor row, clear ammo type 12x70 and count2/15, saturated orange shell icon on top of frame. Compared prior V2 exact raw ROI counter luma max83.38->159.0 authored RGB159, bright neutral0->329, ammo type 0->402, shell red-orange0->2071, exact HP control stats unchanged; no XML/DDS color change."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "4ce4635981f820ff0dee0299e90f272a94a1f4949aa2491627b09e45fecb715a",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Alternative Medium mid-opacity large actor left, weapon right, broad bag same visible custody/conditions,7.5/80 40RU, red partial and green full scales."
+    }
+  ]
+}

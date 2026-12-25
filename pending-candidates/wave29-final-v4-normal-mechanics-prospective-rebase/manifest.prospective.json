@@ -1,0 +1,483 @@
+{
+  "status": "PROSPECTIVE_SOURCE_ONLY_FINAL_V4_REBASE_NO_ACTUAL_QUALIFICATION_NO_NATIVE_BUILD_STAGE_LAUNCH",
+  "source_V4_navigation_manifest_sha256": "bcb3abd5ed010933646d3ef9ad2e67fca9ac490bc157d61180f74294003b107a",
+  "source_V4_config_overlay_sha256": "964fcc5140deb48e366f39515f2157b3c4228b9d79e2be9c2aff5f5e4615dcc5",
+  "source_V4_system_sha256": "10399a1d0e13eeac7a512f2415c1d512d90d071a382ce778df7186c74df2a89f",
+  "source_native_V4_expected_file_post_sha256": "fbdc177ef6d3fea07b19ede184248207ea01fca49d087b6e29cca1e12beb4563",
+  "source_native_actual_file_sha_at_projection": "fbdc177ef6d3fea07b19ede184248207ea01fca49d087b6e29cca1e12beb4563",
+  "source_V3_config_system_sha256": "1a1456fdff5e07eb46666f182f43548b6008740693c795872eb79d12cbd2ad41",
+  "source_P1_configs_count": 5319,
+  "source_full33_added_XML_count": 356,
+  "source_pure_V4_config_count": 5675,
+  "source_pure_V4_scripts_count": 704,
+  "source_pure_V4_config_sorted_json_sha256": "242cd24661a68dae74d2adaf7427bdc9efcb71aa2885bdd5f2f9b10852096a2d",
+  "source_pure_V4_scripts_sorted_json_sha256": "1cebbc1e4e56119cb5d9f66abe080cee65cbc8a13804d8579e4487aea2f99ef4",
+  "canonical_algorithm": "SHA256 UTF8 JSON sorted list [relative POSIX path, lowercase SHA] ensure_ascii=True separators=comma,colon; not quest agent canonical algorithm",
+  "quest_V4_config_overlay_canonical_source_receipt_sha256": "9d61e99f566dd1edf92468d10231ae90832d2e11600b3614881e400918839627",
+  "source_exact_v3_projection_replayed": true,
+  "source_V4_system_only_change": true,
+  "prior_Lua_and_LZO_actual_model_sha256_required_for_final_reuse": {
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b"
+  },
+  "final_qualified_V4_stage_sha256": null,
+  "final_qualified_V4_normal_all58_sha256": null,
+  "actual_native_bin": null,
+  "final_bind_required": "Actual V4 Oracle warm/cold + unchanged-profile gate-on/gate-off + complete qualified pure normal with no observers/test macros. Recheck all58, system/config/script tree, V4 source post and unchanged prior/fixture file hashes, no stale aliases. Use these projections only to generate exact new per-run final V4 manifest(s), populated final_qualified_V4_stage_sha256 and final_qualified_V4_normal_all58_sha256 and actual_native_bin. Do not relabel old V3 proofs as V4 runtime. All raw seeds/models remain old evidence until actual run. R4 raw helper still reads exact immutable old native LZO file; require final V4 LZO identical. Quickdrag driver separate macro-only disposable build (all5 native preimages verified), then warm native true 4 drag+save and clean cold raw ref equality; never qualify driver binary. R1-R4 verifiers change only V3 binding label to V4, aliases/payloads preserved only if fresh. Existing user original and production untouched.",
+  "r1_r4": [
+    {
+      "test": "R1_PURE_CORDON_LIFECYCLE_SMOKE",
+      "prior_manifest": "pending-candidates/wave29-final-v3-r1-normal-inventory-source-only/manifest.pending.json",
+      "prior_manifest_sha256": "3df88fcf8a3145b4d5030d62620c339409a14569ef83eeb506bbe7adff93a934",
+      "payload_base": "pending-candidates/wave29-final-v3-r1-normal-inventory-source-only",
+      "all_prior_payload_bytes_rehashed": 14,
+      "prior_script_delta_unchanged": [
+        {
+          "target": "autopause.script",
+          "pre": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+          "post": "6bd52b92ba537259e6c2d46f28741824700cce074b687f3fc500218ee84c7102",
+          "payload": "autopause.postimage.script"
+        },
+        {
+          "target": "___ixr_engine_callbacks.script",
+          "pre": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+          "post": "349e5ec7f49e422742136e9a96f7e35952e50f1b699c8179bbf4a9b12dc0b1a3",
+          "payload": "___ixr_engine_callbacks.postimage.script"
+        },
+        {
+          "target": "binders/bind_actor.script",
+          "pre": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+          "post": "be3513b9a339421547dd25c49512dc454cbb5d285c4091f76de60d8f0488964a",
+          "payload": "binders_bind_actor.postimage.script"
+        },
+        {
+          "target": "op22_r1_autopause.script",
+          "pre": null,
+          "post": "3a84e0c684708b415769f38e8f3f9e1d45e1f78a568de318d58d63eff1f2ba19",
+          "payload": "op22_r1_autopause.script"
+        },
+        {
+          "target": "op22_r1_regression.script",
+          "pre": null,
+          "post": "ee7eecd9e353d917b4d4d2325f539367ffeea729d7ab48f92156582b1973f2b1",
+          "payload": "op22_r1_regression.script"
+        }
+      ],
+      "prior_config_delta_unchanged": [
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+          "pre": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+          "post": "c2824ada6822f56feff7a842e6d1ea01f428960da7e7fc7c2054c11bc089112c",
+          "payload": "inventory_new.xml.postimage",
+          "scope": "name-only fixture root/bag current original selected profile; geometry exact"
+        },
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+          "pre": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+          "post": "ffaf0dfae083517bc736871eef1e3248960f9fbefb942459b0c1a9538f650eeb",
+          "payload": "inventory_new_16.xml.postimage",
+          "scope": "name-only fixture root/bag current original selected profile; geometry exact"
+        },
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+          "pre": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+          "post": "9ae4534c1d3aae0fe314c7b8d671af70ca185442e6209bad8f42534ae3d6827b",
+          "payload": "inventory_new_21.xml.postimage",
+          "scope": "name-only fixture root/bag current original selected profile; geometry exact"
+        }
+      ],
+      "target_scripts_count": 706,
+      "target_configs_count": 5675,
+      "target_scripts_sorted_json_sha256": "9d6ff9359b087c3f7391c83e30b4bd6388b029c112941685e59bbe4c220c24ed",
+      "prior_target_v3_configs_sorted_json_sha256": "e84609994b6575f8bfa436cf880994f8cb5b3dd0fb21a66f4acff453dd49b6a4",
+      "target_v4_configs_sorted_json_sha256": "5fecd91ed652f45bed65415029fbf5633663f9edaa69d3765025509b51bf86df",
+      "base_v4_system_sha256": "10399a1d0e13eeac7a512f2415c1d512d90d071a382ce778df7186c74df2a89f",
+      "only_new_manifest_verifier": "verify_r1.py",
+      "prior_verifier_sha256": "61f04eb16d123fb73385191be033f8c5d00e14c6d066564af513e6316cbb68a4",
+      "new_verifier_sha256": "a468c57375ddbb338ba9b75842813716d07d86bdcab42766421faa40c95c48f2",
+      "new_verifier_reverse_v3_exact": true,
+      "target_aliases_unchanged_assert_unused_before_stage": {
+        "app": "_appdata_ixray_wave29_final_r1_a01",
+        "scripts": "_op22_wave29_final_r1_scripts_a01",
+        "config": "_op22_wave29_final_r1_configs_a01",
+        "fsgame": "fsgame_wave29_final_r1_a01.ltx"
+      },
+      "launch_reuse_after_actual_final_bind": "-fsltx fsgame_wave29_final_r1_a01.ltx -r2 -autotest -autotest_warmup 600 -autotest_frames 300 -autotest_timeout 180 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(r1_cordon_seed/single/alife/load) client(localhost)",
+      "final_qualified_V4_stage_sha256": null,
+      "final_qualified_V4_normal_all58_sha256": null,
+      "actual_native_bin": null,
+      "prior_test_source_proof_sha256": "99ff290961a3b47bd13d76e45e0fac0460f90cb0f8665aa850a7e482eaac1601"
+    },
+    {
+      "test": "R2_FULL_AUTHORED_NEWGAME_NPC_CUSTODY",
+      "prior_manifest": "pending-candidates/wave29-final-v3-r2-normal-intro-npc-source-only/manifest.pending.json",
+      "prior_manifest_sha256": "9e16f5cb41899f2b869bbc7a5fef86912644f59022841f51eb23dae053661d57",
+      "payload_base": "pending-candidates/wave29-final-v3-r2-normal-intro-npc-source-only",
+      "all_prior_payload_bytes_rehashed": 5,
+      "prior_script_delta_unchanged": [],
+      "prior_config_delta_unchanged": [],
+      "target_scripts_count": 704,
+      "target_configs_count": 5675,
+      "target_scripts_sorted_json_sha256": "1cebbc1e4e56119cb5d9f66abe080cee65cbc8a13804d8579e4487aea2f99ef4",
+      "prior_target_v3_configs_sorted_json_sha256": "f9bb6a51fb4535ac7e10f65de94b47625150e8d05678848c9c5c641a23317a40",
+      "target_v4_configs_sorted_json_sha256": "242cd24661a68dae74d2adaf7427bdc9efcb71aa2885bdd5f2f9b10852096a2d",
+      "base_v4_system_sha256": "10399a1d0e13eeac7a512f2415c1d512d90d071a382ce778df7186c74df2a89f",
+      "only_new_manifest_verifier": "verify_r2.py",
+      "prior_verifier_sha256": "ef6345b88efc9c6e10095124d46a69520aa3e2425541e273df1e657ff885006b",
+      "new_verifier_sha256": "02b4790ee5d6c7b45764dea5dbd785f74227f14ae5c379598ea5dd57e05b0666",
+      "new_verifier_reverse_v3_exact": true,
+      "target_aliases_unchanged_assert_unused_before_stage": {
+        "app": "_appdata_ixray_wave29_final_r2_a01",
+        "scripts": "_op22_wave29_final_r2_scripts_a01",
+        "config": "_op22_wave29_final_r2_configs_a01",
+        "fsgame": "fsgame_wave29_final_r2_a01.ltx"
+      },
+      "launch_reuse_after_actual_final_bind": "-fsltx fsgame_wave29_final_r2_a01.ltx -r2 -autotest -autotest_warmup 7200 -autotest_frames 300 -autotest_timeout 360 -autotest_hash -autotest_shot 150 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(all/single/alife/new) client(localhost) -autotest_post_cmd save r2_npc_post",
+      "final_qualified_V4_stage_sha256": null,
+      "final_qualified_V4_normal_all58_sha256": null,
+      "actual_native_bin": null,
+      "prior_test_source_proof_sha256": "1b3f349e8cae4cdc6be203d369c6b4bf74491a59568c5d7e68fd83b3a61a64de"
+    },
+    {
+      "test": "R3_PURE_COLD_ORIGINAL_SAVE_PREVIEW_AND_NATIVE_LOAD",
+      "prior_manifest": "pending-candidates/wave29-final-v3-r3-cold-save-preview-source-only/manifest.pending.json",
+      "prior_manifest_sha256": "e84d92743560789ba1f6ff094fe45afba061c8bc2703772721fc2c489a010aea",
+      "payload_base": "pending-candidates/wave29-final-v3-r3-cold-save-preview-source-only",
+      "all_prior_payload_bytes_rehashed": 13,
+      "prior_script_delta_unchanged": [
+        {
+          "target": "___ixr_engine_callbacks.script",
+          "pre": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+          "post": "3f856fa8994101276b42e86c1cc84080c9d2eac7709ebb76fbb7be5a783eef25",
+          "payload": "___ixr_engine_callbacks.postimage.script"
+        },
+        {
+          "target": "autopause.script",
+          "pre": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+          "post": "5d5031121eeda6342828c6b7e5ae904a1724eb5125ca6669234dddac2ed0372d",
+          "payload": "autopause.postimage.script"
+        },
+        {
+          "target": "binders/bind_actor.script",
+          "pre": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+          "post": "7c9b1ffeba431d4ecbc5b03a5fce45c0f0fec61df1c59d431049f43b625267c1",
+          "payload": "binders_bind_actor.postimage.script"
+        },
+        {
+          "target": "op22_r3_autopause.script",
+          "pre": null,
+          "post": "be9aa86fb711d7bd48f6d471a2155734d0fd312d1ff5d81dc365e80773de8d33",
+          "payload": "op22_r3_autopause.script"
+        },
+        {
+          "target": "op22_r3_preview.script",
+          "pre": null,
+          "post": "9a1ecdb128444aaf98a7ee18a4c05117a0a50eb6b627d229cb2e02d3cfb83219",
+          "payload": "op22_r3_preview.script"
+        },
+        {
+          "target": "ui/ui_load_dialog.script",
+          "pre": "8a7dcea80b4986adf983de15116e2c503c423d657e2f6f95584b94eca28d313d",
+          "post": "42a9b808f612f13940a6dff3788b1ab04c0b872c62fe7416bf91f42949323e7d",
+          "payload": "ui_load_dialog.postimage.script"
+        },
+        {
+          "target": "ui/ui_main_menu.script",
+          "pre": "42888961f4e1d1b9ea9c7fe12faebd2311dcfc5f91682a25a4ee4b234c37f0b3",
+          "post": "19998bd899141efc69148105c807bf2d5b3e5e2b3b06a11dc5059d1214e8347c",
+          "payload": "ui_main_menu.postimage.script"
+        }
+      ],
+      "prior_config_delta_unchanged": [],
+      "target_scripts_count": 706,
+      "target_configs_count": 5675,
+      "target_scripts_sorted_json_sha256": "8b4d171f7f6d4ca291fec61706bc4908aea43a3f98fee1400c6111e3a40e92ab",
+      "prior_target_v3_configs_sorted_json_sha256": "f9bb6a51fb4535ac7e10f65de94b47625150e8d05678848c9c5c641a23317a40",
+      "target_v4_configs_sorted_json_sha256": "242cd24661a68dae74d2adaf7427bdc9efcb71aa2885bdd5f2f9b10852096a2d",
+      "base_v4_system_sha256": "10399a1d0e13eeac7a512f2415c1d512d90d071a382ce778df7186c74df2a89f",
+      "only_new_manifest_verifier": "verify_r3.py",
+      "prior_verifier_sha256": "cecf8fc75d8dee4002434c1e8946fb6c9738fca86622e838f4db43d108e7b447",
+      "new_verifier_sha256": "54e0a29e676d339807a592ae9a5540b55bc3dc4308888e13be6f5fe50f7952fb",
+      "new_verifier_reverse_v3_exact": true,
+      "target_aliases_unchanged_assert_unused_before_stage": {
+        "app": "_appdata_ixray_wave29_final_r3_a01",
+        "scripts": "_op22_wave29_final_r3_scripts_a01",
+        "config": "_op22_wave29_final_r3_configs_a01",
+        "fsgame": "fsgame_wave29_final_r3_a01.ltx"
+      },
+      "launch_reuse_after_actual_final_bind": "-fsltx fsgame_wave29_final_r3_a01.ltx -r2 -autotest -autotest_warmup 600 -autotest_frames 300 -autotest_timeout 180 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1",
+      "final_qualified_V4_stage_sha256": null,
+      "final_qualified_V4_normal_all58_sha256": null,
+      "actual_native_bin": null,
+      "prior_test_source_proof_sha256": "ed4954ae9318632f8f12879c797198f65322a6637d658b60b3c6fc3143360663"
+    },
+    {
+      "test": "R4_PURE_COLD_EXISTING_SAFE_NATIVE_WITHDRAW",
+      "prior_manifest": "pending-candidates/wave29-final-v3-r4-safe-cold-withdraw-source-only/manifest.pending.json",
+      "prior_manifest_sha256": "87e573dcd580fa3f56db7df28aee890bdd59fc438e6589393945101381d71325",
+      "payload_base": "pending-candidates/wave29-final-v3-r4-safe-cold-withdraw-source-only",
+      "all_prior_payload_bytes_rehashed": 15,
+      "prior_script_delta_unchanged": [
+        {
+          "target": "___ixr_engine_callbacks.script",
+          "pre": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+          "post": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+          "payload": "___ixr_engine_callbacks.postimage.script"
+        },
+        {
+          "target": "autopause.script",
+          "pre": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+          "post": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+          "payload": "autopause.postimage.script"
+        },
+        {
+          "target": "binders/bind_actor.script",
+          "pre": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+          "post": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+          "payload": "binders_bind_actor.postimage.script"
+        },
+        {
+          "target": "nsafe/safe_storageviewer.script",
+          "pre": "8655ab67646286c4ce5537dab5875242d7fbb7f45fcb991e0d7eca10b67ffb03",
+          "post": "75b0c7c50f22695b61ef18fb7724e64d921790f106009f9abaac3ff482750150",
+          "payload": "nsafe_safe_storageviewer.postimage.script"
+        },
+        {
+          "target": "op22_a34_autopause.script",
+          "pre": null,
+          "post": "d6441be064aa32123da1bb3f202df4a0f8115be1cf7624859990d767d65d453b",
+          "payload": "op22_a34_autopause.script"
+        },
+        {
+          "target": "op22_a34_safe_storage.script",
+          "pre": null,
+          "post": "5306f3ac5c838975b59c18dbaa1b147745e93ec4959b37dca8469174b0990270",
+          "payload": "op22_a34_safe_storage.script"
+        }
+      ],
+      "prior_config_delta_unchanged": [],
+      "target_scripts_count": 706,
+      "target_configs_count": 5675,
+      "target_scripts_sorted_json_sha256": "55eb82233a9f1c5c157de4d724485d44093f0c081cbf810264a3ccc2c31307f7",
+      "prior_target_v3_configs_sorted_json_sha256": "f9bb6a51fb4535ac7e10f65de94b47625150e8d05678848c9c5c641a23317a40",
+      "target_v4_configs_sorted_json_sha256": "242cd24661a68dae74d2adaf7427bdc9efcb71aa2885bdd5f2f9b10852096a2d",
+      "base_v4_system_sha256": "10399a1d0e13eeac7a512f2415c1d512d90d071a382ce778df7186c74df2a89f",
+      "only_new_manifest_verifier": "verify_r4.py",
+      "prior_verifier_sha256": "e9b2511c8e2614029ff81f4dafa6350077b88d389e86e604f2aa2e59dd10802d",
+      "new_verifier_sha256": "fa4e659c1d27d995be29d02a630ca74fa27d23ed4dfc2bb587e0827e3a31a19a",
+      "new_verifier_reverse_v3_exact": true,
+      "target_aliases_unchanged_assert_unused_before_stage": {
+        "app": "_appdata_ixray_wave29_final_r4_a01",
+        "scripts": "_op22_wave29_final_r4_scripts_a01",
+        "config": "_op22_wave29_final_r4_configs_a01",
+        "fsgame": "fsgame_wave29_final_r4_a01.ltx"
+      },
+      "launch_reuse_after_actual_final_bind": "-fsltx fsgame_wave29_final_r4_a01.ltx -r2 -autotest -autotest_warmup 3600 -autotest_frames 300 -autotest_timeout 240 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(safe_probe_post/single/alife/load) client(localhost)",
+      "final_qualified_V4_stage_sha256": null,
+      "final_qualified_V4_normal_all58_sha256": null,
+      "actual_native_bin": null,
+      "prior_test_source_proof_sha256": "ef5e58ed52dc5326472b6f21139aaf62efac7ee5d091cd14dd94ca5e62870249"
+    }
+  ],
+  "quickdrag": {
+    "prior_runtime_manifest": "pending-candidates/wave29-native-quickdrag-full33-runtime-source-a01/manifest.pending.json",
+    "prior_runtime_manifest_sha256": "779a2407bcea8abd94a4310b7e6bf7c672fc1019ca612bf789f9b8052bb2e2ed",
+    "prior_driver_manifest": "pending-candidates/wave29-native-quickdrag-full33-testonly-source-a02/manifest.pending.json",
+    "prior_driver_manifest_sha256": "2dba67cd88db3e1e71c3fce478c84187813e3c396b82fb5c5b555e84dcc8be42",
+    "prior_driver_patch_sha256": "df0011199b699c8bf2840053f29262e6bfde838eab89a9e617a214f524042aa4",
+    "all_prior_runtime_payload_bytes_rehashed": 27,
+    "all5_driver_native_preimages_exact": {
+      "src/xrEngine/xr_input.h": "dd774d47c074f03ca3a731281cc30ad2dc06d3e8903852358b5a6803bd33a530",
+      "src/xrEngine/xr_input.cpp": "7a9504de0433c7bf9895eb1bda92182316fc0d56f78dcf800b00cb2b9cc4e173",
+      "src/xrUI/UICursor.cpp": "b8dd237481c97e3b5231d94fff5b2dbe50152c78252e2b03b4a34cd5cb2b3b5e",
+      "src/xrGame/ui/UIInventoryWnd.h": "3f7a531028ceac0f3a9023e94f7b31e1ababb67d500cccef69a28466413465d7",
+      "src/xrGame/ui/UIInventoryWnd.cpp": "761302a5b6aa5bc06a10862a16be3fcd20c8efbb4647b7e453cd912dbff1c76f"
+    },
+    "unchanged_actual_profile_ABI_header_sha256": "8cb63fbd1a72ca2acb4b323a129ad51f48557afcb28ff42309a9e34f588eed4c",
+    "driver_macro_off_projection_prior_source_evidence": "PASS all5 exact original",
+    "native_driver_source_paths_unchanged": true,
+    "final_actual_full33_normal_receipt_sha256": null,
+    "modes": {
+      "warm": {
+        "prior_aliases_unchanged_assert_unused_before_stage": {
+          "app": "_appdata_ixray_wave29_quickdrag_full33_a01",
+          "scripts": "_op22_wave29_quickdrag_full33_scripts_a01",
+          "config": "_op22_wave29_quickdrag_full33_configs_a01",
+          "fsgame": "fsgame_wave29_quickdrag_full33_a01.ltx"
+        },
+        "prior_script_delta_unchanged": [
+          {
+            "target": "autopause.script",
+            "pre": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+            "post": "732385f5ae60974be38531cd2a23b26ed937e71e23f4bc90e0394305146d8067",
+            "payload": "warm/autopause.postimage.script"
+          },
+          {
+            "target": "___ixr_engine_callbacks.script",
+            "pre": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+            "post": "98fecc9ae7a6531242ca4862d6237371f944eff150cab8bd04c96959462796e1",
+            "payload": "warm/___ixr_engine_callbacks.postimage.script"
+          },
+          {
+            "target": "binders/bind_actor.script",
+            "pre": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+            "post": "7b697790a39a170129cdecfa859cbac02cdee118bdaa7674f1be3e88424a16d7",
+            "payload": "warm/binders_bind_actor.postimage.script",
+            "scope": "fixture tick only after unchanged original watchdog reason/reset at actor update tail"
+          },
+          {
+            "target": "op22_quickdrag_autopause.script",
+            "pre": null,
+            "post": "c6418053fd8f1760da621a1e3015dbc33639e59cf096eddd2ee371ffb80437ec",
+            "payload": "warm/op22_quickdrag_autopause.script"
+          },
+          {
+            "target": "op22_quickdrag_runtime.script",
+            "pre": null,
+            "post": "5fc39ee34230e94ff25207eb9e58ae558aa396717b540e59e7e2353e2fec0c7c",
+            "payload": "warm/op22_quickdrag_runtime.script"
+          }
+        ],
+        "config_delta": [
+          {
+            "target": "system.ltx",
+            "pre": "10399a1d0e13eeac7a512f2415c1d512d90d071a382ce778df7186c74df2a89f",
+            "post": "40bb77f4c738ccd6ef90785c964ccab6af3f754974e294ba3d091c61508fb9c0",
+            "payload": "quickdrag_warm.system.ltx.postimage",
+            "payload_base": "new prospective bundle"
+          },
+          {
+            "target": "ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+            "pre": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+            "post": "5fe78273362241f616cc75c8fc744d1e9c4958dbee3f725976c64b24aed30f81",
+            "payload": "warm/ui_op22_profiles_inventory_default_medium_inventory_new.xml.postimage",
+            "payload_base": "prior immutable fixture"
+          },
+          {
+            "target": "ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+            "pre": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+            "post": "f4c7fa4cd0ca4839a119fc288303069a43d5dea3424ea7ce8b07bc86195aad4a",
+            "payload": "warm/ui_op22_profiles_inventory_default_medium_inventory_new_16.xml.postimage",
+            "payload_base": "prior immutable fixture"
+          },
+          {
+            "target": "ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+            "pre": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+            "post": "36b59a30a5d797d8a474e511aae158618a2bc30df50376c3d6257570feaf852b",
+            "payload": "warm/ui_op22_profiles_inventory_default_medium_inventory_new_21.xml.postimage",
+            "payload_base": "prior immutable fixture"
+          }
+        ],
+        "target_scripts_count": 706,
+        "target_configs_count": 5675,
+        "target_scripts_sorted_json_sha256": "0de1c00db7a812e7de049c46b76d838ff2cbe57d6411cbd413c8fb2534ffda2b",
+        "prior_target_config_v3_sorted_json_sha256": "311cfa5d70af97febd701b8725e06a8cd7f71f561397de730e2f864ac5bbf519",
+        "target_config_v4_sorted_json_sha256": "e1b8f305c0312293a717b8eeb298468dfee1c0b56137c3bcbef762f67be4d7fc",
+        "driver_gate": true,
+        "new_system_sha256": "40bb77f4c738ccd6ef90785c964ccab6af3f754974e294ba3d091c61508fb9c0",
+        "exact_reverse_one_V4_line_to_prior_mode": true,
+        "exact_reverse_quickline_to_pure_V4": true
+      },
+      "cold": {
+        "prior_aliases_unchanged_assert_unused_before_stage": {
+          "app": "_appdata_ixray_wave29_quickdrag_full33_cold_a01",
+          "scripts": "_op22_wave29_quickdrag_full33_cold_scripts_a01",
+          "config": "_op22_wave29_quickdrag_full33_cold_configs_a01",
+          "fsgame": "fsgame_wave29_quickdrag_full33_cold_a01.ltx"
+        },
+        "prior_script_delta_unchanged": [
+          {
+            "target": "autopause.script",
+            "pre": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+            "post": "732385f5ae60974be38531cd2a23b26ed937e71e23f4bc90e0394305146d8067",
+            "payload": "cold/autopause.postimage.script"
+          },
+          {
+            "target": "___ixr_engine_callbacks.script",
+            "pre": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+            "post": "98fecc9ae7a6531242ca4862d6237371f944eff150cab8bd04c96959462796e1",
+            "payload": "cold/___ixr_engine_callbacks.postimage.script"
+          },
+          {
+            "target": "binders/bind_actor.script",
+            "pre": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+            "post": "7b697790a39a170129cdecfa859cbac02cdee118bdaa7674f1be3e88424a16d7",
+            "payload": "cold/binders_bind_actor.postimage.script",
+            "scope": "fixture tick only after unchanged original watchdog reason/reset at actor update tail"
+          },
+          {
+            "target": "op22_quickdrag_autopause.script",
+            "pre": null,
+            "post": "40d66391b1e029d3f571fd9e74706946d830f7e52786dd6ed1b828256742d177",
+            "payload": "cold/op22_quickdrag_autopause.script"
+          },
+          {
+            "target": "op22_quickdrag_runtime.script",
+            "pre": null,
+            "post": "90d941b93654623b5cb8e5b67ee0ba246529a4111d77f15f8f6090f11c93eca9",
+            "payload": "cold/op22_quickdrag_runtime.script"
+          }
+        ],
+        "config_delta": [
+          {
+            "target": "system.ltx",
+            "pre": "10399a1d0e13eeac7a512f2415c1d512d90d071a382ce778df7186c74df2a89f",
+            "post": "10399a1d0e13eeac7a512f2415c1d512d90d071a382ce778df7186c74df2a89f",
+            "payload": "quickdrag_cold.system.ltx.postimage",
+            "payload_base": "new prospective bundle"
+          },
+          {
+            "target": "ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+            "pre": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+            "post": "5fe78273362241f616cc75c8fc744d1e9c4958dbee3f725976c64b24aed30f81",
+            "payload": "cold/ui_op22_profiles_inventory_default_medium_inventory_new.xml.postimage",
+            "payload_base": "prior immutable fixture"
+          },
+          {
+            "target": "ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+            "pre": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+            "post": "f4c7fa4cd0ca4839a119fc288303069a43d5dea3424ea7ce8b07bc86195aad4a",
+            "payload": "cold/ui_op22_profiles_inventory_default_medium_inventory_new_16.xml.postimage",
+            "payload_base": "prior immutable fixture"
+          },
+          {
+            "target": "ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+            "pre": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+            "post": "36b59a30a5d797d8a474e511aae158618a2bc30df50376c3d6257570feaf852b",
+            "payload": "cold/ui_op22_profiles_inventory_default_medium_inventory_new_21.xml.postimage",
+            "payload_base": "prior immutable fixture"
+          }
+        ],
+        "target_scripts_count": 706,
+        "target_configs_count": 5675,
+        "target_scripts_sorted_json_sha256": "8eaab1be485822fe24bbc71aba1a77bb217eb796ed6e9d1b362d9e6e56189eaf",
+        "prior_target_config_v3_sorted_json_sha256": "9393bee54e8ed8d43021e02b25375398c60a22a676fdd01623b1253cee0586cf",
+        "target_config_v4_sorted_json_sha256": "8480de97a7be39bd8ff91033f937ce63f9aaa19e5f57d202bd067da8061afb71",
+        "driver_gate": false,
+        "new_system_sha256": "10399a1d0e13eeac7a512f2415c1d512d90d071a382ce778df7186c74df2a89f",
+        "exact_reverse_one_V4_line_to_prior_mode": true,
+        "exact_reverse_quickline_to_pure_V4": true
+      }
+    },
+    "unchanged_prior_runner_gating": {
+      "driver": "--phase driver with exact active warm log; writes nothing. Runner writes no-newline save token only after exact actual native 49 markers, including actual strict profile layout+dynamic coordinates; never model.",
+      "assigned": "--phase assigned with exact warm log, raw actual assigned save sha, --warm-status + SHA, --warm-shot + SHA. Requires clean actual native exit>=300 frames/0, exact actual log+CSV+raw named save and screenshot aliases. Visual independent review required; no cold stage before all.",
+      "cold": "--phase cold additionally exact fresh cold log/save/status/screenshot and SHA; cold driver absent, actual ref re-save equality. No use proof or physical SDL claim."
+    },
+    "old_byte_validator": {
+      "path": "pending-candidates/wave29-native-quickdrag-full33-runtime-source-a01/verify_quickdrag.py",
+      "sha256": "ae25e1f149eab1a8827d4246bd12606fc26f1a53d8bd71450a71e6e45ac44d80"
+    }
+  },
+  "payload_sha256": {
+    "quickdrag_cold.system.ltx.postimage": "10399a1d0e13eeac7a512f2415c1d512d90d071a382ce778df7186c74df2a89f",
+    "quickdrag_warm.system.ltx.postimage": "40bb77f4c738ccd6ef90785c964ccab6af3f754974e294ba3d091c61508fb9c0",
+    "verify_r1.py": "a468c57375ddbb338ba9b75842813716d07d86bdcab42766421faa40c95c48f2",
+    "verify_r2.py": "02b4790ee5d6c7b45764dea5dbd785f74227f14ae5c379598ea5dd57e05b0666",
+    "verify_r3.py": "54e0a29e676d339807a592ae9a5540b55bc3dc4308888e13be6f5fe50f7952fb",
+    "verify_r4.py": "fa4e659c1d27d995be29d02a630ca74fa27d23ed4dfc2bb587e0827e3a31a19a",
+    "verify_safe_map_hint.py": "826cef8121a7c83a3647ca2671500649a8c7447e70ee336e0de66d989f4629b5",
+    "verify_safe_storage.wave27b.py": "5cbca79f734aab6c0018ccbb5b5041ea1cc5d4df6f23c9466e3f9e0193290b47",
+    "verify_virtual_keyvals.py": "cdc50dbaab0907632a2f06e7f0315ec87c1c46d14b1b0971c855741018892a65"
+  }
+}

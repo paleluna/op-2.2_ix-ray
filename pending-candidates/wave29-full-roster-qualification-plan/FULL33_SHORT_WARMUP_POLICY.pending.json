@@ -1,0 +1,47 @@
+{
+  "status": "PENDING_REVIEW_SHORTER_OFFICIAL_WARMUP_ONLY_NO_FIXTURE_OR_SOURCE_CHANGES",
+  "source_autotest_cpp_sha256": "9efbca41d50e20d29c59686f9d35695eb51a49750c056b02dd8f643593f21ecd",
+  "source_scope": "FrameEnd lines299-357; after actual level present, no precache/loading, increments s_seen and discards warmup, then measures target300; natural Finish unchanged. No native update/callback or actual UI changes.",
+  "pilot_warm_actual_official_receipt_sha256": "d27635ebb52fe25429a05a8e350aa3a19006954a125d9d4422d1fd1d5bdbcf5c",
+  "pilot_warm_capture_frames": [
+    149,
+    204,
+    340,
+    395,
+    475,
+    531,
+    651,
+    706,
+    785,
+    841
+  ],
+  "pilot_warm_first_measured_device_frame": 3711,
+  "pilot_warm_offset_from_warmup": 111,
+  "pilot_cold_terminal_interim_actual_not_final": true,
+  "pilot_cold_capture_frames": [
+    150,
+    205,
+    341,
+    396,
+    475,
+    531
+  ],
+  "pilot_cold_exact_warm_prefix_bytes": 66495,
+  "proposed_warmup_frames": {
+    "warm": 1200,
+    "cold": 900
+  },
+  "approximate_headroom_before_first_measured_if_same_offset": {
+    "warm": 470,
+    "cold": 480
+  },
+  "keep": {
+    "official_measured_frames": 300,
+    "fps_limit": 30,
+    "timeout_seconds": 180,
+    "autotest_hash": true,
+    "autotest_shot": 150,
+    "same_actual_original_callbacks_and_captures": true
+  },
+  "acceptance": "Terminal exact mode PASS plus all actual native per-ID rows, final actual selected pair and native geometry/art, exact named saves/raw custody/refs and cfg, all original required screenshots independent visual, optional last capture frame < first measured CSV frame. Official300/0 alone never qualifies partial UI or unfinished final save. If shortened run ends before terminal or after-state, PARTIAL/immutable distinct retry with larger prior warmup; no direct UI callbacks or state modifications added. Do not claim all300 after terminal if terminal frame not logged/proven."
+}

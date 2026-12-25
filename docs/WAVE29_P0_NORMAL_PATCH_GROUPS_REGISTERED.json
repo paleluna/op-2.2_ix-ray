@@ -1,0 +1,57 @@
+{
+  "status": "NATIVE_125_GROUPS_206_PATHS_AND_GAMEDATA_64_GROUPS_REGISTERED_SCOPED_P0_STAGE_PENDING",
+  "timestamp": "2026-12-25T00:00:58.608821+03:00",
+  "normal_candidate_plan": "pending-candidates/wave29-p0-ui-normal-promotion/WAVE29_P0_NORMAL_CANDIDATE_PLAN.sealed.json",
+  "normal_candidate_plan_sha256": "88c1637ae70522aab6530725ebaba476d4e657a83a1adc3816021211f840615a",
+  "actual_qualification": {
+    "docs/WAVE29_P0_UI_PROFILES_V5_BUILD_STAGE_VERIFIED.json": "4a881473b1e7c342bdf245b68c19e570b83fbfd45fd7a963565a1e1d599df117",
+    "docs/WAVE29_P0_UI_PROFILES_V5_GATE_OFF_ABSENT_LIVE_VERIFIED.json": "23868609454b8e3e4307cba1346a86e678c7a3dbd20dbb6804723b4a4d2256ac",
+    "docs/WAVE29_P0_UI_V5_WARM_NATIVE_CANCEL_APPLY_ART_CFG_RAW_PASS.json": "1d1aa2aac3a78524837a1737a234dc8b0b370f36a2622cc8d7df0e0842f27375",
+    "docs/WAVE29_P0_UI_PROFILES_V5_WARM_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json": "d09b657bd9cffbd415796063895ad7ddb1e716090c508cb74687b6c9d6747a7c",
+    "docs/WAVE29_P0_UI_V5_COLD_NATIVE_PERSIST_RESTORE_ART_CFG_RAW_PASS.json": "a44f768e1a36c94bc4843ff3fc9a37b6f0aaaa41fcf18f362069cdde809cadf7",
+    "docs/WAVE29_P0_UI_PROFILES_V5_COLD_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json": "7b07dc73b12c10955a5e63c931bde63c4998d97425829da00245d5c9805e5b9d",
+    "docs/WAVE29_P0_UI_V5_FRESH_FALLBACK_NATIVE_DEFAULT_DARK_NO_WRITE_PASS.json": "022add3e79f2971793c863bd43d075aa9f99ff1ea368cadb40a8414d080f0f63",
+    "docs/WAVE29_P0_UI_PROFILES_V5_FALLBACK_ACTUAL_VISUAL_CFG_VERIFIED.json": "f80065b670489d39cdfc0940223f41da7ace4b04a093eaa848fd67770086b320",
+    ".local/reports/runtime/wave29-p0-ui-v5-bin-stage-verified.json": "6008768008405efc7c138b9da61c285ff523e1222fa69a391031c2b53e875a2b"
+  },
+  "new_patch_files": {
+    "NATIVE_LEGACY_UI_PROFILES_P0.json": "73278fb5eedd4b42ba5d8c1fbd3a1aeef33af82be46394630cae5b1444139d5c",
+    "op22-native-legacy-ui-profiles-p0.patch": "4654e83b0cea9d6813b5ecc8f359cb03974710ff8fbaa5b2ba9bd093eeb96863",
+    "GAMEDATA_ORIGINAL_UI_PROFILE_GEOMETRY_P0.json": "2c4f5d68dbfed1715f9d31894781ed16fb0e639e70b0fb94ae34af16ee6106a5",
+    "op22-gamedata-original-ui-profile-geometry-p0.patch": "a0fdff9c28bc1da1f466a3936656327e9c6aeafa4c13bff16638f97ac3415cf1"
+  },
+  "prior_patch_inventory_sha256": "41420fb56cfe530d24c12788e5c789429f69c1ecfb056e2c145f53250d56bf1a",
+  "prior_all407_untouched": true,
+  "current_patch_files": 411,
+  "native_group_count": 125,
+  "native_unique_paths": 206,
+  "native_chain_operations": 380,
+  "native_chain_official_receipt": {
+    "path": "pending-candidates/wave29-p0-ui-normal-promotion/NATIVE_CHAIN_125_OFFICIAL_VERIFIED.json",
+    "sha256": "d20b6fec3d0e400e247b2d6482db9e4afc32789fd1436c218df5d4bc3d38c8ee",
+    "groups": 125,
+    "paths": 206,
+    "operations": 380,
+    "prior_steps_exact": true
+  },
+  "gamedata_group_count": 64,
+  "gamedata_exact_isolated_replay_receipt": {
+    "path": "pending-candidates/wave29-p0-ui-normal-promotion/GAMEDATA_P0_ISOLATED_REPLAY_VERIFIED.json",
+    "sha256": "18507723cd6d65f8ba2feae9abad67539559a3f999569617f53abb8f36f028e3"
+  },
+  "native_verifier_before_sha256": "0643c557dbd1e569f27a8e7e48bdf78bd1335d011c6a4e33a32d5eb00bec4cd1",
+  "native_verifier_after_sha256": "aa56bb24fa67cbe461c46422308223e9d08bf6230b09b5276a5d2ad14a749c43",
+  "native_verifier_append_only": true,
+  "root_manifest_sha256": "b9c9d72bcd71c39b624ba894307016a023688adf59b5bca4f4cc2f4e43311a81",
+  "root_manifest_unchanged": true,
+  "ordinary_normal_aliases": {
+    "app": "_appdata_ixray_wave29_p0_ui_normal_a01",
+    "scripts": "_op22_wave29_p0_ui_normal_scripts_a01",
+    "config": "_op22_wave29_p0_ui_normal_configs_a01",
+    "fsgame": "fsgame_wave29_p0_ui_normal_a01.ltx"
+  },
+  "normal_stage_pending": true,
+  "normal_scope": "Original profile selector P0 only: exact 2 HUD (default_hud,cop) and 3 inventory (default Dark,default_medium,project_x_medium). Original active selection, preview, Cancel, actual Apply/native rebuild, asset atlas resolution and persisted cold restore/default fallback; art alias corrected, previous quick refs/item identities retained. Existing original clock/radiation/weight/exo widgets and nine scale regions pending separate P1; other 28 profiles unqualified. No diagnostic hooks, no shared game or original changes.",
+  "no_original_or_shared_dev_changes": true,
+  "no_git_commit_push": true
+}

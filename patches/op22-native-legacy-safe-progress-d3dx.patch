@@ -1,0 +1,112 @@
+--- a/src/Layers/xrRenderDX9/dx9Texture.cpp
++++ b/src/Layers/xrRenderDX9/dx9Texture.cpp
+@@ -246,6 +246,84 @@
+ 
+ #include <DirectXTex.h>
+ #include "TinyLegacyBC9.h"
++
++// BEGIN OP22 safe_progress D3DX exact legacy helper
++static bool SafeProgressD3DXInput(const char* name, const DDS_HEADER& h,
++    size_t fileSize, size_t bitSize) noexcept
++{
++    if (!name || (_stricmp(name, "ui\\safe_progress") != 0 &&
++                  _stricmp(name, "ui/safe_progress") != 0))
++        return false;
++    return fileSize == 3968 && bitSize == 3840 &&
++        h.size == sizeof(DDS_HEADER) && h.ddspf.size == sizeof(DDS_PIXELFORMAT) &&
++        h.flags == 0x00081007 && h.ddspf.flags == DDS_FOURCC &&
++        h.ddspf.fourCC == MAKEFOURCC('D', 'X', 'T', '5') &&
++        h.width == 320 && h.height == 10 && h.pitchOrLinearSize == 3840 &&
++        h.depth == 0 && h.mipMapCount <= 1 && h.caps == 0x1000 &&
++        h.caps2 == 0 && h.caps3 == 0 && h.caps4 == 0;
++}
++
++static HRESULT LoadSafeProgressD3DX(IDirect3DDevice9* device, const void* data,
++    UINT size, IDirect3DTexture9** result) noexcept
++{
++    if (!device || !data || !result || size != 3968)
++        return E_INVALIDARG;
++    *result = nullptr;
++    // Load only the official System32 runtime, never from CWD/game directory.
++    HMODULE module = LoadLibraryExW(L"d3dx9_43.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
++    if (!module)
++        return HRESULT_FROM_WIN32(GetLastError());
++    struct ModuleGuard { HMODULE module; ~ModuleGuard() { FreeLibrary(module); } } guard{module};
++    // Local minimal declarations of the SDK ABI: no new static link dependency.
++    struct LegacyImageInfo
++    {
++        UINT width, height, depth, mipLevels;
++        D3DFORMAT format;
++        D3DRESOURCETYPE resourceType;
++        UINT imageFileFormat;
++    };
++    static_assert(sizeof(LegacyImageInfo) == 28, "D3DXIMAGE_INFO ABI");
++    using GetInfo = HRESULT (WINAPI*)(LPCVOID, UINT, LegacyImageInfo*);
++    using Create = HRESULT (WINAPI*)(IDirect3DDevice9*, LPCVOID, UINT, UINT, UINT,
++        UINT, DWORD, D3DFORMAT, D3DPOOL, DWORD, DWORD, D3DCOLOR,
++        LegacyImageInfo*, PALETTEENTRY*, IDirect3DTexture9**);
++    const auto getInfo = reinterpret_cast<GetInfo>(GetProcAddress(module, "D3DXGetImageInfoFromFileInMemory"));
++    const auto create = reinterpret_cast<Create>(GetProcAddress(module, "D3DXCreateTextureFromFileInMemoryEx"));
++    if (!getInfo || !create)
++        return HRESULT_FROM_WIN32(ERROR_PROC_NOT_FOUND);
++    LegacyImageInfo info{};
++    HRESULT hr = getInfo(data, size, &info);
++    if (FAILED(hr))
++        return hr;
++    if (info.width != 320 || info.height != 10 || info.depth != 1 ||
++        info.mipLevels != 1 || info.format != D3DFMT_DXT5 ||
++        info.resourceType != D3DRTYPE_TEXTURE || info.imageFileFormat != 4) // D3DXIFF_DDS
++        return E_FAIL;
++    constexpr UINT defaultNonPow2 = 0xfffffffeu;
++    constexpr DWORD defaultFilter = 0xffffffffu;
++    IDirect3DTexture9* texture = nullptr;
++    hr = create(device, data, size, defaultNonPow2, defaultNonPow2, info.mipLevels,
++        0, info.format, D3DPOOL_SYSTEMMEM, defaultFilter, defaultFilter, 0,
++        &info, nullptr, &texture);
++    if (FAILED(hr) || !texture)
++    {
++        if (texture)
++            texture->Release();
++        return FAILED(hr) ? hr : E_FAIL;
++    }
++    D3DSURFACE_DESC desc{};
++    hr = texture->GetLevelDesc(0, &desc);
++    if (FAILED(hr) || desc.Width != 320 || desc.Height != 12 ||
++        desc.Format != D3DFMT_DXT5 || desc.Pool != D3DPOOL_SYSTEMMEM ||
++        texture->GetLevelCount() != 1)
++    {
++        texture->Release();
++        return FAILED(hr) ? hr : E_FAIL;
++    }
++    *result = texture; // actual D3D device resource, independent of utility DLL lifetime
++    return S_OK;
++}
++// END OP22 safe_progress D3DX exact legacy helper
+ bool CRender::get_texture_metadata(const char* absolute_path, RHITextureMetadata* p_data)
+ {
+ 	bool status = false;
+@@ -536,6 +614,24 @@
+ 					&T_sysmem
+ 				);
+ 			}
++
++
++            // Original OP2.2 D3DX expands this exact BC3 UI bar to 320x12.
++            // Profile opt-in, native INVALIDCALL only, no broad NPOT retry.
++            if (TextureApplyResult == D3DERR_INVALIDCALL && !T_sysmem && !UseRedImage && header
++                && SafeProgressD3DXInput(fname, *header, S->length(), bitSize)
++                && pSettings && pSettings->line_exist("op22_compatibility", "legacy_safe_progress_d3dx")
++                && pSettings->r_bool("op22_compatibility", "legacy_safe_progress_d3dx"))
++            {
++                const HRESULT legacy = LoadSafeProgressD3DX(RDevice, S->pointer(), S->length(), &T_sysmem);
++                if (SUCCEEDED(legacy) && T_sysmem)
++                {
++                    Msg("* DX9 legacy safe_progress D3DX [%s] 320x10 DXT5 -> 320x12 DXT5, 1 mip", fname);
++                    TextureApplyResult = S_OK; // existing systemmem -> default pool path below
++                }
++                else
++                    Msg("! DX9 legacy safe_progress D3DX unavailable [%s] HR=0x%08X", fname, static_cast<unsigned>(legacy));
++            }
+ 
+             // The DDS container/block can be valid even when D3D9 rejects the
+             // compressed logical dimensions. Restrict to a verified one-block

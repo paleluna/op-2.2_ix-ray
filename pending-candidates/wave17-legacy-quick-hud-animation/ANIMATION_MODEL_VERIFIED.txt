@@ -1,0 +1,47 @@
+gamedata.db_adata_0 raw FAILED implausible 1237544265
+{
+  "status": "source_asset_and_model_verified_not_compiled_not_runtime",
+  "source_asset": {
+    "archive": "gamedata.db_adata_0",
+    "offset": 31210937,
+    "size": 6665,
+    "crc32": "bfa9bd87",
+    "sha256": "79a85350ebf6052c9fb2c6bc5edeaed10b7e5752671eb253a2ab400553c9c063",
+    "byte_identical_DEV": true,
+    "curve_index": 43,
+    "fps": 30.0,
+    "frames": 30,
+    "keys": [
+      [
+        0,
+        "ffffffff"
+      ],
+      [
+        15,
+        "647f7f7f"
+      ],
+      [
+        29,
+        "ffffffff"
+      ]
+    ]
+  },
+  "original_setting": {
+    "default_ms": 2000,
+    "min_ms": 0,
+    "max_ms": 8000,
+    "slider_step_ms": 1
+  },
+  "model_checks": [
+    "duration-boundaries-0-2000-8000",
+    "unsigned-continual-wrap",
+    "same-phase-across-distinct-triggers",
+    "restart",
+    "changed-reference-cancel",
+    "base-RGB-preserved",
+    "normal-alpha-restored",
+    "success-only-not-dispatch",
+    "opt-in-frame-tick"
+  ],
+  "exact_source_anchors": true
+}

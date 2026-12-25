@@ -1,0 +1,23 @@
+{
+  "model": "finite abstract ownership/slot/authorization model, not native runtime or compile",
+  "reachable_states": 98712,
+  "transition_cases": 2039256,
+  "blocked_authorized_commit_cases": 558,
+  "reentrant_mutation_checks": 2790,
+  "no_authority_modern_parity_checks": 359904,
+  "properties": [
+    "exact accepted item+owner identity required for blocked commit",
+    "authorization consumed before activation and never inherited by replacement; mutation-epoch checks same-address overwrite",
+    "ordinary requests cancel the entire old special selection even if declined",
+    "owner/reset/slot writes cancel special request",
+    "old hide/HUD gates retained",
+    "modern no-authority selection/update model parity",
+    "non-SP/no local actor/no valid target never gains authority; absent/unavailable owner declined; invalid fallback indices declined"
+  ],
+  "limits": [
+    "abstract model does not prove all current animation lifecycle behavior",
+    "original replacement item could be activated by its raw slot; candidate deliberately refuses stale permission",
+    "original same-active item and other modern state machine differences unchanged",
+    "native compile and isolated runtime test required before deployment"
+  ]
+}

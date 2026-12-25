@@ -1,0 +1,209 @@
+--- a/src/xrEngine/Xr_input.h
++++ b/src/xrEngine/Xr_input.h
+@@ -91,6 +91,17 @@
+ 	bool						controllerMode = false;
+ 	bool						touchpadMode = false;
+ 	shared_str GamepadTypeName = "xbox1";
++
++	// Default-off OP compatibility: retain real SDL keyboard transitions until dispatch.
++	struct LegacyKeyboardEdge { int key; bool pressed; };
++	xr_vector<LegacyKeyboardEdge> legacyKeyboardEdges;
++	bool legacyBufferedKeyboard = false;
++	bool legacyKeyboardOverflow = false;
++	bool legacyKeyboardDispatching = false;
++	bool legacyKeyboardCancelled = false;
++	void LegacyKeyboardUpdate();
++	void LegacyKeyboardDiscard();
++	void LegacyKeyboardNoInput();
+ 
+ 	Fvector2 LeftAxis = { 0, 0 };
+ 	Fvector2 RightAxis = { 0, 0 };
+--- a/src/xrEngine/Xr_input.cpp
++++ b/src/xrEngine/Xr_input.cpp
+@@ -43,6 +43,10 @@
+ 
+ 	ZeroMemory(mouseState, sizeof(mouseState));
+ 	ZeroMemory(KBState, sizeof(KBState));
++
++	legacyBufferedKeyboard = !Device.IsEditorMode() && pSettings &&
++		pSettings->line_exist("op22_compatibility", "legacy_buffered_keyboard") &&
++		pSettings->r_bool("op22_compatibility", "legacy_buffered_keyboard");
+ 
+ 	GGamepadService = new CGamepadService;
+ 
+@@ -92,6 +96,23 @@
+ 
+ void CInput::KeyboardButtonUpdate(SDL_Scancode scancode, bool IsPressed)
+ {
++	if (legacyBufferedKeyboard)
++	{
++		const int key = static_cast<int>(scancode);
++		if (key < 0 || key >= COUNT_KB_BUTTONS || !!KBState[key] == IsPressed)
++			return;
++		if (!legacyKeyboardOverflow)
++		{
++			if (legacyKeyboardEdges.size() < 1024)
++				legacyKeyboardEdges.push_back({key, IsPressed});
++			else
++			{
++				legacyKeyboardEdges.clear();
++				legacyKeyboardOverflow = true;
++				Log("! OP22 keyboard edge buffer overflow; using final-state reconciliation");
++			}
++		}
++	}
+ 	KBState[scancode] = IsPressed;
+ }
+ 
+@@ -213,8 +234,87 @@
+ 	touchpadMoved = true;
+ }
+ 
++void CInput::LegacyKeyboardDiscard()
++{
++	legacyKeyboardEdges.clear();
++	legacyKeyboardOverflow = false;
++	if (legacyKeyboardDispatching)
++		legacyKeyboardCancelled = true;
++}
++
++void CInput::LegacyKeyboardNoInput()
++{
++	LegacyKeyboardDiscard();
++	// Keep the existing NoInput policy: no presses or holds, reconcile state,
++	// and release only keys that were down and are now physically up.
++	for (int i = 0; i < COUNT_KB_BUTTONS; ++i)
++	{
++		const bool release = old_KBState[i] && !KBState[i];
++		old_KBState[i] = KBState[i];
++		if (release && !cbStack.empty())
++			cbStack.back()->IR_OnKeyboardRelease(i);
++	}
++}
++
++void CInput::LegacyKeyboardUpdate()
++{
++	if (legacyKeyboardDispatching || cbStack.empty())
++		return;
++	legacyKeyboardDispatching = true;
++	legacyKeyboardCancelled = false;
++	// A nested iCapture must not consume the remainder of this local batch.
++	xr_vector<LegacyKeyboardEdge> batch;
++	batch.swap(legacyKeyboardEdges);
++	const bool overflow = legacyKeyboardOverflow;
++	legacyKeyboardOverflow = false;
++	if (overflow)
++	{
++		// No invented intermediate edges: reconcile only the observed final state.
++		for (int i = 0; i < COUNT_KB_BUTTONS; ++i)
++			if (old_KBState[i] != KBState[i])
++				batch.push_back({i, !!KBState[i]});
++	}
++	for (const auto& edge : batch)
++	{
++		if (legacyKeyboardCancelled || cbStack.empty())
++			break;
++#if !defined(MASTER_GOLD)
++		if (!Device.IsEditorMode() && CImGuiManager::Instance().IsCapturingInputs())
++		{
++			LegacyKeyboardNoInput();
++			break;
++		}
++#endif
++		if (!!old_KBState[edge.key] == edge.pressed)
++			continue;
++		old_KBState[edge.key] = edge.pressed;
++		if (edge.pressed)
++			cbStack.back()->IR_OnKeyboardPress(edge.key);
++		else
++			cbStack.back()->IR_OnKeyboardRelease(edge.key);
++	}
++	for (int i = 0; i < COUNT_KB_BUTTONS && !legacyKeyboardCancelled && !cbStack.empty(); ++i)
++	{
++#if !defined(MASTER_GOLD)
++		if (!Device.IsEditorMode() && CImGuiManager::Instance().IsCapturingInputs())
++		{
++			LegacyKeyboardNoInput();
++			break;
++		}
++#endif
++		if (old_KBState[i])
++			cbStack.back()->IR_OnKeyboardHold(i);
++	}
++	legacyKeyboardDispatching = false;
++}
++
+ void CInput::KeyboardUpdate()
+ {
++	if (legacyBufferedKeyboard)
++	{
++		LegacyKeyboardUpdate();
++		return;
++	}
+ 	for (size_t i = 0; i < COUNT_KB_BUTTONS; i++)
+ 	{
+ 		bool Pressed = !!KBState[i];
+@@ -382,6 +482,8 @@
+ 
+ bool CInput::iGetAsyncKeyState( int dik )
+ {
++	if (legacyBufferedKeyboard && dik < COUNT_KB_BUTTONS)
++		return dik >= 0 && !!(legacyKeyboardDispatching ? old_KBState[dik] : KBState[dik]);
+ 	if(dik<COUNT_KB_BUTTONS)
+ 		return !!KBState[dik];
+ 	else
+@@ -402,6 +504,9 @@
+ #pragma warning(disable: 4644)
+ void CInput::NoInputUpdate()
+ {
++	if (legacyBufferedKeyboard)
++		LegacyKeyboardNoInput();
++	else
+ 	for (size_t i = 0; i < COUNT_KB_BUTTONS; i++) 
+ 	{
+ 		bool Pressed = !!KBState[i];
+@@ -576,8 +681,22 @@
+ 
+ void CInput::OnAppActivate		(void)
+ {
++	const bool wasDispatching = legacyKeyboardDispatching;
++	if (legacyBufferedKeyboard)
++	{
++		LegacyKeyboardDiscard();
++		ZeroMemory(old_KBState, sizeof(old_KBState));
++		// Activation callbacks must not replay physical keys from the old focus.
++		legacyKeyboardDispatching = true;
++	}
+ 	if (CurrentIR())
+ 		CurrentIR()->IR_OnActivate();
++	if (legacyBufferedKeyboard)
++	{
++		LegacyKeyboardDiscard();
++		ZeroMemory(old_KBState, sizeof(old_KBState));
++		legacyKeyboardDispatching = wasDispatching;
++	}
+ 
+ 	acquire();
+ 
+@@ -587,8 +706,21 @@
+ 
+ void CInput::OnAppDeactivate	(void)
+ {
++	const bool wasDispatching = legacyKeyboardDispatching;
++	if (legacyBufferedKeyboard)
++	{
++		LegacyKeyboardDiscard();
++		// Receiver teardown releases only previously delivered/down keys.
++		legacyKeyboardDispatching = true;
++	}
+ 	if (CurrentIR())
+ 		CurrentIR()->IR_OnDeactivate();
++	if (legacyBufferedKeyboard)
++	{
++		LegacyKeyboardDiscard();
++		ZeroMemory(old_KBState, sizeof(old_KBState));
++		legacyKeyboardDispatching = wasDispatching;
++	}
+ 
+ 	unacquire();
+ 

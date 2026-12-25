@@ -1,0 +1,55 @@
+{
+  "status": "PENDING_ACTUAL_LUA_DLL_SYNTAX_AND_8_MOCK_GUARD_CASES_PASS_NO_GAME_RUN",
+  "scope": "Read-only actual quest snapshots only; exact A23 aliases, explicit phases, no binder hook or state mutations. One filtered object registry pass per phase, 65536 ID limit. No native shape or actual dialogue progression proof until runtime.",
+  "aliases": {
+    "app": "_appdata_ixray_wave24_questprobe_a23",
+    "scripts": "_op22_wave24_questprobe_scripts_a23",
+    "configs": "_op22_wave24_questprobe_configs_a23"
+  },
+  "module": {
+    "path": "op22_a23_story_observer.script",
+    "sha256": "1082e3aef694727b9b3522cbe0ed6d55c357a19f5c2bcf41b88c5d019e6762c2",
+    "interface": "snapshot(actor,phase) -> snapshot table or nil,error",
+    "receipt": "_appdata_ixray_wave24_questprobe_a23/op22_a23_story.observe"
+  },
+  "verification": {
+    "test": "verify_story_observer.py",
+    "test_sha256": "6e103b630ed03616afe57feea84501dbed6e9ca016c5e9c4fd1ea45734dd5e28",
+    "actual_lua_dll_syntax_pass": true,
+    "mock_cases": [
+      "before",
+      "after",
+      "wrong_alias",
+      "wrong_phase",
+      "bad_objective",
+      "suffix",
+      "duplicate",
+      "missing_server"
+    ]
+  },
+  "reference": {
+    "actual_report74_sha256": "1d6be6595f7e728199772d4c7684c040619401499599794a9f9daec10289fde6",
+    "prior_readonly_probe_sha256": "32b93ca65eb73d14b9becb1556e0733ac350a7e2f463b9bf9f0b3567490ef39c",
+    "route_graph_sha256": "fac9252c483295dfbcb10d4f8d55d0e3ba7d377c1d0760eee05fc2803fa62ecc"
+  },
+  "source_anchors": [
+    "script_game_object_script2.cpp actor iterate_inventory/get_task",
+    "xrServer_Objects_script.cpp:242 parent_id readonly",
+    "xrServer_Objects_ALife_script.cpp:66\u201367 game/level vertex ids",
+    "alife_simulator_script.cpp:107\u2013109,610\u2013615 native story lookup; existing object registry iterator",
+    "original arhara_dialog.script:280\u2013289 Miner inventory gate and dialogs_arhara.xml:1954\u20131992 final phrase/actions"
+  ],
+  "phases": [
+    "BEFORE_TALK",
+    "AFTER_QUEST",
+    "BEFORE_SAVE",
+    "AFTER_SAVE",
+    "AFTER_RELOAD",
+    "DOCTOR",
+    "CAVE_ENTRY",
+    "MINER",
+    "CAVE_RETURN",
+    "SIDOR"
+  ],
+  "limits": "Report74 true flag/task/reward transitions did not prove exact originating input or seven native restrictor shapes. Snapshot records IDs, source marker, INI and coordinates only; shape serialization not invoked. No old saves or production modifications. Save creation remains controller normal input; after-save marker alone cannot prove disk artifact. Later phases read-only and never activate quest actions."
+}

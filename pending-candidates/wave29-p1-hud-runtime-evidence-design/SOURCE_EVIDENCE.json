@@ -1,0 +1,121 @@
+{
+  "status": "SEALED_SOURCE_ONLY_P1_RUNTIME_OBSERVATION_CONTRACT_NO_STAGE_NO_BUILD_NO_LAUNCH",
+  "p1_source_manifest_sha256": "01494f9d7c6071a6509af66b17ba5a80974aaccd0dccf6c6eb2d10fd4801787e",
+  "p1_source_postimage_sha256": "b8c076a491bde6ce6cd27f4d787b459031065da7e47ac4a9e48f89224c96a017",
+  "p1_geometry_plan_sha256": "20a13b544e4b484b940c8dea4d0532be14c28c49752def8649c7a87094b15104",
+  "p1_source_widget_block_sha256": "3b24b6912a2c09256103a5d4d8540204a1c49834aaaabf68ff8e1eb145a72372",
+  "reference_source_hashes": {
+    "src/xrGame/ui/UIGameCustom_script.cpp": "4385f9203dee3693129bb04343c96ca654585afb04956fe7f10ee0e3618df215",
+    "src/xrGame/ui/UIInventoryUtilities.cpp": "e353a4d6d2b70d4bc3a8d0d5cd567c43d534e0b44e098ee2953eaba0eb174de9",
+    "src/xrGame/ui/UIInventoryUtilities.h": "ad1669cef0c4557a3285c0bcad8d9acd08e7958abf13bb8d8f9beec8dd749650",
+    "src/xrGame/Inventory.cpp": "3b815cdae7a933fd48a1f6df8eb52fbc0587dd7def4e59c3c48237ca9397e1f1",
+    "src/xrGame/script_game_object_inventory_owner.cpp": "dc955ecf2b736e66b6d0c492692095a0a5d6d625bc9092a1f636709e65d17b66",
+    "src/xrGame/level_script.cpp": "3e66f58134f0009288e9339908cdf1ce5d2bf410757a8029f9bc3a3ef50f2f5f",
+    "src/xrUI/Widgets/UIProgressBar.h": "eb4b59435e8194825382b16f2767b758da4eb2d7ec6351bc638be60549d1ea81",
+    "src/xrUI/Widgets/UIProgressBar.cpp": "03900a998e2a414bd679b65183f1f50ebb2330150c732f5cf211f14888dd8a86",
+    "src/xrUI/Widgets/UIStatic.h": "2945e919609930681553a4ce603f0e3180c5c681ef2f3e925210446ccbfb4ae3",
+    "src/xrServerEntities/xrServer_Object_Base.cpp": "54ea7722de71cada6beabc12b5a3918238e480bf8e1ece7d5a369c2316dca42e"
+  },
+  "actual_config_sha256": {
+    "system.ltx": "86e47d90911183a96ed823e3a72e6578d2089f1197bc84f7f4e0a4d3f2f8d70b",
+    "misc/items.ltx": "4151dace6568a89e93018e1be7141aa1d2278d67afae72617882829e0f4b32c4",
+    "misc/outfit.ltx": "ba4fee824c87d5b63e640bf32563c15791404493b246f72e312ecc7b9bc7181a"
+  },
+  "save_custody_scan": {
+    "cohort_a": "Known Wave20/24/25/28/29+Exo appdata, 71 save copies, 35 distinct hashes, 30 v137 decoded, 5 older versions intentionally rejected by v137 strict decoder; actor detector/belt 0 actual, equipped actual Exo 1 distinct. Wave29 only existing P0 before/after saves, no active current game files.",
+    "cohort_b": "Other explicitly isolated DEV appdata, 85 save copies, 38 distinct hashes, native SPAWN envelope/client packet decode all 38, detector/belt/equipped outfit 0. Cohorts distinct within, not claiming globally unique across cohorts. Actor owned entries and slot bitfields only, no story audit."
+  },
+  "seeds": [
+    {
+      "path": "_appdata_ixray_wave20_globalwnd_a04/savedgames/12334.scop",
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "bytes": 3933410,
+      "raw_actor_health": 0.46146851778030396,
+      "actor_owned_count": 17,
+      "sum_raw_CSE_item_mass_prefix_estimate": 7.800000119954348,
+      "scope": "genuine Cordon absent detector/outfit/belt",
+      "slot12": null,
+      "slot7": null,
+      "belt_count": 0
+    },
+    {
+      "path": "_appdata_ixray_wave24_caveprobe_a25/savedgames/cave_probe_seed.scop",
+      "sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634",
+      "bytes": 3939958,
+      "raw_actor_health": 0.6027538776397705,
+      "actor_owned_count": 2,
+      "sum_raw_CSE_item_mass_prefix_estimate": 0.30000000447034836,
+      "scope": "genuine Cave absent detector/outfit/belt",
+      "slot12": null,
+      "slot7": null,
+      "belt_count": 0
+    },
+    {
+      "path": "_appdata_ixray_exo_mv14_mv1401_run/savedgames/op22_exo_mv14_mv1401_run_input.scop",
+      "sha256": "6d63bfbf98193b8227c500e8e4fea0433874245a6d0834a17053da052853c54c",
+      "bytes": 2189883,
+      "raw_actor_health": 0.36878955364227295,
+      "actor_owned_count": 5,
+      "sum_raw_CSE_item_mass_prefix_estimate": 19.705000035464764,
+      "scope": "prior native report104/109 actual scoped Exo item with synthetic authored origin, not natural acquisition",
+      "slot12": null,
+      "slot7": {
+        "native_id": 1189,
+        "section": "exo_military_outfit",
+        "q8": 204,
+        "battery": "akkumulytor",
+        "condition": 0.9999995827674866,
+        "weight": 18.0,
+        "client_bytes": 28,
+        "place": 1,
+        "base": 7
+      },
+      "belt_count": 0
+    }
+  ],
+  "positive_detector": {
+    "status": "NO_SAFE_GENUINE_ACTOR_DETECTOR_POSITIVE_SEED_FOUND; defer natural acquisition",
+    "known_cordon_actor_game_graph": 111,
+    "known_cordon_box30221_graph": 9352,
+    "known_safe_cave_actor_graph": 2880,
+    "known_safe_cave_box48149_graph": 2880,
+    "known_cordon_existing_detector_simple": 30229,
+    "owner_box": 30221,
+    "owner_box_raw_coordinate_distance": 226.448,
+    "coordinate_cave_to_box_raw_distance": 282.113,
+    "cave_safe_crate_contains_no_detector": true,
+    "note": "Game graph and map local coords from raw SPAWN records; graph vertices differ, geographic/route safety not inferred. Other detectors are NPC custody or loose far-away; do not touch. Synthetic authored detector separate optional only after root review and actual normal equip; no dose setters."
+  },
+  "prior_exo_actual_receipt_sha256": {
+    "83": "86c7245d2466086bc0716c0a5d9c6fee932c2b42355bab952403bfa354d86a21",
+    "84": "9ff8b7dce7c51beda6d2daf71afbde0c6070deb027ca543e9b231f20ebbf4aab",
+    "104": "6b56dab2d46be35f1e60a6c7bde9474ef7908acb65e91dc63be6469cb1513420",
+    "109": "9988cccf404b019c872fff10ab7eeb6529787ef8c9b05b18c4873a0220cf4906"
+  },
+  "native_probe_absent_from_public_Lua": "CUIGameCustom get_hud export has no main ingame HUD widget pointer or getter; existing individual generic UI getters not sufficient without actual native owning pointer. Isolated test-only observer design, not new production public API.",
+  "raw_thresholds": {
+    "radiation": [
+      0.1,
+      0.25,
+      0.4,
+      0.55,
+      0.7
+    ],
+    "weight": [
+      100,
+      103,
+      105,
+      107
+    ],
+    "exo_charge": [
+      0.8,
+      0.84,
+      0.88,
+      0.92,
+      0.96
+    ],
+    "inventory_max_weight_authored": 80,
+    "inventory_max_belt_authored": 14
+  },
+  "contract_sha256": "31a8e419788a44fb092eefdbcaa97759dcfae4bd789a01898308bd31a42ce4a8"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "PENDING_A63_ACTUAL_CAMERA_SCHEDULER_PROOF_NATIVE_GROUP125_NOT_REGISTERED",
+  "scope": "Only exact wpn_fot section + actual WP_SVD class + exact declared bind_fot.init script binding. Restore original inherited physics-holder scheduler. No new layout/vtable slot, parent/active gate, direct Lua call, state callback or general weapon scheduling. Stable predicate through normal spawn/destroy, including binder errors.",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "gate": "legacy_bound_camera_schedule",
+  "default": "absent/off; exact true opt-in",
+  "files": [
+    {
+      "file": "src/xrGame/Weapon.cpp",
+      "before_sha256": "77049d3277a7fa3f8ded2c20460b0c5c0d86bd52bc958c30fc20650b1b618c58",
+      "after_sha256": "bd0a629da912650ba11183e5c7c0f0697dcea86fc52c110eb5f417221adcf02e"
+    },
+    {
+      "file": "src/xrGame/Weapon.h",
+      "before_sha256": "6dc0c094ec38757fda36a915caa0dfe5ca67fdfbcc87023097a227f87494b586",
+      "after_sha256": "f3223047975dbba5af5ab50f1384e5d8d82274327ea1b8fc0c5b470b43974b26"
+    }
+  ],
+  "patch_sha256": "09a13c484df15bc28c010b666fb9edfc51063f02e1550f0017b63a489ff40b8a",
+  "validation": {
+    "native_candidate_manifest_sha256": "f0fbc13bd822a7e041a3e171dd94305e346528a9365b74d8a0784a033274ed14",
+    "native_candidate_model_receipt_sha256": "4d32b9ea45aa5f86b39b138f342a7ec6e003db00b9dd6c778b29de48ea82d6e2",
+    "native_actual_stage_sha256": "8eb776b7eca28694d5844ea0d53d1a9a19084d319cf242bfc6dd3b988c680260",
+    "native_actual_durable_build_stage_sha256": "5dd1092a1d34af4fb0d22b70a1cab2023f6f1cb695fc318b9410166526926849",
+    "a63_sealed_manifest_sha256": "b9d0de38604c2d65c99d4e2d6dd2888bea57d81205451eb15474b97317d63519",
+    "a63_actual_final_receipt_sha256": null,
+    "a63_original_state_callback_scope": null,
+    "qualification_note": "Do not register until A63 actual native scheduler repeated held/active/posthide proof and root GO. If original Show/Hidden callbacks missing, independent separate blocker; do not claim camera scope fully playable."
+  },
+  "prior_native_groups": 124,
+  "prospective_native_groups": 125,
+  "prospective_unique_paths": 198
+}

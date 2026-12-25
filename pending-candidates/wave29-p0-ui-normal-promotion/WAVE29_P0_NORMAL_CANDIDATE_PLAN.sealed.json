@@ -1,0 +1,886 @@
+{
+  "status": "SEALED_SCOPED_P0_RUNTIME_QUALIFIED_CANONICAL_NATIVE_125_206_GAMEDATA_64_NORMAL_STAGE_PENDING",
+  "scope": "Original profile selector P0 only: exact 2 HUD (default_hud,cop) and 3 inventory (default Dark,default_medium,project_x_medium). Original active selection, preview, Cancel, actual Apply/native rebuild, asset atlas resolution and persisted cold restore/default fallback; art alias corrected, previous quick refs/item identities retained. Existing original clock/radiation/weight/exo widgets and nine scale regions pending separate P1; other 28 profiles unqualified. No diagnostic hooks, no shared game or original changes.",
+  "source_manifest": {
+    "path": "pending-candidates/wave29-original-ui-profile-bridge-v5/manifest.sealed.json",
+    "sha256": "60f3952f61f9e18f274e437b163146aa215ee0cdd37ae7d7c5a20185cd1ea728"
+  },
+  "actual_qualification": {
+    "docs/WAVE29_P0_UI_PROFILES_V5_BUILD_STAGE_VERIFIED.json": "4a881473b1e7c342bdf245b68c19e570b83fbfd45fd7a963565a1e1d599df117",
+    "docs/WAVE29_P0_UI_PROFILES_V5_GATE_OFF_ABSENT_LIVE_VERIFIED.json": "23868609454b8e3e4307cba1346a86e678c7a3dbd20dbb6804723b4a4d2256ac",
+    "docs/WAVE29_P0_UI_V5_WARM_NATIVE_CANCEL_APPLY_ART_CFG_RAW_PASS.json": "1d1aa2aac3a78524837a1737a234dc8b0b370f36a2622cc8d7df0e0842f27375",
+    "docs/WAVE29_P0_UI_PROFILES_V5_WARM_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json": "d09b657bd9cffbd415796063895ad7ddb1e716090c508cb74687b6c9d6747a7c",
+    "docs/WAVE29_P0_UI_V5_COLD_NATIVE_PERSIST_RESTORE_ART_CFG_RAW_PASS.json": "a44f768e1a36c94bc4843ff3fc9a37b6f0aaaa41fcf18f362069cdde809cadf7",
+    "docs/WAVE29_P0_UI_PROFILES_V5_COLD_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json": "7b07dc73b12c10955a5e63c931bde63c4998d97425829da00245d5c9805e5b9d",
+    "docs/WAVE29_P0_UI_V5_FRESH_FALLBACK_NATIVE_DEFAULT_DARK_NO_WRITE_PASS.json": "022add3e79f2971793c863bd43d075aa9f99ff1ea368cadb40a8414d080f0f63",
+    "docs/WAVE29_P0_UI_PROFILES_V5_FALLBACK_ACTUAL_VISUAL_CFG_VERIFIED.json": "f80065b670489d39cdfc0940223f41da7ace4b04a093eaa848fd67770086b320",
+    ".local/reports/runtime/wave29-p0-ui-v5-bin-stage-verified.json": "6008768008405efc7c138b9da61c285ff523e1222fa69a391031c2b53e875a2b"
+  },
+  "native": {
+    "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+    "canonical_manifest_path": "patches/NATIVE_LEGACY_UI_PROFILES_P0.json",
+    "canonical_manifest_sha256": "73278fb5eedd4b42ba5d8c1fbd3a1aeef33af82be46394630cae5b1444139d5c",
+    "canonical_patch_path": "patches/op22-native-legacy-ui-profiles-p0.patch",
+    "combined_patch_sha256": "4654e83b0cea9d6813b5ecc8f359cb03974710ff8fbaa5b2ba9bd093eeb96863",
+    "source_files": [
+      {
+        "file": "src/Layers/xrRenderDX10/dx11Texture.cpp",
+        "before_sha256": "22d120de70e7ceda635e10eb6a2afc5abb1c3408a77bdebd89c3b6bac365329a",
+        "after_sha256": "de022560455f7785c0fbf9e1c3f36817f5f5250f37e804690fd4258337cfff74"
+      },
+      {
+        "file": "src/Layers/xrRenderDX9/dx9Texture.cpp",
+        "before_sha256": "02b47e5f25b9c34555efe31d81f7ebc8446f95295651792ed9440038b3541a1c",
+        "after_sha256": "4b013b245bcf79a4f5265ea824144a6a35de9384d5f8a63857e6a1dfde9dbb76"
+      },
+      {
+        "file": "src/xrCore/Op22ProfileTexturePath.h",
+        "before_sha256": null,
+        "after_sha256": "ff8c1ec2736fb30ad9d07fe16b70de8b20b0711d194cbff6f2ae01a467d61804"
+      },
+      {
+        "file": "src/xrGame/MainMenu.cpp",
+        "before_sha256": "52de7d6c61b30e4cbbb5bcb635aef102638b808b5e1a45c0a18f10b1a44d05c8",
+        "after_sha256": "7481fb283a37fa2e94554132d00d81e9f99227c00151c8d9ee3b6dbef5f513f4"
+      },
+      {
+        "file": "src/xrGame/console_commands.cpp",
+        "before_sha256": "bb90af0934122ba75b3d71e43b7137c46bee6d78573a1a0357387cdf94623358",
+        "after_sha256": "c845ef09bdf5be39c14eca70d15fce9a550104215dd966bf1103365bae764382"
+      },
+      {
+        "file": "src/xrGame/ui/UIArtefactPanel.cpp",
+        "before_sha256": "edae520a879d99a8ec0c811c4f2d1c275511c91032fa5078730e78e34207b2e6",
+        "after_sha256": "4b1efbb950ee9a5aa83cf9143d00020553a74dd2639e7a5ec44d8599669c1d02"
+      },
+      {
+        "file": "src/xrGame/ui/UIArtefactPanel.h",
+        "before_sha256": "afda23d0c6e5da442960ceccc8cfc5d48f40ae17074caf7ab5a3c1eeb5475be2",
+        "after_sha256": "e63a230fc17ba7b4e5066c34706ecc20aec5d8e6b0b92bb172878311bd18bf19"
+      },
+      {
+        "file": "src/xrGame/ui/UIGameCustom.cpp",
+        "before_sha256": "0ee8e5e5967f696405ae16c1ba150664ee3c8f13a0bf30e458d7af5fa5eb7ece",
+        "after_sha256": "509e9386943d98f6d89945c523475e9ba56c160595a96e4211b8599063de515f"
+      },
+      {
+        "file": "src/xrGame/ui/UIGameCustom.h",
+        "before_sha256": "99dcaf29851888e56506e4a36009127b7beafdd795fd56169150d8f81c18b371",
+        "after_sha256": "23da085bad0d0926b18b0abfd1e214746a680764bfe363f30684e421d4d4fd07"
+      },
+      {
+        "file": "src/xrGame/ui/UIGameCustom_script.cpp",
+        "before_sha256": "b3035d2ac9614d7f0c8739895a7b14d697a42684ffe627a232f9ae49bcb5264d",
+        "after_sha256": "4385f9203dee3693129bb04343c96ca654585afb04956fe7f10ee0e3618df215"
+      },
+      {
+        "file": "src/xrGame/ui/UIMainIngameWnd.cpp",
+        "before_sha256": "cd893d3bcdf151c06b09164d1d7f6d5b248e70659af203fd5a246a5e7f62d980",
+        "after_sha256": "b65385820a5653569d1f3c881d50228d11042df9bea35e7c04fe5820072a98fc"
+      },
+      {
+        "file": "src/xrGame/ui/UIMainIngameWnd.h",
+        "before_sha256": "0b4e1f56c5d15229d221701fc9dd9175ace47b73f78b63447325abea2ed292a6",
+        "after_sha256": "136f10dcee42643603a32080c051ac0be53a0b3048726a0bc8b92d2cd6c78298"
+      },
+      {
+        "file": "src/xrUI/Op22UIProfiles.cpp",
+        "before_sha256": null,
+        "after_sha256": "4a6c1df426fd0b97b786c82e3ca0720b68d8ba06a9c33ae23cb1037bcbb345a4"
+      },
+      {
+        "file": "src/xrUI/Op22UIProfiles.h",
+        "before_sha256": null,
+        "after_sha256": "486e5da4877232cdfcd2993fe5bc7db489ee2bc47ac20edde8618b2926703eb0"
+      },
+      {
+        "file": "src/xrUI/UITextureMaster.cpp",
+        "before_sha256": "5c4e5446595b972bfaf2874fb470541e55f6f84e8143fa862ddeb35c4b14ca87",
+        "after_sha256": "c0e2460e5b8bf2afc552c85d576724b55c36c487fc27d38aed5c10a7a32918db"
+      },
+      {
+        "file": "src/xrUI/UITextureMaster.h",
+        "before_sha256": "107e624a863be0be62281f8203c1fb03694eb14efc119daa979000caa6e37568",
+        "after_sha256": "a2e9d4fd2a0c05c27c52b86e99c2311de74983a1d1ab7571ea4bed3ff49e4469"
+      },
+      {
+        "file": "src/xrUI/xrUIXmlParser.cpp",
+        "before_sha256": "faaf06d85d48448f438176be379ba2788ad8065ae37d888f8c16d7615e69478b",
+        "after_sha256": "db30087e7cac30ceffa1ae6a0e5e43bbd9f9603e09550ff03dcd0d1102603979"
+      }
+    ],
+    "registry_verifier_before_sha256": "0643c557dbd1e569f27a8e7e48bdf78bd1335d011c6a4e33a32d5eb00bec4cd1",
+    "append_only_postimage_sha256": "aa56bb24fa67cbe461c46422308223e9d08bf6230b09b5276a5d2ad14a749c43",
+    "prospective_groups": 125,
+    "prospective_unique_paths": 206,
+    "expected_operations": 380,
+    "official_replay_receipt": {
+      "path": "pending-candidates/wave29-p0-ui-normal-promotion/NATIVE_CHAIN_125_OFFICIAL_VERIFIED.json",
+      "sha256": "d20b6fec3d0e400e247b2d6482db9e4afc32789fd1436c218df5d4bc3d38c8ee",
+      "groups": 125,
+      "paths": 206,
+      "operations": 380,
+      "prior_steps_exact": true
+    }
+  },
+  "gamedata": {
+    "canonical_manifest_path": "patches/GAMEDATA_ORIGINAL_UI_PROFILE_GEOMETRY_P0.json",
+    "canonical_manifest_sha256": "2c4f5d68dbfed1715f9d31894781ed16fb0e639e70b0fb94ae34af16ee6106a5",
+    "canonical_patch_path": "patches/op22-gamedata-original-ui-profile-geometry-p0.patch",
+    "patch_sha256": "a0fdff9c28bc1da1f466a3936656327e9c6aeafa4c13bff16638f97ac3415cf1",
+    "prospective_groups": 64,
+    "exact_files": 49,
+    "new_files": 48,
+    "isolated_config_only": true,
+    "source_files": [
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/car_panel.xml",
+        "before_sha256": null,
+        "after_sha256": "92346876be61acd708b76330f6cdde48f7cf1d0baf3aa198fc94562ff46d21d8",
+        "bytes": 1969,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/car_panel.xml",
+        "original_source_sha256": "1de44c516fba4a68caf6b03918d196d6fa3b073244fcf6588617ae0506f39b6c"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/car_panel_16.xml",
+        "before_sha256": null,
+        "after_sha256": "5e953ae50d8ff5fa4bdc32c8fc79c47193ec4ba97b91b809b42d5121a37197b6",
+        "bytes": 1968,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/car_panel_16.xml",
+        "original_source_sha256": "b3b95a5550c2db39cc29d0d9d8401c810238dbebec3b3080f32580ab096e1290"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/car_panel_21.xml",
+        "before_sha256": null,
+        "after_sha256": "34da3afa53cd0a6afe19e3e077154864f608920a9660bc8d88f23051ea5aaeec",
+        "bytes": 1966,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/car_panel_21.xml",
+        "original_source_sha256": "8fb89d7dab96a48a42766d2a33923d3f8aed97f8efc90ad0b55a134e474e37ca"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/maingame.xml",
+        "before_sha256": null,
+        "after_sha256": "67811379cbe593d5551eab7845116d86a4bcc80ade5611db34896bac54a86d62",
+        "bytes": 5919,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame.xml",
+        "original_source_sha256": "01b22b2c215e1fb6923557e6f02750c5ed55979df8bbb775e7cdfd3cea806b19"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/maingame_1024x768.xml",
+        "before_sha256": null,
+        "after_sha256": "597c47b8ed4f6559df97f5549b9734fe36907be6075b940429918e2121fa3f27",
+        "bytes": 5919,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_1024x768.xml",
+        "original_source_sha256": "a595cba852d678241388c80d09f7915b6cae24de40372a09875481131427eb96"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/maingame_16.xml",
+        "before_sha256": null,
+        "after_sha256": "2bd8b36f205dbd1c76db916e1d7dfa4c6b8285eff846256badd8236b819b820b",
+        "bytes": 5753,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_16.xml",
+        "original_source_sha256": "6d95af1e0c9bc38a486e2fbce224ade54b0ef7405cb83d61aaa43363c0816604"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/maingame_16x10.xml",
+        "before_sha256": null,
+        "after_sha256": "240fc1e7fe003d87f5b3d6e30b0b4d59a12b1abc8a592cb60e2d6fa8d46e29c0",
+        "bytes": 5753,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_16x10.xml",
+        "original_source_sha256": "5e3f1fe0893065251b0dfca40eb2150a656d34654ecf65b93feff33f5f375be2"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/maingame_21.xml",
+        "before_sha256": null,
+        "after_sha256": "8055c5203303415651b3779baaac61cbfb2231245f9ef9c55be891f89322d01c",
+        "bytes": 5758,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_21.xml",
+        "original_source_sha256": "1efa8e98a77ac6b65a61504e3d346793fd5fbb7d94586ab23ddd0dc1927f7527"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/maingame_pda_msg.xml",
+        "before_sha256": null,
+        "after_sha256": "4ba0436e22a9c194132fa902206a82732b7ce843db8af33954850cd85a7824a0",
+        "bytes": 284,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_pda_msg.xml",
+        "original_source_sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/maingame_pda_msg_16.xml",
+        "before_sha256": null,
+        "after_sha256": "ec7cec28acc6c198fbf5595db008056262e863eda94d3081e487fbd8f9b32b4e",
+        "bytes": 284,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_pda_msg_16.xml",
+        "original_source_sha256": "6fb8f48e8220a26063ada99ee47587e8978afe28f04ff6b14f463a6539e6f270"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/maingame_pda_msg_21.xml",
+        "before_sha256": null,
+        "after_sha256": "dce84bddcc898fb61b51e0ae25b394a8423c16d762f859514732558c2473bd7f",
+        "bytes": 284,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_pda_msg_21.xml",
+        "original_source_sha256": "7ee77c394b8fccbc44ea0f5208cc81ecc5d8449665c3d9c833fd36b3c4e48f34"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/motion_icon.xml",
+        "before_sha256": null,
+        "after_sha256": "31b1e4f75b41de123eba0f35b95d0369865013b902ca918957bf28ba2bab9fee",
+        "bytes": 1578,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/motion_icon.xml",
+        "original_source_sha256": "6a171f0198b00a975409f8e8b94cde0c33fc51a732a5765315dd5bfa71d48645"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/motion_icon_16.xml",
+        "before_sha256": null,
+        "after_sha256": "51a361834dc3b2b94decc7ac8697051f4fb8ee7d790ada85121569a352d79614",
+        "bytes": 1578,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/motion_icon_16.xml",
+        "original_source_sha256": "2b101d3b857c3d408fc10cc0f835dfa610a12b0bbfa93c422df533a15a2051e0"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/motion_icon_21.xml",
+        "before_sha256": null,
+        "after_sha256": "cb6525f5db502a3c1a9d9c5d02e7b23102bc2be7de2cb61fb06cd4c67cf823d9",
+        "bytes": 1577,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/motion_icon_21.xml",
+        "original_source_sha256": "05b733f87a2a7366859a30fd421ace16f5f3baae8b1c979efd2af5f3d8ed160b"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/ui_hud.xml",
+        "before_sha256": null,
+        "after_sha256": "5fd9b6fd504b6d099f870e71927439cf448b7d2181fdb062c313aa19b33245e9",
+        "bytes": 6668,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/ui_hud.xml",
+        "original_source_sha256": "a5dd1cea7e8259ef988001faadaabcae0c4d6b110064935c4a045779550aa24c"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/zone_map.xml",
+        "before_sha256": null,
+        "after_sha256": "e5822c1d46bd1cfe93ca4e575944dc1714a02cfe7b15f22e7732b6ac85745bb1",
+        "bytes": 641,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/zone_map.xml",
+        "original_source_sha256": "1412c502f9eff7dbea8ca7d4b792bed7320dd652fa04de9edf0beb5c291021c0"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/zone_map_16.xml",
+        "before_sha256": null,
+        "after_sha256": "e5822c1d46bd1cfe93ca4e575944dc1714a02cfe7b15f22e7732b6ac85745bb1",
+        "bytes": 641,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/zone_map_16.xml",
+        "original_source_sha256": "55f8026b2b2c22a3be13dbafd2569dc4518cf38bf794bc857fcc311a5ec126d3"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/default_hud/zone_map_21.xml",
+        "before_sha256": null,
+        "after_sha256": "4c012d2d1b13a6db0d79978df855d8e5f7e6fc1bc94419293d3a43877732148e",
+        "bytes": 677,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/zone_map_21.xml",
+        "original_source_sha256": "126819f4dbbddebe6525b0137f3612173de5ad5cf7a73e9e140dc96e45ef5666"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/car_panel.xml",
+        "before_sha256": null,
+        "after_sha256": "323659cdb9fddcadd45493346b7cefc14a5aad3dc17c62424ce2b2cde7a823ad",
+        "bytes": 1957,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/car_panel.xml",
+        "original_source_sha256": "791adf9ec01c27d0acaafd30de26af57d5e1aecaa0bd08d66393dcde3d5fe4f9"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/car_panel_16.xml",
+        "before_sha256": null,
+        "after_sha256": "c1ccfc55c8c55ae8c6677a16b3cbf3156442a74a25beda85fa51bc7d974cb625",
+        "bytes": 1956,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/car_panel_16.xml",
+        "original_source_sha256": "89d6690f094b9dfa81846d02284a10ee002e90c45b8515bb456566cfa815bdc3"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/car_panel_21.xml",
+        "before_sha256": null,
+        "after_sha256": "9de710b13e6e88322e26a0664f5efeb7de62ec6676a810d17b50b402f4ac1766",
+        "bytes": 1960,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/car_panel_21.xml",
+        "original_source_sha256": "0835fe9e9c8303a318fd35b29f34e915e4855d5be57dbaaae468a4a7e21d316e"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/maingame.xml",
+        "before_sha256": null,
+        "after_sha256": "313fa29f9ebe723b1ab0295a0c7be320b865e65b58c1e8faec184ce9775b6767",
+        "bytes": 6059,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame.xml",
+        "original_source_sha256": "24c17d7c44bb8649b12f72cf60dab2e8dd0f1bf8c6a2ddb8be219aabf539eb90"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/maingame_1024x768.xml",
+        "before_sha256": null,
+        "after_sha256": "05c9b30a0d43ddf05d4c9258847dd058d4ebd1a10306fab5a4bd0189243120e1",
+        "bytes": 6066,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_1024x768.xml",
+        "original_source_sha256": "d656b8125c9778a4c8e1ce285ec48970e387c65bbffdc220387717e521771e53"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/maingame_1280x720.xml",
+        "before_sha256": null,
+        "after_sha256": "01ca5d60a0f095a625ddf3aa1aba92b95b6a51c21271be42abfaff2c4c1cd774",
+        "bytes": 6061,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_1280x720.xml",
+        "original_source_sha256": "ac5b216fb8cc24e63cfaf511faa6de4dcef70273839be8685727852535f9ae2c"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/maingame_1366x768.xml",
+        "before_sha256": null,
+        "after_sha256": "df063b06308134cd1e5d4c1b96f5adce5fbcc07b05e3b04d09e2f3bdb1321c79",
+        "bytes": 6061,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_1366x768.xml",
+        "original_source_sha256": "e6064a222bf8185f89f8a291b77daa2efd0a68cc05fc53d4fac758fbefad6faf"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/maingame_16.xml",
+        "before_sha256": null,
+        "after_sha256": "ef4835513a2f7d70b47ae1dc61c828731a5a6f65c6ee6b4bdf63b15fe2de75b9",
+        "bytes": 6059,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_16.xml",
+        "original_source_sha256": "31070075ddf6b3ea25a40550e369efab94e4a4e91108ff5b627f12be0e31b1e3"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/maingame_16x10.xml",
+        "before_sha256": null,
+        "after_sha256": "43d1d246337660001dd0fbbf6477ae3bf54348c0999e09b4854371de8b927d5e",
+        "bytes": 6059,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_16x10.xml",
+        "original_source_sha256": "665d8ce12fb0e9374e2d3e274871924d19e051d5de66ee0ed2aa6ff0b09aab0e"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/maingame_21.xml",
+        "before_sha256": null,
+        "after_sha256": "d834394c4e430c407bef480d3812692bf884db8bc510b2d3c3f20f3d2a4d7bf2",
+        "bytes": 6063,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_21.xml",
+        "original_source_sha256": "1964755e394dd8ab4060106f21b644e37a6b7319f63f0625e57fb5f079e2ed5b"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/maingame_pda_msg.xml",
+        "before_sha256": null,
+        "after_sha256": "484193f524e507da8087dfe77177753c8ee847f7ae02cb816830d31be6e74c1a",
+        "bytes": 284,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_pda_msg.xml",
+        "original_source_sha256": "bb14733f5bddbf6b24ac5cc8b2c4ca2dfe1100fcb73203d6b1f46a829ab10e06"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/maingame_pda_msg_16.xml",
+        "before_sha256": null,
+        "after_sha256": "f003250d6340a2dcc6cafd388c72ca91b2d20043fc0b36199148e5fbcf05bb62",
+        "bytes": 284,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_pda_msg_16.xml",
+        "original_source_sha256": "94bd257c7345443bd298bb0f41c2bec84caaf26471a1f6f75cc332f6c07d6acd"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/maingame_pda_msg_21.xml",
+        "before_sha256": null,
+        "after_sha256": "6884f0a5389ce0039727bdf911eaf1b1b8a873293f8b0c8d443bd7ad626bf3b4",
+        "bytes": 284,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_pda_msg_21.xml",
+        "original_source_sha256": "2fb9bcd718becc18a368a77e3d8a4bc1626a4515e8c9abd5b029f6793883cbe4"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/motion_icon.xml",
+        "before_sha256": null,
+        "after_sha256": "a1e1042078f2fefad2363d3f0ccd5d06e60c6bf669e34399fa25d7a6dc2dfb0c",
+        "bytes": 1490,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/motion_icon.xml",
+        "original_source_sha256": "dd376f293a77ee6ef81b5b37e9c730cbf72337d7ef0578ffc203f50516eb1f7a"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/motion_icon_16.xml",
+        "before_sha256": null,
+        "after_sha256": "eb6dd556c4267db2ad93dd0c338978c574f25d84fd10fb99084c6786ff45114d",
+        "bytes": 1487,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/motion_icon_16.xml",
+        "original_source_sha256": "110b4ff13109c7ff1637f496fd072f92630169f6f331eb2a27bf1db713e7eccf"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/motion_icon_21.xml",
+        "before_sha256": null,
+        "after_sha256": "7de4e28b84a68cefa9b58a0a602a030cf03bf40bbabcb776e01d60b9e8ff0466",
+        "bytes": 1569,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/motion_icon_21.xml",
+        "original_source_sha256": "b3e7ac0b1e9373a435081c0dbd1efeaec5a45534cc4e64b9d32934724e9cf828"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/ui_hud.xml",
+        "before_sha256": null,
+        "after_sha256": "f6c0765ca64df07dccb843b8184ee98507dd869bdc6f7e434b2c737b5292d254",
+        "bytes": 8062,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/ui_hud.xml",
+        "original_source_sha256": "08dd4c5edc4af89d5ebc01fff7cbcbb3cc7a429bcdda8d44cfc772c8bb933fd6"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/zone_map.xml",
+        "before_sha256": null,
+        "after_sha256": "de1f8921657210767c950d499d63f5ddf1e4b148d8b16dffe3049ca14f543410",
+        "bytes": 650,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/zone_map.xml",
+        "original_source_sha256": "dcac8d1abc6fe5123f12defbaa150d2fa56a21ad83659ad6dc91ba06f2ac6b06"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/zone_map_16.xml",
+        "before_sha256": null,
+        "after_sha256": "3a826c5a9acd26e6023b7511a5c18f93713319b392abac8700b162a9bff33175",
+        "bytes": 650,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/zone_map_16.xml",
+        "original_source_sha256": "492f77341304a9e7faf5f19b735732857ed3cd9f06372146279164f7292be5c3"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/zone_map_16x10.xml",
+        "before_sha256": null,
+        "after_sha256": "a4641efddf2a9d5389b3723d65eecc4dacf30bb20ba908f7367017cdcbc90f2f",
+        "bytes": 650,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/zone_map_16x10.xml",
+        "original_source_sha256": "a97dd040b619df5948b8e4336a8a00286baa9d0867880c6baf2abef20ef8e2be"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/huds/cop/zone_map_21.xml",
+        "before_sha256": null,
+        "after_sha256": "aba86d9f5b102443d1202486af20a202f46be74e2c22b184c155d438744730fc",
+        "bytes": 650,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/zone_map_21.xml",
+        "original_source_sha256": "5e445e52d8bd1b0dbf929a3c2d3fd06f0fe8c76d5cf7ef2080e1cb1a3119615d"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+        "before_sha256": null,
+        "after_sha256": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+        "bytes": 21520,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+        "original_source_sha256": "9239b7ea7f543415c6affb3a0dd6652e7e97db6740e5e06772dcb4abdccf39f6"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+        "before_sha256": null,
+        "after_sha256": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+        "bytes": 21599,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+        "original_source_sha256": "5fa0bbf63f4b1a83da7f531ae4281cd7951c87b52f36affc293670a0e3a9770e"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+        "before_sha256": null,
+        "after_sha256": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+        "bytes": 21610,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+        "original_source_sha256": "0bde5090c77e742279c1c7178ee464622fd6eca0847c28e1a756a50a78c92d68"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/inventory/project_x_medium/inventory_new.xml",
+        "before_sha256": null,
+        "after_sha256": "29ca535615db613300c859a121c2148a74ad11f538aa1aaedd6960bf44798035",
+        "bytes": 21530,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/project_x_medium/inventory_new.xml",
+        "original_source_sha256": "aa1fc0072171a86fd753c9fbb247a5bf889b7b1c776ef87d7c3dce8bc0265f18"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/inventory/project_x_medium/inventory_new_16.xml",
+        "before_sha256": null,
+        "after_sha256": "af51fa3a746829ff13bc2cf3fcffe3b77b5c5967445b4db62fb7882b8a368c9f",
+        "bytes": 21637,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/project_x_medium/inventory_new_16.xml",
+        "original_source_sha256": "53f8c3816078a91562bc2abcc74ef23384fe6d247b288c9bf3d5648d8b9967fb"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/inventory/project_x_medium/inventory_new_21.xml",
+        "before_sha256": null,
+        "after_sha256": "c606b5014f7ab1752876e50d066f9d58751b5f6d6f171a4f1c1737ee743c1fdc",
+        "bytes": 21631,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/project_x_medium/inventory_new_21.xml",
+        "original_source_sha256": "c209889410e339acc51acdf7226fbbd452c5ee3c5db52a78b6c4903a2049cf19"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/inventory/default/inventory_new.xml",
+        "before_sha256": null,
+        "after_sha256": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+        "bytes": 21520,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default/inventory_new.xml",
+        "original_source_sha256": "9239b7ea7f543415c6affb3a0dd6652e7e97db6740e5e06772dcb4abdccf39f6"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/inventory/default/inventory_new_16.xml",
+        "before_sha256": null,
+        "after_sha256": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+        "bytes": 21599,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default/inventory_new_16.xml",
+        "original_source_sha256": "5fa0bbf63f4b1a83da7f531ae4281cd7951c87b52f36affc293670a0e3a9770e"
+      },
+      {
+        "file": "gamedata/configs/ui/op22_profiles/inventory/default/inventory_new_21.xml",
+        "before_sha256": null,
+        "after_sha256": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+        "bytes": 21610,
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default/inventory_new_21.xml",
+        "original_source_sha256": "0bde5090c77e742279c1c7178ee464622fd6eca0847c28e1a756a50a78c92d68"
+      },
+      {
+        "file": "gamedata/configs/system.ltx",
+        "before_sha256": "86e47d90911183a96ed823e3a72e6578d2089f1197bc84f7f4e0a4d3f2f8d70b",
+        "after_sha256": "ca5143c447b5ab5f7b8f495b4800ca26c0c2460645e89cf2e78a8f925aeb8f87",
+        "bytes": 15466,
+        "payload": "pending-candidates/wave29-original-ui-profile-bridge-v3/isolated-config-payload/system.ltx"
+      }
+    ],
+    "isolated_replay_utility": {
+      "path": "pending-candidates/wave29-p0-ui-normal-promotion/replay_p0_profile_config.py",
+      "sha256": "f28e1c026ac6305b2c94b3d19bd4e71e2552c9678ff8203ca1bd9ccdcbb86fe0",
+      "verify_cmd": "python -B replay_p0_profile_config.py --game-root \"<DEV root>\" --verify",
+      "apply_cmd": "python -B replay_p0_profile_config.py --game-root \"<DEV root>\" --apply-to-new-clone (runner only, precloned exact isolated config alias)"
+    }
+  },
+  "aliases": {
+    "app": "_appdata_ixray_wave29_p0_ui_normal_a01",
+    "scripts": "_op22_wave29_p0_ui_normal_scripts_a01",
+    "config": "_op22_wave29_p0_ui_normal_configs_a01",
+    "fsgame": "fsgame_wave29_p0_ui_normal_a01.ltx"
+  },
+  "scripts": {
+    "source": "_op22_wave28_normal_scripts_a01",
+    "count": 704,
+    "canonical_before": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "canonical_after": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "exact_delta": []
+  },
+  "config": {
+    "source": "_op22_wave28_normal_configs_a01",
+    "source_count": 5270,
+    "target_count": 5318,
+    "canonical_before": "136183e7153c8f0c7eb23a5579bf710c59317e6d2506796c15d98019709f7c23",
+    "canonical_after": "0a82e77568b66f0a87a1f08f91fe0e4067a312dee5a65674064ac29d50dec7dd",
+    "new_xml": 48,
+    "system_pre_sha256": "86e47d90911183a96ed823e3a72e6578d2089f1197bc84f7f4e0a4d3f2f8d70b",
+    "system_post_sha256": "ca5143c447b5ab5f7b8f495b4800ca26c0c2460645e89cf2e78a8f925aeb8f87",
+    "system_payload": "pending-candidates/wave29-p0-ui-normal-promotion/system.ltx.postimage",
+    "added_config_files": {
+      "ui/op22_profiles/huds/default_hud/car_panel.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/car_panel.xml",
+        "sha256": "92346876be61acd708b76330f6cdde48f7cf1d0baf3aa198fc94562ff46d21d8",
+        "bytes": 1969,
+        "original_source_sha256": "1de44c516fba4a68caf6b03918d196d6fa3b073244fcf6588617ae0506f39b6c"
+      },
+      "ui/op22_profiles/huds/default_hud/car_panel_16.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/car_panel_16.xml",
+        "sha256": "5e953ae50d8ff5fa4bdc32c8fc79c47193ec4ba97b91b809b42d5121a37197b6",
+        "bytes": 1968,
+        "original_source_sha256": "b3b95a5550c2db39cc29d0d9d8401c810238dbebec3b3080f32580ab096e1290"
+      },
+      "ui/op22_profiles/huds/default_hud/car_panel_21.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/car_panel_21.xml",
+        "sha256": "34da3afa53cd0a6afe19e3e077154864f608920a9660bc8d88f23051ea5aaeec",
+        "bytes": 1966,
+        "original_source_sha256": "8fb89d7dab96a48a42766d2a33923d3f8aed97f8efc90ad0b55a134e474e37ca"
+      },
+      "ui/op22_profiles/huds/default_hud/maingame.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame.xml",
+        "sha256": "67811379cbe593d5551eab7845116d86a4bcc80ade5611db34896bac54a86d62",
+        "bytes": 5919,
+        "original_source_sha256": "01b22b2c215e1fb6923557e6f02750c5ed55979df8bbb775e7cdfd3cea806b19"
+      },
+      "ui/op22_profiles/huds/default_hud/maingame_1024x768.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_1024x768.xml",
+        "sha256": "597c47b8ed4f6559df97f5549b9734fe36907be6075b940429918e2121fa3f27",
+        "bytes": 5919,
+        "original_source_sha256": "a595cba852d678241388c80d09f7915b6cae24de40372a09875481131427eb96"
+      },
+      "ui/op22_profiles/huds/default_hud/maingame_16.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_16.xml",
+        "sha256": "2bd8b36f205dbd1c76db916e1d7dfa4c6b8285eff846256badd8236b819b820b",
+        "bytes": 5753,
+        "original_source_sha256": "6d95af1e0c9bc38a486e2fbce224ade54b0ef7405cb83d61aaa43363c0816604"
+      },
+      "ui/op22_profiles/huds/default_hud/maingame_16x10.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_16x10.xml",
+        "sha256": "240fc1e7fe003d87f5b3d6e30b0b4d59a12b1abc8a592cb60e2d6fa8d46e29c0",
+        "bytes": 5753,
+        "original_source_sha256": "5e3f1fe0893065251b0dfca40eb2150a656d34654ecf65b93feff33f5f375be2"
+      },
+      "ui/op22_profiles/huds/default_hud/maingame_21.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_21.xml",
+        "sha256": "8055c5203303415651b3779baaac61cbfb2231245f9ef9c55be891f89322d01c",
+        "bytes": 5758,
+        "original_source_sha256": "1efa8e98a77ac6b65a61504e3d346793fd5fbb7d94586ab23ddd0dc1927f7527"
+      },
+      "ui/op22_profiles/huds/default_hud/maingame_pda_msg.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_pda_msg.xml",
+        "sha256": "4ba0436e22a9c194132fa902206a82732b7ce843db8af33954850cd85a7824a0",
+        "bytes": 284,
+        "original_source_sha256": "fcdee6861d539fdbe361784789ff1e6f099b942da693148bb9e4b69031339889"
+      },
+      "ui/op22_profiles/huds/default_hud/maingame_pda_msg_16.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_pda_msg_16.xml",
+        "sha256": "ec7cec28acc6c198fbf5595db008056262e863eda94d3081e487fbd8f9b32b4e",
+        "bytes": 284,
+        "original_source_sha256": "6fb8f48e8220a26063ada99ee47587e8978afe28f04ff6b14f463a6539e6f270"
+      },
+      "ui/op22_profiles/huds/default_hud/maingame_pda_msg_21.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/maingame_pda_msg_21.xml",
+        "sha256": "dce84bddcc898fb61b51e0ae25b394a8423c16d762f859514732558c2473bd7f",
+        "bytes": 284,
+        "original_source_sha256": "7ee77c394b8fccbc44ea0f5208cc81ecc5d8449665c3d9c833fd36b3c4e48f34"
+      },
+      "ui/op22_profiles/huds/default_hud/motion_icon.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/motion_icon.xml",
+        "sha256": "31b1e4f75b41de123eba0f35b95d0369865013b902ca918957bf28ba2bab9fee",
+        "bytes": 1578,
+        "original_source_sha256": "6a171f0198b00a975409f8e8b94cde0c33fc51a732a5765315dd5bfa71d48645"
+      },
+      "ui/op22_profiles/huds/default_hud/motion_icon_16.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/motion_icon_16.xml",
+        "sha256": "51a361834dc3b2b94decc7ac8697051f4fb8ee7d790ada85121569a352d79614",
+        "bytes": 1578,
+        "original_source_sha256": "2b101d3b857c3d408fc10cc0f835dfa610a12b0bbfa93c422df533a15a2051e0"
+      },
+      "ui/op22_profiles/huds/default_hud/motion_icon_21.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/motion_icon_21.xml",
+        "sha256": "cb6525f5db502a3c1a9d9c5d02e7b23102bc2be7de2cb61fb06cd4c67cf823d9",
+        "bytes": 1577,
+        "original_source_sha256": "05b733f87a2a7366859a30fd421ace16f5f3baae8b1c979efd2af5f3d8ed160b"
+      },
+      "ui/op22_profiles/huds/default_hud/ui_hud.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/ui_hud.xml",
+        "sha256": "5fd9b6fd504b6d099f870e71927439cf448b7d2181fdb062c313aa19b33245e9",
+        "bytes": 6668,
+        "original_source_sha256": "a5dd1cea7e8259ef988001faadaabcae0c4d6b110064935c4a045779550aa24c"
+      },
+      "ui/op22_profiles/huds/default_hud/zone_map.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/zone_map.xml",
+        "sha256": "e5822c1d46bd1cfe93ca4e575944dc1714a02cfe7b15f22e7732b6ac85745bb1",
+        "bytes": 641,
+        "original_source_sha256": "1412c502f9eff7dbea8ca7d4b792bed7320dd652fa04de9edf0beb5c291021c0"
+      },
+      "ui/op22_profiles/huds/default_hud/zone_map_16.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/zone_map_16.xml",
+        "sha256": "e5822c1d46bd1cfe93ca4e575944dc1714a02cfe7b15f22e7732b6ac85745bb1",
+        "bytes": 641,
+        "original_source_sha256": "55f8026b2b2c22a3be13dbafd2569dc4518cf38bf794bc857fcc311a5ec126d3"
+      },
+      "ui/op22_profiles/huds/default_hud/zone_map_21.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/default_hud/zone_map_21.xml",
+        "sha256": "4c012d2d1b13a6db0d79978df855d8e5f7e6fc1bc94419293d3a43877732148e",
+        "bytes": 677,
+        "original_source_sha256": "126819f4dbbddebe6525b0137f3612173de5ad5cf7a73e9e140dc96e45ef5666"
+      },
+      "ui/op22_profiles/huds/cop/car_panel.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/car_panel.xml",
+        "sha256": "323659cdb9fddcadd45493346b7cefc14a5aad3dc17c62424ce2b2cde7a823ad",
+        "bytes": 1957,
+        "original_source_sha256": "791adf9ec01c27d0acaafd30de26af57d5e1aecaa0bd08d66393dcde3d5fe4f9"
+      },
+      "ui/op22_profiles/huds/cop/car_panel_16.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/car_panel_16.xml",
+        "sha256": "c1ccfc55c8c55ae8c6677a16b3cbf3156442a74a25beda85fa51bc7d974cb625",
+        "bytes": 1956,
+        "original_source_sha256": "89d6690f094b9dfa81846d02284a10ee002e90c45b8515bb456566cfa815bdc3"
+      },
+      "ui/op22_profiles/huds/cop/car_panel_21.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/car_panel_21.xml",
+        "sha256": "9de710b13e6e88322e26a0664f5efeb7de62ec6676a810d17b50b402f4ac1766",
+        "bytes": 1960,
+        "original_source_sha256": "0835fe9e9c8303a318fd35b29f34e915e4855d5be57dbaaae468a4a7e21d316e"
+      },
+      "ui/op22_profiles/huds/cop/maingame.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame.xml",
+        "sha256": "313fa29f9ebe723b1ab0295a0c7be320b865e65b58c1e8faec184ce9775b6767",
+        "bytes": 6059,
+        "original_source_sha256": "24c17d7c44bb8649b12f72cf60dab2e8dd0f1bf8c6a2ddb8be219aabf539eb90"
+      },
+      "ui/op22_profiles/huds/cop/maingame_1024x768.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_1024x768.xml",
+        "sha256": "05c9b30a0d43ddf05d4c9258847dd058d4ebd1a10306fab5a4bd0189243120e1",
+        "bytes": 6066,
+        "original_source_sha256": "d656b8125c9778a4c8e1ce285ec48970e387c65bbffdc220387717e521771e53"
+      },
+      "ui/op22_profiles/huds/cop/maingame_1280x720.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_1280x720.xml",
+        "sha256": "01ca5d60a0f095a625ddf3aa1aba92b95b6a51c21271be42abfaff2c4c1cd774",
+        "bytes": 6061,
+        "original_source_sha256": "ac5b216fb8cc24e63cfaf511faa6de4dcef70273839be8685727852535f9ae2c"
+      },
+      "ui/op22_profiles/huds/cop/maingame_1366x768.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_1366x768.xml",
+        "sha256": "df063b06308134cd1e5d4c1b96f5adce5fbcc07b05e3b04d09e2f3bdb1321c79",
+        "bytes": 6061,
+        "original_source_sha256": "e6064a222bf8185f89f8a291b77daa2efd0a68cc05fc53d4fac758fbefad6faf"
+      },
+      "ui/op22_profiles/huds/cop/maingame_16.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_16.xml",
+        "sha256": "ef4835513a2f7d70b47ae1dc61c828731a5a6f65c6ee6b4bdf63b15fe2de75b9",
+        "bytes": 6059,
+        "original_source_sha256": "31070075ddf6b3ea25a40550e369efab94e4a4e91108ff5b627f12be0e31b1e3"
+      },
+      "ui/op22_profiles/huds/cop/maingame_16x10.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_16x10.xml",
+        "sha256": "43d1d246337660001dd0fbbf6477ae3bf54348c0999e09b4854371de8b927d5e",
+        "bytes": 6059,
+        "original_source_sha256": "665d8ce12fb0e9374e2d3e274871924d19e051d5de66ee0ed2aa6ff0b09aab0e"
+      },
+      "ui/op22_profiles/huds/cop/maingame_21.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_21.xml",
+        "sha256": "d834394c4e430c407bef480d3812692bf884db8bc510b2d3c3f20f3d2a4d7bf2",
+        "bytes": 6063,
+        "original_source_sha256": "1964755e394dd8ab4060106f21b644e37a6b7319f63f0625e57fb5f079e2ed5b"
+      },
+      "ui/op22_profiles/huds/cop/maingame_pda_msg.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_pda_msg.xml",
+        "sha256": "484193f524e507da8087dfe77177753c8ee847f7ae02cb816830d31be6e74c1a",
+        "bytes": 284,
+        "original_source_sha256": "bb14733f5bddbf6b24ac5cc8b2c4ca2dfe1100fcb73203d6b1f46a829ab10e06"
+      },
+      "ui/op22_profiles/huds/cop/maingame_pda_msg_16.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_pda_msg_16.xml",
+        "sha256": "f003250d6340a2dcc6cafd388c72ca91b2d20043fc0b36199148e5fbcf05bb62",
+        "bytes": 284,
+        "original_source_sha256": "94bd257c7345443bd298bb0f41c2bec84caaf26471a1f6f75cc332f6c07d6acd"
+      },
+      "ui/op22_profiles/huds/cop/maingame_pda_msg_21.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/maingame_pda_msg_21.xml",
+        "sha256": "6884f0a5389ce0039727bdf911eaf1b1b8a873293f8b0c8d443bd7ad626bf3b4",
+        "bytes": 284,
+        "original_source_sha256": "2fb9bcd718becc18a368a77e3d8a4bc1626a4515e8c9abd5b029f6793883cbe4"
+      },
+      "ui/op22_profiles/huds/cop/motion_icon.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/motion_icon.xml",
+        "sha256": "a1e1042078f2fefad2363d3f0ccd5d06e60c6bf669e34399fa25d7a6dc2dfb0c",
+        "bytes": 1490,
+        "original_source_sha256": "dd376f293a77ee6ef81b5b37e9c730cbf72337d7ef0578ffc203f50516eb1f7a"
+      },
+      "ui/op22_profiles/huds/cop/motion_icon_16.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/motion_icon_16.xml",
+        "sha256": "eb6dd556c4267db2ad93dd0c338978c574f25d84fd10fb99084c6786ff45114d",
+        "bytes": 1487,
+        "original_source_sha256": "110b4ff13109c7ff1637f496fd072f92630169f6f331eb2a27bf1db713e7eccf"
+      },
+      "ui/op22_profiles/huds/cop/motion_icon_21.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/motion_icon_21.xml",
+        "sha256": "7de4e28b84a68cefa9b58a0a602a030cf03bf40bbabcb776e01d60b9e8ff0466",
+        "bytes": 1569,
+        "original_source_sha256": "b3e7ac0b1e9373a435081c0dbd1efeaec5a45534cc4e64b9d32934724e9cf828"
+      },
+      "ui/op22_profiles/huds/cop/ui_hud.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/ui_hud.xml",
+        "sha256": "f6c0765ca64df07dccb843b8184ee98507dd869bdc6f7e434b2c737b5292d254",
+        "bytes": 8062,
+        "original_source_sha256": "08dd4c5edc4af89d5ebc01fff7cbcbb3cc7a429bcdda8d44cfc772c8bb933fd6"
+      },
+      "ui/op22_profiles/huds/cop/zone_map.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/zone_map.xml",
+        "sha256": "de1f8921657210767c950d499d63f5ddf1e4b148d8b16dffe3049ca14f543410",
+        "bytes": 650,
+        "original_source_sha256": "dcac8d1abc6fe5123f12defbaa150d2fa56a21ad83659ad6dc91ba06f2ac6b06"
+      },
+      "ui/op22_profiles/huds/cop/zone_map_16.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/zone_map_16.xml",
+        "sha256": "3a826c5a9acd26e6023b7511a5c18f93713319b392abac8700b162a9bff33175",
+        "bytes": 650,
+        "original_source_sha256": "492f77341304a9e7faf5f19b735732857ed3cd9f06372146279164f7292be5c3"
+      },
+      "ui/op22_profiles/huds/cop/zone_map_16x10.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/zone_map_16x10.xml",
+        "sha256": "a4641efddf2a9d5389b3723d65eecc4dacf30bb20ba908f7367017cdcbc90f2f",
+        "bytes": 650,
+        "original_source_sha256": "a97dd040b619df5948b8e4336a8a00286baa9d0867880c6baf2abef20ef8e2be"
+      },
+      "ui/op22_profiles/huds/cop/zone_map_21.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/huds/cop/zone_map_21.xml",
+        "sha256": "aba86d9f5b102443d1202486af20a202f46be74e2c22b184c155d438744730fc",
+        "bytes": 650,
+        "original_source_sha256": "5e445e52d8bd1b0dbf929a3c2d3fd06f0fe8c76d5cf7ef2080e1cb1a3119615d"
+      },
+      "ui/op22_profiles/inventory/default_medium/inventory_new.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+        "sha256": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+        "bytes": 21520,
+        "original_source_sha256": "9239b7ea7f543415c6affb3a0dd6652e7e97db6740e5e06772dcb4abdccf39f6"
+      },
+      "ui/op22_profiles/inventory/default_medium/inventory_new_16.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+        "sha256": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+        "bytes": 21599,
+        "original_source_sha256": "5fa0bbf63f4b1a83da7f531ae4281cd7951c87b52f36affc293670a0e3a9770e"
+      },
+      "ui/op22_profiles/inventory/default_medium/inventory_new_21.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+        "sha256": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+        "bytes": 21610,
+        "original_source_sha256": "0bde5090c77e742279c1c7178ee464622fd6eca0847c28e1a756a50a78c92d68"
+      },
+      "ui/op22_profiles/inventory/project_x_medium/inventory_new.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/project_x_medium/inventory_new.xml",
+        "sha256": "29ca535615db613300c859a121c2148a74ad11f538aa1aaedd6960bf44798035",
+        "bytes": 21530,
+        "original_source_sha256": "aa1fc0072171a86fd753c9fbb247a5bf889b7b1c776ef87d7c3dce8bc0265f18"
+      },
+      "ui/op22_profiles/inventory/project_x_medium/inventory_new_16.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/project_x_medium/inventory_new_16.xml",
+        "sha256": "af51fa3a746829ff13bc2cf3fcffe3b77b5c5967445b4db62fb7882b8a368c9f",
+        "bytes": 21637,
+        "original_source_sha256": "53f8c3816078a91562bc2abcc74ef23384fe6d247b288c9bf3d5648d8b9967fb"
+      },
+      "ui/op22_profiles/inventory/project_x_medium/inventory_new_21.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry/ui/op22_profiles/inventory/project_x_medium/inventory_new_21.xml",
+        "sha256": "c606b5014f7ab1752876e50d066f9d58751b5f6d6f171a4f1c1737ee743c1fdc",
+        "bytes": 21631,
+        "original_source_sha256": "c209889410e339acc51acdf7226fbbd452c5ee3c5db52a78b6c4903a2049cf19"
+      },
+      "ui/op22_profiles/inventory/default/inventory_new.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default/inventory_new.xml",
+        "sha256": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+        "bytes": 21520,
+        "original_source_sha256": "9239b7ea7f543415c6affb3a0dd6652e7e97db6740e5e06772dcb4abdccf39f6"
+      },
+      "ui/op22_profiles/inventory/default/inventory_new_16.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default/inventory_new_16.xml",
+        "sha256": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+        "bytes": 21599,
+        "original_source_sha256": "5fa0bbf63f4b1a83da7f531ae4281cd7951c87b52f36affc293670a0e3a9770e"
+      },
+      "ui/op22_profiles/inventory/default/inventory_new_21.xml": {
+        "payload": "pending-candidates/wave28-original-ui-profile-geometry-extension/ui/op22_profiles/inventory/default/inventory_new_21.xml",
+        "sha256": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+        "bytes": 21610,
+        "original_source_sha256": "0bde5090c77e742279c1c7178ee464622fd6eca0847c28e1a756a50a78c92d68"
+      }
+    },
+    "full_intro_sha256": "9132f50b29600b093cfe468d35f70799b105ffdbdf8f844d7b8e64989cccb44f",
+    "pristine_params_sha256": "f46c0b94fb18a00c53db754d17b3031ede236707b832b23a25e0d7255d6eaaaf",
+    "new_gate": "legacy_ui_profiles=true only"
+  },
+  "fsgame": {
+    "source": "fsgame_wave28_normal_a01.ltx",
+    "source_sha256": "e6e4be4e6a1c8f127ea228330b488322bedc92a900fdb0a1d69349f9846f3e72",
+    "payload": "pending-candidates/wave29-p0-ui-normal-promotion/fsgame_wave29_p0_ui_normal_a01.ltx",
+    "sha256": "06e8d0765d31d90ee9b37b7ea1ded640a48c2aafae6bf58e37e115ea8ff7c965"
+  },
+  "user_seed": {
+    "source": "pending-candidates/wave29-original-ui-profile-bridge-v3/isolated-config-payload/user.ltx",
+    "payload": "pending-candidates/wave29-p0-ui-normal-promotion/user.ltx",
+    "sha256": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64",
+    "scope": "pristine exact 7 original preference lines; default_hud/default_medium; no copied runtime cfg/save or harness"
+  },
+  "bin": {
+    "path": "bin_ixray_wave29_p0_ui_profiles_v5_candidate_a01",
+    "stage_sha256": "6008768008405efc7c138b9da61c285ff523e1222fa69a391031c2b53e875a2b",
+    "durable_receipt_sha256": "4a881473b1e7c342bdf245b68c19e570b83fbfd45fd7a963565a1e1d599df117",
+    "immutable_58": true
+  },
+  "prior_patch_inventory": {
+    "path": "pending-candidates/wave29-p0-ui-normal-promotion/PRIOR_PATCH_INVENTORY.json",
+    "sha256": "41420fb56cfe530d24c12788e5c789429f69c1ecfb056e2c145f53250d56bf1a",
+    "count": 407
+  },
+  "root_manifest_sha256": "b9c9d72bcd71c39b624ba894307016a023688adf59b5bca4f4cc2f4e43311a81",
+  "normal_stage_pending": true,
+  "no_original_or_shared_dev_changes": true,
+  "no_git_commit_push": true,
+  "prior_all407_untouched": true,
+  "new_patch_files": {
+    "NATIVE_LEGACY_UI_PROFILES_P0.json": "73278fb5eedd4b42ba5d8c1fbd3a1aeef33af82be46394630cae5b1444139d5c",
+    "op22-native-legacy-ui-profiles-p0.patch": "4654e83b0cea9d6813b5ecc8f359cb03974710ff8fbaa5b2ba9bd093eeb96863",
+    "GAMEDATA_ORIGINAL_UI_PROFILE_GEOMETRY_P0.json": "2c4f5d68dbfed1715f9d31894781ed16fb0e639e70b0fb94ae34af16ee6106a5",
+    "op22-gamedata-original-ui-profile-geometry-p0.patch": "a0fdff9c28bc1da1f466a3936656327e9c6aeafa4c13bff16638f97ac3415cf1"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "manifest": "manifest.sealed.json",
+  "manifest_sha256": "a408c93bbec037a75e6aadc7c9434d890520f606ee2b3264d9da78d037c3dc06",
+  "aliases": {
+    "app": "_appdata_ixray_wave28_weaponprobe_a64",
+    "scripts": "_op22_wave28_weaponprobe_scripts_a64",
+    "config": "_op22_wave28_weaponprobe_configs_a64"
+  },
+  "fsgame_sha256": "c582d21102d57072f5a5fb05bacf1b036be1bb845be167cbd85e70d6372813e9",
+  "lua_postimages": 5,
+  "legacy_patch_checks": [],
+  "triple_guard_modules": [
+    "op22_a24b_autopause.script"
+  ],
+  "checked": [
+    {
+      "file": "autopause.script",
+      "sha256": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+      "literal_kinds": []
+    },
+    {
+      "file": "___ixr_engine_callbacks.script",
+      "sha256": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+      "literal_kinds": []
+    },
+    {
+      "file": "binders/bind_actor.script",
+      "sha256": "ec70cfdec703f106645832e702e07d7b253ecb799736efda889fc3be77ce3dd8",
+      "literal_kinds": []
+    },
+    {
+      "file": "op22_a24b_autopause.script",
+      "sha256": "d94b512c6dafae2c3453345c8f64df3461696f3abd10399fe7f467b705f00641",
+      "literal_kinds": [
+        "app",
+        "config",
+        "scripts"
+      ]
+    },
+    {
+      "file": "op22_a24b_weapon_lifecycle.script",
+      "sha256": "e954ab9160e55edb6b24ce33d2e7fcc17be380578efa2cebfbc9e7241699b42b",
+      "literal_kinds": [
+        "app"
+      ]
+    }
+  ],
+  "literals": [
+    {
+      "file": "op22_a24b_autopause.script",
+      "line": 2,
+      "kind": "app",
+      "actual": "_appdata_ixray_wave28_weaponprobe_a64"
+    },
+    {
+      "file": "op22_a24b_autopause.script",
+      "line": 3,
+      "kind": "scripts",
+      "actual": "_op22_wave28_weaponprobe_scripts_a64"
+    },
+    {
+      "file": "op22_a24b_autopause.script",
+      "line": 4,
+      "kind": "config",
+      "actual": "_op22_wave28_weaponprobe_configs_a64"
+    },
+    {
+      "file": "op22_a24b_weapon_lifecycle.script",
+      "line": 2,
+      "kind": "app",
+      "actual": "_appdata_ixray_wave28_weaponprobe_a64"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "scope": "listed exact Lua postimages and fsgame only, legacy patch additions if declared; static literals, not dynamically assembled aliases or runtime behavior"
+}

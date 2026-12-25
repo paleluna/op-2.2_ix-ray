@@ -1,0 +1,77 @@
+{
+  "status": "SEALED_SOURCE_ONLY_COLD_OBSERVE_PENDING_PURE_PAIR_ACTUAL_CFG_AND_NEW_OBSERVER_BIN_NO_STAGE_NO_LAUNCH",
+  "case": "F33-08",
+  "mode": "cold_observe",
+  "target_pair": [
+    "cop_v2",
+    "homyak_dark"
+  ],
+  "aliases": {
+    "app": "_appdata_ixray_wave29_uiprofile_f3308v3msg01",
+    "scripts": "_op22_wave29_uiprofile_scripts_f3308v3msg01",
+    "configs": "_op22_wave29_uiprofile_configs_f3308v3msg01",
+    "fsgame": "fsgame_wave29_uiprofile_f3308v3msg01.ltx"
+  },
+  "source_pure_pair_manifest_sha256": "4721a7ac2ce8e265c87181c336ee2900f516bec8d65ea4eed8ee2559c9bc7d74",
+  "source_pure_P1_stage_sha256": "69122988dbe61da8c034fa9e93df72922c173f6fdba176d8ffb7cac45903d093",
+  "source_full33_V2_sha256": "b90fc1fceea388446f5d4babfffd3d06b457fe0013aeb727c18ad5e3ad91411d",
+  "source_v3_overlay_sha256": "0b7ad0a9aab3f4b5bc6bff1bca43e36f71bfa62550d392930ac13c8906a6c7c4",
+  "source_msg01_observer_sha256": "4e56ae824ee6152d08632de3ff9ff6003984b4baa496fca13eb7dd725dec8a2a",
+  "scripts": {
+    "source": "_op22_wave29_p1_ui_normal_scripts_a01",
+    "count": 704,
+    "canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "delta": [],
+    "no_fixture_hook": true
+  },
+  "config": {
+    "source": "_op22_wave29_p1_ui_normal_configs_a01",
+    "source_base_count": 5319,
+    "source_base_sha256": "bf55b455b022314966078274877dffe1d60e7ab7c5e638fdfa58ae31569d4d2a",
+    "additions_manifest": "pending-candidates/wave29-original-ui-full33-bridge-source-v2/manifest.sealed.json",
+    "additions_count": 356,
+    "pure_v3_canonical_sha256": "55ee5544384cbb5f29ce216774243722cfe2fdaf31f563578e8e07b25c15be2f",
+    "target_count": 5675,
+    "target_canonical_sha256": "c9b61afd8f215a19291e238358baa7ae74bf0dc9745932ce2292628f4653276d",
+    "sole_delta_system": {
+      "pre_sha256": "1a1456fdff5e07eb46666f182f43548b6008740693c795872eb79d12cbd2ad41",
+      "post_sha256": "baa7e0c652fa5950b7809d2913555791ffa110d4cadfab22cf70ef28c25a5b84",
+      "payload": "system.msg01.postimage.ltx",
+      "new_line_exact": "legacy_ui_profile_messages_probe = true ; Test-only native messages constructor observer.\r\n",
+      "reverse_exact": true
+    },
+    "no_fixture_geometry_metadata": true
+  },
+  "fsgame": {
+    "payload": "fsgame_wave29_uiprofile_f3308v3msg01.ltx",
+    "sha256": "b82e35b9c790a78e7576105b7d3c298ffe01d3c771855a5e1dc3aab8eba19f0c",
+    "source_previous_sha256": "8ea4705ce4f40302f387e819839be6cd9c8baf31628473e511704d676fdaf1bb",
+    "reverse_alias_only_exact": true
+  },
+  "seed": {
+    "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+    "name": "ui_profile_seed.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "bytes": 3933410
+  },
+  "committed_warm_cfg": {
+    "future_archive_path": ".local/reports/runtime/wave29-full33-v3-f3308-warm-a01-evidence/user.ltx",
+    "sha256": null,
+    "required_actual_pure_warm_and_cold_visual_receipts": true,
+    "require_native_cfg_save_exact_target_pair": true,
+    "never_use_current_restored_default_or_create_manual_cfg": true
+  },
+  "actual_observer_bin_stage_sha256": null,
+  "actual_runtime_receipts": null,
+  "runtime_contract": {
+    "launch": "-fsltx fsgame_wave29_uiprofile_f3308v3msg01.ltx -r2 -autotest -autotest_warmup 1050 -autotest_frames 300 -autotest_timeout 120 -autotest_hash -autotest_shot 150 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(ui_profile_seed/single/alife/load) client(localhost)",
+    "exactly_one_native_message_constructor": true,
+    "actual_selected_config_path_and_rect_required": true,
+    "no_menu_callbacks_no_save_no_profile_change_no_news_injection_no_test_Lua_no_hot_recreation": true,
+    "official_natural_300_0_required": true,
+    "initial_exact_committed_cfg_required": true,
+    "final_cfg_should_remain_exact_no_user_action": true,
+    "partial_if_original_autopause_prevents_official_not_bypass": true,
+    "no_visible_message_content_or_actual_warm_constructor_claim": true
+  }
+}

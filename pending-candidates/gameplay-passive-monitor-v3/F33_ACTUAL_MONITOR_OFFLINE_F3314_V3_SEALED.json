@@ -1,0 +1,102 @@
+{
+  "case": "F33-14",
+  "native_stage_sha256": "b6752266431a93b00ddfd0314bd282ae2d3fcb8d4b6dadc063355f1d52ed7ec0",
+  "warning_baseline_sha256": "470d09f4dba96c2fb24738d0d2dbbbd13292bbb2751b8636e7d8a56e4bacccc3",
+  "monitor_tool_sha256": "416c5a65505c226def0d0a560757902eaba4e32ef1fbb86214cf4b25d49f78a8",
+  "summarizer_sha256": "91ca09686fb559ce51531722d7df28e3f1fa5455cf3e354afe041e850c915656",
+  "native_frames": 600,
+  "native_errors": 0,
+  "actual_live_samples": 0,
+  "runs": [
+    {
+      "pid": 11680,
+      "mode": "warm",
+      "started": "2026-12-25T02:25:19.0567498+03:00",
+      "finished": "2026-12-25T02:26:30.1446311+03:00",
+      "native_elapsed_seconds": 71.0878813,
+      "natural_exit": true,
+      "exit_code": 0,
+      "frames": 300,
+      "errors": 0,
+      "monitor_samples": 0,
+      "held_process_counters": null,
+      "raw_paths_sha256": {
+        ".local\\reports\\runtime\\wave29-full33-v3-f3314-warm-a01-run-status.json": "75847f7edadf07d184d5b231dda81c47050d89b4665b0dad7a2ab6d64e65253a",
+        ".local\\reports\\runtime\\wave29-full33-v3-f3314-warm-a01-launch.json": "68b89347a94d396f3d282e217a76e01e31232923404e7fed1a921daa71d4b375",
+        ".local\\reports\\runtime\\wave29-full33-v3-f3314-warm-a01-evidence\\op22_uiprofile_p0.probe": "d06ac3aab588152a89a27b2777a43a52d8048c293b68e047221e6c1b5d9df097",
+        ".local\\reports\\runtime\\wave29-full33-v3-f3314-warm-a01-evidence\\logs\\ixray-2026.12.25-02.25.19-denis.log": "959054f31ff345637687eebc20fa2ea6ac1cfd7c3dc5dc23792ff74799011611"
+      },
+      "new_warning_names": {
+        "texture": [],
+        "shader": [],
+        "catalog": []
+      },
+      "baseline_warning_count_deltas": {
+        "texture": {},
+        "shader": {},
+        "catalog": {}
+      },
+      "warning_category_count_deltas": {},
+      "other_atlas_or_unresolved_warnings": [],
+      "authored_abort_count": 0,
+      "actual_atlas_profiles_region_counts": {
+        "default_hud": [
+          84
+        ],
+        "overhaul_light": [
+          83
+        ]
+      },
+      "atlas_phase_count": 12,
+      "actual_fixture_terminal_markers": [
+        "P0_UI_DONE PASS_WARM_CANCEL_APPLY actual_original_ui_callbacks=true physical_input_proven=false captures=10 native_profile_and_visual_review_required=true"
+      ]
+    },
+    {
+      "pid": 22552,
+      "mode": "cold_restore",
+      "started": "2026-12-25T02:27:02.1271920+03:00",
+      "finished": "2026-12-25T02:28:03.7999235+03:00",
+      "native_elapsed_seconds": 61.6727315,
+      "natural_exit": true,
+      "exit_code": 0,
+      "frames": 300,
+      "errors": 0,
+      "monitor_samples": 0,
+      "held_process_counters": null,
+      "raw_paths_sha256": {
+        ".local\\reports\\runtime\\wave29-full33-v3-f3314-cold-a01-run-status.json": "0e9afb76d6e58c1dbb77755da173e12fcd5740e2c6a8a14ce7e7525b76a3ecd6",
+        ".local\\reports\\runtime\\wave29-full33-v3-f3314-cold-a01-launch.json": "243b336e3eaa4c5e9da8b7fa5389de2201ca7d2773838234d1429b1e26852db9",
+        ".local\\reports\\runtime\\wave29-full33-v3-f3314-cold-a01-evidence\\op22_uiprofile_p0.probe": "5c30b5f1fed6bdf338d2c69303e5ccebd727dfab30375738bab751a2f1887be8",
+        ".local\\reports\\runtime\\wave29-full33-v3-f3314-cold-a01-evidence\\logs\\ixray-2026.12.25-02.27.03-denis.log": "b42e945bef19e5c7997af0f54ef6492f09e4108619fd7550ef0870303cafc2d2"
+      },
+      "new_warning_names": {
+        "texture": [],
+        "shader": [],
+        "catalog": []
+      },
+      "baseline_warning_count_deltas": {
+        "texture": {},
+        "shader": {},
+        "catalog": {}
+      },
+      "warning_category_count_deltas": {},
+      "other_atlas_or_unresolved_warnings": [],
+      "authored_abort_count": 0,
+      "actual_atlas_profiles_region_counts": {
+        "default_hud": [
+          84
+        ],
+        "overhaul_light": [
+          83
+        ]
+      },
+      "atlas_phase_count": 19,
+      "actual_fixture_terminal_markers": [
+        "P0_UI_DONE PASS_WARM_CANCEL_APPLY actual_original_ui_callbacks=true physical_input_proven=false captures=10 native_profile_and_visual_review_required=true",
+        "P0_UI_DONE PASS_COLD_PERSIST_RESTORE actual_original_ui_callbacks=true physical_input_proven=false captures=6 native_profile_and_visual_review_required=true"
+      ]
+    }
+  ],
+  "scope": "Offline replay of exact archived native logs and fixture probes only. Actual attach not established before exit; cold late PID check refused WinError87. No native process memory samples invented, no visual/performance/leak claim."
+}

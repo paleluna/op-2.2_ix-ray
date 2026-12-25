@@ -1,0 +1,119 @@
+{
+  "status": "PASS_ACTUAL_NATIVE_COLD_FALLBACK_VISUAL_AND_UNCHANGED_CFG",
+  "mode": "cold_fallback",
+  "manifest_sha256": "7ea08a6509d36f80641fcb57390932bde60fd0530a9ec8899c6c98e30fd41a48",
+  "stage_receipt_sha256": "acbf19352b62b118f6444d8e3e294c608537306952d8f4170dd23cbd095521df",
+  "run_status_sha256": "76319b8806814e7911215cc7d05de823d5028f69aa8c3bbd91657ae6c8a74eb7",
+  "official_log": {
+    "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_uiprofile_p0a04\\logs\\ixray-2026.12.24-23.54.00-denis.log",
+    "sha256": "04e009f21a84fddcfc89afbe806986da0123e5f1ebe3c9ed044fe8b1fc8582ed",
+    "measured_frames": 300,
+    "errors": 0,
+    "exit_code": 0,
+    "natural_exit": true,
+    "elapsed_seconds": 75.7817903
+  },
+  "probe_sha256": "9805064561ff2aa1e60f048e6522e4114d27608a763b18d41a7444962fe04213",
+  "native_profile_roster": {
+    "huds": 2,
+    "inventory": 3
+  },
+  "native_selected_pair": [
+    "default_hud",
+    "default"
+  ],
+  "native_profile_art_alias": [
+    "on",
+    "true"
+  ],
+  "native_hud_atlas": {
+    "path": "op22_skin/huds/default_hud/textures/ui/ui_hud",
+    "rect": [
+      1024,
+      0,
+      1373,
+      241
+    ]
+  },
+  "native_inventory_bag": {
+    "rect": [
+      0,
+      355,
+      1024,
+      767
+    ],
+    "parent": "op22_p0_inv_default"
+  },
+  "native_actor_state": {
+    "equal_across": [
+      "baseline",
+      "baseline_inventory",
+      "baseline_closed"
+    ],
+    "count": 17,
+    "money": 40,
+    "signature_sha256": "3a1416ea96b45474cbe7ef319747beb125e6bf3d26019e33f25dc865e409acd2"
+  },
+  "native_png": [
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_uiprofile_p0a04\\screenshots\\ss_denis_12-24-26_23-54-14_(Кордон)_1.png",
+      "sha256": "279ada07c5140fca67af9296d71898721e66ac3240f075301ec9e4f9535f97b0",
+      "width": 1920,
+      "height": 1080,
+      "marker_frame": 112,
+      "marker_epoch": 1798145654,
+      "native_visual_reviewed": false,
+      "notes": "Separate native autopause capture; not counted as profile visual review"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_uiprofile_p0a04\\screenshots\\ss_denis_12-24-26_23-54-15_(Кордон)_2.png",
+      "sha256": "0d5d7af646d1273820cd15823cbdb1e58152b12a4b0212c9c8e6262b81f594eb",
+      "width": 1920,
+      "height": 1080,
+      "marker_frame": 150,
+      "marker_epoch": 1798145655,
+      "native_visual_reviewed": true,
+      "notes": "Individually viewed native original default_hud rectangular bronze map frame, five empty quick panels, lower status and ammo panel"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave29_uiprofile_p0a04\\screenshots\\ss_denis_12-24-26_23-54-17_(Кордон)_3.png",
+      "sha256": "3fd83ea5665146de550f183e57b860815db1ec5e54193eac00c4f2217fb537e0",
+      "width": 1920,
+      "height": 1080,
+      "marker_frame": 205,
+      "marker_epoch": 1798145657,
+      "native_visual_reviewed": true,
+      "notes": "Individually viewed original Dark inventory palette, bottom full-width bag, actor, equipment and item icons, exact weight7.5/80 and money40 RU; distinct from Medium palette, same geometry"
+    }
+  ],
+  "seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+  "original_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+  "save_count": 1,
+  "named_new_saves": 0,
+  "final_user_ltx": {
+    "sha256": "e0a4ccb865190ba994a5cfee40ff8144c64a37141ed4ebe21959de557c2a9bef",
+    "byte_identical_to_initial": true,
+    "inventory_token_absent": true,
+    "actual_runtime_fallback": "default (Dark)",
+    "cfg_save_invoked": false,
+    "explicit_persisted_output_verified": false,
+    "lines": [
+      "g_current_hud default_hud",
+      "hud_art_panel_visible on",
+      "hud_qs_panel_visible on",
+      "hud_qsp_empty_slot_visible on",
+      "hud_qspanel_anim_time 2000",
+      "vid_mode 1920x1080"
+    ]
+  },
+  "previous_warm_visual_receipt_sha256": "d09b657bd9cffbd415796063895ad7ddb1e716090c508cb74687b6c9d6747a7c",
+  "previous_cold_visual_receipt_sha256": "7b07dc73b12c10955a5e63c931bde63c4998d97425829da00245d5c9805e5b9d",
+  "normal_pristine": true,
+  "scope": [
+    "native no-inventory-token fallback only",
+    "actual runtime selected native default (Dark), no new config persistence transaction",
+    "actual original callbacks/physical automated inventory action via Lua; no physical SDL input proof",
+    "no new game save packet produced; raw seed untouched, previous V5 warm/cold raw custody verified separately",
+    "P0 layouts/atlas and settings; legacy clock/radiation/outfit/stat scale/other profile parity separate; no nonempty artifact panel proof"
+  ]
+}

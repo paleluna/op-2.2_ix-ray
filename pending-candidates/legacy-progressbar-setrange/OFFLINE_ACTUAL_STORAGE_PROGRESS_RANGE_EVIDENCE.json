@@ -1,0 +1,39 @@
+{
+  "status": "OFFLINE_ACTUAL_ARCHIVED_AND_ISOLATED_STORAGE_CALL_MODEL_PASS",
+  "manifest_sha": "41d1ace3b41593cf1fe22791f4f4082a0622eabad1c82554b40ad952fa06f93d",
+  "native_preimages": {
+    "src/xrUI/Widgets/UIProgressBar.h": "eb4b59435e8194825382b16f2767b758da4eb2d7ec6351bc638be60549d1ea81",
+    "src/xrUI/Widgets/UIProgressBar.cpp": "03900a998e2a414bd679b65183f1f50ebb2330150c732f5cf211f14888dd8a86",
+    "src/xrGame/ScriptXMLInit.cpp": "9642230b88b84d672ee1850e8d298f020c9374e43895d3d2e3581537b4344fc0"
+  },
+  "original_decomp_sha": "5925245a354098fe92a3f2d4ee57c9bfec131a22bf96c402b940a3169f0b39cb",
+  "original_float_conversion": "FUN_180582b24 lines835025-835032 lua_tonumber index2/3 cast float,float",
+  "original_registration": "lines1374914-1374930 CUIProgressBar.SetRange -> FUN_180523270 lines772679-772685 sets f32 min/max and calls update; FUN_180b281b0 line1374740 subtracts float fields",
+  "original_isolated_identity": {
+    "scripts/nsafe/safe_storageviewer.script": [
+      "gamedata.db_bdata_0",
+      56893148,
+      "351aa330",
+      "8e05fbda91167fb96a69d7e5a83b6c1d726af4d5bb0516f7c42c26c72f0ddc4b",
+      "a0a27acbbb83c4221cc359568e0d155d47bdc7958d8a4ba13e8e49272edb4d4f"
+    ],
+    "scripts/binders/binder_safe.script": [
+      "gamedata.dbz_patch",
+      46183371,
+      "c8623e78",
+      "56cda02b644f45816fb4c796145960ebb37e8218a7a7d9f2eff5d75430f3835c",
+      "56cda02b644f45816fb4c796145960ebb37e8218a7a7d9f2eff5d75430f3835c"
+    ]
+  },
+  "fragment_sha": "91ef7219d4ea3a53fdc7dfd256570ceb7ae529f06b8fc7f17698e2ff1a36441f",
+  "capacity": 6000,
+  "actual_update_setters": 3,
+  "lua_dll_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "full_script_syntax_pass": 4,
+  "model_cases": 90,
+  "missing_export_repro_cases": 18,
+  "range_init_cases": 18,
+  "subsequent_fill_cases": 54,
+  "scope": "Archived and current ordinary storage fragment exact; real Lua DLL with explicit stand-in for existing native min/max and SetProgressPos contract. No native build or real UI test.",
+  "source_live_game_save_untouched": true
+}

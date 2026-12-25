@@ -1,0 +1,100 @@
+{
+  "status": "NATIVE_FULL33_V3_BUILD_STAGE_PASS_NO_RUNTIME_OR_REGISTRATION",
+  "schema": "op22-native-build-stage-durable-v1",
+  "records": [
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\wave29-full33-v3-source-stage.json",
+      "bytes": 2049,
+      "sha256": "c1d056d1806da0e59c021d8fd95b7e70b365e92fa39d8ef5dc74a89c74613f20"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\wave29-full33-v3-build-launch.json",
+      "bytes": 780,
+      "sha256": "80a3a9a4c9ac1ffa65a2085dbe47814b0d9da0c13b2fb9abe22d8b048dd7f5f8"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\wave29-full33-v3-build-status.json",
+      "bytes": 835,
+      "sha256": "5f1f649f4927fd4929d81ef5f41d16d44eb91b9f5edb5f92b0d3670253096a33"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\wave29-full33-v3-build-verified-r1.json",
+      "bytes": 4784,
+      "sha256": "456a30cff87b19e0318929b39f696dbd6b915b1d419886bc2ae5b3041d566e49"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\wave29-full33-v3-build-verified.json",
+      "bytes": 5342,
+      "sha256": "b14251ae81355b53c1d91820a9fcff4e462d3750ee86a629deef184394ed96b1"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-full33-v3-bin-stage-raw.json",
+      "bytes": 9207,
+      "sha256": "9f56d34d66d5662de50927670a72702a430d95ba8ac3091edf30c5c5bb419382"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-full33-v3-bin-stage-verified.json",
+      "bytes": 20725,
+      "sha256": "b6752266431a93b00ddfd0314bd282ae2d3fcb8d4b6dadc063355f1d52ed7ec0"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\20261225-010749-build.log",
+      "bytes": 3874,
+      "sha256": "b63b553b023cd9e46f14d4b196ff2f755a8b3dac0bfa55654da2ee24c2fb3cab"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave29-p1-ui-normal-a01-stage.json",
+      "bytes": 2519,
+      "sha256": "69122988dbe61da8c034fa9e93df72922c173f6fdba176d8ffb7cac45903d093"
+    }
+  ],
+  "native_build": {
+    "exit0": true,
+    "elapsed_seconds": 85.3572203,
+    "finished": "2026-12-25T01:09:14.2474651+03:00",
+    "fresh_xrGame": true,
+    "fresh_xrUI": false,
+    "official_full_solution": true
+  },
+  "bin": {
+    "path": "C:\\project\\\u041e\u041f-2.2. dev\\bin_ixray_wave29_full33_ui_profiles_v3_candidate_a01",
+    "files": 58,
+    "bytes": 801173995,
+    "PE_PDB_pairs": 9,
+    "changed_from_qualified_pure_P1": {
+      "xrGame.dll": {
+        "old": "a05004d05be8f17e19b1ee30e74a1e328cc2edd2bdcbbbb3de4861f3d5e6b30f",
+        "new": "963d2af560efd9a3eca0a8616e68eb7c7faa507b7f72a64682c6ecf7f7701575"
+      },
+      "xrGame.pdb": {
+        "old": "dbd322744c716d751fde5470d5dfe028bcec5bdbe385f879ed32767726a67255",
+        "new": "e737b58785ccb550fad6ea429320d5f77c8a705b8b62f53b6c0a5e8309b00efa"
+      },
+      "xrUI.dll": {
+        "old": "f71bf2f7db1eef9d15a50a7f1c5cc382c89a5fd085c5c782df6bde6f676a94f2",
+        "new": "f1b9fa7aa5211ba784fc5a0d49904133ee92d542ec7dcddbbd7982d6e91fcedd"
+      },
+      "xrUI.pdb": {
+        "old": "241e588578d4e0af38dae525d9195bb2bf55a56256e244fb47c84afa2501e1c4",
+        "new": "d54ea51a5c9c4eba047f13e1bf54df05a77ea23db0443d318ae51d75daa19b81"
+      }
+    },
+    "changed_from_V2": {
+      "xrGame.dll": {
+        "old": "e233d7364ffc3b89a23697519f0fde39cb22782450832b937d04a3985f8984f0",
+        "new": "963d2af560efd9a3eca0a8616e68eb7c7faa507b7f72a64682c6ecf7f7701575"
+      },
+      "xrGame.pdb": {
+        "old": "7c438fdb7d5e6a9f26c9db6651ca5d911a74ff046ac5636925e6be749a0b37d4",
+        "new": "e737b58785ccb550fad6ea429320d5f77c8a705b8b62f53b6c0a5e8309b00efa"
+      }
+    },
+    "unchanged_from_V2": 56
+  },
+  "canonical_native_126_206_385_preserved": true,
+  "prior_patches_415_preserved": true,
+  "P1_normal_pristine": true,
+  "test_observer_markers_absent": true,
+  "scope": "New exact default-off Full33 V3 one-CPP draw order correction over frozen V2, source/model/build proof only; actual new gate-off and affected CoP v3 visual plus representative unaffected and full roster matrix required, earlier V2 qualified evidence preserved but not promoted. Do not expose full roster normal or canonical yet.",
+  "timestamp": "2026-12-25T01:10:08.978792+03:00"
+}

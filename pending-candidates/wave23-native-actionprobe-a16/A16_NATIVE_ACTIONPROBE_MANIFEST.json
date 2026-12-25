@@ -1,0 +1,49 @@
+{
+  "status": "PENDING_EXACT_BINDER_REPLAY_ACTUAL_LUA_DLL_SYNTAX_AND_7_MOCK_CONTRACTS_PASS_RUNTIME_NOT_RUN",
+  "scope": "isolate exact a13 FAST config/scripts, add static native action probe module and two binder hooks only; no direct quest/health/item/position writes, no OS input; inventory and bounded FWD only, fixed screenshot names; no arbitrary commands/network/eval",
+  "source_aliases": {
+    "app": "_appdata_ixray_wave23_npcprobe_a13",
+    "scripts": "_op22_wave23_npcprobe_scripts_a13",
+    "config": "_op22_wave23_npcprobe_configs_a13",
+    "fsgame_sha256": "00957d1ea1eeb0a31e9de4ff09624772c5853804235292274480bc5fb4168ed9",
+    "system_sha256": "07bf263c58114c4f0d6bdfe7db983d27421802ded6049a99a0f3d59905fd471a"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave23_actionprobe_a16",
+    "scripts": "_op22_wave23_actionprobe_scripts_a16",
+    "config": "_op22_wave23_actionprobe_configs_a16",
+    "fsgame": "fsgame_wave23_actionprobe_a16.ltx",
+    "fsgame_sha256": "298f48ba2cb1fa5fe74c53d02fb8864566405f2057b0df414406832c39a70c58"
+  },
+  "binder": {
+    "path": "binders/bind_actor.script",
+    "before_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "after_sha256": "d13c5d91ffac0fc883254cf1ecc3b5d93338caa6d2d8190845f0346631b694fd",
+    "patch": "op22-gamedata-a16-native-actionprobe-binder.patch",
+    "patch_sha256": "1fbbfba58a4e7b39ab0b8041e9b57d4dbacdb82dab127f8df54934ff399edf6b"
+  },
+  "module": {
+    "path": "op22_native_actionprobe_a16.script",
+    "sha256": "139cddbe2b6532303c59bca81d56b893de26702a2140fa0682afc3325d605b3b"
+  },
+  "bin": "bin_ixray_wave23_candidate_a10",
+  "expected_core_sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+  "verification": {
+    "script": "verify_actionprobe.py",
+    "sha256": "b5c870fc90022a9ac3376e575b4e87c74407a86ef00a763f1330b290f355e7fd",
+    "cases": [
+      "success",
+      "wrong_alias",
+      "blocked",
+      "paused",
+      "near",
+      "nomove",
+      "hold_error"
+    ],
+    "actual_lua_dll_syntax": [
+      "module",
+      "binder postimage"
+    ],
+    "game_launched": false
+  }
+}

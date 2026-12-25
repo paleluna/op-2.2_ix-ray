@@ -1,0 +1,198 @@
+{
+  "test": "Wave25 A51 native original safe hover/selection/doubleclick deposit and save gate",
+  "status": "VIRTUAL_DEPOSIT_RUNTIME_PASS, scoped PARTIAL close/save readiness timeout; official autotest 300/0 natural exit0",
+  "manifest_sha256": "d0a67a47fae021cc21c786c0b88970e7e2e968f08ff512f78cf2a3568e99520f",
+  "source_a50b_receipt_sha256": "95ba1aed2a38be54b6d15a2428d1c01a8dc4153e6ccf12785d3aae76ba7c9d29",
+  "stage_receipt_sha256": "be174aecd529aba36626366d119bdb03df119bf4b28d2ab39fd118c628f135a7",
+  "launch_receipt_sha256": "fb1ba8be08ed487d86c7b1ffaf439d347f4208c80860d63287567a6f6f7d1fdb",
+  "run_status_sha256": "946eb4a6c56b69bc76808da45ead926a7f057c2ca1cc2b54ad66e7e5440fc9d3",
+  "native_run": {
+    "pid": 23084,
+    "started": "2026-12-24T15:20:49.9387259+03:00",
+    "finished": "2026-12-24T15:23:13.9004434+03:00",
+    "elapsed_seconds": 143.9617175,
+    "exit_code": 0,
+    "natural_exit": true,
+    "launch_sha256": "fb1ba8be08ed487d86c7b1ffaf439d347f4208c80860d63287567a6f6f7d1fdb",
+    "source_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "copy_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "remaining_engine_pids": [],
+    "save_files": [
+      {
+        "name": "safe_probe_seed.scop",
+        "bytes": 3933410,
+        "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+      }
+    ]
+  },
+  "production_fix_exact": {
+    "binders/bind_restrictor.script": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+    "xr_logic.script": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b",
+    "system.ltx": "2ff27320b358e843dfc16ae3ea83497b35a85ffa1d3cf42698ba124c4f5f9f33",
+    "nsafe/safe_stealmanager.script": "62bc7e83a2529f619e86e5ebded27261916b15d2ed0dfa7ec16a416134cd1748"
+  },
+  "log": {
+    "name": "ixray-2026.12.24-15.20.50-denis.log",
+    "bytes": 36077,
+    "sha256": "30073dd2a44e458f42df5015632d406753ae4d89fe51efe08e6d2d89c0a85c00",
+    "lines": 761,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 8532 ms": [
+        714
+      ],
+      "[OP22 LOADING]": [
+        715
+      ],
+      "A50_FIXTURE_ACTUAL_ACTOR_EXCLUDED": [
+        719
+      ],
+      "ORIGINAL_NATIVE_SAFE_SPAWN_PASS": [
+        737
+      ],
+      "REAL_STORAGE_UI_OPEN": [
+        744
+      ],
+      "A51_NATIVE_HOVER_READY": [
+        746
+      ],
+      "A51_NATIVE_FIRST_SELECTION before=-1 after=15": [
+        749
+      ],
+      "ORIGINAL_REGISTERED_DOUBLECLICK_CALLBACK direction=deposit": [
+        750
+      ],
+      "ORIGINAL_VIRTUAL_DEPOSIT_PASS old_id=39196": [
+        752
+      ],
+      "actual native phase timeout close": [
+        755
+      ],
+      "[autotest] frames=300 errors=0": [
+        758
+      ],
+      "[autotest] RESULT: PASS": [
+        761
+      ],
+      "FATAL ERROR": [],
+      "[LUA] Error:": [],
+      "SCRIPT RUNTIME ERROR": []
+    }
+  },
+  "csv": {
+    "name": "autotest.csv",
+    "bytes": 20979,
+    "sha256": "96fec545822aeeabf0b40376e8214212a373a3ecaa754391e196c80293ea4ca4",
+    "rows": 300
+  },
+  "probe": {
+    "name": "op22_a34_storage.probe",
+    "bytes": 2275,
+    "sha256": "6e75b73951dbdebc6e413d8b420695f845b3ab1f35fd165040506864e5333c63",
+    "lines": [
+      "A50_FIXTURE_ACTUAL_ACTOR_EXCLUDED id=0 clsid=102 name=\"\" real_profile_type=nil",
+      "TRADER_DISTANCE profile=escape_trader id=5297 dist=219.7537689209",
+      "TRADER_DISTANCE profile=esc_soldier_commander id=5539 dist=225.75637817383",
+      "TRADER_DISTANCE profile=esc_akim id=6399 dist=745.02655029297",
+      "A50_FIXTURE_TRADER_SCAN_COMPLETE actor_skipped=1 real_profiles=2272 configured_traders=3",
+      "STAGED_SINGLE_AUTHORED_PREREQUISITE treasure_item id=1194 no final safe/flags",
+      "NATIVE_KEY kINVENTORY dik=12 frame=145",
+      "NATIVE_EAT_REQUEST exact authored prerequisite with actual native inventory receiver",
+      "ORIGINAL_SAFE_PHYSICS_READBACK fixed_bones=link physic_type=0 mass=1000",
+      "ORIGINAL_NATIVE_SAFE_SPAWN_PASS id=1228 registered_afar=true wallet_unchanged=true prerequisite_consumed=true",
+      "NATIVE_USE exact safe ray id=1228 distance=1.6503481864929",
+      "ORIGINAL_STORAGE_VIEWER_CONSTRUCTED native_safe_id=1228",
+      "NATIVE_KEY kUSE dik=9 frame=314",
+      "REAL_STORAGE_UI_OPEN id=1228 actual_group=6 section=energy_drink",
+      "A51_CURSOR_POSITION_ONLY label=deposit_row frame=356 cursor=169.500,358.500 row=14.000,349.000,325.000,368.000 clip=14.000,64.000,338.000,728.000 hover_at_set=false",
+      "A51_NATIVE_HOVER_READY label=deposit_row prepared_frame=356 hover_frame=357 cursor=169.500,358.500 row_hover=true clip_hover=true",
+      "A51_REAL_ROW_HOVER index=15 focus=15 selected=-1 section=energy_drink",
+      "A51_NATIVE_CLICK_DISPATCH label=deposit_row frame=358",
+      "A51_NATIVE_FIRST_SELECTION before=-1 after=15 expected=15 hover=true focus=15",
+      "ORIGINAL_REGISTERED_DOUBLECLICK_CALLBACK direction=deposit index=15 section=energy_drink count=1 condition=100",
+      "A51_NATIVE_CLICK_DISPATCH label=deposit_row frame=359",
+      "ORIGINAL_VIRTUAL_DEPOSIT_PASS old_id=39196 removed=true count=1 condition100 section=energy_drink",
+      "NATIVE_KEY kUSE dik=9 frame=377",
+      "INCONCLUSIVE [string \"op22_a34_safe_storage\"]:207: actual native phase timeout close | stack traceback: | \t[C]: in function 'assert' | \t[string \"op22_a34_safe_storage\"]:207: in function 'tick_inner' | \t[string \"op22_a34_safe_storage\"]:343: in function <[string \"op22_a34_safe_storage\"]:343> | \t[C]: in function 'xpcall' | \t[string \"op22_a34_safe_storage\"]:343: in function 'tick' | \t[string \"bind_actor\"]:365: in function 'f' | \t[string \"autopause\"]:65: in function <[string \"autopause\"]:64>"
+    ]
+  },
+  "autopause": {
+    "name": "op22_a34_autopause.probe",
+    "bytes": 472,
+    "sha256": "44fd30cf48dcea7a92d74a887cf80fa9f50ad9c491959e1d35dc378213b1ac3f",
+    "lines": [
+      "PAUSE_READY actual child/sound/paused frame=112 level=l01_escape play_sounds=true sound=1.000000/1.000000/1.000000",
+      "PAUSE_CAPTURE_REQUEST frame=112 epoch=1798114863",
+      "DIRECT_REAL_RECEIVER_DISPATCH once frame=127 dik=44 original OnKeyboard WINDOW_KEY_PRESSED; not SDL",
+      "DIRECT_RECEIVER_RETURN consumed=true; await original state restoration",
+      "AUTOPAUSE_REAL_RESUME_PASS frame=130 actor=0 level=l01_escape native not paused/HUD/no receiver, original handlers+volumes restored"
+    ]
+  },
+  "saves": [
+    {
+      "name": "safe_probe_seed.scop",
+      "bytes": 3933410,
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+    }
+  ],
+  "source_seed_unchanged": true,
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "bytes": 8294418,
+      "sha256": "c996efb7b453ffcb01166f504edc4104cd00c8295a6401be2b9a6bc6d6134cfa"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "a6eb9e82ca0eaa518df72be5c8fb5cccf635f045573b0d85899ad3250394cb95"
+    }
+  ],
+  "visual_review": {
+    "native_open_png": {
+      "name": "ss_denis_12-24-26_15-21-10_(\u041a\u043e\u0440\u0434\u043e\u043d)_2.png",
+      "bytes": 1743358,
+      "sha256": "26c0a2a7e62d57dd82ca8e42c3b11982ff185138206d7709d6305cdd23c8fc0a"
+    },
+    "native_hover_png": {
+      "name": "ss_denis_12-24-26_15-21-11_(\u041a\u043e\u0440\u0434\u043e\u043d)_3.png",
+      "bytes": 1738193,
+      "sha256": "ffb6a490e2b10c9dc71ca009ac0c4052e908b5310c43f8a1c32d680ba0a4aa3c",
+      "actual": "Exact visible energy row hover, cursor on row, left source and right empty prior to verified click."
+    },
+    "native_post_close_immediate_png": {
+      "name": "ss_denis_12-24-26_15-21-12_(\u041a\u043e\u0440\u0434\u043e\u043d)_4.png",
+      "bytes": 4263445,
+      "sha256": "129b13f6c28022574b62c30ae26687d1ca488ccb28d0eee34f3f01a28706adb2",
+      "actual": "Actual world and physical backpack visible immediately after close, HUD not yet visible; asynchronous screenshot not a transfer UI proof."
+    },
+    "final_native_tga": {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "a6eb9e82ca0eaa518df72be5c8fb5cccf635f045573b0d85899ad3250394cb95",
+      "lossless_rgb_png": {
+        "name": "wave25-safestorage-a51-final-native.png",
+        "bytes": 5351821,
+        "sha256": "eb5d686405e4594981c073dd54377dc9b158e9f759279dcf7f85adc736f211b4"
+      },
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "actual": "Final world/physical backpack and full HUD (radar, health, quickslot, original search-safe prompt) visible, StorageViewer absent. Visually HUD restored."
+    }
+  },
+  "confirmed_actual_execution": [
+    "Same exact actual actor-exclusion/traders/physical safe1228 and original native use/StorageViewer.",
+    "Position-only frame356, exact actual row/clip rect/cursor; native distinct-frame hover357 row+clip true, focus15 selected-1; first actual native click frame358 selected15 exactly.",
+    "Second actual native click frame359 original registered doubleclick callback exactly once, actual energy_drink count1 condition100. Actor old native ID39196 removed; actual virtual tuple readback and original binder capacity verified by fixture; exact original actor inventory stored count16 asserted.",
+    "Native kUSE close requested frame377, no direct callback/state setter. Final actual HUD/world/prompt visible. Close/save readiness gate failed after actual 12-second bounded timeout. No named save/token. Official 300/0 clean natural exit0."
+  ],
+  "limits": [
+    "Actual in-memory virtual deposit is verified by native original callback and readbacks, but not persistence. No post save/cold/withdraw claim.",
+    "Precise close/save gate false subcondition still unproven; passive A53 diagnostic required. Current source lacks literal WINDOW_STOP_DIALOG, possible missing legacy dispatch; do not infer before actual callback/flag readback.",
+    "Original/reference, normal candidates, prior files untouched. No full Tolik story or physical SDL claim."
+  ]
+}

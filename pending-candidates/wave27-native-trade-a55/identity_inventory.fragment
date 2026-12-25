@@ -1,0 +1,73 @@
+local function checked_inventory(owner,callback)
+ local fail=nil;local count=0
+ local ok,why=pcall(function()
+  owner:iterate_inventory(function(_,o)
+   if fail then return false end
+   local yes,err=pcall(function()
+    count=count+1;assert(count<=2048 and o and type(o.id)=="function","inventory iterator object/bound")
+    callback(o)
+   end)
+   if not yes then fail=tostring(err) end
+   return false
+  end,owner)
+ end)
+ assert(ok and not fail,"native iterator fail-closed "..tostring(fail or why))
+end
+local function snapshot(a,missing)
+ local seen,rows={},{};local bolt=false;local cond=nil
+ checked_inventory(a,function(o)
+  local id=o:id();assert(type(id)=="number" and id>0 and id<65535 and id%1==0,"actual invalid inventory id");local so=server_object(id)
+  if not so and o:section()=="bolt" and not bolt and iid(o:parent())==0 and iid(a:item_in_slot(6))==id and o:clsid()==clsid.obj_bolt then
+   local q=level.object_by_id(id);assert(q and q:id()==id and q:section()=="bolt" and iid(q:parent())==0 and q:clsid()==clsid.obj_bolt,"unverified transient bolt");bolt=true
+  else
+   local co=level.object_by_id(id)
+   assert(not seen[id] and BASE[id]==o:section() and not(missing and id==TARGET) and so and so.id==id and so.parent_id==0 and so:section_name()==o:section() and co and co:id()==id and iid(co:parent())==0 and iid(o:parent())==0,"actual persistent item custody mismatch id="..id)
+   local c=o:condition();local sl=a:item_in_slot(o);local be=a:item_in_belt(id);assert(finite(c) and c>=0 and c<=1.001 and type(sl)=="boolean" and type(be)=="boolean","native placement/condition unavailable")
+   if id==TARGET then assert(not sl and not be,"genuine target is no longer ruck");cond=c end
+   seen[id]=true;rows[#rows+1]=string.format("%d:%s:%0.8f:%s:%s",id,o:section(),c,tostring(sl),tostring(be))
+  end
+ end)
+ for id in pairs(BASE)do if not(missing and id==TARGET)then assert(seen[id],"actual persistent ID missing "..id)end end
+ table.sort(rows)
+ local slots={};for i=0,31 do slots[#slots+1]=tostring(iid(a:item_in_slot(i))) end
+ return table.concat(rows,"|"),table.concat(slots,","),iid(a:active_item()),a:money(),cond
+end
+local function partner_snapshot(n)
+ local seen,rows={},{};local beer=0
+ checked_inventory(n,function(o)
+  local id=o:id();local so=server_object(id);local co=level.object_by_id(id);local c=o:condition()
+  assert(type(id)=="number" and id>0 and id<65535 and not seen[id] and so and so.id==id and so.parent_id==n:id() and so:section_name()==o:section() and co and co:id()==id and iid(co:parent())==n:id() and iid(o:parent())==n:id() and finite(c) and c>=0 and c<=1.001,"actual partner native custody mismatch id="..tostring(id))
+  seen[id]=true;rows[#rows+1]=string.format("%d:%s:%0.8f",id,o:section(),c)
+  if o:section()==SECTION then beer=beer+1 end
+ end)
+ table.sort(rows);return table.concat(rows,"|"),seen,beer
+end
+local function without_target(s)
+ local rows={};local count=0
+ for v in s:gmatch("[^|]+")do if v:match("^"..TARGET..":")then count=count+1 else rows[#rows+1]=v end end
+ assert(count==1,"target baseline missing or duplicate")
+ return table.concat(rows,"|")
+end
+local function plus_target(s,c)
+ local rows={};for v in s:gmatch("[^|]+")do rows[#rows+1]=v end
+ rows[#rows+1]=string.format("%d:%s:%0.8f",TARGET,SECTION,c);table.sort(rows);return table.concat(rows,"|")
+end
+local function anchor_ok(a,p,chosen)
+ if not point(p) or not amk_anoms or type(amk_anoms.get_nearest_anomaly_for_pos)~="function" or type(amk_anoms.is_anomaly)~="function" or not db or type(db.zone_by_name)~="table" or type(db.creatures)~="table" or type(isAliveEntity)~="function" then return false end
+ local _,_,_,r=amk_anoms.get_nearest_anomaly_for_pos(p);if not finite(r) or r<3 then return false end
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid()) then local q=point(z:position());if not q or dist(p,q)<6 then return false end end end
+ local count=0
+ for _,o in pairs(db.creatures)do
+  count=count+1;if count>65536 then return false end
+  if o and o:id()~=a:id() and isAliveEntity(o) then
+   local q=point(o:position());if not q then return false end
+   local d=dist(p,q);if d<1.0 then return false end
+   if d<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy) then
+    local ok,alive,hp=pcall(function()return o:alive(),o.health end)
+    if not ok or type(alive)~="boolean" or not finite(hp) or alive or hp>0 then return false end
+    S.dead=S.dead or {};if not S.dead[o:id()] then S.dead[o:id()]=true;emit("ACTUAL_HOSTILE_CORPSE_NOT_THREAT id="..o:id().." hp="..hp.." dist="..d)end
+   end
+  end
+ end
+ return not chosen or dist(p,chosen)>1.25
+end

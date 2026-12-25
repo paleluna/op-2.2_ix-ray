@@ -1,0 +1,72 @@
+{
+  "status": "ACTUAL_P1_CORDON_SCOPED_PASSIVE_MONITOR_PASS",
+  "pid": 5660,
+  "official_run_receipt": ".local\\reports\\runtime\\wave29-p1-widgetprobe-a01-cordon-run-status.json",
+  "official_receipt_sha256": "ba2d8303d0e897d4bc16cc28a1087c798237d8ecd03d3d12cfd6ab37e7c485e0",
+  "monitor_source_sha256": "416c5a65505c226def0d0a560757902eaba4e32ef1fbb86214cf4b25d49f78a8",
+  "local_session": ".local\\reports\\runtime\\gameplay-monitor\\ixray-monitor-20261224T211151Z-pid5660-7b8bc290",
+  "exact_payload_sha256": {
+    "events.jsonl": "6a32cd7967ef066cdb15317edddff47d577da098b37bd16b66b6e30ea49d054c",
+    "samples.csv": "685585f2b01345c81d676198333b432a5345c8fa588d9df52864ced175409eba",
+    "session.json": "312763f0e912e4def5de7ddedcc24315352f89d7187d126d1d0228404388a009",
+    "summary.json": "3f0ee3c03c2fe7346872498990f62fcff88cb3a465ed1475de6036f9b1732bef"
+  },
+  "samples": 4,
+  "elapsed_s": 15.002,
+  "zero_unread_bytes": true,
+  "authored_abort_count": 0,
+  "native_official": {
+    "natural_exit": true,
+    "exit_code": 0,
+    "frames": 360,
+    "errors": 0
+  },
+  "actual_counter_ranges": {
+    "private_bytes": {
+      "min": 3554488320,
+      "max": 3594018816,
+      "first": 3554488320,
+      "last": 3582226432
+    },
+    "working_set_bytes": {
+      "min": 3296727040,
+      "max": 3343130624,
+      "first": 3296727040,
+      "last": 3331751936
+    },
+    "handles": {
+      "min": 594,
+      "max": 599,
+      "first": 594,
+      "last": 599
+    },
+    "threads": {
+      "min": 83,
+      "max": 83,
+      "first": 83,
+      "last": 83
+    }
+  },
+  "classified_error_resource_counts": {
+    "monitor_started": 1,
+    "log_found": 1,
+    "error": 8,
+    "error_context": 187,
+    "resource": 32,
+    "save_load": 1,
+    "monitor_stopped": 1
+  },
+  "distinct_error_resource_lines": {
+    "! SpawnManager: failed to spawn [30_mm_mgun] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf": 1,
+    "! SpawnManager: failed to spawn [lightning] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\physics\\lightning.ogf": 1,
+    "! SpawnManager: failed to spawn [medwed_small] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\monsters\\medwed\\mutant_medwed_small.ogf": 1,
+    "! SpawnManager: failed to spawn [playboy12_7] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\dynamics\\devices\\item_delp1.ogf": 1,
+    "! SpawnManager: failed to spawn [stationary_gauss_turret] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf": 1,
+    "! SpawnManager: failed to spawn [stationary_mgun] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf": 1,
+    "! SpawnManager: failed to spawn [stationary_turret] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf": 1,
+    "! Can't load nvapi64.dll": 1,
+    "! Bumpmap texture not found": 26,
+    "! Detail texture not found": 6
+  },
+  "scope": "Late by 19 s; only 15 s sampled, deliberate TGA every frame diagnostic; not performance or leak proof. Existing known mesh/NVAPI and generic bump/detail warnings recorded; no automatic fix, state write or intervention."
+}

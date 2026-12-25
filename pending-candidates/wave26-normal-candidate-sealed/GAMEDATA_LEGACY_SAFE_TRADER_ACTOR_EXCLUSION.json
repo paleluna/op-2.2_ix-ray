@@ -1,0 +1,34 @@
+{
+  "status": "REGISTERED_SCOPED_NATIVE_SAFE_CREATION_OPEN_PASS_DEFAULT_OFF_TRANSFER_UNVERIFIED",
+  "patch_sha256": "567943f67a582e1f790c061b318280db610d7d13f741064d9a37b44215c24077",
+  "requires_gamedata_patches": [
+    {
+      "name": "nsafe-lazy-aliases",
+      "manifest": "patches/NSAFE_ALIASES.json",
+      "manifest_sha256": "70c43d6d2a85facedbf4f7d23a37980ee6b80f48979ba0839322f80296f2a54d",
+      "patch_sha256": "a970ad56b3923fb71cba2971934dbeed2402b8315cb19af51b90c74a2e8fdd54"
+    },
+    {
+      "name": "wave25-dynamic-restrictor-uninitialized-load",
+      "manifest": "patches/GAMEDATA_LEGACY_DYNAMIC_RESTRICTOR_UNINITIALIZED_LOAD.json",
+      "manifest_sha256": "ae6917d322848dcb4f1cac958a44b37abace69fbc323c8a89ede2ab91600082f",
+      "patch_sha256": "8bc19bc5afa4ab73cec6452ecff3405c19dc69ae2fbf3dce77688d3d52f2f792"
+    }
+  ],
+  "files": [
+    {
+      "file": "gamedata/scripts/nsafe/safe_stealmanager.script",
+      "before_sha256": "334efd15c625ac0cbb69629c76a0da28b49ab910d818f49febfaa937009ea89f",
+      "after_sha256": "62bc7e83a2529f619e86e5ebded27261916b15d2ed0dfa7ec16a416134cd1748"
+    }
+  ],
+  "scope": "One OP production script only. Opt-in gate legacy_safe_trader_actor_exclusion exact string true, absent/off unchanged. Exclude only actual db.actor:id()==0, registry id0/object id0, actor clsid and section actor before original trader profile read. Preserve original single_player name exclusion, all other profile calls and trader distance/payment/logic. No fake getter, global rename, test hooks or native build. No config activation in canonical patch.",
+  "validation": {
+    "a49b_actual_diagnostic_receipt_sha256": "9cb3b3757505edf22a62284a577eaf6186774bdfd51564b847e39e90d60871b6",
+    "a50b_actual_scope_receipt": "docs/WAVE25_A50B_SAFE_ACTOR_EXCLUSION_SPAWN_OPEN_RUNTIME_VERIFIED.json",
+    "a50b_actual_scope_receipt_sha256": "95ba1aed2a38be54b6d15a2428d1c01a8dc4153e6ccf12785d3aae76ba7c9d29",
+    "a50b_sealed_candidate_manifest_sha256": "eac1771f328eb9ab08a5e47059932de54a2c58c48f54adb8413bfe285de3ce4a",
+    "a50b_production_model_sha256": "6b51c49ab1b75ba76efee9c55c22db3d5005ab0680ff1b2e1a1cf0daa5e852bc",
+    "native_scope": "Genuine original authored treasure_item use -> SpawnStorage native safe1228 with physics fixed_bones=link, physic_type=0, mass=1000, registered afar, wallet unchanged, consumed prerequisite; actual native ray kUSE/open original StorageViewer, official300/0 natural exit0 with no LUA/fatal. Transfer test first click failed, no named save or cold persistence. Scoped fix only actor exclusion and creation/open; entire virtual transfer and full campaign not verified."
+  }
+}

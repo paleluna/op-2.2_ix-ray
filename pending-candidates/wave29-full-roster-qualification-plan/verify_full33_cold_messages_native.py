@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Read-only scoped native constructor evidence for F33-08/15 observer runs.
+Does not read or synthesize message text, does not call game, and does not prove message pixels.
+"""
+from pathlib import Path
+import argparse,hashlib,json,re,math
+R=Path(__file__).resolve().parents[2];D=Path('C:/project/\u041e\u041f-2.2. dev')
+M=R/'pending-candidates/wave29-full-roster-qualification-plan/FULL33_NATIVE_SEQUENTIAL_CASES_PENDING.json'
+OBS=R/'pending-candidates/wave29-full33-cold-messages-testonly-observer-a01/manifest.sealed.json'
+def H(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def need(x,msg):
+ if not x:raise ValueError(msg)
+def get(p,h):
+ need(p.is_file() and re.fullmatch('[a-f0-9]{64}',h) and H(p)==h,'foreign receipt '+str(p));return json.loads(p.read_bytes())
+mat=get(M,'584d37306661eb08cb11cad660030f86093e0f861a086fb1b163e5f83f170709')
+observer_hash='56834b3853f14ea13a9adc5c61eee825bb0571ba0a3e840edc0e18b6caefbd92'
+get(OBS,observer_hash)
+def rect(s):
+ a=[float(x) for x in s.split(',')];need(len(a)==4 and all(math.isfinite(x) for x in a),'invalid native rectangle');return a
+def equal(a,b):return all(abs(x-y)<.01 for x,y in zip(a,b))
+def expected(case,mode):
+ k=next(x for x in mat['cases'] if x['case_id']==f'F33-{case:02d}')
+ if mode=='warm':return 'default_hud','ui/messages_window_16.xml',[15,240,715,768],'3d88e43adb0cf6701b9f3703b938dbb65ad428b43ac367cfffface2a9a5d5f1e'
+ m=k['messages_window'];need(m is not None,'not a message case')
+ return k['hud'],m['cold_expected_relative_path'],m['native_absolute_rect'],m['actual_xml_sha256']
+def parse(rows,case,mode):
+ marker=re.compile(r'^~ OP22_FULL33_MESSAGES_NATIVE_COLD_INIT seq=(\d+) frame=(\d+) hud=(\S+) xml=(\S+) parent=(\d+) shown=(\d+) pad=(\d+) local=(\S+) absolute=(\S+)$')
+ found=[x for x in rows if 'OP22_FULL33_MESSAGES_NATIVE_COLD_INIT' in x];need(len(found)==1,'expected single actual CUI constructor marker, no hot recreation; got '+str(len(found)))
+ m=marker.fullmatch(found[0]);need(m is not None,'invalid actual native constructor marker shape')
+ seq,frame,hud,xml,parent,shown,pad,local,absolute=m.groups();xml=xml.replace('\\','/').lower();h,p,exp,x=expected(case,mode)
+ need(seq=='1' and int(frame)>=0 and hud==h and xml==p.lower(),'actual resolved native messages profile/path mismatch')
+ need((parent,shown,pad)==('1','1','1') and equal(rect(local),exp) and equal(rect(absolute),exp),'actual attached/message scroll geometry mismatch')
+ return dict(status='PASS_ACTUAL_NATIVE_MESSAGE_WINDOW_CONSTRUCTOR_EXACT_PATH_AND_RECT',case=f'F33-{case:02d}',mode=mode,frame=int(frame),hud=h,xml=xml,local=rect(local),absolute=rect(absolute),actual_parent=True,actual_shown=True,actual_scroll_pad=True,expected_xml_source_sha256=x,native_visible_message_pixels_verified=False,scope='Original normal SP constructor after InitScrollView. Warm initial default retained: exactly one init marker; cold target path/rect. No message injection, no hot recreation or actual text/pixel proof.')
+def selftest(case):
+ for mode in ('warm','cold_restore'):
+  h,p,r,x=expected(case,mode);s=','.join(str(v) for v in r)
+  good=f'~ OP22_FULL33_MESSAGES_NATIVE_COLD_INIT seq=1 frame=120 hud={h} xml={p} parent=1 shown=1 pad=1 local={s} absolute={s}'
+  parse([good],case,mode)
+  for bad in ([good,good],[good.replace('parent=1','parent=0')],[good.replace(p,'ui/foreign.xml')],[good.replace('absolute='+s,'absolute=0,0,1,1')]):
+   try:parse(bad,case,mode)
+   except ValueError:pass
+   else:raise ValueError('invalid model accepted')
+ return dict(status='PASS_PARSER_MODEL_ONLY_NOT_RUNTIME',case=case,checks=10)
+def main():
+ a=argparse.ArgumentParser();a.add_argument('--case',required=True,type=int,choices=(8,15));a.add_argument('--mode',choices=('warm','cold_restore'));a.add_argument('--selftest',action='store_true');a.add_argument('--native-log',type=Path);a.add_argument('--native-log-sha');a.add_argument('--actual-observer-stage',type=Path);a.add_argument('--actual-observer-stage-sha');a.add_argument('--actual-official-receipt',type=Path);a.add_argument('--actual-official-receipt-sha');x=a.parse_args()
+ if x.selftest:print(json.dumps(selftest(x.case),indent=2));return
+ need(all((x.mode,x.native_log,x.native_log_sha,x.actual_observer_stage,x.actual_observer_stage_sha,x.actual_official_receipt,x.actual_official_receipt_sha)),'actual stage/log/official exact receipts required')
+ suffix=f'f33{x.case:02d}a01';app=D/f'_appdata_ixray_wave29_uiprofile_{suffix}';cfg=D/f'_op22_wave29_uiprofile_configs_{suffix}'
+ log=x.native_log.resolve();need(log.parent==(app/'logs').resolve() and log.is_file() and H(log)==x.native_log_sha,'not exact isolated actual native log')
+ stage=get(x.actual_observer_stage,x.actual_observer_stage_sha);official=get(x.actual_official_receipt,x.actual_official_receipt_sha)
+ # Actual stage schema must explicitly bind observer patch; no accepting a pure binary without it.
+ need(observer_hash in (stage.get('observer_manifest_sha256'),stage.get('messages_observer_manifest_sha256'),stage.get('source_candidate_manifest_sha256')),'actual native binary not exact messages observer stage')
+ need(official.get('natural_exit') is True and official.get('exit_code')==0 and official.get('mode')==x.mode,'actual correct isolated natural terminal missing')
+ h,rel,exp,sha=expected(x.case,x.mode);p=cfg/rel;need(p.is_file() and H(p)==sha,'actual staged XML differs from original expected path/bytes')
+ b=log.read_bytes();j=parse(b.decode('utf-8',errors='replace').splitlines(),x.case,x.mode);need(H(log)==x.native_log_sha==hashlib.sha256(b).hexdigest(),'actual log mutated during read')
+ j.update(native_log_path=str(log),native_log_sha256=x.native_log_sha,actual_observer_stage_sha256=x.actual_observer_stage_sha,actual_official_receipt_sha256=x.actual_official_receipt_sha,actual_selected_config_xml_sha256=H(p),actual_source_observer_manifest_sha256=observer_hash,remaining_scope='F33 actual selected/native atlas/visual/raw/cfg receipts separate; no same-screen text-pixel proof.')
+ print(json.dumps(j,ensure_ascii=False,indent=2))
+if __name__=='__main__':main()
+

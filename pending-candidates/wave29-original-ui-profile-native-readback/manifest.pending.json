@@ -1,0 +1,55 @@
+{
+  "status": "PENDING read-only native runtime contract; no engine launch, no state changes",
+  "native_combined_sha256": "d5bb07711d7e7380d5af1c5f5bec72af2a9308de455efea45dce083c1aa3a3be",
+  "native_new_bin": "bind exact actual staged build when runner ready",
+  "scope": "menu-only negative exports and actual atlas/selection readback; not physical mouse or full visual qualification",
+  "commands": {
+    "gateoff": "run_string (function() local c=get_console() local n=getfenv(0)[string.char(71,101,116,84,101,120,116,117,114,101,78,97,109,101)]('ui_hud_map') local r=getfenv(0)[string.char(71,101,116,84,101,120,116,117,114,101,82,101,99,116)]('ui_hud_map') log1(string.format('op22_ui_gateoff hudfn=%s invfn=%s hudtoken=%s invtoken=%s artalias=%s atlas=%s rect=%.0f,%.0f,%.0f,%.0f',type(get_multihuds),type(get_multiinvs),type(c:get_string('g_current_hud')),type(c:get_string('g_current_inventory')),type(c:get_string('hud_art_panel_visible')),n,r.x1,r.y1,r.x2,r.y2)) end)();quit",
+    "cold": "run_string (function() local c=get_console() local h=get_multihuds() local i=get_multiinvs() local a={} local b={} for _,p in pairs(h:profiles()) do table.insert(a,p:get_name()) end for _,p in pairs(i:profiles()) do table.insert(b,p:get_name()) end table.sort(a) table.sort(b) local n=getfenv(0)[string.char(71,101,116,84,101,120,116,117,114,101,78,97,109,101)]('ui_hud_map') local r=getfenv(0)[string.char(71,101,116,84,101,120,116,117,114,101,82,101,99,116)]('ui_hud_map') log1(string.format('op22_ui_cold hud=%s inv=%s ht=%s it=%s enabled=%s/%s hroster=%s iroster=%s atlas=%s rect=%.0f,%.0f,%.0f,%.0f preview=%s/%s',h:current():get_name(),i:current():get_name(),c:get_string('g_current_hud'),c:get_string('g_current_inventory'),tostring(h:enabled()),tostring(i:enabled()),table.concat(a,','),table.concat(b,','),n,r.x1,r.y1,r.x2,r.y2,h:current():get_preview_texture(),i:current():get_preview_texture())) end)();quit"
+  },
+  "negative_controls": {
+    "absent": {
+      "system_payload": "pending-candidates/wave29-original-ui-profile-native-readback/absent.system.ltx",
+      "system_sha256": "86e47d90911183a96ed823e3a72e6578d2089f1197bc84f7f4e0a4d3f2f8d70b",
+      "config_count": 5318,
+      "config_tree_sha256": "ce3b0d5fb83870bea8a7742e117bc0d0af57f8afaab9535b5d613d48bf161968",
+      "expected": "op22_ui_gateoff hudfn=nil invfn=nil hudtoken=nil invtoken=nil artalias=nil atlas=ui\\ui_hud rect=0,0,184,192",
+      "user_seed": "none; intentionally no new profile tokens"
+    },
+    "blank": {
+      "system_payload": "pending-candidates/wave29-original-ui-profile-native-readback/blank.system.ltx",
+      "system_sha256": "e28ad97416075645e5ecaf12ac85f5aeebfc787f22a338a15d692652fbc2122a",
+      "config_count": 5318,
+      "config_tree_sha256": "b98d3142af2dc947b8b97dc2ef074657450ca024d8e5df4bc604928fc2f613b9",
+      "expected": "op22_ui_gateoff hudfn=nil invfn=nil hudtoken=nil invtoken=nil artalias=nil atlas=ui\\ui_hud rect=0,0,184,192",
+      "user_seed": "none; intentionally no new profile tokens"
+    },
+    "false": {
+      "system_payload": "pending-candidates/wave29-original-ui-profile-native-readback/false.system.ltx",
+      "system_sha256": "52fd84f6e272e62af52576d4b0e5476f2f204c9358eb200fe2ccbcf2cd340a35",
+      "config_count": 5318,
+      "config_tree_sha256": "ae689d57d19a5e2c6148aca367d964efc88dc31784b96e03d2b18d6f98b753fa",
+      "expected": "op22_ui_gateoff hudfn=nil invfn=nil hudtoken=nil invtoken=nil artalias=nil atlas=ui\\ui_hud rect=0,0,184,192",
+      "user_seed": "none; intentionally no new profile tokens"
+    }
+  },
+  "positive_controls": {
+    "user_selected_default": "op22_ui_cold hud=default_hud inv=default_medium ht=default_hud it=default_medium enabled=true/true hroster=cop,default_hud iroster=default,default_medium,project_x_medium atlas=op22_skin\\huds\\default_hud\\textures\\ui\\ui_hud rect=1024,0,1373,241 preview=op22_skin\\huds\\default_hud\\Default/op22_skin\\inventory\\default_medium\\preview",
+    "actual_after_saved_apply_alternate": "op22_ui_cold hud=cop inv=project_x_medium ht=cop it=project_x_medium enabled=true/true hroster=cop,default_hud iroster=default,default_medium,project_x_medium atlas=op22_skin\\huds\\cop\\textures\\ui\\ui_hud rect=118,426,418,726 preview=op22_skin\\huds\\cop\\CoP/op22_skin\\inventory\\project_x_medium\\preview",
+    "declared_fallback_no_user_tokens": "op22_ui_cold hud=default_hud inv=default ht=default_hud it=default enabled=true/true hroster=cop,default_hud iroster=default,default_medium,project_x_medium atlas=op22_skin\\huds\\default_hud\\textures\\ui\\ui_hud rect=1024,0,1373,241 preview=op22_skin\\huds\\default_hud\\Default/op22_skin\\inventory\\default\\preview"
+  },
+  "native_readback": "GetTextureName/GetTextureRect actual registered atlas ID ui_hud_map; exact field values not synthetic screenshot. GetTextureName/Rect compiled engine globals via string.char to survive lowercasing. User config token/current selected distinct; applied atlas only changes on actual Apply. Inventory apply requires actual screenshot/native UI rebuild log and cold cfg_save, not just tokens.",
+  "launch_contract": "same sole runner, separate unique fsgame isolated app/scripts/config aliases, exact new bin, R2 menu-only -autotest -autotest_warmup 0 -autotest_frames 300 -autotest_timeout 90 -autotest_cmd above; native explicit quit exit1 accepted only no Lua/fatal errors, marker exactly once, no saves/no remaining process. No official frame claim after early quit. Existing gate-off Wave27b precedent.",
+  "lua_models": {
+    "actual_lua_dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "all_6_exact_output_controls": {
+      "absent": "op22_ui_gateoff hudfn=nil invfn=nil hudtoken=nil invtoken=nil artalias=nil atlas=ui\\ui_hud rect=0,0,184,192",
+      "blank": "op22_ui_gateoff hudfn=nil invfn=nil hudtoken=nil invtoken=nil artalias=nil atlas=ui\\ui_hud rect=0,0,184,192",
+      "false": "op22_ui_gateoff hudfn=nil invfn=nil hudtoken=nil invtoken=nil artalias=nil atlas=ui\\ui_hud rect=0,0,184,192",
+      "default": "op22_ui_cold hud=default_hud inv=default_medium ht=default_hud it=default_medium enabled=true/true hroster=cop,default_hud iroster=default,default_medium,project_x_medium atlas=op22_skin\\huds\\default_hud\\textures\\ui\\ui_hud rect=1024,0,1373,241 preview=op22_skin\\huds\\default_hud\\Default/op22_skin\\inventory\\default_medium\\preview",
+      "alternate": "op22_ui_cold hud=cop inv=project_x_medium ht=cop it=project_x_medium enabled=true/true hroster=cop,default_hud iroster=default,default_medium,project_x_medium atlas=op22_skin\\huds\\cop\\textures\\ui\\ui_hud rect=118,426,418,726 preview=op22_skin\\huds\\cop\\CoP/op22_skin\\inventory\\project_x_medium\\preview",
+      "declared_dark": "op22_ui_cold hud=default_hud inv=default ht=default_hud it=default enabled=true/true hroster=cop,default_hud iroster=default,default_medium,project_x_medium atlas=op22_skin\\huds\\default_hud\\textures\\ui\\ui_hud rect=1024,0,1373,241 preview=op22_skin\\huds\\default_hud\\Default/op22_skin\\inventory\\default\\preview"
+    },
+    "scope": "mock values only, actual shipped Lua syntax and command formatting; not native engine result"
+  }
+}

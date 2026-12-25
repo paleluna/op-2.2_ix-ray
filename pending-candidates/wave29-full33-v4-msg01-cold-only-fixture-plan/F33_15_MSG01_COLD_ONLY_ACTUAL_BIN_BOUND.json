@@ -1,0 +1,122 @@
+{
+  "status": "SEALED_ACTUAL_V4_MSG01_OBSERVER_BIN_BOUND_PENDING_ROOT_GO_NO_STAGE_NO_LAUNCH",
+  "case": "F33-15",
+  "mode": "cold_observe",
+  "target_pair": [
+    "serafim",
+    "default_medium"
+  ],
+  "aliases": {
+    "app": "_appdata_ixray_wave29_uiprofile_f3315v4msg01",
+    "scripts": "_op22_wave29_uiprofile_scripts_f3315v4msg01",
+    "configs": "_op22_wave29_uiprofile_configs_f3315v4msg01",
+    "fsgame": "fsgame_wave29_uiprofile_f3315v4msg01.ltx"
+  },
+  "source_pure_pair_manifest_sha256": "95028a46241e4b082d562bd2d3bae7005d34c4e7c5d185c2f21481ed45d63539",
+  "source_pure_P1_stage_sha256": "69122988dbe61da8c034fa9e93df72922c173f6fdba176d8ffb7cac45903d093",
+  "source_full33_V2_sha256": "b90fc1fceea388446f5d4babfffd3d06b457fe0013aeb727c18ad5e3ad91411d",
+  "source_v3_overlay_sha256": "0b7ad0a9aab3f4b5bc6bff1bca43e36f71bfa62550d392930ac13c8906a6c7c4",
+  "source_msg01_observer_sha256": "6aeb42346d77a933d6afff06c0da88bc40f1304a170d805d881ae5b4e6dde796",
+  "scripts": {
+    "source": "_op22_wave29_p1_ui_normal_scripts_a01",
+    "count": 704,
+    "canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "delta": [],
+    "no_fixture_hook": true
+  },
+  "config": {
+    "source": "_op22_wave29_p1_ui_normal_configs_a01",
+    "source_base_count": 5319,
+    "source_base_sha256": "bf55b455b022314966078274877dffe1d60e7ab7c5e638fdfa58ae31569d4d2a",
+    "additions_manifest": "pending-candidates/wave29-original-ui-full33-bridge-source-v2/manifest.sealed.json",
+    "additions_count": 356,
+    "target_count": 5675,
+    "target_canonical_sha256": "74965f068c1c1e5ce002436b1cd2d25e404df36dd511a3db821b59f56bbb5dc9",
+    "sole_delta_system": {
+      "pre_sha256": "10399a1d0e13eeac7a512f2415c1d512d90d071a382ce778df7186c74df2a89f",
+      "post_sha256": "fc7262a477196cb9785b63ffe55859c4297c7509cbbd79fa7bc7a30a0097f2b0",
+      "payload": "system.msg01.postimage.ltx",
+      "new_line_exact": "legacy_ui_profile_messages_probe = true ; Test-only native messages constructor observer.\r\n",
+      "reverse_exact": true
+    },
+    "no_fixture_geometry_metadata": true,
+    "pure_v4_canonical_sha256": "9d61e99f566dd1edf92468d10231ae90832d2e11600b3614881e400918839627"
+  },
+  "fsgame": {
+    "payload": "fsgame_wave29_uiprofile_f3315v4msg01.ltx",
+    "sha256": "cea3fe0c7107bd6e7f36baabce4303d16645896a18bc2469f07f8481c38e0e88",
+    "source_previous_sha256": "b7c0a8f517f552176a6ca2ac35fecbe942fa1a147d2193023738c31be08382f1",
+    "reverse_alias_only_exact": true
+  },
+  "seed": {
+    "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+    "name": "ui_profile_seed.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "bytes": 3933410
+  },
+  "committed_warm_cfg": {
+    "path": ".local/reports/runtime/wave29-full33-v3-f3315-warm-a01-evidence/user.ltx",
+    "sha256": "a0067d0ac3215ea12aac508d298453db31813c95e6bc01db890e402bb6119482",
+    "bytes": 12455,
+    "actual": {
+      "g_artefacts_on_hud": "true",
+      "g_current_hud": "serafim",
+      "g_current_inventory": "default_medium",
+      "hud_art_panel_visible": "on",
+      "hud_qs_panel_visible": "on",
+      "hud_qsp_empty_slot_visible": "on",
+      "hud_qspanel_anim_time": "2000",
+      "vid_mode": "1920x1080"
+    },
+    "pure_warm_visual_receipt": {
+      "path": "docs/WAVE29_FULL33_V3_F3315_WARM_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+      "sha256": "ae5f41843e9641ab4b62fdda6fdea4e257e73dcc9c73cabf50e40639ccc10dd2"
+    },
+    "pure_cold_visual_receipt": {
+      "path": "docs/WAVE29_FULL33_V3_F3315_COLD_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+      "sha256": "76a217c5ec524b32dd7b76e8f38f7cff6ee326f71d3c9b864804e946c5d2d849"
+    },
+    "pure_warm_native_receipt": {
+      "path": "docs/WAVE29_FULL33_V3_F3315_WARM_NATIVE_CANCEL_APPLY_ATLAS_RAW_CFG_PASS.json",
+      "sha256": "aad80d8f19ff23e719391ee003231fa881ee6e0729c79b8317a169da55c41b6d"
+    },
+    "no_manual_cfg": true
+  },
+  "actual_observer_bin_stage_sha256": "fca08859e0d84cc6abe48bb94b48a188789a124864f56abe1a6bd398026b81b3",
+  "actual_runtime_receipts": null,
+  "runtime_contract": {
+    "launch": "-fsltx fsgame_wave29_uiprofile_f3315v4msg01.ltx -r2 -autotest -autotest_warmup 1050 -autotest_frames 300 -autotest_timeout 120 -autotest_hash -autotest_shot 150 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(ui_profile_seed/single/alife/load) client(localhost)",
+    "exactly_one_native_message_constructor": true,
+    "actual_selected_config_path_and_rect_required": true,
+    "no_menu_callbacks_no_save_no_profile_change_no_news_injection_no_test_Lua_no_hot_recreation": true,
+    "official_natural_300_0_required": true,
+    "initial_exact_committed_cfg_required": true,
+    "final_cfg_should_remain_exact_no_user_action": true,
+    "partial_if_original_autopause_prevents_official_not_bypass": true,
+    "no_visible_message_content_or_actual_warm_constructor_claim": true,
+    "pure_V4_navigation_gate_excludes_target_profile": true,
+    "actual_source_V3_pair_cfg_intact": true
+  },
+  "source_v4_overlay_sha256": "964fcc5140deb48e366f39515f2157b3c4228b9d79e2be9c2aff5f5e4615dcc5",
+  "source_v4_msg01_overlay_sha256": "b60d635505a118beec41749af056b4ea87af11df6a0887e8554ac0fd3977c66c",
+  "actual_pure_v4_base_native_stage_sha256": "96b5199f49d9786062419811c3ac9855d3386ecd6cd5e625cf76b42222021fc5",
+  "prior_v3_source_plan_sha256": "8d0706e4f8464a3ba053cc1c3960432b32345b935c5556c4d9fb691deebddf2b",
+  "prior_v3_actual_cfg_bound_sha256": "dae1dd72180320ca94fe38b31fcf5659f22aa5f4341810a57193bd3951318c80",
+  "source_plan_sha256": "33b5b72390c98a4a0fe99ae8c2759cbeeb279e63796d1c87cf977951101347c2",
+  "source_cfg_bound_sha256": "447ffa52ecba86a9f116806551e0fb013aad03c6774cdd1e38f44e53737b25c2",
+  "actual_observer_bin_stage": {
+    "path": ".local/reports/runtime/wave29-full33-v4-msg01-bin-stage-verified.json",
+    "sha256": "fca08859e0d84cc6abe48bb94b48a188789a124864f56abe1a6bd398026b81b3",
+    "bytes": 22858
+  },
+  "actual_observer_bin": "bin_ixray_wave29_full33_ui_profiles_v4_msg01_observer_candidate_a01",
+  "actual_pure_v4_bin_stage": {
+    "path": ".local/reports/runtime/wave29-full33-v4-bin-stage-verified.json",
+    "sha256": "96b5199f49d9786062419811c3ac9855d3386ecd6cd5e625cf76b42222021fc5",
+    "bytes": 21894
+  },
+  "all58_observer_and_pure_rehashed": true,
+  "only_game_dll_pdb_changed": true,
+  "observer_marker_only_diagnostic_bin": true,
+  "actual_v4_target_config_projection_sha256": "74965f068c1c1e5ce002436b1cd2d25e404df36dd511a3db821b59f56bbb5dc9"
+}

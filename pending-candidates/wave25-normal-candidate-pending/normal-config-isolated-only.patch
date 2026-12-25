@@ -1,0 +1,42 @@
+--- a/gamedata/configs/ui/ui_movies.xml
++++ b/gamedata/configs/ui/ui_movies.xml
+@@ -1548,11 +1548,14 @@
+             </auto_static>
+         </global_wnd>
+ 
+-        <item type="image">
+-            <length_sec>0.25</length_sec>
+-            <pause_state>on</pause_state>
++        <item type="video">
++            <sound>dreams\intro_dream2</sound>
++            <pause_state>on</pause_state>
++			<can_be_stopped>on</can_be_stopped>
+             <function_on_stop>intro_dream.on_stop</function_on_stop>
+-            <main_wnd x="0" y="0" width="1" height="1"/>
++            <video_wnd x="0" y="0" width="1024" height="768" stretch="1">
++                <texture x="0" y="0" width="720" height="480">dreams\intro_dream2</texture>
++            </video_wnd>
+         </item>
+     </intro_dream2>
+ 
+--- a/gamedata/configs/op22_params.ltx
++++ b/gamedata/configs/op22_params.ltx
+@@ -4,7 +4,7 @@
+         autochange_difficulty            = off
+         autosave_enable                  = on
+         buy_item                         = nil
+-        death_counter                    = game=7, death=0, anoms=0
++        death_counter                    = game=0, death=0, anoms=0
+         dynamic_anoms                    = on
+         ext_animations                   = off
+         horror_time_enable               = off
+--- a/gamedata/configs/system.ltx
++++ b/gamedata/configs/system.ltx
+@@ -429,6 +429,6 @@
+ legacy_dressed_outfit_drop = true ; Original OP legacy inventory requires undressing movable outfits before dropping.
+ legacy_loading_pause = true ; Original OP loading pause and intro flow, no extra IX game_loaded tutorial.
+ legacy_actor_death = true ; Original OP actor death uses native GE_DIE without an AVO continuation.
+-save_menu_health_diagnostics = true ; Isolated Wave22 deathprobe only; preview health diagnostics.
+ legacy_frame_window_logical_tiles = true ; Wave24 isolated A19: original OP logical frame tiling before screen scaling.
+ legacy_safe_progress_d3dx = true ; Wave24 isolated A19: original narrow D3DX conversion for ui/safe_progress on INVALIDCALL.
++legacy_dynamic_restrictor_uninitialized_load = true ; Wave25 isolated normal candidate opt-in; default off when absent.

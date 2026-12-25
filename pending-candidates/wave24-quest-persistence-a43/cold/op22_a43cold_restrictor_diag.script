@@ -1,0 +1,91 @@
+-- A43COLD exact isolated original restrictor lifecycle diagnostics; read-only game state.
+local APP="_appdata_ixray_wave24_questfix_a43cold"
+local SCRIPTS="_op22_wave24_questfix_scripts_a43cold"
+local CONFIG="_op22_wave24_questfix_configs_a43cold"
+local PATH=APP.."/op22_a43cold_restrictor_diag.probe"
+local IDS={39458,39459,39460,39461,39462,39463}
+local watched={[39459]=true,[39460]=true}
+local seen={}
+local stable,late=nil,nil
+local allowed={ACTOR_SPAWN_ENTER=true,ACTOR_SPAWN_EXIT=true,ACTOR_FIRST_ENTER=true,ACTOR_FIRST_EXIT=true,ACTOR_FIRST_RESTRICTORS_ENTER=true,ACTOR_FIRST_RESTRICTORS_EXIT=true,HUD_STABLE=true,HUD_LATE=true,
+ RESTRICTOR_BIND_ENTER=true,RESTRICTOR_SPAWN_ENTER=true,RESTRICTOR_SPAWN_EXIT=true,RESTRICTOR_LOAD_ENTER=true,RESTRICTOR_LOAD_EXIT=true,RESTRICTOR_INIT_ENTER=true,RESTRICTOR_INIT_EXIT=true,RECOVERY_EFFECTIVE_FRESH=true,BEFORE_SCRIPT_RELEASE=true,RESTRICTOR_DESTROY_ENTER=true}
+local function norm(s)
+ if type(s)~="string" then return "" end
+ s=s:gsub("\\","/"):lower():gsub("/+$","")
+ while s:sub(1,2)=="./" do s=s:sub(3) end
+ return s
+end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+ local function exact(n,rel)
+  if not fs:path_exist(n) then return false end
+  local p=norm(fs:update_path(n,""));return p==rel or(root~="" and p==root.."/"..rel)
+ end
+ return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and exact("$logs$",APP.."/logs") and exact("$screenshots$",APP.."/screenshots") and exact("$game_settings$",APP.."/settings") and save_extension()==".scop"
+end
+local function clean(x) return tostring(x):gsub("[%s|=]","_") end
+local function fmt(v)
+ if not v then return "nil" end
+ return string.format("%.9f,%.9f,%.9f",v.x,v.y,v.z)
+end
+local function hex(s)
+ if type(s)~="string" then return "nil","nil" end
+ if #s>4096 then return "too_long",tostring(#s) end
+ return (s:gsub(".",function(c)return string.format("%02x",string.byte(c))end)),tostring(#s)
+end
+local function emit(s)
+ local f=assert(io.open(PATH,"a"));f:write(s.."\n");f:close()
+end
+local function actorpos(a)
+ if not a and db then a=db.actor end
+ return a and a:position() or nil
+end
+local function raw(id,a)
+ local sim=alife()
+ if not sim then return "server=unavailable client=unavailable" end
+ local o=sim:object(id);local c=level.present() and level.object_by_id(id) or nil
+ local out={}
+ local function put(k,v)out[#out+1]=k.."="..clean(v)end
+ if not o then put("server","absent") else
+  put("server","present");put("id",o.id);put("section",o:section_name());put("name",o:name());put("clsid",o:clsid());put("parent",o.parent_id);put("online",o.online);put("graph",o.m_game_vertex_id);put("node",o.m_level_vertex_id);put("pos",fmt(o.position))
+  local h,n=hex(o:get_ini_lua_string());put("ini_n",n);put("ini_hex",h)
+  local p=actorpos(a)
+  if p then local v=o.position;put("actor_pos",fmt(p));local x,y,z=p.x-v.x,p.y-v.y,p.z-v.z;put("distance",string.format("%.6f",math.sqrt(x*x+y*y+z*z))) end
+ end
+ if c then put("client","present");put("client_id",c:id());put("client_name",c:name());put("client_section",c:section());put("client_clsid",c:clsid()) else put("client","absent") end
+ return table.concat(out," ")
+end
+local function stread(st,loaded,initialized)
+ local out={"loaded="..clean(loaded),"initialized="..clean(initialized)}
+ if not st then return table.concat(out," ").." st=nil" end
+ for _,k in ipairs({"loaded_ini_filename","loaded_section_logic","loaded_active_section","loaded_gulag_name","ini_filename","section_logic","active_section","active_scheme","gulag_name"}) do
+  out[#out+1]=k.."="..clean(st[k])
+ end
+ return table.concat(out," ")
+end
+local function event(phase,id,st,loaded,initialized,a)
+ if not allowed[phase] or not guard() or not level.present() then return end
+ if id and not watched[id] then return end
+ local key=phase..":"..tostring(id or "all")
+ if seen[key] then return end;seen[key]=true
+ local f=device().frame
+ if id then emit(phase.." frame="..f.." watch="..id.." "..stread(st,loaded,initialized).." "..raw(id,a))
+ else for _,i in ipairs(IDS) do emit(phase.." frame="..f.." watch="..i.." "..raw(i,a)) end end
+end
+local function safely(phase,id,st,loaded,initialized,a)
+ if id and not watched[id] then return end
+ local ok,e=pcall(event,phase,id,st,loaded,initialized,a)
+ if not ok then pcall(function() if guard() then emit("DIAG_ERROR phase="..clean(phase).." watch="..clean(id).." err="..clean(e)) end end)end
+end
+function actor(phase,a)safely(phase,nil,nil,nil,nil,a)end
+function hook(phase,id,st,loaded,initialized)safely(phase,id,st,loaded,initialized,nil)end
+function tick(a)
+ local ok,e=pcall(function()
+  if late or not guard() or not a or a:id()~=0 or not a:alive() or not level.present() or level.name()~="l01_escape" or not game_is_running() or not app_ready() or device().precache_frame~=0 or device():is_paused() or not level.is_ui_shown() or level.main_input_receiver() or a:is_talking() or game.has_active_tutorial() or a:has_info("paused_on_load") then stable=nil;return end
+  local f=device().frame
+  if not stable then stable=f;return end
+  if f-stable>=60 then actor("HUD_STABLE",a) end
+  if f-stable>=180 then actor("HUD_LATE",a);late=true end
+ end)
+ if not ok then pcall(function() if guard() then emit("DIAG_ERROR phase=tick err="..clean(e)) end end)end
+end

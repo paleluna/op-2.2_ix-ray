@@ -1,0 +1,21 @@
+{
+  "scope": "Separate authored clone-conversion behavior repair: mirror one requested addon flag to UPDATE because actual state/update readers assign the same native game inventory field. No global schema synchronization, item creation changes, input/combat changes or live editing. Original script already wrote STATE then UPDATE; distinguish preexisting caller limitation from v137 wire mismatch.",
+  "depends_on": "legacy-cse-weapon-v137 exact post 870e34947daaf1b3a1b87b29362285c2a11e85405814789a937139192f42959d",
+  "patch_sha256": "c0638aa24a4a4bc66c3ac42bc8e8829ddae4fa29e9a788fac6ccb05f1aecd0ef",
+  "files": [
+    {
+      "file": "gamedata/scripts/ai/rx_addons.script",
+      "before_sha256": "1be6f769babde036b2c47133407c3c4404ddd790c9cf79ea8672bcf2d7de40a1",
+      "after_sha256": "03209157ef00406c1b1b44123e5c493a120fbc0c9b607f58212be7b5f647eeb8"
+    }
+  ],
+  "status": "exact portable replay and standalone actual Lua DLL regression PASS; runtime and live deployment pending",
+  "verification": {
+    "file": "ACTUAL_ORIGINAL_CALLER_MIRROR_VERIFIED.json",
+    "sha256": "07350424b6421a11b5f0a609daf12576a9425716858e28058df862a71e106752",
+    "verifier": "verify_addon_mirror.py",
+    "verifier_sha256": "f5429a172f6cc3226e0da036fee8c0730b97b05e200446a87a85e15a656ae7a2",
+    "live_or_source_changed": false,
+    "runtime_tested": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "9d673d2b6dc5995a470d9bdaa27270bd94dcc91b50f239ed77115774fd0b7c57",
+  "files": [
+    {
+      "file": "src/xrEngine/Xr_input.h",
+      "before_sha256": "7b72c1bb0a061a113a516419e9220b3dd78c3ae0dc8aa4a16dacae0428860811",
+      "after_sha256": "dd774d47c074f03ca3a731281cc30ad2dc06d3e8903852358b5a6803bd33a530"
+    },
+    {
+      "file": "src/xrEngine/Xr_input.cpp",
+      "before_sha256": "0fbba92e44f50a16e4da11c6bf0e8ded93881c9989f9ddc6617963f7f8e8bcac",
+      "after_sha256": "b24d38ea34a8c4a1b7bab9f8dfe8ff41369d89320a0e2a28f81e087df9adcfd2"
+    }
+  ],
+  "scope": "Default-off, boot-only OP22 legacy_buffered_keyboard setting. Real accepted SDL keyboard transitions only. Current app lifecycle and NoInput gate preserved; no keyboard focus or window routing modifications. Full native host rebuild and isolated runtime test required.",
+  "status": "EXACT_SOURCE_PREIMAGE_AND_POSTIMAGE_CREATED_MSVC_EXTRACTED_MODEL_PASS_13_RUNTIME_PENDING",
+  "requires_native_patches": [
+    {
+      "name": "save-menu-sp-actor-preview",
+      "manifest_sha256": "4d0ff362300e02db6d47c2307c39899bdfbc6dad25f0d7449c8ea8b465d1ac72",
+      "patch_sha256": "2306174c42bc7383967d2102578470fb3ac330b08be2042c5b9fee807860127f"
+    }
+  ],
+  "focused_model": {
+    "status": "exact source isolated sequential git apply and extracted actual C++ MSVC 13/13 PASS; combined 7/7 PASS; full native build/runtime pending",
+    "test_sha256": "90a6085b7f2b83e90170af6f827d3183902c2881884d823578a186e992e87fc1",
+    "combined_test_sha256": "e8481993027c60d5f2997db1b68c19ae94929acd2a403a01db024dad4b27dd1a",
+    "active_source_unchanged": true
+  }
+}

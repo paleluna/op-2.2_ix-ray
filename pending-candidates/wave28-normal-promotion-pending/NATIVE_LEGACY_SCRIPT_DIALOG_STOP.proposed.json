@@ -1,0 +1,64 @@
+{
+  "status": "PENDING_PROPOSED_CANONICAL_NATIVE_GROUP_124_NOT_REGISTERED",
+  "files": [
+    {
+      "file": "src/xrGame/ui/UIScriptWnd.cpp",
+      "before_sha256": "a1d16c511f8d01943f31f34ef51617fe9d57c293958c8a5f450f9ec47e4ccbb7",
+      "after_sha256": "60f1451f55cd16412cda3c5cd02de5729ef906ea7588886251a735fba75491de"
+    },
+    {
+      "file": "src/xrGame/ui/UIScriptWnd.h",
+      "before_sha256": "2ca4b1e542a4ecec9efaa2e673602c5715e9c8f21bc3c9ff24a88fee482fbc8a",
+      "after_sha256": "b4c774d0b57e8acd121c0b4713bb11e6d880fc088e3c211d6fa34d0863332d24"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIDialogHolder.cpp",
+      "before_sha256": "ea05c7ec358f6c8f6a593fbb9bb7d38640f5c2c4ae0747165cd69df877d353c9",
+      "after_sha256": "5f209b9b1b8194c9f8e0fdf89ed387a15a2bb9f175783997f1fc3646b12070b4"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIDialogHolder.h",
+      "before_sha256": "75ef144659bad599731f01e1e952b73ac2261a2057ba50bd656d9f4e6a4af7e1",
+      "after_sha256": "bac5eb31e1ea99f85025febc70a1388be1f3a70ef2dbfef185fb9e34092b45a3"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIDialogWnd.cpp",
+      "before_sha256": "2fed7ae28a3cf65632c92a30e9db9fcdef8dc8db46334605fa87547a65a61db5",
+      "after_sha256": "3e5cad5071c74a8930bb7451bbc288b66e39dccb186c6cc1ee686d0e342ccd13"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIDialogWnd.h",
+      "before_sha256": "b478ba4e438a33a0ab1ca24529ebfe66ae23e67c1e812bb1a06e140ffb8d7d2d",
+      "after_sha256": "a39f683116b40d0479a65cb3e854ce48fa0bd025c6f1b8b537f81f84dfe69dee"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIMessages.h",
+      "before_sha256": "2e93cd15036b6a96f8d069827afb9e0ac1fe0984cf5ef6bd970e0cf958f7eb25",
+      "after_sha256": "b058cfe11a558a808ca271c09f34c25afbd5c07b2e4b26d8c309f13fd17197c0"
+    },
+    {
+      "file": "src/xrUI/Widgets/UIWindow_script.cpp",
+      "before_sha256": "4f8c11b85938af50b2e698519f55890bf630a2eea9b7afd4bee16a7af7c3a326",
+      "after_sha256": "21b6e42c6507ac7c60143e9b024e7c20fd837aaeb3ed0e4d368821e627bffdcd"
+    }
+  ],
+  "patch_sha256": "cc41f0a594d1930c931997f81a134a745d9c7cca13da01bc65406eed8b08ddb7",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "scope": "Original OP STOP only; append unique symbolic107, no START or legacy numeric86/87 remap. Native actual self-sender before removal with same exact registered callback. Same pointer reentrancy/lifetime guard, nested distinct close and stock paths retained. No gamedata/source/build/stage active changes. Additional minimal explicit blank-null LTX gate safely returns false; original exact true/false/absent semantics unchanged, other seven source postimages byte-identical.",
+  "feature_gate": "legacy_script_dialog_stop; exact true only, absent/blank-null/false off; no START",
+  "validation": {
+    "wave27b_pending_manifest_sha256": "8fb20a51b745674e83d33d1660816fbef3195538d4c0b08d696f38055efc7bdf",
+    "wave27b_extracted_model_receipt_sha256": "441ec6ae0b6acf652e726877f6e294bd8d33043a3bf1a20172e3162c4f6a2138",
+    "a58_deposit_verified_sha256": "ea38d8d9b3a528faa5fcfd1edc95b2b1b685ece52d09c7ba8fa255e46bc44f55",
+    "a58_full_cold_verified_sha256": "0595ce4b1a65565c649b44eda7305be71db9d647822ecc353b401ad4b277ed88",
+    "a58_final_save_sha256": "8a62cbb602baccd6c801d54ae346f82a527d3c36abdac3417cdb745b747dd779",
+    "wave27b_actual_new_bin_stage_sha256": null,
+    "wave27b_actual_blank_gate_receipt_sha256": null,
+    "wave27b_actual_absent_gate_receipt_sha256": null,
+    "a59_actual_fresh_cold_regression_receipt_sha256": null,
+    "qualification_note": "Pending manifest template only. Populate actual Wave27b blank/off and A59 final receipt hashes, then explicit root GO before add canonical files."
+  },
+  "prior_native_groups": 123,
+  "prospective_native_groups": 124,
+  "prospective_unique_paths": 196
+}

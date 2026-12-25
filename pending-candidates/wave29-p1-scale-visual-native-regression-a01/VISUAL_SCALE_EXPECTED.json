@@ -1,0 +1,93 @@
+{
+  "current_video": "1920x1080 native R2; original 1024x768 logical canvas",
+  "geometry": {
+    "default_medium": {
+      "bag": [
+        0,
+        355,
+        1024,
+        767
+      ],
+      "health": [
+        143,
+        72,
+        152,
+        173
+      ],
+      "psy": [
+        157,
+        72,
+        166,
+        173
+      ],
+      "radiation": [
+        171,
+        72,
+        180,
+        173
+      ],
+      "scale_family": "3 vertical"
+    },
+    "project_x_medium": {
+      "bag": [
+        523,
+        8,
+        1013,
+        768
+      ],
+      "health": [
+        314,
+        11,
+        433,
+        24
+      ],
+      "psy": [
+        314,
+        32,
+        433,
+        44
+      ],
+      "radiation": [
+        314,
+        51,
+        433,
+        64
+      ],
+      "scale_family": "2 horizontal"
+    }
+  },
+  "common_original_dds_sha256": "c624d7d724359cfd78839ce08161f6ae355538b5216568091906d61604fa7fab",
+  "source_opaque_rgb_examples": {
+    "red": [
+      123,
+      20,
+      16
+    ],
+    "green": [
+      65,
+      89,
+      32
+    ],
+    "yellow": [
+      115,
+      80,
+      24
+    ]
+  },
+  "actual_genuine_prior_seed_condition_readbacks": {
+    "wpn_pm_6033": 0.59999973,
+    "wpn_toz34_short_6034": 0.38039199,
+    "probe_sha256": "dafc356dd6edbf04dea81a280bbff1b8fb399a4285937eab272070a0b483b991"
+  },
+  "prior_V5_actual_broken_scale_inventory_captures": {
+    "baseline": "c28e1beddb8f5c0d39e767109b35d31c8254941f3008cc0b299e707d0be95c4c",
+    "cancel": "f40bb92f77c828fcffd92d969d7c3a5948724cb950be38ca1e5113992b1eaf87"
+  },
+  "acceptance": [
+    "Native actual per-instance CUIStatic texture rect exact all3 at each baseline/cancel/apply, actual parent progress rect and background identity, all9 native common registry exact each phase, unrelated ui_scale_one and actual applied HUD atlas P0 checks unchanged.",
+    "Actual actor health/psy/radiation native reads and optional GetProgressPos actual if dynamic native export exists; never set values. Native GetProgressPos destination not drawn fill. If unexported, log explicit and rely on actual static+visual.",
+    "Actual native capture baseline_inventory and cancel_inventory show original vertical HP/psy fills; apply_inventory actual horizontal fills. Radiation zero must remain empty, no manufactured damage/radiation/item conditions; genuine worn PM and TOZ expected unchanged, inspect visible condition strips where native item layout draws.",
+    "No ui_scale_* missing-texture/placeholder warnings, no Lua/fatal errors, actual native official300/0 natural exit0, original 10 captures and exact original callbacks incl Cancel/Apply. Keep actual source screenshot bytes, inspect exact crop and compare original DDS colors (not pixel-identical due blending/scaling).",
+    "Both named native saves existing V5 behavior only, raw custody/physical slots/5 refs unchanged; actual cfg user defaults and alternate chosen; no new gameplay actions/saves or state setters."
+  ]
+}

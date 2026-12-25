@@ -1,0 +1,10 @@
+--- a/src/xrUI/Widgets/UIWindow_script.cpp
++++ b/src/xrUI/Widgets/UIWindow_script.cpp
+@@ -180,6 +180,7 @@
+ 		def("SetCursorPosition",			&SetCursorPosition_script),
+ 		def("FitInRect",					&fit_in_rect),
+ 		def("SetARGB", &SetARGB),
++		def("subst_alpha", &subst_alpha),
+ 
+ 		class_<TEX_INFO>("TEX_INFO")
+ 		.def("get_file_name",	 			&TEX_INFO::get_file_name)

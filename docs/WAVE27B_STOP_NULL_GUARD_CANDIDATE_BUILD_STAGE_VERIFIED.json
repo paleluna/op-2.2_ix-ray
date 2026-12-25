@@ -1,0 +1,1025 @@
+{
+  "status": "exact Wave27b minimal null-gate native candidate rebuilt and separately staged, no launch/no canonical registration",
+  "source": {
+    "status": "exact temporary local-only Wave27b null guard candidate applied, no build or runtime yet, no canonical registration",
+    "timestamp": "2026-12-24T16:21:33.463671+03:00",
+    "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+    "source_root": "C:\\git\\op-2.2_ix-ray\\.local\\ixray-source",
+    "manifest_sha256": "8fb20a51b745674e83d33d1660816fbef3195538d4c0b08d696f38055efc7bdf",
+    "combined_patch_sha256": "cc41f0a594d1930c931997f81a134a745d9c7cca13da01bc65406eed8b08ddb7",
+    "incremental_patch_sha256": "9d6cfcde7a583b89e69c9c2a3417047146034aaec1771249beacd1e00cf86047",
+    "model_receipt_sha256": "441ec6ae0b6acf652e726877f6e294bd8d33043a3bf1a20172e3162c4f6a2138",
+    "actual_safe_full_receipt_sha256": "0595ce4b1a65565c649b44eda7305be71db9d647822ecc353b401ad4b277ed88",
+    "prior_source_receipt_sha256": "a3ff289c3e1b4f00256e1f20edd476ed2878bba3f364c380a54b961ed71ae24e",
+    "prior_frozen_bin_receipt_sha256": "58d85de73203c6448f0cb484c4c7f59cf200570a3be8dbb5f85ad1c6e890d38d",
+    "backup_root": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\build\\wave27b-stop-null-source-cas-20261224-162132",
+    "incremental_delta": {
+      "file": "src/xrUI/Widgets/UIDialogWnd.cpp",
+      "before_sha256": "609023f0ff591693ff2ea5bdf53f26884488578cf1af509c8a31d0132222b3d6",
+      "after_sha256": "3e5cad5071c74a8930bb7451bbc288b66e39dccb186c6cc1ee686d0e342ccd13",
+      "patch_sha256": "9d6cfcde7a583b89e69c9c2a3417047146034aaec1771249beacd1e00cf86047"
+    },
+    "combined_files": [
+      {
+        "file": "src/xrGame/ui/UIScriptWnd.cpp",
+        "before_sha256": "a1d16c511f8d01943f31f34ef51617fe9d57c293958c8a5f450f9ec47e4ccbb7",
+        "after_sha256": "60f1451f55cd16412cda3c5cd02de5729ef906ea7588886251a735fba75491de"
+      },
+      {
+        "file": "src/xrGame/ui/UIScriptWnd.h",
+        "before_sha256": "2ca4b1e542a4ecec9efaa2e673602c5715e9c8f21bc3c9ff24a88fee482fbc8a",
+        "after_sha256": "b4c774d0b57e8acd121c0b4713bb11e6d880fc088e3c211d6fa34d0863332d24"
+      },
+      {
+        "file": "src/xrUI/Widgets/UIDialogHolder.cpp",
+        "before_sha256": "ea05c7ec358f6c8f6a593fbb9bb7d38640f5c2c4ae0747165cd69df877d353c9",
+        "after_sha256": "5f209b9b1b8194c9f8e0fdf89ed387a15a2bb9f175783997f1fc3646b12070b4"
+      },
+      {
+        "file": "src/xrUI/Widgets/UIDialogHolder.h",
+        "before_sha256": "75ef144659bad599731f01e1e952b73ac2261a2057ba50bd656d9f4e6a4af7e1",
+        "after_sha256": "bac5eb31e1ea99f85025febc70a1388be1f3a70ef2dbfef185fb9e34092b45a3"
+      },
+      {
+        "file": "src/xrUI/Widgets/UIDialogWnd.cpp",
+        "before_sha256": "2fed7ae28a3cf65632c92a30e9db9fcdef8dc8db46334605fa87547a65a61db5",
+        "after_sha256": "3e5cad5071c74a8930bb7451bbc288b66e39dccb186c6cc1ee686d0e342ccd13"
+      },
+      {
+        "file": "src/xrUI/Widgets/UIDialogWnd.h",
+        "before_sha256": "b478ba4e438a33a0ab1ca24529ebfe66ae23e67c1e812bb1a06e140ffb8d7d2d",
+        "after_sha256": "a39f683116b40d0479a65cb3e854ce48fa0bd025c6f1b8b537f81f84dfe69dee"
+      },
+      {
+        "file": "src/xrUI/Widgets/UIMessages.h",
+        "before_sha256": "2e93cd15036b6a96f8d069827afb9e0ac1fe0984cf5ef6bd970e0cf958f7eb25",
+        "after_sha256": "b058cfe11a558a808ca271c09f34c25afbd5c07b2e4b26d8c309f13fd17197c0"
+      },
+      {
+        "file": "src/xrUI/Widgets/UIWindow_script.cpp",
+        "before_sha256": "4f8c11b85938af50b2e698519f55890bf630a2eea9b7afd4bee16a7af7c3a326",
+        "after_sha256": "21b6e42c6507ac7c60143e9b024e7c20fd837aaeb3ed0e4d368821e627bffdcd"
+      }
+    ],
+    "combined_replay_exact_8": true,
+    "all_other_195_changed_paths_exact": true,
+    "all_existing_403_patch_files_unchanged": true,
+    "prior_registered_native_groups": 123,
+    "prior_registered_native_paths": 192,
+    "prospective_native_groups": 124,
+    "prospective_native_paths": 196,
+    "prior_frozen_bin_all58_unchanged": true,
+    "rollback": "CAS only if current target exact after hash, restore one preimage backup, verify all other195 unchanged; no broad git reset.",
+    "changed_paths_before": {
+      "src/xrGame/script_game_object.h": "1d00306a99e0e321e361c7e54526322e18d9bb3bc9b196c408fe17d4e95fb446",
+      "src/xrEngine/xr_level_controller.cpp": "46c75a960c061442363f76763b8074bb9d7f6a1cf4e7c1333ae12f91a7a5c92e",
+      "src/xrGame/ExoOutfit.cpp": "0fcc25b7de4038d1a7eec2bb863e661a2281d6a59a61849ba34001e213ac29e1",
+      "src/xrGame/CustomOutfit.cpp": "6df708e4eb0487d7d4eff850aa9cb4b26ade4c616b94962616757ffe2e61ad20",
+      "src/xrScripts/exports/script_net_packet_script.cpp": "9e5da86d4ceafd900cab69856e5f9ee0ca1e76c866b34a3ea78912866bc60ec7",
+      "src/xrGame/EntityCondition.cpp": "a1904961250df9188420935012d8df56d0c442ed641b9c1f474896511b783cc9",
+      "src/xrGame/inventory_item_object.h": "5393ab39c45e136ea1bc041c3d37b1b20ba2aa8eb74ede0f53a034ae11bed6e9",
+      "src/xrGame/ui/UICellCustomItems.cpp": "6cdb029812a4705188c8300976c30bae8ef29394fd80d4cbbc3a5c43fc9099dc",
+      "src/xrGame/Inventory.h": "5230ea96d04b34bf36a2c53b06f2d286461373e308634b6022f48e1f975a6a1d",
+      "src/xrGame/InventoryWeaponSlotLayout.cpp": "070afc920a1aef24b6da7bee66728e0cc7dc5ed305849bb4de7a22bc6df7beb7",
+      "src/xrGame/ui/UIMotionIcon.cpp": "6b8c48f7e779712b3ddb660ee3e34ade4838c54e0498680d82422d3821be88a7",
+      "src/xrEngine/Xr_input.cpp": "7a9504de0433c7bf9895eb1bda92182316fc0d56f78dcf800b00cb2b9cc4e173",
+      "src/xrUI/Widgets/UIDialogWnd.cpp": "609023f0ff591693ff2ea5bdf53f26884488578cf1af509c8a31d0132222b3d6",
+      "src/xrGame/ui/UIGameCustom.h": "99dcaf29851888e56506e4a36009127b7beafdd795fd56169150d8f81c18b371",
+      "src/xrGame/game_graph_script.cpp": "d751310c183193010e4a4519eb8f987ae615049927eaaa0a0888648d9807249a",
+      "src/xrServerEntities/xrMessages.h": "9f668bf1fe312ed153c879fa11116de4ef73ac1fc65d28e212686e4a643573c7",
+      "src/xrUI/Widgets/UIOptionsManager.h": "7bc17325180a62233a375f4e05a6782b683fd56eb967b1452d05c85056280c54",
+      "src/xrGame/encyclopedia_article.cpp": "17b52fe4f4cd1c2f83e8e425a3a5c218d73cc05cf0d1520441daa8305b2e3e96",
+      "src/xrGame/alife_simulator_base2.cpp": "184f111fd7f4a75388e29b404160771a68f6ca3fcbb4de4dac239b5d81701f91",
+      "src/xrUI/UIXmlInit.h": "e1fcbb887a39a08d3f3cbc243eee20ef7de9e2edaabc4ef2689ed85e6f9ca85a",
+      "src/xrUI/Widgets/UITrackBar.h": "632a8ba5483eac29e790c9c17923c53e2067f238875cd23bc8502dd660d66f8d",
+      "src/xrGame/alife_storage_manager.cpp": "01413465b31afeeaf52f5dacecbf7c53152626580682e8a79dddf9f6a12ee2c6",
+      "src/xrUI/Widgets/UIButton_script.cpp": "0d10e9e42ab747d3a2ac351e9faa0f73b0713c24816b4281a16138a6c9247b81",
+      "src/xrGame/inventory_item_object.cpp": "b9a68f9f858a298c76a76dd2729e08ad3f4ee75ea352904d37ac956dae262818",
+      "src/xrGame/ui/UIInventoryWnd.h": "3f7a531028ceac0f3a9023e94f7b31e1ababb67d500cccef69a28466413465d7",
+      "src/xrGame/ExoOutfit.h": "7adb9fbe21635e4906d8889cee3503457690ac84984c09a59da21fcbc5b760eb",
+      "src/xrServerEntities/clsid_game.h": "e62d138fb9f78b7449c77a459b03a30d344921022db52c0d211bf63564bc9407",
+      "src/xrGame/ui/UITaskDescrWnd.cpp": "a297ec8d2d2eba19eb079253ca60a0f63e2c3772e416ccd0948a813575ede725",
+      "src/xrGame/CustomOutfit.h": "b90e72f4dc8f0965bf90c9f4bd32cf86f7deaa4745878ac219f8af27eac43b27",
+      "src/xrUI/Widgets/UIEditKeyBind.cpp": "e4800543df0d58bef64ab1ed2e721138a74894a7a49fcfc454edfc5216dc7d83",
+      "src/xrUI/Widgets/UIWindow_script.cpp": "21b6e42c6507ac7c60143e9b024e7c20fd837aaeb3ed0e4d368821e627bffdcd",
+      "src/xrGame/ui/UIActorMenuBase.h": "6ecc0b9531af5d6323168a6e8663d4bdad962a71a70c10dc5f123cfb1b27d833",
+      "src/xrEngine/Device_wndproc.cpp": "befd5b7e3a4a7a7a91403ece83600cb4920252d8db6f7070ec584d6f43c407a6",
+      "src/xrGame/ui/UIMainIngameWnd.h": "0b4e1f56c5d15229d221701fc9dd9175ace47b73f78b63447325abea2ed292a6",
+      "src/xrGame/inventory_item.h": "6f0dac7c6f37d44e666840fca76dc3c9a9066957157376bed385832e0e86e7ab",
+      "src/xrGame/ActorCondition.cpp": "f6e0d55786e11f8c59ae1b99f01130691eca3f3759ef5353481aba10b910ed3b",
+      "src/xrGame/EffectorNightVision.h": "8541ec3d5adac7d3cb05b0816df8b6199d68d5a8312952079fa7f91b63fbccbc",
+      "src/Layers/xrRenderPC_R1/FStaticRender.cpp": "b3c5d10cc797873337c8448a6c433ee15fd00743760b44bbc841a0ed5a0d9e2d",
+      "src/xrGame/level_script.cpp": "3e66f58134f0009288e9339908cdf1ce5d2bf410757a8029f9bc3a3ef50f2f5f",
+      "src/xrGame/Level_bullet_manager_firetrace.cpp": "28d11f3114cb54a14f71deabc2575750f2ed7bb2a11f1ffbcec0f651e2d7dda8",
+      "src/xrGame/ui/UIScriptWnd.h": "b4c774d0b57e8acd121c0b4713bb11e6d880fc088e3c211d6fa34d0863332d24",
+      "src/xrUI/Widgets/UIStatic.cpp": "fb55e1667902834f7f423901488274d6cf8c2871eef506fe509c8797eac486a7",
+      "src/xrGame/ui/UIGameTutorial.cpp": "01d0462f38499efbcfe4402cf047ec8959bcabb7f44def879cdc1e4f2ca2461f",
+      "src/xrServerEntities/xrserver_objects_alife_monsters_script3.cpp": "daa1106793e0803a212d21042dc56da6ba0413895ea5f372ab053131d7b87837",
+      "src/xrUI/Widgets/UIFrameLineWnd.cpp": "3bbe1baee770f8f110ecf7058b26cdc1cb99b5aec6fd7ca581a376c43984a211",
+      "src/xrGame/GameTask.h": "397e0c8349153f5a94af61968aefdbb3b9a266a5cbff1a828acd7859bff58424",
+      "src/xrServerEntities/inventory_space.h": "d515254913ca5a5305b0a04eed98c24b9705035d6349d5b65dd212dc1c43773a",
+      "src/xrServerEntities/xrServer_Objects_ALife_Monsters_script4.cpp": "4d98a949da054d064b92823c4a50736926cc7b9022441df8983791be06977bc0",
+      "src/xrServerEntities/xrServer_Objects_ALife_Items_script2.cpp": "4b68f289be57901639f6361e1fc6c0313ef702babbbc14ccda184657abc439b5",
+      "src/xrServerEntities/xrServer_Object_Base.cpp": "54ea7722de71cada6beabc12b5a3918238e480bf8e1ece7d5a369c2316dca42e",
+      "src/xrGame/alife_registry_container.cpp": "80213bc99a9c5d716f3e76fac41f358dd435b0e94c4c67e1936e743767a4c0be",
+      "src/xrGame/PhraseDialog_script.cpp": "b0539cb06c890f3b698d27b5e9e9bca80a52e827a31057fa5afc5b0dcab1a67a",
+      "src/xrGame/Entity.cpp": "58622ff71812ee0cf80454030a618a27aa9bc1138f14b4d17d326e49ccc4e2b2",
+      "src/xrGame/script_game_object_use.cpp": "99a2d46b10828cda3c1d86c49eb3d2f01acdf6bad7f3dcf9836b70afc08a60c2",
+      "src/xrGame/ui/UIActorMenuBase_props.cpp": "6e3cfda04d2ff2557c4b673cafc1b2cf5ee2cbfef61bd6883a90f6c1c9b726fa",
+      "src/xrScripts/exports/fs_registrator_script.cpp": "7eed52434c0fc68b95341e946b313f5c3b354642d7ec72483066931d6b3e9c48",
+      "src/xrGame/ui/UIRadialMenuWeapon.cpp": "59925f332fdf630ebb463cc51502a84f1b480edddb4fc3ad7cec8ca2f165bbd6",
+      "src/xrGame/Level_Bullet_Manager.h": "eda39e3bb9bd665b96f0ad6244f662e7d2611d9e206d25de2e4c2b75ca6f2a85",
+      "src/xrGame/ui/UIEventsWnd.cpp": "aabab0944b15d822f357e2f8fe779846ad9ff4c3e85b649b329f6622a44b9294",
+      "src/xrGame/Level_Bullet_Manager.cpp": "8dec914f71d12dd3e9fb608be4b2b76dc8c17173a7733b2e15b43271b924a4e4",
+      "src/xrGame/ScriptXMLInit.h": "63a7bf243f70ec05cb560c0dd7df03e657d82136dd37e8012c7269ce65847d0b",
+      "src/xrGame/ui/UIGameCustom_script.cpp": "b3035d2ac9614d7f0c8739895a7b14d697a42684ffe627a232f9ae49bcb5264d",
+      "src/xrGame/game_object_space.h": "712758d2a9a5effc758a169219c0d33b2070d22538a240b1019f4cc92a486de6",
+      "src/xrUI/Widgets/UISpinText.cpp": "32192dc87f785cc6bc00eb42baf6eaf99d436e0d4daeb012743926e6edb3aa11",
+      "src/xrGame/ui/uiinventorywnd2.cpp": "a6bcfc856d1e59ac59c5f7a9905ae191ebf29c41a8c8872d0c96efd06b8cdbc3",
+      "src/xrGame/ui/UIActorMenu_script.cpp": "dc9cc27c2f54a74061a054c18a228a875aced61c9126f13177264b9eea19d72b",
+      "src/xrGame/Hit.cpp": "6f965f53389cbf6da47145460c7dec2d9fc678d9d95661dbc365bd02137826f6",
+      "src/xrUI/Widgets/UIDialogHolder.cpp": "5f209b9b1b8194c9f8e0fdf89ed387a15a2bb9f175783997f1fc3646b12070b4",
+      "src/xrGame/PhysicsShellHolder_script.cpp": "0592bd4552424d0ac638a604b162a67e2e4c01924b3a5e407a28f39717dc6c11",
+      "src/xrGame/encyclopedia_article.h": "95bf393bfe4a13ba23d7662aeea11e5b5e5718c92945723fc5aa777ce14aa4df",
+      "src/xrGame/InventoryOwner.cpp": "310beee87c7914b24b3172710a77d19891a55e53c7d92cd5f0b556fceed44dac",
+      "src/xrGame/GameObject.cpp": "a9150386a1bdc51b513831e9c7994606f0bf437e63ee6d30ba93fe50330101a9",
+      "src/xrGame/script_game_object_use2.cpp": "e48d835037357b9a29773ec55e2522884e4585bec75bd06e5f088b627f966b39",
+      "src/xrEngine/GameFont.h": "3f7b01a7d9b2b9e8cc2d594e60f90da56a3436df1267114e890445ff43ab6a82",
+      "src/xrGame/ui/UIPdaWnd.cpp": "1cc3b50dd1acdf56c24e60d815b09e9ec64b03179043cbb318a3bde12e111aed",
+      "src/xrGame/alife_object_registry.h": "d60ccae822315436a9e4858067d79fbac5524c7992cfcdb2c3383f049e334deb",
+      "src/xrGame/Actor.cpp": "9727efbe1cb7d69c25e300ea201f64c11e24a5b883917f6c3c489f08b53cb993",
+      "src/xrGame/ui/UIDiaryWnd2.cpp": "73c0aa6946804b5902e1371ca10d3025870a24a710a93dc4ec3e1e31c98d2ca1",
+      "src/xrGame/ui/UIInventoryWnd.cpp": "761302a5b6aa5bc06a10862a16be3fcd20c8efbb4647b7e453cd912dbff1c76f",
+      "src/xrGame/ui/UIGameCustom.cpp": "0ee8e5e5967f696405ae16c1ba150664ee3c8f13a0bf30e458d7af5fa5eb7ece",
+      "src/xrGame/xrServer.cpp": "79ccba797396666d545298c67b56086a2c70ce08a920f7e1b4e4a986dc17fb77",
+      "src/xrUI/Widgets/UIOptionsManagerScript.h": "8d3dc2c6f3e8ee69d82c9cd6869e2958e1b1462a76a782b01aa1a9a62b976acc",
+      "src/xrEngine/device.cpp": "10822d7152147f13f2497d43cbedb24f5d63d138f527a4bb3780fef6208ce1c2",
+      "src/xrGame/PhraseDialog.h": "17638081207b440b0cb37242d2409142903d8958ef037118d91ae90b1c4e0a77",
+      "src/xrGame/ui/UIEncyclopediaCatalogWnd.h": "27062bbb2194811824d56b164a93e92f146dab6e1bcf54d17d0da0636c151b7f",
+      "src/xrUI/Widgets/UIFrameWindow.cpp": "aed31e3c34b69a8c53c6d14ccb2bce69ad4c58df632e648d3b29b468367c8896",
+      "src/xrServerEntities/script_engine_export.cpp": "22dbf82849c07070670d8dbfb27de98ebef3292753e31c145748a932a7787b46",
+      "src/xrGame/alife_simulator_script.cpp": "ff474e512d5806ed92d9ee4a5b2c895a34056630505d020f5f132a49728d185f",
+      "src/xrGame/alife_storage_manager.h": "75918ee0a7b8f4b92dd0dff570955b179ae918ebb7c804e07e4863b54a4060e3",
+      "src/xrGame/ui/UIActorMenuBase.cpp": "0c7a7518e04a947e4b6f9eacb0949f19fdc13783383ae39e48cc27ddf0d74a32",
+      "src/xrGame/ui/UIEventsWnd.h": "66231fbc87361ddfd8d8e085f25c556d22f54e2e582521d00c2669afdfeb3d23",
+      "src/xrGame/ui/UIActorMenuBase_callbacks.cpp": "f59f0a0761d0e3a068e9b170196783012af4ad6664afaf49dc1203d2f91ede85",
+      "src/xrUI/Widgets/UIButton.cpp": "ab2ec676e9a46df16f55483ff6dfe5bba15a71d1e9f7a1f31bd73ff0af8d50ba",
+      "src/xrGame/console_commands.cpp": "bb90af0934122ba75b3d71e43b7137c46bee6d78573a1a0357387cdf94623358",
+      "src/xrUI/Widgets/UIEditKeyBind.h": "e2fe81afd21d8315be2258d5c03e68f6088f1d5ebfb32e865644b8994a492263",
+      "src/xrUI/Widgets/UIComboBox.cpp": "3d672262b45336cf562f577b13530197f5ad59441169c25e980978dc18b21747",
+      "src/xrGame/alife_spawn_registry_inline.h": "d2a00374da2ec989826e829af9a7db9c22e745c5e43668c37f767d1e92441d82",
+      "src/xrGame/EncyclopediaCatalog.cpp": "a640f9bb47280f5d0f1e9cbbe5f953c7f80b52a8ae6473b3e79f579484b01dab",
+      "src/xrGame/ui/UIEncyclopediaCatalogWnd.cpp": "08e3b8c8e639d326a3efad3f7c3e8b50766a2adb4bd28cbdb5b126024dbb0aa8",
+      "src/xrGame/ui/UIKeyBinding.cpp": "9dbc7211b3c0be94fffcd2899bc3a36fd5ce7bc30a7bffe98e3ab872d2f96015",
+      "src/xrGame/IPowerManager.cpp": "46e958e6f4406e64546c11c966182f568b026649bafd8e4c854b1d00b6ef55cc",
+      "src/xrGame/key_binding_registrator_script.cpp": "99ba310dc28ee2aa02f5fe4ce1229e9c42f7ab8cb5c444ae9e28565c08f10f38",
+      "src/xrGame/ui/UIActorMenuBase_events.cpp": "d7e42905301898fdc7a8f55fca40dc397002509b0bb06a3d4dea5d3ebb9f7fb5",
+      "src/xrGame/ui/UIMotionIcon.h": "dd29443d7b7e702dd21bf4820dbe4a477999c3eb24c2485a5734d0d2007b50a2",
+      "src/xrGame/ui/UICellItem.h": "5acd0d05579735da99a675bef080dcd3a2e4a26081c86833fd557ef1f0324c47",
+      "src/xrServerEntities/object_factory_register.cpp": "5630ba469366591a29b984088a672bd26280aa4058dbd73086a9ac0270668bcc",
+      "src/xrServerEntities/xrServer_Objects_ALife_Items.h": "ec532cafbf693820fbb9ca3ef32fbc08d80bb18551745cf681dc50d2b9c846ba",
+      "src/xrEngine/GameFont.cpp": "5f0df899be1b98836895c7f274798364884fbee961ad120a54dc4dae149891e8",
+      "src/xrUI/Widgets/UIDialogWnd.h": "a39f683116b40d0479a65cb3e854ce48fa0bd025c6f1b8b537f81f84dfe69dee",
+      "src/xrGame/ui/UIMap.cpp": "91c44b0aa6f61366ce00d587be2ec44c15ede1268257cace872a52f06342c4bf",
+      "src/xrGame/restricted_object.cpp": "1f239b54586d637925f7704aafd1eeb63a855d1467e60a82381215e4e93e6a36",
+      "src/xrGame/ActorInput.cpp": "ebcefeb27b4292ef6e4f148099641b58701818d3459b90b71cb1ff0508186b9c",
+      "src/xrEngine/Environment_misc.cpp": "ab9c972d277bd5e0b2b541d7d6b3979aab2bc5d5d7371a424ee7e05e1348c0e1",
+      "src/xrGame/Actor_Movement.cpp": "d78b4b938e8df19447a1b6d7019362893864d6f35a5d111fbc0c0b430241c514",
+      "src/xrGame/ScriptXMLInit.cpp": "9642230b88b84d672ee1850e8d298f020c9374e43895d3d2e3581537b4344fc0",
+      "src/xrGame/GameTask.cpp": "b106b4a81025055ce31a419320f5812cd494599f59b92e02ee74510f9acb0112",
+      "src/xrGame/ai/monsters/zombie/zombie.h": "1e303ae935a5355e7cb069cd1169d4684eb5fb7a7fd8fcd1a1037b44532a2f71",
+      "src/xrScripts/script_engine_script.cpp": "d69c4510bcd6564c660361c7f90677573692f29dca2118f643332380a6077d25",
+      "src/xrGame/encyclopedia_article_defs.h": "49e7abb4aca0b4fad9b50f69b6f2443c0345208c325da47449d96f09643038e0",
+      "src/xrUI/Widgets/UIFrameLineWnd.h": "4bce96f6452c67d00640e9cf48b1861453b2483d845c5b9e478e5008a4cfb691",
+      "src/xrUI/Widgets/UIMessages.h": "b058cfe11a558a808ca271c09f34c25afbd5c07b2e4b26d8c309f13fd17197c0",
+      "src/xrGame/saved_game_wrapper_script.cpp": "62be293522116bece10379e2ec598604e40b58c6758b1b2672fa97325d7ab6b0",
+      "src/xrGame/script_game_object_script3.cpp": "e06b103bf307a38c7081159cf1a5569366ed4d3432646736dadd3b2818a940ee",
+      "src/xrGame/ActorCondition.h": "8006e3f7bad1bdb055f776192f707f267a4a91a0bbc7f9463aacfc3845959408",
+      "src/xrGame/EncyclopediaCatalog.h": "67f87085bd912df35f8baa2935b124056a00042b915a7ebebf2636be0146a0ad",
+      "src/xrUI/Widgets/UICheckButton.cpp": "1973b325bb906a51dccdf5f3f750475f0120cbe37988112055a039a0f35dfd41",
+      "src/xrUI/Widgets/UIComboBox_script.cpp": "74f0fb6e5fa3ff12f63103f596d5ba80e8b8df7c00acacbaed3409ef98c313a5",
+      "src/xrGame/actor_communication.cpp": "4b0255ed9954cc5de0e43e4fcf38baa7134a1c0328b240fd803f38795cf0c250",
+      "src/xrServerEntities/xrServer_Objects.h": "f5675fa0ceefcf3c2eb4c6a2a28429f08c2459534fb7f23c6e55b1a8a9961d67",
+      "src/xrGame/Actor_Flags.h": "6cd1b55cab737bd95b90de011cf5624f05c268993d9bf5a8554bcc1175d3b44a",
+      "src/xrGame/nvg.cpp": "027e3632b6df4d56511018fb94672105fa9a14e198f7ce616f2e96c52414ae3b",
+      "src/Layers/xrRenderDX9/dx9Texture.cpp": "02b47e5f25b9c34555efe31d81f7ebc8446f95295651792ed9440038b3541a1c",
+      "src/xrGame/saved_game_wrapper.cpp": "b097ad13aa0283a1ed9d8459b648643601fa9094045f9a352428d367b9147750",
+      "src/xrGame/script_game_object_script.cpp": "6d0b697b40e916838333ac6499fff1dc239bee43db4fdf70b026cd69bdc9053a",
+      "src/Layers/xrRenderPC_R2/r2_rendertarget_phase_combine.cpp": "c45b589546577a4616e86e488382fe1ab11ea57f8fd75365df645b5e9b07d15a",
+      "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp": "738b7e6a86ac3f0cf836ef85d968f342d12b5e9e21ee107c840ce713025f3bb3",
+      "src/xrServerEntities/xrServer_Objects_ALife_Items_script.cpp": "7e9b51a1231e991eb416ee4d67c156909ca02c822335fb1998809bee44be8f7a",
+      "src/xrUI/Widgets/UIListWnd_script.cpp": "f1beb395269a22df0840985e5332f0f817aa724d3a7c67ad2914bb870beb7617",
+      "src/xrUI/Widgets/UIDialogHolder.h": "bac5eb31e1ea99f85025febc70a1388be1f3a70ef2dbfef185fb9e34092b45a3",
+      "src/xrGame/InventoryOwner_script.cpp": "46ce9f3bb844854707983a48658e874277681823a430a2058bb0fa53507c9b73",
+      "src/xrGame/nvg.h": "9f6cda7a3167a9085ae134047b999e346e2ce46d2b23d73c8b6553bae3b0b7a2",
+      "src/xrGame/PowerBank.cpp": "98f08d2c72572d7ddb8925cfe50a38d6aef41eab5ffe6ccd6d99c9478f96ca1b",
+      "src/xrGame/GamePersistent.cpp": "1e7ca6dbd21137aa43d5f87691590d9caee06d673f26236043e84ae9c3e94175",
+      "src/xrGame/PhraseDialog.cpp": "ca5509b261142273fbcbc61c7fbce3dc9b0100856ae0970856c4b6384a5bc6a3",
+      "src/xrGame/ai/monsters/zombie/zombie.cpp": "032ec9b5862b7c4bf5184110b358217ad24083b4b41548b7362a82dad2fd44e0",
+      "src/xrEngine/xr_input.h": "dd774d47c074f03ca3a731281cc30ad2dc06d3e8903852358b5a6803bd33a530",
+      "src/xrUI/Widgets/UIOptionsManagerScript.cpp": "55ab6860f37b41dde29800153fb8709f09b1e1206cd21e7b9b58ac8158e782e3",
+      "src/xrEngine/xr_level_controller.h": "12cc3666dcf221cc3052d896de34654515abe22d96b94b43a7bfe951d16c91bf",
+      "src/xrGame/HudPdaAnimator.cpp": "56f731e2d087bed4b9a60c38aabb2e6f74e1f0eb8460c901af4bd3b14232e7ac",
+      "src/xrGame/inventory_item_upgrade.cpp": "8697a6cd05d20cdb6e0b284307fcce620fb9d45dfeab19daa85933a1f34c3457",
+      "src/xrGame/ui/UIGameTutorial.h": "8b6d461189ca7f649caedd16b5cc283b1728cdf7cba6d2421829bfe207c76e38",
+      "src/xrServerEntities/xrServer_Objects_script.cpp": "391329a054f0fff082437249c99da614b1df446156e830527769586f565ce916",
+      "src/xrUI/Widgets/UIStatic.h": "2945e919609930681553a4ce603f0e3180c5c681ef2f3e925210446ccbfb4ae3",
+      "src/xrUI/Widgets/UIOptionsManager.cpp": "315fe4bb369109590109129ef830af01ea2a539e38504e1323bc56e777ea99e3",
+      "src/xrGame/script_game_object3.cpp": "16c59f68d48caf3a9dc93bed1c2d52cdd9318d223612506a48953a9eb4d80a31",
+      "src/xrGame/saved_game_wrapper.h": "6b69b488c9b3b89ff081a2251aad3ae3c253ddd1d8062260055cdc66fb8e4bd8",
+      "src/xrGame/Inventory.cpp": "3b815cdae7a933fd48a1f6df8eb52fbc0587dd7def4e59c3c48237ca9397e1f1",
+      "src/Layers/xrRenderDX9/TinyLegacyBC9.h": "d17e2d78d619c8b10c54dac4f63e8b65500112643393d8e7765abdb129ff40b4",
+      "src/xrGame/Actor.h": "bfaacfe4c1986d79667cec5ec7c7745b701e11ce80e514088ba90d9b9033d325",
+      "src/xrGame/script_game_object_script2.cpp": "114f87c527be54bcf1558565ec3af53f7c7e9d364675118028e52e005b879f3f",
+      "src/xrGame/GameObject.h": "741c7844d0958672bdfd564be47dc60acae2c9214d3e6be7906af2ea5d104886",
+      "src/xrGame/alife_update_manager.cpp": "86bc0336971b76c02bf37c5a0e8dc067bae76190a9777733fab1a1932a7a6281",
+      "src/xrGame/ui/UIEncyclopediaArticleWnd.cpp": "46cf157020bd40408408324a75f1322fa10e938a7fa78e5201341c9547e4f5cf",
+      "src/xrGame/Actor_Network.cpp": "5608b8bd29fa18c454862d75b3ef0434937c55e69876c7527231264fa56568c8",
+      "src/xrServerEntities/xrServer_Objects_ALife_script.cpp": "c8722096c4e6a99381c9859c55fe806e26c89cf61dc39709c6d396ada8c86359",
+      "src/xrUI/Widgets/UIStatic_script.cpp": "eb7439384cc649a40a03eca1f89f915ded70ce41ea3218a834ba2131afdf91d2",
+      "src/xrUI/UIXmlInit.cpp": "a11d716c1afb772e0c501ad3dc42305e1b13166471a42754d6e902db5a11d17e",
+      "src/xrGame/inventory_item.cpp": "dfa270fe97b0afcae245f205fa9820b40362e1c3b7c43ee3f37d34e455a1c3ce",
+      "src/xrGame/Actor_Events.cpp": "5bcb609f2c505da763b6dc97c6d76ece2654ce939f29b28ed32fdfbe4c827156",
+      "src/xrUI/Widgets/UIProgressBar_script.cpp": "cc79c1358e1e09c2bab663cbd3e2f2d11e65ccd857c7dca4047f40dbad895f6a",
+      "src/xrGame/script_game_object_inventory_owner.cpp": "dc955ecf2b736e66b6d0c492692095a0a5d6d625bc9092a1f636709e65d17b66",
+      "src/xrGame/ui/UIScriptWnd.cpp": "60f1451f55cd16412cda3c5cd02de5729ef906ea7588886251a735fba75491de",
+      "src/xrGame/InventoryWeaponSlotLayout.h": "e581f931b25f07088b1a6998a01ae9f849720875762ad152d41f7b062dd3980c",
+      "src/xrGame/ui/UIEncyclopediaArticleWnd.h": "99ebfac8ebb8f810b96f5353f20511d57a7fd72936010a8772551cf80b77711e",
+      "src/xrGame/ui/UITaskDescrWnd.h": "004cbb7e46e7a74d7e6f0e4d38c2a91eec980f04a29a8bb0864e1c84ebdf59ed",
+      "src/xrGame/EffectorNightVision.cpp": "ccf0ef05c4d9b2e322921fcdc6ab55e87359f149f10c5ca460b9f8df48e08c8c",
+      "src/xrGame/alife_object_registry.cpp": "b6d1c2e4200226dfd5aced3d924c94f2a499f7f903dfea23de0ff6cd9a66e933",
+      "src/xrGame/Hit.h": "1e73a1766892e406478ae066fe953c912595881c26dafdd3d8ffb4967c1b9e7a",
+      "src/xrUI/Widgets/UIComboBox.h": "a2135ee7007ca157c0cac6c4610104b3f1b7eef84b90c15dba55406463001dfa",
+      "src/xrGame/ui/UIDragDropListEx.h": "f6f51c9dd28d9482b459560eb66e56b7a56cfdcc936d8523bc162663fca72c89",
+      "src/xrGame/ui/UIDragDropListEx.cpp": "05d7792b9729720d1e15af6f1f9aa0c8625f3b9203547081f77147d45adef414",
+      "src/xrGame/ui/UIMainIngameWnd.cpp": "cd893d3bcdf151c06b09164d1d7f6d5b248e70659af203fd5a246a5e7f62d980",
+      "src/xrCore/net_utils.h": "424c7b44acd5039ae926c2081edf4171a1293847fd36f32937016afc7f54d2dc",
+      "src/xrGame/xr_time.h": "ccd84c616b127ccae20dea40ecbb5715213ec2c5b06670c0ca979912e8d67870",
+      "src/xrGame/console_registrator_script.cpp": "61a50eaac75e693ab3a59dacaa5312311d79201be29fcf0c0d3b502ede85552c",
+      "src/xrGame/ui/UIPdaWnd.h": "971c21fc5e5cbc3f5e6361c0ab1387e1dd0678cc2b65bc381d6b1c6be6238bf9",
+      "src/xrUI/Widgets/UISpinText.h": "dc2447b9aa15f35e2c134b255c41398be5476574bbc60bf5f7853b76a2fb9f56",
+      "src/xrUI/Widgets/UITrackBar.cpp": "89fdb3474f9355def3a1698b39f20e7d30885d8ed1d4b513c4ea2bc61fa75415",
+      "src/xrUI/Widgets/UIListWnd.h": "afee0fdf3940fc126582bb303d51d5fc444ac92afc2652e40d0fc4b7e785eb7a",
+      "src/xrUI/Widgets/UICheckButton.h": "e467db9ab0264bb3689081dad13a1f0cf1e06ff667d549de5f4e575895674d8b",
+      "src/xrEngine/device.h": "ab56ac128ca051a5dc572d056977516b9ce83984dc7ba6f6a1fddc4709a51758",
+      "src/xrGame/inventory_item_script.cpp": "14d7c6f269dd1c16b41d52c0968f5634aff8153aa2a19ef367fe6c72035c658e",
+      "src/xrGame/ui/UICellItem.cpp": "dda9cf7fa03c1b5f84cda42acea6bb1f946432012bc79f7e6db549815ead97e8",
+      "src/xrUI/Widgets/UIButton.h": "8606b8c9374925f3ce137860738aec921226c4c048481b5a4601b4a6dc769223",
+      "src/xrServerEntities/object_factory.h": "8887bc57b09f93fd4e8051b9e6a2565bac0264bb257e6a194be5197c75ff110a",
+      "src/xrEngine/AI/alife_space.h": "0ae68632e3dc7f0485f31157cd94c3612060ba137807e597feb9284eca917240"
+    },
+    "changed_paths_after": {
+      "src/xrGame/script_game_object.h": "1d00306a99e0e321e361c7e54526322e18d9bb3bc9b196c408fe17d4e95fb446",
+      "src/xrEngine/xr_level_controller.cpp": "46c75a960c061442363f76763b8074bb9d7f6a1cf4e7c1333ae12f91a7a5c92e",
+      "src/xrGame/ExoOutfit.cpp": "0fcc25b7de4038d1a7eec2bb863e661a2281d6a59a61849ba34001e213ac29e1",
+      "src/xrGame/CustomOutfit.cpp": "6df708e4eb0487d7d4eff850aa9cb4b26ade4c616b94962616757ffe2e61ad20",
+      "src/xrScripts/exports/script_net_packet_script.cpp": "9e5da86d4ceafd900cab69856e5f9ee0ca1e76c866b34a3ea78912866bc60ec7",
+      "src/xrGame/EntityCondition.cpp": "a1904961250df9188420935012d8df56d0c442ed641b9c1f474896511b783cc9",
+      "src/xrGame/inventory_item_object.h": "5393ab39c45e136ea1bc041c3d37b1b20ba2aa8eb74ede0f53a034ae11bed6e9",
+      "src/xrGame/ui/UICellCustomItems.cpp": "6cdb029812a4705188c8300976c30bae8ef29394fd80d4cbbc3a5c43fc9099dc",
+      "src/xrGame/Inventory.h": "5230ea96d04b34bf36a2c53b06f2d286461373e308634b6022f48e1f975a6a1d",
+      "src/xrGame/InventoryWeaponSlotLayout.cpp": "070afc920a1aef24b6da7bee66728e0cc7dc5ed305849bb4de7a22bc6df7beb7",
+      "src/xrGame/ui/UIMotionIcon.cpp": "6b8c48f7e779712b3ddb660ee3e34ade4838c54e0498680d82422d3821be88a7",
+      "src/xrEngine/Xr_input.cpp": "7a9504de0433c7bf9895eb1bda92182316fc0d56f78dcf800b00cb2b9cc4e173",
+      "src/xrUI/Widgets/UIDialogWnd.cpp": "3e5cad5071c74a8930bb7451bbc288b66e39dccb186c6cc1ee686d0e342ccd13",
+      "src/xrGame/ui/UIGameCustom.h": "99dcaf29851888e56506e4a36009127b7beafdd795fd56169150d8f81c18b371",
+      "src/xrGame/game_graph_script.cpp": "d751310c183193010e4a4519eb8f987ae615049927eaaa0a0888648d9807249a",
+      "src/xrServerEntities/xrMessages.h": "9f668bf1fe312ed153c879fa11116de4ef73ac1fc65d28e212686e4a643573c7",
+      "src/xrUI/Widgets/UIOptionsManager.h": "7bc17325180a62233a375f4e05a6782b683fd56eb967b1452d05c85056280c54",
+      "src/xrGame/encyclopedia_article.cpp": "17b52fe4f4cd1c2f83e8e425a3a5c218d73cc05cf0d1520441daa8305b2e3e96",
+      "src/xrGame/alife_simulator_base2.cpp": "184f111fd7f4a75388e29b404160771a68f6ca3fcbb4de4dac239b5d81701f91",
+      "src/xrUI/UIXmlInit.h": "e1fcbb887a39a08d3f3cbc243eee20ef7de9e2edaabc4ef2689ed85e6f9ca85a",
+      "src/xrUI/Widgets/UITrackBar.h": "632a8ba5483eac29e790c9c17923c53e2067f238875cd23bc8502dd660d66f8d",
+      "src/xrGame/alife_storage_manager.cpp": "01413465b31afeeaf52f5dacecbf7c53152626580682e8a79dddf9f6a12ee2c6",
+      "src/xrUI/Widgets/UIButton_script.cpp": "0d10e9e42ab747d3a2ac351e9faa0f73b0713c24816b4281a16138a6c9247b81",
+      "src/xrGame/inventory_item_object.cpp": "b9a68f9f858a298c76a76dd2729e08ad3f4ee75ea352904d37ac956dae262818",
+      "src/xrGame/ui/UIInventoryWnd.h": "3f7a531028ceac0f3a9023e94f7b31e1ababb67d500cccef69a28466413465d7",
+      "src/xrGame/ExoOutfit.h": "7adb9fbe21635e4906d8889cee3503457690ac84984c09a59da21fcbc5b760eb",
+      "src/xrServerEntities/clsid_game.h": "e62d138fb9f78b7449c77a459b03a30d344921022db52c0d211bf63564bc9407",
+      "src/xrGame/ui/UITaskDescrWnd.cpp": "a297ec8d2d2eba19eb079253ca60a0f63e2c3772e416ccd0948a813575ede725",
+      "src/xrGame/CustomOutfit.h": "b90e72f4dc8f0965bf90c9f4bd32cf86f7deaa4745878ac219f8af27eac43b27",
+      "src/xrUI/Widgets/UIEditKeyBind.cpp": "e4800543df0d58bef64ab1ed2e721138a74894a7a49fcfc454edfc5216dc7d83",
+      "src/xrUI/Widgets/UIWindow_script.cpp": "21b6e42c6507ac7c60143e9b024e7c20fd837aaeb3ed0e4d368821e627bffdcd",
+      "src/xrGame/ui/UIActorMenuBase.h": "6ecc0b9531af5d6323168a6e8663d4bdad962a71a70c10dc5f123cfb1b27d833",
+      "src/xrEngine/Device_wndproc.cpp": "befd5b7e3a4a7a7a91403ece83600cb4920252d8db6f7070ec584d6f43c407a6",
+      "src/xrGame/ui/UIMainIngameWnd.h": "0b4e1f56c5d15229d221701fc9dd9175ace47b73f78b63447325abea2ed292a6",
+      "src/xrGame/inventory_item.h": "6f0dac7c6f37d44e666840fca76dc3c9a9066957157376bed385832e0e86e7ab",
+      "src/xrGame/ActorCondition.cpp": "f6e0d55786e11f8c59ae1b99f01130691eca3f3759ef5353481aba10b910ed3b",
+      "src/xrGame/EffectorNightVision.h": "8541ec3d5adac7d3cb05b0816df8b6199d68d5a8312952079fa7f91b63fbccbc",
+      "src/Layers/xrRenderPC_R1/FStaticRender.cpp": "b3c5d10cc797873337c8448a6c433ee15fd00743760b44bbc841a0ed5a0d9e2d",
+      "src/xrGame/level_script.cpp": "3e66f58134f0009288e9339908cdf1ce5d2bf410757a8029f9bc3a3ef50f2f5f",
+      "src/xrGame/Level_bullet_manager_firetrace.cpp": "28d11f3114cb54a14f71deabc2575750f2ed7bb2a11f1ffbcec0f651e2d7dda8",
+      "src/xrGame/ui/UIScriptWnd.h": "b4c774d0b57e8acd121c0b4713bb11e6d880fc088e3c211d6fa34d0863332d24",
+      "src/xrUI/Widgets/UIStatic.cpp": "fb55e1667902834f7f423901488274d6cf8c2871eef506fe509c8797eac486a7",
+      "src/xrGame/ui/UIGameTutorial.cpp": "01d0462f38499efbcfe4402cf047ec8959bcabb7f44def879cdc1e4f2ca2461f",
+      "src/xrServerEntities/xrserver_objects_alife_monsters_script3.cpp": "daa1106793e0803a212d21042dc56da6ba0413895ea5f372ab053131d7b87837",
+      "src/xrUI/Widgets/UIFrameLineWnd.cpp": "3bbe1baee770f8f110ecf7058b26cdc1cb99b5aec6fd7ca581a376c43984a211",
+      "src/xrGame/GameTask.h": "397e0c8349153f5a94af61968aefdbb3b9a266a5cbff1a828acd7859bff58424",
+      "src/xrServerEntities/inventory_space.h": "d515254913ca5a5305b0a04eed98c24b9705035d6349d5b65dd212dc1c43773a",
+      "src/xrServerEntities/xrServer_Objects_ALife_Monsters_script4.cpp": "4d98a949da054d064b92823c4a50736926cc7b9022441df8983791be06977bc0",
+      "src/xrServerEntities/xrServer_Objects_ALife_Items_script2.cpp": "4b68f289be57901639f6361e1fc6c0313ef702babbbc14ccda184657abc439b5",
+      "src/xrServerEntities/xrServer_Object_Base.cpp": "54ea7722de71cada6beabc12b5a3918238e480bf8e1ece7d5a369c2316dca42e",
+      "src/xrGame/alife_registry_container.cpp": "80213bc99a9c5d716f3e76fac41f358dd435b0e94c4c67e1936e743767a4c0be",
+      "src/xrGame/PhraseDialog_script.cpp": "b0539cb06c890f3b698d27b5e9e9bca80a52e827a31057fa5afc5b0dcab1a67a",
+      "src/xrGame/Entity.cpp": "58622ff71812ee0cf80454030a618a27aa9bc1138f14b4d17d326e49ccc4e2b2",
+      "src/xrGame/script_game_object_use.cpp": "99a2d46b10828cda3c1d86c49eb3d2f01acdf6bad7f3dcf9836b70afc08a60c2",
+      "src/xrGame/ui/UIActorMenuBase_props.cpp": "6e3cfda04d2ff2557c4b673cafc1b2cf5ee2cbfef61bd6883a90f6c1c9b726fa",
+      "src/xrScripts/exports/fs_registrator_script.cpp": "7eed52434c0fc68b95341e946b313f5c3b354642d7ec72483066931d6b3e9c48",
+      "src/xrGame/ui/UIRadialMenuWeapon.cpp": "59925f332fdf630ebb463cc51502a84f1b480edddb4fc3ad7cec8ca2f165bbd6",
+      "src/xrGame/Level_Bullet_Manager.h": "eda39e3bb9bd665b96f0ad6244f662e7d2611d9e206d25de2e4c2b75ca6f2a85",
+      "src/xrGame/ui/UIEventsWnd.cpp": "aabab0944b15d822f357e2f8fe779846ad9ff4c3e85b649b329f6622a44b9294",
+      "src/xrGame/Level_Bullet_Manager.cpp": "8dec914f71d12dd3e9fb608be4b2b76dc8c17173a7733b2e15b43271b924a4e4",
+      "src/xrGame/ScriptXMLInit.h": "63a7bf243f70ec05cb560c0dd7df03e657d82136dd37e8012c7269ce65847d0b",
+      "src/xrGame/ui/UIGameCustom_script.cpp": "b3035d2ac9614d7f0c8739895a7b14d697a42684ffe627a232f9ae49bcb5264d",
+      "src/xrGame/game_object_space.h": "712758d2a9a5effc758a169219c0d33b2070d22538a240b1019f4cc92a486de6",
+      "src/xrUI/Widgets/UISpinText.cpp": "32192dc87f785cc6bc00eb42baf6eaf99d436e0d4daeb012743926e6edb3aa11",
+      "src/xrGame/ui/uiinventorywnd2.cpp": "a6bcfc856d1e59ac59c5f7a9905ae191ebf29c41a8c8872d0c96efd06b8cdbc3",
+      "src/xrGame/ui/UIActorMenu_script.cpp": "dc9cc27c2f54a74061a054c18a228a875aced61c9126f13177264b9eea19d72b",
+      "src/xrGame/Hit.cpp": "6f965f53389cbf6da47145460c7dec2d9fc678d9d95661dbc365bd02137826f6",
+      "src/xrUI/Widgets/UIDialogHolder.cpp": "5f209b9b1b8194c9f8e0fdf89ed387a15a2bb9f175783997f1fc3646b12070b4",
+      "src/xrGame/PhysicsShellHolder_script.cpp": "0592bd4552424d0ac638a604b162a67e2e4c01924b3a5e407a28f39717dc6c11",
+      "src/xrGame/encyclopedia_article.h": "95bf393bfe4a13ba23d7662aeea11e5b5e5718c92945723fc5aa777ce14aa4df",
+      "src/xrGame/InventoryOwner.cpp": "310beee87c7914b24b3172710a77d19891a55e53c7d92cd5f0b556fceed44dac",
+      "src/xrGame/GameObject.cpp": "a9150386a1bdc51b513831e9c7994606f0bf437e63ee6d30ba93fe50330101a9",
+      "src/xrGame/script_game_object_use2.cpp": "e48d835037357b9a29773ec55e2522884e4585bec75bd06e5f088b627f966b39",
+      "src/xrEngine/GameFont.h": "3f7b01a7d9b2b9e8cc2d594e60f90da56a3436df1267114e890445ff43ab6a82",
+      "src/xrGame/ui/UIPdaWnd.cpp": "1cc3b50dd1acdf56c24e60d815b09e9ec64b03179043cbb318a3bde12e111aed",
+      "src/xrGame/alife_object_registry.h": "d60ccae822315436a9e4858067d79fbac5524c7992cfcdb2c3383f049e334deb",
+      "src/xrGame/Actor.cpp": "9727efbe1cb7d69c25e300ea201f64c11e24a5b883917f6c3c489f08b53cb993",
+      "src/xrGame/ui/UIDiaryWnd2.cpp": "73c0aa6946804b5902e1371ca10d3025870a24a710a93dc4ec3e1e31c98d2ca1",
+      "src/xrGame/ui/UIInventoryWnd.cpp": "761302a5b6aa5bc06a10862a16be3fcd20c8efbb4647b7e453cd912dbff1c76f",
+      "src/xrGame/ui/UIGameCustom.cpp": "0ee8e5e5967f696405ae16c1ba150664ee3c8f13a0bf30e458d7af5fa5eb7ece",
+      "src/xrGame/xrServer.cpp": "79ccba797396666d545298c67b56086a2c70ce08a920f7e1b4e4a986dc17fb77",
+      "src/xrUI/Widgets/UIOptionsManagerScript.h": "8d3dc2c6f3e8ee69d82c9cd6869e2958e1b1462a76a782b01aa1a9a62b976acc",
+      "src/xrEngine/device.cpp": "10822d7152147f13f2497d43cbedb24f5d63d138f527a4bb3780fef6208ce1c2",
+      "src/xrGame/PhraseDialog.h": "17638081207b440b0cb37242d2409142903d8958ef037118d91ae90b1c4e0a77",
+      "src/xrGame/ui/UIEncyclopediaCatalogWnd.h": "27062bbb2194811824d56b164a93e92f146dab6e1bcf54d17d0da0636c151b7f",
+      "src/xrUI/Widgets/UIFrameWindow.cpp": "aed31e3c34b69a8c53c6d14ccb2bce69ad4c58df632e648d3b29b468367c8896",
+      "src/xrServerEntities/script_engine_export.cpp": "22dbf82849c07070670d8dbfb27de98ebef3292753e31c145748a932a7787b46",
+      "src/xrGame/alife_simulator_script.cpp": "ff474e512d5806ed92d9ee4a5b2c895a34056630505d020f5f132a49728d185f",
+      "src/xrGame/alife_storage_manager.h": "75918ee0a7b8f4b92dd0dff570955b179ae918ebb7c804e07e4863b54a4060e3",
+      "src/xrGame/ui/UIActorMenuBase.cpp": "0c7a7518e04a947e4b6f9eacb0949f19fdc13783383ae39e48cc27ddf0d74a32",
+      "src/xrGame/ui/UIEventsWnd.h": "66231fbc87361ddfd8d8e085f25c556d22f54e2e582521d00c2669afdfeb3d23",
+      "src/xrGame/ui/UIActorMenuBase_callbacks.cpp": "f59f0a0761d0e3a068e9b170196783012af4ad6664afaf49dc1203d2f91ede85",
+      "src/xrUI/Widgets/UIButton.cpp": "ab2ec676e9a46df16f55483ff6dfe5bba15a71d1e9f7a1f31bd73ff0af8d50ba",
+      "src/xrGame/console_commands.cpp": "bb90af0934122ba75b3d71e43b7137c46bee6d78573a1a0357387cdf94623358",
+      "src/xrUI/Widgets/UIEditKeyBind.h": "e2fe81afd21d8315be2258d5c03e68f6088f1d5ebfb32e865644b8994a492263",
+      "src/xrUI/Widgets/UIComboBox.cpp": "3d672262b45336cf562f577b13530197f5ad59441169c25e980978dc18b21747",
+      "src/xrGame/alife_spawn_registry_inline.h": "d2a00374da2ec989826e829af9a7db9c22e745c5e43668c37f767d1e92441d82",
+      "src/xrGame/EncyclopediaCatalog.cpp": "a640f9bb47280f5d0f1e9cbbe5f953c7f80b52a8ae6473b3e79f579484b01dab",
+      "src/xrGame/ui/UIEncyclopediaCatalogWnd.cpp": "08e3b8c8e639d326a3efad3f7c3e8b50766a2adb4bd28cbdb5b126024dbb0aa8",
+      "src/xrGame/ui/UIKeyBinding.cpp": "9dbc7211b3c0be94fffcd2899bc3a36fd5ce7bc30a7bffe98e3ab872d2f96015",
+      "src/xrGame/IPowerManager.cpp": "46e958e6f4406e64546c11c966182f568b026649bafd8e4c854b1d00b6ef55cc",
+      "src/xrGame/key_binding_registrator_script.cpp": "99ba310dc28ee2aa02f5fe4ce1229e9c42f7ab8cb5c444ae9e28565c08f10f38",
+      "src/xrGame/ui/UIActorMenuBase_events.cpp": "d7e42905301898fdc7a8f55fca40dc397002509b0bb06a3d4dea5d3ebb9f7fb5",
+      "src/xrGame/ui/UIMotionIcon.h": "dd29443d7b7e702dd21bf4820dbe4a477999c3eb24c2485a5734d0d2007b50a2",
+      "src/xrGame/ui/UICellItem.h": "5acd0d05579735da99a675bef080dcd3a2e4a26081c86833fd557ef1f0324c47",
+      "src/xrServerEntities/object_factory_register.cpp": "5630ba469366591a29b984088a672bd26280aa4058dbd73086a9ac0270668bcc",
+      "src/xrServerEntities/xrServer_Objects_ALife_Items.h": "ec532cafbf693820fbb9ca3ef32fbc08d80bb18551745cf681dc50d2b9c846ba",
+      "src/xrEngine/GameFont.cpp": "5f0df899be1b98836895c7f274798364884fbee961ad120a54dc4dae149891e8",
+      "src/xrUI/Widgets/UIDialogWnd.h": "a39f683116b40d0479a65cb3e854ce48fa0bd025c6f1b8b537f81f84dfe69dee",
+      "src/xrGame/ui/UIMap.cpp": "91c44b0aa6f61366ce00d587be2ec44c15ede1268257cace872a52f06342c4bf",
+      "src/xrGame/restricted_object.cpp": "1f239b54586d637925f7704aafd1eeb63a855d1467e60a82381215e4e93e6a36",
+      "src/xrGame/ActorInput.cpp": "ebcefeb27b4292ef6e4f148099641b58701818d3459b90b71cb1ff0508186b9c",
+      "src/xrEngine/Environment_misc.cpp": "ab9c972d277bd5e0b2b541d7d6b3979aab2bc5d5d7371a424ee7e05e1348c0e1",
+      "src/xrGame/Actor_Movement.cpp": "d78b4b938e8df19447a1b6d7019362893864d6f35a5d111fbc0c0b430241c514",
+      "src/xrGame/ScriptXMLInit.cpp": "9642230b88b84d672ee1850e8d298f020c9374e43895d3d2e3581537b4344fc0",
+      "src/xrGame/GameTask.cpp": "b106b4a81025055ce31a419320f5812cd494599f59b92e02ee74510f9acb0112",
+      "src/xrGame/ai/monsters/zombie/zombie.h": "1e303ae935a5355e7cb069cd1169d4684eb5fb7a7fd8fcd1a1037b44532a2f71",
+      "src/xrScripts/script_engine_script.cpp": "d69c4510bcd6564c660361c7f90677573692f29dca2118f643332380a6077d25",
+      "src/xrGame/encyclopedia_article_defs.h": "49e7abb4aca0b4fad9b50f69b6f2443c0345208c325da47449d96f09643038e0",
+      "src/xrUI/Widgets/UIFrameLineWnd.h": "4bce96f6452c67d00640e9cf48b1861453b2483d845c5b9e478e5008a4cfb691",
+      "src/xrUI/Widgets/UIMessages.h": "b058cfe11a558a808ca271c09f34c25afbd5c07b2e4b26d8c309f13fd17197c0",
+      "src/xrGame/saved_game_wrapper_script.cpp": "62be293522116bece10379e2ec598604e40b58c6758b1b2672fa97325d7ab6b0",
+      "src/xrGame/script_game_object_script3.cpp": "e06b103bf307a38c7081159cf1a5569366ed4d3432646736dadd3b2818a940ee",
+      "src/xrGame/ActorCondition.h": "8006e3f7bad1bdb055f776192f707f267a4a91a0bbc7f9463aacfc3845959408",
+      "src/xrGame/EncyclopediaCatalog.h": "67f87085bd912df35f8baa2935b124056a00042b915a7ebebf2636be0146a0ad",
+      "src/xrUI/Widgets/UICheckButton.cpp": "1973b325bb906a51dccdf5f3f750475f0120cbe37988112055a039a0f35dfd41",
+      "src/xrUI/Widgets/UIComboBox_script.cpp": "74f0fb6e5fa3ff12f63103f596d5ba80e8b8df7c00acacbaed3409ef98c313a5",
+      "src/xrGame/actor_communication.cpp": "4b0255ed9954cc5de0e43e4fcf38baa7134a1c0328b240fd803f38795cf0c250",
+      "src/xrServerEntities/xrServer_Objects.h": "f5675fa0ceefcf3c2eb4c6a2a28429f08c2459534fb7f23c6e55b1a8a9961d67",
+      "src/xrGame/Actor_Flags.h": "6cd1b55cab737bd95b90de011cf5624f05c268993d9bf5a8554bcc1175d3b44a",
+      "src/xrGame/nvg.cpp": "027e3632b6df4d56511018fb94672105fa9a14e198f7ce616f2e96c52414ae3b",
+      "src/Layers/xrRenderDX9/dx9Texture.cpp": "02b47e5f25b9c34555efe31d81f7ebc8446f95295651792ed9440038b3541a1c",
+      "src/xrGame/saved_game_wrapper.cpp": "b097ad13aa0283a1ed9d8459b648643601fa9094045f9a352428d367b9147750",
+      "src/xrGame/script_game_object_script.cpp": "6d0b697b40e916838333ac6499fff1dc239bee43db4fdf70b026cd69bdc9053a",
+      "src/Layers/xrRenderPC_R2/r2_rendertarget_phase_combine.cpp": "c45b589546577a4616e86e488382fe1ab11ea57f8fd75365df645b5e9b07d15a",
+      "src/xrServerEntities/xrServer_Objects_ALife_Items.cpp": "738b7e6a86ac3f0cf836ef85d968f342d12b5e9e21ee107c840ce713025f3bb3",
+      "src/xrServerEntities/xrServer_Objects_ALife_Items_script.cpp": "7e9b51a1231e991eb416ee4d67c156909ca02c822335fb1998809bee44be8f7a",
+      "src/xrUI/Widgets/UIListWnd_script.cpp": "f1beb395269a22df0840985e5332f0f817aa724d3a7c67ad2914bb870beb7617",
+      "src/xrUI/Widgets/UIDialogHolder.h": "bac5eb31e1ea99f85025febc70a1388be1f3a70ef2dbfef185fb9e34092b45a3",
+      "src/xrGame/InventoryOwner_script.cpp": "46ce9f3bb844854707983a48658e874277681823a430a2058bb0fa53507c9b73",
+      "src/xrGame/nvg.h": "9f6cda7a3167a9085ae134047b999e346e2ce46d2b23d73c8b6553bae3b0b7a2",
+      "src/xrGame/PowerBank.cpp": "98f08d2c72572d7ddb8925cfe50a38d6aef41eab5ffe6ccd6d99c9478f96ca1b",
+      "src/xrGame/GamePersistent.cpp": "1e7ca6dbd21137aa43d5f87691590d9caee06d673f26236043e84ae9c3e94175",
+      "src/xrGame/PhraseDialog.cpp": "ca5509b261142273fbcbc61c7fbce3dc9b0100856ae0970856c4b6384a5bc6a3",
+      "src/xrGame/ai/monsters/zombie/zombie.cpp": "032ec9b5862b7c4bf5184110b358217ad24083b4b41548b7362a82dad2fd44e0",
+      "src/xrEngine/xr_input.h": "dd774d47c074f03ca3a731281cc30ad2dc06d3e8903852358b5a6803bd33a530",
+      "src/xrUI/Widgets/UIOptionsManagerScript.cpp": "55ab6860f37b41dde29800153fb8709f09b1e1206cd21e7b9b58ac8158e782e3",
+      "src/xrEngine/xr_level_controller.h": "12cc3666dcf221cc3052d896de34654515abe22d96b94b43a7bfe951d16c91bf",
+      "src/xrGame/HudPdaAnimator.cpp": "56f731e2d087bed4b9a60c38aabb2e6f74e1f0eb8460c901af4bd3b14232e7ac",
+      "src/xrGame/inventory_item_upgrade.cpp": "8697a6cd05d20cdb6e0b284307fcce620fb9d45dfeab19daa85933a1f34c3457",
+      "src/xrGame/ui/UIGameTutorial.h": "8b6d461189ca7f649caedd16b5cc283b1728cdf7cba6d2421829bfe207c76e38",
+      "src/xrServerEntities/xrServer_Objects_script.cpp": "391329a054f0fff082437249c99da614b1df446156e830527769586f565ce916",
+      "src/xrUI/Widgets/UIStatic.h": "2945e919609930681553a4ce603f0e3180c5c681ef2f3e925210446ccbfb4ae3",
+      "src/xrUI/Widgets/UIOptionsManager.cpp": "315fe4bb369109590109129ef830af01ea2a539e38504e1323bc56e777ea99e3",
+      "src/xrGame/script_game_object3.cpp": "16c59f68d48caf3a9dc93bed1c2d52cdd9318d223612506a48953a9eb4d80a31",
+      "src/xrGame/saved_game_wrapper.h": "6b69b488c9b3b89ff081a2251aad3ae3c253ddd1d8062260055cdc66fb8e4bd8",
+      "src/xrGame/Inventory.cpp": "3b815cdae7a933fd48a1f6df8eb52fbc0587dd7def4e59c3c48237ca9397e1f1",
+      "src/Layers/xrRenderDX9/TinyLegacyBC9.h": "d17e2d78d619c8b10c54dac4f63e8b65500112643393d8e7765abdb129ff40b4",
+      "src/xrGame/Actor.h": "bfaacfe4c1986d79667cec5ec7c7745b701e11ce80e514088ba90d9b9033d325",
+      "src/xrGame/script_game_object_script2.cpp": "114f87c527be54bcf1558565ec3af53f7c7e9d364675118028e52e005b879f3f",
+      "src/xrGame/GameObject.h": "741c7844d0958672bdfd564be47dc60acae2c9214d3e6be7906af2ea5d104886",
+      "src/xrGame/alife_update_manager.cpp": "86bc0336971b76c02bf37c5a0e8dc067bae76190a9777733fab1a1932a7a6281",
+      "src/xrGame/ui/UIEncyclopediaArticleWnd.cpp": "46cf157020bd40408408324a75f1322fa10e938a7fa78e5201341c9547e4f5cf",
+      "src/xrGame/Actor_Network.cpp": "5608b8bd29fa18c454862d75b3ef0434937c55e69876c7527231264fa56568c8",
+      "src/xrServerEntities/xrServer_Objects_ALife_script.cpp": "c8722096c4e6a99381c9859c55fe806e26c89cf61dc39709c6d396ada8c86359",
+      "src/xrUI/Widgets/UIStatic_script.cpp": "eb7439384cc649a40a03eca1f89f915ded70ce41ea3218a834ba2131afdf91d2",
+      "src/xrUI/UIXmlInit.cpp": "a11d716c1afb772e0c501ad3dc42305e1b13166471a42754d6e902db5a11d17e",
+      "src/xrGame/inventory_item.cpp": "dfa270fe97b0afcae245f205fa9820b40362e1c3b7c43ee3f37d34e455a1c3ce",
+      "src/xrGame/Actor_Events.cpp": "5bcb609f2c505da763b6dc97c6d76ece2654ce939f29b28ed32fdfbe4c827156",
+      "src/xrUI/Widgets/UIProgressBar_script.cpp": "cc79c1358e1e09c2bab663cbd3e2f2d11e65ccd857c7dca4047f40dbad895f6a",
+      "src/xrGame/script_game_object_inventory_owner.cpp": "dc955ecf2b736e66b6d0c492692095a0a5d6d625bc9092a1f636709e65d17b66",
+      "src/xrGame/ui/UIScriptWnd.cpp": "60f1451f55cd16412cda3c5cd02de5729ef906ea7588886251a735fba75491de",
+      "src/xrGame/InventoryWeaponSlotLayout.h": "e581f931b25f07088b1a6998a01ae9f849720875762ad152d41f7b062dd3980c",
+      "src/xrGame/ui/UIEncyclopediaArticleWnd.h": "99ebfac8ebb8f810b96f5353f20511d57a7fd72936010a8772551cf80b77711e",
+      "src/xrGame/ui/UITaskDescrWnd.h": "004cbb7e46e7a74d7e6f0e4d38c2a91eec980f04a29a8bb0864e1c84ebdf59ed",
+      "src/xrGame/EffectorNightVision.cpp": "ccf0ef05c4d9b2e322921fcdc6ab55e87359f149f10c5ca460b9f8df48e08c8c",
+      "src/xrGame/alife_object_registry.cpp": "b6d1c2e4200226dfd5aced3d924c94f2a499f7f903dfea23de0ff6cd9a66e933",
+      "src/xrGame/Hit.h": "1e73a1766892e406478ae066fe953c912595881c26dafdd3d8ffb4967c1b9e7a",
+      "src/xrUI/Widgets/UIComboBox.h": "a2135ee7007ca157c0cac6c4610104b3f1b7eef84b90c15dba55406463001dfa",
+      "src/xrGame/ui/UIDragDropListEx.h": "f6f51c9dd28d9482b459560eb66e56b7a56cfdcc936d8523bc162663fca72c89",
+      "src/xrGame/ui/UIDragDropListEx.cpp": "05d7792b9729720d1e15af6f1f9aa0c8625f3b9203547081f77147d45adef414",
+      "src/xrGame/ui/UIMainIngameWnd.cpp": "cd893d3bcdf151c06b09164d1d7f6d5b248e70659af203fd5a246a5e7f62d980",
+      "src/xrCore/net_utils.h": "424c7b44acd5039ae926c2081edf4171a1293847fd36f32937016afc7f54d2dc",
+      "src/xrGame/xr_time.h": "ccd84c616b127ccae20dea40ecbb5715213ec2c5b06670c0ca979912e8d67870",
+      "src/xrGame/console_registrator_script.cpp": "61a50eaac75e693ab3a59dacaa5312311d79201be29fcf0c0d3b502ede85552c",
+      "src/xrGame/ui/UIPdaWnd.h": "971c21fc5e5cbc3f5e6361c0ab1387e1dd0678cc2b65bc381d6b1c6be6238bf9",
+      "src/xrUI/Widgets/UISpinText.h": "dc2447b9aa15f35e2c134b255c41398be5476574bbc60bf5f7853b76a2fb9f56",
+      "src/xrUI/Widgets/UITrackBar.cpp": "89fdb3474f9355def3a1698b39f20e7d30885d8ed1d4b513c4ea2bc61fa75415",
+      "src/xrUI/Widgets/UIListWnd.h": "afee0fdf3940fc126582bb303d51d5fc444ac92afc2652e40d0fc4b7e785eb7a",
+      "src/xrUI/Widgets/UICheckButton.h": "e467db9ab0264bb3689081dad13a1f0cf1e06ff667d549de5f4e575895674d8b",
+      "src/xrEngine/device.h": "ab56ac128ca051a5dc572d056977516b9ce83984dc7ba6f6a1fddc4709a51758",
+      "src/xrGame/inventory_item_script.cpp": "14d7c6f269dd1c16b41d52c0968f5634aff8153aa2a19ef367fe6c72035c658e",
+      "src/xrGame/ui/UICellItem.cpp": "dda9cf7fa03c1b5f84cda42acea6bb1f946432012bc79f7e6db549815ead97e8",
+      "src/xrUI/Widgets/UIButton.h": "8606b8c9374925f3ce137860738aec921226c4c048481b5a4601b4a6dc769223",
+      "src/xrServerEntities/object_factory.h": "8887bc57b09f93fd4e8051b9e6a2565bac0264bb257e6a194be5197c75ff110a",
+      "src/xrEngine/AI/alife_space.h": "0ae68632e3dc7f0485f31157cd94c3612060ba137807e597feb9284eca917240"
+    }
+  },
+  "source_receipt_sha256": "f01f03e497769e565bd0a742802466afefcc71dd58f4f923c598dda686cf0081",
+  "build": {
+    "wave": "27b",
+    "status": "success",
+    "wrapper_pid": 4880,
+    "started": "2026-12-24T16:22:05.7755566+03:00",
+    "finished": "2026-12-24T16:23:33.3257809+03:00",
+    "elapsed_seconds": 87.5502243,
+    "launch_sha256": "c88b0a3449f350bc49410a0f8179ab46e7e59053c7f89e15a161f58010487a23",
+    "source_receipt_sha256": "f01f03e497769e565bd0a742802466afefcc71dd58f4f923c598dda686cf0081",
+    "build_log": {
+      "name": "20261224-162205-build.log",
+      "bytes": 4560,
+      "sha256": "d1eefc6a48a0d08aae34b359f9abd067e00ba3bc00feeec5b17331e233c01359"
+    },
+    "error": null,
+    "exit_code": 0,
+    "preset": "Engine-x64-Windows",
+    "configuration": "RelWithDebInfo",
+    "parallel": 1,
+    "compiler_jobs": 2,
+    "fresh_game_link": true,
+    "fresh_ui_link": true,
+    "game_deployed": false,
+    "remaining_engine_pids": []
+  },
+  "build_status_sha256": "2ce378d2af736bdec9e48590706f4811780a65c756991d1d59cdfeeb7f688652",
+  "verified_pe_pdb": {
+    "build": {
+      "wave": "27b",
+      "status": "success",
+      "wrapper_pid": 4880,
+      "started": "2026-12-24T16:22:05.7755566+03:00",
+      "finished": "2026-12-24T16:23:33.3257809+03:00",
+      "elapsed_seconds": 87.5502243,
+      "launch_sha256": "c88b0a3449f350bc49410a0f8179ab46e7e59053c7f89e15a161f58010487a23",
+      "source_receipt_sha256": "f01f03e497769e565bd0a742802466afefcc71dd58f4f923c598dda686cf0081",
+      "build_log": {
+        "name": "20261224-162205-build.log",
+        "bytes": 4560,
+        "sha256": "d1eefc6a48a0d08aae34b359f9abd067e00ba3bc00feeec5b17331e233c01359"
+      },
+      "error": null,
+      "exit_code": 0,
+      "preset": "Engine-x64-Windows",
+      "configuration": "RelWithDebInfo",
+      "parallel": 1,
+      "compiler_jobs": 2,
+      "fresh_game_link": true,
+      "fresh_ui_link": true,
+      "game_deployed": false,
+      "remaining_engine_pids": []
+    },
+    "directory": ".local/build/Engine-x64-Windows/bin/RelWithDebInfo",
+    "verified_module_pdb_pairs": [
+      {
+        "binary": "xrEngine.exe",
+        "sha256": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+        "bytes": 9019904,
+        "matching_pdbs": [
+          {
+            "name": "xrEngine.pdb",
+            "guid": "9da7e14c-d4e9-44a0-a09b-01892da54452",
+            "age": 1,
+            "sha256": "e9cf914e3177e258767c7b5193591d0386f1445af39795bb3ef2c9232e3b31d6",
+            "bytes": 10784768
+          }
+        ]
+      },
+      {
+        "binary": "xrGame.dll",
+        "sha256": "2ed362f71d697e9824689515622ed3e99572e6f92b44e96350358edc5ca74940",
+        "bytes": 28958720,
+        "matching_pdbs": [
+          {
+            "name": "xrGame.pdb",
+            "guid": "84a5a583-1ac5-4236-aae4-f4f63965d094",
+            "age": 1,
+            "sha256": "25c5468c45aeb4203c16707d688d8bf4748221d4ace2f84feddb3de761da6466",
+            "bytes": 309186560
+          }
+        ]
+      },
+      {
+        "binary": "xrScripts.dll",
+        "sha256": "9b096237cdae6e7dd2015a99fa3315286b1cef51154eae560d19b6a912998dbf",
+        "bytes": 2194944,
+        "matching_pdbs": [
+          {
+            "name": "xrScripts.pdb",
+            "guid": "19b1d3c7-3ed4-45a5-bd1f-0b45e561e62a",
+            "age": 2,
+            "sha256": "efbb8a5c77b1153a864e778bfc285d07c602151ad4174767931e7ca56891611e",
+            "bytes": 29020160
+          }
+        ]
+      },
+      {
+        "binary": "xrCore.dll",
+        "sha256": "ed5a1521dd25213d1b7d2273fef75336457d795969f8bbf6f1afc0432586e1cc",
+        "bytes": 3060736,
+        "matching_pdbs": [
+          {
+            "name": "xrCore.pdb",
+            "guid": "832c665e-2853-4370-b34d-dae5e9c9e32b",
+            "age": 2,
+            "sha256": "ab6379dd2f3da86786372a013eaac704e32408d8e452b0f8440473bf8a17820f",
+            "bytes": 29700096
+          }
+        ]
+      },
+      {
+        "binary": "xrEngineCore.dll",
+        "sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+        "bytes": 2913792,
+        "matching_pdbs": [
+          {
+            "name": "xrEngineCore.pdb",
+            "guid": "1417e249-f17d-44f7-b083-2198bf2d995b",
+            "age": 1,
+            "sha256": "6d21f8ab4772d79b3c0d78e21cbac77b51f935c650f6e695607be86fe28baab2",
+            "bytes": 28602368
+          }
+        ]
+      },
+      {
+        "binary": "xrUI.dll",
+        "sha256": "c57e4c79bd084cd32c8f30e0454afea6b7b90b08a9f6546f1626b5edb46c347c",
+        "bytes": 2729472,
+        "matching_pdbs": [
+          {
+            "name": "xrUI.pdb",
+            "guid": "9c3831ea-fa2e-416e-84f3-82a9933a75ec",
+            "age": 1,
+            "sha256": "19ff8b74dca870ae16c4df9ec6b8ca05497b651053181ed3c1b6e347107636c0",
+            "bytes": 33607680
+          }
+        ]
+      },
+      {
+        "binary": "xrRender_R2.dll",
+        "sha256": "27dad210bc739aea20c5d13dd0c6170b2c5c227afcafecfed5f63df113a9200d",
+        "bytes": 3809280,
+        "matching_pdbs": [
+          {
+            "name": "xrRender_R2.pdb",
+            "guid": "a886bca6-2040-4f3b-b50c-59426952f799",
+            "age": 1,
+            "sha256": "f1d9840605969a8878247cae21aacbd9fc0287fda0f3d8b0c28aa56a653b4274",
+            "bytes": 41431040
+          }
+        ]
+      },
+      {
+        "binary": "xrRender_R1.dll",
+        "sha256": "42f91d2c89092fc1b687e8e6ecdecb657ea45891224cd37d43ab657865886aa2",
+        "bytes": 3685888,
+        "matching_pdbs": [
+          {
+            "name": "xrRender_R1.pdb",
+            "guid": "59bc2f25-6ecd-490b-bb69-1d7a5b14f181",
+            "age": 1,
+            "sha256": "0d34c686de77bfd19309a280e7729cb98761481db2a6430f5ee463903153a7fb",
+            "bytes": 41078784
+          }
+        ]
+      }
+    ],
+    "file_counts": {
+      "exe": 3,
+      "dll": 35,
+      "pdb": 18
+    },
+    "scope": "Compiled binary/PDB pairs only. No game files copied and no runtime test on these binaries yet."
+  },
+  "build_verified_sha256": "835c64863aad4e7801209b5e67a20e04fb3c4a3e2402c8d8a7a835c4bbe0d976",
+  "actual_stage": {
+    "status": "exact Wave27b minimal null-gate native candidate rebuilt and separately staged, no launch/no canonical registration",
+    "timestamp": "2026-12-24T16:24:43.030594+03:00",
+    "source_candidate_receipt_sha256": "f01f03e497769e565bd0a742802466afefcc71dd58f4f923c598dda686cf0081",
+    "source_incremental_patch_sha256": "9d6cfcde7a583b89e69c9c2a3417047146034aaec1771249beacd1e00cf86047",
+    "source_combined_patch_sha256": "cc41f0a594d1930c931997f81a134a745d9c7cca13da01bc65406eed8b08ddb7",
+    "source_candidate_manifest_sha256": "8fb20a51b745674e83d33d1660816fbef3195538d4c0b08d696f38055efc7bdf",
+    "build_status_sha256": "2ce378d2af736bdec9e48590706f4811780a65c756991d1d59cdfeeb7f688652",
+    "build_native_log_sha256": "d1eefc6a48a0d08aae34b359f9abd067e00ba3bc00feeec5b17331e233c01359",
+    "build_verification_sha256": "835c64863aad4e7801209b5e67a20e04fb3c4a3e2402c8d8a7a835c4bbe0d976",
+    "raw_stage_receipt_sha256": "e8eb7edd629d92f3501abb3cb77d756154a4ee50b4410c3c6d7e5fcedcceaa6d",
+    "prior_wave27_frozen_stage_sha256": "58d85de73203c6448f0cb484c4c7f59cf200570a3be8dbb5f85ad1c6e890d38d",
+    "build_directory": "C:\\git\\op-2.2_ix-ray\\.local\\build\\Engine-x64-Windows\\bin\\RelWithDebInfo",
+    "dev_target": "C:\\project\\\u041e\u041f-2.2. dev\\bin_ixray_wave27b_script_dialog_stop_candidate_a01",
+    "dev_bin_name": "bin_ixray_wave27b_script_dialog_stop_candidate_a01",
+    "file_count": 58,
+    "bytes": 797169131,
+    "files": [
+      {
+        "name": "alsoft.ini",
+        "size": 247,
+        "sha256": "ef595b0e5a62a584098c1347c579a12c337bd09998d4ce12ca212ea079ae9b1b"
+      },
+      {
+        "name": "amd_ags_x64.dll",
+        "size": 47616,
+        "sha256": "68190fb5fcea4e8f1d39f90109e7c496f90395df682216901e180517f8503320"
+      },
+      {
+        "name": "d3dcompiler_47.dll",
+        "size": 4753904,
+        "sha256": "5c9b1848cf5bf5c9c0e31390b495bed9da865e26aa4d0480c01ea7f6cd489884"
+      },
+      {
+        "name": "discord_game_sdk.dll",
+        "size": 3488768,
+        "sha256": "a6b6d7df00a58dc50248d91048578d0fe52182286b487ef89a961fd10467dbd1"
+      },
+      {
+        "name": "DLSS-LICENSE.txt",
+        "size": 26620,
+        "sha256": "d4216e39ebef5f9b50a6712ebb37beeb5379862a67733a9999c651f21592aaf0"
+      },
+      {
+        "name": "ffx_backend_dx11_x64.dll",
+        "size": 8425984,
+        "sha256": "b9eea14fe0444236a0d493d1ff5b965d3da88f9e38256ca2ebe24ab46c0a6dbb"
+      },
+      {
+        "name": "ffx_fsr3upscaler_x64.dll",
+        "size": 44032,
+        "sha256": "d2a08178c8f3217d58ca06156e0788ce8fedb4a9ff552c611cb287333aeaa20b"
+      },
+      {
+        "name": "imgui.dll",
+        "size": 1882624,
+        "sha256": "e1114112c4ced038d72325ac1207d471c8792a1837f052d09fb3509a26c7156a"
+      },
+      {
+        "name": "imgui.pdb",
+        "size": 10252288,
+        "sha256": "2420cac1b8000d24faca857c3cb6c16b0b7acf5dc3d0a51ece369c53dcc4eac4"
+      },
+      {
+        "name": "libogg.dll",
+        "size": 30208,
+        "sha256": "8887b8c05c0c71aa5b649d3afcc6961ac6b0d994926284b026ee6c29212ee969"
+      },
+      {
+        "name": "libtheora.dll",
+        "size": 230400,
+        "sha256": "939424b0098e52ae400906cb6f7576734e4504a8fa0ba0d29b7e7d637251a9bf"
+      },
+      {
+        "name": "libvorbis.dll",
+        "size": 745472,
+        "sha256": "35ce658b9c1f2951948ec20a55525f6cf89f34d4f6361ca939c9edac01ea821a"
+      },
+      {
+        "name": "libvorbisfile.dll",
+        "size": 36352,
+        "sha256": "bb388a65b2cad6e401a823b1f0d38ae09ef011b9a22a5220aa1207e91f0587a6"
+      },
+      {
+        "name": "lua51.dll",
+        "size": 552960,
+        "sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c"
+      },
+      {
+        "name": "luabind.dll",
+        "size": 232448,
+        "sha256": "c0fa4633dd311ea88bfc5dc0ae84161d4b45e6be3a6202d8df925bb1de50edfe"
+      },
+      {
+        "name": "luabind.pdb",
+        "size": 3551232,
+        "sha256": "28c1c990d18bd2b53940fefae707cafa628c964910e7a53d634140c2a2302e46"
+      },
+      {
+        "name": "lzo2.dll",
+        "size": 182784,
+        "sha256": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b"
+      },
+      {
+        "name": "nvngx_dlss.dll",
+        "size": 58956912,
+        "sha256": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e"
+      },
+      {
+        "name": "nvtt.dll",
+        "size": 700416,
+        "sha256": "6250f933f35a93e949bc5968d170bca9062b868defb7e0704312cbe6c1039449"
+      },
+      {
+        "name": "OpenAL32.dll",
+        "size": 1106944,
+        "sha256": "131f9641cd1d5ea9a5f460785d4a30c021a78eb223b35d65cae467a8c658ad96"
+      },
+      {
+        "name": "OptickCore.dll",
+        "size": 311296,
+        "sha256": "22bd8071a1d6c69b9c75fb172db3afc96c0f7fd865710d6ad61249b3e4879d73"
+      },
+      {
+        "name": "RedImageTool.dll",
+        "size": 1601536,
+        "sha256": "489de06c05fa84d9bb03584aa5d1b113501dc53bb57fd147195b7b01b6c0e320"
+      },
+      {
+        "name": "SDL3.dll",
+        "size": 2938880,
+        "sha256": "8a533748829b50ced9c9cb4a1e6fe141bd67e851665abd0e5cee47002ca7b9f3"
+      },
+      {
+        "name": "SDL3.pdb",
+        "size": 12169216,
+        "sha256": "3e8808b92e5ffdbc11745f67580e6b6f2744ed7dae3f7b6be0898624aae73c29"
+      },
+      {
+        "name": "soft_oal.dll",
+        "size": 1260032,
+        "sha256": "333d1a8b34192405934229c5a50b3636d56e10b88ff3b871b1138822e770ac4f"
+      },
+      {
+        "name": "steam_api64.dll",
+        "size": 317080,
+        "sha256": "eb17909a76668cf9ae0b92a618a34a50f6c73d3a6787cb4dd8ce36a8b10bfb75"
+      },
+      {
+        "name": "tbb12.dll",
+        "size": 457728,
+        "sha256": "fcd2547972bc2960fcf850b0319f0cd4f8fb38527f888f263a20989f1cdfc89e"
+      },
+      {
+        "name": "xrCompress.exe",
+        "size": 157184,
+        "sha256": "c3eea1b9b18e50b1d6abd44c1072f2674ab9db45ee8f37954a7356c6d4b6ae6e"
+      },
+      {
+        "name": "xrCompress.pdb",
+        "size": 5263360,
+        "sha256": "d00244ef512ce441771d9e559353708b7d18713cd6f2746c7b5a579011928898"
+      },
+      {
+        "name": "xrCore.dll",
+        "size": 3060736,
+        "sha256": "ed5a1521dd25213d1b7d2273fef75336457d795969f8bbf6f1afc0432586e1cc"
+      },
+      {
+        "name": "xrCore.pdb",
+        "size": 29700096,
+        "sha256": "ab6379dd2f3da86786372a013eaac704e32408d8e452b0f8440473bf8a17820f"
+      },
+      {
+        "name": "xrCrashDumpHelper.exe",
+        "size": 18432,
+        "sha256": "53dae778a8eda969434c1a705927bc840e9e509c0d234bbf8637798e0f86ab0d"
+      },
+      {
+        "name": "xrCrashDumpHelper.pdb",
+        "size": 667648,
+        "sha256": "e1de22d53eb58f07a1eea5a2a75dc762280ca543e8838e50987592592dfddd6c"
+      },
+      {
+        "name": "xrEngine.exe",
+        "size": 9019904,
+        "sha256": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672"
+      },
+      {
+        "name": "xrEngine.pdb",
+        "size": 10784768,
+        "sha256": "e9cf914e3177e258767c7b5193591d0386f1445af39795bb3ef2c9232e3b31d6"
+      },
+      {
+        "name": "xrEngineCore.dll",
+        "size": 2913792,
+        "sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd"
+      },
+      {
+        "name": "xrEngineCore.pdb",
+        "size": 28602368,
+        "sha256": "6d21f8ab4772d79b3c0d78e21cbac77b51f935c650f6e695607be86fe28baab2"
+      },
+      {
+        "name": "xrGame.dll",
+        "size": 28958720,
+        "sha256": "2ed362f71d697e9824689515622ed3e99572e6f92b44e96350358edc5ca74940"
+      },
+      {
+        "name": "xrGame.pdb",
+        "size": 309186560,
+        "sha256": "25c5468c45aeb4203c16707d688d8bf4748221d4ace2f84feddb3de761da6466"
+      },
+      {
+        "name": "xrNetServer.dll",
+        "size": 116224,
+        "sha256": "b6a4cb538db5d6116f4e2be2efa47d61868d65e7160d436be14349909fbf6cc3"
+      },
+      {
+        "name": "xrNetServer.pdb",
+        "size": 4845568,
+        "sha256": "5beb9658017204df17af08c15373f28211e46aac70086ebd41e9dd9e8c1b31c2"
+      },
+      {
+        "name": "xrPhysics.dll",
+        "size": 987648,
+        "sha256": "da22726cf8c7045336d431ceeaadb8d9ea81fa10ac324003a458ad6d59d5fa22"
+      },
+      {
+        "name": "xrPhysics.pdb",
+        "size": 12177408,
+        "sha256": "e1409c58041ff26d212284326e03f1ebcf3865b96883f4c7907e4a2077acdd7a"
+      },
+      {
+        "name": "xrRender_R1.dll",
+        "size": 3685888,
+        "sha256": "42f91d2c89092fc1b687e8e6ecdecb657ea45891224cd37d43ab657865886aa2"
+      },
+      {
+        "name": "xrRender_R1.pdb",
+        "size": 41078784,
+        "sha256": "0d34c686de77bfd19309a280e7729cb98761481db2a6430f5ee463903153a7fb"
+      },
+      {
+        "name": "xrRender_R2.dll",
+        "size": 3809280,
+        "sha256": "27dad210bc739aea20c5d13dd0c6170b2c5c227afcafecfed5f63df113a9200d"
+      },
+      {
+        "name": "xrRender_R2.pdb",
+        "size": 41431040,
+        "sha256": "f1d9840605969a8878247cae21aacbd9fc0287fda0f3d8b0c28aa56a653b4274"
+      },
+      {
+        "name": "xrRender_R4.dll",
+        "size": 5096960,
+        "sha256": "81c462d4c9ab5d5a0252a6a95fd31078f59dc6f4d2136697c3be20199068d684"
+      },
+      {
+        "name": "xrRender_R4.pdb",
+        "size": 60067840,
+        "sha256": "393f2bb36e1de0a99ec8e1a4e0356df77595bfb9ff380652bbb52c6fdcae7f6e"
+      },
+      {
+        "name": "xrRHI.dll",
+        "size": 250880,
+        "sha256": "aa44123d3c9455d55aba0103e03a1a2f290b13a4c57f02bd1233c8debeff3779"
+      },
+      {
+        "name": "xrRHI.pdb",
+        "size": 7278592,
+        "sha256": "3b296ad4787f078b82ff9f6f340d1e4e43cdb4752961442956111b41c86a81b1"
+      },
+      {
+        "name": "xrScripts.dll",
+        "size": 2194944,
+        "sha256": "9b096237cdae6e7dd2015a99fa3315286b1cef51154eae560d19b6a912998dbf"
+      },
+      {
+        "name": "xrScripts.pdb",
+        "size": 29020160,
+        "sha256": "efbb8a5c77b1153a864e778bfc285d07c602151ad4174767931e7ca56891611e"
+      },
+      {
+        "name": "xrSound.dll",
+        "size": 203264,
+        "sha256": "4dc295a8e19ebdf66032363212b71b84fc70da9f218c3e175e8fc5d58e22d0f8"
+      },
+      {
+        "name": "xrSound.pdb",
+        "size": 5550080,
+        "sha256": "bc143daf1db8cb259ad945586c68ce69c073a62f6d1db0e647bace03a06e6080"
+      },
+      {
+        "name": "xrUI.dll",
+        "size": 2729472,
+        "sha256": "c57e4c79bd084cd32c8f30e0454afea6b7b90b08a9f6546f1626b5edb46c347c"
+      },
+      {
+        "name": "xrUI.pdb",
+        "size": 33607680,
+        "sha256": "19ff8b74dca870ae16c4df9ec6b8ca05497b651053181ed3c1b6e347107636c0"
+      },
+      {
+        "name": "yaml-cpp.dll",
+        "size": 399872,
+        "sha256": "8b0d7aa32a11e14b342f8e71f96acc2631348294eecae29da581c361980b168f"
+      }
+    ],
+    "binary_hashes": {
+      "amd_ags_x64.dll": "68190fb5fcea4e8f1d39f90109e7c496f90395df682216901e180517f8503320",
+      "d3dcompiler_47.dll": "5c9b1848cf5bf5c9c0e31390b495bed9da865e26aa4d0480c01ea7f6cd489884",
+      "discord_game_sdk.dll": "a6b6d7df00a58dc50248d91048578d0fe52182286b487ef89a961fd10467dbd1",
+      "ffx_backend_dx11_x64.dll": "b9eea14fe0444236a0d493d1ff5b965d3da88f9e38256ca2ebe24ab46c0a6dbb",
+      "ffx_fsr3upscaler_x64.dll": "d2a08178c8f3217d58ca06156e0788ce8fedb4a9ff552c611cb287333aeaa20b",
+      "imgui.dll": "e1114112c4ced038d72325ac1207d471c8792a1837f052d09fb3509a26c7156a",
+      "libogg.dll": "8887b8c05c0c71aa5b649d3afcc6961ac6b0d994926284b026ee6c29212ee969",
+      "libtheora.dll": "939424b0098e52ae400906cb6f7576734e4504a8fa0ba0d29b7e7d637251a9bf",
+      "libvorbis.dll": "35ce658b9c1f2951948ec20a55525f6cf89f34d4f6361ca939c9edac01ea821a",
+      "libvorbisfile.dll": "bb388a65b2cad6e401a823b1f0d38ae09ef011b9a22a5220aa1207e91f0587a6",
+      "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+      "luabind.dll": "c0fa4633dd311ea88bfc5dc0ae84161d4b45e6be3a6202d8df925bb1de50edfe",
+      "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+      "nvngx_dlss.dll": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e",
+      "nvtt.dll": "6250f933f35a93e949bc5968d170bca9062b868defb7e0704312cbe6c1039449",
+      "OpenAL32.dll": "131f9641cd1d5ea9a5f460785d4a30c021a78eb223b35d65cae467a8c658ad96",
+      "OptickCore.dll": "22bd8071a1d6c69b9c75fb172db3afc96c0f7fd865710d6ad61249b3e4879d73",
+      "RedImageTool.dll": "489de06c05fa84d9bb03584aa5d1b113501dc53bb57fd147195b7b01b6c0e320",
+      "SDL3.dll": "8a533748829b50ced9c9cb4a1e6fe141bd67e851665abd0e5cee47002ca7b9f3",
+      "soft_oal.dll": "333d1a8b34192405934229c5a50b3636d56e10b88ff3b871b1138822e770ac4f",
+      "steam_api64.dll": "eb17909a76668cf9ae0b92a618a34a50f6c73d3a6787cb4dd8ce36a8b10bfb75",
+      "tbb12.dll": "fcd2547972bc2960fcf850b0319f0cd4f8fb38527f888f263a20989f1cdfc89e",
+      "xrCompress.exe": "c3eea1b9b18e50b1d6abd44c1072f2674ab9db45ee8f37954a7356c6d4b6ae6e",
+      "xrCore.dll": "ed5a1521dd25213d1b7d2273fef75336457d795969f8bbf6f1afc0432586e1cc",
+      "xrCrashDumpHelper.exe": "53dae778a8eda969434c1a705927bc840e9e509c0d234bbf8637798e0f86ab0d",
+      "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+      "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+      "xrGame.dll": "2ed362f71d697e9824689515622ed3e99572e6f92b44e96350358edc5ca74940",
+      "xrNetServer.dll": "b6a4cb538db5d6116f4e2be2efa47d61868d65e7160d436be14349909fbf6cc3",
+      "xrPhysics.dll": "da22726cf8c7045336d431ceeaadb8d9ea81fa10ac324003a458ad6d59d5fa22",
+      "xrRender_R1.dll": "42f91d2c89092fc1b687e8e6ecdecb657ea45891224cd37d43ab657865886aa2",
+      "xrRender_R2.dll": "27dad210bc739aea20c5d13dd0c6170b2c5c227afcafecfed5f63df113a9200d",
+      "xrRender_R4.dll": "81c462d4c9ab5d5a0252a6a95fd31078f59dc6f4d2136697c3be20199068d684",
+      "xrRHI.dll": "aa44123d3c9455d55aba0103e03a1a2f290b13a4c57f02bd1233c8debeff3779",
+      "xrScripts.dll": "9b096237cdae6e7dd2015a99fa3315286b1cef51154eae560d19b6a912998dbf",
+      "xrSound.dll": "4dc295a8e19ebdf66032363212b71b84fc70da9f218c3e175e8fc5d58e22d0f8",
+      "xrUI.dll": "c57e4c79bd084cd32c8f30e0454afea6b7b90b08a9f6546f1626b5edb46c347c",
+      "yaml-cpp.dll": "8b0d7aa32a11e14b342f8e71f96acc2631348294eecae29da581c361980b168f"
+    },
+    "changed_from_wave27": {
+      "xrGame.dll": {
+        "before": "c994c8427e0558f50f19580edb3db0ade11e41a9797a3450188ddde263ec53e3",
+        "after": "2ed362f71d697e9824689515622ed3e99572e6f92b44e96350358edc5ca74940"
+      },
+      "xrGame.pdb": {
+        "before": "b50b73ea779f541d38d6ebd7334ad47ae66f8e40ecfd1d87bec8d2a87ccc5ad7",
+        "after": "25c5468c45aeb4203c16707d688d8bf4748221d4ace2f84feddb3de761da6466"
+      },
+      "xrUI.dll": {
+        "before": "789a133ad137865fa025e7e498aa5b71ee2801ab0076a4c71851072790299658",
+        "after": "c57e4c79bd084cd32c8f30e0454afea6b7b90b08a9f6546f1626b5edb46c347c"
+      },
+      "xrUI.pdb": {
+        "before": "50ae7c7ec511d1734be56b1b361a135c036bafccd7c4d2f2c4824c412ad84732",
+        "after": "19ff8b74dca870ae16c4df9ec6b8ca05497b651053181ed3c1b6e347107636c0"
+      }
+    },
+    "unchanged_54": true,
+    "exact_prior_frozen_wave27": true,
+    "exact_prior_native_paths_except_intended_delta": true,
+    "existing_patch_inventory_403_exact": true,
+    "canonical_native_groups_registered": 123,
+    "prospective_native_groups": 124,
+    "prospective_native_unique_paths": 196,
+    "normal_a01_profiles_pristine": true,
+    "game_launched": false
+  },
+  "stage_receipt_sha256": "20a20fdbd4f3399c1db00513bf17f64b037bbb2d13a7426a8f8a59ca65570f22",
+  "prior_A58_full_runtime_sha256": "0595ce4b1a65565c649b44eda7305be71db9d647822ecc353b401ad4b277ed88"
+}

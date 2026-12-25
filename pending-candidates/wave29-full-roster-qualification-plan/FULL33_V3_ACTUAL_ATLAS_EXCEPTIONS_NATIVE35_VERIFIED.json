@@ -1,0 +1,2379 @@
+{
+  "status": "ACTUAL_V3_NATIVE_ATLAS_EXCEPTION_EVIDENCE_WITH_VISUAL_SCOPE_SEPARATE",
+  "matrix_sha256": "4f5c747ceebcf3fbbdbb20532ad0bd76b45759cad096402f01e77f3b89c0f64f",
+  "matrix_source_sha256": "a2b544c1149d51fd3f0bc06517b44fddadb4ebf971c96d299b498d959cd70a8c",
+  "native_exact_distinct_slots_both_phases": 35,
+  "fully_visual_verified_distinct_slots_both_phases": 27,
+  "native_exact_individual_observations": 245,
+  "expected_total_distinct_slots": 35,
+  "expected_zero_slots": 34,
+  "expected_positive_original_OOB_slots": 1,
+  "remaining_native_cases": [],
+  "partial_visual_cases": [
+    "oracle_new"
+  ],
+  "coverage": {
+    "asket_v2": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    },
+    "heroin_zero_v2": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    },
+    "modern": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    },
+    "oracle_new": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PARTIAL_VISUAL"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PARTIAL_VISUAL"
+      }
+    },
+    "overhaul": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    },
+    "overhaul_2": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    },
+    "overhaul_light": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    },
+    "stalker_shoc": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    }
+  },
+  "actual_phases": [
+    {
+      "case": "F33-07",
+      "profile": "asket_v2",
+      "phase": "warm",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Independent ten native PNG contact review plus full-res Asket v2/Default Light. Exact single authored +1 source DDS bottom UV (ui_hud_s12 1690,935,1780,1025) native registry preserved, original R2 shader hardware clamp proven separately, actual frame visually intact; no broad permissiveness/pixel-perfect claim. Original selection callback lifecycle, no physical mouse claim.",
+      "visual_receipt": {
+        "bytes": 17151,
+        "path": "docs/WAVE29_FULL33_V3_F3307_WARM_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "3fad989560dc7dfdaabdf379aa2d00348ced9a43b599a7f873ff5571034eb838"
+      },
+      "native_receipt": {
+        "bytes": 12212,
+        "path": "docs/WAVE29_FULL33_V3_F3307_WARM_NATIVE_CANCEL_APPLY_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "458e09120897b117ee56d6c01747bab17682aaaacce0c76ca8117875c4d92eec"
+      },
+      "probe_archive": {
+        "bytes": 66851,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3307-warm-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "5e0102ef0031ce3f796f62450d83d963942cb21d948536da897ed5509449df23"
+      },
+      "actual_target_observations": 2,
+      "actual_special_rows": 2,
+      "samples": [
+        {
+          "frame": 768,
+          "phase": "menu_return",
+          "atlas_path": "op22_skin/huds/asket_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_s12": [
+              1690.0,
+              935.0,
+              1780.0,
+              1025.0
+            ]
+          }
+        },
+        {
+          "frame": 784,
+          "phase": "world_after_apply",
+          "atlas_path": "op22_skin/huds/asket_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_s12": [
+              1690.0,
+              935.0,
+              1780.0,
+              1025.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-07",
+      "profile": "asket_v2",
+      "phase": "cold",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Independent actual six native cold PNG via contact review and full-size persisted Asket v2/Default Light. Exact single authored +1 UV endpoint1025 retained by actual native registry and frame visually intact (original R2 clamp separately source-proven). No claim broad clipping or pixel-perfect rendering, original callback restore not physical mouse. Native raw/CFG/official and warm history separately bound.",
+      "visual_receipt": {
+        "bytes": 12968,
+        "path": "docs/WAVE29_FULL33_V3_F3307_COLD_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "c4a2cff58244e5dd06ab6ea3d6a79a030a0c5babd7cacfb50e0a441fff877b77"
+      },
+      "native_receipt": {
+        "bytes": 10109,
+        "path": "docs/WAVE29_FULL33_V3_F3307_COLD_NATIVE_PERSIST_RESTORE_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "c184a947fb9ac9cdf4fa610b5fa8246e902ae2645454b3cfc7253c61fafc580e"
+      },
+      "probe_archive": {
+        "bytes": 107728,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3307-cold-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "c54056967a82a094539a20033c0995d0f7b4231176488ad0f821f28f1aa3a77f"
+      },
+      "actual_target_observations": 5,
+      "actual_special_rows": 5,
+      "samples": [
+        {
+          "frame": 133,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/asket_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_s12": [
+              1690.0,
+              935.0,
+              1780.0,
+              1025.0
+            ]
+          }
+        },
+        {
+          "frame": 149,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/asket_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_s12": [
+              1690.0,
+              935.0,
+              1780.0,
+              1025.0
+            ]
+          }
+        },
+        {
+          "frame": 340,
+          "phase": "hud_choose",
+          "atlas_path": "op22_skin/huds/asket_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_s12": [
+              1690.0,
+              935.0,
+              1780.0,
+              1025.0
+            ]
+          }
+        },
+        {
+          "frame": 395,
+          "phase": "inv_choose",
+          "atlas_path": "op22_skin/huds/asket_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_s12": [
+              1690.0,
+              935.0,
+              1780.0,
+              1025.0
+            ]
+          }
+        },
+        {
+          "frame": 439,
+          "phase": "resolve",
+          "atlas_path": "op22_skin/huds/asket_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_s12": [
+              1690.0,
+              935.0,
+              1780.0,
+              1025.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-09",
+      "profile": "heroin_zero_v2",
+      "phase": "warm",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Independent all10 actual native PNG contact review plus full-resolution Heroin Zero v2 and Homyak Light. Original zero stamina atlas placeholder and authentic blank PDA-contact frame/no number (original native zero/absent empty text) preserved, visible child status/health/ammo not suppressed. No physical input claim; native raw/CFG/official separately bound.",
+      "visual_receipt": {
+        "bytes": 17647,
+        "path": "docs/WAVE29_FULL33_V3_F3309_WARM_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "7c49b2ca2872a4cef032dfc5cb04668a38708197548e00b52e33ca4c926bab2f"
+      },
+      "native_receipt": {
+        "bytes": 12239,
+        "path": "docs/WAVE29_FULL33_V3_F3309_WARM_NATIVE_CANCEL_APPLY_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "dfddc70b7b23c45d9ffcb9e0687692d34140a0a6c0b7828c3f0799153ddb309b"
+      },
+      "probe_archive": {
+        "bytes": 66855,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3309-warm-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "58bc41a112c172ca5eea53e9c0bb5f40526b53ec579b96ed7df41f5b5fdd2768"
+      },
+      "actual_target_observations": 2,
+      "actual_special_rows": 2,
+      "samples": [
+        {
+          "frame": 768,
+          "phase": "menu_return",
+          "atlas_path": "op22_skin/huds/heroin_zero_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 784,
+          "phase": "world_after_apply",
+          "atlas_path": "op22_skin/huds/heroin_zero_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-09",
+      "profile": "heroin_zero_v2",
+      "phase": "cold",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Independent actual six native PNG contact review plus critical full-resolution persisted Heroin Zero v2 and Homyak Light. Authored zero stamina placeholder/native blank contact frame and visible independent child status/health/ammo maintained. No physical input claim; genuine original restore callbacks, native raw/CFG/official and exact warm archive separately bound.",
+      "visual_receipt": {
+        "bytes": 12971,
+        "path": "docs/WAVE29_FULL33_V3_F3309_COLD_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "e1e41197493b7a656d6901097f5b1dd4ef35e7664d1381deda2ca5e6a81a1939"
+      },
+      "native_receipt": {
+        "bytes": 9804,
+        "path": "docs/WAVE29_FULL33_V3_F3309_COLD_NATIVE_PERSIST_RESTORE_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "2b44b4b0501e698048f67a7fe37e35a19c7e680712a438f9ddba2e6f720b38a7"
+      },
+      "probe_archive": {
+        "bytes": 107580,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3309-cold-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "ebef23a11d5cfea5573c7d32142bd7272a9072144b73616bdea52421bdb7b457"
+      },
+      "actual_target_observations": 5,
+      "actual_special_rows": 5,
+      "samples": [
+        {
+          "frame": 134,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/heroin_zero_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 150,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/heroin_zero_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 342,
+          "phase": "hud_choose",
+          "atlas_path": "op22_skin/huds/heroin_zero_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 397,
+          "phase": "inv_choose",
+          "atlas_path": "op22_skin/huds/heroin_zero_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 441,
+          "phase": "resolve",
+          "atlas_path": "op22_skin/huds/heroin_zero_v2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-10",
+      "profile": "modern",
+      "phase": "warm",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Independent all10 native PNG contact review plus full-resolution Modern HUD/Homyak Medium target. Original zero transparent PDA icon preserved without suppressing actual map/health/weapon/quick refs, no unwanted image. Original callbacks, not physical mouse. Native raw/CFG/official separately bound.",
+      "visual_receipt": {
+        "bytes": 17839,
+        "path": "docs/WAVE29_FULL33_V3_F3310_WARM_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "0dda2fb54887744c70f064bf6055d870f226b4c96b356e19ac91257613925d58"
+      },
+      "native_receipt": {
+        "bytes": 12202,
+        "path": "docs/WAVE29_FULL33_V3_F3310_WARM_NATIVE_CANCEL_APPLY_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "3f44748c0c31276d236e1c265686e3cb620f5594532a1c6bb6e398a886668fe5"
+      },
+      "probe_archive": {
+        "bytes": 66535,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3310-warm-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "c98518d1f07634d17188cbf289dd5b382f59eedc4bae363ad5acf5e6bf6084da"
+      },
+      "actual_target_observations": 2,
+      "actual_special_rows": 2,
+      "samples": [
+        {
+          "frame": 769,
+          "phase": "menu_return",
+          "atlas_path": "op22_skin/huds/modern/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_icon_PDA": [
+              920.0,
+              760.0,
+              920.0,
+              760.0
+            ]
+          }
+        },
+        {
+          "frame": 785,
+          "phase": "world_after_apply",
+          "atlas_path": "op22_skin/huds/modern/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_icon_PDA": [
+              920.0,
+              760.0,
+              920.0,
+              760.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-10",
+      "profile": "modern",
+      "phase": "cold",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Independent actual six cold native PNG contact review plus full-resolution persisted Modern and Homyak Medium. Original zero transparent PDA icon no unwanted image; distinct native map/vertical health, lower-left ammo and lower-right refs retained. Original callback restore, not physical mouse. Native raw/CFG/official and exact warm archive separately bound.",
+      "visual_receipt": {
+        "bytes": 12893,
+        "path": "docs/WAVE29_FULL33_V3_F3310_COLD_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "75c7525ef71292d518d234a3894cdf58c07e739822429525ee896c027fdd4fc7"
+      },
+      "native_receipt": {
+        "bytes": 9991,
+        "path": "docs/WAVE29_FULL33_V3_F3310_COLD_NATIVE_PERSIST_RESTORE_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "160f1b4deb05e06fac0ee2c46398dbdd77cc22f6b390dbef65922fb2beb97ef6"
+      },
+      "probe_archive": {
+        "bytes": 106673,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3310-cold-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "64b4f4cba6fb8142e19402219f412820329fb367b4861bdd54f33f1afec4cb43"
+      },
+      "actual_target_observations": 5,
+      "actual_special_rows": 5,
+      "samples": [
+        {
+          "frame": 135,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/modern/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_icon_PDA": [
+              920.0,
+              760.0,
+              920.0,
+              760.0
+            ]
+          }
+        },
+        {
+          "frame": 151,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/modern/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_icon_PDA": [
+              920.0,
+              760.0,
+              920.0,
+              760.0
+            ]
+          }
+        },
+        {
+          "frame": 343,
+          "phase": "hud_choose",
+          "atlas_path": "op22_skin/huds/modern/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_icon_PDA": [
+              920.0,
+              760.0,
+              920.0,
+              760.0
+            ]
+          }
+        },
+        {
+          "frame": 398,
+          "phase": "inv_choose",
+          "atlas_path": "op22_skin/huds/modern/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_icon_PDA": [
+              920.0,
+              760.0,
+              920.0,
+              760.0
+            ]
+          }
+        },
+        {
+          "frame": 442,
+          "phase": "resolve",
+          "atlas_path": "op22_skin/huds/modern/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_icon_PDA": [
+              920.0,
+              760.0,
+              920.0,
+              760.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-11",
+      "profile": "oracle_new",
+      "phase": "warm",
+      "visual_event": "ACTUAL_PHASE_PARTIAL_VISUAL",
+      "visual_scope": "PARTIAL visual HOLD specifically original Oracle authored yellow clock absent; all 10 actual PNG reviewed. Correct native V3 ammo layering, composite geometry, 8 zero atlas placeholders, native raw/CFG/official and authentic selector separately bound. Inventory actual good. No full HUD parity or entire roster claim; root scoped cold persistence only. Independent original reference confirmed authored preview clock. No source modification.",
+      "visual_receipt": {
+        "bytes": 18368,
+        "path": "docs/WAVE29_FULL33_V3_F3311_WARM_ACTUAL_VISUAL_RAW_CFG_PARTIAL.json",
+        "sha256": "66f2ba4c9f9808800e0d04824759b563e4d8320ad3b88050d76bb229a9ec2ffb"
+      },
+      "native_receipt": {
+        "bytes": 12225,
+        "path": "docs/WAVE29_FULL33_V3_F3311_WARM_NATIVE_CANCEL_APPLY_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "2bf625feb94c1e3ad10adbda512175d4c31df6d945b10b08db618c8ae188802b"
+      },
+      "probe_archive": {
+        "bytes": 66609,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3311-warm-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "d38a904256d2560d73e3a4368bd0ca11f1274bc8891e3065a14bfa32f923bc60"
+      },
+      "actual_target_observations": 2,
+      "actual_special_rows": 16,
+      "samples": [
+        {
+          "frame": 769,
+          "phase": "menu_return",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 785,
+          "phase": "world_after_apply",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-11",
+      "profile": "oracle_new",
+      "phase": "cold",
+      "visual_event": "ACTUAL_PHASE_PARTIAL_VISUAL",
+      "visual_scope": "PARTIAL Oracle original clock visual parity HOLD. All6 actual PNG reviewed; persistent original selected profile/weapon layer/8 zero region geometry and actual Default restore confirmed. Native raw/CFG/official and exact prior warm archive bound; cold scope persistence only. Independent original PE old Draw base children first then map/clock; current order inversion overlays clock. No full HUD parity PASS or physical input claim.",
+      "visual_receipt": {
+        "bytes": 13378,
+        "path": "docs/WAVE29_FULL33_V3_F3311_COLD_ACTUAL_VISUAL_RAW_CFG_PARTIAL.json",
+        "sha256": "2b6fd4e02bfd63b715480520eef2518f8f18a0a8bc0c2edfb1dbf6301e814183"
+      },
+      "native_receipt": {
+        "bytes": 9926,
+        "path": "docs/WAVE29_FULL33_V3_F3311_COLD_NATIVE_PERSIST_RESTORE_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "c26c882333d7fcde6eb070d462593158f13ede6030f1c18c089f2b6b20478031"
+      },
+      "probe_archive": {
+        "bytes": 106779,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3311-cold-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "c5d4eb03c330314cc05d1199cb7ee3718ba13e05d55195658d2251bc2d27139f"
+      },
+      "actual_target_observations": 5,
+      "actual_special_rows": 40,
+      "samples": [
+        {
+          "frame": 134,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 150,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 341,
+          "phase": "hud_choose",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 396,
+          "phase": "inv_choose",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 440,
+          "phase": "resolve",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-12",
+      "profile": "overhaul",
+      "phase": "warm",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Actual Overhaul HUD and Project X Light original preview, Cancel and Apply, yellow clock and readable ammo; no forced radiation/other positive warnings, no physical-input claim.",
+      "visual_receipt": {
+        "bytes": 17099,
+        "path": "docs/WAVE29_FULL33_V3_F3312_WARM_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "119764f2cf53a3c745416dc6c7cfb08c61c59ad877fcf045339e55f9a6760375"
+      },
+      "native_receipt": {
+        "bytes": 12218,
+        "path": "docs/WAVE29_FULL33_V3_F3312_WARM_NATIVE_CANCEL_APPLY_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "f62c615219cdf8c3fb8563645e12d8c6b7e1da395d78c0cdc2dc12f1e2d0a9ba"
+      },
+      "probe_archive": {
+        "bytes": 66707,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3312-warm-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "5fd69aa23bf8fca7bb1a28e863fa72d32e34a2bc6f743e99145c85f3fa2c2fb2"
+      },
+      "actual_target_observations": 2,
+      "actual_special_rows": 12,
+      "samples": [
+        {
+          "frame": 768,
+          "phase": "menu_return",
+          "atlas_path": "op22_skin/huds/overhaul/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 784,
+          "phase": "world_after_apply",
+          "atlas_path": "op22_skin/huds/overhaul/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-12",
+      "profile": "overhaul",
+      "phase": "cold",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Actual Overhaul/Project X Light native persisted on cold process then original Default HUD/Medium restored; yellow clock and ammo visually confirmed. No physical input claim.",
+      "visual_receipt": {
+        "bytes": 12387,
+        "path": "docs/WAVE29_FULL33_V3_F3312_COLD_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "11e6979128cf4e3f2a2b8da1cd9e2165da5a1df224dca0865b59b07a69459969"
+      },
+      "native_receipt": {
+        "bytes": 9771,
+        "path": "docs/WAVE29_FULL33_V3_F3312_COLD_NATIVE_PERSIST_RESTORE_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "6a59f3fd97152ea2af2e760f5e45626b8c26eab31b75a30f29e70ad246450f3f"
+      },
+      "probe_archive": {
+        "bytes": 107149,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3312-cold-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "f71d96644b6beb1eda95f79e10cbd43f2e1fa1a77b2d88b7c45185b6e9c74a57"
+      },
+      "actual_target_observations": 5,
+      "actual_special_rows": 30,
+      "samples": [
+        {
+          "frame": 133,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/overhaul/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 149,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/overhaul/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 340,
+          "phase": "hud_choose",
+          "atlas_path": "op22_skin/huds/overhaul/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 395,
+          "phase": "inv_choose",
+          "atlas_path": "op22_skin/huds/overhaul/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 439,
+          "phase": "resolve",
+          "atlas_path": "op22_skin/huds/overhaul/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-13",
+      "profile": "overhaul_2",
+      "phase": "warm",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Independent actual 10 native PNG contact sheet review plus full-resolution target HUD and inventory. Original Overhaul 2 visible clock, health/quick/ammo and transparent original six zero atlas regions preserved, same already-qualified Default Medium inventory retained. Original callback lifecycle not physical mouse. Native raw/CFG/official separately bound. No claim all gameplay states or positive PDA contacts.",
+      "visual_receipt": {
+        "bytes": 18318,
+        "path": "docs/WAVE29_FULL33_V3_F3313_WARM_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "88a99960ec017b0f69413e019ee2f78d5e8eb0cff84e149ba441ee621f9d32a5"
+      },
+      "native_receipt": {
+        "bytes": 12225,
+        "path": "docs/WAVE29_FULL33_V3_F3313_WARM_NATIVE_CANCEL_APPLY_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "0252a794b82ffcfc0aed29a8ba6dede5d31d3f5ad06d7c9bc6b07fddb38ea1ce"
+      },
+      "probe_archive": {
+        "bytes": 66733,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3313-warm-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "fadc6b0036c1a0e798d2b7184f792c9b2b07f9b8787cc0da0fe2570409ee1947"
+      },
+      "actual_target_observations": 2,
+      "actual_special_rows": 12,
+      "samples": [
+        {
+          "frame": 769,
+          "phase": "menu_return",
+          "atlas_path": "op22_skin/huds/overhaul_2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 785,
+          "phase": "world_after_apply",
+          "atlas_path": "op22_skin/huds/overhaul_2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-13",
+      "profile": "overhaul_2",
+      "phase": "cold",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Independent actual 6 native PNG contact sheet review plus full-resolution target HUD and inventory and restored Default HUD/inventory. Original Overhaul 2 visible clock, health/quick/ammo and transparent original six zero atlas regions preserved, same already-qualified Default Medium inventory retained. Original callback lifecycle not physical mouse. Native raw/CFG/official separately bound. No claim all gameplay states or positive PDA contacts.",
+      "visual_receipt": {
+        "bytes": 13205,
+        "path": "docs/WAVE29_FULL33_V3_F3313_COLD_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "02a0b51f944ef3148e65fb4579e5b724ca7d8815d5d9b89eb18361f3165a4c56"
+      },
+      "native_receipt": {
+        "bytes": 9782,
+        "path": "docs/WAVE29_FULL33_V3_F3313_COLD_NATIVE_PERSIST_RESTORE_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "fb489fb89dc6462ef0b1a16ea83ccbd04a5ec7b89feddee8ae34690d0d1015dc"
+      },
+      "probe_archive": {
+        "bytes": 107213,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3313-cold-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "7338809100f633eb97f7a33b9061464e8044df350ecba11208ced5b158e808d6"
+      },
+      "actual_target_observations": 5,
+      "actual_special_rows": 30,
+      "samples": [
+        {
+          "frame": 134,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/overhaul_2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 150,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/overhaul_2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 341,
+          "phase": "hud_choose",
+          "atlas_path": "op22_skin/huds/overhaul_2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 396,
+          "phase": "inv_choose",
+          "atlas_path": "op22_skin/huds/overhaul_2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 440,
+          "phase": "resolve",
+          "atlas_path": "op22_skin/huds/overhaul_2/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-14",
+      "profile": "overhaul_light",
+      "phase": "warm",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Actual Overhaul Light authored minimal HUD; status HP/armor/radiation intentionally offscreen via original source, not a missing-widget defect. Actual Default Medium unchanged, original callback lifecycle only.",
+      "visual_receipt": {
+        "bytes": 16378,
+        "path": "docs/WAVE29_FULL33_V3_F3314_WARM_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "8765c93ee4cf49a6e2473d14737f8be91fbee334130bae0a0e4c4b38db6e1590"
+      },
+      "native_receipt": {
+        "bytes": 12245,
+        "path": "docs/WAVE29_FULL33_V3_F3314_WARM_NATIVE_CANCEL_APPLY_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "216259bd2623078278d44a12ca8080ba0eac8a7565cb1c33d461eba0e2f0566d"
+      },
+      "probe_archive": {
+        "bytes": 66821,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3314-warm-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "d06ac3aab588152a89a27b2777a43a52d8048c293b68e047221e6c1b5d9df097"
+      },
+      "actual_target_observations": 2,
+      "actual_special_rows": 12,
+      "samples": [
+        {
+          "frame": 768,
+          "phase": "menu_return",
+          "atlas_path": "op22_skin/huds/overhaul_light/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 782,
+          "phase": "world_after_apply",
+          "atlas_path": "op22_skin/huds/overhaul_light/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-14",
+      "profile": "overhaul_light",
+      "phase": "cold",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Actual persisted Overhaul Light/default_medium then original default HUD restore. Authored offscreen HP/armor/rad intentional, yellow clock and ammo visible. No physical input claim.",
+      "visual_receipt": {
+        "bytes": 12450,
+        "path": "docs/WAVE29_FULL33_V3_F3314_COLD_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "879310dacfacc73448e8336c4d670cfcaedaaee24a2561e6411b004c274ade9e"
+      },
+      "native_receipt": {
+        "bytes": 10040,
+        "path": "docs/WAVE29_FULL33_V3_F3314_COLD_NATIVE_PERSIST_RESTORE_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "720254663e8455960247f9f6d5ebbd18498a0c9357f2c065ef226aa2081c2e35"
+      },
+      "probe_archive": {
+        "bytes": 107397,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3314-cold-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "5c30b5f1fed6bdf338d2c69303e5ccebd727dfab30375738bab751a2f1887be8"
+      },
+      "actual_target_observations": 5,
+      "actual_special_rows": 30,
+      "samples": [
+        {
+          "frame": 134,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/overhaul_light/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 150,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/overhaul_light/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 341,
+          "phase": "hud_choose",
+          "atlas_path": "op22_skin/huds/overhaul_light/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 396,
+          "phase": "inv_choose",
+          "atlas_path": "op22_skin/huds/overhaul_light/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 440,
+          "phase": "resolve",
+          "atlas_path": "op22_skin/huds/overhaul_light/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-16",
+      "profile": "stalker_shoc",
+      "phase": "warm",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Actual original Stalker SHoC native visual and unchanged original Default Medium, selector Cancel/Apply. Transparent zero placeholders retained, black empty PDA contact frame expected zero count, no nonempty artifact/armor/rad claim or physical input.",
+      "visual_receipt": {
+        "bytes": 17310,
+        "path": "docs/WAVE29_FULL33_V3_F3316_WARM_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "c3e5dd46e2a0c71f6dda241a1726dc00abb941b892bd781ae7e8c0770b62982f"
+      },
+      "native_receipt": {
+        "bytes": 12235,
+        "path": "docs/WAVE29_FULL33_V3_F3316_WARM_NATIVE_CANCEL_APPLY_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "a5bdd2d847041767ade53659e368c7fb5e52530420045fa813ffb644e3274dd2"
+      },
+      "probe_archive": {
+        "bytes": 66677,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3316-warm-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "bf83f351f3c0ea918d91469c734a99b43ff5126492bdda4a160a7db55e55ae31"
+      },
+      "actual_target_observations": 2,
+      "actual_special_rows": 12,
+      "samples": [
+        {
+          "frame": 769,
+          "phase": "menu_return",
+          "atlas_path": "op22_skin/huds/stalker_shoc/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 785,
+          "phase": "world_after_apply",
+          "atlas_path": "op22_skin/huds/stalker_shoc/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-16",
+      "profile": "stalker_shoc",
+      "phase": "cold",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "Actual persisted original Stalker SHoC native visual and unchanged Default Medium, restored original default HUD. Transparent placeholders do not fabricate warnings, no nonempty artifact/armor/radiation or physical input claim.",
+      "visual_receipt": {
+        "bytes": 12490,
+        "path": "docs/WAVE29_FULL33_V3_F3316_COLD_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "1a0ec649ea830d36a91926ff8a5e301441038f41282d63f6ad4ba21e576554b4"
+      },
+      "native_receipt": {
+        "bytes": 10028,
+        "path": "docs/WAVE29_FULL33_V3_F3316_COLD_NATIVE_PERSIST_RESTORE_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "9c91c9907acc847a4583ff5b04d6f2d47346903e491435bfe18bc055fa494c92"
+      },
+      "probe_archive": {
+        "bytes": 106955,
+        "path": ".local/reports/runtime/wave29-full33-v3-f3316-cold-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "295aa0e98401901305c4d6f22eedd83947003fba0ac7afee6d1adfd88988871d"
+      },
+      "actual_target_observations": 5,
+      "actual_special_rows": 30,
+      "samples": [
+        {
+          "frame": 133,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/stalker_shoc/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 149,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/stalker_shoc/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 340,
+          "phase": "hud_choose",
+          "atlas_path": "op22_skin/huds/stalker_shoc/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 395,
+          "phase": "inv_choose",
+          "atlas_path": "op22_skin/huds/stalker_shoc/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 439,
+          "phase": "resolve",
+          "atlas_path": "op22_skin/huds/stalker_shoc/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shk_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Actual exact registry paths and serialized rects incl native zero-size/OOB, no fallback/clamp. Visual receipt scope separate; does not prove all game states, actual old positive contact or full normal qualification.",
+  "verifier_sha256": "451d7cbd36cdecc5cfc87e7eb3eab889c050abe7e5c1ddfba06478e9094fe35c"
+}

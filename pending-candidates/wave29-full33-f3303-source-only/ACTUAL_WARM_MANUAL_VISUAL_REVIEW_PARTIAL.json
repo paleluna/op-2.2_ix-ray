@@ -1,0 +1,68 @@
+{
+  "case": "F33-03",
+  "mode": "warm",
+  "reviewer": "max_trade_native",
+  "scope": "PARTIAL visual: exact original selector, atlas, geometry, raw and cfg verified; all10 actual screenshots reviewed, 8 unique. CoP v3 ammo panel extremely faint unlike authored preview. HOLD original visual parity; cold authorized solely persistence/restore, no physical-input, nonempty quick or whole roster claim. No source changes.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "dceef216f38910d418e167e00a63cf93e708ade028870ad178f0af233ac95276",
+      "visual_reviewed": true,
+      "visual_observation": "Default actual framed map and yellow08:22, quick panel underneath, original weapon health corners."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "eaeb3a7dc84107d93072baec3f806b6703f758103c282f70d9ccfeecc59fcfed",
+      "visual_reviewed": true,
+      "visual_observation": "Default Medium real center weapon cards, partial red and green bars, bottom bag actual items and7.5/80 40RU."
+    },
+    {
+      "label": "cancel_hud_preview",
+      "sha256": "4b5f5c9335ab8c9e79d4c45008fe77b5af7cedf656923df7979e8144d3099707",
+      "visual_reviewed": true,
+      "visual_observation": "Native CoP version3 selected row + original profile artwork/description. Authored preview ammo type/icon/count clearly legible."
+    },
+    {
+      "label": "cancel_inventory_preview",
+      "sha256": "a2d82767e11e20cd16044c04b1463a6307ebf1ac85da63b7f1bc6ea568cc7011",
+      "visual_reviewed": true,
+      "visual_observation": "Native Alternative Medium row/caption, original mid-tone panel preview, weapons right and wide bottom bag."
+    },
+    {
+      "label": "cancel_hud",
+      "sha256": "8a041c216e6337850ffa99c4cd1e90125fff7f5d8be80e71a4e3045445c68bed",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel actual Default HUD restored, yellow08:23, original named save notification, ammo2/15 visible."
+    },
+    {
+      "label": "cancel_inventory",
+      "sha256": "a087362744b9473b6c4e745b87e6acb1d30308dea416dd4694e84bbc16fb3cec",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel Default Medium actual center weapon and same item visible order/count/condition,7.5/80 40RU."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "4b5f5c9335ab8c9e79d4c45008fe77b5af7cedf656923df7979e8144d3099707",
+      "visual_reviewed": true,
+      "visual_observation": "Exact byte-identical actual second CoP v3 preview to reviewed #4, new request frame/epoch."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "a2d82767e11e20cd16044c04b1463a6307ebf1ac85da63b7f1bc6ea568cc7011",
+      "visual_reviewed": true,
+      "visual_observation": "Exact byte-identical actual second Alternative Medium preview to reviewed #5, new frame/epoch."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "6d87bf387f258eec1380a989ec361daf624d60699a17632bb0276ba6fefa02ab",
+      "visual_reviewed": true,
+      "visual_observation": "Actual CoP v3 round map, white08:23, five bottom-left quicks, segmented red HP correct. Ammo type/count2/15 and shell icon extremely faint beneath dark translucent panel unlike source preview; HOLD legibility pending exact old render/alpha investigation. Native actual geometry and atlas passed; not full visual parity."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "d27baf9947a8522b8322bc98086dc45c2b9e8aca0b94fb9b043c1af62ee80693",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Alternative Medium correct moderate dark tone between Light and Dark, large left actor frame, weapons right, wide bottom bag, same items, conditions and7.5/80 40RU."
+    }
+  ]
+}

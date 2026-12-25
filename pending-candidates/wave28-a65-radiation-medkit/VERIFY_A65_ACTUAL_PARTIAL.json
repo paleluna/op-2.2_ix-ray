@@ -1,0 +1,86 @@
+{
+  "seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+  "registry_objects": 33252,
+  "actor_position": [
+    -35.56383514404297,
+    -10.14545726776123,
+    -68.10038757324219
+  ],
+  "actor_health": 0.46146851778030396,
+  "actor_graph": 111,
+  "raw_actor_client_prefix": "020117ef683f000000000000803f0000803f000000000040",
+  "actor_original_items": {
+    "1": "device_torch",
+    "2": "device_pda",
+    "45821": "wpn_pm",
+    "46346": "bandage",
+    "46344": "medkit",
+    "6099": "ammo_9x18_fmj",
+    "6098": "ammo_20x76_buck",
+    "46345": "bandage",
+    "46343": "ammo_12x70_buck",
+    "46848": "medkit",
+    "6034": "wpn_toz34_short",
+    "6033": "wpn_pm",
+    "39194": "ammo_12x76_dart",
+    "39193": "ammo_9x18_pmm",
+    "39195": "bandage",
+    "39196": "energy_drink",
+    "39198": "beer_a"
+  },
+  "graph_sha256": "5c7a14b0797150e1770767b7a02609acc84ca20babfd7acf94a566eed00fc35d",
+  "same_map_static_known_monsters_nearest": [
+    [
+      47.43337970957049,
+      6038,
+      "dog_weak",
+      "esc_dog_weak_0012",
+      76
+    ],
+    [
+      48.84434796427073,
+      6039,
+      "dog_weak",
+      "esc_dog_weak_0013",
+      76
+    ],
+    [
+      101.78321117899567,
+      6344,
+      "boar_weak",
+      "esc_boar_weak",
+      73
+    ],
+    [
+      104.18723810686537,
+      6345,
+      "boar_weak",
+      "esc_boar_weak_0003",
+      73
+    ]
+  ],
+  "limitation": "Native saved positions only, live hazard/hostility/condition gate still mandatory; do not infer safety from static state.",
+  "status": "PARTIAL fixture not conclusive",
+  "native_medkit_consumption_pass": true,
+  "medkit_readback": [
+    [
+      "46344",
+      "46848",
+      "0.4654568",
+      "0.7655904",
+      "0.3001335"
+    ]
+  ],
+  "windows": [],
+  "terminal": [
+    "SIGNED_EXPOSURE_PARTIAL reason=probe_error_[string \"op22_a37_radiation\"]:165: attempt to call method 'story_id' (a nil value) sources_zeroed=true no_save=true no_actor_setters=true"
+  ],
+  "probe_sha256": "ceff2b75c5ad177e2f3d69a1e8a265f8c19735700cf6b3754082db1a6bfea74e",
+  "autopause_sha256": "59616cf7febc961daf8f9f54ab43daa79c19d4ba6c38fb23bf57f1d2bda809ab",
+  "original_seed_unchanged": true,
+  "isolated_seed_unchanged": true,
+  "files_in_isolated_save_dir": [
+    "radiation_probe_seed.scop"
+  ],
+  "limitations": "Require root independently verified natural process exit and real game log; scripted synthetic in-game source identities only, not story acquisition, broad radiation, or save-load contract. Fixture issues no save command; any authored autosave remains isolated."
+}

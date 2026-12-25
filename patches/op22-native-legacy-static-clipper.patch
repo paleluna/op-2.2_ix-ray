@@ -1,0 +1,71 @@
+--- a/src/xrUI/Widgets/UIStatic.h
++++ b/src/xrUI/Widgets/UIStatic.h
+@@ -38,6 +38,7 @@
+ 	lanim_cont_xf			m_lanim_xform;
+ 	void					EnableHeading_int		(bool b)				{m_bHeading = b;}
+ 	CUIVectorBinding _svgBinding;
++	bool m_legacyClipper = false;
+ 	shared_str SvgRasterFile;
+ 	SVGTintRGBA SvgRasterTint;
+ 	Frect SvgRasterRect{};
+@@ -51,6 +52,10 @@
+ 	virtual					~CUIStatic				();
+ 
+ 	virtual void			Draw					();
++    // Legacy OP widget clipping is opt-in per instance, independent of texture UVs.
++    void ClipperOn() { m_legacyClipper = true; }
++    void ClipperOff() { m_legacyClipper = false; }
++    bool GetClipperState() const { return m_legacyClipper; }
+ 	virtual void			Update					();
+ 	virtual void			OnFocusLost				();
+ 	bool InitTexture(const char* raster_texture_name, const char* svg_texture_name) override;
+--- a/src/xrUI/Widgets/UIStatic.cpp
++++ b/src/xrUI/Widgets/UIStatic.cpp
+@@ -192,6 +192,35 @@
+ 
+ void CUIStatic::Draw()
+ {
++    // Legacy OP defaults to own absolute bounds intersected with its immediate
++    // parent. Compute during Draw: scripts may enable clipping before AttachChild.
++    // The existing UI scissor stack intersects the screen and any outer clip.
++    const bool clipActive = m_legacyClipper && UI().m_currentPointType != IUIRender::pttLIT;
++    if (clipActive)
++    {
++        Frect own;
++        GetAbsoluteRect(own);
++        // Nonfinite own geometry cannot be safely submitted even under a zero clip.
++        if (!_valid(own)) return;
++        Frect clip = own;
++        if (!own.valide())
++            clip.null();
++        else if (CUIWindow* parent = GetParent())
++        {
++            Frect parentRect;
++            parent->GetAbsoluteRect(parentRect);
++            if (!_valid(parentRect) || !parentRect.valide() ||
++                !clip.intersection(own, parentRect) || !clip.valide())
++                clip.null();
++        }
++        // An empty clip uses the native zero-area scissor, not an unrestricted draw.
++        UI().PushScissor(clip);
++    }
++    struct ScopedLegacyClip
++    {
++        bool active;
++        ~ScopedLegacyClip() { if (active) UI().PopScissor(); }
++    } clipScope{clipActive};
+ 	DrawTexture();
+ 	inherited::Draw();
+ 	DrawText();
+--- a/src/xrUI/Widgets/UIStatic_script.cpp
++++ b/src/xrUI/Widgets/UIStatic_script.cpp
+@@ -70,6 +70,9 @@
+             self->SetTextureRect(rect);
+         })
+         .def("GetOriginalRect",		&CUIStatic::GetTextureRect_script)
++        .def("ClipperOn", &CUIStatic::ClipperOn)
++        .def("ClipperOff", &CUIStatic::ClipperOff)
++        .def("GetClipperState", &CUIStatic::GetClipperState)
+ 
+ 		.def("SetStretchTexture",	&CUIStatic::SetStretchTexture)
+         .def("GetStretchTexture",	&CUIStatic::GetStretchTexture)

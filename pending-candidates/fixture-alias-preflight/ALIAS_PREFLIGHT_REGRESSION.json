@@ -1,0 +1,771 @@
+{
+  "status": "PASS_EXACT_STATIC_ALIAS_REGRESSION",
+  "checker_sha256": "e1a338cbb616acb33db424807f256dcf906d9685ee131d085fe320bc2719087a",
+  "v1_sha256": "2eb1e77ff5caf6fdd42a53fc98b5c5a7e3063dade481a47576ec7451bb76afe2",
+  "cases": [
+    {
+      "relative_manifest": "wave27-a56-safe-close-encoding-diag/manifest.sealed.json",
+      "actual_cli_exit": 1,
+      "status": "FAIL",
+      "manifest": "manifest.sealed.json",
+      "manifest_sha256": "d0052d284a8f9e759810c8c09f1499a9ac16394c8a0c25995e5f83b0a8a8f712",
+      "aliases": {
+        "app": "_appdata_ixray_wave27_safestorage_a56",
+        "scripts": "_op22_wave27_safestorage_scripts_a56",
+        "config": "_op22_wave27_safestorage_configs_a56"
+      },
+      "fsgame_sha256": "10156f8bba3ffd0fb43f2afd28c841c29e111fdbd45b8c476a2709b9c48c6915",
+      "lua_postimages": 6,
+      "legacy_patch_checks": [],
+      "triple_guard_modules": [
+        "op22_a34_autopause.script"
+      ],
+      "checked": [
+        {
+          "file": "autopause.script",
+          "sha256": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+          "literal_kinds": []
+        },
+        {
+          "file": "___ixr_engine_callbacks.script",
+          "sha256": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+          "literal_kinds": []
+        },
+        {
+          "file": "binders/bind_actor.script",
+          "sha256": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+          "literal_kinds": []
+        },
+        {
+          "file": "nsafe/safe_storageviewer.script",
+          "sha256": "445f51550781c817ff205e6be0675bb170eb1a0a2fbc25fd57b97242a428e7fc",
+          "literal_kinds": []
+        },
+        {
+          "file": "op22_a34_autopause.script",
+          "sha256": "96b0cd99d3339f90caebb246a6d94420782087cd3aad29794f398cbb090e4f19",
+          "literal_kinds": [
+            "app",
+            "config",
+            "scripts"
+          ]
+        },
+        {
+          "file": "op22_a34_safe_storage.script",
+          "sha256": "d027b4e41f5b33d24dced08926a8061300b2b527c7e16753b91c9b353d4226dc",
+          "literal_kinds": [
+            "app"
+          ]
+        }
+      ],
+      "literals": [
+        {
+          "file": "op22_a34_autopause.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave27_safestorage_a56"
+        },
+        {
+          "file": "op22_a34_autopause.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave26_safestorage_scripts_a54"
+        },
+        {
+          "file": "op22_a34_autopause.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave26_safestorage_configs_a54"
+        },
+        {
+          "file": "op22_a34_safe_storage.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave27_safestorage_a56"
+        }
+      ],
+      "errors": [
+        {
+          "file": "op22_a34_autopause.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave26_safestorage_scripts_a54",
+          "expected": "_op22_wave27_safestorage_scripts_a56"
+        },
+        {
+          "file": "op22_a34_autopause.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave26_safestorage_configs_a54",
+          "expected": "_op22_wave27_safestorage_configs_a56"
+        }
+      ],
+      "warnings": [],
+      "scope": "listed exact Lua postimages and fsgame only, legacy patch additions if declared; static literals, not dynamically assembled aliases or runtime behavior"
+    },
+    {
+      "relative_manifest": "wave27-a56b-safe-close-encoding-diag/manifest.sealed.json",
+      "actual_cli_exit": 0,
+      "status": "PASS",
+      "manifest": "manifest.sealed.json",
+      "manifest_sha256": "fac3f95029b24e8b759e76992dd06924e230027a03863e4aa19d51dc518cfe1c",
+      "aliases": {
+        "app": "_appdata_ixray_wave27_safestorage_a56b",
+        "scripts": "_op22_wave27_safestorage_scripts_a56b",
+        "config": "_op22_wave27_safestorage_configs_a56b"
+      },
+      "fsgame_sha256": "115d342ab13dd9ebdb64332ba4518c028b97ab8a9b708612b3845047c60daed8",
+      "lua_postimages": 6,
+      "legacy_patch_checks": [],
+      "triple_guard_modules": [
+        "op22_a34_autopause.script"
+      ],
+      "checked": [
+        {
+          "file": "autopause.script",
+          "sha256": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+          "literal_kinds": []
+        },
+        {
+          "file": "___ixr_engine_callbacks.script",
+          "sha256": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+          "literal_kinds": []
+        },
+        {
+          "file": "binders/bind_actor.script",
+          "sha256": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+          "literal_kinds": []
+        },
+        {
+          "file": "nsafe/safe_storageviewer.script",
+          "sha256": "445f51550781c817ff205e6be0675bb170eb1a0a2fbc25fd57b97242a428e7fc",
+          "literal_kinds": []
+        },
+        {
+          "file": "op22_a34_autopause.script",
+          "sha256": "108f6fa36aca356acec4013fdb525f49a09472822997501e96c187a72602e400",
+          "literal_kinds": [
+            "app",
+            "config",
+            "scripts"
+          ]
+        },
+        {
+          "file": "op22_a34_safe_storage.script",
+          "sha256": "5d2cf81c6935149b30740b0c8c2f18c00dd4fa0c602b59e880382597dee53c64",
+          "literal_kinds": [
+            "app"
+          ]
+        }
+      ],
+      "literals": [
+        {
+          "file": "op22_a34_autopause.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave27_safestorage_a56b"
+        },
+        {
+          "file": "op22_a34_autopause.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave27_safestorage_scripts_a56b"
+        },
+        {
+          "file": "op22_a34_autopause.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave27_safestorage_configs_a56b"
+        },
+        {
+          "file": "op22_a34_safe_storage.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave27_safestorage_a56b"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "scope": "listed exact Lua postimages and fsgame only, legacy patch additions if declared; static literals, not dynamically assembled aliases or runtime behavior"
+    },
+    {
+      "relative_manifest": "wave27-native-trade-a55/A55_NATIVE_TRADE_MANIFEST.json",
+      "actual_cli_exit": 1,
+      "status": "FAIL",
+      "manifest": "A55_NATIVE_TRADE_MANIFEST.json",
+      "manifest_sha256": "6a4db3a27c909bfcf6cffcc9a273a742e0a6059f791dcc002ff78e6a05162a11",
+      "aliases": {
+        "app": "_appdata_ixray_wave27_tradeprobe_a55",
+        "scripts": "_op22_wave27_tradeprobe_scripts_a55",
+        "config": "_op22_wave27_tradeprobe_configs_a55"
+      },
+      "fsgame_sha256": "577562cd086af9cb3a23f038d11d580906a81863795b9f1cfda1419f3289ed61",
+      "lua_postimages": 5,
+      "legacy_patch_checks": [],
+      "triple_guard_modules": [
+        "op22_a55_autopause.script",
+        "op22_a55_native_trade.script"
+      ],
+      "checked": [
+        {
+          "file": "autopause.script",
+          "sha256": "affe74fc7e67432e18e074c3e49745c2a90177022ed8d38b99b04724ebcb1c34",
+          "literal_kinds": []
+        },
+        {
+          "file": "___ixr_engine_callbacks.script",
+          "sha256": "ff36041913cab17b57933df2b3097b118a3512e3d73b9bf825b4a5fafd18b7ac",
+          "literal_kinds": []
+        },
+        {
+          "file": "binders/bind_actor.script",
+          "sha256": "2d063372f7d5db3bc5e53e91d6986c17bd89150c80529146d9faae9273f137be",
+          "literal_kinds": []
+        },
+        {
+          "file": "op22_a55_autopause.script",
+          "sha256": "f53ef6dbd594ad86ee9571f7a152dfbb2d2ac77390a5e3ca046b208ea491a17a",
+          "literal_kinds": [
+            "app",
+            "config",
+            "scripts"
+          ]
+        },
+        {
+          "file": "op22_a55_native_trade.script",
+          "sha256": "3a10bd3ba9d698d963b28eb5d89b54d9e2107e5ad6c8a53082ff7b7395fb9ed0",
+          "literal_kinds": [
+            "app",
+            "config",
+            "scripts"
+          ]
+        }
+      ],
+      "literals": [
+        {
+          "file": "op22_a55_autopause.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave27_tradeprobe_a55"
+        },
+        {
+          "file": "op22_a55_autopause.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave24_tradeprobe_scripts_a55"
+        },
+        {
+          "file": "op22_a55_autopause.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave24_tradeprobe_configs_a55"
+        },
+        {
+          "file": "op22_a55_native_trade.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave27_tradeprobe_a55"
+        },
+        {
+          "file": "op22_a55_native_trade.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave24_tradeprobe_scripts_a55"
+        },
+        {
+          "file": "op22_a55_native_trade.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave24_tradeprobe_configs_a55"
+        }
+      ],
+      "errors": [
+        {
+          "file": "fsgame_wave27_tradeprobe_a55.ltx",
+          "line": 27,
+          "kind": "$game_scripts$",
+          "actual": "_op22_wave24_tradeprobe_scripts_a55",
+          "expected": "_op22_wave27_tradeprobe_scripts_a55"
+        },
+        {
+          "file": "fsgame_wave27_tradeprobe_a55.ltx",
+          "line": 20,
+          "kind": "$game_config$",
+          "actual": "_op22_wave24_tradeprobe_configs_a55",
+          "expected": "_op22_wave27_tradeprobe_configs_a55"
+        },
+        {
+          "file": "fsgame_wave27_tradeprobe_a55.ltx",
+          "line": 20,
+          "kind": "config",
+          "actual": "_op22_wave24_tradeprobe_configs_a55",
+          "expected": "_op22_wave27_tradeprobe_configs_a55"
+        },
+        {
+          "file": "fsgame_wave27_tradeprobe_a55.ltx",
+          "line": 27,
+          "kind": "scripts",
+          "actual": "_op22_wave24_tradeprobe_scripts_a55",
+          "expected": "_op22_wave27_tradeprobe_scripts_a55"
+        },
+        {
+          "file": "op22_a55_autopause.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave24_tradeprobe_scripts_a55",
+          "expected": "_op22_wave27_tradeprobe_scripts_a55"
+        },
+        {
+          "file": "op22_a55_autopause.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave24_tradeprobe_configs_a55",
+          "expected": "_op22_wave27_tradeprobe_configs_a55"
+        },
+        {
+          "file": "op22_a55_native_trade.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave24_tradeprobe_scripts_a55",
+          "expected": "_op22_wave27_tradeprobe_scripts_a55"
+        },
+        {
+          "file": "op22_a55_native_trade.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave24_tradeprobe_configs_a55",
+          "expected": "_op22_wave27_tradeprobe_configs_a55"
+        }
+      ],
+      "warnings": [],
+      "scope": "listed exact Lua postimages and fsgame only, legacy patch additions if declared; static literals, not dynamically assembled aliases or runtime behavior"
+    },
+    {
+      "relative_manifest": "wave27-native-trade-a55b/A55B_NATIVE_TRADE_MANIFEST.json",
+      "actual_cli_exit": 0,
+      "status": "PASS",
+      "manifest": "A55B_NATIVE_TRADE_MANIFEST.json",
+      "manifest_sha256": "4b4dbbc50891e1788e4296ae6775f0d782ee60d41c2d509b2f729e6b0468c2a5",
+      "aliases": {
+        "app": "_appdata_ixray_wave27_tradeprobe_a55b",
+        "scripts": "_op22_wave27_tradeprobe_scripts_a55b",
+        "config": "_op22_wave27_tradeprobe_configs_a55b"
+      },
+      "fsgame_sha256": "3c46456969d90f2ab5b8fb49a211a913ae82ec3699cd75ed2dc220ca877d7839",
+      "lua_postimages": 5,
+      "legacy_patch_checks": [],
+      "triple_guard_modules": [
+        "op22_a55_autopause.script",
+        "op22_a55_native_trade.script"
+      ],
+      "checked": [
+        {
+          "file": "autopause.script",
+          "sha256": "affe74fc7e67432e18e074c3e49745c2a90177022ed8d38b99b04724ebcb1c34",
+          "literal_kinds": []
+        },
+        {
+          "file": "___ixr_engine_callbacks.script",
+          "sha256": "ff36041913cab17b57933df2b3097b118a3512e3d73b9bf825b4a5fafd18b7ac",
+          "literal_kinds": []
+        },
+        {
+          "file": "binders/bind_actor.script",
+          "sha256": "2d063372f7d5db3bc5e53e91d6986c17bd89150c80529146d9faae9273f137be",
+          "literal_kinds": []
+        },
+        {
+          "file": "op22_a55_autopause.script",
+          "sha256": "6491f2811d55f71bc4174c7d0bb752a6cb75bcd15cff251cdae5b8dbedda8b8d",
+          "literal_kinds": [
+            "app",
+            "config",
+            "scripts"
+          ]
+        },
+        {
+          "file": "op22_a55_native_trade.script",
+          "sha256": "f7b4432f91ed6302f40e60119d6484fc4c9849d64b9d78fd005db24721a4af74",
+          "literal_kinds": [
+            "app",
+            "config",
+            "scripts"
+          ]
+        }
+      ],
+      "literals": [
+        {
+          "file": "op22_a55_autopause.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave27_tradeprobe_a55b"
+        },
+        {
+          "file": "op22_a55_autopause.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave27_tradeprobe_scripts_a55b"
+        },
+        {
+          "file": "op22_a55_autopause.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave27_tradeprobe_configs_a55b"
+        },
+        {
+          "file": "op22_a55_native_trade.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave27_tradeprobe_a55b"
+        },
+        {
+          "file": "op22_a55_native_trade.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave27_tradeprobe_scripts_a55b"
+        },
+        {
+          "file": "op22_a55_native_trade.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave27_tradeprobe_configs_a55b"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "scope": "listed exact Lua postimages and fsgame only, legacy patch additions if declared; static literals, not dynamically assembled aliases or runtime behavior"
+    },
+    {
+      "relative_manifest": "wave25-a48-weapon-ui-sealed/manifest.json",
+      "actual_cli_exit": 0,
+      "status": "PASS",
+      "manifest": "manifest.json",
+      "manifest_sha256": "325f21c4586df6a10c2ba8f0204c3ec82081b7ecdc00c419a421798ecd378205",
+      "aliases": {
+        "app": "_appdata_ixray_wave25_weaponprobe_a48",
+        "scripts": "_op22_wave25_weaponprobe_scripts_a48",
+        "config": "_op22_wave25_weaponprobe_configs_a48"
+      },
+      "fsgame_sha256": "52a85884c0ef24896f0f360462c2851768b5588628c944cebcdcedebf43b2ab5",
+      "lua_postimages": 5,
+      "legacy_patch_checks": [],
+      "triple_guard_modules": [
+        "op22_a24b_autopause.script"
+      ],
+      "checked": [
+        {
+          "file": "autopause.script",
+          "sha256": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+          "literal_kinds": []
+        },
+        {
+          "file": "___ixr_engine_callbacks.script",
+          "sha256": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+          "literal_kinds": []
+        },
+        {
+          "file": "binders/bind_actor.script",
+          "sha256": "ec70cfdec703f106645832e702e07d7b253ecb799736efda889fc3be77ce3dd8",
+          "literal_kinds": []
+        },
+        {
+          "file": "op22_a24b_autopause.script",
+          "sha256": "8d5a518aad23171678c519ddc96b1fbd049a9674545e48d1d7039107bc5abe07",
+          "literal_kinds": [
+            "app",
+            "config",
+            "scripts"
+          ]
+        },
+        {
+          "file": "op22_a24b_weapon_lifecycle.script",
+          "sha256": "8ccca94aa60310997c90a72f258c55f214feb866517bb92df2b758c12da4b282",
+          "literal_kinds": [
+            "app"
+          ]
+        }
+      ],
+      "literals": [
+        {
+          "file": "op22_a24b_autopause.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave25_weaponprobe_a48"
+        },
+        {
+          "file": "op22_a24b_autopause.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave25_weaponprobe_scripts_a48"
+        },
+        {
+          "file": "op22_a24b_autopause.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave25_weaponprobe_configs_a48"
+        },
+        {
+          "file": "op22_a24b_weapon_lifecycle.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave25_weaponprobe_a48"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "scope": "listed exact Lua postimages and fsgame only, legacy patch additions if declared; static literals, not dynamically assembled aliases or runtime behavior"
+    },
+    {
+      "relative_manifest": "wave25-camera-state-a46/A46_CAMERA_STATE_MANIFEST.json",
+      "actual_cli_exit": 0,
+      "status": "PASS",
+      "manifest": "A46_CAMERA_STATE_MANIFEST.json",
+      "manifest_sha256": "3f8f1bfe168b241b63bcffdea825a1136eb2606fc62bb02eabc792f984627259",
+      "aliases": {
+        "app": "_appdata_ixray_wave25_cameraprobe_a46",
+        "scripts": "_op22_wave25_cameraprobe_scripts_a46",
+        "config": "_op22_wave25_cameraprobe_configs_a46"
+      },
+      "fsgame_sha256": "042334d21fb26e153e7e6a36eb3961b5933a9c483596494bab0716eaae9ce2ff",
+      "lua_postimages": 1,
+      "legacy_patch_checks": [
+        {
+          "file": "op22-gamedata-a46-camera-hooks.patch",
+          "sha256": "1c3cc9b1310521951c65e9376369cc8d48d56f9ae4e3c0a973b5d6eb908c139f",
+          "added_lines": 5,
+          "alias_tokens": 0
+        }
+      ],
+      "triple_guard_modules": [
+        "op22_a46_camera_probe.script"
+      ],
+      "checked": [
+        {
+          "file": "op22_a46_camera_probe.script",
+          "sha256": "f3eec058e544d67e81368177dfe24f7c400d91b127de774537416834d5e240b3",
+          "literal_kinds": [
+            "app",
+            "config",
+            "scripts"
+          ]
+        }
+      ],
+      "literals": [
+        {
+          "file": "op22_a46_camera_probe.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave25_cameraprobe_a46"
+        },
+        {
+          "file": "op22_a46_camera_probe.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave25_cameraprobe_scripts_a46"
+        },
+        {
+          "file": "op22_a46_camera_probe.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave25_cameraprobe_configs_a46"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "scope": "listed exact Lua postimages and fsgame only, legacy patch additions if declared; static literals, not dynamically assembled aliases or runtime behavior"
+    },
+    {
+      "relative_manifest": "wave25-completed-nil-cleanup-a52/save/manifest.pending.json",
+      "actual_cli_exit": 0,
+      "status": "PASS",
+      "manifest": "manifest.pending.json",
+      "manifest_sha256": "eb3fdbcee7c25335d10731728c5e2ef580c03300a0093b1b828138e107efd56f",
+      "aliases": {
+        "app": "_appdata_ixray_wave25_restrictorprobe_a52",
+        "scripts": "_op22_wave25_restrictorprobe_scripts_a52",
+        "config": "_op22_wave25_restrictorprobe_configs_a52"
+      },
+      "fsgame_sha256": "c908ce69dc1c4e56b7dc6ebcbcb76f78dee834ac4981231df824f3aaead5f24f",
+      "lua_postimages": 5,
+      "legacy_patch_checks": [],
+      "triple_guard_modules": [
+        "op22_restrictorprobe_a52.script",
+        "op22_a52_autopause.script"
+      ],
+      "checked": [
+        {
+          "file": "op22_restrictorprobe_a52.script",
+          "sha256": "4cf0bb65dd622bd1879095cc9ffda8d6ca38f014f4adc912cf69de19ecd2ffe0",
+          "literal_kinds": [
+            "app",
+            "config",
+            "scripts"
+          ]
+        },
+        {
+          "file": "autopause.script",
+          "sha256": "d6edada0e964e35aeb1f55af6d1f5dd1c31a23045f7a141ec9ec936f07053fe7",
+          "literal_kinds": []
+        },
+        {
+          "file": "___ixr_engine_callbacks.script",
+          "sha256": "085e2ec46c30ab3cd46e1a4fa331558ad493f8cf68eb29d2f92195e341ff24f7",
+          "literal_kinds": []
+        },
+        {
+          "file": "op22_a52_autopause.script",
+          "sha256": "ed2b4c5f908d23b06b2b45812a1fad4a4cde430c0ba0cede595d940ec037a434",
+          "literal_kinds": [
+            "app",
+            "config",
+            "scripts"
+          ]
+        },
+        {
+          "file": "binders/bind_actor.script",
+          "sha256": "f184e4eaa0f15951fa806c32048dab89af5e6dc11795fee1b421fc193243dc79",
+          "literal_kinds": []
+        }
+      ],
+      "literals": [
+        {
+          "file": "op22_restrictorprobe_a52.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave25_restrictorprobe_a52"
+        },
+        {
+          "file": "op22_restrictorprobe_a52.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave25_restrictorprobe_scripts_a52"
+        },
+        {
+          "file": "op22_restrictorprobe_a52.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave25_restrictorprobe_configs_a52"
+        },
+        {
+          "file": "op22_a52_autopause.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave25_restrictorprobe_a52"
+        },
+        {
+          "file": "op22_a52_autopause.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave25_restrictorprobe_scripts_a52"
+        },
+        {
+          "file": "op22_a52_autopause.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave25_restrictorprobe_configs_a52"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "scope": "listed exact Lua postimages and fsgame only, legacy patch additions if declared; static literals, not dynamically assembled aliases or runtime behavior"
+    },
+    {
+      "relative_manifest": "wave25-completed-nil-cleanup-a52/cold/manifest.pending.json",
+      "actual_cli_exit": 0,
+      "status": "PASS",
+      "manifest": "manifest.pending.json",
+      "manifest_sha256": "f3f4168826fa9004d9d96fbb021a6f0c73f91914b05bb4de2299f3186091a508",
+      "aliases": {
+        "app": "_appdata_ixray_wave25_restrictorprobe_a52cold",
+        "scripts": "_op22_wave25_restrictorprobe_scripts_a52cold",
+        "config": "_op22_wave25_restrictorprobe_configs_a52cold"
+      },
+      "fsgame_sha256": "3bec7323410d6aa13aeff6c0c86e8ca1c2a468bd22d202f41d385a0bebc38b32",
+      "lua_postimages": 5,
+      "legacy_patch_checks": [],
+      "triple_guard_modules": [
+        "op22_restrictorprobe_a52.script",
+        "op22_a52cold_autopause.script"
+      ],
+      "checked": [
+        {
+          "file": "op22_restrictorprobe_a52.script",
+          "sha256": "7e4b05740234039cf9b126b7b80846ccc8e42dd9488d9edce21aa2fe1fe8611d",
+          "literal_kinds": [
+            "app",
+            "config",
+            "scripts"
+          ]
+        },
+        {
+          "file": "autopause.script",
+          "sha256": "04831ba939c85ac2e1e21f83d6fd617833580be7a34e3c07e233b2f593c9a2d1",
+          "literal_kinds": []
+        },
+        {
+          "file": "___ixr_engine_callbacks.script",
+          "sha256": "92d1e23cf66f3e16d5b3b97750e90cdf4cda12e8c49ec5363e122affae212a4d",
+          "literal_kinds": []
+        },
+        {
+          "file": "op22_a52cold_autopause.script",
+          "sha256": "f1d5e9b964c73fc409c9783b7604217a603be4bfef7a866a333adb72893aefab",
+          "literal_kinds": [
+            "app",
+            "config",
+            "scripts"
+          ]
+        },
+        {
+          "file": "binders/bind_actor.script",
+          "sha256": "f184e4eaa0f15951fa806c32048dab89af5e6dc11795fee1b421fc193243dc79",
+          "literal_kinds": []
+        }
+      ],
+      "literals": [
+        {
+          "file": "op22_restrictorprobe_a52.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave25_restrictorprobe_a52cold"
+        },
+        {
+          "file": "op22_restrictorprobe_a52.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave25_restrictorprobe_scripts_a52cold"
+        },
+        {
+          "file": "op22_restrictorprobe_a52.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave25_restrictorprobe_configs_a52cold"
+        },
+        {
+          "file": "op22_a52cold_autopause.script",
+          "line": 2,
+          "kind": "app",
+          "actual": "_appdata_ixray_wave25_restrictorprobe_a52cold"
+        },
+        {
+          "file": "op22_a52cold_autopause.script",
+          "line": 3,
+          "kind": "scripts",
+          "actual": "_op22_wave25_restrictorprobe_scripts_a52cold"
+        },
+        {
+          "file": "op22_a52cold_autopause.script",
+          "line": 4,
+          "kind": "config",
+          "actual": "_op22_wave25_restrictorprobe_configs_a52cold"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "scope": "listed exact Lua postimages and fsgame only, legacy patch additions if declared; static literals, not dynamically assembled aliases or runtime behavior"
+    }
+  ],
+  "invalid_cli_exit": 2,
+  "lexer_checks": 8,
+  "caution": "source-only; no active stage, no game launch, no save mutation"
+}

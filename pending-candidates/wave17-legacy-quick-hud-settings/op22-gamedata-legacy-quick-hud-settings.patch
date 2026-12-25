@@ -1,0 +1,81 @@
+--- a/gamedata/scripts/ui/ui_mm_opt_creator.script
++++ b/gamedata/scripts/ui/ui_mm_opt_creator.script
+@@ -84,6 +84,25 @@
+ 	if type(factory) ~= "function" then return false end
+ 	local manager = factory()
+ 	return manager ~= nil and manager:enabled()
++end
++
++-- Expose genuine quick HUD controls in the existing generic options only
++-- when the actual original multi-profile manager is unavailable. Do not
++-- duplicate its controls or invent a profile when it is implemented.
++local function op22_visible_option_nodes(group_data)
++    local visible={}
++    local profile_enabled=nil
++    for _,node_data in ipairs(group_data) do
++        if node_data["op22_quick_hud_fallback"] then
++            if profile_enabled == nil then
++                profile_enabled=op22_profile_enabled(get_multihuds)
++            end
++            if not profile_enabled then table.insert(visible,node_data) end
++        else
++            table.insert(visible,node_data)
++        end
++    end
++    return visible
+ end
+ 
+ local amk_radio_hud_emul={[1]="amk_hud_disabled",[2]="amk_hud_enabled",[3]="amk_hud_and_steam_enabled"}
+@@ -236,6 +255,43 @@
+ 			end,
+ 
+ 		},
++        -- OP22 quick HUD fallback rows: original labels, genuine native settings.
++        -- The original profile selection button above remains disabled if absent.
++        {
++            ["etype"]="check",
++            ["op22_quick_hud_fallback"]=true,
++            ["op22_required_console"]={"hud_qs_panel_visible"},
++            ["text"]="ui_mm_qs_panel_visible",
++            ["load"]=function() return get_bool_console("hud_qs_panel_visible") end,
++            ["save"]=function(param_value) set_bool_console("hud_qs_panel_visible",param_value) end
++        },
++        {
++            ["etype"]="check",
++            ["op22_quick_hud_fallback"]=true,
++            ["op22_required_console"]={"hud_qsp_empty_slot_visible"},
++            ["text"]="ui_mm_qsp_empty_visible",
++            ["load"]=function() return get_bool_console("hud_qsp_empty_slot_visible") end,
++            ["save"]=function(param_value) set_bool_console("hud_qsp_empty_slot_visible",param_value) end
++        },
++        {
++            ["etype"]="track",
++            ["op22_quick_hud_fallback"]=true,
++            ["op22_required_console"]={"hud_qspanel_anim_time"},
++            ["text"]="ui_mm_qsp_anim_time",
++            ["template_adorned"]="adorned_two_frame",
++            ["template_track"]="vtrack_element_template",
++            ["min"]=0,
++            ["max"]=8000,
++            ["fill"]=function(creator,track)
++                track:SetType(false)
++                track:SetMaxValue(8000)
++                track:SetMinValue(0)
++                track:SetStep(1)
++            end,
++            ["load"]=function() return get_number_console("hud_qspanel_anim_time",2000) end,
++            ["save"]=function(param_value) set_number_console("hud_qspanel_anim_time",param_value) end
++        },
++        -- OP22 end quick HUD fallback rows.
+ 		{ 	--button for inventorys
+ 			["etype"]="button",
+ 			["text"]="ui_mm_inventorys",
+@@ -938,7 +994,7 @@
+ 		local adorner=self.template_xml:InitStatic(options["template_adorned"],self.scroll_box) --обрамление
+ 		local group_label=self.template_xml:InitLabel(options["template_label"],adorner) --заголовок группы
+ 		group_label:SetText(game.translate_string(group_data["text"])) --с текстом
+-		for id,node_data in ipairs(group_data) do --пройдемся по элементам группы
++		for id,node_data in ipairs(op22_visible_option_nodes(group_data)) do --пройдемся по элементам группы
+ 			local node={}
+ 			local available=true
+ 			for _,key in ipairs(node_data["op22_required_console"] or {}) do

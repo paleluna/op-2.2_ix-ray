@@ -1,0 +1,10 @@
+--- a/gamedata/scripts/binders/bind_actor.script
++++ b/gamedata/scripts/binders/bind_actor.script
+@@ -362,6 +362,7 @@
+ 	end
+ 	amk.oau_watchdog = 0
+ 	amk.oau_reason=""
++	op22_questreload_a33.tick(self.object)
+ end
+ 
+ -- Àןהויע 200 לס

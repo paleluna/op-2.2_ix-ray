@@ -1,0 +1,181 @@
+-- Exact A25 genuine Cave start. Collection checkpoint only; no Miner route claim.
+-- Real native ray/use attempted only for exact visible target; if not possible,
+-- original native transfer events are explicitly staged and checked for custody.
+local APP="_appdata_ixray_wave24_caveprobe_a25"
+local OUT=APP.."/savedgames/cave_probe_collected.scop"
+local BOX=48149;local GROUND=48258
+local ITEM={{48150,"af_dik_1"},{48151,"af_dik_1"},{48152,"af_dik_1"},{48153,"af_dik_1"},{48154,"af_dik_1"},{48155,"af_power_3"},{48156,"af_vyvert_green"},{48228,"exo_military_outfit"},{48249,"karta_peschera"},{48256,"wpn_eagle_mark"},{48257,"wpn_usas20"}}
+local REQ={};for _,x in ipairs(ITEM)do REQ[x[1]]=x[2]end;REQ[GROUND]="af_part_monolit"
+local S={phase="waiting",index=1,staged=0,native=0,done=false,failed=false}
+local function guard() return op22_a25_autopause.guard() end
+local function emit(s)
+    assert(guard(),"Cave A25 alias mismatch")
+    local f=assert(io.open(APP.."/op22_a25_cave_collection.probe","a"));f:write(s.."\n");f:close()
+    if type(SemiLog)=="function" then SemiLog("OP22 A25 CAVE "..s) end
+end
+local function size(p)local f=io.open(p,"rb");if not f then return nil end;local n=f:seek("end");f:close();return n end
+local function clock()return device().frame,device().dwtime_continual end
+local function wait(n)local f,t=clock();S.due=t+n;S.minframe=f+3 end
+local function due()local f,t=clock();return S.due and t>=S.due and f>=S.minframe end
+local function deadline(n)local _,t=clock();S.endtime=t+n end
+local function parent(id,sec)
+    local so=assert(server_object(id),"actual server object missing "..id)
+    assert(so:section_name()==sec,"actual server section changed "..id)
+    return so.parent_id
+end
+local function live(id,sec)
+    local w=assert(level_object(id),"actual online object absent "..id)
+    assert(w:id()==id and w:section()==sec,"actual online object identity changed "..id)
+    return w
+end
+local function owned(a,id,sec)
+    if parent(id,sec)~=a:id() then return false end
+    local found=false;a:iterate_inventory(function(_,item)if item:id()==id and item:section()==sec then found=true end end,a)
+    return found
+end
+local function exact_box(a)
+    assert(parent(BOX,"m_inventory_box16")==65535,"authored box has unexpected parent")
+    local box=live(BOX,"m_inventory_box16")
+    assert(box:inv_box_closed_status()==false,"authored box is locked; refuse any fallback")
+    local distance=a:position():distance_to(box:position());assert(distance<=4.5,"actor outside bounded nearby box scope")
+    return box,distance
+end
+local function initial(a)
+    assert(size(APP.."/savedgames/cave_probe_seed.scop")==3939958 and not size(OUT),"seed/output identity or overwrite risk")
+    assert(has_info("peshera_go"),"original Cave quest state missing")
+    local box,d=exact_box(a);local count=0;local found={}
+    box:iterate_inventory_box(function(_,item)count=count+1;found[item:id()]=item:section();return false end,box)
+    assert(count==108,"authored box child count differs")
+    for _,x in ipairs(ITEM)do assert(found[x[1]]==x[2] and parent(x[1],x[2])==BOX,"authored box custody mismatch "..x[1])end
+    assert(parent(GROUND,REQ[GROUND])==65535,"loose artifact not on ground")
+    local artifact=live(GROUND,REQ[GROUND]);assert(a:position():distance_to(artifact:position())<=4.5,"loose artifact outside bounded nearby scope")
+    local n=0;a:iterate_inventory(function(_,item)n=n+1;assert((item:id()==1 and item:section()=="device_torch") or (item:id()==2 and item:section()=="device_pda"),"unexpected initial actor item")end,a)
+    assert(n==2,"genuine actor initial inventory differs")
+    emit(string.format("CAVE_GENUINE_READY actor=0 box=%d children=%d distance=%.3f loose=%d distance=%.3f quest=true",BOX,count,d,GROUND,a:position():distance_to(artifact:position())))
+end
+local function ray_exact(id)
+    local target=level.get_target_obj();local distance=level.get_target_dist()
+    return target and target:id()==id and type(distance)=="number" and distance>0 and distance<=4.5
+end
+local function native_press(name)
+    local action=key_bindings[name];assert(type(action)=="number" and level.is_block_action(action)==false and any_binded_key_for_action_pressed_c(action)==false,"native binding blocked "..name)
+    local key=nil;for i=0,1 do local k=bind_to_dik(action,i);if type(k)=="number" and k>0 and dik_to_bind(k)==action and key_state(k)==false then key=k;break end end
+    assert(key,"actual key missing "..name);local ok=pcall(level.press_action,key);local rel=pcall(level.release_action,key);assert(ok and rel,"native press/release failed")
+    emit("NATIVE_BOUND_PRESS_RELEASE action="..name.." dik="..key.." frame="..device().frame)
+end
+local function exact_box_receiver()
+    local top=level.main_input_receiver();if not top or not top:IsAlive() or not top:IsShown() then return false end
+    local menu=ActorMenu.get_actor_menu()
+    if menu and menu:IsAlive() and menu:IsShown() then
+        local box=menu:GetInvBox();if box and box:id()==BOX then return true,"native_actor_menu_exact_box" end
+    end
+    local ok,typ=pcall(function()return top:GetUIWindowType()end)
+    if ok and typ==2 and S.box_use_target==BOX then return true,"legacy_carbody_after_exact_ray" end
+    return false
+end
+local function can_save(a)return op22_a25_autopause.gameplay_ready(a) and u3_utils.can_save() and not has_info("save_prohibited") and not has_info("actor_cant_move") end
+local function track_count()
+    local st=alife_storage_manager.get_state();local op=st and st.op22_values and st.op22_values.OP2;local tab=op and op.peshera_table
+    local n=0;if type(tab)=="table" then for id in pairs(REQ)do if tab[id] then n=n+1 end end end
+    return n
+end
+local function collected(a)
+    for id,sec in pairs(REQ)do assert(owned(a,id,sec),"required actual item missing "..id)end
+    local n=0;a:iterate_inventory(function(_,item)n=n+1;assert(REQ[item:id()]==item:section() or (item:id()==1 and item:section()=="device_torch") or (item:id()==2 and item:section()=="device_pda"),"unexpected actor-owned item after scoped collection")end,a)
+    assert(n==14,"actual actor inventory count differs")
+    local box,d=exact_box(a);local remaining=0;box:iterate_inventory_box(function(_,item)remaining=remaining+1;assert(not REQ[item:id()],"collected item still visible in box");return false end,box)
+    assert(remaining==97,"unselected original box custody changed")
+    assert(parent(48255,"wpn_addon_scope_cmore")==BOX,"unselected original addon moved")
+    assert(arhara_dialog.peshera_veshabar_have()==true,"actual original Miner collection predicate false")
+    local tracked=track_count();assert(tracked==12,"original Cave pickup tracker missing identities "..tracked)
+    emit("CAVE_COLLECTION_CHECKPOINT_PASS required_owned=12 actor_owned=14 box_remaining=97 original_predicate=true original_tracker=12 native_pickups="..S.native.." staged_events="..S.staged.."; NOT natural Miner route")
+end
+local function step(a)
+    if not op22_a25_autopause.completed() then op22_a25_autopause.gameplay_ready(a);return end
+    assert(a and a:id()==0 and a:alive() and level.name()=="peshera" and has_info("peshera_go"),"actual Cave actor or authored quest state lost")
+    local _,t=clock();assert(not S.endtime or t<=S.endtime,"actual phase timeout "..S.phase)
+    if S.phase=="box_ui_wait" then
+        if not due() then return end
+        local top=level.main_input_receiver()
+        if top then
+            local ok,which=exact_box_receiver();assert(ok,"unexpected actual receiver after exact native use; no blind dismissal")
+            emit("NATIVE_BOX_UI_OPEN "..which.." actual_target=48149")
+            S.phase="box_ui_close";wait(600);deadline(7000);native_press("kQUIT");return
+        end
+        emit("NATIVE_BOX_USE_NO_RECEIVER fallback staged original transfers only")
+        S.phase="box_item";wait(250);deadline(20000);return
+    end
+    if S.phase=="box_ui_close" then
+        if not due() or level.main_input_receiver() then return end
+        emit("NATIVE_BOX_UI_CLOSED");S.phase="box_item";wait(250);deadline(20000);return
+    end
+    if not op22_a25_autopause.gameplay_ready(a) then return end
+    if S.phase=="waiting" then
+        initial(a)
+        if ray_exact(BOX) then
+            S.box_use_target=BOX;S.phase="box_ui_wait";wait(1000);deadline(7000);native_press("kUSE");return
+        end
+        emit("NATIVE_BOX_RAY_NOT_EXACT no blind input; staged original box transfer events")
+        S.phase="box_item";wait(250);deadline(20000);return
+    end
+    if not due() then return end
+    if S.phase=="box_item" then
+        local x=ITEM[S.index]
+        if not x then S.phase="ground_try";wait(300);deadline(12000);return end
+        local box,d=exact_box(a);assert(parent(x[1],x[2])==BOX,"expected authored box custody changed before single event")
+        local obj=live(x[1],x[2]);local found=false;box:iterate_inventory_box(function(_,item)if item:id()==x[1] and item:section()==x[2] then found=true end;return false end,box);assert(found,"actual box child unavailable")
+        S.phase="box_wait";S.current=x;wait(250);deadline(6000);S.staged=S.staged+1
+        emit("STAGED_ORIGINAL_BOX_TRANSFER_EVENT source=48149 target=0 id="..x[1].." section="..x[2].." distance="..d.."; not native UI cell click")
+        box:transfer_item(obj,a);return
+    end
+    if S.phase=="box_wait" then
+        local x=S.current;if not owned(a,x[1],x[2]) then return end
+        emit("ACTUAL_BOX_CUSTODY_PASS id="..x[1].." parent=0 actor_inventory=true")
+        S.index=S.index+1;S.phase="box_item";wait(250);deadline(20000);return
+    end
+    if S.phase=="ground_try" then
+        assert(parent(GROUND,REQ[GROUND])==65535,"loose artifact custody changed")
+        local item=live(GROUND,REQ[GROUND]);assert(a:position():distance_to(item:position())<=4.5,"loose artifact too far")
+        if ray_exact(GROUND) then S.phase="ground_native_wait";wait(1000);deadline(6000);native_press("kUSE");return end
+        emit("NATIVE_GROUND_RAY_NOT_EXACT no blind input")
+        S.phase="ground_fallback";wait(250);return
+    end
+    if S.phase=="ground_native_wait" then
+        if owned(a,GROUND,REQ[GROUND]) then S.native=S.native+1;emit("NATIVE_REAL_GROUND_PICKUP_PASS id=48258 parent=0");S.phase="collected";wait(750);deadline(15000);return end
+        S.phase="ground_fallback";wait(250);return
+    end
+    if S.phase=="ground_fallback" then
+        assert(parent(GROUND,REQ[GROUND])==65535,"ground artifact no longer world-owned")
+        local item=live(GROUND,REQ[GROUND]);local d=a:position():distance_to(item:position());assert(d<=4.5,"loose artifact too far for scoped staged transfer")
+        S.phase="ground_wait";wait(250);deadline(6000);S.staged=S.staged+1
+        emit("STAGED_ORIGINAL_LOOSE_ITEM_TRANSFER_EVENT original no-parent transfer direction id=48258 target=0 distance="..d.."; not native pickup")
+        item:transfer_item(item,a);return
+    end
+    if S.phase=="ground_wait" then
+        if not owned(a,GROUND,REQ[GROUND]) then return end
+        emit("ACTUAL_GROUND_CUSTODY_PASS id=48258 parent=0 actor_inventory=true")
+        S.phase="collected";wait(750);deadline(15000);return
+    end
+    if S.phase=="collected" then
+        collected(a)
+        S.phase="save_ready";wait(500);deadline(15000);return
+    end
+    if S.phase=="save_ready" then
+        if not can_save(a) then return end
+        assert(not size(OUT),"native save destination already exists")
+        S.phase="save_wait";wait(750);deadline(20000)
+        emit("NATIVE_NAMED_SAVE_REQUEST cave_probe_collected original can_save and not save_prohibited")
+        get_console():execute("save cave_probe_collected");return
+    end
+    if S.phase=="save_wait"then
+        local n=size(OUT);if not n or n<100000 then return end
+        if S.last_size~=n then S.last_size=n;wait(750);return end
+        collected(a);S.done=true;emit("CAVE_COLLECTION_SAVE_PUBLISHED bytes="..n.."; Miner dialogue and route NOT tested");return
+    end
+end
+function tick(a)
+    if S.done or S.failed or not guard() then return end
+    if op22_a25_autopause.failed() then S.failed=true;emit("INCONCLUSIVE original autopause receiver test failed");return end
+    local ok,err=xpcall(function()step(a)end,(debug and debug.traceback) or tostring)
+    if not ok then S.failed=true;emit("INCONCLUSIVE "..tostring(err):gsub("[\r\n]+"," | "))end
+end

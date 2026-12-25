@@ -1,0 +1,99 @@
+{
+  "status": "LUA_SYNTAX_PASS_EXACT_REPLAY_AND_19_GUARDS_NO_LAUNCH",
+  "scope": "genuine 12334 ordinary native ruck beer39198 offer/cancel only, one explicitly staged same-level approach if needed; no sale; genuine UI, exact reviewed actual screenshot and positive/zero totals; no forced gate, no direct callback, no original reference changes",
+  "seed": {
+    "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+    "name": "trade_probe_seed.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "bytes": 3933410
+  },
+  "source_scripts": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave23_npcprobe_scripts_a13",
+  "source_configs": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave24_safeuiprobe_configs_a19",
+  "fsgame": {
+    "file": "fsgame_wave24_tradeprobe_a36.ltx",
+    "sha256": "6229466ed90676c2cdcc22652584db6babab75d0ac4656cfdc95309ee1ef13f5"
+  },
+  "patches": {
+    "scripts": {
+      "file": "op22-a36-scripts.patch",
+      "sha256": "839658a1622a3131230ccd3fd1ffeb8d64ce8e826b41e1e1af7a2661961296a3"
+    },
+    "configs": {
+      "file": "op22-a36-configs.patch",
+      "sha256": "84e50163a369ea4dda8a26ee5b2227876c7e79c2c5390b183e537409e794e914"
+    }
+  },
+  "files": [
+    {
+      "kind": "scripts",
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "7f724a0496b90a90499704102c758caeead51c27807e746143accf49a5857f50",
+      "postimage": "autopause.postimage.script"
+    },
+    {
+      "kind": "scripts",
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "701e2477cbfd384f6144659ed75af1c49768fd55d98022cc1cefb4f3346fb2d1",
+      "postimage": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "kind": "scripts",
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "7bcbcb64b662e730513279542e2eb1fb48d5b93dddb371612692b8b23189e812",
+      "postimage": "binders_bind_actor.postimage.script"
+    },
+    {
+      "kind": "scripts",
+      "target": "op22_a36_autopause.script",
+      "before": null,
+      "after": "13a832187b67d40ae0727366953afd96f49990ff1901cb8f595525a1343bd681",
+      "postimage": "op22_a36_autopause.script"
+    },
+    {
+      "kind": "scripts",
+      "target": "op22_a36_native_trade.script",
+      "before": null,
+      "after": "14a3c89d88c6ef388d2fd44dfb674b9d41c0559227aae8003a4a5bbdb57dfc5b",
+      "postimage": "op22_a36_native_trade.script"
+    },
+    {
+      "kind": "configs",
+      "target": "ui/trade_16.xml",
+      "before": "f50cd450221cf3351836eaec144b3a45144e5ae844f0d6e8c82679aad10fe777",
+      "after": "6b4be5ec7b623296bfd8295928e6da23ef132a52735881236962eb937fe1376e",
+      "postimage": "ui_trade_16.postimage.xml"
+    },
+    {
+      "kind": "configs",
+      "target": "ui/trade.xml",
+      "before": "12afd15a2f96214db0cd8dad0a47911674bb484851ebf0aea5b4af6d24dfc284",
+      "after": "2bb4b23736f94de9a9c5f38b7c604e1e1309124c32d3416b107ac9719d47d03f",
+      "postimage": "ui_trade.postimage.xml"
+    },
+    {
+      "kind": "configs",
+      "target": "ui/talk_16.xml",
+      "before": "b766b5f90e38d9ef6489022fc6ef2a405f31cac041c0fbed19226e385ce1a450",
+      "after": "abfdf1689d9cd5ba556632aa9cde1e902e733f9590c3ee4709085daf90ec0a9e",
+      "postimage": "ui_talk_16.postimage.xml"
+    },
+    {
+      "kind": "configs",
+      "target": "ui/talk.xml",
+      "before": "3a4f3b260d31ea6d3337d9d760a2b2d74b0266d8f6158f2b17e46043d5788755",
+      "after": "f5157852a7c4465a55a59ea990f03ff3e2f0f009ba5af5f84a5f5d0f82a5c876",
+      "postimage": "ui_talk.postimage.xml"
+    }
+  ],
+  "dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "review_protocol": "A36:seq:frame:verb:39198:x:y:sha256:price, seq1 select_bag (actual target cell, both offers empty price0); 2 offer (exact selected target + same coordinates, price0); 3 select_offer (exact once in actual actor offer, partner offer empty, positive actual price); 4 cancel (same exact selected target coordinates, same positive actual price); 5 confirm (x0,y0, exact returned once, both empty totals0); 6 leave (actual named native Leave button and zero totals). External reviewer computes actual screenshot hash; Lua validates digest format, not file hash. No guessed cells; stop partial if no actual eligible native trade or ambiguous item. Native save only original gate, offline verification pending.",
+  "runtime_budget": "R2 verified isolated profile; native load trade_probe_seed, keep actual gameplay active for review; 45000ms per gate, recommend official timeout at least 420s and warmup enough for reviewer, no concurrent engine.",
+  "guard_tests": {
+    "assertions": 19,
+    "scope": "pure Lua alias and review gate: exact seed alias, stale/malformed/foreign ID/wrong panel/mismatched cell/wrong price/confirmation, invalid modern mode; actual game execution not simulated",
+    "source_sha256": "0de090d253e657b9dc94432e2f70a96e34845ab2a70d2884a1e2ec7aa2b81e89"
+  }
+}

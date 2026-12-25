@@ -1,0 +1,119 @@
+{
+  "status": "PENDING_CONDITIONAL_A42_ACTUAL_PASS_NOT_SEALED_NO_STAGE_NO_LAUNCH",
+  "mode": "save",
+  "required_a42_actual_verified_receipt_sha256": null,
+  "source_a42_candidate_manifest_sha256": "26430d637d0e3279ef5377893204a10486777cdfdfa2ca9855d23e53c8cee57f",
+  "source_fix_v2_manifest_sha256": "9d11ed108183b1849179200de8ca4868325085b50cf055a31cbb90a583456631",
+  "source_aliases": {
+    "app": "_appdata_ixray_wave24_questprobe_a30",
+    "scripts": "_op22_wave23_npcprobe_scripts_a13",
+    "config": "_op22_wave24_questprobe_configs_a30",
+    "fsgame_sha256": "5603df2be0e6e0d7c83d4947ba93ae75b1cc3171dbd09a9fa1f2cd623b0ce07c",
+    "system_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "config_canonical_sha256": "9415b4902fe86cb149d8ad957e10fc68cfff553a5c633cb25d9b6b775029770a"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave24_questfix_a43",
+    "scripts": "_op22_wave24_questfix_scripts_a43",
+    "config": "_op22_wave24_questfix_configs_a43",
+    "fsgame": "fsgame_wave24_questfix_a43.ltx",
+    "fsgame_sha256": "896bc147345820c310f4772018a8abfab0f22d38d499fd21f624719526c54f55"
+  },
+  "seed": {
+    "source_filename": "denis - \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 [1].scop",
+    "sha256": "60a5e9fe7d0a82a89c8fefbaaeda848ef7618f29377c87c8c05570b4c3d2b3fc",
+    "bytes": 3884061,
+    "a30_result_receipt_sha256": "d55bda63f06470eea50a34fd4753992e72cc689cd0a2cacbff4284ad678dd347",
+    "a30_AFTER_SAVE_observer_sha256": "051a14f905d2f13e7797f314d41bacaaf3390714374d5f0d0df36d1d795025b4",
+    "copy_basename": "quest43",
+    "expected_gift_ids": {
+      "wpn_pm": 39456,
+      "medkit": 39457
+    },
+    "expected_restrictor_ids": {
+      "buusty_dialog.koshmar_peshera": 39458,
+      "arhara_dialog.moroz_sms": 39459,
+      "arhara_dialog.kanal_sms": 39460,
+      "arhara_dialog.garbage_adren_sms": 39461,
+      "arhara_dialog.gar_naemn_grup1_sms": 39462,
+      "arhara_dialog.lysyi_sms": 39463
+    },
+    "packet_baseline_sha256": "8fe1ceb8716256915c6c120bb4f65a55c831a28f1b1119325b0f995b6c2adee5",
+    "objects": 32708,
+    "delayed_sidor_in_f5": false,
+    "marshal_delayed_literal_count": 1
+  },
+  "files": [
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "63e884bd647913faeb398e3f4ceddc2680974557763cbf87112c844bbb68b785",
+      "postimage": "binders_bind_actor.postimage.script"
+    },
+    {
+      "target": "op22_questfix_a43.script",
+      "before": null,
+      "after": "d6c1a8f72ae9a080690bf930bc54894b34437265a4b0337b50de7fac245df706",
+      "postimage": "op22_questfix_a43.script"
+    },
+    {
+      "target": "op22_a43_story_observer.script",
+      "before": null,
+      "after": "e9b5c9e866121f7de9f59cbac6d2a6d5d945379ad27a4d83cf720ee03f1c45e8",
+      "postimage": "op22_a43_story_observer.script"
+    },
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "b1bc4913f55cf3f264f5c14854d14ddfd2bf538d8c813a02df10433bd3377a57",
+      "postimage": "autopause.postimage.script"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "9a410bf5df330a2df21a35b3c9fabcedc0e63d5f098b1ad2d0384efc5d93d39c",
+      "postimage": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "op22_a43_autopause.script",
+      "before": null,
+      "after": "36cfffa9e6cec3f1e99eb6ecbcfaa27145ec55e3bd4c4941c3218f46dcbf2b65",
+      "postimage": "op22_a43_autopause.script"
+    },
+    {
+      "target": "binders/bind_restrictor.script",
+      "before": "f7c6a8e9ef4f67517dcff68eee664c2af882d1c52655e892be1e5cd79d4fa1c5",
+      "after": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+      "postimage": "binders_bind_restrictor.postimage.script"
+    },
+    {
+      "target": "xr_logic.script",
+      "before": "098fee48bf44ccdeedba41ba7864771affb7926a93b5867a8c6854167edc9a66",
+      "after": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b",
+      "postimage": "xr_logic.postimage.script"
+    }
+  ],
+  "config_delta": {
+    "target": "system.ltx",
+    "before": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "after": "0a75b112eeab6e28f39a4c7d062bcf5caefeac799e8bb16312a019b6a518ce13",
+    "postimage": "system.opt-in.postimage.ltx",
+    "count": 5270,
+    "expected_target_canonical_sha256": "cb2b6af6858cc5fb9b75ae6c6150a4363a8f78ceae43d34b234f122c8bb828a9"
+  },
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "expected_core_sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+  "scope": "Exact pure v2 production scripts, no diag instrumentation; one passive A43 observer/save tick with original autopause. Save only after native six+one same identity/active online, normal original gate; separate cold read-only. No quest/player/health/position setters.",
+  "native_cmd": "start server(quest43/single/alife/load) client(localhost)",
+  "supersedes_pending_manifest_sha256": "f5e78accc15430e6c653a2c922890ad143fc08a43d3f31b4ac7351931e0fe4e1",
+  "verification": {
+    "file": "../verify_a43_persistence.py",
+    "sha256": "87e720b0e594fd3cd9ce5bd7746cb030786d7ee406f5356c4d0683399379fa8b",
+    "scope": "raw client_data labels + unique native restrictor geometry and actor/task/flags, original delayed callback literal absence; exact runtime save/cold observer markers separately"
+  },
+  "production_fix_exact": {
+    "bind_restrictor": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+    "xr_logic": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b",
+    "system.ltx": "0a75b112eeab6e28f39a4c7d062bcf5caefeac799e8bb16312a019b6a518ce13"
+  }
+}

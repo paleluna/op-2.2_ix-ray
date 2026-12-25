@@ -1,0 +1,28 @@
+{
+  "patch_sha256": "f7599d7ae0d0904402b9b077e1334f39c98871733d9e572b376fe56f114e5bee",
+  "files": [
+    {
+      "file": "src/xrGame/ui/UIInventoryWnd.h",
+      "before_sha256": "abd191a83bf19bca8b00bdacfd60ffa67fcac84e2a0f6f5204ae4bf4727bf4ab",
+      "after_sha256": "77b87175e8b8a3eed32306936f7a197c75130b83fa4092ea8316299b89e56018"
+    },
+    {
+      "file": "src/xrGame/ui/uiinventorywnd2.cpp",
+      "before_sha256": "de171ee4dc7cd0c24e3cef30333528f70f6d42f5c6f20e03b8c1571df36d9612",
+      "after_sha256": "a6bcfc856d1e59ac59c5f7a9905ae191ebf29c41a8c8872d0c96efd06b8cdbc3"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenu_script.cpp",
+      "before_sha256": "08a1f39633576f1ddd82759730792e216687a5bab084f12ff16815312462077b",
+      "after_sha256": "dc9cc27c2f54a74061a054c18a228a875aced61c9126f13177264b9eea19d72b"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_callbacks.cpp",
+      "before_sha256": "15805f9397ffe3137914a1d3ed6a2e64461d7f9c4e845a1b8c166449b9fdcf69",
+      "after_sha256": "b602d3849baf9ad63e0e1331d5db3e836c5ea1d818f9f2c7bc350f0222cedcc0"
+    }
+  ],
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "status": "REVIEW_ONLY_NOT_COMPILED_OR_RUNTIME_VERIFIED",
+  "scope": "Original configured on_cell_after_select using actual legacy CUIInventoryWnd owner and actual CUICellItem on changed selection pointer, native matching OR processed, owner list clear and additive section string/table overload. Original actual 12 owner lists only (bag, belt, 10 shifted slot indices; not quick references), valid real actor-owned inventory cell only. Legacy-only suitability hover suppression and selected-cell invalidation cleanup; actual stock focus/tooltips/signals and modern menus unchanged. Original Lua callback unchanged. Slot14 runtime not claimed."
+}

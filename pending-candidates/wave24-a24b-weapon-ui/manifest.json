@@ -1,0 +1,46 @@
+{
+  "scope": "A24b genuine safer Cordon 12334; ordinary reviewed native TOZ ruck and exact near-100% PM45821 equip; stop on ambiguous mapping; original bound reload, named native save and independent cold readback. No state setters/firing.",
+  "status": "LUA_SYNTAX_PASS_NO_LAUNCH",
+  "source_root": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave23_npcprobe_scripts_a13",
+  "dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "seed": {
+    "name": "weapon_probe_seed.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "bytes": 3933410
+  },
+  "output": "weapon_probe_post.scop",
+  "patch_sha256": "52f6de81d55107b998e5953ba7b1bb136f56ce0aeb5dbe35976dc8e87bb55e14",
+  "files": [
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "fafcfc3d16d6965d8ed1cf604e5158365c445133528716fe4e6630b96fc727b0",
+      "postimage": "autopause.postimage.script"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "b2437c35cc50b2b2cb85ca8a5284632f69f39424b5278731b0a1008761d3cf84",
+      "postimage": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "ec70cfdec703f106645832e702e07d7b253ecb799736efda889fc3be77ce3dd8",
+      "postimage": "binders_bind_actor.postimage.script"
+    },
+    {
+      "target": "op22_a24b_autopause.script",
+      "before": null,
+      "after": "465c93c1d8a68f6b0a5c0371638ab1ac0dbc48fed913a28f1187c11ef7a3c2db",
+      "postimage": "op22_a24b_autopause.script"
+    },
+    {
+      "target": "op22_a24b_weapon_lifecycle.script",
+      "before": null,
+      "after": "713693651982e8b70188ed2696fe4e5f8ac9c38e30ce281e274523ff6839e411",
+      "postimage": "op22_a24b_weapon_lifecycle.script"
+    }
+  ],
+  "review_protocol": "One exact real native screenshot per phase, external reviewer maps actual PM45821 near 100% (not PM6033 60%) or stops. A24B:seq:frame:verb:id:x:y:sha256; steps select_toz,ruck_toz,select_pm,equip_pm. Never use guessed coordinates."
+}

@@ -1,0 +1,100 @@
+#pragma once
+// OP22 A62e isolated TEST-ONLY diagnostics. Never ship this header or its call sites.
+#include <atomic>
+#include <cctype>
+
+namespace Op22AddonNativeReturnProbe
+{
+struct State
+{
+    const void* owner = nullptr;
+    u32 count = 0;
+    bool active = false;
+};
+inline State& Local()
+{
+    // Attach() is a direct native call from the script binding on this thread.
+    static thread_local State state;
+    return state;
+}
+inline std::atomic<bool>& Claimed()
+{
+    static std::atomic<bool> claimed{false};
+    return claimed;
+}
+inline xr_string Normalize(const char* raw)
+{
+    xr_string result = raw ? raw : "";
+    for (char& ch : result)
+        ch = ch == '\\' ? '/' : static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+    while (result.size() > 2 && result.compare(0, 2, "./") == 0) result.erase(0, 2);
+    while (!result.empty() && result.back() == '/') result.pop_back();
+    return result;
+}
+inline bool Gate()
+{
+    static const bool enabled = []()
+    {
+        if (!pSettings || !pSettings->line_exist("op22_compatibility","legacy_addon_native_return_probe"))
+            return false;
+        const char* gate = pSettings->r_string("op22_compatibility","legacy_addon_native_return_probe");
+        if (!gate || xr_strcmp(gate,"true") != 0 || !FS.path_exist("$fs_root$")) return false;
+        string_path rootPath;
+        FS.update_path(rootPath,"$fs_root$","");
+        const xr_string root = Normalize(rootPath);
+        const auto exact = [&](const char* alias,const char* expected)
+        {
+            if (!FS.path_exist(alias)) return false;
+            string_path full;
+            FS.update_path(full,alias,"");
+            const xr_string actual = Normalize(full);
+            return actual == expected || (!root.empty() && actual == root + "/" + expected);
+        };
+        return exact("$app_data_root$","_appdata_ixray_wave28_addonprobe_a62e") &&
+            exact("$game_saves$","_appdata_ixray_wave28_addonprobe_a62e/savedgames") &&
+            exact("$logs$","_appdata_ixray_wave28_addonprobe_a62e/logs") &&
+            exact("$screenshots$","_appdata_ixray_wave28_addonprobe_a62e/screenshots") &&
+            exact("$game_scripts$","_op22_wave28_addonprobe_scripts_a62e") &&
+            exact("$game_config$","_op22_wave28_addonprobe_configs_a62e");
+    }();
+    return enabled;
+}
+inline bool Active(const void* owner,u16 id)
+{
+    if (id != 48257) return false;
+    const auto& state = Local();
+    return state.active && state.owner == owner;
+}
+inline void Mark(bool admitted,const char* stage,int value = -1)
+{
+    if (!admitted) return;
+    auto& state = Local();
+    if (!state.active || state.count >= 32) return;
+    // IDs were matched before destruction; never read the consumed item here.
+    Msg("~ A62E_NATIVE_RETURN seq=%u frame=%u weapon=48257 item=48255 stage=%s value=%d",
+        ++state.count,Device.dwFrame,stage,value);
+}
+inline bool Begin(const void* owner,u16 wid,u16 aid,u16 wparent,u16 aparent,
+    const char* wsection,const char* asection)
+{
+    if (!owner || wid != 48257 || aid != 48255 || wparent != 0 || aparent != 0 ||
+        !wsection || !asection || xr_strcmp(wsection,"wpn_usas20") != 0 ||
+        xr_strcmp(asection,"wpn_addon_scope_cmore") != 0 || !Gate()) return false;
+    bool expected = false;
+    if (!Claimed().compare_exchange_strong(expected,true)) return false;
+    auto& state = Local();
+    state.owner = owner;
+    state.count = 0;
+    state.active = true;
+    Mark(true,"wrapper_enter",1);
+    return true;
+}
+inline void Finish(bool admitted)
+{
+    if (!admitted) return;
+    Mark(true,"wrapper_return",1);
+    auto& state = Local();
+    state.active = false;
+    state.owner = nullptr;
+}
+}

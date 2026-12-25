@@ -1,0 +1,495 @@
+diff --git a/src/xrGame/Inventory.cpp b/src/xrGame/Inventory.cpp
+--- a/src/xrGame/Inventory.cpp
++++ b/src/xrGame/Inventory.cpp
+@@ -252,13 +252,14 @@
+ 
+ void CInventory::Clear()
+ {
++	OP22CancelPendingActivation();
+ 	m_all.clear();
+ 	m_ruck.clear();
+ 	m_belt.clear();
+ 
+ 	for (u16 i = FirstSlot(); i <= LastSlot(); i++)
+ 	{
+-		m_slots[i].m_pIItem = nullptr;
++		SetInventorySlotItem(i, nullptr);
+ 	}
+ 
+ 	m_pOwner = nullptr;
+@@ -286,7 +287,7 @@
+ 			Activate(NO_ACTIVE_SLOT);
+ 		}
+ 
+-		m_slots[i].m_pIItem = nullptr;
++		SetInventorySlotItem(i, nullptr);
+ 	}
+ }
+ 
+@@ -328,7 +329,7 @@
+ 		{
+ 			if (i != slotId && m_slots[i].m_pIItem == pIItem)
+ 			{
+-				m_slots[i].m_pIItem = nullptr;
++				SetInventorySlotItem(i, nullptr);
+ 			}
+ 		}
+ 		break;
+@@ -400,6 +401,7 @@
+ 	VERIFY(pIItem);
+ 	VERIFY(pIItem->m_pInventory == nullptr);
+ 	VERIFY(bForce || CanTakeItem(pIItem));
++	OP22CancelPendingForItem(pIItem);
+ 
+ 	pIItem->m_pInventory = this;
+ 	pIItem->SetDropManual(false);
+@@ -556,6 +558,7 @@
+ 	VERIFY(pIItem->m_pInventory);
+ 	VERIFY(pIItem->m_pInventory == this);
+ 	VERIFY(pIItem->m_ItemCurrPlace.type != eItemPlaceUndefined);
++	OP22CancelPendingForItem(pIItem);
+ 
+ 	pIItem->m_last_dropped_owner_id = pIItem->parent_id();
+ 
+@@ -618,7 +621,7 @@
+ 				}
+ 			}
+ 		}
+-		m_slots[pIItem->CurrSlot()].m_pIItem = nullptr;
++		SetInventorySlotItem(pIItem->CurrSlot(), nullptr);
+ 		pIItem->object().processing_deactivate();
+ 	}break;
+ 	default:
+@@ -703,7 +706,7 @@
+ 		return false;
+ 	}
+ 
+-	m_slots[slot_id].m_pIItem = pIItem;
++	SetInventorySlotItem(slot_id, pIItem);
+ 
+ 	//удалить из рюкзака или пояса
+ 	TIItemContainer::iterator it_ruck = std::find(m_ruck.begin(), m_ruck.end(), pIItem);
+@@ -754,7 +757,7 @@
+ 			Activate(NO_ACTIVE_SLOT);
+ 		}
+ 
+-		m_slots[pIItem->CurrSlot()].m_pIItem = nullptr;
++		SetInventorySlotItem(pIItem->CurrSlot(), nullptr);
+ 	}
+ 
+ 	if (((m_iActiveSlot == slot_id) || (m_iActiveSlot == NO_ACTIVE_SLOT) && m_iNextActiveSlot == NO_ACTIVE_SLOT) && (!bNotActivate))
+@@ -802,7 +805,7 @@
+         const u16 previous_slot = pIItem->CurrSlot();
+         const bool real_source_slot = previous_slot >= FirstSlot() && previous_slot <= LastSlot() &&
+             ItemFromSlot(previous_slot) == pIItem;
+-		m_slots[pIItem->CurrSlot()].m_pIItem = nullptr;
++		SetInventorySlotItem(pIItem->CurrSlot(), nullptr);
+         if (real_source_slot && !NotifyOp22LocalSlotPlaceChange(this, m_pOwner, pIItem,
+             Op22ItemPlaceChange::RemoveFromSlot))
+             return false;
+@@ -875,7 +878,7 @@
+         const u16 previous_slot = pIItem->CurrSlot();
+         const bool real_source_slot = previous_slot >= FirstSlot() && previous_slot <= LastSlot() &&
+             ItemFromSlot(previous_slot) == pIItem;
+-		m_slots[pIItem->CurrSlot()].m_pIItem = nullptr;
++		SetInventorySlotItem(pIItem->CurrSlot(), nullptr);
+         if (real_source_slot && !NotifyOp22LocalSlotPlaceChange(this, m_pOwner, pIItem,
+             Op22ItemPlaceChange::RemoveFromSlot))
+             return false;
+@@ -975,8 +978,120 @@
+ 	return true;
+ }
+ 
++// OP-2.2's Lua second argument bypasses only a slot block counter. It does
++// not mean modern bForce or ForceHide. If the accepted item is replaced,
++// never transfer that authorization to the replacement.
++bool CInventory::OP22TargetValid(const OP22PendingActivation& request) const
++{
++	if (!IsGameTypeSingle() || !g_pGameLevel || !m_pOwner || request.owner != m_pOwner || !request.item ||
++		request.slot == NO_ACTIVE_SLOT || request.slot > LastSlot() ||
++		ItemFromSlot(request.slot) != request.item || !m_slots[request.slot].CanBeActivated())
++		return false;
++	auto* owner_registered = Level().Objects.net_Find(request.ownerId);
++	auto* owner_game = owner_registered ? owner_registered->cast_game_object() : nullptr;
++	auto* actor = owner_game ? owner_game->cast_actor() : nullptr;
++	if (!actor || static_cast<CInventoryOwner*>(actor) != m_pOwner || &actor->inventory() != this || !actor->Local() || !actor->g_Alive() ||
++		actor->getDestroy() || actor->object_removed() || actor->spawn_time() != request.ownerSpawn)
++		return false;
++	auto* registered = Level().Objects.net_Find(request.itemId);
++	auto* game_item = registered ? registered->cast_game_object() : nullptr;
++	if (!game_item || !game_item->Local() || game_item->getDestroy() || game_item->object_removed() ||
++		game_item->spawn_time() != request.itemSpawn || game_item->H_Parent() != actor ||
++		game_item->cast_inventory_item() != request.item)
++		return false;
++	return request.item->m_pInventory == this && request.item->CurrPlace() == eItemPlaceSlot &&
++		request.item->CurrSlot() == request.slot;
++}
++
++bool CInventory::OP22HasPendingActivation() const
++{
++	return m_op22PendingActivation.item && m_iActiveSlot != m_iNextActiveSlot &&
++		m_iNextActiveSlot == m_op22PendingActivation.slot && OP22TargetValid(m_op22PendingActivation);
++}
++
++void CInventory::OP22CancelPendingActivation()
++{
++	if (m_op22PendingActivation.item && m_iNextActiveSlot == m_op22PendingActivation.slot &&
++		m_iNextActiveSlot != m_iActiveSlot)
++		m_iNextActiveSlot = m_iActiveSlot;
++	OP22ClearPendingActivation();
++}
++
++void CInventory::OP22CancelPendingForItem(PIItem item)
++{
++	if (item)
++		++m_op22MutationEpoch;
++	if (item && m_op22PendingActivation.item == item)
++		OP22CancelPendingActivation();
++}
++
++void CInventory::OP22CancelInvalidPendingActivation()
++{
++	if (m_op22PendingActivation.item && !OP22HasPendingActivation())
++		OP22CancelPendingActivation();
++}
++
++void CInventory::SetInventorySlotItem(u16 slot, PIItem item)
++{
++	++m_op22MutationEpoch;
++	if (m_op22PendingActivation.item && m_op22PendingActivation.slot == slot)
++		OP22CancelPendingActivation();
++	m_slots[slot].m_pIItem = item;
++}
++
++void CInventory::SetPendingActiveSlot(u16 slot, const OP22PendingActivation* legacy)
++{
++	OP22ClearPendingActivation();
++	if (legacy && !OP22TargetValid(*legacy))
++	{
++		m_iNextActiveSlot = m_iActiveSlot;
++		return;
++	}
++	m_iNextActiveSlot = slot;
++	if (legacy && slot != m_iActiveSlot && legacy->slot == slot)
++		m_op22PendingActivation = *legacy;
++}
++
++void CInventory::OP22ActivateSlot(u32 slot)
++{
++	OP22CancelPendingActivation(); // even a declined newer true request supersedes old authority
++	// Only the audited local single-player actor callsites have legacy authority.
++	if (!m_pOwner)
++		return;
++	auto* actor = m_pOwner->cast_actor();
++	if (!IsGameTypeSingle() || !actor)
++	{
++		// The new overload cannot authorize a bypass outside the SP actor.
++		// Existing valid physical indices retain ordinary behavior.
++		if (slot <= LastSlot())
++			Activate(static_cast<u16>(slot));
++		return;
++	}
++	if (!actor->Local() || !actor->g_Alive() || actor->getDestroy() || actor->object_removed())
++		return;
++	// Original NO_ACTIVE_SLOT was u32(-1); ported Lua uses IX NO_ACTIVE_SLOT=0.
++	// Preserve physical IX indices already mapped by op22_compat, never shift twice.
++	if (slot == u32(-1))
++		slot = NO_ACTIVE_SLOT;
++	else if (slot > LastSlot())
++	{
++		Msg("! ERROR wrong slot number for activate. Fixed...");
++		slot = NO_ACTIVE_SLOT;
++	}
++	ActivateInternal(static_cast<u16>(slot), false, false, true);
++}
++
+ void CInventory::Activate(u16 slot, bool bForce, bool ForceHide)
+ {
++	ActivateInternal(slot, bForce, ForceHide, false);
++}
++
++void CInventory::ActivateInternal(u16 slot, bool bForce, bool ForceHide, bool legacyBypass)
++{
++	// A subsequent request supersedes the whole legacy selection, even if
++	// the stock request is declined. With no legacy request this is a no-op
++	// on active/next state, including existing modern and multiplayer paths.
++	OP22CancelPendingActivation();
+ 	if (!OnServer())
+ 	{
+ 		return;
+@@ -990,7 +1105,7 @@
+ 			{
+ 				if (hud_item->SendDeactivateItem(false))
+ 				{
+-					m_iNextActiveSlot = NO_ACTIVE_SLOT;
++					SetPendingActiveSlot(NO_ACTIVE_SLOT);
+ 				}
+ 			}
+ 			return;
+@@ -1003,7 +1118,19 @@
+ 		tmp_item = ItemFromSlot(slot);
+ 	}
+ 
+-	if (tmp_item && IsSlotBlocked(tmp_item) && (!bForce))
++	OP22PendingActivation legacy = {};
++	if (legacyBypass && tmp_item && m_pOwner && m_pOwner->cast_actor())
++	{
++		if (auto* game_item = tmp_item->cast_game_object())
++		{
++			legacy = {slot, tmp_item, game_item->ID(), game_item->spawn_time(), m_pOwner, m_pOwner->cast_actor()->ID(), m_pOwner->cast_actor()->spawn_time()};
++			if (!OP22TargetValid(legacy))
++				legacy = {};
++		}
++		if (!legacy.item)
++			return; // reject an invalid owned tuple, not a generic stock activation
++	}
++	if (tmp_item && IsSlotBlocked(tmp_item) && (!bForce) && !legacy.item)
+ 	{
+ 		//to restore after unblocking ...
+ 		SetPrevActiveSlot(slot);
+@@ -1012,7 +1139,7 @@
+ 
+ 	if (GetActiveSlot() == slot || (GetNextActiveSlot() == slot && !bForce))
+ 	{
+-		m_iNextActiveSlot = slot;
++		SetPendingActiveSlot(slot, legacy.item ? &legacy : nullptr);
+ 		return;
+ 	}
+ 
+@@ -1028,7 +1155,7 @@
+ 	{
+ 		if (tmp_item)
+ 		{
+-			m_iNextActiveSlot = slot;
++			SetPendingActiveSlot(slot, legacy.item ? &legacy : nullptr);
+ 		}
+ 		else if (slot == GRENADE_SLOT)
+ 		{
+@@ -1039,6 +1166,11 @@
+ 	else if (slot == NO_ACTIVE_SLOT || tmp_item)
+ 	{
+ 		PIItem active_item = ActiveItem();
++		if (legacy.item && !active_item)
++		{
++			SetPendingActiveSlot(slot, &legacy);
++			return;
++		}
+ 		if (active_item && !bForce)
+ 		{
+ 			CHudItem* tempItem = active_item->cast_hud_item();
+@@ -1046,7 +1178,7 @@
+ 
+ 			if (tempItem == nullptr || !tempItem->SendDeactivateItem(ForceHide))
+ 			{
+-				m_iNextActiveSlot = slot;
++				SetPendingActiveSlot(slot, legacy.item ? &legacy : nullptr);
+ 				return;
+ 			}
+ 		}
+@@ -1061,7 +1193,7 @@
+ 			m_iActiveSlot = slot;
+ 		}
+ 
+-		m_iNextActiveSlot = slot;
++		SetPendingActiveSlot(slot, legacy.item ? &legacy : nullptr);
+ 	}
+ }
+ 
+@@ -1314,6 +1446,7 @@
+ {
+ 	if (OnServer())
+ 	{
++		OP22CancelInvalidPendingActivation();
+ 		if (m_iActiveSlot != m_iNextActiveSlot)
+ 		{
+ 			CObject* pActor_owner = m_pOwner != nullptr ? m_pOwner->cast_game_object()->dcast_CObject() : nullptr;
+@@ -1340,7 +1473,7 @@
+ 			}
+ 
+ 			if (m_pNewGrenade != nullptr && ItemFromSlot(m_pNewGrenade->BaseSlot()))
+-				m_iNextActiveSlot = m_pNewGrenade->BaseSlot();
++				SetPendingActiveSlot(m_pNewGrenade->BaseSlot());
+ 
+ 			if (GetNextActiveSlot() != NO_ACTIVE_SLOT)
+ 			{
+@@ -1354,18 +1487,36 @@
+ 						m_pNewGrenade = nullptr;
+ 					}
+ 
+-					if (IsSlotBlocked(tmp_next_active))
++					const bool legacyAccepted = OP22HasPendingActivation();
++					if (IsSlotBlocked(tmp_next_active) && !legacyAccepted)
+ 					{
+ 						Activate(m_iActiveSlot);
+ 						return;
+ 					}
+ 					else
+ 					{
+-						tmp_next_active->ActivateItem();
++						if (legacyAccepted)
++						{
++							const auto committed = m_op22PendingActivation;
++							OP22ClearPendingActivation(); // consume once before native callback/event request
++							const u64 commitEpoch = m_op22MutationEpoch;
++							tmp_next_active->ActivateItem();
++							// A synchronous replacement/new selection cannot commit an unrelated item.
++							if (m_op22MutationEpoch != commitEpoch || GetNextActiveSlot() != committed.slot || !OP22TargetValid(committed))
++							{
++								if (GetNextActiveSlot() == committed.slot && !OP22HasPendingActivation())
++									SetPendingActiveSlot(m_iActiveSlot);
++								UpdateDropTasks();
++								return;
++							}
++						}
++						else
++							tmp_next_active->ActivateItem();
+ 					}
+ 				}
+ 			}
+ 
++			OP22ClearPendingActivation();
+ 			m_iActiveSlot = GetNextActiveSlot();
+ 		}
+ 
+@@ -2166,6 +2317,7 @@
+ 
+ void CInventory::TryDeactivateActiveSlot(bool Force)
+ {
++	OP22CancelInvalidPendingActivation();
+ 	u16 ActiveSlot = GetActiveSlot();
+ 	u16 NextActiveSlot = GetNextActiveSlot();
+ 
+@@ -2193,7 +2345,7 @@
+ 				HudItem->SwitchState(CHUDState::eHidden);
+ 			}
+ 
+-			m_iNextActiveSlot = NO_ACTIVE_SLOT;
++			SetPendingActiveSlot(NO_ACTIVE_SLOT);
+ 			SetPrevActiveSlot(ActiveSlot);
+ 			return;
+ 		}
+@@ -2201,7 +2353,7 @@
+ 		Activate(NO_ACTIVE_SLOT, false, Force);
+ 		SetPrevActiveSlot(ActiveSlot);
+ 	}
+-	else if (next_active_item && (IsSlotBlocked(next_active_item) || !m_slots[NextActiveSlot].CanBeActivated()))
++	else if (next_active_item && ((IsSlotBlocked(next_active_item) && !OP22HasPendingActivation()) || !m_slots[NextActiveSlot].CanBeActivated()))
+ 	{
+ 		Activate(NO_ACTIVE_SLOT);
+ 		SetPrevActiveSlot(NextActiveSlot);
+diff --git a/src/xrGame/Inventory.h b/src/xrGame/Inventory.h
+--- a/src/xrGame/Inventory.h
++++ b/src/xrGame/Inventory.h
+@@ -69,6 +69,8 @@
+ 	void RepairItemPlacements();
+ 
+ 	void Activate(u16 slot, bool bForce = false, bool ForceHide = false);
++	void OP22ActivateSlot(u32 slot);
++	void OP22CancelPendingActivation();
+ 	void PutGrenade(CGrenade* new_grenade);
+ 	PIItem EnsureSlotItemFromRuck(u16 slotId, PIItem itemToSkip = nullptr);
+ 
+@@ -122,7 +124,7 @@
+ 	u16	GetPrevActiveSlot() const { return m_iPrevActiveSlot; }
+ 	IC u16 GetNextActiveSlot() const { return m_iNextActiveSlot; }
+ 
+-	void SetActiveSlot(u16 ActiveSlot) { m_iActiveSlot = m_iNextActiveSlot = ActiveSlot; }
++	void SetActiveSlot(u16 ActiveSlot) { OP22ClearPendingActivation(); m_iActiveSlot = m_iNextActiveSlot = ActiveSlot; }
+ 
+ 	IC bool IsSlotsUseful() const { return m_bSlotsUseful; }
+ 	void SetSlotsUseful(bool slots_useful) { m_bSlotsUseful = slots_useful; }
+@@ -206,6 +208,29 @@
+ 	except_next_items_t m_next_items_exceptions = {};
+ 	u32 m_next_item_iteration_time = 0;
+ 
++	// Runtime-only authorization for one accepted, still-owned legacy selection.
++	// Never serialized; the old native Activate flags and slot counters are unchanged.
++	struct OP22PendingActivation
++	{
++		u16 slot = NO_ACTIVE_SLOT;
++		PIItem item = nullptr; // identity only; never dereferenced without registry verification
++		u16 itemId = 0;
++		u32 itemSpawn = 0;
++		CInventoryOwner* owner = nullptr;
++		u16 ownerId = 0;
++		u32 ownerSpawn = 0;
++	};
++	OP22PendingActivation m_op22PendingActivation = {};
++	u64 m_op22MutationEpoch = 0; // runtime-only, checked only during a legacy commit
++	void OP22ClearPendingActivation() { m_op22PendingActivation = {}; ++m_op22MutationEpoch; }
++	bool OP22TargetValid(const OP22PendingActivation& request) const;
++	bool OP22HasPendingActivation() const;
++	void OP22CancelPendingForItem(PIItem item);
++	void OP22CancelInvalidPendingActivation();
++	void SetPendingActiveSlot(u16 slot, const OP22PendingActivation* legacy = nullptr);
++	void SetInventorySlotItem(u16 slot, PIItem item);
++	void ActivateInternal(u16 slot, bool bForce, bool ForceHide, bool legacyBypass);
++
+ 	U8Vec m_blocked_slots = {};
+ 
+ 	bool IsSlotBlocked(u16 slot_id) const;
+diff --git a/src/xrGame/InventoryOwner.cpp b/src/xrGame/InventoryOwner.cpp
+--- a/src/xrGame/InventoryOwner.cpp
++++ b/src/xrGame/InventoryOwner.cpp
+@@ -89,6 +89,7 @@
+ 
+ void CInventoryOwner::reinit()
+ {
++	inventory().OP22CancelPendingActivation();
+ 	CAttachmentOwner::reinit();
+ 	m_item_to_spawn = shared_str();
+ 	m_ammo_in_box_to_spawn = 0;
+@@ -194,6 +195,7 @@
+ 
+ void CInventoryOwner::load(IReader& input_packet)
+ {
++	inventory().OP22CancelPendingActivation();
+ 	u8 active_slot = input_packet.r_u8();
+ 	if (active_slot == NO_ACTIVE_SLOT)
+ 	{
+diff --git a/src/xrGame/script_game_object.h b/src/xrGame/script_game_object.h
+--- a/src/xrGame/script_game_object.h
++++ b/src/xrGame/script_game_object.h
+@@ -741,6 +741,7 @@
+ 			CScriptGameObject	*active_detector					() const;
+ 			u32					active_slot							();
+ 			void				activate_slot						(u32 slot_id);
++			void				op22_activate_slot					(u32 slot_id, bool bypass_block);
+ 			void				enable_level_changer				(bool b);
+ 			bool				is_level_changer_enabled			();
+ 			void				set_level_changer_invitation		(const char* str);
+diff --git a/src/xrGame/script_game_object_inventory_owner.cpp b/src/xrGame/script_game_object_inventory_owner.cpp
+--- a/src/xrGame/script_game_object_inventory_owner.cpp
++++ b/src/xrGame/script_game_object_inventory_owner.cpp
+@@ -1644,6 +1644,20 @@
+ 	}
+ }
+ 
++void CScriptGameObject::op22_activate_slot(u32 slot_id, bool bypass_block)
++{
++	if (bypass_block)
++	{
++		if (auto* owner = object().cast_inventory_owner())
++		{
++			owner->inventory().OP22ActivateSlot(slot_id);
++			return;
++		}
++	}
++	// false exactly preserves current one-argument behavior and diagnostics.
++	activate_slot(slot_id);
++}
++
+ bool CScriptGameObject::IsBoosterInfluence(EBoostParams param)
+ {
+ 	CActor* pActor = object().cast_actor();
+diff --git a/src/xrGame/script_game_object_script2.cpp b/src/xrGame/script_game_object_script2.cpp
+--- a/src/xrGame/script_game_object_script2.cpp
++++ b/src/xrGame/script_game_object_script2.cpp
+@@ -364,6 +364,7 @@
+ 		.def("active_detector",				&CScriptGameObject::active_detector)
+ 		.def("active_slot",					&CScriptGameObject::active_slot)
+ 		.def("activate_slot",				&CScriptGameObject::activate_slot)
++		.def("activate_slot",				&CScriptGameObject::op22_activate_slot)
+ 
+ #ifdef DEBUG
+ 		.def("debug_planner",				&CScriptGameObject::debug_planner)

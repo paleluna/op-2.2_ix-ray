@@ -1,0 +1,44 @@
+{
+  "case": "F33-02",
+  "mode": "cold_restore",
+  "reviewer": "max_trade_native",
+  "scope": "Independent actual cold six PNG contact review plus full-resolution persisted Asket and Alternative Light. Intentionally offscreen HUD semantics per original, no visual regression from V3 excluded-layer route. Same warm cfg and real raw/native proof separate, original callbacks not physical mouse input.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "cf7ed001a9e255960835b372a2dc4a18abe4a25dc21a8fad3be974f2abd1af42",
+      "visual_reviewed": true,
+      "visual_observation": "Actual cold persisted Asket: designed no map/clock/health/rad/armor display (authored offscreen), five lower-left refs and ornate right ammo, legible orange icon,12x70 др. (1),2/15."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "3001a13ba6afb179cd801a78636095bc705de35dcdf1511dc57a011c33ef83f2",
+      "visual_reviewed": true,
+      "visual_observation": "Actual cold persisted Alternative Light: bright translucent panel, actor left, weapons right, wide lower bag, red-green vertical scale and empty radiation, visible item row and unchanged7.5/80.0/40 RU."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "e02ac729276fae14a59ce09bb6987aa24f7a64058b0ef32767ee2f91ec7f64a1",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original Default HUD preview selected and visible in original options list."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "329993fe7699af685e873fe4e21bf8202087302e65a587366d6b85f7d08dac0f",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original Default Medium inventory preview and description visible."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "a555ed6859d7469964eaed45cf19deb0b929428a7ffc72daa919355eb99041cf",
+      "visual_reviewed": true,
+      "visual_observation": "After native original Apply actual Default broad top-left map and five quick references below, lower-left red health and lower-right legible weapon status, save toast."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "ccb91f6c60676d84305687068488b9dedb52f8cc851692841879f9056522b532",
+      "visual_reviewed": true,
+      "visual_observation": "After native original Apply actual Default Medium center weapons, left actor, right belt and lower wide bag, same items and 7.5/80.0/40 RU."
+    }
+  ]
+}

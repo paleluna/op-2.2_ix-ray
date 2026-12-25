@@ -1,0 +1,98 @@
+{
+  "scope": "PENDING ONLY, no active apply/build; first four generated profiles only; original assets untouched",
+  "gate": "op22_compatibility/legacy_ui_profiles exact true opt-in",
+  "patch_sha256": "0339f13f27f87ce46150d3ab1e2f147cc2369ef4dded1a61c908e4098db3d22d",
+  "source_files": {
+    "src/Layers/xrRenderDX10/dx11Texture.cpp": {
+      "pre_sha256": "22d120de70e7ceda635e10eb6a2afc5abb1c3408a77bdebd89c3b6bac365329a",
+      "post_sha256": "de022560455f7785c0fbf9e1c3f36817f5f5250f37e804690fd4258337cfff74",
+      "bytes": 11977
+    },
+    "src/Layers/xrRenderDX9/dx9Texture.cpp": {
+      "pre_sha256": "02b47e5f25b9c34555efe31d81f7ebc8446f95295651792ed9440038b3541a1c",
+      "post_sha256": "4b013b245bcf79a4f5265ea824144a6a35de9384d5f8a63857e6a1dfde9dbb76",
+      "bytes": 22917
+    },
+    "src/xrCore/Op22ProfileTexturePath.h": {
+      "pre_sha256": null,
+      "post_sha256": "9078819a0dce98d41a1e04f91fc84e269f9fda43640e51d97fdc3ff8ee570ed0",
+      "bytes": 1833
+    },
+    "src/xrGame/MainMenu.cpp": {
+      "pre_sha256": "52de7d6c61b30e4cbbb5bcb635aef102638b808b5e1a45c0a18f10b1a44d05c8",
+      "post_sha256": "96806a8cfcea4ac597123e0d874b9e173e10169bee33d56fab629193cf32ca37",
+      "bytes": 22745
+    },
+    "src/xrGame/console_commands.cpp": {
+      "pre_sha256": "bb90af0934122ba75b3d71e43b7137c46bee6d78573a1a0357387cdf94623358",
+      "post_sha256": "0643e6b7abccf9c9d54b179caa2ac63723d1bbfdd54b550a1f705184004fafeb",
+      "bytes": 91437
+    },
+    "src/xrGame/ui/UIArtefactPanel.cpp": {
+      "pre_sha256": "edae520a879d99a8ec0c811c4f2d1c275511c91032fa5078730e78e34207b2e6",
+      "post_sha256": "4b1efbb950ee9a5aa83cf9143d00020553a74dd2639e7a5ec44d8599669c1d02",
+      "bytes": 3113
+    },
+    "src/xrGame/ui/UIArtefactPanel.h": {
+      "pre_sha256": "afda23d0c6e5da442960ceccc8cfc5d48f40ae17074caf7ab5a3c1eeb5475be2",
+      "post_sha256": "e63a230fc17ba7b4e5066c34706ecc20aec5d8e6b0b92bb172878311bd18bf19",
+      "bytes": 546
+    },
+    "src/xrGame/ui/UIGameCustom.cpp": {
+      "pre_sha256": "0ee8e5e5967f696405ae16c1ba150664ee3c8f13a0bf30e458d7af5fa5eb7ece",
+      "post_sha256": "b2db0ba820a4d82ccc1a2af0d332bbd14390cbc29c53233be4ba0c475b8142d2",
+      "bytes": 33583
+    },
+    "src/xrGame/ui/UIGameCustom.h": {
+      "pre_sha256": "99dcaf29851888e56506e4a36009127b7beafdd795fd56169150d8f81c18b371",
+      "post_sha256": "23da085bad0d0926b18b0abfd1e214746a680764bfe363f30684e421d4d4fd07",
+      "bytes": 9511
+    },
+    "src/xrGame/ui/UIGameCustom_script.cpp": {
+      "pre_sha256": "b3035d2ac9614d7f0c8739895a7b14d697a42684ffe627a232f9ae49bcb5264d",
+      "post_sha256": "d38e9ab8c31f29273b1051c2814c931d7d279fe8fd7342f0870b13fcb6bbeabe",
+      "bytes": 10306
+    },
+    "src/xrGame/ui/UIMainIngameWnd.cpp": {
+      "pre_sha256": "cd893d3bcdf151c06b09164d1d7f6d5b248e70659af203fd5a246a5e7f62d980",
+      "post_sha256": "b65385820a5653569d1f3c881d50228d11042df9bea35e7c04fe5820072a98fc",
+      "bytes": 85855
+    },
+    "src/xrGame/ui/UIMainIngameWnd.h": {
+      "pre_sha256": "0b4e1f56c5d15229d221701fc9dd9175ace47b73f78b63447325abea2ed292a6",
+      "post_sha256": "136f10dcee42643603a32080c051ac0be53a0b3048726a0bc8b92d2cd6c78298",
+      "bytes": 10383
+    },
+    "src/xrUI/Op22UIProfiles.cpp": {
+      "pre_sha256": null,
+      "post_sha256": "201931cd66aa3a1b6c39d5727c38b4a4beca2f052760103797313cd65e31814d",
+      "bytes": 6994
+    },
+    "src/xrUI/Op22UIProfiles.h": {
+      "pre_sha256": null,
+      "post_sha256": "7da7f56dc869dd467792fb41a644b2be6cd57571d704dfa0b9b161d6868ef9d8",
+      "bytes": 2079
+    },
+    "src/xrUI/UITextureMaster.cpp": {
+      "pre_sha256": "5c4e5446595b972bfaf2874fb470541e55f6f84e8143fa862ddeb35c4b14ca87",
+      "post_sha256": "99c24221b3a2de9c9f47e8078a7013c493b0bc80c1d43016312a5373f46a35bc",
+      "bytes": 9817
+    },
+    "src/xrUI/UITextureMaster.h": {
+      "pre_sha256": "107e624a863be0be62281f8203c1fb03694eb14efc119daa979000caa6e37568",
+      "post_sha256": "a2e9d4fd2a0c05c27c52b86e99c2311de74983a1d1ab7571ea4bed3ff49e4469",
+      "bytes": 2512
+    },
+    "src/xrUI/xrUIXmlParser.cpp": {
+      "pre_sha256": "faaf06d85d48448f438176be379ba2788ad8065ae37d888f8c16d7615e69478b",
+      "post_sha256": "db30087e7cac30ceffa1ae6a0e5e43bbd9f9603e09550ff03dcd0d1102603979",
+      "bytes": 1699
+    }
+  },
+  "previous_native_chain": "124/196",
+  "reference": {
+    "path": "compatibility-audit/ORIGINAL_UI_PROFILE_REFERENCE.json",
+    "sha256": "d3e861c8d7f1e2c7bf9d552591d085160552e188c34a41581104318546da8106"
+  },
+  "required_review": "independent source + real native build + default/alternate selector/readback + Cancel + cold persistence, no full all33 claim"
+}

@@ -1,0 +1,146 @@
+-- Exact A24 genuine Cordon weapon lifecycle. No firing, no item or health setters.
+local APP="_appdata_ixray_wave24_weaponprobe_a24"
+local EXPECT=APP.."/op22_a24_weapon.expected"
+local POST=APP.."/savedgames/weapon_probe_post.scop"
+local S={phase="waiting",stable=0,done=false,failed=false}
+local IDS={[6033]=true,[45821]=true}
+local function guard() return op22_a24_autopause.guard() end
+local function emit(s)
+    assert(guard(),"weapon fixture alias mismatch")
+    local f=assert(io.open(APP.."/op22_a24_weapon.probe","a")); f:write(s.."\n"); f:close()
+    if type(SemiLog)=="function" then SemiLog("OP22 A24 WEAPON "..s) end
+end
+local function size(p)
+    local f=io.open(p,"rb"); if not f then return nil end
+    local n=f:seek("end"); f:close(); return n
+end
+local function clock()return device().frame,device().dwtime_continual end
+local function wait(n)local f,t=clock();S.due=t+n;S.minframe=f+3 end
+local function due()local f,t=clock();return S.due and t>=S.due and f>=S.minframe end
+local function deadline(n)local _,t=clock();S.endtime=t+n end
+local function bound_key(name)
+    local act=key_bindings[name]
+    assert(type(act)=="number" and level.is_block_action(act)==false and any_binded_key_for_action_pressed_c(act)==false,"native binding blocked "..name)
+    for i=0,1 do local k=bind_to_dik(act,i);if type(k)=="number" and k>0 and dik_to_bind(k)==act and key_state(k)==false then return k end end
+    error("actual unpressed key missing "..name)
+end
+local function press(name)
+    local k=bound_key(name)
+    local ok=pcall(level.press_action,k);local rel=pcall(level.release_action,k)
+    assert(ok and rel,"actual native input dispatch failed "..name)
+    emit("NATIVE_BOUND_PRESS_RELEASE action="..name.." dik="..k.." frame="..device().frame)
+end
+local function own(a,w)
+    if not w or w:section()~="wpn_pm" or not IDS[w:id()] then return false end
+    local so=server_object(w:id())
+    return so and so.parent_id==a:id()
+end
+local function weapon(a,id)
+    local w=nil
+    a:iterate_inventory(function(_,item)if item:id()==id then w=item end end,a)
+    assert(own(a,w),"exact PM no longer actor-owned")
+    return w
+end
+local function snap(a,w)
+    assert(own(a,w),"exact PM ownership missing")
+    local mag=w:get_ammo_in_magazine();local combined=w:get_ammo_in_magazine_and_chamber();local typ=w:get_ammo_type()
+    local l0=w:get_ammo_count_for_type(0);local l1=w:get_ammo_count_for_type(1)
+    assert(type(mag)=="number" and mag>=0 and mag<=8 and type(combined)=="number" and combined>=mag and combined<=9 and (typ==0 or typ==1) and l0>=0 and l1>=0,"out-of-range actual PM cartridge counters")
+    local so=assert(server_object(w:id()),"server weapon missing")
+    local p=netpacket:get(so)
+    assert(type(p)=="table" and type(p.upd)=="table" and type(p.ammo_elapsed)=="number" and type(p.upd.ammo_elapsed)=="number" and type(p.addon_flags)=="number" and type(p.upd.addon_flags)=="number","native CSE codec unavailable")
+    return {id=w:id(),mag=mag,combined=combined,typ=typ,l0=l0,l1=l1,st=p.ammo_elapsed,up=p.upd.ammo_elapsed,staddon=p.addon_flags,upaddon=p.upd.addon_flags,sttype=p.ammo_type,uptype=p.upd.ammo_type,stch=p.chamber_elapsed,upch=p.upd.chamber_elapsed}
+end
+local function show(label,v)
+    emit(string.format("%s id=%d section=wpn_pm parent=0 mag=%d combined=%d type=%d reserve0=%d reserve1=%d state_mag=%d update_mag=%d state_addon=%d update_addon=%d state_type=%d update_type=%d state_chamber=%d update_chamber=%d",label,v.id,v.mag,v.combined,v.typ,v.l0,v.l1,v.st,v.up,v.staddon,v.upaddon,v.sttype,v.uptype,v.stch,v.upch))
+end
+local function identical_client(a,b)
+    return a.id==b.id and a.mag==b.mag and a.combined==b.combined and a.typ==b.typ and a.l0==b.l0 and a.l1==b.l1 and a.staddon==b.staddon and a.upaddon==b.upaddon
+end
+local function codec_matches(v)
+    return v.st==v.mag and v.up==v.mag and v.sttype==v.typ and v.uptype==v.typ and v.staddon==v.upaddon and v.stch==v.combined-v.mag and v.upch==v.combined-v.mag
+end
+local function expected_write(v)
+    assert(not size(EXPECT),"expectation file exists")
+    local f=assert(io.open(EXPECT,"w")); f:write(string.format("A24 %d %d %d %d %d %d %d %d\n",v.id,v.mag,v.combined,v.typ,v.l0,v.l1,v.staddon,v.upaddon)); f:close()
+end
+local function expected_read()
+    local f=assert(io.open(EXPECT,"r"));local contents=f:read("*a");f:close()
+    local id,mag,combined,typ,l0,l1,sa,ua=contents:match("^A24 (%d+) (%d+) (%d+) (%d+) (%d+) (%d+) (%d+) (%d+)%s*$")
+    assert(id,"malformed exact fixture expectation")
+    local v={id=tonumber(id),mag=tonumber(mag),combined=tonumber(combined),typ=tonumber(typ),l0=tonumber(l0),l1=tonumber(l1),staddon=tonumber(sa),upaddon=tonumber(ua)}
+    assert(IDS[v.id] and v.mag>0 and v.mag<=8 and v.combined>=v.mag and v.combined<=9 and (v.typ==0 or v.typ==1) and v.staddon==v.upaddon,"invalid exact fixture expectation values")
+    return v
+end
+local function can_save(a)
+    return op22_a24_autopause.gameplay_ready(a) and u3_utils.can_save() and not has_info("save_prohibited") and not has_info("actor_cant_move") and not game.has_active_tutorial()
+end
+local function step(a)
+    if not op22_a24_autopause.gameplay_ready(a) or not op22_a24_autopause.completed() then return end
+    if not a or a:id()~=0 or not a:alive() or level.name()~="l01_escape" then return end
+    if S.phase=="waiting" then
+        local post,expect=size(POST),size(EXPECT)
+        assert((post and expect) or (not post and not expect),"partial or stale output; never overwrite/retry")
+        S.mode=post and "cold_verify" or "create"
+        emit("RUN mode="..S.mode.." frame="..device().frame.." actor=0 genuine Cordon")
+        if S.mode=="cold_verify" then
+            S.expected=expected_read(); S.phase="cold_stable"; wait(500);deadline(12000);return
+        end
+        assert(size(APP.."/savedgames/weapon_probe_seed.scop")==3935095,"genuine seed size mismatch")
+        local w=a:active_item()
+        if own(a,w) and w:get_ammo_in_magazine()<8 then
+            S.id=w:id(); S.phase="selected";wait(500);deadline(12000);return
+        end
+        local pistol=a:item_in_slot(op22_compat.slots.PISTOL)
+        assert(own(a,pistol) and pistol:get_ammo_in_magazine()<8,"no ordinary bound pistol-slot candidate with magazine room")
+        S.id=pistol:id(); S.phase="selecting";wait(700);deadline(12000)
+        press("kWPN_2");return
+    end
+    local _,t=clock();assert(not S.endtime or t<=S.endtime,"native phase timeout "..S.phase)
+    if not due() then return end
+    if S.phase=="cold_stable" then
+        local w=weapon(a,S.expected.id);local v=snap(a,w);show("COLD_NATIVE_READBACK",v)
+        assert(identical_client(v,S.expected) and codec_matches(v),"cold native client/CSE STATE/UPDATE mismatch")
+        S.done=true;emit("COLD_WEAPON_LIFECYCLE_PASS exact actor-owned PM and saved magazine/chamber/reserve/addon; no action in cold run");return
+    end
+    if S.phase=="selecting" then
+        local w=a:active_item(); if not own(a,w) or w:id()~=S.id then return end
+        S.phase="selected";wait(500);return
+    end
+    if S.phase=="selected" then
+        local w=a:active_item();assert(own(a,w) and w:id()==S.id,"ordinary selected PM changed")
+        local v=snap(a,w);assert(v.mag<8 and v.l0+v.l1>0,"no actual reload opportunity after ordinary selection")
+        S.before=v;show("RELOAD_BEFORE",v);S.phase="reload_wait";wait(1000);deadline(16000)
+        press("kWPN_RELOAD");return
+    end
+    if S.phase=="reload_wait" then
+        local w=a:active_item();assert(own(a,w) and w:id()==S.id,"active PM changed during native reload")
+        local v=snap(a,w)
+        if v.mag<=S.before.mag or v.combined<=S.before.combined then return end
+        assert(v.l0+v.l1<S.before.l0+S.before.l1 and v.combined+v.l0+v.l1==S.before.combined+S.before.l0+S.before.l1,"actual native reserve/magazine conservation mismatch")
+        assert(v.staddon==S.before.staddon and v.upaddon==S.before.upaddon,"unexpected addon change")
+        S.after=v;S.phase="reload_stable";wait(750);return
+    end
+    if S.phase=="reload_stable" then
+        local v=snap(a,weapon(a,S.id)); if not identical_client(v,S.after) then S.after=v;wait(750);return end
+        assert(v.mag>S.before.mag and v.combined>S.before.combined and v.combined+v.l0+v.l1==S.before.combined+S.before.l0+S.before.l1,"native reload did not remain conserved")
+        if not can_save(a) then return end
+        assert(not size(POST) and not size(EXPECT),"output already exists; refuse overwrite")
+        S.after=v;show("RELOAD_NATIVE_PASS",v);S.phase="save_wait";wait(750);deadline(20000)
+        emit("NATIVE_NAMED_SAVE_REQUEST weapon_probe_post, original can_save and not save_prohibited")
+        get_console():execute("save weapon_probe_post");return
+    end
+    if S.phase=="save_wait" then
+        local n=size(POST);if not n or n<100000 then return end
+        if S.last_size~=n then S.last_size=n;wait(750);return end
+        local v=snap(a,weapon(a,S.id));assert(identical_client(v,S.after),"native state changed before save publication")
+        show("POST_SAVE_RUNTIME",v);expected_write(S.after)
+        S.done=true;emit("WEAPON_SAVE_PUBLISHED bytes="..n.." exact expected numeric snapshot sealed; cold reload pending");return
+    end
+end
+function tick(a)
+    if S.done or S.failed or not guard() then return end
+    if op22_a24_autopause.failed() then S.failed=true;emit("INCONCLUSIVE original autopause receiver test failed");return end
+    local ok,err=xpcall(function() step(a) end,(debug and debug.traceback) or tostring)
+    if not ok then S.failed=true;emit("INCONCLUSIVE "..tostring(err):gsub("[\r\n]+"," | "))end
+end

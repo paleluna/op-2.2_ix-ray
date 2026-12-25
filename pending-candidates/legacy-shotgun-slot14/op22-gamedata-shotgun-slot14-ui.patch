@@ -1,0 +1,24 @@
+--- a/gamedata/configs/ui/inventory_new_16.xml
++++ b/gamedata/configs/ui/inventory_new_16.xml
+@@ -92,7 +92,8 @@
+ 			<slot_dragdrop x="204" y="9" width="36" height="48"
+             cell_width="18" cell_height="24" rows_num="2" cols_num="2"/>
+ 		</slot>
+-		<slot> <!-- OP22 slot 13 shotgun: pending layout review -->
++		<slot> <!-- OP22 slot 13 shotgun, shifted physical 14; functional interim layout -->
++			<slot_dragdrop x="540" y="2" width="234" height="76" cell_width="39" cell_height="38" rows_num="2" cols_num="6" custom_placement="0" condition_progress_bar="1"/>
+ 		</slot>
+ 		<slot> <!-- BIODEV (OP22 slot 14) -->
+ 			<slot_dragdrop x="285" y="9" width="36" height="48"
+--- a/gamedata/configs/ui/inventory_new.xml
++++ b/gamedata/configs/ui/inventory_new.xml
+@@ -85,6 +85,9 @@
+ 		<slot> <!-- Helmet -->
+ 		</slot>
+ 		<slot> <!-- Backpack -->
++		</slot>
++		<slot> <!-- OP22 slot 13 shotgun, shifted physical 14; functional interim layout -->
++			<slot_dragdrop x="600" y="2" width="282" height="76" cell_width="47" cell_height="38" rows_num="2" cols_num="6" custom_placement="0" condition_progress_bar="1"/>
+ 		</slot>
+ 	</inventory_slot_wnd>
+ 	

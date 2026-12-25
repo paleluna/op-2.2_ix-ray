@@ -1,0 +1,29 @@
+{
+  "status": "actual_wave17_luajit_syntax_and_extracted_model_pass_not_runtime",
+  "lua_dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "source_sha256": "fa06497f1937760b77a31ac33dd7be787513764b9074033ba11ccc57bfede2f7",
+  "exact_original_labels": {
+    "rus": {
+      "ui_mm_qs_panel_visible": "ui_st_op22_root_rus_058_ae0176da7145.xml",
+      "ui_mm_qsp_empty_visible": "ui_st_op22_root_rus_058_ae0176da7145.xml",
+      "ui_mm_qsp_anim_time": "ui_st_op22_root_rus_058_ae0176da7145.xml"
+    },
+    "eng": {
+      "ui_mm_qs_panel_visible": "ui_st_op22_root_eng_058_50e9e64bf464.xml",
+      "ui_mm_qsp_empty_visible": "ui_st_op22_root_eng_058_50e9e64bf464.xml",
+      "ui_mm_qsp_anim_time": "ui_st_op22_root_eng_058_50e9e64bf464.xml"
+    }
+  },
+  "checks": [
+    "full-script syntax",
+    "profile missing/nil/disabled -> three rows",
+    "real enabled profile -> no fallback rows and other controls unchanged",
+    "native command status read",
+    "integer slider 0..8000 step1",
+    "cancel no writes",
+    "apply 3 exact commands",
+    "reload current values",
+    "0 and 8000 accepted model",
+    "missing individual/all console commands skip loads/saves"
+  ]
+}

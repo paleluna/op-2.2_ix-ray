@@ -1,0 +1,106 @@
+{
+  "source_control_flow_verified": true,
+  "exact_patch_replayed": true,
+  "related_verified_source_hashes": {
+    "src/Layers/xrRender/r__dsgraph_build.cpp": "c665660f95b07e7ac9318b2d59a12d81fb8c42b13cdbc9657cb4d471d310bb5d",
+    "src/Layers/xrRender/r__dsgraph_render.cpp": "835698bb54fec2ca2675a66824a7bf0058576643c7e7538fbce68c799183ae1e",
+    "src/Layers/xrRender/r__dsgraph_types.h": "14014913aa0440a655942859c631d7bee4474058f37945a037144f3501834077",
+    "src/Layers/xrRender/CameraGraphDX9.h": "9f2c326f238b40b65de8a3a4b47c5ea2fab2bdcaad761ead1e62398786497ad1",
+    "src/xrEngine/IGame_Level.cpp": "280e8346977d8f5e998b5cf8e46d0f700314923f2a0b0d6d38f8d277220d3093",
+    "src/Layers/xrRenderPC_R1/FStaticRender_Loader.cpp": "e1b83f0feceafd760d4b0defe8507e7e23eead744e78afa8761703f30fb1dcb4",
+    "src/Layers/xrRender/R_calculate.cpp": "dbf08d15dd5ddff900d1c831f0dd38a574e13eb5a9699617dc037f105cf4bf0d",
+    "src/Layers/xrRenderPC_R2/r2_R_render.cpp": "ff26702de94f521106bd5f4de47a20259f3aa851be62f7838879c294aa9eb747",
+    "src/Layers/xrRenderPC_R1/LightShadows.cpp": "b6d1db854fb384c503949402437b9a715f68159a0b2090679acbe8c975cb71b9",
+    "src/Layers/xrRenderPC_R1/LightProjector.h": "b477f8cb699b75e48c803a12750a729cb5d9ac7f264969486bde2e83e5ebf568",
+    "src/xrEngine/IRenderable.cpp": "576d7eba8a48e0e897d57f83ab774255410b9b37fc6bde456d46da72e275b225",
+    "src/xrEngine/device.cpp": "c3906f79338af8174a5b5e2582f88fb2fe77c5e55d4f9ccd572762ee527489bf",
+    "src/xrGame/MainMenu.cpp": "52de7d6c61b30e4cbbb5bcb635aef102638b808b5e1a45c0a18f10b1a44d05c8"
+  },
+  "baseline_model": [
+    {
+      "frame": 1,
+      "calculate": "submits_all_model_queues"
+    },
+    {
+      "frame": 1,
+      "render": "existing first reset skip",
+      "retained_queues": [
+        "matrix_priority0",
+        "matrix_priority1",
+        "normal_static",
+        "sorted",
+        "hud",
+        "hud_sorted",
+        "hud_scope_mask",
+        "distort",
+        "hud_distort",
+        "lod",
+        "shadow_receivers",
+        "projector_receivers",
+        "light/glow_work"
+      ]
+    },
+    {
+      "frame": 2,
+      "calculate": "submits_all_model_queues"
+    },
+    {
+      "frame": 2,
+      "render": "normal",
+      "stale_borrowed_queues": [
+        "matrix_priority0",
+        "matrix_priority1",
+        "normal_static",
+        "sorted",
+        "hud",
+        "hud_sorted",
+        "distort",
+        "hud_distort",
+        "lod",
+        "shadow_receivers",
+        "projector_receivers",
+        "light/glow_work"
+      ]
+    },
+    {
+      "frame": 3,
+      "calculate": "submits_all_model_queues"
+    },
+    {
+      "frame": 3,
+      "render": "normal",
+      "stale_borrowed_queues": []
+    }
+  ],
+  "candidate_model": [
+    {
+      "frame": 1,
+      "calculate": "skip_no_borrowed_work"
+    },
+    {
+      "frame": 1,
+      "render": "existing first reset skip",
+      "retained_queues": []
+    },
+    {
+      "frame": 2,
+      "calculate": "submits_all_model_queues"
+    },
+    {
+      "frame": 2,
+      "render": "normal",
+      "stale_borrowed_queues": []
+    },
+    {
+      "frame": 3,
+      "calculate": "submits_all_model_queues"
+    },
+    {
+      "frame": 3,
+      "render": "normal",
+      "stale_borrowed_queues": []
+    }
+  ],
+  "both_normal_frames_after_reset_count": 2,
+  "model_limits": "Reference state-machine derived from verified source, not native renderer test. It models collections submitted before skipped Render and demonstrates lifetime hazard; exact crash object identity remains unknown."
+}

@@ -1,0 +1,110 @@
+{
+  "status": "SOURCE_ONLY_NON_EXECUTABLE_PERFORMANCE_COMMAND_TEMPLATES_HOLD_MANDATORY_QUALIFICATION_NO_NATIVE_EXECUTION",
+  "prior_protocol_sha256": "979733743668bc8bb251c92141e9b67ce5b9fe74f1d788f44f974f450d01186d",
+  "prior_evidence_sha256": "3e2f909afcd23b08e243b4cbd89bd0dd0b88aa44a54ed2348e801c490b8f484b",
+  "native_Autotest_source_sha256": "9efbca41d50e20d29c59686f9d35695eb51a49750c056b02dd8f643593f21ecd",
+  "native_console_load_source_sha256": "c845ef09bdf5be39c14eca70d15fce9a550104215dd966bf1103365bae764382",
+  "qualified_normal_stage": null,
+  "qualified_engine_path": null,
+  "qualified_native_hashes": null,
+  "actual_profile_and_cap": null,
+  "hard_hold": "Do not launch or create any performance profile until root marks mandatory migration acceptance complete and actual final qualified normal stage/path/all58 hashes confirmed. Engine path and profile placeholders deliberately not executable. No current process/hardware/performance sampling. Never overwrite actual user/normal appdata or old save. Runner sole engine.",
+  "scenarios": {
+    "steady_idle_uncapped": {
+      "args": [
+        "-fsltx",
+        "<actual_unique_isolated_perf_fsgame.ltx>",
+        "-r2",
+        "-autotest",
+        "-autotest_warmup",
+        "<actual readiness calibrated W>",
+        "-autotest_frames",
+        "1800",
+        "-autotest_timeout",
+        "300",
+        "-autotest_cmd",
+        "rs_fps_limit 0;rs_main_menu_fps_limit 0;keypress_on_start 1;start server(<exact_copied_seed_basename>/single/alife/load) client(localhost)"
+      ],
+      "scope": "Cordon/Cave separately exact identical copied seed; read-only actual original autopause/HUD readiness and stationary safety gate; all measured frame rows after actual stable readiness, >=30 actual seconds else extend identical N and rerun both. No hash/shot in timed run."
+    },
+    "steady_idle_normal_capped": {
+      "args": [
+        "-fsltx",
+        "<actual_unique_isolated_perf_fsgame.ltx>",
+        "-r2",
+        "-autotest",
+        "-autotest_warmup",
+        "<actual readiness calibrated W>",
+        "-autotest_frames",
+        "1800",
+        "-autotest_timeout",
+        "300",
+        "-autotest_cmd",
+        "rs_fps_limit <actual qualified game cap>;rs_main_menu_fps_limit <actual qualified menu cap>;keypress_on_start 1;start server(<exact_copied_seed_basename>/single/alife/load) client(localhost)"
+      ],
+      "scope": "Separate capped frame pacing, no invented 60/30 FPS. Native hidden Autotest forces windowed/active; actual user-visible presentation separately. No lowering quality or changing VSync."
+    },
+    "process_cold_load": {
+      "args": [
+        "-fsltx",
+        "<actual_unique_isolated_perf_fsgame.ltx>",
+        "-r2",
+        "-autotest",
+        "-autotest_warmup",
+        "<actual readiness calibrated W>",
+        "-autotest_frames",
+        "1800",
+        "-autotest_timeout",
+        "300",
+        "-autotest_cmd",
+        "rs_fps_limit 0;rs_main_menu_fps_limit 0;keypress_on_start 1;start server(<exact_copied_seed_basename>/single/alife/load) client(localhost)"
+      ],
+      "scope": "Fresh unique process, exact copied original checkpoint/actual HUD: native ALife load and Game Loading Timer and readiness timing; no forced OS cache clearing. Do not mix with separate steady FPS data."
+    },
+    "same_process_warm_reload_timing_only": {
+      "args": [
+        "-fsltx",
+        "<actual_unique_isolated_perf_fsgame.ltx>",
+        "-r2",
+        "-autotest",
+        "-autotest_warmup",
+        "<actual readiness calibrated W>",
+        "-autotest_frames",
+        "1800",
+        "-autotest_timeout",
+        "300",
+        "-autotest_post_cmd",
+        "load <exact_copied_seed_basename>",
+        "-autotest_cmd",
+        "rs_fps_limit 0;rs_main_menu_fps_limit 0;keypress_on_start 1;start server(<exact_copied_seed_basename>/single/alife/load) client(localhost)"
+      ],
+      "scope": "Native post_cmd executes at next FrameBegin after warmup marker; original same seed reload. Only after actual first normal HUD ready; no steady FPS interpretation of transition rows, validate actual native original state/readiness. All reload timestamps and no forced output save. If exact native readiness cannot be proved, do not launch."
+    },
+    "separate_visual_retention_control": {
+      "args": [
+        "-fsltx",
+        "<actual_unique_isolated_perf_fsgame.ltx>",
+        "-r2",
+        "-autotest",
+        "-autotest_warmup",
+        "<actual readiness calibrated W>",
+        "-autotest_frames",
+        "1800",
+        "-autotest_timeout",
+        "300",
+        "-autotest_hash",
+        "-autotest_shot",
+        "150",
+        "-autotest_cmd",
+        "rs_fps_limit 0;rs_main_menu_fps_limit 0;keypress_on_start 1;start server(<exact_copied_seed_basename>/single/alife/load) client(localhost)"
+      ],
+      "scope": "Only after timed runs, separate capture/readback overhead allowed; compare exact original visual/custody and fidelity with actual screenshots. Never combine this metric with throughput."
+    }
+  },
+  "controlled_movement_hold": "Separate bounded genuine native A20 risk-guarded action fixture, reviewed exact readiness and <=0.6m/1-second pulses first; no artificial motion, no 30-second scripted route until actual safety/route validated. No command template claiming long movement FPS.",
+  "separate_passive_monitor": [
+    "py -B <exact V3 monitor> watch --pid <actual runner PID> --engine <exact qualified engine> --fsgame <actual isolated perf fsgame> --interval 5 --out-root <local reports>"
+  ],
+  "optional_targeted_optick_hold": "Not part of measured baseline; profiler_switch captures additional processes/IO, only separate explicit later root approval and exact local scope, no blanket heap/leak claim.",
+  "output": "Local unique measured run path with raw actual log and default per-app autotest.csv plus passive session; no -autotest_out path quoting pitfall, no -silent_error_mode. Capture exact state/readiness and hashes. Use prior protocol metrics/acceptance unchanged."
+}

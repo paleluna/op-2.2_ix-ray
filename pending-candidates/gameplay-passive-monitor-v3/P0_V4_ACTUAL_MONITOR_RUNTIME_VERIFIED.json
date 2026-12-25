@@ -1,0 +1,101 @@
+{
+  "status": "ACTUAL_P0_V4_PASSIVE_MONITOR_PROCESS_EXIT_CLEAN_NO_MEMORY_LEAK_CONCLUSION",
+  "pid": 15148,
+  "source_report": ".local\\reports\\runtime\\gameplay-monitor\\ixray-monitor-20261224T203602Z-pid15148-9f37ba65",
+  "monitor_source_sha256": "416c5a65505c226def0d0a560757902eaba4e32ef1fbb86214cf4b25d49f78a8",
+  "report_sha256": {
+    "summary.json": "e2cddbac4ff05c08a6b8cf5766f02073b4c89b045446a4d446be72d2d68490d1",
+    "samples.csv": "3fa7a78a69c8964f1c72bd51ef1070e5b4832db76f97faf2697815e6749206e1",
+    "events.jsonl": "7336e13ba41e593306c64b3d29a423590b70949894f91c28e493271938ba5838",
+    "session.json": "9ca0bdf5e01673251999425c3786f7a429638bef3892a7ef229ceb0d14b16d1f"
+  },
+  "samples": 25,
+  "elapsed_s": 120.011,
+  "observed_counter_range": {
+    "private_bytes": {
+      "min": 3576131584,
+      "max": 3603861504,
+      "first": 3588849664,
+      "last": 3585228800
+    },
+    "working_set_bytes": {
+      "min": 3102871552,
+      "max": 3343794176,
+      "first": 3328389120,
+      "last": 3112157184
+    },
+    "handles": {
+      "min": 589,
+      "max": 597,
+      "first": 595,
+      "last": 589
+    },
+    "threads": {
+      "min": 78,
+      "max": 84,
+      "first": 84,
+      "last": 78
+    }
+  },
+  "authored_abort_count": 0,
+  "unread_bytes": 0,
+  "distinct_error_markers": [
+    {
+      "byte_offset": 992,
+      "line": "! SpawnManager: failed to spawn [30_mm_mgun] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf"
+    },
+    {
+      "byte_offset": 1123,
+      "line": "! SpawnManager: failed to spawn [lightning] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\physics\\lightning.ogf"
+    },
+    {
+      "byte_offset": 1247,
+      "line": "! SpawnManager: failed to spawn [medwed_small] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\monsters\\medwed\\mutant_medwed_small.ogf"
+    },
+    {
+      "byte_offset": 1392,
+      "line": "! SpawnManager: failed to spawn [playboy12_7] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\dynamics\\devices\\item_delp1.ogf"
+    },
+    {
+      "byte_offset": 1528,
+      "line": "! SpawnManager: failed to spawn [stationary_gauss_turret] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf"
+    },
+    {
+      "byte_offset": 1672,
+      "line": "! SpawnManager: failed to spawn [stationary_mgun] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf"
+    },
+    {
+      "byte_offset": 1808,
+      "line": "! SpawnManager: failed to spawn [stationary_turret] visual not found: c:\\project\\\u041e\u041f-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf"
+    },
+    {
+      "byte_offset": 2646,
+      "line": "! Can't load nvapi64.dll"
+    },
+    {
+      "byte_offset": 21170,
+      "line": "! Can't find texture 'ui_scale_red_3'"
+    },
+    {
+      "byte_offset": 21209,
+      "line": "! Can't find texture 'ui_scale_green_3'"
+    },
+    {
+      "byte_offset": 21250,
+      "line": "! Can't find texture 'ui_scale_yellow_3'"
+    },
+    {
+      "byte_offset": 34832,
+      "line": "! Can't find texture 'ui_scale_red_2'"
+    },
+    {
+      "byte_offset": 34871,
+      "line": "! Can't find texture 'ui_scale_green_2'"
+    },
+    {
+      "byte_offset": 34912,
+      "line": "! Can't find texture 'ui_scale_yellow_2'"
+    }
+  ],
+  "scope": "Passive exact PID/exe/fsgame, no game state or process input/stop actions. Short native P0 test, no leak conclusion. Monitor category error is classification, not native FATAL proof. Official game runner separately owns native receipts."
+}

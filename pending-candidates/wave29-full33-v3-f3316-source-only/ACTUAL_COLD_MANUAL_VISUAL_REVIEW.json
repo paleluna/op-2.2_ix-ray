@@ -1,0 +1,44 @@
+{
+  "case": "F33-16",
+  "mode": "cold_restore",
+  "reviewer": "max_trade_native",
+  "scope": "Actual persisted original Stalker SHoC native visual and unchanged Default Medium, restored original default HUD. Transparent placeholders do not fabricate warnings, no nonempty artifact/armor/radiation or physical input claim.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "14e950f25732df64abf64ebaabd50583ecea33ad0d74ba0f86534af1cf351ce4",
+      "visual_reviewed": true,
+      "visual_observation": "Cold SHoC persists classic top-left map yellow08:22, cyan motion/refs lower-left, red HP and shell/ammo2/15 lower-right."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "15688fc06af87ec3ca6114cd60f5f1a5ba25b04f4199250f603d448fbfa84723",
+      "visual_reviewed": true,
+      "visual_observation": "Cold unchanged Default Medium wide bag, actor vertical red/green bars and center equipment, same visible items."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "b4d60e94cae14c55752cc54fb6009f238b8ae9ccea253e85b4d7a0d14c0f7735",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original default HUD authored preview selected for restore."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "2bde6d60d40864e55049619bdad071098d4e21a6b9ec044b55b138df22d8a65b",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original Default Medium inventory preview selected for restore."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "217de835b89e7182931dc70c73b77da07f07459b2564d08b2345028cc417399e",
+      "visual_reviewed": true,
+      "visual_observation": "Restored original ornate top-left default HUD and lower corner bars/ammo."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "71f4fcb01c0a9e10816ce63e42780d06b9a70bba278d6175e4d7a220c53154a4",
+      "visual_reviewed": true,
+      "visual_observation": "Restored original Default Medium native wide lower bag with left actor vertical health/status and same visual custody."
+    }
+  ]
+}

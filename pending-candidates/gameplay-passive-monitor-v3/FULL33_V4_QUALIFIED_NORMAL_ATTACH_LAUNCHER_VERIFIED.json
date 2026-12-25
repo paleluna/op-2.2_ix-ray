@@ -1,0 +1,25 @@
+{
+  "status": "SEALED_ACTUAL_QUALIFIED_FULL33_V4_NORMAL_ATTACH_ONLY_MONITOR_LAUNCHER",
+  "launcher": "monitor_full33_qualified_normal_dev.ps1",
+  "launcher_sha256": "bebad32817e190faed9f45ff0f455bbe98a87759119c179aa1ed70bd74b63922",
+  "normal_stage_path": "docs\\WAVE29_FULL33_V4_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json",
+  "normal_stage_sha256": "92d20e4170807d8c8f4b9577baca95879d1cefc9dbbc0b59ea7595abd15f0092",
+  "native_stage_sha256": "96b5199f49d9786062419811c3ac9855d3386ecd6cd5e625cf76b42222021fc5",
+  "exact_native_files": {
+    "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+    "xrGame.dll": "b23e3a9a9b2ad8ae2be7ce2791b3f8ce4eee0a901cf810325c3efdbcd58b988f",
+    "xrUI.dll": "f1b9fa7aa5211ba784fc5a0d49904133ee92d542ec7dcddbbd7982d6e91fcedd"
+  },
+  "fsgame_path": "C:\\project\\\u041e\u041f-2.2. dev\\fsgame_wave29_full33_ui_normal_a01.ltx",
+  "fsgame_sha256": "c01e9df62f340ee862920343cdb243c3d903263c8fcea57eae49177d8bf83f51",
+  "tool_sha256": "416c5a65505c226def0d0a560757902eaba4e32ef1fbb86214cf4b25d49f78a8",
+  "prior_P1_launcher_sha256": "4fb408ab6dbc55401d354055ad2699dfe46de1dfac9cd51206521e977d5285d8",
+  "normal_app_actual_unchanged": {
+    "user.ltx": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64"
+  },
+  "powershell_parser_pass": true,
+  "actual_no_engine_refusal_pass": true,
+  "actual_no_engine_message": "MONITOR REFUSED: no xrEngine.exe is running. Start the qualified DEV game yourself first. No game was launched.",
+  "user_command": "& \"C:\\git\\op-2.2_ix-ray\\pending-candidates\\gameplay-passive-monitor-v3\\monitor_full33_qualified_normal_dev.ps1\"",
+  "scope": "Attach only after user independently launched final qualified normal DEV exactly; no elevation, never starts game, no game/OS settings writes. Live process revalidates exact image, game modules, -fsltx, app/log scope and process generation. No memory leak or FPS claim."
+}

@@ -1,0 +1,31 @@
+{
+  "patch_sha256": "633a11fcf245de5988af96428866f7b0c0b51989ddc8a5c76138810cc764b98a",
+  "related_candidate_patch_sha256": "4ab30ec31bfa58206811599764fdaa5f894eaa9fa094959a4709fb7948fb5f7b",
+  "files": [
+    {
+      "file": "gamedata/configs/ui/textures_descr/ui_mm_loading_screen.xml",
+      "before_sha256": "5baa1baabde8ca9300778249a50ff52d84b849f5981f74ee676f17cc580073da",
+      "after_sha256": "837043ada2ea6ff994c06750509ad9f32fff41e2dbae42fff17852e595658133"
+    },
+    {
+      "file": "gamedata/configs/ui/ui_mm_loading_screen.xml",
+      "before_sha256": "2783c468054b72da9e4ad890fb971bf54fe4b3dfc8d07db5df899a52119ba33f",
+      "after_sha256": "8bc1e5b8e2002d6a16de717bda404aaa72c967ee048608dc946f7bec0b1718df"
+    }
+  ],
+  "scope": "Separate original loading progress texture and full-UV 4:3 background; preserve widget geometry, native progress logic and 16:9 file.",
+  "standalone_bar": {
+    "file": "gamedata/textures/ui/ui_load_progress_bar.dds",
+    "sha256": "f22545f193d1130177f0bb9298466aa9c602ab74cae7bdbb37321b5d8ceb0e26",
+    "bytes": 39792,
+    "width": 268,
+    "height": 37,
+    "format": "A8R8G8B8",
+    "pitch": 1072,
+    "payload_bytes": 39664,
+    "payload_sha256": "aa7d067ac44ab79634d0377147a9f47430b3ba6927b89898283751dfa7cd0161",
+    "alpha_values": 232
+  },
+  "runtime_4_3": "pending",
+  "runtime_16_9": "pending"
+}

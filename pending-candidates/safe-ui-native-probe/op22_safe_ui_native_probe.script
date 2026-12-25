@@ -1,0 +1,136 @@
+-- ISOLATED TEST ONLY. Real native UI controls; no safe binder, inventory, input or quest writes.
+local TAG="__OP22_TAG__"
+local APP="__OP22_APPDATA_ALIAS__"
+local FILE=APP.."/op22_safe_ui_"..TAG..".probe"
+local HEADER="OP22_SAFE_UI_SESSION="..TAG
+local function emit(s)
+    local f=assert(io.open(FILE,"a+"));f:seek("set",0)
+    local old=f:read("*l");if old and old~=HEADER then f:close();error("safe-ui evidence collision") end
+    f:seek("end",0);if not old then f:write(HEADER.."\n") end
+    f:write("[OP22-SAFE-UI] "..tostring(s).."\n");f:flush();f:close()
+    if engine_log then pcall(engine_log,"[OP22-SAFE-UI] "..tostring(s)) end
+end
+emit("MODULE_LOADED")
+local phase="waiting"
+local start_frame,due=nil,nil
+local hud,root,xml,storage,bg,list,bar,clip_parent,clip_label,neighbor,icon,label,progress
+local registered=false
+local retained={}
+local minpos,initial_page
+local function close_root()
+    if registered and hud and root then
+        local h=get_hud()
+        if h then h:RemoveDialogToRender(root) end
+        if root:IsShown() then root:Show(false);emit("PARTIAL render-list removal not observed; hidden") end
+        registered=false
+    end
+    -- Keep native widgets owned by their root and wrappers alive through this process.
+    retained[#retained+1]={root,xml,storage,bg,list,bar,clip_parent,clip_label,neighbor,icon,label,progress}
+    hud,root,xml,storage,bg,list,bar,clip_parent,clip_label,neighbor,icon,label,progress=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
+end
+function stop(reason)
+    if phase=="done" then return end
+    local ok,err=pcall(close_root)
+    if not ok then emit("FAIL CLEANUP "..tostring(err)) else emit("CLOSED reason="..tostring(reason)) end
+    phase="done"
+end
+local function same(a,b) return math.abs(a-b)<0.001 end
+local function mark(name)
+    local fr=device().frame
+    if label then label:SetText("SAFE UI TEST "..TAG.." "..name.." frame "..fr) end
+    emit("CAPTURE_PHASE "..name.." frame="..fr)
+end
+local function text(parent,x,y,w,h,body,color)
+    local s=CUIStatic();s:Init(x,y,w,h);s:SetFont(GetFontMedium());s:SetText(body)
+    s:SetTextColor(255,color[1],color[2],color[3]);s:SetAutoDelete(true);parent:AttachChild(s);return s
+end
+local function set_progress(v,expected)
+    progress:SetProgressPos(v);assert(same(progress:GetProgressPos(),expected),"progress clamp/readback mismatch")
+    assert(same(progress:GetRange_min(),0) and same(progress:GetRange_max(),6000),"capacity range changed")
+end
+local function scroll_check(name)
+    local page,pos=list:GetPageScrollSize(),list:GetCurrentScrollPos()
+    assert(page==bar:GetPageSize() and pos==bar:GetScrollPos(),"legacy list getters differ from native bar")
+    assert(page>0 and page<list:GetSize(),"no real list overflow")
+    local min,max=bar:GetMinRange(),bar:GetMaxRange()
+    assert(pos>=min and pos<=max,"scroll outside native bounds")
+    emit(name.." page="..page.." pos="..pos.." min="..min.." max="..max.." rows="..list:GetSize())
+    return page,pos,min,max
+end
+local function init()
+    hud=assert(get_hud(),"HUD absent");assert(not hud:TopInputReceiver(),"dialog already active")
+    root=CUIWindow();root:Init(0,0,1024,768);root:SetWindowName("op22_safe_ui_probe_root");root:Enable(false)
+    xml=CScriptXmlInit();xml:ParseFile("safe_storage_viewer.xml")
+    assert(xml:NodeExist("storage_inv",0) and xml:NodeExist("storage_inv:background_frame:frame_filling",0),"safe XML missing expected nodes")
+    storage=xml:InitFrame("storage_inv",root)
+    bg=xml:InitFrame("storage_inv:background_frame",storage)
+    list=xml:InitList("storage_inv:background_frame:list",bg)
+    progress=xml:InitProgressBar("storage_inv:background_frame:frame_filling",bg)
+    assert(list and progress and same(list:GetHeight(),664),"expected exact safe list/XML")
+    local empty=CUIListWnd();assert(empty:GetPageScrollSize()==0 and empty:GetCurrentScrollPos()==0,"uninitialized list getters")
+    retained[#retained+1]={empty}
+    progress:SetRange(0,6000)
+    set_progress(-1,0);set_progress(1500.25,1500.25);set_progress(6000,6000);set_progress(7000,6000)
+    set_progress(1500,1500);progress:SnapProgressPos()
+    emit("PASS_PROGRESS native range 0..6000, negative/fractional/max/overflow readback")
+    list:ShowSelectedItem(true)
+    for i=1,48 do
+        local row=CUIListItemEx();row:SetWndRect(0,0,324,19)
+        local col=text(row,0,0,185,19,string.format("TEST UI ROW %02d -- long name must not spill",i),{230,225,220})
+        col:ClipperOn();assert(col:GetClipperState(),"row clipper state")
+        local no=text(row,190,0,85,19,string.format("VALUE %02d",i),{60,230,60})
+        assert(list:AddItem(row),"native list AddItem failed")
+    end
+    assert(list:GetSize()==48,"native row count")
+    bar=assert(list:ScrollBar(),"missing native scrollbar");assert(bar:IsInitialized(),"uninitialized native bar")
+    list:EnableScrollBar(true);assert(bar:IsShown(),"overflow bar not shown")
+    list:ScrollToBegin();initial_page,minpos=scroll_check("LIST_BEGIN")
+    assert(minpos==bar:GetMinRange(),"begin not min")
+    list:ScrollToEnd();local page,pos=scroll_check("LIST_END");assert(pos>minpos,"end did not advance")
+    list:ScrollToPos(minpos+2);local _,p=scroll_check("LIST_MIDDLE");assert(p==minpos+2,"position setter wrong")
+    list:ScrollToBegin();local _,q=scroll_check("LIST_RETURN");assert(q==minpos,"return not min")
+    list:SetSelectedItem(1);assert(list:GetSelectedItem()==1,"selection not retained")
+    emit("PASS_LIST native page/current, begin/end/position/return, selection; 48 test rows")
+    icon=CUIStatic();icon:Init(380,200,40,60);icon:InitTexture("ui\\ui_icon_equipment");icon:SetAutoDelete(true);root:AttachChild(icon)
+    icon:SetOriginalRect(10,20,30,40);local rect=icon:GetOriginalRect()
+    assert(same(rect.x1,10) and same(rect.y1,20) and same(rect.x2,40) and same(rect.y2,60),"legacy rect origin+dimensions wrong")
+    emit("PASS_RECT x1=10 y1=20 x2=40 y2=60")
+    clip_parent=CUIWindow();clip_parent:Init(380,140,110,30);clip_parent:SetAutoDelete(true);root:AttachChild(clip_parent)
+    clip_label=text(clip_parent,0,0,260,30,"CLIPPED_TEXT_MUST_NOT_CROSS_PARENT_BOUNDARY",{255,240,20})
+    neighbor=text(root,500,140,160,30,"GREEN NEIGHBOR",{20,255,20})
+    assert(not clip_label:GetClipperState(),"clipper default not false");clip_label:ClipperOn();assert(clip_label:GetClipperState(),"clipper on failed")
+    clip_label:ClipperOff();assert(not clip_label:GetClipperState(),"clipper off failed");clip_label:ClipperOn()
+    emit("PASS_CLIPPER_STATE false/true/false; visual clipping requires separate actual capture")
+    label=text(root,15,15,625,35,"SAFE UI TEST",{255,255,255})
+    hud:AddDialogToRender(root);registered=true;assert(not hud:TopInputReceiver() and root:IsShown(),"fixture must be render-only")
+    mark("CLIPPED_BEGIN")
+end
+function tick(actor)
+    if phase=="done" or not actor or not actor:alive() then return end
+    local fr=device().frame
+    if not start_frame then start_frame=fr;return end
+    if phase=="waiting" then
+        if fr<start_frame+150 then return end
+        local h=get_hud()
+        if not h or h:TopInputReceiver() then if fr>start_frame+1200 then emit("PARTIAL UI not ready");stop("timeout") end;return end
+        local ok,err=pcall(init)
+        if not ok then emit("FAIL INIT "..tostring(err));stop("init_failed");return end
+        phase="clipped";due=fr+120;return
+    end
+    if hud and hud:TopInputReceiver() then emit("PARTIAL external dialog");stop("external_menu");return end
+    if fr<due then return end
+    local ok,err=pcall(function()
+        if phase=="clipped" then
+            clip_label:ClipperOff();assert(not clip_label:GetClipperState())
+            set_progress(6000,6000);progress:SnapProgressPos();list:ScrollToEnd();scroll_check("RENDER_END")
+            mark("UNCLIPPED_END");phase="unclipped";due=fr+120
+        elseif phase=="unclipped" then
+            clip_label:ClipperOn();assert(clip_label:GetClipperState())
+            set_progress(1500,1500);progress:SnapProgressPos();list:ScrollToBegin();scroll_check("RENDER_RETURN")
+            mark("CLIPPED_RETURN");phase="return";due=fr+60
+        else
+            emit("PASS_NATIVE_SAFE_UI_BINDINGS synthetic widgets only; no genuine safe/transfer/persistence verdict");stop("complete")
+        end
+    end)
+    if not ok then emit("FAIL STEP "..tostring(err));stop("step_failed") end
+end

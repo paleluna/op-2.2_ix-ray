@@ -1,0 +1,35 @@
+{
+  "status": "UNPROMOTED exact extracted MSVC 19-case model PASS, native build and natural death runtime pending",
+  "native": {
+    "path": "src/xrGame/Entity.cpp",
+    "before_sha256": "d79b7cf59d583913746c56d2582dea2c6d819f97a87d0481596a77ab10949315",
+    "after_sha256": "58622ff71812ee0cf80454030a618a27aa9bc1138f14b4d17d326e49ccc4e2b2",
+    "patch_sha256": "605c974dd26ad0bbfd1813a9d1a2e1218d5c31cdba00245f64cf768846c46e1c"
+  },
+  "gamedata": {
+    "path": "gamedata/configs/system.ltx",
+    "before_sha256": "e0aa95ff13a052a1649b1cc369a5bae1cf5b8ded844491eceb548c1583cb4975",
+    "after_sha256": "0bdfee093403d7e9fdc86325d506011e8c2da6bb41ce105a4435483a6c8ebb0c",
+    "patch_sha256": "e3ee2a2cadb4e50a44d9e721e0968057c6b3352e1330bd1f4ada6a3eb9488c94"
+  },
+  "flag": "[op22_compatibility] legacy_actor_death = true",
+  "original_decomp": {
+    "kill": "FUN_18082fb80 @ 18082fb80 lines 1115033-1115078, direct GE_DIE event6 with killer u16 and zero u32, no actor-specific callback",
+    "hit": "original caller 1115508-1115510",
+    "schedule": "original caller 1116181-1116184",
+    "actor_die": "FUN_1807f5af0 @ 1807f5af0 lines 1097213-1097285; direct game_over on line 1097283",
+    "entity_alive_die": "FUN_1808328d0 @ 1808328d0 lines 1116193-1116268; actual death callback and assign killer event7"
+  },
+  "active_script_evidence": "a06 uses normal a05 scripts 704, no actor_before_death registration nor OnSkipKillActor nor kill_entity continuation; binders/bind_actor.script:44 registers callback.death only",
+  "behavior": "Single-player actor only, preserve isGodMode branch, registered callback, explicit bypass, RegisterPlayerDeath/use_HolderEx ordering. Default absent or false preserves existing IX behavior. With true and absent callback after detach, guard already completed death then fall through existing killer/death time/GE_DIE path. No direct CActor::Die or tutorial call.",
+  "focused_model": {
+    "status": "exact extracted MSVC release-style model PASS; actual engine runtime pending",
+    "output": "PASS 19 exact extracted KillEntity modeled cases",
+    "candidate_entity_sha256": "58622ff71812ee0cf80454030a618a27aa9bc1138f14b4d17d326e49ccc4e2b2",
+    "candidate_system_sha256": "0bdfee093403d7e9fdc86325d506011e8c2da6bb41ce105a4435483a6c8ebb0c",
+    "extracted_function_sha256": "63c4ef012de448a550bce78261a1ad84374c319261559ee249d96ec7b16ff514",
+    "probe_cpp_sha256": "89cb8c2d83f6577a4496ab9ffe590346a8d035f235f34cc6bc2f6d219dabbf01",
+    "probe_exe_sha256": "a33b1a34d41de6e35794f5dd17f5cecae87c99f156a5e1fb0a8e67fdb6b9c819",
+    "sources_unchanged": true
+  }
+}

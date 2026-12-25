@@ -1,0 +1,98 @@
+{
+  "status": "PENDING_EXACT_A38_ALIAS_REBASE_ON_WAVE25_NO_STAGE_NO_LAUNCH",
+  "scope": "A46 exact alias-rebase of A38 corrected isolated representative camera-state test; complete original intro + no pending retry/run timer + actual 90 stable frames and 2s before one explicitly synthetic authored camera; allow natural pickup foto_ohota_start and both original task grants (110/14) and autosave settle, 90 stable frames and 2s before ordinary native bound slot2 show/hide. All original photo completion info and photo counter unchanged, no Fire/manual flag grants or production edits. Missing callback only if actual mapped state4/6 and original binder update observed after exact actions; count corresponding handler during action phases only. Isolated FAST a19 configuration plus exact previously reviewed v2 opt-in; production Wave25 a01 remains full-intro, unmodified. All A38 behavior and original parity unchanged; no Fire, no photo outcome or campaign progression proof.",
+  "source_aliases": {
+    "configs": "_op22_wave24_safeuiprobe_configs_a19",
+    "scripts": "_op22_wave25_normal_scripts_a01",
+    "system_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "fsgame_sha256": "811980b78751e6f3953e6af5c9c0c366be4db89a305cf4d7e7375a785a06d75d",
+    "scripts_canonical_sha256": "ce63d094cef56fba9b9ceb92839cb8394220efaf4c1a7b1fcb246869368377d2",
+    "configs_canonical_sha256": "753f437c6ac8c82836021fcfdec9aead40e066356ab04f904c6bb7184e6d8271",
+    "scripts_count": 704,
+    "configs_count": 5270
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave25_cameraprobe_a46",
+    "scripts": "_op22_wave25_cameraprobe_scripts_a46",
+    "configs": "_op22_wave25_cameraprobe_configs_a46",
+    "fsgame": "fsgame_wave25_cameraprobe_a46.ltx",
+    "fsgame_sha256": "042334d21fb26e153e7e6a36eb3961b5933a9c483596494bab0716eaae9ce2ff",
+    "scripts_count": 705,
+    "scripts_canonical_sha256": "45da5c840a50d7198dba413463247f3cf1d89556592a466abe65288c964c958a",
+    "configs_count": 5270,
+    "configs_canonical_sha256": "c6b0297550cfacd99c4ec8b5fda557ba6de5422e88cbdd020a39edc496d607d0"
+  },
+  "seed": "none; genuine fresh new game FAST; no camera in authorized a04 Cordon/all, a13 initial/post or a27 all saves checked read-only",
+  "authored_config": {
+    "path": "weapons/w_fot.ltx",
+    "sha256": "99d40788d1b66823e9783e07ebe7eeb516d792e382c68ac055fb90f9e63162db",
+    "authored_section": "wpn_fot",
+    "script_binding": "bind_fot.init",
+    "slot": 1,
+    "native_physical_slot": 2,
+    "ammo_elapsed": 0
+  },
+  "module": {
+    "path": "op22_a46_camera_probe.script",
+    "sha256": "f3eec058e544d67e81368177dfe24f7c400d91b127de774537416834d5e240b3",
+    "a38_sha256": "be46cdf70acdb5bd9e1076b4cb9c874cae4b3d420d8ff668ef6de96972e9b139"
+  },
+  "script_patch": {
+    "path": "op22-gamedata-a46-camera-hooks.patch",
+    "sha256": "1c3cc9b1310521951c65e9376369cc8d48d56f9ae4e3c0a973b5d6eb908c139f",
+    "files": [
+      {
+        "path": "binders/bind_actor.script",
+        "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+        "after": "979760373e88204547d054c046edb269a3ac8c79a9ac1a5e6dcd56158bc5a9c5",
+        "a38_after": "18f3fc9edf60942db56af0df66d9c144d58b4789398881e913dfd0d233262fdd"
+      },
+      {
+        "path": "binders/bind_fot.script",
+        "before": "bd3051624cd504445b2dbe75aacf53a1b0338438849ae91a398ea9fa6bcf01f5",
+        "after": "6db206cbfca87b23741cef1bd932c35eb3a850b6284445b5dff7fc2d86ef373b",
+        "a38_after": "1f0dcebb63da11ec927fa7e29d939262beb8d70ad66924b815a649ae8ac1b7f7"
+      }
+    ]
+  },
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "expected_core_sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+  "test": {
+    "actual_lua_dll_syntax_pass": null,
+    "actual_runtime": false,
+    "mock_cases": "see separate VERIFY_A46_MODEL.json after exact verifier pass"
+  },
+  "source_proof": {
+    "original_pseudocode_sha256": "5925245a354098fe92a3f2d4ee57c9bfec131a22bf96c402b940a3169f0b39cb",
+    "order": "FUN_180907390 -> FUN_180671890 -> FUN_180907d20 original callback before setter; original wrapper vtable+0x60; active bind_fot states Showing/Hidden clear HUD text. IX HudItem.cpp240-253 directly delivers/set state without binder callback; existing legacy weapon-state getter only reads state; no generic fix before reproduced evidence.",
+    "actual_a31_receipt_sha256": "f2eba2cc9d257004cff34f46fc46e9752229b2e029dc669cbc113101ed83cb5c",
+    "actual_a31_authored_autosave_sha256": "49b1905a39c9b3cd30aa097649d9ec45c5c7655342c4765c6fe157dca186a0e2",
+    "photo_protected_flags_count": 134,
+    "task_xml_sha256": "16d49935184d3a5d0dd8aed0be09191ae9121395ec31aa5cbb34fb08536fb465"
+  },
+  "runtime_gate": "Root exact GO only; sole native runner. No existing normal profile or original/active changes. Fresh new game FAST; warmup at least2400 frames at30fps, frames300, R2; original task pickup/intro readiness/slot/binder or actual showing/hidden not observed -> PARTIAL; no Fire or photo quest completion.",
+  "source_A38_manifest_sha256": "c8abb4c3dde157dfd12cc856f7c205982ffaadb9b54a5d1724ea62ca76e156d9",
+  "source_A38_model_receipt_sha256": "e7d20974181937f4bd6c44c7e3fc3743f87355f15ece2be5a6d18a18bd59da55",
+  "source_wave25_normal_manifest_sha256": "d8584f3d56cf2248dadd5478c8bcd58d80e638360491d42871152c3f7240d75e",
+  "pure_v2_unchanged": {
+    "binders/bind_restrictor.script": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+    "xr_logic.script": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b"
+  },
+  "source_v2_manifest_sha256": "9d11ed108183b1849179200de8ca4868325085b50cf055a31cbb90a583456631",
+  "config_delta": {
+    "target": "system.ltx",
+    "before": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "after": "0a75b112eeab6e28f39a4c7d062bcf5caefeac799e8bb16312a019b6a518ce13",
+    "postimage": "system.opt-in.postimage.ltx",
+    "scope": "one existing opt-in line; no other FAST config change",
+    "source_a44_save_manifest_sha256": "2d0094d785d87f690e81ac6ec15ff6719eae1ceb0d34db7f1b235b3d56164694",
+    "fast_intro_sha256": "c666a6d5675323dc0d5422f4b406ff8f0be38d1622c941ed8ecb67c39ee863c7",
+    "count": 5270,
+    "expected_target_canonical_sha256": "c6b0297550cfacd99c4ec8b5fda557ba6de5422e88cbdd020a39edc496d607d0"
+  },
+  "fsgame_source_a38_sha256": "101e88850c9a96e23717fc1e03edfb696b0319c9360eb47aba4138e85f5fc679",
+  "verifier": {
+    "path": "verify_camera_probe_a46.py",
+    "sha256": "56e012cd7ed0549462e4b4aa9fbe86291a9d2b2a3a2af0e7ef4673c42f9a805c"
+  }
+}

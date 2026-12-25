@@ -1,0 +1,269 @@
+{
+  "result": "ACTUAL_NATIVE_MONEY_CONTEXT_SINGLE_CANCEL_ALL_PAYOUT_PASS_ORIGINAL_AUTO_CLOSE_SCOPED",
+  "scope": "Actual native physical legacy money pack single, cancel, all payout and exact client/CSE release of correct same-section IDs, unrelated foreign currency preserved, visual context rows verified. Original all lets authored zvuki automatically close inventory: original fixture expected menu still open and aborted before final screenshot/HUD/position/health check. No full terminal PASS or final HUD screenshot claim, no new save, no wallet or health setter, no campaign payout persistence claim.",
+  "actual_run": {
+    "tag": "money01",
+    "pid": 21756,
+    "reason": "probe_inconclusive",
+    "elapsed_seconds": 90.0,
+    "exit_code": 0,
+    "command": "-fsltx fsgame_grid_money01.ltx -silent_error_mode -start server(op22_grid_money01_seed/single/alife/load) client(localhost)",
+    "log_relative": "_appdata_ixray_grid_money01/logs/ixray-2026.12.23-22.14.26-paleluna.log",
+    "probe_relative": "_appdata_ixray_grid_money01/op22_money_context_money01.probe"
+  },
+  "actual_immutable_seed_sha256": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "seed_copy_sha256": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "seed_proof_sha256": "a8250de2676c42843e0efffcc83f3597b24720cdcf0ee902edbd647c6c7b5f8e",
+  "bin_sha256": {
+    "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "xrGame.dll": "5e774e941ab49687635189aa1c530ee571e90bf5d0e410c70cb8929d03590c25",
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c"
+  },
+  "production_candidate_actor_menu_sha256": "fa0f8dcd95d3dce625ce32e8d8642578bb33b4cd88e2de7c5322d9cdc7c9cdb2",
+  "exact_live_scripts_sha256": "e05a1815b5ee5359c9eeab5e8c37e737cbe82bd2454cc35ab695d916628fc196",
+  "exact_live_configs_sha256": "d206a11eff03415580d4dfc2a10ab0d1f24fbd67f9b1ff5bfd4a1ce113766b90",
+  "exact_clone_scripts_sha256": "044b6cef3368a857e53a3ac9ca5ba0e5a8a1e8ca85923a2c67128b3e8e6a9f6d",
+  "exact_clone_configs_sha256": "51ebfd250c1806bda847bbcaf7be467ea4ace4e997f19731ce41978e99457901",
+  "actual_fixture_payloads": {
+    "actor_menu.script": {
+      "before": "41da00fd6a7177495c670e5152fd1dde1d63bf2b9189ceac3e67bcd94887e2fc",
+      "after": "cfa4c169253fb00728cf7f15d50457d8056df78fa4e90f451079c41195c1e847"
+    },
+    "binders/bind_actor.script": {
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "cfa021d5f3237a7be0d6f931ec249c77152d9bc8b9f14b1af3c62765f95dc81a"
+    },
+    "op22_money_context_probe.script": {
+      "before": null,
+      "after": "b3f109568d274311e36d7482900512c11e8fab91c119d11c76685eabd4d039ff"
+    }
+  },
+  "base_wallet": 40,
+  "after_single_wallet": 173,
+  "cancel_wallet": 173,
+  "after_all_wallet": 687,
+  "single_delta": 133,
+  "all_delta": 514,
+  "actual_disposable_loot_ids": [
+    2595,
+    2596,
+    2597
+  ],
+  "actual_single_released_id": 2597,
+  "actual_after_single_remaining_ids": [
+    2595,
+    2596
+  ],
+  "actual_all_released_ids": [
+    2595,
+    2596,
+    2597
+  ],
+  "actual_other_currency_untouched_id": 2593,
+  "actual_native_input": [
+    [
+      "right_single",
+      "613",
+      "169.000",
+      "295.000",
+      "188"
+    ],
+    [
+      "single",
+      "612",
+      "96.120",
+      "309.000",
+      "243"
+    ],
+    [
+      "right_cancel",
+      "613",
+      "169.000",
+      "295.000",
+      "299"
+    ],
+    [
+      "cancel_all",
+      "612",
+      "20.000",
+      "20.000",
+      "353"
+    ],
+    [
+      "right_all",
+      "613",
+      "169.000",
+      "295.000",
+      "409"
+    ],
+    [
+      "all",
+      "612",
+      "96.120",
+      "327.000",
+      "465"
+    ]
+  ],
+  "actual_native_context_fills": [
+    {
+      "intention": "single",
+      "id": 2597,
+      "native_tags": "10000,10001,55,55,55",
+      "single": 10000,
+      "all": 10001,
+      "drop_count": 3,
+      "eat_count": 0
+    },
+    {
+      "intention": "cancel",
+      "id": 2595,
+      "native_tags": "10002,10003,55,55,55",
+      "single": 10002,
+      "all": 10003,
+      "drop_count": 3,
+      "eat_count": 0
+    },
+    {
+      "intention": "all",
+      "id": 2595,
+      "native_tags": "10004,10005,55,55,55",
+      "single": 10004,
+      "all": 10005,
+      "drop_count": 3,
+      "eat_count": 0
+    }
+  ],
+  "actual_original_native_clicks": [
+    [
+      "2597",
+      "10000",
+      "single"
+    ],
+    [
+      "2595",
+      "10005",
+      "all"
+    ]
+  ],
+  "actual_initial_health": 0.40857434272766,
+  "actual_terminal": "INCONCLUSIVE MONEY_CONTEXT [string \"op22_money_context_probe\"]:65: capture not actual inventory top",
+  "original_closure": {
+    "classification": "Original expected inventory close on unpack-all sound, not demonstrated native menu failure. Original archive byte-exact zvuki.script and actual callback original two use_snd calls all vs zero single. The top receiver was not the prior live inventory after all; exact actual HUD receiver/position was not logged because original fixture stopped.",
+    "source_locations": [
+      "gamedata/scripts/zvuki.script:61 (money_loot sound mapping)",
+      "gamedata/scripts/zvuki.script:77-104 (sound routine, lines100-102 inventory auto-close)",
+      "gamedata/scripts/callbacks/callback_ui.script:65-87 (unpack-all original two use_snd calls)"
+    ],
+    "archive_record_proof_sha256": "9ce5fd3a25289f99647de0c9e56cb63ce14298a293dfdf63d4c6a1b3ee40a073",
+    "archive_records": {
+      "scripts/zvuki.script": {
+        "archive": "gamedata.db_bdata_0",
+        "record": "scripts/zvuki.script",
+        "offset": 59498181,
+        "bytes": 3665,
+        "crc32": "8030daee",
+        "sha256": "d6a98dc15819948bfc4d6bfd602a8e470e0b97a5898c3826fc58403a14c8eb7b",
+        "active_dev_sha256": "d6a98dc15819948bfc4d6bfd602a8e470e0b97a5898c3826fc58403a14c8eb7b",
+        "whole_file_byte_exact": true,
+        "original_close_function_sha256": "e90e60ce39449f1a8c7d424cb08bc32458560b4454a5e8d024574c915771a2c1",
+        "active_dev_function_exact": true,
+        "money_sound_mapping_exact": true
+      },
+      "scripts/callbacks/callback_ui.script": {
+        "archive": "gamedata.db_bdata_0",
+        "record": "scripts/callbacks/callback_ui.script",
+        "offset": 54617011,
+        "bytes": 15373,
+        "crc32": "3ca6dba3",
+        "sha256": "abf4083b117caf9493b598c9ad1df8ad93a7dfc686dd848f8450ea51bb19aef3",
+        "active_dev_sha256": "ac8a12e801966b5534a0c60b961410141295b55f6c7823c1a18870f92360aa8c",
+        "whole_file_byte_exact": false,
+        "original_all_sound_calls": 2,
+        "dev_all_sound_calls": 2,
+        "original_single_sound_calls": 0,
+        "dev_single_sound_calls": 0
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "phase": "INVENTORY_BEFORE",
+      "file": "ss_paleluna_12-23-26_22-15-43_(\u041a\u043e\u0440\u0434\u043e\u043d)_1.png",
+      "sha256": "5bbc10e33d97f78c1dd4cea799c07f2ce48d067d4b3244ffbce37c75f0ac696d",
+      "bytes": 4193496,
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "request_epoch": 1798053343,
+      "native_frame": 162,
+      "creation_ns": 1798053343640000000
+    },
+    {
+      "phase": "SINGLE_CONTEXT",
+      "file": "ss_paleluna_12-23-26_22-15-44_(\u041a\u043e\u0440\u0434\u043e\u043d)_2.png",
+      "sha256": "da3cb6843de222cd671f2fde394f1172144ff0e5fe51e6b85ff901e5aac68372",
+      "bytes": 4123463,
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "request_epoch": 1798053344,
+      "native_frame": 216,
+      "creation_ns": 1798053344650000000
+    },
+    {
+      "phase": "ALL_CONTEXT",
+      "file": "ss_paleluna_12-23-26_22-15-48_(\u041a\u043e\u0440\u0434\u043e\u043d)_3.png",
+      "sha256": "eccee37fe04910c14ddd3b39d29884d50bdc36358325831c9d0c80d26e5ca6bd",
+      "bytes": 4125320,
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "request_epoch": 1798053348,
+      "native_frame": 437,
+      "creation_ns": 1798053348840000000
+    }
+  ],
+  "visual_inspection": "Actual 1920x1200 native PNG contact sheet manually inspected: BEFORE ruble stack x3 plus US pack and wallet40 RU; SINGLE_CONTEXT shows Cyrillic original single/all entries plus three native Drop rows, no stock Use, 40 RU; ALL_CONTEXT shows same actual two money entries plus native drop rows, x2 ruble stack and retained foreign currency, 173 RU. No after-all screenshot because original inventory auto-close triggered terminal test assertion.",
+  "proof_lines": [
+    "ACTOR_SAMPLE label=healed_seed hp=0.40857434272766 radiation=0 bleeding=0 wallet=40",
+    "SEED_POSTQUEST_CONFIRMED actual flags genuine IX healed seed no actor setter",
+    "DISPOSABLE_PACK id=2595 section=money_loot",
+    "DISPOSABLE_PACK id=2596 section=money_loot",
+    "DISPOSABLE_PACK id=2597 section=money_loot",
+    "DISPOSABLE_PACK id=2593 section=money_usa",
+    "BASELINE wallet=40 loot_count=3 other_id=2593",
+    "NATIVE_INVENTORY_KEY_OPEN dik=12",
+    "ACTUAL_NATIVE_INVENTORY_RECEIVER",
+    "CAPTURE_REQUEST phase=INVENTORY_BEFORE epoch=1798053343 frame=162 tag=money01",
+    "NATIVE_INPUT label=right_single dik=613 x=169.000 y=295.000 frame=188",
+    "ACTUAL_NATIVE_FILL id=2597 section=money_loot mode=1 tags=10000,10001,55,55,55 single=10000 all=10001 drop_count=3 eat_count=0 intention=single",
+    "CAPTURE_REQUEST phase=SINGLE_CONTEXT epoch=1798053344 frame=216 tag=money01",
+    "NATIVE_ROW_FOCUS action=single tag=10000 frame=243",
+    "NATIVE_INPUT label=single dik=612 x=96.120 y=309.000 frame=243",
+    "ACTUAL_NATIVE_CLICK id=2597 section=money_loot mode=1 tag=10000 action=single",
+    "SINGLE_PASS wallet=173 delta=133 gone=2597 remain=2595,2596 other_id=2593",
+    "NATIVE_INPUT label=right_cancel dik=613 x=169.000 y=295.000 frame=299",
+    "ACTUAL_NATIVE_FILL id=2595 section=money_loot mode=1 tags=10002,10003,55,55,55 single=10002 all=10003 drop_count=3 eat_count=0 intention=cancel",
+    "NATIVE_INPUT label=cancel_all dik=612 x=20.000 y=20.000 frame=353",
+    "CANCEL_PASS wallet=173 loot_count=2 other_id=2593",
+    "NATIVE_INPUT label=right_all dik=613 x=169.000 y=295.000 frame=409",
+    "ACTUAL_NATIVE_FILL id=2595 section=money_loot mode=1 tags=10004,10005,55,55,55 single=10004 all=10005 drop_count=3 eat_count=0 intention=all",
+    "CAPTURE_REQUEST phase=ALL_CONTEXT epoch=1798053348 frame=437 tag=money01",
+    "NATIVE_ROW_FOCUS action=all tag=10005 frame=465",
+    "NATIVE_INPUT label=all dik=612 x=96.120 y=327.000 frame=465",
+    "ACTUAL_NATIVE_CLICK id=2595 section=money_loot mode=1 tag=10005 action=all",
+    "ALL_PASS wallet=687 delta=514 all_gone=2595,2596,2597 other_id=2593",
+    "INCONCLUSIVE MONEY_CONTEXT [string \"op22_money_context_probe\"]:65: capture not actual inventory top"
+  ],
+  "artifacts": {
+    "probe_sha256": "400edfb131f31734c143d4f18c06ebdbef3ca6e20277f2b32b74683bb58055fc",
+    "log_sha256": "70208e15c443bc5df5681fc6a8c8ee92f2ff8f39f40123c4a36cb08c6c088cae",
+    "manifest_sha256": "6f30c38046f7e57aad9063dc129fd6a3c44ad9dc869d31e0b4e80e186092dcd4",
+    "run_sha256": "f9698efbac77c85edc713204edcc558b23dd5915d7944aaa6ba0e7210f57646a",
+    "original_closure_sha256": "9ce5fd3a25289f99647de0c9e56cb63ce14298a293dfdf63d4c6a1b3ee40a073",
+    "fixture_verifier_sha256": "f49ab8302cb7988db8ccf1cc48eec7357b240a72d8435ca02a787a102bbf598a"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "status": "PENDING_EXACT_17_ACTUAL_LUA_DLL_MOCK_CONTRACTS_PASS_RUNTIME_NOT_RUN",
+  "scope": "Same authentic native first quest as a23; native actor/NPC/partner/dialog state separate from transient FindChild render-lock misses; 500ms/8 frames/5 reliable invalid observations before failure + actual screenshot; no gameplay mutation. Automatic exact pre-reviewed expected text/actual digit for 4 authored phrases via isolated name-only XML readback, double read; fail closed or reviewed real screenshot fallback. No hardcoded digit, no production exports.",
+  "source_aliases": {
+    "app": "_appdata_ixray_wave24_safeuiprobe_a19",
+    "scripts": "_op22_wave23_npcprobe_scripts_a13",
+    "config": "_op22_wave24_safeuiprobe_configs_a19",
+    "fsgame_sha256": "811980b78751e6f3953e6af5c9c0c366be4db89a305cf4d7e7375a785a06d75d",
+    "system_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "fsgame_source_scripts": "_op22_wave24_safeuiprobe_scripts_a19",
+    "fsgame_source_app": "_appdata_ixray_wave24_safeuiprobe_a19",
+    "config_canonical_sha256": "753f437c6ac8c82836021fcfdec9aead40e066356ab04f904c6bb7184e6d8271"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave24_questprobe_a27",
+    "scripts": "_op22_wave24_questprobe_scripts_a27",
+    "config": "_op22_wave24_questprobe_configs_a27",
+    "fsgame": "fsgame_wave24_questprobe_a27.ltx",
+    "fsgame_sha256": "cdf4f245a531038e87352cb88b59b737c3cfe8dfbbcdc43a5bdaf51b8cf283e1"
+  },
+  "binder": {
+    "path": "binders/bind_actor.script",
+    "before_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "after_sha256": "8adddfd8ddb4a0a8125b07cd1e8c03e704d94be2286c824901c39d4ba7d685aa",
+    "patch": "op22-gamedata-a27-zvezquest-binder.patch",
+    "patch_sha256": "4a5b3737a27c615ff4750b6c2bd4261b92fa9d90c790540103ef0fc330bb2565"
+  },
+  "module": {
+    "path": "op22_zvezquest_a27.script",
+    "sha256": "a050a7f5b8141a6a1f7230504feff0ee6e38f83a1c821bad79bd9e6398ee0c1b"
+  },
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "expected_core_sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+  "a16_actual_evidence": {
+    "receipt_sha256": "83c5212ad24b39c4bfca2823878d8e7cf34909a37bb68d6ac5f8123178c0facf",
+    "genuine_initial_save_sha256": "edbd8ffb5847e1c029a294df0a38064be7b13010008d3a0b4097292158cc12a5",
+    "actor_HP": 0.05000000074505806,
+    "rad_psy_not_inferred": true
+  },
+  "verification": {
+    "script": "verify_zvezquest.py",
+    "sha256": "ed156263cdd5a9fd46b5f2bdf08355e3123137d1b5fe9b7f1cc9278f99c2e4b8",
+    "game_launched": false,
+    "cases": [
+      "success",
+      "not_first",
+      "auto_mismatch",
+      "transient_child",
+      "true_closed",
+      "hidden_child",
+      "wrong_alias",
+      "blocked",
+      "no_wish",
+      "nomove",
+      "stale",
+      "wrong_partner",
+      "no_review",
+      "unreviewed",
+      "damage",
+      "paused",
+      "dead"
+    ],
+    "actual_lua_syntax": [
+      "module",
+      "binder postimage",
+      "observer"
+    ]
+  },
+  "a18_actual_evidence": {
+    "receipt_sha256": "f94018010dfeb6a3d8eb84cee3d381cc054ddfa05fe98339627d527e0a84e47e",
+    "inventory": "PASS",
+    "pulses": 3,
+    "position_delta_m": 0.04294,
+    "stable_stop_delta_m": 3e-05,
+    "real_move_sampled": false
+  },
+  "additional_observer_module": {
+    "path": "op22_a27_story_observer.script",
+    "sha256": "4bf79d0e6e6cc8c831a9c135854476a567a2a5ac60599b06e3edbd911f5e5427",
+    "source": "C:/git/op-2.2_ix-ray/pending-candidates/wave24-zvezquest-a23/op22_a23_story_observer.script",
+    "status": "Exact alias-only copy, syntax verified with driver"
+  },
+  "config_patch": {
+    "path": "ui/talk_16.xml",
+    "before_sha256": "b766b5f90e38d9ef6489022fc6ef2a405f31cac041c0fbed19226e385ce1a450",
+    "after_sha256": "ff62aa0fe0427caeedf1cd5f43628288eda5a5f9ff5415cf3a93b92120906dd6",
+    "patch": "op22-gamedata-a27-talk-names.patch",
+    "patch_sha256": "63f9fdc6dee5a2f6d55b8a7b6816966787a225874de52768f9ff248f98b41c1b",
+    "scope": "Test-only two window_name nodes under existing question_item num_text/content_text, no layout/style/text changes; 1920x1080 widescreen native UI resolution picks talk_16.xml. Other variants unchanged; if absent fallback reviewed screenshot."
+  },
+  "a23_runtime_evidence": {
+    "actual_talk_open": true,
+    "native_fwd_pulses": 113,
+    "start_distance_m": 3.6446,
+    "native_use_center_m": 1.9807,
+    "ray_m": 1.9471,
+    "moved_m": 1.6486,
+    "initial_dialog_screenshot_sha256": "c991bb8fd79f8a3002857b3abef0588b30fcb83d86b5f9290bf4a9bdef4fe665",
+    "final_autotest_0150_tga_sha256": "9de081e685c19a421dea677e1f70e6203062e49dc6dbc505a14d4460c5ea55c2",
+    "final_dialog_still_open": true,
+    "interpretation": "False-negative fixture composite; native FindChild uses TryEnter and returns nil under concurrent render. No production bug established."
+  }
+}

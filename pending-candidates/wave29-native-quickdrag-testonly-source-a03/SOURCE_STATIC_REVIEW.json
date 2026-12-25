@@ -1,0 +1,10 @@
+{
+  "status": "PASS_SOURCE_STATIC_ONLY_NOT_NATIVE_COMPILE_OR_RUNTIME",
+  "macro_off_projection": "all5 exact original bytes",
+  "original_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+  "direct_setter_scan": "fixture no quick/set/drag/callback/state setters or OS warp",
+  "transport": "native MousePressed/MouseReleased/MouseMotion then unchanged stock MouseUpdate; same frame duplicate halt + one-shot motion marker",
+  "click_spacing": ">=350ms vs native CUIWindow::OnMouseAction DOUBLE_CLICK_TIME250ms; per step gap >=4 native frames; total 480 frames/20 seconds",
+  "source_feasibility": "CInput seqFrame priority HIGH; Device FrameMove input dispatch before next GameThread, prior secondary task joined; native precheck under current ui_lock; original game UI callbacks kept. CUIInventoryWnd private static driver only fixture compile; native CInput symbols absent normal build.",
+  "required_native_runtime": "fresh isolated profile/config/bin + exact commandline/Autotest, real original autopause and inventory action, actual native four drag sequence/visual/custody. No save/use/cold/repair, separate future."
+}

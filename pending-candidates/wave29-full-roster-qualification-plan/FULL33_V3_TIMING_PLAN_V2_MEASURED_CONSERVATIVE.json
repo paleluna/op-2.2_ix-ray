@@ -1,0 +1,140 @@
+{
+  "status": "V3_CONSERVATIVE_TIMING_PLAN_APPEND_ONLY_ROOT_APPROVED_NO_LAUNCH",
+  "prior_timing": {
+    "path": "pending-candidates/wave29-full-roster-qualification-plan/FULL33_ALL16_ACTUAL_BIN_BOUND_TIMING_PLAN_V1.json",
+    "sha256": "b8068f4a6d9912e97cbb9d5ce09bf6772f88b053a27b7623480062540860318f",
+    "bytes": 32370
+  },
+  "source_v3_index": {
+    "path": "pending-candidates/wave29-full-roster-qualification-plan/FULL33_V3_ALL16_SOURCE_ONLY_FIXTURE_INDEX.json",
+    "sha256": "26ab5d0170fe554cbaf73fc992b9f5ab75a359e8b18d2ffa3543224d6dc08d08",
+    "bytes": 25421
+  },
+  "measured_actual_rows": [
+    {
+      "case": "F33-02",
+      "mode": "warm",
+      "receipt": {
+        "path": "docs/WAVE29_FULL33_F3302_WARM_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "26de04f3a15058779c675bdd0278a7634c92634f213a557f393d729a87a6d9de",
+        "bytes": 16586
+      },
+      "run": {
+        "path": ".local/reports/runtime/wave29-full33-f3302-warm-a01-run-status.json",
+        "sha256": "aeddb75dca661603e9021012e3c9fa404684bec82dda837b8a9c086627b34ebc",
+        "bytes": 3713
+      },
+      "probe_archive": {
+        "path": ".local/reports/runtime/wave29-full33-f3302-warm-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "bd0d27ca57b93e0cc8787af83e219cbad7c67c9cb363db226ce8c5ecd5a3a27c",
+        "bytes": 66749
+      },
+      "csv_archive": {
+        "path": ".local/reports/runtime/wave29-full33-f3302-warm-a01-evidence/logs/autotest.csv",
+        "sha256": "8138cf08dbe540d94e5cf8dfdfd65cbf735e5ae062515bb8c42e8769cdd90417",
+        "bytes": 20979
+      },
+      "actual_terminal_wall_s": 41.924,
+      "last_actual_capture_device_frame": 840,
+      "actual_first_official_device_frame": 1911,
+      "prior_eligible_warmup": 1800,
+      "proposed_eligible_warmup": 1350,
+      "projected_first_official_device_frame_if_same_cadence": 1461,
+      "projected_last_capture_gap": 621
+    },
+    {
+      "case": "F33-02",
+      "mode": "cold",
+      "receipt": {
+        "path": "docs/WAVE29_FULL33_F3302_COLD_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "ea66a1350f97d6ae53d8aeedc6fd0711d0fd1e9ac5a4e1c58f30dfc279dbf41f",
+        "bytes": 12774
+      },
+      "run": {
+        "path": ".local/reports/runtime/wave29-full33-f3302-cold-a01-run-status.json",
+        "sha256": "ca2c9c84cf23e7ae8366570c4660b3b139359ece096b1e3e43178f2e545bb99c",
+        "bytes": 5756
+      },
+      "probe_archive": {
+        "path": ".local/reports/runtime/wave29-full33-f3302-cold-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "dd6d1f66061fd2068e1bf631ece6fd1177f2dd95cb08b59dfcd1407edf6b6653",
+        "bytes": 107529
+      },
+      "csv_archive": {
+        "path": ".local/reports/runtime/wave29-full33-f3302-cold-a01-evidence/logs/autotest.csv",
+        "sha256": "76cf5a5c697caa9b1057404835da07eaae943563beac6e395970b7f1a7ddc7bf",
+        "bytes": 20979
+      },
+      "actual_terminal_wall_s": 31.959,
+      "last_actual_capture_device_frame": 530,
+      "actual_first_official_device_frame": 1611,
+      "prior_eligible_warmup": 1500,
+      "proposed_eligible_warmup": 1050,
+      "projected_first_official_device_frame_if_same_cadence": 1161,
+      "projected_last_capture_gap": 631
+    },
+    {
+      "case": "F33-03",
+      "mode": "warm",
+      "receipt": {
+        "path": "docs/WAVE29_FULL33_F3303_WARM_ACTUAL_VISUAL_RAW_CFG_PARTIAL.json",
+        "sha256": "abdcbaa05027350ea19033518c66e922645c6442d9dd7558e8c75f0406f73e86",
+        "bytes": 16997
+      },
+      "run": {
+        "path": ".local/reports/runtime/wave29-full33-f3303-warm-a01-run-status.json",
+        "sha256": "21f66385ba90318c34bf16c2d97bfcfe7400d1982a935106867e6943bc929e4d",
+        "bytes": 3714
+      },
+      "probe_archive": {
+        "path": ".local/reports/runtime/wave29-full33-f3303-warm-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "0fc64c02178ba8f7d43e3244a75683490b39d2be2a885a87e903ae478c435777",
+        "bytes": 67057
+      },
+      "csv_archive": {
+        "path": ".local/reports/runtime/wave29-full33-f3303-warm-a01-evidence/logs/autotest.csv",
+        "sha256": "5145e24164b8bbf7a40a429f6f1eb731c7147069c066b6f6acfac982163d9062",
+        "bytes": 20979
+      },
+      "actual_terminal_wall_s": 42.808,
+      "last_actual_capture_device_frame": 843,
+      "actual_first_official_device_frame": 1911,
+      "prior_eligible_warmup": 1800,
+      "proposed_eligible_warmup": 1350,
+      "projected_first_official_device_frame_if_same_cadence": 1461,
+      "projected_last_capture_gap": 618
+    },
+    {
+      "case": "F33-03",
+      "mode": "cold",
+      "receipt": {
+        "path": "docs/WAVE29_FULL33_F3303_COLD_ACTUAL_VISUAL_RAW_CFG_PARTIAL.json",
+        "sha256": "68e4ac82d47e7d5b123be77e9adb11df5c55e24fdae0df0ef77c4108276838dc",
+        "bytes": 12753
+      },
+      "run": {
+        "path": ".local/reports/runtime/wave29-full33-f3303-cold-a01-run-status.json",
+        "sha256": "2367124dc8b60d9e76bfd91d29132c09af8c0f3825a764ba0b95f2a74f07c2d8",
+        "bytes": 5756
+      },
+      "probe_archive": {
+        "path": ".local/reports/runtime/wave29-full33-f3303-cold-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "8434084d2d9a160dd4d459ee08260f170e41e92cd3f3581396972feb8b5b1a06",
+        "bytes": 108546
+      },
+      "csv_archive": {
+        "path": ".local/reports/runtime/wave29-full33-f3303-cold-a01-evidence/logs/autotest.csv",
+        "sha256": "833b582e90c682e545e0d57c37ef926b840686aa3b415f7497ac79b8bcb915cd",
+        "bytes": 20979
+      },
+      "actual_terminal_wall_s": 32.762,
+      "last_actual_capture_device_frame": 529,
+      "actual_first_official_device_frame": 1611,
+      "prior_eligible_warmup": 1500,
+      "proposed_eligible_warmup": 1050,
+      "projected_first_official_device_frame_if_same_cadence": 1161,
+      "projected_last_capture_gap": 632
+    }
+  ],
+  "policy": "Initial V3 1350 warm/1050 cold +300 measured, fps cap30, timeout140/120. Actual terminal device frame unavailable, so no >400 exact terminal-frame assertion. Projected margin from last visual frame is >600; terminal probe mtime measured 42.8s/32.8s worst; source not modified. Official first native measured device frames1911/1611 in both representative V2 runs, future cadence may vary. Require actual complete terminal and natural300/0 plus all visual, raw/cfg and exact source; any timeout/early end=PARTIAL. No more shortening unless actual evidence and parent release. P0/V2 prior unaffected evidence frozen; F33-03 V2 visual remains PARTIAL. Stage/launch only runner after exact V3 gate-off/binary seal/root GO."
+}

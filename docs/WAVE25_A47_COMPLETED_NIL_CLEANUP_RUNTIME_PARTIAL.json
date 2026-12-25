@@ -1,0 +1,338 @@
+{
+  "test": "Wave25 A47 native completed-nil cleanup control with dual native corpse correction",
+  "status": "PARTIAL actual native creation, pending save and entry PASS; movement bound stopped before verified exit/release; official autotest PASS 300/0",
+  "manifest_sha256": "f6ee93d372c747d32795e1169cb5731d955941134363046716891f41cc4d1e45",
+  "stage_receipt_sha256": "5c87529d91a3d6dc8f0cdb1db8cc1c9cc02d37543e4b61b3e0e2d8fac19ae43f",
+  "launch_receipt_sha256": "db2dc4b7e34f21fcd6d31f7ae7895a06e9530558c7b25dd420cce6eaea21784f",
+  "run_status_sha256": "b82a2faa7d8c1e633babaeffc68d8c7cc4d45f46baf8c437228fe2138fd2d90a",
+  "native_run": {
+    "pid": 20064,
+    "started": "2026-12-24T15:04:29.7254258+03:00",
+    "finished": "2026-12-24T15:06:55.2791395+03:00",
+    "elapsed_seconds": 145.5537137,
+    "exit_code": 0,
+    "natural_exit": true,
+    "launch_sha256": "db2dc4b7e34f21fcd6d31f7ae7895a06e9530558c7b25dd420cce6eaea21784f",
+    "source_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "copy_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "remaining_engine_pids": [],
+    "save_files": [
+      {
+        "name": "op22_a47_pending.dds",
+        "bytes": 65664,
+        "sha256": "ec7b4fd9798986b1b29fd541264e55d88671d266cfe9c6be5c8ffc3943881ca3"
+      },
+      {
+        "name": "op22_a47_pending.scop",
+        "bytes": 3934386,
+        "sha256": "89ca6bd387c152fd847a1a358f655e23649fecbec14d243da411779b115c3f79"
+      },
+      {
+        "name": "restrictor_probe_seed.scop",
+        "bytes": 3933410,
+        "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+      }
+    ]
+  },
+  "log": {
+    "name": "ixray-2026.12.24-15.04.30-denis.log",
+    "bytes": 33507,
+    "sha256": "3e70c52befb28ae15a431497742ce61f1a571e9d3ed696f7d2d1f2cbda2a7c75",
+    "lines": 734,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 9208 ms": [
+        714
+      ],
+      "[OP22 LOADING]": [
+        715
+      ],
+      "33262 objects are successfully saved": [
+        724
+      ],
+      "Game op22_a47_pending.scop is successfully saved": [
+        725
+      ],
+      "[autotest] frames=300 errors=0": [
+        731
+      ],
+      "[autotest] RESULT: PASS": [
+        734
+      ],
+      "FATAL ERROR": [],
+      "[LUA] Error:": [],
+      "STACK TRACE": []
+    }
+  },
+  "csv": {
+    "name": "autotest.csv",
+    "bytes": 20979,
+    "sha256": "a7f25d75a17f3d46e8f7ca9dc292915446777d5fd3a96a4ded9a19c28ed223f3",
+    "rows": 300
+  },
+  "probe": {
+    "name": "op22_restrictorprobe_a47.probe",
+    "bytes": 1672,
+    "sha256": "ab5fcb0d01bca1928586b210699c6cdfcc6d577c08eab0388c191b4209ffa337",
+    "lines": [
+      "A47_BEGIN synthetic disposable restrictor native activation only",
+      "NATIVE_HOSTILE_CORPSE_NOT_THREAT id=5237 section=stalker name=dead_military_esc alive=false hp=0.000000000 distance=7.448612 actor=-35.563835,-10.145579,-68.100876 corpse=-41.946239,-10.029819,-71.939278",
+      "SERVER_CREATE_READBACK id=1194 exact_raw=true exact_codec=true registry_ids=1 matching=1 center=-35.6364,-10.1456,-67.4851 graph=111 node=242240 story=32025047 spawnstory=4294967295 count=1 type=0 radius=0.2200 restrictor_type=0 exact_ini=true eof=true",
+      "CLIENT_REGISTERED id=1194 name=space_restrictor1194 initial_inside=false outside_samples=5 storage=true",
+      "NATIVE_SAVE_REQUEST op22_a47_pending frame=181",
+      "NATIVE_SAVE_OBSERVED op22_a47_pending",
+      "ACTION_REQUEST name=kFWD action=8 dik=26 hold=true frame=184",
+      "MOVE_SAMPLE pulse=1 inside=false displacement=0.00000 enter=0 exit=0",
+      "ACTION_REQUEST name=kFWD action=8 dik=26 hold=true frame=186",
+      "MOVE_SAMPLE pulse=2 inside=false displacement=0.21696 enter=0 exit=0",
+      "ACTION_REQUEST name=kFWD action=8 dik=26 hold=true frame=188",
+      "NATIVE_SR_IDLE_ENTER id=1194 count=1 verified_inside=true phase=move displacement=0.45624 frame=189",
+      "MOVE_SAMPLE pulse=3 inside=true displacement=0.45624 enter=1 exit=0",
+      "ACTION_REQUEST name=kFWD action=8 dik=26 hold=true frame=190",
+      "MOVE_SAMPLE pulse=4 inside=true displacement=0.69066 enter=1 exit=0",
+      "ACTION_REQUEST name=kFWD action=8 dik=26 hold=true frame=192",
+      "MOVE_SAMPLE pulse=5 inside=false displacement=0.91762 enter=1 exit=0",
+      "A47_DONE PARTIAL reason=movement_bound id=1194 enters=1 exits=0 releases=0 pulses=5 cleanup_keys=true key_count=0",
+      "NATIVE_SR_IDLE_EXIT id=1194 count=1 verified_outside=false phase=move frame=196"
+    ]
+  },
+  "autopause": {
+    "name": "op22_a47_autopause.probe",
+    "bytes": 472,
+    "sha256": "18662b1764161da5a7e148dc9a6257b93e9c86edf2d12dc21a5c0daa8b01c198",
+    "lines": [
+      "PAUSE_READY actual child/sound/paused frame=112 level=l01_escape play_sounds=true sound=1.000000/1.000000/1.000000",
+      "PAUSE_CAPTURE_REQUEST frame=112 epoch=1798113884",
+      "DIRECT_REAL_RECEIVER_DISPATCH once frame=127 dik=44 original OnKeyboard WINDOW_KEY_PRESSED; not SDL",
+      "DIRECT_RECEIVER_RETURN consumed=true; await original state restoration",
+      "AUTOPAUSE_REAL_RESUME_PASS frame=130 actor=0 level=l01_escape native not paused/HUD/no receiver, original handlers+volumes restored"
+    ]
+  },
+  "saves": [
+    {
+      "name": "op22_a47_pending.dds",
+      "bytes": 65664,
+      "sha256": "ec7b4fd9798986b1b29fd541264e55d88671d266cfe9c6be5c8ffc3943881ca3"
+    },
+    {
+      "name": "op22_a47_pending.scop",
+      "bytes": 3934386,
+      "sha256": "89ca6bd387c152fd847a1a358f655e23649fecbec14d243da411779b115c3f79"
+    },
+    {
+      "name": "restrictor_probe_seed.scop",
+      "bytes": 3933410,
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+    }
+  ],
+  "source_seed_unchanged": true,
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "bytes": 8294418,
+      "sha256": "9afb91c816891fedf66334fa634bab2f34493e6a5ab47fbf4ca509cb860eff45"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "d94b1444457e8a85264cc2f0867b97533266fc84800e8418789d0d3e60b08b51"
+    }
+  ],
+  "raw_pending_only_verifier": {
+    "verifier_sha256": "bb722cf07700b1dc2957d594d199935013beadf5b757be955470b82abd80c60e",
+    "pending": {
+      "sha256": "89ca6bd387c152fd847a1a358f655e23649fecbec14d243da411779b115c3f79",
+      "count": 33262,
+      "actor": {
+        "position": [
+          -35.56383514404297,
+          -10.14557933807373,
+          -68.10087585449219
+        ],
+        "health": 0.464997798204422
+      },
+      "inventory": [
+        [
+          1,
+          "device_torch"
+        ],
+        [
+          2,
+          "device_pda"
+        ],
+        [
+          6033,
+          "wpn_pm"
+        ],
+        [
+          6034,
+          "wpn_toz34_short"
+        ],
+        [
+          6098,
+          "ammo_20x76_buck"
+        ],
+        [
+          6099,
+          "ammo_9x18_fmj"
+        ],
+        [
+          39193,
+          "ammo_9x18_pmm"
+        ],
+        [
+          39194,
+          "ammo_12x76_dart"
+        ],
+        [
+          39195,
+          "bandage"
+        ],
+        [
+          39196,
+          "energy_drink"
+        ],
+        [
+          39198,
+          "beer_a"
+        ],
+        [
+          45821,
+          "wpn_pm"
+        ],
+        [
+          46343,
+          "ammo_12x70_buck"
+        ],
+        [
+          46344,
+          "medkit"
+        ],
+        [
+          46345,
+          "bandage"
+        ],
+        [
+          46346,
+          "bandage"
+        ],
+        [
+          46848,
+          "medkit"
+        ]
+      ],
+      "test_objects": [
+        {
+          "id": 1194,
+          "story": 32025047,
+          "spawn_story": 4294967295,
+          "graph": 111,
+          "node": 242240,
+          "position": [
+            -35.636383056640625,
+            -10.14557933807373,
+            -67.48513793945312
+          ],
+          "radius": 0.2199999988079071,
+          "restrictor_type": 0,
+          "exact_ini": true
+        }
+      ]
+    },
+    "seed": {
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "count": 33252,
+      "actor": {
+        "position": [
+          -35.56383514404297,
+          -10.14545726776123,
+          -68.10038757324219
+        ],
+        "health": 0.46146851778030396
+      },
+      "inventory": [
+        [
+          1,
+          "device_torch"
+        ],
+        [
+          2,
+          "device_pda"
+        ],
+        [
+          6033,
+          "wpn_pm"
+        ],
+        [
+          6034,
+          "wpn_toz34_short"
+        ],
+        [
+          6098,
+          "ammo_20x76_buck"
+        ],
+        [
+          6099,
+          "ammo_9x18_fmj"
+        ],
+        [
+          39193,
+          "ammo_9x18_pmm"
+        ],
+        [
+          39194,
+          "ammo_12x76_dart"
+        ],
+        [
+          39195,
+          "bandage"
+        ],
+        [
+          39196,
+          "energy_drink"
+        ],
+        [
+          39198,
+          "beer_a"
+        ],
+        [
+          45821,
+          "wpn_pm"
+        ],
+        [
+          46343,
+          "ammo_12x70_buck"
+        ],
+        [
+          46344,
+          "medkit"
+        ],
+        [
+          46345,
+          "bandage"
+        ],
+        [
+          46346,
+          "bandage"
+        ],
+        [
+          46848,
+          "medkit"
+        ]
+      ],
+      "test_objects": []
+    },
+    "actor_inventory_17_exact": true,
+    "pre_input_displacement_m": 0.0005033087921896558,
+    "independent_storage_agent_exact_same_result": true,
+    "scope": "Before packet only; full verifier cannot run without released packet."
+  },
+  "limits": [
+    "Actual native corpse exclusion proved dual alive=false HP0 readback. All other safety gates intact.",
+    "Movement bound exact full displacement >1.35m OR vertical delta>.22m; measured pulse5 .91762m <1.35, precise vertical failure not logged. No bound relaxed.",
+    "Terminal after 5 FWD pulses and one enter; all keys released. Later unverified exit callback not counted; no authorized observation of release or released save.",
+    "No cold stage or engine defect inference. No full campaign or physical SDL claim. Original/reference, normal Wave25 a01, previous files untouched."
+  ]
+}

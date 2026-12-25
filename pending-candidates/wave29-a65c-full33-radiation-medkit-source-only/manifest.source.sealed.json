@@ -1,0 +1,122 @@
+{
+  "status": "SEALED_A65C_FUTURE_FULL33_REBASE_SOURCE_ONLY_CONDITIONAL_NO_CANONICAL_FINAL_BIN_STAGE_OR_LAUNCH",
+  "source_a65b_manifest_sha256": "2e3fbf4aa366b4411aaaaa28293bb604d9aafab655fe251af6aa4434ad8f9648",
+  "source_a65b_runtime_stage_path": ".local/reports/runtime/wave28-radiationprobe-a65b-stage.json",
+  "old_A65b_frozen_notlaunched_no_override": true,
+  "actual_pure_P1_normal_stage_sha256": "69122988dbe61da8c034fa9e93df72922c173f6fdba176d8ffb7cac45903d093",
+  "actual_P1_source_scripts_count": 704,
+  "actual_P1_source_scripts_canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+  "expected_future_Full33_config_manifest_sha256": "b90fc1fceea388446f5d4babfffd3d06b457fe0013aeb727c18ad5e3ad91411d",
+  "expected_future_Full33_config_count": 5675,
+  "expected_future_Full33_config_canonical_sha256": "5ed6e8f1b6ee39dde58eb5d156d4f273a5d3549b592a678faaf80de2f1358f9b",
+  "source_Full33_normal_actual_stage_sha256": null,
+  "future_final_qualified_bin_stage_sha256": null,
+  "source_actual_model_only_Full33_candidate_bin_stage_sha256": "40e2f6685cfb10d7333b6c7bd4b861f08c4bf0057b6d64dff506dba7cd94b515",
+  "source_model_Lua_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "source_model_LZO_same_seed_decoder_sha256": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+  "target_aliases": {
+    "app": "_appdata_ixray_wave29_radiationprobe_a65c",
+    "scripts": "_op22_wave29_radiationprobe_scripts_a65c",
+    "config": "_op22_wave29_radiationprobe_configs_a65c",
+    "fsgame": "fsgame_wave29_radiationprobe_a65c.ltx",
+    "scripts_count": 706,
+    "scripts_canonical_sha256": "0fb78114d6e5a03b39d423aaff9cd1440993d12b817d72648455bffaa1a678ec",
+    "config_count": 5675,
+    "config_canonical_sha256": "5ed6e8f1b6ee39dde58eb5d156d4f273a5d3549b592a678faaf80de2f1358f9b",
+    "fsgame_sha256": "7317d597fa2c9e3c373e12308cef4ff1ed5f735ee23fe7ada608bc864d3c5f49"
+  },
+  "files": [
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "bf19b8e32e24ec7138f06f35e8fea251e3359eb4406ccb28e0475a3e24e9d87b",
+      "postimage": "autopause.postimage.script",
+      "prior_a65_raw_sha256": "bf19b8e32e24ec7138f06f35e8fea251e3359eb4406ccb28e0475a3e24e9d87b",
+      "prior_a65b_post_sha256": "bf19b8e32e24ec7138f06f35e8fea251e3359eb4406ccb28e0475a3e24e9d87b"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "446439e91bd7cb1a3ac3e94ba9c0412a80af74beede6df11e9d1c9c64e9c137b",
+      "postimage": "___ixr_engine_callbacks.postimage.script",
+      "prior_a65_raw_sha256": "446439e91bd7cb1a3ac3e94ba9c0412a80af74beede6df11e9d1c9c64e9c137b",
+      "prior_a65b_post_sha256": "446439e91bd7cb1a3ac3e94ba9c0412a80af74beede6df11e9d1c9c64e9c137b"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "725f1a823210f1a4ff5f72f68335ec05aba1a53ab9416e45a62f8cd39df7bd3e",
+      "postimage": "binders_bind_actor.postimage.script",
+      "prior_a65_raw_sha256": "7873ed1975d951319f291e2e67771b3c47780de2a25a45112d65e0ffcfb1d61e",
+      "prior_a65b_post_sha256": "7873ed1975d951319f291e2e67771b3c47780de2a25a45112d65e0ffcfb1d61e"
+    },
+    {
+      "target": "op22_a37_autopause.script",
+      "before": null,
+      "after": "9a7716e34e39742ec0039fb965eb3e328ba7a84583c644da549203072e4d96f8",
+      "postimage": "op22_a37_autopause.script",
+      "prior_a65_raw_sha256": "4fa2818af5bed5e7aae90b6ce34a4e7cb55c650ee9ae70a8b9b88393eff87aff",
+      "prior_a65b_post_sha256": "c73d6706e949a5442063b8ab97840057cafcf4b23e67e1ef7677402a745979ab"
+    },
+    {
+      "target": "op22_a37_radiation.script",
+      "before": null,
+      "after": "8891a3dc5c20e1328107978240b52edf1eacaff4a713b1fc698604ab99ec5811",
+      "postimage": "op22_a37_radiation.script",
+      "prior_a65_raw_sha256": "50f00329bece0ea4d2bdd35fdbba3c82ad3a4b9e417095d63c06c657aa2cea8d",
+      "prior_a65b_post_sha256": "6e5f419bacca8b84c5206f7aebc0f2eb3eb4090111e1a56fd6b80a7c7608e584"
+    }
+  ],
+  "all_old_source_reverse_exact_alias_and_due_markers_only": true,
+  "functional_guard_changes": "Fixture only. Local due set only after unchanged original timer250 call succeeds; old Timer:update remains sole original update250 body. Tick called once after unchanged original watchdog0/reason reset with actual0 assertion. Old cadence, ID early latch, guard/health/anomaly/hit/cleanup/rad windows and actual synthetic ordinary item mutation source byte-identical after reversing aliases plus one read-only actual trace after four stable ticks. No original watchdog writes by fixture.",
+  "actual_Lua_syntax": {
+    "autopause.postimage.script": "bf19b8e32e24ec7138f06f35e8fea251e3359eb4406ccb28e0475a3e24e9d87b",
+    "___ixr_engine_callbacks.postimage.script": "446439e91bd7cb1a3ac3e94ba9c0412a80af74beede6df11e9d1c9c64e9c137b",
+    "binders_bind_actor.postimage.script": "725f1a823210f1a4ff5f72f68335ec05aba1a53ab9416e45a62f8cd39df7bd3e",
+    "op22_a37_autopause.script": "9a7716e34e39742ec0039fb965eb3e328ba7a84583c644da549203072e4d96f8",
+    "op22_a37_radiation.script": "8891a3dc5c20e1328107978240b52edf1eacaff4a713b1fc698604ab99ec5811",
+    "a65b_exact_early_id_model.lua": "8c4d0868082180d0e9e3f18435dac8900090dec11611c386d00fbceb5a73c413",
+    "a65_exact_corpse_iterator_model.lua": "bd760beb2f6d41aaa12dd6d064d15aa6e45d2df94c061b46f1ed3415188de074",
+    "a65c_exact_due_watchdog_model.lua": "723586173165ee035adf372f9935c9b0d6b2520a7cbda834ace7b3fe6b7be782"
+  },
+  "actual_extracted_models_pass": [
+    "a65b_exact_early_id_model.lua",
+    "a65_exact_corpse_iterator_model.lua",
+    "a65c_exact_due_watchdog_model.lua"
+  ],
+  "seed": {
+    "source": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+    "name": "radiation_probe_seed.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "bytes": 3933410,
+    "actor_health": 0.46146851778030396,
+    "native_medicine_ids": [
+      46344,
+      46848
+    ],
+    "actor_graph": 111
+  },
+  "no_new_save": true,
+  "native_launch": "start server(radiation_probe_seed/single/alife/load) client(localhost)",
+  "runtime_warmup": 3600,
+  "runtime_frames": 300,
+  "runtime_timeout": 240,
+  "verification": {
+    "file": "verify_a37.py",
+    "sha256": "ff1008e624eb0250547f73d81fff92b98f9104c9d65964d6cffabd0cce2fbe80"
+  },
+  "future_final_manifest_requirement": "After actual Full33 canonical normal stage root GO, compare exact scripts704/config5675/no diagnostic gates/fsgame alias reverse, exact all58 actual latest qualified bin and Lua/LZO, create final manifest.json with bin and fields for existing exact verify_a37.py, rerun actual seed-only. No old profile overwrite, no stage/launch before independent source+final manifest review. Actual F33 source stage unqualified now, used syntax/model only, not final release proof.",
+  "payload_sha256": {
+    "README.md": "1a7929692026c36b0736d90ea387d446e0d798296a15ded37cca357125edb94e",
+    "___ixr_engine_callbacks.postimage.script": "446439e91bd7cb1a3ac3e94ba9c0412a80af74beede6df11e9d1c9c64e9c137b",
+    "a65_exact_corpse_iterator_model.lua": "bd760beb2f6d41aaa12dd6d064d15aa6e45d2df94c061b46f1ed3415188de074",
+    "a65b_exact_early_id_model.lua": "8c4d0868082180d0e9e3f18435dac8900090dec11611c386d00fbceb5a73c413",
+    "a65c_exact_due_watchdog_model.lua": "723586173165ee035adf372f9935c9b0d6b2520a7cbda834ace7b3fe6b7be782",
+    "autopause.postimage.script": "bf19b8e32e24ec7138f06f35e8fea251e3359eb4406ccb28e0475a3e24e9d87b",
+    "binders_bind_actor.postimage.script": "725f1a823210f1a4ff5f72f68335ec05aba1a53ab9416e45a62f8cd39df7bd3e",
+    "fsgame_wave29_radiationprobe_a65c.ltx": "7317d597fa2c9e3c373e12308cef4ff1ed5f735ee23fe7ada608bc864d3c5f49",
+    "op22_a37_autopause.script": "9a7716e34e39742ec0039fb965eb3e328ba7a84583c644da549203072e4d96f8",
+    "op22_a37_radiation.script": "8891a3dc5c20e1328107978240b52edf1eacaff4a713b1fc698604ab99ec5811",
+    "verify_a37.py": "ff1008e624eb0250547f73d81fff92b98f9104c9d65964d6cffabd0cce2fbe80"
+  }
+}

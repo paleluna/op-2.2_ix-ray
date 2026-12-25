@@ -1,0 +1,27 @@
+{
+  "status": "PASS_EXACT_R1_READ_ONLY_CRLF_REPLAY",
+  "original_final_manifest_sha256": "8869667843a174d5465ce973bf1217c28898fd0d12c3a96c09ff509af9624ec4",
+  "original_verifier_sha256": "a468c57375ddbb338ba9b75842813716d07d86bdcab42766421faa40c95c48f2",
+  "corrected_verifier_sha256": "a141a8232fc51fb8102892f36e92f5cd77878a85cfbc66d7d4dff7f86a772219",
+  "delta": "trace inputs normalize CRLF to LF only; raw hashes and all predicates unchanged",
+  "negative_cases": [
+    "native exact default profile/atlas absent",
+    "actual native R1 pass absent",
+    "native actual distinct frame order",
+    "actual native inventory changed",
+    "actual original resume/fixture readiness failure",
+    "all nine actual scales mismatch"
+  ],
+  "actual_probe_sha256": "c6d13d549fdd7d43d896f846dda59cdc6630656fd31973645f8389e524998506",
+  "actual_pause_sha256": "6a214cacbcd3624a98b5de306d37f524fa36b1f7dd62ebf2a97919f97353b3f7",
+  "actual_status_sha256": "e949c8b1bb335953ab0d6e70922b36b667ce326b9dbd4360b249ac58cd4d5d60",
+  "actual_log_sha256": "906feec24a747de790426f39ca95785751c344cb92e18a2666c3db72e205b906",
+  "actual_replay_sha256": "7179a3ac62bdc40730033fc84f32547f38cb31d66774c613b8051c4951268d70",
+  "actual_receipt_status": "PASS_NATIVE_R1_LOG_RAW_SEED_SCREEN_IDENTITIES_REVIEW_REQUIRED",
+  "native_frames": [
+    131,
+    157,
+    202
+  ],
+  "visual_review_separate": true
+}

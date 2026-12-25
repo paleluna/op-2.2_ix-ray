@@ -1,0 +1,132 @@
+{
+  "status": "SEALED_ACTUAL_A43_SAVE_PASS_A43_COLD_READ_ONLY_NOT_LAUNCHED",
+  "mode": "cold",
+  "required_a42_actual_verified_receipt_sha256": "4a58b9c351747d14ae80f9a985f2c6494e636250b49dc9a9278794208218b5fc",
+  "source_a42_candidate_manifest_sha256": "26430d637d0e3279ef5377893204a10486777cdfdfa2ca9855d23e53c8cee57f",
+  "source_fix_v2_manifest_sha256": "9d11ed108183b1849179200de8ca4868325085b50cf055a31cbb90a583456631",
+  "source_aliases": {
+    "app": "_appdata_ixray_wave24_questprobe_a30",
+    "scripts": "_op22_wave23_npcprobe_scripts_a13",
+    "config": "_op22_wave24_questprobe_configs_a30",
+    "fsgame_sha256": "5603df2be0e6e0d7c83d4947ba93ae75b1cc3171dbd09a9fa1f2cd623b0ce07c",
+    "system_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "config_canonical_sha256": "9415b4902fe86cb149d8ad957e10fc68cfff553a5c633cb25d9b6b775029770a"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave24_questfix_a43cold",
+    "scripts": "_op22_wave24_questfix_scripts_a43cold",
+    "config": "_op22_wave24_questfix_configs_a43cold",
+    "fsgame": "fsgame_wave24_questfix_a43cold.ltx",
+    "fsgame_sha256": "8e4c80ad78f57f6241f0defbe4cf2341ae4b26e037f3ae008c8e636072c87a93"
+  },
+  "seed": {
+    "source": "_appdata_ixray_wave24_questfix_a43/savedgames/quest43_persisted.scop",
+    "source_app": "_appdata_ixray_wave24_questfix_a43",
+    "source_filename": "quest43_persisted.scop",
+    "copy_basename": "quest43_persisted",
+    "sha256": "206a00f370146f98d91c5781147733bf516279472822be1b5b32085a6500975f",
+    "bytes": 3890354,
+    "objects": 32734,
+    "expected_sidor_id": 790,
+    "readonly_token": {
+      "file": "quest43_expected.txt",
+      "target": "quest43_expected.txt",
+      "sha256": "12c8931080a7c893a36b303f650b7a97591fa404c48c7b70ee9ffa4ca2eb93fc",
+      "content": "A43 790 206a00f370146f98d91c5781147733bf516279472822be1b5b32085a6500975f"
+    }
+  },
+  "files": [
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "e1e222b102cbc1fd21952680c1599b1ef2d85683789ce0922a1a061e4e486d33",
+      "postimage": "binders_bind_actor.postimage.script"
+    },
+    {
+      "target": "op22_questfix_a43cold.script",
+      "before": null,
+      "after": "a30ac698bde1c7f32c6d021437931c0920794c182e4d9efee01400d5cdf929a4",
+      "postimage": "op22_questfix_a43cold.script"
+    },
+    {
+      "target": "op22_a43cold_story_observer.script",
+      "before": null,
+      "after": "5067309a824f8dac9eb51b1372c1037a80bebe13601f7f1799fda98fde68d8e4",
+      "postimage": "op22_a43cold_story_observer.script"
+    },
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "1e75ba28bc701c6ba7f7340d92a68fe4356d249516dabdc7232a7f5b3bbbdc62",
+      "postimage": "autopause.postimage.script"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "a03e564c53a11a699f7469089a73d43af9901c9d1b269b2805f007285fd303d8",
+      "postimage": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "op22_a43cold_autopause.script",
+      "before": null,
+      "after": "364a9eb9397e5cd536fdc687aff47995f833f7ddfb1cb6beaf4f4dd6de3f62f0",
+      "postimage": "op22_a43cold_autopause.script"
+    },
+    {
+      "target": "binders/bind_restrictor.script",
+      "before": "f7c6a8e9ef4f67517dcff68eee664c2af882d1c52655e892be1e5cd79d4fa1c5",
+      "after": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+      "postimage": "binders_bind_restrictor.postimage.script"
+    },
+    {
+      "target": "xr_logic.script",
+      "before": "098fee48bf44ccdeedba41ba7864771affb7926a93b5867a8c6854167edc9a66",
+      "after": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b",
+      "postimage": "xr_logic.postimage.script"
+    }
+  ],
+  "config_delta": {
+    "target": "system.ltx",
+    "before": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "after": "0a75b112eeab6e28f39a4c7d062bcf5caefeac799e8bb16312a019b6a518ce13",
+    "postimage": "system.opt-in.postimage.ltx",
+    "count": 5270,
+    "expected_target_canonical_sha256": "cb2b6af6858cc5fb9b75ae6c6150a4363a8f78ceae43d34b234f122c8bb828a9"
+  },
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "expected_core_sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+  "scope": "Exact pure v2 production scripts, no diag instrumentation; one passive A43 observer/save tick with original autopause. Save only after native six+one same identity/active online, normal original gate; separate cold read-only. No quest/player/health/position setters.",
+  "native_cmd": "start server(quest43_persisted/single/alife/load) client(localhost)",
+  "supersedes_pending_manifest_sha256": "63b001b549fda02617e8180a34d89ce90f057210f77abf237d8e9ee4535ac5cc",
+  "verification": {
+    "file": "../verify_a43_persistence.py",
+    "sha256": "87e720b0e594fd3cd9ce5bd7746cb030786d7ee406f5356c4d0683399379fa8b",
+    "scope": "raw client_data labels + unique native restrictor geometry and actor/task/flags, original delayed callback literal absence; exact runtime save/cold observer markers separately"
+  },
+  "production_fix_exact": {
+    "bind_restrictor": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+    "xr_logic": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b",
+    "system.ltx": "0a75b112eeab6e28f39a4c7d062bcf5caefeac799e8bb16312a019b6a518ce13"
+  },
+  "required_a43_save_runtime_verified_receipt_sha256": "13a1d2e40d401dbca13d29e77b0a51cf251f4823547dab4ab30b92cb6343c198",
+  "sealed_pending_manifest_sha256": "97e97d87c8287416f064815ee4ba80e4d91db56b621d34cea012e22bc3183d62",
+  "expected_native_post": {
+    "same_six_ids": [
+      39458,
+      39459,
+      39460,
+      39461,
+      39462,
+      39463
+    ],
+    "sidor_id": 790,
+    "initialized_client_data_bytes": {
+      "39459": 44,
+      "39460": 44,
+      "790": 44
+    },
+    "same_task_record_sha256": "6f404c4d840f9af478660786476552db9c7019b1952b014a3a04f5f0d254a00c",
+    "marshal_delayed_literal_count": 0
+  },
+  "native_args": "-fsltx fsgame_wave24_questfix_a43cold.ltx -r2 -autotest -autotest_warmup 1200 -autotest_frames 300 -autotest_timeout 180 -autotest_hash -autotest_shot 150 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(quest43_persisted/single/alife/load) client(localhost)"
+}

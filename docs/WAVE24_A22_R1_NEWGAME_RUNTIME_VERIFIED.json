@@ -1,0 +1,119 @@
+{
+  "test": "Wave24 a22 default R1 fresh FAST newgame official native regression",
+  "status": "PASS actual R1 startup, renderer handoff, genuine world and 300 measured frames",
+  "scope": "Retest report118 R1 startup AV; actual game frames, not complete campaign, physical control, full original intro or broad R1 parity",
+  "pid": 20316,
+  "started_msk": "2026-12-24T13:36:15.9907728+03:00",
+  "ended_msk": "2026-12-24T13:37:45.2613704+03:00",
+  "elapsed_seconds": 89.2647081,
+  "exit_code": 0,
+  "natural_exit": true,
+  "stage_receipt_sha256": "270920a2b2de485728fa39f80d517cc6ee0597479793aa666f02809362243b21",
+  "launch_receipt_sha256": "c38ae7d2faa1dbfa480833e6c25f8241156bc4f7c8cb1177febde42e33e9fafd",
+  "args": "-fsltx fsgame_wave24_r1smoke_a22.ltx -autotest -autotest_warmup 1800 -autotest_frames 300 -autotest_timeout 300 -autotest_hash -autotest_shot 150 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(all/single/alife/new) client(localhost)",
+  "r1_dll_sha256": "42f91d2c89092fc1b687e8e6ecdecb657ea45891224cd37d43ab657865886aa2",
+  "xrgame_sha256": "25c920542b5aa9eba9791d13c86dae1824ed654e65dd3965d0e1f24543554ff3",
+  "fsgame_sha256": "4b17cda0cd9d9d395186c9afeabe0830e8952a94343825e6777b1a646e5e1a9b",
+  "profile_initial_empty": true,
+  "log": {
+    "name": "ixray-2026.12.24-13.36.16-denis.log",
+    "bytes": 31692,
+    "sha256": "f76d2ecbd1ce995587e947e877956fa9e6a9f96f971afa5835abb9e5aafc0c8d",
+    "lines": 722,
+    "markers": {
+      "Loading DLL: xrRender_R1": [
+        24
+      ],
+      "Loading DLL: xrRender_R2": [],
+      "Loading DLL: xrRender_R4": [],
+      "Game Loading Timer: Started": [
+        381
+      ],
+      "Game Loading Timer: Finished for 12764 ms": [
+        710
+      ],
+      "[OP22 LOADING]": [
+        711
+      ],
+      "[autotest] frames=300 errors=0": [
+        719
+      ],
+      "[autotest] RESULT: PASS": [
+        722
+      ],
+      "FATAL ERROR": [],
+      "CRender::apply_object": [],
+      "apply_object": [],
+      "SCRIPT RUNTIME ERROR": [],
+      "STACK TRACE": []
+    }
+  },
+  "csv": {
+    "bytes": 20979,
+    "sha256": "923a6edb4533b7cab5e9dcf245ffd1859c9d6a95e2faf727ad4cfdbe68a3e735",
+    "rows": 300,
+    "first": {
+      "frame": "0",
+      "calc_ms": "0.3940",
+      "dump_ms": "0.3480",
+      "total_ms": "1.0090",
+      "calls": "392",
+      "verts": "308178",
+      "polys": "238760",
+      "static_dips": "159",
+      "hash": "bbb910ab",
+      "frame_ms": "33.3340",
+      "device_frame": "1911"
+    },
+    "last": {
+      "frame": "299",
+      "calc_ms": "0.3430",
+      "dump_ms": "0.3360",
+      "total_ms": "0.9560",
+      "calls": "395",
+      "verts": "308104",
+      "polys": "238630",
+      "static_dips": "159",
+      "hash": "07e69325",
+      "frame_ms": "33.3290",
+      "device_frame": "2210"
+    }
+  },
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "sha256": "c72c35a32ca6042a1058d86ed0b993506527d460b997805f66c0034a911a0900",
+      "bytes": 8294418,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "preview": "wave24-r1smoke-a22-autotest_0000-preview.png",
+      "preview_sha256": "33e9cda5124136cbb5434f79e4a2a7a96da10caef9d713caf7b5af848ec96738",
+      "visual": "Actual Cordon road/world, original HUD/map/bolt, armed NPC visible; full normal world, no loading slideshow or blank crash frame"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "sha256": "7087ec1b938c0977bed564367489df1681ad1c0645802e7c37334790b00103e2",
+      "bytes": 8294418,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "preview": "wave24-r1smoke-a22-autotest_0150-preview.png",
+      "preview_sha256": "84e4ff234e9d62191b1f5219f51889ee1dc20527f1247387af1b8e8008346b06",
+      "visual": "Actual Cordon road/world, original HUD/map/bolt, armed NPC visible; full normal world, no loading slideshow or blank crash frame"
+    }
+  ],
+  "natural_save": {
+    "name": "all.scop",
+    "bytes": 4091465,
+    "sha256": "863d7a24ea17f544a3a276d220e80bceeb1c4d2412588787678e581bc15a0ade"
+  },
+  "limits": [
+    "Official hidden native autotest only; no CUA/SDL physical controls or state injection",
+    "FAST 0.25s test image with original post timers, not full original intro",
+    "No R1 safe transfer/other menus/full visual parity tested; captures literally prove gameplay scene/HUD",
+    "No old apply_object/FATAL marker in this run; actual fresh R1 startup regression accepted scope only"
+  ]
+}

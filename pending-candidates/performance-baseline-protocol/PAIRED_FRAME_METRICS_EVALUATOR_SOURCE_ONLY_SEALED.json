@@ -1,0 +1,30 @@
+{
+  "status": "SEALED_SOURCE_ONLY_REUSABLE_PAIRED_FRAME_METRICS_EVALUATOR_HOLD_MANDATORY",
+  "evaluator_sha256": "e28af7f2e26ecb31ecddedc27a3f25c6303242c198b93ea3d09b89bee1fcdd2e",
+  "actual_normal_bound_protocol_sha256": "3f08e1ec3481370cf5ee1571cdcfd9a2d9e58ea14395f57802ba6f31415e75ad",
+  "model_only_actual_result": {
+    "status": "PASS_SYNTHETIC_IN_MEMORY_ONLY",
+    "checks": [
+      "nearest_rank",
+      "slowest_1pct",
+      "mean_fps",
+      "strict_budget",
+      "worst_exact_frame",
+      "zero_rejected",
+      "nan_rejected",
+      "negative_rejected",
+      "device_gap_rejected",
+      "readback_hash_rejected",
+      "frame_count_rejected",
+      "paired_percent_change"
+    ],
+    "no_actual_game_metrics": true
+  },
+  "actual_performance_manifest": null,
+  "actual_runs": null,
+  "actual_metrics": null,
+  "required_future_schema": "IXRAY_FUTURE_PERF_V1",
+  "required_future": "Root future mandatory-completion and explicit benchmark approval durable receipts; exact controlled settings/hardware/assets/seed/renderer/quality and actual readiness frame boundaries; exact official status, launch, CSV/log and separate independently reviewed visual/custody. 3-5 nonoverlapping matched pairs; no readback/shot during timed steady runs. No source or game modifications. No FPS or leak claim before actual benchmark.",
+  "unsupported": "No actual telemetry, no load or GPU metrics from frame parser. Separate scenario/monitor/load review per previous protocol. Existing quest standalone parser unchanged.",
+  "scope": "Only this evaluator and synthetic in-memory model executed. Future actual mode deliberately rejects if approval/evidence missing."
+}

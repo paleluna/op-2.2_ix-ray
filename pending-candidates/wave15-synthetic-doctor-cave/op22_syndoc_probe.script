@@ -1,0 +1,189 @@
+-- P1C synthetic Doctor prerequisite closure -> P2 ACTUAL original potion Use and native Cave transition test.
+-- Test-only, new isolated aliases with explicit root arm gate. Never use as campaign progression or production save.
+local TAG,APP,SCRIPTS,CONFIGS,TOKEN="@@TAG@@","@@APP@@","@@SCRIPTS@@","@@CONFIGS@@","@@TOKEN@@"
+local HEADER="OP22_SYNTHETIC_DOCTOR_CAVE="..TOKEN
+local FILE=APP.."/op22_syndoc_"..TAG..".observe";local GATE=APP.."/op22_syndoc_"..TAG..".gate"
+local native_anchor={id=9255,x=-252.0,y=-24.433,z=-134.4}
+local source_specs={{section="m_inventory_box16",graph=2880,node=32285,x=-.047491822391748,y=-2.4808914661407,z=-9.304651260376},{section="af_part_monolit",graph=2880,node=32286,x=.101,y=-2.429,z=-8.607},{section="space_restrictor",graph=1084,node=217656,x=35.10,y=1.325,z=-55.38,radius=3.2},{section="space_restrictor",graph=1084,node=218650,x=36.03,y=1.325,z=-51.59,radius=2.2},{section="space_restrictor",graph=1084,node=218610,x=35.76,y=1.325,z=-59.03,radius=2.2}}
+local RESTR_INI="[logic]\ncfg = scripts\\val\\bandit_krisyk_done_sr.ltx"
+local phase="seed";local active=true;local recovered=false;local accepted=false;local capture_count=0;local qstep=0;local qphase=nil;local qlabel=nil;local qdeadline=nil;local qtime=nil;local qframe=nil;local phase_at=nil;local phase_frame=nil;local potion=nil;local medkit=nil;local menu_marker=nil;local old_menu_marker=nil;local synthetic_started=false;local teleport_sent=false;local native_use_sent=false;local save_sent=false;local last_observe=-10000;local cave_at;local baseline_pos
+local function norm(p)if type(p)~="string" then return "" end;p=(p:gsub("\\","/")):lower():gsub("/+$","");while p:sub(1,2)=="./" do p=p:sub(3)end;return p end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""));local function exact(n,rel)if not fs:path_exist(n) then return false end;local p=norm(fs:update_path(n,""));return p==rel or (root~="" and p==root.."/"..rel)end
+ return save_extension()==".scop" and exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIGS) and exact("$game_shaders$","gamedata/shaders")
+end
+local function gate()local f=io.open(GATE,"r");if not f then return false end;local h=f:read("*l");f:close();return h==HEADER..":ACTUAL_SYNC_AND_EXPLICIT_SYNTHETIC_ARM" end
+local function emit(s)
+ assert(guard(),"wrong isolate aliases");s=tostring(s):gsub(".",function(c)local b=c:byte();if b<32 or b>126 then return string.format("\\x%02X",b)end;return c end)
+ local f=assert(io.open(FILE,"a+"));f:seek("set",0);local h=f:read("*l");if h and h~=HEADER then f:close();error("synthetic session collision")end;f:seek("end",0);if not h then f:write(HEADER.."\n")end;f:write(s.."\n");f:close()
+end
+local function finite(n)return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function vec(p)return p and finite(p.x) and finite(p.y) and finite(p.z)end
+local function d(a,b)return math.sqrt((a.x-b.x)^2+(a.y-b.y)^2+(a.z-b.z)^2)end
+local function coords(p)return string.format("(%.4f,%.4f,%.4f)",p.x,p.y,p.z)end
+local function normal(actor)return actor and actor:alive() and not actor:is_talking() and not level.main_input_receiver() and level.is_ui_shown() and app_ready() and device().precache_frame==0 and not device():is_paused() and not game.has_active_tutorial()end
+@@WEATHER@@
+local function actor_ok(actor)
+ return actor and db.actor and actor:id()==0 and db.actor:id()==0 and actor:alive() and level.present() and app_ready() and device().precache_frame==0 and not device():is_paused() and not game.has_active_tutorial() and finite(actor.health) and actor.health>.10 and actor:enemy_see_actor()==false
+end
+local function valid_action(a)return type(a)=="number" and a>=0 and a<key_bindings.kNOTBINDED-1 and a==math.floor(a)end
+local function keys_clear(name)
+ local a=key_bindings[name];if not valid_action(a) then return true,nil end
+ if any_binded_key_for_action_pressed_c(a)~=false then return false,nil end
+ local result={};for i=0,1 do local code=bind_to_dik(a,i);if type(code)~="number" or code<0 then return false,nil end;if code>0 then if key_state(code)~=false then return false,nil end;if dik_to_bind(code)==a then result[#result+1]=code end end end
+ return true,result
+end
+local function clear_input()
+ for _,name in ipairs({"kFWD","kBACK","kL_STRAFE","kR_STRAFE","kLEFT","kRIGHT","kUP","kDOWN","kJUMP","kCROUCH","kACCEL","kUSE","kINVENTORY","kQUIT","kQUICK_SAVE","kQUICK_LOAD","kWPN_FIRE","kWPN_ZOOM","kWPN_RELOAD","kPDA","kCONSOLE","kUSE_MEDKIT"}) do if not keys_clear(name) then return false end end
+ for _,k in ipairs({"DIK_MOUSE_1","DIK_MOUSE_2","DIK_MOUSE_3"}) do if type(DIK_keys[k])~="number" or key_state(DIK_keys[k])~=false then return false end end;return true
+end
+local function tap(name)
+ local a=key_bindings[name];local ok,keys=keys_clear(name);if not valid_action(a) or not ok or not keys or #keys<1 or level.is_block_action(a)~=false then return false end
+ local p=pcall(level.press_action,keys[1]);local r=pcall(level.release_action,keys[1]);emit("NATIVE_NORMAL_ACTION name="..name.." code="..keys[1].." press="..tostring(p).." release="..tostring(r));return p and r
+end
+local function click(x,y,dik,label)
+ if not x or not y or x<0 or y<0 or x>1023 or y>767 or type(dik)~="number" or key_state(dik)~=false then return false end
+ local a=dik_to_bind(dik);if valid_action(a) and level.is_block_action(a)~=false then return false end
+ SetCursorPosition(vector2():set(x,y));local p=GetCursorPosition();if not p or math.abs(p.x-x)>.1 or math.abs(p.y-y)>.1 then return false end
+ local b=pcall(level.press_action,dik);local c=pcall(level.release_action,dik);emit("NATIVE_REVIEWED_UI_CLICK label="..label.." point="..x..","..y.." press="..tostring(b).." release="..tostring(c));return b and c
+end
+local function rect(w)local r=Frect();w:GetAbsoluteRect(r);return r end
+local function legacy_top()local t=level.main_input_receiver();if ActorMenu.get_actor_menu() or not t or not t:IsAlive() or not t:IsShown() then return nil end;local r=rect(t);if math.abs(r.x1)>.1 or math.abs(r.y1)>.1 or math.abs(r.x2-1024)>.1 or math.abs(r.y2-768)>.1 then return nil end;return t end
+local function marked_menu()local t=legacy_top();return t and menu_marker and t:WindowName()==menu_marker and t or nil end
+local function restore_marker()local t=marked_menu();if t then t:SetWindowName(old_menu_marker or "")end;menu_marker=nil;old_menu_marker=nil end
+local function finish(ok,why)if not active then return end;pcall(restore_marker);active=false;emit((ok and "SYNTHETIC_PILOT_PASS" or "SYNTHETIC_PILOT_PARTIAL").." reason="..why.." phase="..phase.." no_ordinary_campaign_claim=true")end
+local function find_actor_item(actor,section)
+ local n,id=0,nil;actor:iterate_inventory(function(dummy,item)if item:section()==section then n=n+1;id=item:id()end;return false end,actor)
+ local o=id and server_object(id);if n~=1 or not o or o.parent_id~=actor:id() or o:section_name()~=section then return nil,n end;return id,n
+end
+local function owned(id,section,parent)local o=server_object(id);return o and o.parent_id==parent and o:section_name()==section end
+local function task_ok(actor)
+ local t=actor:get_task("storyline_eliminate_gunslinger",false);if not t or t:get_objectives_cnt()~=3 then return false end
+ for i=0,2 do local o=t:get_objective(i);if not o or o:get_state()~=task.in_progress then return false end end;return true
+end
+local function scan_objects()
+ local rows={};for i=1,#source_specs do rows[i]={}end;local locks={};local box_items={};local teleport=nil;local tp_count=0
+ alife():iterate_alife_objects(function(o)
+  if not o then return end;local sec=o:section_name();local p=o.position
+  if sec=="zamok" and o.parent_id==6138 then locks[#locks+1]=o.id end
+  if sec=="peshera_blok_tp" then tp_count=tp_count+1;teleport=o.id end
+  for i,sp in ipairs(source_specs) do if sec==sp.section and o.m_game_vertex_id==sp.graph and o.m_level_vertex_id==sp.node and vec(p) and d(p,sp)<.08 then rows[i][#rows[i]+1]=o.id end end
+ end)
+ if #rows[1]==1 then local id=rows[1][1];alife():iterate_alife_objects(function(o)if o and o.parent_id==id then local k=o:section_name();box_items[k]=(box_items[k] or 0)+1 end end)end
+ return rows,locks,box_items,tp_count==1 and teleport or (tp_count>1 and -1 or nil)
+end
+local function raw_restrictor(id,sp)
+ local o=server_object(id);if not o or o:get_ini_lua_string()~=RESTR_INI then return false end
+ local p=net_packet();p:w_begin(0);o:STATE_Write(p);local expected=2+18+#RESTR_INI+1+8+19;if p:w_tell()~=expected then return false end;p:r_seek(2)
+ local graph=p:r_u16();p:r_float();p:r_u32();local node=p:r_u32();p:r_u32();local ini=p:r_stringZ();p:r_u32();p:r_u32();local count=p:r_u8();local typ=p:r_u8();if count~=1 or typ~=0 then return false end;local x,y,z,radius=p:r_float(),p:r_float(),p:r_float(),p:r_float();p:r_u8()
+ local raw=p:r_eof() and graph==sp.graph and node==sp.node and ini==RESTR_INI and math.abs(x)<.0001 and math.abs(y)<.0001 and math.abs(z)<.0001 and math.abs(radius-sp.radius)<.0001
+ local c=m_netpk.get(o,1);if not c or not c:isOk() then return false end;local t=c:get();if not t or not t.shapes or t.shapes:count()~=1 then return false end;local v=t.shapes:get(1):getTable();local codec=v.type==0 and v.offset and math.abs(v.offset.x)<.0001 and math.abs(v.offset.y)<.0001 and math.abs(v.offset.z)<.0001 and math.abs(v.radius-sp.radius)<.0001 and t.game_vertex_id==sp.graph and t.level_vertex_id==sp.node
+ return raw and codec
+end
+local function cse_actor_rewards()
+ local meds,potions={},{};alife():iterate_alife_objects(function(o)if o and o.parent_id==0 then if o:section_name()=="medkit" then meds[#meds+1]=o.id elseif o:section_name()=="snotvornoe_tele" then potions[#potions+1]=o.id end end end);return #meds==1 and meds[1] or nil,#potions==1 and potions[1] or nil
+end
+local function all_rewards(actor)
+ local rows,locks,items,tp=scan_objects();local m,p=find_actor_item(actor,"medkit"),find_actor_item(actor,"snotvornoe_tele")
+ if not m or not p or not actor:has_info("helping_fox") or not actor:has_info("kordon_doctor_dialog_start") or actor:has_info("peshera_go") or #locks~=0 or tp then return nil end
+ for i=1,#source_specs do if #rows[i]~=1 then return nil end end
+ for i=3,#source_specs do if not raw_restrictor(rows[i][1],source_specs[i]) then return nil end end
+ for k,n in pairs({af_dik_1=5,af_power_3=1,wpn_usas20=1,exo_military_outfit=1,wpn_eagle_mark=1,af_vyvert_green=1,karta_peschera=1,akkumulytor=1}) do if (items[k] or 0)~=n then return nil end end
+ return {medkit=m,potion=p,ids={rows[1][1],rows[2][1],rows[3][1],rows[4][1],rows[5][1]}}
+end
+local function capture(label)
+ local ok=pcall(function()get_console():execute("screenshot op22_syndoc_"..TAG.."_"..label)end);if not ok then return false end;capture_count=capture_count+1;emit("CAPTURE label="..label.." epoch="..os.time().." frame="..device().frame.." tag="..TAG);return true
+end
+local function review(label,now)
+ qstep=qstep+1;qlabel=label;qphase="settle";qtime=now+800;qframe=device().frame+4;qdeadline=now+60000;phase="review"
+end
+local function review_tick(actor,now)
+ if now>qdeadline then finish(false,"bounded_visual_review_timeout_"..qlabel);return end;if not marked_menu() then finish(false,"actual_legacy_inventory_receiver_lost");return end
+ if now<qtime or device().frame<qframe then return end
+ if qphase=="settle" then local ok=pcall(function()get_console():execute("screenshot op22_syndoc_"..TAG.."_review_"..qstep)end);if not ok then finish(false,"native_screenshot_failed");return end;capture_count=capture_count+1;emit("INTENDED_UI_CAPTURE step="..qstep.." label="..qlabel.." epoch="..os.time().." frame="..device().frame.." tag="..TAG);qphase="command";qtime=now+800;qframe=device().frame+3;return end
+ local f=io.open(APP.."/op22_syndoc_"..TAG.."_review_"..qstep..".cmd","r");if not f then return end;local cmd=f:read("*l");f:close();local prefix=HEADER..":STEP="..qstep..":LABEL="..qlabel..":";if not cmd or cmd:sub(1,#prefix)~=prefix then finish(false,"wrong_review_command");return end
+ local verb,x,y,hash=cmd:sub(#prefix+1):match("^ACTION=([A-Z]+),(%d+),(%d+):SHOT=([a-f0-9]+)$");x=tonumber(x);y=tonumber(y);if not verb or not hash or #hash~=64 or find_actor_item(actor,"snotvornoe_tele")~=potion then finish(false,"invalid_review_or_unique_potion_lost");return end
+ emit("INTENDED_REVIEWED_COMMAND step="..qstep.." label="..qlabel.." actual_reviewed_shot_sha256="..hash.." action="..verb..","..x..","..y)
+ if qlabel=="POTION_UI" and verb=="SELECT" then if not click(x,y,DIK_keys.MOUSE_2,"POTION_VISUAL_SELECT") then finish(false,"native_select_failed");return end;review("POTION_CONTEXT",now);return end
+ if qlabel=="POTION_CONTEXT" and verb=="USE" and not native_use_sent then
+  if not server_object(6138) or not level.object_by_id(6138) or level.name()~="l01_escape" or actor:has_info("peshera_go") or not actor:has_info("kordon_doctor_dialog_start") then finish(false,"actual_stash_or_potion_prerequisite_lost");return end
+  if actor:has_info("no_teleport_near_heli_btr") or actor:has_info("teleportation_disable") or (actor:has_info("kod_vveden_verno") and not actor:has_info("dead_city_atpeshka")) or not drrr.weight_ok() then finish(false,"original_visible_teleport_preconditions_denied");return end
+  restore_marker();native_use_sent=true;phase="transition";phase_at=now;emit("ACTUAL_POTION_NATIVE_USE_REQUEST potion_id="..potion.." medkit_id="..medkit.." actual_context_click=true original_transition_under_test=true")
+  if not click(x,y,DIK_keys.MOUSE_1,"POTION_VISUAL_USE") then finish(false,"native_potion_context_click_failed")end;return
+ end
+ finish(false,"wrong_visual_action")
+end
+local function recover()
+ if recovered then return end;recovered=true;local f=io.open(FILE,"r");if not f then return end;local h=f:read("*l");if h~=HEADER then f:close();error("synthetic session collision")end
+ for l in f:lines() do
+  if l:match("^SYNTHETIC_SETUP_BEGIN") then synthetic_started=true end
+  local p,m=l:match("^ACTUAL_POTION_NATIVE_USE_REQUEST potion_id=(%d+) medkit_id=(%d+)");if p then potion=tonumber(p);medkit=tonumber(m);native_use_sent=true end
+  if l:match("^SYNTHETIC_PILOT_PASS") or l:match("^SYNTHETIC_PILOT_PARTIAL") then active=false end
+ end;f:close();if native_use_sent then phase="transition";phase_at=time_global() elseif synthetic_started then active=false;emit("SYNTHETIC_PILOT_PARTIAL reason=unexpected_reload_during_synthetic_preparation phase=seed no_retry=true")end
+end
+local function cave_verify(actor,now)
+ if level.name()~="peshera" or not normal(actor) then if now-phase_at>90000 then finish(false,"original_transition_no_Cave_within_90s")end;return end
+ if not cave_at then cave_at=now end
+ if now-last_observe<500 then return end;last_observe=now;local rows,locks,items,tp=scan_objects();local p=actor:position();if not vec(p) or d(p,{x=-.0678484,y=-2.0694215,z=-12.2943668})>4 then finish(false,"actual_cave_entry_position_mismatch");return end
+ local o=tp and server_object(tp);local consumed=server_object(potion);local _,potion_count=find_actor_item(actor,"snotvornoe_tele");local potion_gone=(not consumed or consumed:section_name()~="snotvornoe_tele") and potion_count==0;local actual=actor:has_info("peshera_go") and actor:has_info("helping_fox") and actor:has_info("kordon_doctor_dialog_start") and not actor:has_info("arhara_shaxter_start") and not actor:has_info("biznes_remove_special_item") and not actor:has_info("teleport_started") and potion_gone and owned(39450,"wpn_pm",6138) and owned(medkit,"medkit",6138) and owned(1,"device_torch",0) and owned(2,"device_pda",0) and #locks==1 and o and o:section_name()=="peshera_blok_tp" and o.m_level_vertex_id==12288 and o.m_game_vertex_id==2868 and #rows[1]==1 and level.object_by_id(rows[1][1]) and #rows[2]==1 and level.object_by_id(rows[2][1])
+ if not actual then if now-cave_at>10000 then finish(false,"actual_cave_transition_side_effects_not_all_verified")end;return end
+ for i=3,#source_specs do if #rows[i]~=1 or not raw_restrictor(rows[i][1],source_specs[i]) then finish(false,"original_restrictor_lost_after_transition");return end end
+ if not save_sent then
+  if now-cave_at<5000 then return end
+  emit("ACTUAL_CAVE_NATIVE_REACHED level=peshera pos="..coords(p).." potion_absent=true original_potion_id_reused_section="..tostring(consumed and consumed:section_name() or "nil").." original_pm_medkit_stash_parent=6138 torch_pda_actor=true lock_id="..locks[1].." blocker_id="..tp.." original_box_id="..rows[1][1].." original_artifact_id="..rows[2][1].." original_restrictors_raw_codec=3 synthetic_prerequisite_only=true")
+  if not capture("CAVE_NATIVE_HUD") then finish(false,"native_cave_capture_failed");return end;save_sent=true;phase="cave_capture";phase_at=now;return
+ end
+end
+local function inner(actor)
+ if not active or not guard() then return end;recover();if not active then return end;local now=time_global()
+ if not accepted then if not gate() then if not last_observe or last_observe<0 then emit("WAIT_EXACT_NATIVE_SYNC_AND_EXPLICIT_SYNTHETIC_ARM");last_observe=0 end;return end
+  local settings=op22_compat.param_get("pause_on_load");local c=get_console();if settings~="off" or c:get_string("renderer")~="renderer_r2" or device().width~=1920 or device().height~=1200 then finish(false,"native_profile_or_R2_mismatch");return end;accepted=true;emit("SYNTHETIC_GATE_ACCEPTED actual_pause_off=true actual_R2=true scope=DOCTOR_PREREQUISITES_POTION_TRANSITION_TEST_ONLY");if not phase_at then phase_at=now end
+ end
+ if phase=="transition" then if actor_ok(actor) then cave_weather_observe(actor,now);cave_verify(actor,now) elseif now-phase_at>90000 then finish(false,"original_transition_actor_not_ready")end;return end
+ if not actor_ok(actor) or not clear_input() then finish(false,"native_actor_or_physical_input_unsafe");return end
+ if phase=="cave_capture" then if not normal(actor) then finish(false,"actual_cave_HUD_not_stable");return end;cave_weather_observe(actor,now);if now-phase_at<3000 then return end;if u3_utils.can_save() and not actor:has_info("save_prohibited") and not actor:has_info("teleport_started") then if not tap("kQUICK_SAVE") then finish(false,"actual_cave_pass_but_bound_save_unavailable");return end;emit("ACTUAL_CAVE_NORMAL_QUICKSAVE_REQUESTED epoch="..os.time().." frame="..device().frame.." external_save_verification_required=true");phase="save_wait";phase_at=now;return end;finish(true,"actual_original_potion_transition_and_custody_PASS_save_not_permitted");return end
+ if phase=="save_wait" then if now-phase_at>=7000 then finish(true,"actual_original_potion_transition_and_custody_PASS_native_quicksave_requested_external_verification_required")end;return end
+ if level.name()~="l01_escape" then finish(false,"wrong_source_level");return end
+ if phase=="seed" then
+  if not normal(actor) then if now-phase_at>15000 then finish(false,"source_HUD_not_ready")end;return end
+  local rows,locks,items,tp=scan_objects();local _,mc=find_actor_item(actor,"medkit");local _,pc=find_actor_item(actor,"snotvornoe_tele");local d=server_object("doktor1");if not d or d.id~=6354 or d.m_level_vertex_id~=41973 or d.m_game_vertex_id~=59 or not owned(39450,"wpn_pm",0) or not owned(1,"device_torch",0) or not owned(2,"device_pda",0) or server_object(39451) or mc~=0 or pc~=0 or actor:has_info("helping_fox") or actor:has_info("kordon_doctor_dialog_start") or actor:has_info("peshera_go") or actor:has_info("arhara_shaxter_start") or not actor:has_info("zvezdochet_talk_start") or not actor:has_info("x_first_run") or not actor:has_info("global_dialogs") or not task_ok(actor) or #locks~=0 or tp then finish(false,"exact_fresh_healed_seed_or_Doctor_preconditions_mismatch");return end
+  for i=1,#rows do if #rows[i]~=0 then finish(false,"synthetic_duplicate_preexisting_original_reward_or_restrictor");return end end
+  local b=server_object("l01_escape_inventory_box_0003");if not b or b.id~=6138 or b:section_name()~="inventory_box" or d.id~=6354 then finish(false,"original_fixed_stash_or_Doctor_missing");return end
+  if not capture("SYNTHETIC_BASELINE") then finish(false,"actual_baseline_capture_failed");return end;phase="setup_wait";phase_at=now;return
+ end
+ if phase=="setup_wait" then
+  if now-phase_at<1200 then return end;if not normal(actor) or synthetic_started then finish(false,"synthetic_setup_not_unique_ready");return end
+  synthetic_started=true;emit("SYNTHETIC_SETUP_BEGIN explicit_original_Doctor_dialogue_side_effects_only_no_natural_dialog_claim")
+  -- Exact two-speaker native CPhraseDialog -> TransferInfo BEFORE Actions. Each explicit XML action called once, no attached callback replay.
+  give_info("helping_fox");if not actor:has_info("helping_fox") then finish(false,"synthetic_phrase0_info_not_observed");return end;emit("SYNTHETIC_PHRASE0_HELPING_FOX actual_info=true")
+  give_info("kordon_doctor_dialog_start");if not actor:has_info("kordon_doctor_dialog_start") then finish(false,"synthetic_phrase3_info_not_observed");return end;emit("SYNTHETIC_PHRASE3_DOCTOR_START actual_info=true")
+  sak.add_medkit();local cm,cp=cse_actor_rewards();if not cm or not cp then finish(false,"original_sak_add_medkit_CSE_reward_postcondition_missing");return end;emit("SYNTHETIC_ORIGINAL_ACTION sak.add_medkit invoked_once speaker_independent=true native_CSE_actor_medkit_id="..cm.." native_CSE_actor_potion_id="..cp)
+  arhara_dialog.new_inventory16();local rs=scan_objects();if #rs[1]~=1 or #rs[2]~=0 or #rs[3]~=0 or #rs[4]~=0 or #rs[5]~=0 then finish(false,"original_new_inventory16_CSE_box_postcondition_missing_or_duplicate");return end;emit("SYNTHETIC_ORIGINAL_ACTION arhara_dialog.new_inventory16 invoked_once actual_box_id="..rs[1][1])
+  arhara_dialog.af_part_monolit_spawn();local as=scan_objects();if #as[1]~=1 or #as[2]~=1 or #as[3]~=1 or #as[4]~=1 or #as[5]~=1 then finish(false,"original_af_part_monolit_and_restrictor_CSE_postcondition_missing");return end;for i=3,#source_specs do if not raw_restrictor(as[i][1],source_specs[i]) then finish(false,"original_restrictor_raw_codec_postcondition_failed");return end end;emit("SYNTHETIC_ORIGINAL_ACTION arhara_dialog.af_part_monolit_spawn invoked_once actual_artifact_id="..as[2][1].." actual_raw_codec_restrictors="..as[3][1]..","..as[4][1]..","..as[5][1])
+  phase="reward_wait";phase_at=now;return
+ end
+ if phase=="reward_wait" then
+  if now-phase_at>12000 then finish(false,"original_Doctor_reward_or_restrictor_native_exact_postconditions_missing");return end
+  if not normal(actor) or now-last_observe<500 then return end;last_observe=now;local z=all_rewards(actor);if not z then return end;potion=z.potion;medkit=z.medkit;emit("SYNTHETIC_PREP_DONE actual_medkit_id="..medkit.." actual_potion_id="..potion.." actual_box_artifact_restrictors_ids="..table.concat(z.ids,",").." actual_native_raw_codec_restrictors=3 original_uniform_items_exact=true")
+  -- Same-level relocation ONLY as explicit synthetic test prerequisite, never the level transition under test.
+  local n=native_anchor.id;local anchor=level.vertex_position(n);if teleport_sent or not level.valid_vertex_id(n) or not level.is_accessible_vertex_id(n) or not vec(anchor) or d(anchor,native_anchor)>.08 then finish(false,"actual_original_AI_anchor_not_accessible");return end
+  if not level.object_by_id(6138) or not normal(actor) then finish(false,"actual_original_stash_not_native_client");return end
+  -- Avoid known live bodies or zones overlapping the destination; actual geometry and safety still checked after relocation.
+  for _,o in pairs(db.creatures or {}) do if o and o:id()~=actor:id() and isAliveEntity(o) and vec(o:position()) and d(anchor,o:position())<2.0 then finish(false,"synthetic_anchor_occupied_native_creature");return end end
+  if not amk_anoms or not amk_anoms.get_nearest_anomaly_for_pos then finish(false,"synthetic_anchor_anomaly_observer_missing");return end;local id,position,radius,distance=amk_anoms.get_nearest_anomaly_for_pos(anchor);if not finite(distance) or distance<3 then finish(false,"synthetic_anchor_detected_anomaly");return end
+  teleport_sent=true;emit("SYNTHETIC_SAME_LEVEL_ACTOR_RELOCATION requested=true target_node=9255 actual_AI="..coords(anchor).." no_level_transition_override=true");actor:set_actor_position(anchor);phase="teleport_verify";phase_at=now;phase_frame=device().frame+4;return
+ end
+ if phase=="teleport_verify" then
+  if now-phase_at>7000 then finish(false,"synthetic_same_level_actor_position_not_verified");return end;if device().frame<phase_frame or now-phase_at<1200 or not normal(actor) then return end
+  local p=actor:position();local n=actor:level_vertex_id();if not vec(p) or d(p,native_anchor)>1.3 or not level.valid_vertex_id(n) or not level.object_by_id(6138) then return end
+  emit("SYNTHETIC_SAME_LEVEL_ACTOR_RELOCATION_VERIFIED actual_level=l01_escape actual_vertex="..n.." actual_position="..coords(p).." original_stash_client=true")
+  if find_actor_item(actor,"snotvornoe_tele")~=potion or actor:has_info("peshera_go") then finish(false,"unique_potion_not_preserved_after_prep");return end
+  if not capture("SYNTHETIC_STASH_NEAR") then finish(false,"synthetic_stash_native_screenshot_failed");return end;phase="inventory_start";phase_at=now;return
+ end
+ if phase=="inventory_start" then if now-phase_at<1200 then return end;if not normal(actor) or not tap("kINVENTORY") then finish(false,"normal_native_inventory_key_unavailable");return end;phase="inventory_wait";phase_at=now;return end
+ if phase=="inventory_wait" then if now-phase_at<1500 then return end;local top=legacy_top();if not top then finish(false,"actual_original_legacy_inventory_not_open");return end;old_menu_marker=top:WindowName();menu_marker="op22_syndoc_"..TAG;top:SetWindowName(menu_marker);review("POTION_UI",now);return end
+ if phase=="review" then review_tick(actor,now);return end
+ finish(false,"unexpected_synthetic_pilot_phase")
+end
+function tick(actor)local ok,err=pcall(inner,actor);if not ok and active then pcall(finish,false,"observer_error_"..tostring(err))end end
+function stop()pcall(restore_marker);if active and native_use_sent then pcall(emit,"ACTOR_TEARDOWN expected_original_Cave_transition")elseif active then pcall(finish,false,"unexpected_source_actor_teardown")end end

@@ -1,0 +1,5263 @@
+{
+  "status": "static verified; no runtime claim",
+  "counts": [
+    {
+      "language": "eng",
+      "scope": "core",
+      "status": "exact",
+      "count": 60
+    },
+    {
+      "language": "eng",
+      "scope": "core",
+      "status": "native_differs_original",
+      "count": 20
+    },
+    {
+      "language": "eng",
+      "scope": "optional",
+      "status": "exact",
+      "count": 39
+    },
+    {
+      "language": "rus",
+      "scope": "core",
+      "status": "exact",
+      "count": 70
+    },
+    {
+      "language": "rus",
+      "scope": "core",
+      "status": "native_differs_original",
+      "count": 10
+    },
+    {
+      "language": "rus",
+      "scope": "optional",
+      "status": "exact",
+      "count": 39
+    }
+  ],
+  "source_hashes": {
+    "evidence_sha256": "94fdfda49a503e7ab5d53f56a9d0ae8389251141ddc0e167a497b79343596c8b",
+    "item_fields_sha256": "8c859bf9df5d2b27ba5bf77a8516136f787e5286a680fd13e4ef7c18b65dab41"
+  },
+  "profiles": {
+    "doktor1": {
+      "file": "gameplay/characters_storyline.xml",
+      "line": 6499,
+      "id": "doktor1",
+      "name": "cit_doctor_name",
+      "icon": "ui_npc_u_doktor",
+      "visual": "actors\\unique\\izgoy",
+      "community": "stranger",
+      "voice": "characters_voice\\human_01\\stalker\\",
+      "start_dialog": [
+        "kordon_doctor_dialog"
+      ],
+      "actor_dialog": [
+        "doktor_lekar1",
+        "lis_doctor_dialog"
+      ]
+    },
+    "peshera_shaxter": {
+      "file": "gameplay/characters_arhara.xml",
+      "line": 141,
+      "id": "peshera_shaxter",
+      "name": "shaxter_name",
+      "icon": "ui_npc_shaxter",
+      "visual": "actors\\unique\\dark_stalker_voron",
+      "community": "sin",
+      "voice": "characters_voice\\human_03\\sin\\",
+      "start_dialog": [
+        "hello_dialog"
+      ],
+      "actor_dialog": [
+        "tm_083_dialog",
+        "tm_083_reward",
+        "history_miner",
+        "narration_oldman",
+        "narration_oldman_be",
+        "narration_oldman_shadow",
+        "arhara_shaxter",
+        "shaxter_fonar_dost",
+        "shaxter_fonar_otdat",
+        "shax_kniga_naity",
+        "shax_kniga_prines",
+        "pda_shaxt_strelok_naity",
+        "pda_shaxt_strelok_vzyt",
+        "shax_plennik_nayti",
+        "shax_plennik_prines",
+        "shax_kill_tm",
+        "tretiy_kod_dost",
+        "tretiy_kod_nayden",
+        "shax_land_perehod_talk",
+        "emb_shaxter1",
+        "find_chip_start",
+        "taynik_cube_done",
+        "dm_help_wounded_medkit_dialog"
+      ]
+    }
+  },
+  "dialogs": {
+    "arhara_shaxter": {
+      "file": "gameplay/dialogs_arhara.xml",
+      "line": 1954,
+      "core": true,
+      "phrases": [
+        {
+          "id": "0",
+          "text": "arhara_shaxter_0",
+          "controls": [],
+          "next": [
+            "1"
+          ]
+        },
+        {
+          "id": "1",
+          "text": "arhara_shaxter_1",
+          "controls": [],
+          "next": [
+            "2"
+          ]
+        },
+        {
+          "id": "2",
+          "text": "arhara_shaxter_2",
+          "controls": [],
+          "next": [
+            "3"
+          ]
+        },
+        {
+          "id": "3",
+          "text": "arhara_shaxter_3",
+          "controls": [],
+          "next": [
+            "4"
+          ]
+        },
+        {
+          "id": "4",
+          "text": "arhara_shaxter_4",
+          "controls": [],
+          "next": [
+            "5"
+          ]
+        },
+        {
+          "id": "5",
+          "text": "arhara_shaxter_5",
+          "controls": [],
+          "next": [
+            "6"
+          ]
+        },
+        {
+          "id": "6",
+          "text": "arhara_shaxter_6",
+          "controls": [
+            [
+              "give_info",
+              "arhara_shaxter_start"
+            ],
+            [
+              "give_info",
+              "encyclopedy"
+            ],
+            [
+              "action",
+              "arhara_dialog.arhara_shaxter_done"
+            ],
+            [
+              "action",
+              "arhara_dialog.shaxter_izaytie_habara"
+            ],
+            [
+              "action",
+              "arhara_dialog.spawn_teleport_aver_baza_vxod"
+            ],
+            [
+              "action",
+              "arhara_dialog.spawn_teleport_land_baza_vuxod"
+            ],
+            [
+              "action",
+              "arhara_dialog.spawn_teleport_aver_taynik"
+            ],
+            [
+              "action",
+              "spawn_restrictor.breakup_after_peshera"
+            ]
+          ],
+          "next": []
+        }
+      ],
+      "controls": [
+        [
+          "precondition",
+          "arhara_dialog.peshera_veshabar_have"
+        ],
+        [
+          "dont_has_info",
+          "arhara_shaxter_start"
+        ]
+      ]
+    },
+    "doktor_lekar1": {
+      "file": "gameplay/dialogs_escape.xml",
+      "line": 4466,
+      "core": false,
+      "phrases": [
+        {
+          "id": "0",
+          "text": "doktor_lekar0",
+          "controls": [],
+          "next": [
+            "1"
+          ]
+        },
+        {
+          "id": "1",
+          "text": "doktor_lekar1",
+          "controls": [],
+          "next": [
+            "2",
+            "3"
+          ]
+        },
+        {
+          "id": "2",
+          "text": "doktor_lekar2",
+          "controls": [
+            [
+              "give_info",
+              "doktor_lekar1_start"
+            ]
+          ],
+          "next": []
+        },
+        {
+          "id": "3",
+          "text": "doktor_lekar3",
+          "controls": [],
+          "next": []
+        }
+      ],
+      "controls": [
+        [
+          "has_info",
+          "tutorial_end"
+        ],
+        [
+          "has_info",
+          "esc_fox_thanks"
+        ],
+        [
+          "dont_has_info",
+          "doktor_lekar1_start"
+        ]
+      ]
+    },
+    "hello_dialog": {
+      "file": "gameplay/dialogs.xml",
+      "line": 754,
+      "core": true,
+      "phrases": [
+        {
+          "id": "0",
+          "text": null,
+          "controls": [],
+          "next": [
+            "1"
+          ]
+        },
+        {
+          "id": "1",
+          "text": null,
+          "controls": [],
+          "next": [
+            "2",
+            "3"
+          ]
+        },
+        {
+          "id": "3",
+          "text": "hello_dialog_3",
+          "controls": [
+            [
+              "precondition",
+              "dialogs.is_wounded"
+            ]
+          ],
+          "next": []
+        },
+        {
+          "id": "2",
+          "text": "hello_dialog_2",
+          "controls": [
+            [
+              "precondition",
+              "dialogs.is_not_wounded"
+            ]
+          ],
+          "next": []
+        }
+      ],
+      "controls": []
+    },
+    "history_miner": {
+      "file": "gameplay/dialogs_oksana579.xml",
+      "line": 207,
+      "core": false,
+      "phrases": [
+        {
+          "id": "0",
+          "text": "history_miner_0",
+          "controls": [
+            [
+              "action",
+              "oksana_spawn.postscoring_5"
+            ]
+          ],
+          "next": [
+            "1"
+          ]
+        },
+        {
+          "id": "1",
+          "text": "history_miner_1",
+          "controls": [],
+          "next": [
+            "2"
+          ]
+        },
+        {
+          "id": "2",
+          "text": "history_miner_2",
+          "controls": [],
+          "next": [
+            "3"
+          ]
+        },
+        {
+          "id": "3",
+          "text": "history_miner_3",
+          "controls": [],
+          "next": [
+            "4"
+          ]
+        },
+        {
+          "id": "4",
+          "text": "history_miner_4",
+          "controls": [],
+          "next": [
+            "5"
+          ]
+        },
+        {
+          "id": "5",
+          "text": "history_miner_5",
+          "controls": [],
+          "next": [
+            "6"
+          ]
+        },
+        {
+          "id": "6",
+          "text": "history_miner_6",
+          "controls": [],
+          "next": [
+            "7"
+          ]
+        },
+        {
+          "id": "7",
+          "text": "history_miner_7",
+          "controls": [],
+          "next": [
+            "8"
+          ]
+        },
+        {
+          "id": "8",
+          "text": "history_miner_8",
+          "controls": [],
+          "next": [
+            "9"
+          ]
+        },
+        {
+          "id": "9",
+          "text": "history_miner_9",
+          "controls": [],
+          "next": [
+            "10"
+          ]
+        },
+        {
+          "id": "10",
+          "text": "history_miner_10",
+          "controls": [
+            [
+              "give_info",
+              "info_history_miner"
+            ]
+          ],
+          "next": []
+        }
+      ],
+      "controls": [
+        [
+          "has_info",
+          "info_dictofon_1"
+        ],
+        [
+          "dont_has_info",
+          "info_history_miner"
+        ]
+      ]
+    },
+    "kordon_doctor_dialog": {
+      "file": "gameplay/dialogs_arhara.xml",
+      "line": 1141,
+      "core": true,
+      "phrases": [
+        {
+          "id": "0",
+          "text": "kordon_doctor_dialog_0",
+          "controls": [
+            [
+              "give_info",
+              "helping_fox"
+            ]
+          ],
+          "next": [
+            "1"
+          ]
+        },
+        {
+          "id": "1",
+          "text": "kordon_doctor_dialog_1",
+          "controls": [],
+          "next": [
+            "2"
+          ]
+        },
+        {
+          "id": "2",
+          "text": "kordon_doctor_dialog_2",
+          "controls": [],
+          "next": [
+            "3"
+          ]
+        },
+        {
+          "id": "3",
+          "text": "kordon_doctor_dialog_3",
+          "controls": [
+            [
+              "give_info",
+              "kordon_doctor_dialog_start"
+            ],
+            [
+              "action",
+              "sak.add_medkit"
+            ],
+            [
+              "action",
+              "arhara_dialog.new_inventory16"
+            ],
+            [
+              "action",
+              "arhara_dialog.af_part_monolit_spawn"
+            ]
+          ],
+          "next": []
+        }
+      ],
+      "controls": [
+        [
+          "dont_has_info",
+          "kordon_doctor_dialog_start"
+        ]
+      ]
+    },
+    "lis_doctor_dialog": {
+      "file": "gameplay/dialogs_arhara.xml",
+      "line": 1168,
+      "core": false,
+      "phrases": [
+        {
+          "id": "0",
+          "text": "lis_doctor_dialog_0",
+          "controls": [],
+          "next": [
+            "1"
+          ]
+        },
+        {
+          "id": "1",
+          "text": "lis_doctor_dialog_1",
+          "controls": [],
+          "next": [
+            "2"
+          ]
+        },
+        {
+          "id": "2",
+          "text": "lis_doctor_dialog_2",
+          "controls": [],
+          "next": [
+            "3"
+          ]
+        },
+        {
+          "id": "3",
+          "text": "lis_doctor_dialog_3",
+          "controls": [],
+          "next": [
+            "4"
+          ]
+        },
+        {
+          "id": "4",
+          "text": "lis_doctor_dialog_4",
+          "controls": [
+            [
+              "give_info",
+              "lis_doctor_dialog_start"
+            ],
+            [
+              "give_info",
+              "zvezdochet_talk1_start"
+            ],
+            [
+              "action",
+              "arhara_dialog.podarok"
+            ]
+          ],
+          "next": []
+        }
+      ],
+      "controls": [
+        [
+          "has_info",
+          "tutorial_end"
+        ],
+        [
+          "dont_has_info",
+          "lis_doctor_dialog_start"
+        ]
+      ]
+    },
+    "narration_oldman": {
+      "file": "gameplay/dialogs_oksana579.xml",
+      "line": 1003,
+      "core": false,
+      "phrases": [
+        {
+          "id": "0",
+          "text": "narration_oldman_0",
+          "controls": [
+            [
+              "action",
+              "oksana_spawn.postscoring_15"
+            ]
+          ],
+          "next": [
+            "1"
+          ]
+        },
+        {
+          "id": "1",
+          "text": "narration_oldman_1",
+          "controls": [],
+          "next": [
+            "2"
+          ]
+        },
+        {
+          "id": "2",
+          "text": "narration_oldman_2",
+          "controls": [],
+          "next": [
+            "3"
+          ]
+        },
+        {
+          "id": "3",
+          "text": "narration_oldman_3",
+          "controls": [],
+          "next": [
+            "4"
+          ]
+        },
+        {
+          "id": "4",
+          "text": "narration_oldman_4",
+          "controls": [],
+          "next": [
+            "5"
+          ]
+        },
+        {
+          "id": "5",
+          "text": "narration_oldman_5",
+          "controls": [],
+          "next": [
+            "6"
+          ]
+        },
+        {
+          "id": "6",
+          "text": "narration_oldman_6",
+          "controls": [],
+          "next": [
+            "7"
+          ]
+        },
+        {
+          "id": "7",
+          "text": "narration_oldman_7",
+          "controls": [],
+          "next": [
+            "8"
+          ]
+        },
+        {
+          "id": "8",
+          "text": "narration_oldman_8",
+          "controls": [],
+          "next": [
+            "9"
+          ]
+        },
+        {
+          "id": "9",
+          "text": "narration_oldman_9",
+          "controls": [],
+          "next": [
+            "10"
+          ]
+        },
+        {
+          "id": "10",
+          "text": "narration_oldman_10",
+          "controls": [],
+          "next": [
+            "11"
+          ]
+        },
+        {
+          "id": "11",
+          "text": "narration_oldman_11",
+          "controls": [],
+          "next": [
+            "12"
+          ]
+        },
+        {
+          "id": "12",
+          "text": "narration_oldman_12",
+          "controls": [],
+          "next": [
+            "13"
+          ]
+        },
+        {
+          "id": "13",
+          "text": "narration_oldman_13",
+          "controls": [],
+          "next": [
+            "14"
+          ]
+        },
+        {
+          "id": "14",
+          "text": "narration_oldman_14",
+          "controls": [],
+          "next": [
+            "15"
+          ]
+        },
+        {
+          "id": "15",
+          "text": "narration_oldman_15",
+          "controls": [],
+          "next": [
+            "16"
+          ]
+        },
+        {
+          "id": "16",
+          "text": "narration_oldman_16",
+          "controls": [],
+          "next": [
+            "17"
+          ]
+        },
+        {
+          "id": "17",
+          "text": "narration_oldman_17",
+          "controls": [],
+          "next": [
+            "18"
+          ]
+        },
+        {
+          "id": "18",
+          "text": "narration_oldman_18",
+          "controls": [
+            [
+              "action",
+              "oksana_spawn.notebook_coalminer"
+            ],
+            [
+              "give_info",
+              "info_narration_oldman"
+            ]
+          ],
+          "next": []
+        }
+      ],
+      "controls": [
+        [
+          "has_info",
+          "info_dictofon_7"
+        ],
+        [
+          "dont_has_info",
+          "info_narration_oldman"
+        ]
+      ]
+    },
+    "tm_083_dialog": {
+      "file": "gameplay/dialogs.xml",
+      "line": 647,
+      "core": false,
+      "phrases": [],
+      "controls": [
+        [
+          "init_func",
+          "cycle_task.init_083_dialog"
+        ]
+      ]
+    },
+    "tm_083_reward": {
+      "file": "gameplay/dialogs.xml",
+      "line": 650,
+      "core": false,
+      "phrases": [],
+      "controls": [
+        [
+          "init_func",
+          "cycle_task.init_083_reward"
+        ],
+        [
+          "precondition",
+          "cycle_task.vendor_has_active_task"
+        ]
+      ]
+    }
+  },
+  "infos": {
+    "arhara_shaxter_start": {
+      "file": "gameplay/info_arhara.xml",
+      "line": 4458,
+      "ops": [
+        [
+          "article",
+          "emb1"
+        ],
+        [
+          "action",
+          "snp.emb_found_receipt"
+        ],
+        [
+          "action",
+          "restr_spawn.esc_restrictor_sidor_sms_sr"
+        ]
+      ]
+    },
+    "biznes_remove_special_item": {
+      "file": "gameplay/info_arhara.xml",
+      "line": 4174,
+      "ops": []
+    },
+    "encyclopedy": {
+      "file": "gameplay/info_encyclopedia.xml",
+      "line": 5,
+      "ops": [
+        [
+          "article",
+          "tutorial_binocular"
+        ],
+        [
+          "article",
+          "tutorial_crouch"
+        ],
+        [
+          "article",
+          "tutorial_hide_weapon"
+        ],
+        [
+          "article",
+          "tutorial_jump"
+        ],
+        [
+          "article",
+          "tutorial_overload"
+        ],
+        [
+          "article",
+          "tutorial_radiation"
+        ],
+        [
+          "article",
+          "tutorial_relation"
+        ],
+        [
+          "article",
+          "tutorial_sprint"
+        ],
+        [
+          "article",
+          "tutorial_weakness"
+        ],
+        [
+          "article",
+          "tutorial_weapon"
+        ],
+        [
+          "article",
+          "tutorial_wound"
+        ]
+      ]
+    },
+    "helping_fox": {
+      "file": "gameplay/info_new.xml",
+      "line": 196,
+      "ops": []
+    },
+    "kordon_doctor_dialog_start": {
+      "file": "gameplay/info_arhara.xml",
+      "line": 4353,
+      "ops": [
+        [
+          "article",
+          "zone_anomalies_zhar"
+        ],
+        [
+          "article",
+          "zone_anomalies_xvatalka"
+        ],
+        [
+          "article",
+          "zone_anomalies_zvezda"
+        ],
+        [
+          "article",
+          "zone_anomalies_smoke"
+        ],
+        [
+          "article",
+          "zone_anomalies_emi"
+        ],
+        [
+          "article",
+          "zone_anomalies_smallrain1"
+        ],
+        [
+          "article",
+          "zone_anomalies_pulsar"
+        ]
+      ]
+    },
+    "open_door_sidor": {
+      "file": "gameplay/info_buusty.xml",
+      "line": 397,
+      "ops": []
+    },
+    "peshera_go": {
+      "file": "gameplay/info_arhara.xml",
+      "line": 2598,
+      "ops": []
+    },
+    "teleport_started": {
+      "file": "gameplay/info_arhara.xml",
+      "line": 2596,
+      "ops": []
+    }
+  },
+  "articles": {
+    "emb1": {
+      "file": "gameplay/articles_snp.xml",
+      "line": 241,
+      "name": "emb1_name",
+      "group": "emb_mods",
+      "text": "emb1_text",
+      "texture": {
+        "name": "ui\\ui_emb",
+        "rect": {
+          "x": "0",
+          "y": "0",
+          "width": "300",
+          "height": "50"
+        }
+      }
+    },
+    "tutorial_binocular": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 677,
+      "name": "binocular",
+      "group": "tutorial",
+      "text": "binoc_tutorial",
+      "texture": null
+    },
+    "tutorial_crouch": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 680,
+      "name": "crouch",
+      "group": "tutorial",
+      "text": "crouch_tutorial",
+      "texture": null
+    },
+    "tutorial_hide_weapon": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 683,
+      "name": "hide_weapon",
+      "group": "tutorial",
+      "text": "hide_weapon_tutorial",
+      "texture": null
+    },
+    "tutorial_jump": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 686,
+      "name": "jump",
+      "group": "tutorial",
+      "text": "jump_tutorial",
+      "texture": null
+    },
+    "tutorial_overload": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 689,
+      "name": "overload",
+      "group": "tutorial",
+      "text": "overload_tutorial",
+      "texture": null
+    },
+    "tutorial_radiation": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 692,
+      "name": "radiation",
+      "group": "tutorial",
+      "text": "radiation_tutorial",
+      "texture": null
+    },
+    "tutorial_relation": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 695,
+      "name": "relation",
+      "group": "tutorial",
+      "text": "relation_tutorial",
+      "texture": null
+    },
+    "tutorial_sprint": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 698,
+      "name": "sprint",
+      "group": "tutorial",
+      "text": "sprint_tutorial",
+      "texture": null
+    },
+    "tutorial_weakness": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 701,
+      "name": "weakness",
+      "group": "tutorial",
+      "text": "weakness_tutorial",
+      "texture": null
+    },
+    "tutorial_weapon": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 704,
+      "name": "weapon",
+      "group": "tutorial",
+      "text": "weapon_tutorial",
+      "texture": null
+    },
+    "tutorial_wound": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 707,
+      "name": "wound",
+      "group": "tutorial",
+      "text": "wound_tutorial",
+      "texture": null
+    },
+    "zone_anomalies_emi": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 1061,
+      "name": "emi",
+      "group": "Anomalies",
+      "text": "enc_zone_anomalies_emi",
+      "texture": {
+        "name": "ui\\ui_anomal_arhara",
+        "rect": {
+          "x": "328",
+          "y": "792",
+          "width": "326",
+          "height": "221"
+        }
+      }
+    },
+    "zone_anomalies_pulsar": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 1073,
+      "name": "pulsar",
+      "group": "Anomalies",
+      "text": "enc_zone_anomalies_pulsar",
+      "texture": {
+        "name": "ui\\ui_anomal_arhara_1",
+        "rect": {
+          "x": "0",
+          "y": "0",
+          "width": "341",
+          "height": "272"
+        }
+      }
+    },
+    "zone_anomalies_smallrain1": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 1067,
+      "name": "smallrain1",
+      "group": "Anomalies",
+      "text": "enc_zone_anomalies_smallrain1",
+      "texture": {
+        "name": "ui\\ui_anomal_arhara",
+        "rect": {
+          "x": "677",
+          "y": "792",
+          "width": "347",
+          "height": "221"
+        }
+      }
+    },
+    "zone_anomalies_smoke": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 1055,
+      "name": "smoke",
+      "group": "Anomalies",
+      "text": "enc_zone_anomalies_smoke",
+      "texture": {
+        "name": "ui\\ui_anomal_arhara",
+        "rect": {
+          "x": "0",
+          "y": "792",
+          "width": "327",
+          "height": "221"
+        }
+      }
+    },
+    "zone_anomalies_xvatalka": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 1043,
+      "name": "xvatalka",
+      "group": "Anomalies",
+      "text": "enc_zone_anomalies_xvatalka",
+      "texture": {
+        "name": "ui\\ui_anomal_arhara",
+        "rect": {
+          "x": "328",
+          "y": "522",
+          "width": "349",
+          "height": "249"
+        }
+      }
+    },
+    "zone_anomalies_zhar": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 1013,
+      "name": "zhar",
+      "group": "Anomalies",
+      "text": "enc_zone_anomalies_zhar",
+      "texture": {
+        "name": "ui\\ui_anomal_arhara",
+        "rect": {
+          "x": "704",
+          "y": "0",
+          "width": "321",
+          "height": "272"
+        }
+      }
+    },
+    "zone_anomalies_zvezda": {
+      "file": "gameplay/encyclopedia.xml",
+      "line": 1049,
+      "name": "zvezda",
+      "group": "Anomalies",
+      "text": "enc_zone_anomalies_zvezda",
+      "texture": {
+        "name": "ui\\ui_anomal_arhara",
+        "rect": {
+          "x": "677",
+          "y": "522",
+          "width": "327",
+          "height": "246"
+        }
+      }
+    }
+  },
+  "items": {
+    "m_inventory_box16": [
+      {
+        "file": "creatures/spawn_sections.ltx",
+        "line": 4957,
+        "fields": {
+          "custom_data": "scripts\\treasure\\m_inventory_box16.ltx"
+        }
+      }
+    ],
+    "shaxter_tele": [
+      {
+        "file": "misc/arhara_items.ltx",
+        "line": 143,
+        "fields": {
+          "visual": "dynamics\\drugs\\small_bottle_ne",
+          "description": "enc_equipment_shaxter_tele",
+          "inv_name": "shaxter_tele",
+          "inv_grid_width": "1",
+          "inv_grid_height": "1",
+          "inv_grid_x": "38",
+          "inv_grid_y": "17"
+        }
+      }
+    ],
+    "snotvornoe_tele": [
+      {
+        "file": "misc/arhara_items.ltx",
+        "line": 121,
+        "fields": {
+          "visual": "dynamics\\drugs\\small_bottle_ne",
+          "description": "enc_equipment_snotvornoe_tele",
+          "inv_name": "snotvornoe_tele",
+          "inv_grid_width": "1",
+          "inv_grid_height": "1",
+          "inv_grid_x": "38",
+          "inv_grid_y": "17"
+        }
+      }
+    ],
+    "akkumulytor": [
+      {
+        "file": "misc/arhara_items.ltx",
+        "line": 772,
+        "fields": {
+          "visual": "dynamics\\devices\\akkumulytor.ogf",
+          "description": "item_akkumulytor",
+          "inv_name": "akkumulytor",
+          "inv_grid_width": "2",
+          "inv_grid_height": "1",
+          "inv_grid_x": "10",
+          "inv_grid_y": "45"
+        }
+      },
+      {
+        "file": "misc/dialog_exo_charge.ltx",
+        "line": 25,
+        "fields": {}
+      }
+    ],
+    "af_dik_1": [
+      {
+        "file": "misc/artefacts.ltx",
+        "line": 3251,
+        "fields": {
+          "visual": "artefacts\\artefact_rusty_hairs.ogf",
+          "description": "enc_zone_artifact_dik_1",
+          "inv_name": "af_dik_1",
+          "inv_grid_x": "9",
+          "inv_grid_y": "29"
+        }
+      }
+    ],
+    "af_part_monolit": [
+      {
+        "file": "misc/artefacts.ltx",
+        "line": 1046,
+        "fields": {
+          "visual": "artefacts\\part_monolit.ogf",
+          "description": "artifact_af_part_monolit",
+          "inv_name": "af-part-monolit",
+          "inv_grid_x": "39",
+          "inv_grid_y": "17"
+        }
+      }
+    ],
+    "af_vyvert_green": [
+      {
+        "file": "misc/artefacts.ltx",
+        "line": 117,
+        "fields": {
+          "visual": "artefacts\\artefact_gravy1_green.ogf",
+          "description": "af_vyvert_green",
+          "inv_name": "af_vyvert",
+          "inv_grid_x": "6",
+          "inv_grid_y": "35"
+        }
+      }
+    ],
+    "af_power_3": [
+      {
+        "file": "misc/artefacts.ltx",
+        "line": 1253,
+        "fields": {
+          "visual": "artefacts\\mox.ogf",
+          "description": "af_power_3_desc",
+          "inv_name": "af_power_3",
+          "inv_grid_x": "71",
+          "inv_grid_y": "0"
+        }
+      }
+    ],
+    "karta_peschera": [
+      {
+        "file": "misc/doc_view.ltx",
+        "line": 110,
+        "fields": {
+          "visual": "dynamics\\documents\\kluk_karta_kopiy.ogf",
+          "description": "karta_peschera_descr",
+          "inv_name": "karta_peschera",
+          "inv_grid_width": "1",
+          "inv_grid_height": "1",
+          "inv_grid_x": "68",
+          "inv_grid_y": "55"
+        }
+      }
+    ],
+    "exo_military_outfit": [
+      {
+        "file": "misc/outfit.ltx",
+        "line": 2104,
+        "fields": {
+          "visual": "dynamics\\outfit\\exoskelet",
+          "inv_name": "exo_military_outfit_name",
+          "description": "exo_military_outfit_description",
+          "inv_grid_width": "2",
+          "inv_grid_height": "3",
+          "inv_grid_x": "0",
+          "inv_grid_y": "63"
+        }
+      }
+    ],
+    "wpn_eagle_mark": [
+      {
+        "file": "weapons/w_desert_eagle.ltx",
+        "line": 286,
+        "fields": {
+          "description": "enc_eagle_mark",
+          "inv_name": "ars-eagle_mark",
+          "inv_grid_width": "2",
+          "inv_grid_height": "2",
+          "inv_grid_x": "66",
+          "inv_grid_y": "70",
+          "visual": "weapons\\desert_eagle\\wpn_de.ogf"
+        }
+      }
+    ],
+    "wpn_usas20": [
+      {
+        "file": "weapons/arsenal_mod/shotguns/w_usas12.ltx",
+        "line": 166,
+        "fields": {
+          "description": "enc_arsenal_usas20",
+          "inv_name": "ars-usas20",
+          "inv_grid_x": "51",
+          "inv_grid_y": "74",
+          "visual": "weapons\\usas12\\wpn_usas20.ogf"
+        }
+      }
+    ]
+  },
+  "portraits": {
+    "doktor1": {
+      "atlas": "ui\\ui_npc_unique",
+      "id": "ui_npc_u_doktor",
+      "rect": {
+        "id": "ui_npc_u_doktor",
+        "x": "0",
+        "y": "1945",
+        "width": "165",
+        "height": "108"
+      }
+    },
+    "peshera_shaxter": {
+      "atlas": "ui\\ui_npc_unique",
+      "id": "ui_npc_shaxter",
+      "rect": {
+        "id": "ui_npc_shaxter",
+        "x": "1155",
+        "y": "1620",
+        "width": "162",
+        "height": "108"
+      }
+    }
+  },
+  "callbacks": {
+    "arhara_dialog.af_part_monolit_spawn": {
+      "path": "scripts/arhara_dialog.script",
+      "lines": [
+        272
+      ],
+      "file_sha": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe"
+    },
+    "arhara_dialog.arhara_shaxter_done": {
+      "path": "scripts/arhara_dialog.script",
+      "lines": [
+        317
+      ],
+      "file_sha": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe"
+    },
+    "arhara_dialog.new_inventory16": {
+      "path": "scripts/arhara_dialog.script",
+      "lines": [
+        267
+      ],
+      "file_sha": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe"
+    },
+    "arhara_dialog.peshera_veshabar_have": {
+      "path": "scripts/arhara_dialog.script",
+      "lines": [
+        280
+      ],
+      "file_sha": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe"
+    },
+    "arhara_dialog.shaxter_izaytie_habara": {
+      "path": "scripts/arhara_dialog.script",
+      "lines": [
+        292
+      ],
+      "file_sha": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe"
+    },
+    "arhara_dialog.spawn_teleport_aver_baza_vxod": {
+      "path": "scripts/arhara_dialog.script",
+      "lines": [
+        1206
+      ],
+      "file_sha": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe"
+    },
+    "arhara_dialog.spawn_teleport_aver_taynik": {
+      "path": "scripts/arhara_dialog.script",
+      "lines": [
+        1218
+      ],
+      "file_sha": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe"
+    },
+    "arhara_dialog.spawn_teleport_land_baza_vuxod": {
+      "path": "scripts/arhara_dialog.script",
+      "lines": [
+        1212
+      ],
+      "file_sha": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe"
+    },
+    "dialogs.is_not_wounded": {
+      "path": "scripts/dialogs.script",
+      "lines": [
+        54
+      ],
+      "file_sha": "dbf9e762ce26457e829928c6e037ae195b99e4c00773c9de51c7b00ecc8d7ad7"
+    },
+    "dialogs.is_wounded": {
+      "path": "scripts/dialogs.script",
+      "lines": [
+        30
+      ],
+      "file_sha": "dbf9e762ce26457e829928c6e037ae195b99e4c00773c9de51c7b00ecc8d7ad7"
+    },
+    "restr_spawn.esc_restrictor_sidor_sms_sr": {
+      "path": "scripts/restr_spawn.script",
+      "lines": [
+        665
+      ],
+      "file_sha": "59052c43b648e83d24e3d0ac89f0486079bd7799324805bbba3ec91a01d82a4e"
+    },
+    "sak.add_medkit": {
+      "path": "scripts/sak.script",
+      "lines": [
+        831
+      ],
+      "file_sha": "2ea14a0f4352e61e557ed02c7f02cc7c82528b6831ed492aaca7032bd2561bf8"
+    },
+    "snp.emb_found_receipt": {
+      "path": "scripts/snp.script",
+      "lines": [
+        1770
+      ],
+      "file_sha": "f8b058bb110c29bcb283486056b639e816423385ba55c010c6ec751d8c949b6f"
+    },
+    "spawn_restrictor.breakup_after_peshera": {
+      "path": "scripts/spawn_restrictor.script",
+      "lines": [
+        464
+      ],
+      "file_sha": "5eee7fc74809f27e48bf4970c3eaa0ddee2cddd8c76b02d34a89c7ef22a98377"
+    }
+  },
+  "localization": {
+    "Anomalies": {
+      "refs": [
+        "article:zone_anomalies_emi:group",
+        "article:zone_anomalies_pulsar:group",
+        "article:zone_anomalies_smallrain1:group",
+        "article:zone_anomalies_smoke:group",
+        "article:zone_anomalies_xvatalka:group",
+        "article:zone_anomalies_zhar:group",
+        "article:zone_anomalies_zvezda:group"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "string_table_enc_zone.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "string_table_enc_zone.xml"
+      }
+    },
+    "af-part-monolit": {
+      "refs": [
+        "item:af_part_monolit:inv_name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_002_ca9e4856ac3a.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_002_f5f99722f020.xml"
+      }
+    },
+    "af_dik_1": {
+      "refs": [
+        "item:af_dik_1:inv_name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_002_ca9e4856ac3a.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_002_f5f99722f020.xml"
+      }
+    },
+    "af_power_3": {
+      "refs": [
+        "item:af_power_3:inv_name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "sak_strings.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_002_ca9e4856ac3a.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "sak_strings.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_002_f5f99722f020.xml"
+      }
+    },
+    "af_power_3_desc": {
+      "refs": [
+        "item:af_power_3:description"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "sak_strings.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_002_ca9e4856ac3a.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "sak_strings.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_002_f5f99722f020.xml"
+      }
+    },
+    "af_vyvert": {
+      "refs": [
+        "item:af_vyvert_green:inv_name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "sak_strings.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_002_ca9e4856ac3a.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "sak_strings.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_002_f5f99722f020.xml"
+      }
+    },
+    "af_vyvert_green": {
+      "refs": [
+        "item:af_vyvert_green:description"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "sak_strings.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_002_ca9e4856ac3a.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "sak_strings.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_002_f5f99722f020.xml"
+      }
+    },
+    "akkumulytor": {
+      "refs": [
+        "item:akkumulytor:inv_name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_003_218416104db7.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_003_22c30dcd5d26.xml"
+      }
+    },
+    "arhara_shaxter_0": {
+      "refs": [
+        "dialog:arhara_shaxter:0"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_004_6197b38a9018.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_004_088db74447b8.xml"
+      }
+    },
+    "arhara_shaxter_1": {
+      "refs": [
+        "dialog:arhara_shaxter:1"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_004_6197b38a9018.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_004_088db74447b8.xml"
+      }
+    },
+    "arhara_shaxter_2": {
+      "refs": [
+        "dialog:arhara_shaxter:2"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_004_6197b38a9018.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_004_088db74447b8.xml"
+      }
+    },
+    "arhara_shaxter_3": {
+      "refs": [
+        "dialog:arhara_shaxter:3"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_004_6197b38a9018.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_004_088db74447b8.xml"
+      }
+    },
+    "arhara_shaxter_4": {
+      "refs": [
+        "dialog:arhara_shaxter:4"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_004_6197b38a9018.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_004_088db74447b8.xml"
+      }
+    },
+    "arhara_shaxter_5": {
+      "refs": [
+        "dialog:arhara_shaxter:5"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_004_6197b38a9018.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_004_088db74447b8.xml"
+      }
+    },
+    "arhara_shaxter_6": {
+      "refs": [
+        "dialog:arhara_shaxter:6"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_004_6197b38a9018.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_004_088db74447b8.xml"
+      }
+    },
+    "ars-eagle_mark": {
+      "refs": [
+        "item:wpn_eagle_mark:inv_name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "arsenal_mod.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_005_bf8826b7540a.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "arsenal_mod.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_005_00b067f22ed1.xml"
+      }
+    },
+    "ars-usas20": {
+      "refs": [
+        "item:wpn_usas20:inv_name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "arsenal_mod.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_005_bf8826b7540a.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "arsenal_mod.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_005_00b067f22ed1.xml"
+      }
+    },
+    "artifact_af_part_monolit": {
+      "refs": [
+        "item:af_part_monolit:description"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_006_30d4a565d2e6.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_006_03445a7b55a6.xml"
+      }
+    },
+    "binoc_tutorial": {
+      "refs": [
+        "article:tutorial_binocular:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "binocular": {
+      "refs": [
+        "article:tutorial_binocular:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "cit_doctor_name": {
+      "refs": [
+        "NPC:doktor1:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "questman.xml"
+        ],
+        "native_file": "stable_bio_name.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "questman.xml"
+        ],
+        "native_file": "stable_bio_name.xml"
+      }
+    },
+    "crouch": {
+      "refs": [
+        "article:tutorial_crouch:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "crouch_tutorial": {
+      "refs": [
+        "article:tutorial_crouch:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "doktor_lekar0": {
+      "refs": [
+        "dialog:doktor_lekar1:0"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_treasure.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_013_a1293968be64.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_treasure.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_013_64579872acfa.xml"
+      }
+    },
+    "doktor_lekar1": {
+      "refs": [
+        "dialog:doktor_lekar1:1"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_treasure.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_013_a1293968be64.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_treasure.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_013_64579872acfa.xml"
+      }
+    },
+    "doktor_lekar2": {
+      "refs": [
+        "dialog:doktor_lekar1:2"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_treasure.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_013_a1293968be64.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_treasure.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_013_64579872acfa.xml"
+      }
+    },
+    "doktor_lekar3": {
+      "refs": [
+        "dialog:doktor_lekar1:3"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_treasure.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_013_a1293968be64.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_treasure.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_013_64579872acfa.xml"
+      }
+    },
+    "emb1_name": {
+      "refs": [
+        "article:emb1:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "articles.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_014_e0ea426ca27f.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "articles.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_014_1149805a7a34.xml"
+      }
+    },
+    "emb1_text": {
+      "refs": [
+        "article:emb1:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "articles.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_014_e0ea426ca27f.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "articles.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_014_1149805a7a34.xml"
+      }
+    },
+    "emb_mods": {
+      "refs": [
+        "article:emb1:group"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "sak_strings.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_014_e0ea426ca27f.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "sak_strings.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_014_1149805a7a34.xml"
+      }
+    },
+    "emi": {
+      "refs": [
+        "article:zone_anomalies_emi:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_014_e0ea426ca27f.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_014_1149805a7a34.xml"
+      }
+    },
+    "enc_arsenal_usas20": {
+      "refs": [
+        "item:wpn_usas20:description"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "arsenal_mod.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_015_8a14042d0cb1.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "arsenal_mod.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_014_1149805a7a34.xml"
+      }
+    },
+    "enc_eagle_mark": {
+      "refs": [
+        "item:wpn_eagle_mark:description"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "arsenal_mod.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_015_8a14042d0cb1.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "arsenal_mod.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_015_ed6487c998e7.xml"
+      }
+    },
+    "enc_equipment_shaxter_tele": {
+      "refs": [
+        "item:shaxter_tele:description"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_015_8a14042d0cb1.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_015_ed6487c998e7.xml"
+      }
+    },
+    "enc_equipment_snotvornoe_tele": {
+      "refs": [
+        "item:snotvornoe_tele:description"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_015_8a14042d0cb1.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_015_ed6487c998e7.xml"
+      }
+    },
+    "enc_zone_anomalies_emi": {
+      "refs": [
+        "article:zone_anomalies_emi:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_016_15546211a513.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_016_130b380acd50.xml"
+      }
+    },
+    "enc_zone_anomalies_pulsar": {
+      "refs": [
+        "article:zone_anomalies_pulsar:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_016_15546211a513.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_016_130b380acd50.xml"
+      }
+    },
+    "enc_zone_anomalies_smallrain1": {
+      "refs": [
+        "article:zone_anomalies_smallrain1:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_016_15546211a513.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_016_130b380acd50.xml"
+      }
+    },
+    "enc_zone_anomalies_smoke": {
+      "refs": [
+        "article:zone_anomalies_smoke:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_016_15546211a513.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_016_130b380acd50.xml"
+      }
+    },
+    "enc_zone_anomalies_xvatalka": {
+      "refs": [
+        "article:zone_anomalies_xvatalka:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_016_15546211a513.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_016_130b380acd50.xml"
+      }
+    },
+    "enc_zone_anomalies_zhar": {
+      "refs": [
+        "article:zone_anomalies_zhar:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_016_15546211a513.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_016_130b380acd50.xml"
+      }
+    },
+    "enc_zone_anomalies_zvezda": {
+      "refs": [
+        "article:zone_anomalies_zvezda:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_016_15546211a513.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_016_130b380acd50.xml"
+      }
+    },
+    "enc_zone_artifact_dik_1": {
+      "refs": [
+        "item:af_dik_1:description"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_017_d5972c363632.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_016_130b380acd50.xml"
+      }
+    },
+    "exo_military_outfit_description": {
+      "refs": [
+        "item:exo_military_outfit:description"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "outfit.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_017_d5972c363632.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "outfit.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_017_d3aa967f0fd6.xml"
+      }
+    },
+    "exo_military_outfit_name": {
+      "refs": [
+        "item:exo_military_outfit:inv_name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "outfit.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_017_d5972c363632.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "outfit.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_017_d3aa967f0fd6.xml"
+      }
+    },
+    "hello_dialog_2": {
+      "refs": [
+        "dialog:hello_dialog:2"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "storyline_dialogs.xml"
+        ],
+        "native_file": "stable_dialogs.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "storyline_dialogs.xml"
+        ],
+        "native_file": "stable_dialogs.xml"
+      }
+    },
+    "hello_dialog_3": {
+      "refs": [
+        "dialog:hello_dialog:3"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "storyline_dialogs.xml"
+        ],
+        "native_file": "stable_dialogs.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "storyline_dialogs.xml"
+        ],
+        "native_file": "stable_dialogs.xml"
+      }
+    },
+    "hide_weapon": {
+      "refs": [
+        "article:tutorial_hide_weapon:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "hide_weapon_tutorial": {
+      "refs": [
+        "article:tutorial_hide_weapon:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "history_miner_0": {
+      "refs": [
+        "dialog:history_miner:0"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_021_86b08b3fa1a2.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_020_e620bca3a0dc.xml"
+      }
+    },
+    "history_miner_1": {
+      "refs": [
+        "dialog:history_miner:1"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_021_86b08b3fa1a2.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_020_e620bca3a0dc.xml"
+      }
+    },
+    "history_miner_10": {
+      "refs": [
+        "dialog:history_miner:10"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_021_86b08b3fa1a2.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_020_e620bca3a0dc.xml"
+      }
+    },
+    "history_miner_2": {
+      "refs": [
+        "dialog:history_miner:2"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_021_86b08b3fa1a2.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_020_e620bca3a0dc.xml"
+      }
+    },
+    "history_miner_3": {
+      "refs": [
+        "dialog:history_miner:3"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_021_86b08b3fa1a2.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_020_e620bca3a0dc.xml"
+      }
+    },
+    "history_miner_4": {
+      "refs": [
+        "dialog:history_miner:4"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_021_86b08b3fa1a2.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_020_e620bca3a0dc.xml"
+      }
+    },
+    "history_miner_5": {
+      "refs": [
+        "dialog:history_miner:5"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_021_86b08b3fa1a2.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_020_e620bca3a0dc.xml"
+      }
+    },
+    "history_miner_6": {
+      "refs": [
+        "dialog:history_miner:6"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_021_86b08b3fa1a2.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_020_e620bca3a0dc.xml"
+      }
+    },
+    "history_miner_7": {
+      "refs": [
+        "dialog:history_miner:7"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_021_86b08b3fa1a2.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_020_e620bca3a0dc.xml"
+      }
+    },
+    "history_miner_8": {
+      "refs": [
+        "dialog:history_miner:8"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_021_86b08b3fa1a2.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_020_e620bca3a0dc.xml"
+      }
+    },
+    "history_miner_9": {
+      "refs": [
+        "dialog:history_miner:9"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_021_86b08b3fa1a2.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_020_e620bca3a0dc.xml"
+      }
+    },
+    "item_akkumulytor": {
+      "refs": [
+        "item:akkumulytor:description"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_021_86b08b3fa1a2.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_021_7ac68ef81725.xml"
+      }
+    },
+    "jump": {
+      "refs": [
+        "article:tutorial_jump:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "jump_tutorial": {
+      "refs": [
+        "article:tutorial_jump:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "karta_peschera": {
+      "refs": [
+        "item:karta_peschera:inv_name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_023_c1734af5a619.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_022_9fb3867d2b80.xml"
+      }
+    },
+    "karta_peschera_descr": {
+      "refs": [
+        "item:karta_peschera:description"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "items.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_023_c1734af5a619.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "items.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_022_9fb3867d2b80.xml"
+      }
+    },
+    "kordon_doctor_dialog_0": {
+      "refs": [
+        "dialog:kordon_doctor_dialog:0"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_024_c7c8e1d50020.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_023_1dd47e205669.xml"
+      }
+    },
+    "kordon_doctor_dialog_1": {
+      "refs": [
+        "dialog:kordon_doctor_dialog:1"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_024_c7c8e1d50020.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_023_1dd47e205669.xml"
+      }
+    },
+    "kordon_doctor_dialog_2": {
+      "refs": [
+        "dialog:kordon_doctor_dialog:2"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_024_c7c8e1d50020.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_023_1dd47e205669.xml"
+      }
+    },
+    "kordon_doctor_dialog_3": {
+      "refs": [
+        "dialog:kordon_doctor_dialog:3"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_024_c7c8e1d50020.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_023_1dd47e205669.xml"
+      }
+    },
+    "lis_doctor_dialog_0": {
+      "refs": [
+        "dialog:lis_doctor_dialog:0"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_026_872ca9fd9614.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_025_75729484f3c1.xml"
+      }
+    },
+    "lis_doctor_dialog_1": {
+      "refs": [
+        "dialog:lis_doctor_dialog:1"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_026_872ca9fd9614.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_025_75729484f3c1.xml"
+      }
+    },
+    "lis_doctor_dialog_2": {
+      "refs": [
+        "dialog:lis_doctor_dialog:2"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_026_872ca9fd9614.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_025_75729484f3c1.xml"
+      }
+    },
+    "lis_doctor_dialog_3": {
+      "refs": [
+        "dialog:lis_doctor_dialog:3"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_026_872ca9fd9614.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_025_75729484f3c1.xml"
+      }
+    },
+    "lis_doctor_dialog_4": {
+      "refs": [
+        "dialog:lis_doctor_dialog:4"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_026_872ca9fd9614.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_arhara.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_025_75729484f3c1.xml"
+      }
+    },
+    "narration_oldman_0": {
+      "refs": [
+        "dialog:narration_oldman:0"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_1": {
+      "refs": [
+        "dialog:narration_oldman:1"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_10": {
+      "refs": [
+        "dialog:narration_oldman:10"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_11": {
+      "refs": [
+        "dialog:narration_oldman:11"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_12": {
+      "refs": [
+        "dialog:narration_oldman:12"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_13": {
+      "refs": [
+        "dialog:narration_oldman:13"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_14": {
+      "refs": [
+        "dialog:narration_oldman:14"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_15": {
+      "refs": [
+        "dialog:narration_oldman:15"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_16": {
+      "refs": [
+        "dialog:narration_oldman:16"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_17": {
+      "refs": [
+        "dialog:narration_oldman:17"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_18": {
+      "refs": [
+        "dialog:narration_oldman:18"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_2": {
+      "refs": [
+        "dialog:narration_oldman:2"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_3": {
+      "refs": [
+        "dialog:narration_oldman:3"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_4": {
+      "refs": [
+        "dialog:narration_oldman:4"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_5": {
+      "refs": [
+        "dialog:narration_oldman:5"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_6": {
+      "refs": [
+        "dialog:narration_oldman:6"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_7": {
+      "refs": [
+        "dialog:narration_oldman:7"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_8": {
+      "refs": [
+        "dialog:narration_oldman:8"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "narration_oldman_9": {
+      "refs": [
+        "dialog:narration_oldman:9"
+      ],
+      "core": false,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_030_8b433029654b.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "dialogs_oksana579.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_030_41cb480354ae.xml"
+      }
+    },
+    "overload": {
+      "refs": [
+        "article:tutorial_overload:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "overload_tutorial": {
+      "refs": [
+        "article:tutorial_overload:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "pulsar": {
+      "refs": [
+        "article:zone_anomalies_pulsar:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_034_3012f7862cc8.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_033_af8910d4f848.xml"
+      }
+    },
+    "radiation": {
+      "refs": [
+        "article:tutorial_radiation:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "radiation_tutorial": {
+      "refs": [
+        "article:tutorial_radiation:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "relation": {
+      "refs": [
+        "article:tutorial_relation:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "relation_tutorial": {
+      "refs": [
+        "article:tutorial_relation:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "shaxter_name": {
+      "refs": [
+        "NPC:peshera_shaxter:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "questman.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_036_ca3734b04a19.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "questman.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_035_24e27e4d5ed0.xml"
+      }
+    },
+    "shaxter_tele": {
+      "refs": [
+        "item:shaxter_tele:inv_name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_036_ca3734b04a19.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_035_24e27e4d5ed0.xml"
+      }
+    },
+    "sin": {
+      "refs": [
+        "NPC:peshera_shaxter:community"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "encyclopedia.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_036_ca3734b04a19.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "encyclopedia.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_036_91dc060d590c.xml"
+      }
+    },
+    "smallrain1": {
+      "refs": [
+        "article:zone_anomalies_smallrain1:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_037_2b8ebfcab559.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_036_91dc060d590c.xml"
+      }
+    },
+    "smoke": {
+      "refs": [
+        "article:zone_anomalies_smoke:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_037_2b8ebfcab559.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_036_91dc060d590c.xml"
+      }
+    },
+    "snotvornoe_tele": {
+      "refs": [
+        "item:snotvornoe_tele:inv_name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_044_78ff4751485e.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "devices.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_043_b6e9698f0227.xml"
+      }
+    },
+    "sprint": {
+      "refs": [
+        "article:tutorial_sprint:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "sprint_tutorial": {
+      "refs": [
+        "article:tutorial_sprint:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "stranger": {
+      "refs": [
+        "NPC:doktor1:community"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "sak_strings.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_049_f896fb3eaa06.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "sak_strings.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_048_ad043a63178a.xml"
+      }
+    },
+    "tutorial": {
+      "refs": [
+        "article:tutorial_binocular:group",
+        "article:tutorial_crouch:group",
+        "article:tutorial_hide_weapon:group",
+        "article:tutorial_jump:group",
+        "article:tutorial_overload:group",
+        "article:tutorial_radiation:group",
+        "article:tutorial_relation:group",
+        "article:tutorial_sprint:group",
+        "article:tutorial_weakness:group",
+        "article:tutorial_weapon:group",
+        "article:tutorial_wound:group"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "weakness": {
+      "refs": [
+        "article:tutorial_weakness:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "weakness_tutorial": {
+      "refs": [
+        "article:tutorial_weakness:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "weapon": {
+      "refs": [
+        "article:tutorial_weapon:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "weapon_tutorial": {
+      "refs": [
+        "article:tutorial_weapon:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "wound": {
+      "refs": [
+        "article:tutorial_wound:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "wound_tutorial": {
+      "refs": [
+        "article:tutorial_wound:text"
+      ],
+      "core": true,
+      "rus": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      },
+      "eng": {
+        "status": "native_differs_original",
+        "original_files": [
+          "ui.xml"
+        ],
+        "native_file": "string_table_tutorial.xml"
+      }
+    },
+    "xvatalka": {
+      "refs": [
+        "article:zone_anomalies_xvatalka:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_064_e89b5db1ceaf.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_063_9e13322f21f8.xml"
+      }
+    },
+    "zhar": {
+      "refs": [
+        "article:zone_anomalies_zhar:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_064_e89b5db1ceaf.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_063_9e13322f21f8.xml"
+      }
+    },
+    "zvezda": {
+      "refs": [
+        "article:zone_anomalies_zvezda:name"
+      ],
+      "core": true,
+      "rus": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_rus_065_161e94e7f35f.xml"
+      },
+      "eng": {
+        "status": "exact",
+        "original_files": [
+          "artefacts.xml"
+        ],
+        "native_file": "ui_st_op22_root_eng_064_c10c8d263350.xml"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "profile:doktor1",
+      "relationship": "name_key",
+      "to": "cit_doctor_name"
+    },
+    {
+      "from": "profile:doktor1",
+      "relationship": "portrait_id",
+      "to": "ui_npc_u_doktor"
+    },
+    {
+      "from": "profile:doktor1",
+      "relationship": "dialog_ref",
+      "to": "kordon_doctor_dialog"
+    },
+    {
+      "from": "profile:doktor1",
+      "relationship": "dialog_ref",
+      "to": "doktor_lekar1"
+    },
+    {
+      "from": "profile:doktor1",
+      "relationship": "dialog_ref",
+      "to": "lis_doctor_dialog"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "name_key",
+      "to": "shaxter_name"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "portrait_id",
+      "to": "ui_npc_shaxter"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "hello_dialog"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "tm_083_dialog"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "tm_083_reward"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "history_miner"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "narration_oldman"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "narration_oldman_be"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "narration_oldman_shadow"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "arhara_shaxter"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "shaxter_fonar_dost"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "shaxter_fonar_otdat"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "shax_kniga_naity"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "shax_kniga_prines"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "pda_shaxt_strelok_naity"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "pda_shaxt_strelok_vzyt"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "shax_plennik_nayti"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "shax_plennik_prines"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "shax_kill_tm"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "tretiy_kod_dost"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "tretiy_kod_nayden"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "shax_land_perehod_talk"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "emb_shaxter1"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "find_chip_start"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "taynik_cube_done"
+    },
+    {
+      "from": "profile:peshera_shaxter",
+      "relationship": "dialog_ref",
+      "to": "dm_help_wounded_medkit_dialog"
+    },
+    {
+      "from": "dialog:arhara_shaxter",
+      "relationship": "precondition",
+      "to": "arhara_dialog.peshera_veshabar_have"
+    },
+    {
+      "from": "dialog:arhara_shaxter",
+      "relationship": "dont_has_info",
+      "to": "arhara_shaxter_start"
+    },
+    {
+      "from": "dialog:arhara_shaxter",
+      "relationship": "has_phrase",
+      "to": "arhara_shaxter:0"
+    },
+    {
+      "from": "phrase:arhara_shaxter:0",
+      "relationship": "text_key",
+      "to": "arhara_shaxter_0"
+    },
+    {
+      "from": "dialog:arhara_shaxter",
+      "relationship": "has_phrase",
+      "to": "arhara_shaxter:1"
+    },
+    {
+      "from": "phrase:arhara_shaxter:1",
+      "relationship": "text_key",
+      "to": "arhara_shaxter_1"
+    },
+    {
+      "from": "dialog:arhara_shaxter",
+      "relationship": "has_phrase",
+      "to": "arhara_shaxter:2"
+    },
+    {
+      "from": "phrase:arhara_shaxter:2",
+      "relationship": "text_key",
+      "to": "arhara_shaxter_2"
+    },
+    {
+      "from": "dialog:arhara_shaxter",
+      "relationship": "has_phrase",
+      "to": "arhara_shaxter:3"
+    },
+    {
+      "from": "phrase:arhara_shaxter:3",
+      "relationship": "text_key",
+      "to": "arhara_shaxter_3"
+    },
+    {
+      "from": "dialog:arhara_shaxter",
+      "relationship": "has_phrase",
+      "to": "arhara_shaxter:4"
+    },
+    {
+      "from": "phrase:arhara_shaxter:4",
+      "relationship": "text_key",
+      "to": "arhara_shaxter_4"
+    },
+    {
+      "from": "dialog:arhara_shaxter",
+      "relationship": "has_phrase",
+      "to": "arhara_shaxter:5"
+    },
+    {
+      "from": "phrase:arhara_shaxter:5",
+      "relationship": "text_key",
+      "to": "arhara_shaxter_5"
+    },
+    {
+      "from": "dialog:arhara_shaxter",
+      "relationship": "has_phrase",
+      "to": "arhara_shaxter:6"
+    },
+    {
+      "from": "phrase:arhara_shaxter:6",
+      "relationship": "text_key",
+      "to": "arhara_shaxter_6"
+    },
+    {
+      "from": "phrase:arhara_shaxter:6",
+      "relationship": "give_info",
+      "to": "arhara_shaxter_start"
+    },
+    {
+      "from": "phrase:arhara_shaxter:6",
+      "relationship": "give_info",
+      "to": "encyclopedy"
+    },
+    {
+      "from": "phrase:arhara_shaxter:6",
+      "relationship": "action",
+      "to": "arhara_dialog.arhara_shaxter_done"
+    },
+    {
+      "from": "phrase:arhara_shaxter:6",
+      "relationship": "action",
+      "to": "arhara_dialog.shaxter_izaytie_habara"
+    },
+    {
+      "from": "phrase:arhara_shaxter:6",
+      "relationship": "action",
+      "to": "arhara_dialog.spawn_teleport_aver_baza_vxod"
+    },
+    {
+      "from": "phrase:arhara_shaxter:6",
+      "relationship": "action",
+      "to": "arhara_dialog.spawn_teleport_land_baza_vuxod"
+    },
+    {
+      "from": "phrase:arhara_shaxter:6",
+      "relationship": "action",
+      "to": "arhara_dialog.spawn_teleport_aver_taynik"
+    },
+    {
+      "from": "phrase:arhara_shaxter:6",
+      "relationship": "action",
+      "to": "spawn_restrictor.breakup_after_peshera"
+    },
+    {
+      "from": "dialog:doktor_lekar1",
+      "relationship": "has_info",
+      "to": "tutorial_end"
+    },
+    {
+      "from": "dialog:doktor_lekar1",
+      "relationship": "has_info",
+      "to": "esc_fox_thanks"
+    },
+    {
+      "from": "dialog:doktor_lekar1",
+      "relationship": "dont_has_info",
+      "to": "doktor_lekar1_start"
+    },
+    {
+      "from": "dialog:doktor_lekar1",
+      "relationship": "has_phrase",
+      "to": "doktor_lekar1:0"
+    },
+    {
+      "from": "phrase:doktor_lekar1:0",
+      "relationship": "text_key",
+      "to": "doktor_lekar0"
+    },
+    {
+      "from": "dialog:doktor_lekar1",
+      "relationship": "has_phrase",
+      "to": "doktor_lekar1:1"
+    },
+    {
+      "from": "phrase:doktor_lekar1:1",
+      "relationship": "text_key",
+      "to": "doktor_lekar1"
+    },
+    {
+      "from": "dialog:doktor_lekar1",
+      "relationship": "has_phrase",
+      "to": "doktor_lekar1:2"
+    },
+    {
+      "from": "phrase:doktor_lekar1:2",
+      "relationship": "text_key",
+      "to": "doktor_lekar2"
+    },
+    {
+      "from": "phrase:doktor_lekar1:2",
+      "relationship": "give_info",
+      "to": "doktor_lekar1_start"
+    },
+    {
+      "from": "dialog:doktor_lekar1",
+      "relationship": "has_phrase",
+      "to": "doktor_lekar1:3"
+    },
+    {
+      "from": "phrase:doktor_lekar1:3",
+      "relationship": "text_key",
+      "to": "doktor_lekar3"
+    },
+    {
+      "from": "dialog:hello_dialog",
+      "relationship": "has_phrase",
+      "to": "hello_dialog:0"
+    },
+    {
+      "from": "dialog:hello_dialog",
+      "relationship": "has_phrase",
+      "to": "hello_dialog:1"
+    },
+    {
+      "from": "dialog:hello_dialog",
+      "relationship": "has_phrase",
+      "to": "hello_dialog:3"
+    },
+    {
+      "from": "phrase:hello_dialog:3",
+      "relationship": "text_key",
+      "to": "hello_dialog_3"
+    },
+    {
+      "from": "phrase:hello_dialog:3",
+      "relationship": "precondition",
+      "to": "dialogs.is_wounded"
+    },
+    {
+      "from": "dialog:hello_dialog",
+      "relationship": "has_phrase",
+      "to": "hello_dialog:2"
+    },
+    {
+      "from": "phrase:hello_dialog:2",
+      "relationship": "text_key",
+      "to": "hello_dialog_2"
+    },
+    {
+      "from": "phrase:hello_dialog:2",
+      "relationship": "precondition",
+      "to": "dialogs.is_not_wounded"
+    },
+    {
+      "from": "dialog:history_miner",
+      "relationship": "has_info",
+      "to": "info_dictofon_1"
+    },
+    {
+      "from": "dialog:history_miner",
+      "relationship": "dont_has_info",
+      "to": "info_history_miner"
+    },
+    {
+      "from": "dialog:history_miner",
+      "relationship": "has_phrase",
+      "to": "history_miner:0"
+    },
+    {
+      "from": "phrase:history_miner:0",
+      "relationship": "text_key",
+      "to": "history_miner_0"
+    },
+    {
+      "from": "phrase:history_miner:0",
+      "relationship": "action",
+      "to": "oksana_spawn.postscoring_5"
+    },
+    {
+      "from": "dialog:history_miner",
+      "relationship": "has_phrase",
+      "to": "history_miner:1"
+    },
+    {
+      "from": "phrase:history_miner:1",
+      "relationship": "text_key",
+      "to": "history_miner_1"
+    },
+    {
+      "from": "dialog:history_miner",
+      "relationship": "has_phrase",
+      "to": "history_miner:2"
+    },
+    {
+      "from": "phrase:history_miner:2",
+      "relationship": "text_key",
+      "to": "history_miner_2"
+    },
+    {
+      "from": "dialog:history_miner",
+      "relationship": "has_phrase",
+      "to": "history_miner:3"
+    },
+    {
+      "from": "phrase:history_miner:3",
+      "relationship": "text_key",
+      "to": "history_miner_3"
+    },
+    {
+      "from": "dialog:history_miner",
+      "relationship": "has_phrase",
+      "to": "history_miner:4"
+    },
+    {
+      "from": "phrase:history_miner:4",
+      "relationship": "text_key",
+      "to": "history_miner_4"
+    },
+    {
+      "from": "dialog:history_miner",
+      "relationship": "has_phrase",
+      "to": "history_miner:5"
+    },
+    {
+      "from": "phrase:history_miner:5",
+      "relationship": "text_key",
+      "to": "history_miner_5"
+    },
+    {
+      "from": "dialog:history_miner",
+      "relationship": "has_phrase",
+      "to": "history_miner:6"
+    },
+    {
+      "from": "phrase:history_miner:6",
+      "relationship": "text_key",
+      "to": "history_miner_6"
+    },
+    {
+      "from": "dialog:history_miner",
+      "relationship": "has_phrase",
+      "to": "history_miner:7"
+    },
+    {
+      "from": "phrase:history_miner:7",
+      "relationship": "text_key",
+      "to": "history_miner_7"
+    },
+    {
+      "from": "dialog:history_miner",
+      "relationship": "has_phrase",
+      "to": "history_miner:8"
+    },
+    {
+      "from": "phrase:history_miner:8",
+      "relationship": "text_key",
+      "to": "history_miner_8"
+    },
+    {
+      "from": "dialog:history_miner",
+      "relationship": "has_phrase",
+      "to": "history_miner:9"
+    },
+    {
+      "from": "phrase:history_miner:9",
+      "relationship": "text_key",
+      "to": "history_miner_9"
+    },
+    {
+      "from": "dialog:history_miner",
+      "relationship": "has_phrase",
+      "to": "history_miner:10"
+    },
+    {
+      "from": "phrase:history_miner:10",
+      "relationship": "text_key",
+      "to": "history_miner_10"
+    },
+    {
+      "from": "phrase:history_miner:10",
+      "relationship": "give_info",
+      "to": "info_history_miner"
+    },
+    {
+      "from": "dialog:kordon_doctor_dialog",
+      "relationship": "dont_has_info",
+      "to": "kordon_doctor_dialog_start"
+    },
+    {
+      "from": "dialog:kordon_doctor_dialog",
+      "relationship": "has_phrase",
+      "to": "kordon_doctor_dialog:0"
+    },
+    {
+      "from": "phrase:kordon_doctor_dialog:0",
+      "relationship": "text_key",
+      "to": "kordon_doctor_dialog_0"
+    },
+    {
+      "from": "phrase:kordon_doctor_dialog:0",
+      "relationship": "give_info",
+      "to": "helping_fox"
+    },
+    {
+      "from": "dialog:kordon_doctor_dialog",
+      "relationship": "has_phrase",
+      "to": "kordon_doctor_dialog:1"
+    },
+    {
+      "from": "phrase:kordon_doctor_dialog:1",
+      "relationship": "text_key",
+      "to": "kordon_doctor_dialog_1"
+    },
+    {
+      "from": "dialog:kordon_doctor_dialog",
+      "relationship": "has_phrase",
+      "to": "kordon_doctor_dialog:2"
+    },
+    {
+      "from": "phrase:kordon_doctor_dialog:2",
+      "relationship": "text_key",
+      "to": "kordon_doctor_dialog_2"
+    },
+    {
+      "from": "dialog:kordon_doctor_dialog",
+      "relationship": "has_phrase",
+      "to": "kordon_doctor_dialog:3"
+    },
+    {
+      "from": "phrase:kordon_doctor_dialog:3",
+      "relationship": "text_key",
+      "to": "kordon_doctor_dialog_3"
+    },
+    {
+      "from": "phrase:kordon_doctor_dialog:3",
+      "relationship": "give_info",
+      "to": "kordon_doctor_dialog_start"
+    },
+    {
+      "from": "phrase:kordon_doctor_dialog:3",
+      "relationship": "action",
+      "to": "sak.add_medkit"
+    },
+    {
+      "from": "phrase:kordon_doctor_dialog:3",
+      "relationship": "action",
+      "to": "arhara_dialog.new_inventory16"
+    },
+    {
+      "from": "phrase:kordon_doctor_dialog:3",
+      "relationship": "action",
+      "to": "arhara_dialog.af_part_monolit_spawn"
+    },
+    {
+      "from": "dialog:lis_doctor_dialog",
+      "relationship": "has_info",
+      "to": "tutorial_end"
+    },
+    {
+      "from": "dialog:lis_doctor_dialog",
+      "relationship": "dont_has_info",
+      "to": "lis_doctor_dialog_start"
+    },
+    {
+      "from": "dialog:lis_doctor_dialog",
+      "relationship": "has_phrase",
+      "to": "lis_doctor_dialog:0"
+    },
+    {
+      "from": "phrase:lis_doctor_dialog:0",
+      "relationship": "text_key",
+      "to": "lis_doctor_dialog_0"
+    },
+    {
+      "from": "dialog:lis_doctor_dialog",
+      "relationship": "has_phrase",
+      "to": "lis_doctor_dialog:1"
+    },
+    {
+      "from": "phrase:lis_doctor_dialog:1",
+      "relationship": "text_key",
+      "to": "lis_doctor_dialog_1"
+    },
+    {
+      "from": "dialog:lis_doctor_dialog",
+      "relationship": "has_phrase",
+      "to": "lis_doctor_dialog:2"
+    },
+    {
+      "from": "phrase:lis_doctor_dialog:2",
+      "relationship": "text_key",
+      "to": "lis_doctor_dialog_2"
+    },
+    {
+      "from": "dialog:lis_doctor_dialog",
+      "relationship": "has_phrase",
+      "to": "lis_doctor_dialog:3"
+    },
+    {
+      "from": "phrase:lis_doctor_dialog:3",
+      "relationship": "text_key",
+      "to": "lis_doctor_dialog_3"
+    },
+    {
+      "from": "dialog:lis_doctor_dialog",
+      "relationship": "has_phrase",
+      "to": "lis_doctor_dialog:4"
+    },
+    {
+      "from": "phrase:lis_doctor_dialog:4",
+      "relationship": "text_key",
+      "to": "lis_doctor_dialog_4"
+    },
+    {
+      "from": "phrase:lis_doctor_dialog:4",
+      "relationship": "give_info",
+      "to": "lis_doctor_dialog_start"
+    },
+    {
+      "from": "phrase:lis_doctor_dialog:4",
+      "relationship": "give_info",
+      "to": "zvezdochet_talk1_start"
+    },
+    {
+      "from": "phrase:lis_doctor_dialog:4",
+      "relationship": "action",
+      "to": "arhara_dialog.podarok"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_info",
+      "to": "info_dictofon_7"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "dont_has_info",
+      "to": "info_narration_oldman"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:0"
+    },
+    {
+      "from": "phrase:narration_oldman:0",
+      "relationship": "text_key",
+      "to": "narration_oldman_0"
+    },
+    {
+      "from": "phrase:narration_oldman:0",
+      "relationship": "action",
+      "to": "oksana_spawn.postscoring_15"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:1"
+    },
+    {
+      "from": "phrase:narration_oldman:1",
+      "relationship": "text_key",
+      "to": "narration_oldman_1"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:2"
+    },
+    {
+      "from": "phrase:narration_oldman:2",
+      "relationship": "text_key",
+      "to": "narration_oldman_2"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:3"
+    },
+    {
+      "from": "phrase:narration_oldman:3",
+      "relationship": "text_key",
+      "to": "narration_oldman_3"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:4"
+    },
+    {
+      "from": "phrase:narration_oldman:4",
+      "relationship": "text_key",
+      "to": "narration_oldman_4"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:5"
+    },
+    {
+      "from": "phrase:narration_oldman:5",
+      "relationship": "text_key",
+      "to": "narration_oldman_5"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:6"
+    },
+    {
+      "from": "phrase:narration_oldman:6",
+      "relationship": "text_key",
+      "to": "narration_oldman_6"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:7"
+    },
+    {
+      "from": "phrase:narration_oldman:7",
+      "relationship": "text_key",
+      "to": "narration_oldman_7"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:8"
+    },
+    {
+      "from": "phrase:narration_oldman:8",
+      "relationship": "text_key",
+      "to": "narration_oldman_8"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:9"
+    },
+    {
+      "from": "phrase:narration_oldman:9",
+      "relationship": "text_key",
+      "to": "narration_oldman_9"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:10"
+    },
+    {
+      "from": "phrase:narration_oldman:10",
+      "relationship": "text_key",
+      "to": "narration_oldman_10"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:11"
+    },
+    {
+      "from": "phrase:narration_oldman:11",
+      "relationship": "text_key",
+      "to": "narration_oldman_11"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:12"
+    },
+    {
+      "from": "phrase:narration_oldman:12",
+      "relationship": "text_key",
+      "to": "narration_oldman_12"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:13"
+    },
+    {
+      "from": "phrase:narration_oldman:13",
+      "relationship": "text_key",
+      "to": "narration_oldman_13"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:14"
+    },
+    {
+      "from": "phrase:narration_oldman:14",
+      "relationship": "text_key",
+      "to": "narration_oldman_14"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:15"
+    },
+    {
+      "from": "phrase:narration_oldman:15",
+      "relationship": "text_key",
+      "to": "narration_oldman_15"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:16"
+    },
+    {
+      "from": "phrase:narration_oldman:16",
+      "relationship": "text_key",
+      "to": "narration_oldman_16"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:17"
+    },
+    {
+      "from": "phrase:narration_oldman:17",
+      "relationship": "text_key",
+      "to": "narration_oldman_17"
+    },
+    {
+      "from": "dialog:narration_oldman",
+      "relationship": "has_phrase",
+      "to": "narration_oldman:18"
+    },
+    {
+      "from": "phrase:narration_oldman:18",
+      "relationship": "text_key",
+      "to": "narration_oldman_18"
+    },
+    {
+      "from": "phrase:narration_oldman:18",
+      "relationship": "action",
+      "to": "oksana_spawn.notebook_coalminer"
+    },
+    {
+      "from": "phrase:narration_oldman:18",
+      "relationship": "give_info",
+      "to": "info_narration_oldman"
+    },
+    {
+      "from": "dialog:tm_083_dialog",
+      "relationship": "init_func",
+      "to": "cycle_task.init_083_dialog"
+    },
+    {
+      "from": "dialog:tm_083_reward",
+      "relationship": "init_func",
+      "to": "cycle_task.init_083_reward"
+    },
+    {
+      "from": "dialog:tm_083_reward",
+      "relationship": "precondition",
+      "to": "cycle_task.vendor_has_active_task"
+    },
+    {
+      "from": "info:arhara_shaxter_start",
+      "relationship": "grant_article",
+      "to": "emb1"
+    },
+    {
+      "from": "info:arhara_shaxter_start",
+      "relationship": "action",
+      "to": "snp.emb_found_receipt"
+    },
+    {
+      "from": "info:arhara_shaxter_start",
+      "relationship": "action",
+      "to": "restr_spawn.esc_restrictor_sidor_sms_sr"
+    },
+    {
+      "from": "info:encyclopedy",
+      "relationship": "grant_article",
+      "to": "tutorial_binocular"
+    },
+    {
+      "from": "info:encyclopedy",
+      "relationship": "grant_article",
+      "to": "tutorial_crouch"
+    },
+    {
+      "from": "info:encyclopedy",
+      "relationship": "grant_article",
+      "to": "tutorial_hide_weapon"
+    },
+    {
+      "from": "info:encyclopedy",
+      "relationship": "grant_article",
+      "to": "tutorial_jump"
+    },
+    {
+      "from": "info:encyclopedy",
+      "relationship": "grant_article",
+      "to": "tutorial_overload"
+    },
+    {
+      "from": "info:encyclopedy",
+      "relationship": "grant_article",
+      "to": "tutorial_radiation"
+    },
+    {
+      "from": "info:encyclopedy",
+      "relationship": "grant_article",
+      "to": "tutorial_relation"
+    },
+    {
+      "from": "info:encyclopedy",
+      "relationship": "grant_article",
+      "to": "tutorial_sprint"
+    },
+    {
+      "from": "info:encyclopedy",
+      "relationship": "grant_article",
+      "to": "tutorial_weakness"
+    },
+    {
+      "from": "info:encyclopedy",
+      "relationship": "grant_article",
+      "to": "tutorial_weapon"
+    },
+    {
+      "from": "info:encyclopedy",
+      "relationship": "grant_article",
+      "to": "tutorial_wound"
+    },
+    {
+      "from": "info:kordon_doctor_dialog_start",
+      "relationship": "grant_article",
+      "to": "zone_anomalies_zhar"
+    },
+    {
+      "from": "info:kordon_doctor_dialog_start",
+      "relationship": "grant_article",
+      "to": "zone_anomalies_xvatalka"
+    },
+    {
+      "from": "info:kordon_doctor_dialog_start",
+      "relationship": "grant_article",
+      "to": "zone_anomalies_zvezda"
+    },
+    {
+      "from": "info:kordon_doctor_dialog_start",
+      "relationship": "grant_article",
+      "to": "zone_anomalies_smoke"
+    },
+    {
+      "from": "info:kordon_doctor_dialog_start",
+      "relationship": "grant_article",
+      "to": "zone_anomalies_emi"
+    },
+    {
+      "from": "info:kordon_doctor_dialog_start",
+      "relationship": "grant_article",
+      "to": "zone_anomalies_smallrain1"
+    },
+    {
+      "from": "info:kordon_doctor_dialog_start",
+      "relationship": "grant_article",
+      "to": "zone_anomalies_pulsar"
+    },
+    {
+      "from": "article:emb1",
+      "relationship": "name_key",
+      "to": "emb1_name"
+    },
+    {
+      "from": "article:emb1",
+      "relationship": "group_key",
+      "to": "emb_mods"
+    },
+    {
+      "from": "article:emb1",
+      "relationship": "text_key",
+      "to": "emb1_text"
+    },
+    {
+      "from": "article:emb1",
+      "relationship": "texture",
+      "to": "ui\\ui_emb"
+    },
+    {
+      "from": "article:tutorial_binocular",
+      "relationship": "name_key",
+      "to": "binocular"
+    },
+    {
+      "from": "article:tutorial_binocular",
+      "relationship": "group_key",
+      "to": "tutorial"
+    },
+    {
+      "from": "article:tutorial_binocular",
+      "relationship": "text_key",
+      "to": "binoc_tutorial"
+    },
+    {
+      "from": "article:tutorial_crouch",
+      "relationship": "name_key",
+      "to": "crouch"
+    },
+    {
+      "from": "article:tutorial_crouch",
+      "relationship": "group_key",
+      "to": "tutorial"
+    },
+    {
+      "from": "article:tutorial_crouch",
+      "relationship": "text_key",
+      "to": "crouch_tutorial"
+    },
+    {
+      "from": "article:tutorial_hide_weapon",
+      "relationship": "name_key",
+      "to": "hide_weapon"
+    },
+    {
+      "from": "article:tutorial_hide_weapon",
+      "relationship": "group_key",
+      "to": "tutorial"
+    },
+    {
+      "from": "article:tutorial_hide_weapon",
+      "relationship": "text_key",
+      "to": "hide_weapon_tutorial"
+    },
+    {
+      "from": "article:tutorial_jump",
+      "relationship": "name_key",
+      "to": "jump"
+    },
+    {
+      "from": "article:tutorial_jump",
+      "relationship": "group_key",
+      "to": "tutorial"
+    },
+    {
+      "from": "article:tutorial_jump",
+      "relationship": "text_key",
+      "to": "jump_tutorial"
+    },
+    {
+      "from": "article:tutorial_overload",
+      "relationship": "name_key",
+      "to": "overload"
+    },
+    {
+      "from": "article:tutorial_overload",
+      "relationship": "group_key",
+      "to": "tutorial"
+    },
+    {
+      "from": "article:tutorial_overload",
+      "relationship": "text_key",
+      "to": "overload_tutorial"
+    },
+    {
+      "from": "article:tutorial_radiation",
+      "relationship": "name_key",
+      "to": "radiation"
+    },
+    {
+      "from": "article:tutorial_radiation",
+      "relationship": "group_key",
+      "to": "tutorial"
+    },
+    {
+      "from": "article:tutorial_radiation",
+      "relationship": "text_key",
+      "to": "radiation_tutorial"
+    },
+    {
+      "from": "article:tutorial_relation",
+      "relationship": "name_key",
+      "to": "relation"
+    },
+    {
+      "from": "article:tutorial_relation",
+      "relationship": "group_key",
+      "to": "tutorial"
+    },
+    {
+      "from": "article:tutorial_relation",
+      "relationship": "text_key",
+      "to": "relation_tutorial"
+    },
+    {
+      "from": "article:tutorial_sprint",
+      "relationship": "name_key",
+      "to": "sprint"
+    },
+    {
+      "from": "article:tutorial_sprint",
+      "relationship": "group_key",
+      "to": "tutorial"
+    },
+    {
+      "from": "article:tutorial_sprint",
+      "relationship": "text_key",
+      "to": "sprint_tutorial"
+    },
+    {
+      "from": "article:tutorial_weakness",
+      "relationship": "name_key",
+      "to": "weakness"
+    },
+    {
+      "from": "article:tutorial_weakness",
+      "relationship": "group_key",
+      "to": "tutorial"
+    },
+    {
+      "from": "article:tutorial_weakness",
+      "relationship": "text_key",
+      "to": "weakness_tutorial"
+    },
+    {
+      "from": "article:tutorial_weapon",
+      "relationship": "name_key",
+      "to": "weapon"
+    },
+    {
+      "from": "article:tutorial_weapon",
+      "relationship": "group_key",
+      "to": "tutorial"
+    },
+    {
+      "from": "article:tutorial_weapon",
+      "relationship": "text_key",
+      "to": "weapon_tutorial"
+    },
+    {
+      "from": "article:tutorial_wound",
+      "relationship": "name_key",
+      "to": "wound"
+    },
+    {
+      "from": "article:tutorial_wound",
+      "relationship": "group_key",
+      "to": "tutorial"
+    },
+    {
+      "from": "article:tutorial_wound",
+      "relationship": "text_key",
+      "to": "wound_tutorial"
+    },
+    {
+      "from": "article:zone_anomalies_emi",
+      "relationship": "name_key",
+      "to": "emi"
+    },
+    {
+      "from": "article:zone_anomalies_emi",
+      "relationship": "group_key",
+      "to": "Anomalies"
+    },
+    {
+      "from": "article:zone_anomalies_emi",
+      "relationship": "text_key",
+      "to": "enc_zone_anomalies_emi"
+    },
+    {
+      "from": "article:zone_anomalies_emi",
+      "relationship": "texture",
+      "to": "ui\\ui_anomal_arhara"
+    },
+    {
+      "from": "article:zone_anomalies_pulsar",
+      "relationship": "name_key",
+      "to": "pulsar"
+    },
+    {
+      "from": "article:zone_anomalies_pulsar",
+      "relationship": "group_key",
+      "to": "Anomalies"
+    },
+    {
+      "from": "article:zone_anomalies_pulsar",
+      "relationship": "text_key",
+      "to": "enc_zone_anomalies_pulsar"
+    },
+    {
+      "from": "article:zone_anomalies_pulsar",
+      "relationship": "texture",
+      "to": "ui\\ui_anomal_arhara_1"
+    },
+    {
+      "from": "article:zone_anomalies_smallrain1",
+      "relationship": "name_key",
+      "to": "smallrain1"
+    },
+    {
+      "from": "article:zone_anomalies_smallrain1",
+      "relationship": "group_key",
+      "to": "Anomalies"
+    },
+    {
+      "from": "article:zone_anomalies_smallrain1",
+      "relationship": "text_key",
+      "to": "enc_zone_anomalies_smallrain1"
+    },
+    {
+      "from": "article:zone_anomalies_smallrain1",
+      "relationship": "texture",
+      "to": "ui\\ui_anomal_arhara"
+    },
+    {
+      "from": "article:zone_anomalies_smoke",
+      "relationship": "name_key",
+      "to": "smoke"
+    },
+    {
+      "from": "article:zone_anomalies_smoke",
+      "relationship": "group_key",
+      "to": "Anomalies"
+    },
+    {
+      "from": "article:zone_anomalies_smoke",
+      "relationship": "text_key",
+      "to": "enc_zone_anomalies_smoke"
+    },
+    {
+      "from": "article:zone_anomalies_smoke",
+      "relationship": "texture",
+      "to": "ui\\ui_anomal_arhara"
+    },
+    {
+      "from": "article:zone_anomalies_xvatalka",
+      "relationship": "name_key",
+      "to": "xvatalka"
+    },
+    {
+      "from": "article:zone_anomalies_xvatalka",
+      "relationship": "group_key",
+      "to": "Anomalies"
+    },
+    {
+      "from": "article:zone_anomalies_xvatalka",
+      "relationship": "text_key",
+      "to": "enc_zone_anomalies_xvatalka"
+    },
+    {
+      "from": "article:zone_anomalies_xvatalka",
+      "relationship": "texture",
+      "to": "ui\\ui_anomal_arhara"
+    },
+    {
+      "from": "article:zone_anomalies_zhar",
+      "relationship": "name_key",
+      "to": "zhar"
+    },
+    {
+      "from": "article:zone_anomalies_zhar",
+      "relationship": "group_key",
+      "to": "Anomalies"
+    },
+    {
+      "from": "article:zone_anomalies_zhar",
+      "relationship": "text_key",
+      "to": "enc_zone_anomalies_zhar"
+    },
+    {
+      "from": "article:zone_anomalies_zhar",
+      "relationship": "texture",
+      "to": "ui\\ui_anomal_arhara"
+    },
+    {
+      "from": "article:zone_anomalies_zvezda",
+      "relationship": "name_key",
+      "to": "zvezda"
+    },
+    {
+      "from": "article:zone_anomalies_zvezda",
+      "relationship": "group_key",
+      "to": "Anomalies"
+    },
+    {
+      "from": "article:zone_anomalies_zvezda",
+      "relationship": "text_key",
+      "to": "enc_zone_anomalies_zvezda"
+    },
+    {
+      "from": "article:zone_anomalies_zvezda",
+      "relationship": "texture",
+      "to": "ui\\ui_anomal_arhara"
+    },
+    {
+      "from": "item:shaxter_tele",
+      "relationship": "inv_name_key",
+      "to": "shaxter_tele"
+    },
+    {
+      "from": "item:shaxter_tele",
+      "relationship": "description_key",
+      "to": "enc_equipment_shaxter_tele"
+    },
+    {
+      "from": "item:shaxter_tele",
+      "relationship": "visual",
+      "to": "dynamics/drugs/small_bottle_ne"
+    },
+    {
+      "from": "item:snotvornoe_tele",
+      "relationship": "inv_name_key",
+      "to": "snotvornoe_tele"
+    },
+    {
+      "from": "item:snotvornoe_tele",
+      "relationship": "description_key",
+      "to": "enc_equipment_snotvornoe_tele"
+    },
+    {
+      "from": "item:snotvornoe_tele",
+      "relationship": "visual",
+      "to": "dynamics/drugs/small_bottle_ne"
+    },
+    {
+      "from": "item:akkumulytor",
+      "relationship": "inv_name_key",
+      "to": "akkumulytor"
+    },
+    {
+      "from": "item:akkumulytor",
+      "relationship": "description_key",
+      "to": "item_akkumulytor"
+    },
+    {
+      "from": "item:af_dik_1",
+      "relationship": "inv_name_key",
+      "to": "af_dik_1"
+    },
+    {
+      "from": "item:af_dik_1",
+      "relationship": "description_key",
+      "to": "enc_zone_artifact_dik_1"
+    },
+    {
+      "from": "item:af_part_monolit",
+      "relationship": "inv_name_key",
+      "to": "af-part-monolit"
+    },
+    {
+      "from": "item:af_part_monolit",
+      "relationship": "description_key",
+      "to": "artifact_af_part_monolit"
+    },
+    {
+      "from": "item:af_vyvert_green",
+      "relationship": "inv_name_key",
+      "to": "af_vyvert"
+    },
+    {
+      "from": "item:af_vyvert_green",
+      "relationship": "description_key",
+      "to": "af_vyvert_green"
+    },
+    {
+      "from": "item:af_power_3",
+      "relationship": "inv_name_key",
+      "to": "af_power_3"
+    },
+    {
+      "from": "item:af_power_3",
+      "relationship": "description_key",
+      "to": "af_power_3_desc"
+    },
+    {
+      "from": "item:karta_peschera",
+      "relationship": "inv_name_key",
+      "to": "karta_peschera"
+    },
+    {
+      "from": "item:karta_peschera",
+      "relationship": "description_key",
+      "to": "karta_peschera_descr"
+    },
+    {
+      "from": "item:karta_peschera",
+      "relationship": "visual",
+      "to": "dynamics/documents/kluk_karta_kopiy.ogf"
+    },
+    {
+      "from": "item:exo_military_outfit",
+      "relationship": "inv_name_key",
+      "to": "exo_military_outfit_name"
+    },
+    {
+      "from": "item:exo_military_outfit",
+      "relationship": "description_key",
+      "to": "exo_military_outfit_description"
+    },
+    {
+      "from": "item:wpn_eagle_mark",
+      "relationship": "inv_name_key",
+      "to": "ars-eagle_mark"
+    },
+    {
+      "from": "item:wpn_eagle_mark",
+      "relationship": "description_key",
+      "to": "enc_eagle_mark"
+    },
+    {
+      "from": "item:wpn_usas20",
+      "relationship": "inv_name_key",
+      "to": "ars-usas20"
+    },
+    {
+      "from": "item:wpn_usas20",
+      "relationship": "description_key",
+      "to": "enc_arsenal_usas20"
+    },
+    {
+      "from": "portrait:ui_npc_u_doktor",
+      "relationship": "atlas",
+      "to": "ui\\ui_npc_unique"
+    },
+    {
+      "from": "portrait:ui_npc_shaxter",
+      "relationship": "atlas",
+      "to": "ui\\ui_npc_unique"
+    }
+  ],
+  "native_anchors": {
+    "src/xrGame/PhraseDialog.cpp:179": "CPhraseDialog::GetPhraseText",
+    "src/xrGame/PhraseScript.cpp:80": "CDialogScriptHelper::GetScriptText",
+    "src/xrGame/ui/UITalkWnd.cpp:177,204,453": "CUITalkWnd::AddQuestion/AddAnswer",
+    "src/xrGame/ui/UITalkDialogWnd.cpp:469,502": "CStringTable::ParseStringFromScript",
+    "src/xrGame/ui/UICharacterInfo.cpp:157,167,209": "SetTextST and InitTexture",
+    "src/xrUI/UITextureMaster.cpp:50-55": "atlas rectangle registration",
+    "src/xrUI/Widgets/UIStaticItem.cpp:78-80": "normalized UV computation",
+    "src/xrServerEntities/inventory_space.h:13-14": "BINOCULAR_SLOT/BOLT_SLOT actual native 5/6",
+    "src/xrGame/Inventory.cpp:1029-1047,1063-1077": "action slots"
+  }
+}

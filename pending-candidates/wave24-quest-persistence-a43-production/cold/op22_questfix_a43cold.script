@@ -1,0 +1,119 @@
+-- A43 persistence gate; one native named save only in save mode; cold mode is read-only.
+local APP="_appdata_ixray_wave24_questfix_a43cold"
+local SCRIPTS="_op22_wave24_questfix_scripts_a43cold"
+local CONFIG="_op22_wave24_questfix_configs_a43cold"
+local MARK=APP.."/op22_questfix_a43cold.probe"
+local IS_COLD=true
+local POST=APP.."/savedgames/quest43_persisted.scop"
+local TOK=APP.."/quest43_expected.txt"
+local run={started=false,done=false,requested=false}
+local specs={{"buusty_dialog.koshmar_peshera",39458},{"arhara_dialog.moroz_sms",39459},{"arhara_dialog.kanal_sms",39460},{"arhara_dialog.garbage_adren_sms",39461},{"arhara_dialog.gar_naemn_grup1_sms",39462},{"arhara_dialog.lysyi_sms",39463},{"arhara_dialog.sidor_piyn_sms1",nil}}
+local GIFT={[1]="device_torch",[2]="device_pda",[39456]="wpn_pm",[39457]="medkit"}
+local function norm(s)
+ if type(s)~="string" then return "" end
+ s=s:gsub("\\","/"):lower():gsub("/+$","");while s:sub(1,2)=="./" do s=s:sub(3)end;return s
+end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+ local function exact(n,rel)if not fs:path_exist(n) then return false end;local p=norm(fs:update_path(n,""));return p==rel or(root~="" and p==root.."/"..rel)end
+ return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and exact("$screenshots$",APP.."/screenshots") and exact("$logs$",APP.."/logs") and exact("$game_settings$",APP.."/settings") and save_extension()==".scop"
+end
+local function emit(s)
+ assert(guard(),"A43 alias mismatch");local f=assert(io.open(MARK,"a"));f:write(s.."\n");f:close()
+end
+local function now()return device().dwtime_continual end
+local function frame()return device().frame end
+local function file_size(p)local f=io.open(p,"rb");if not f then return end;local n=f:seek("end");f:close();return n end
+local function id(o)return o and o:id() or 65535 end
+local function act_ready(a)
+ return level.present() and level.name()=="l01_escape" and db and db.actor and a and a:id()==0 and db.actor:id()==a:id() and a:alive() and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and not game.has_active_tutorial() and level.is_ui_shown() and not level.main_input_receiver() and not a:is_talking() and not a:has_info("paused_on_load") and not a:has_info("actor_cant_move") and not is_god_mode() and not get_console():get_bool("g_no_clip")
+end
+local function original_ready(a)
+ return act_ready(a) and Timer and type(Timer.has)=="function" and not Timer:has("no_save") and not a:has_info("save_prohibited") and (IS_COLD or (u3_utils and type(u3_utils.can_save)=="function" and u3_utils.can_save()))
+end
+local function finish(pass,why)
+ if run.done then return end;run.done=true;emit("A43_PERSISTENCE_DONE "..(pass and "PASS" or "PARTIAL").." mode="..(IS_COLD and "cold" or "save").." reason="..why.." frame="..frame().." save_requested="..tostring(run.requested))
+end
+local function cold_id()
+ local f=assert(io.open(TOK,"r"),"sealed cold expected Sidor ID missing");local s=f:read("*a");f:close()
+ local n,digest=s:match("^A43 (%d+) ([a-f0-9]+)%s*$");local k=tonumber(n);assert(k and k>2 and k<65535 and (k<39456 or k>39463) and digest and #digest==64,"invalid cold manifest Sidor/seed token");return k
+end
+local function inventory(a)
+ local seen,bolt={},false
+ a:iterate_inventory(function(_,o)
+  local k=o:id();local s=server_object(k);assert(not seen[k],"duplicate actor identity")
+  if not s and not bolt and o:section()=="bolt" and id(o:parent())==0 and id(a:item_in_slot(6))==k and o:clsid()==clsid.obj_bolt then
+   local q=level.object_by_id(k);assert(q and q:id()==k and q:clsid()==clsid.obj_bolt and id(q:parent())==0,"native ephemeral bolt identity");bolt=true
+  else
+   assert(GIFT[k]==o:section() and s and s.id==k and s:section_name()==GIFT[k] and s.parent_id==0 and id(o:parent())==0,"persistent actor custody id="..k);seen[k]=true
+  end
+  return false
+ end,a)
+ for k in pairs(GIFT)do assert(seen[k],"native gift/control missing id="..k)end
+end
+local function zone_ready(a,k,must_online)
+ local o=assert(server_object(k),"server restrictor missing "..k)
+ assert(o.id==k and o:section_name()=="space_restrictor" and o:name()==string.format("space_restrictor%04d",k) and o.parent_id==65535,"server restrictor identity mismatch "..k)
+ local c=level.object_by_id(k)
+ if must_online then assert(o.online and c,"required online restrictor missing "..k)end
+ if c or o.online then
+  assert(c and c:id()==k and c:section()=="space_restrictor" and c:name()==o:name() and c:inside(a:position())==false,"online ID/actor geometry mismatch "..k)
+  local s=db.storage[k];assert(s and s.ini_filename=="<customdata>" and s.section_logic=="logic" and s.active_section=="sr_idle" and s.active_scheme=="sr_idle" and s[s.active_scheme] and db.zone_by_name and db.zone_by_name[c:name()] and db.zone_by_name[c:name()]:id()==k,"active native sr_idle binder missing "..k)
+  emit("A43_ACTIVE_NATIVE_BINDER id="..k.." client=true inside=false ini=<customdata> logic=logic active_section=sr_idle active_scheme=sr_idle frame="..frame())
+ else emit("A43_OFFLINE_NATIVE_REGISTRY id="..k.." client=false frame="..frame())end
+end
+local function entry(s,id_)
+ local n,k=s:match("^(%d+):space_restrictor:space_restrictor(%d+):parent=65535:")
+ assert(n and k and tonumber(n)==tonumber(k) and (not id_ or tonumber(n)==id_) and s:find("pos_exact=true:ini_exact=true:graph_exact=true:node_exact=true",1,true),"restrictor exact observer mismatch")
+ return tonumber(n)
+end
+local function snapshot(a,phase)
+ inventory(a)
+ local res,err=op22_a43cold_story_observer.snapshot(a,phase);assert(res,err)
+ for k,v in pairs(res.flags)do assert(v==(k=="x_first_run" or k=="global_dialogs" or k=="zvezdochet_talk_start"),"actual flags not initial first quest "..k)end
+ local q=res.tasks.storyline_eliminate_gunslinger;assert(q and q.count==3 and table.concat(q.states,",")=="0:in_progress,1:in_progress,2:in_progress","actual first quest task state changed")
+ for i,v in ipairs(specs)do
+  local list=res.restrictors[v[1]];assert(list and #list==1,"native authored marker absent or duplicate "..v[1])
+  local k=entry(list[1],v[2]);zone_ready(a,k,k==39459 or k==39460 or i==7)
+  if i==7 then assert(k~=39459 and k~=39460 and (not run.sidor or run.sidor==k),"delayed Sidor identity changed");run.sidor=k end
+ end
+ emit("A43_EXACT_STATE phase="..phase.." six=39458,39459,39460,39461,39462,39463 sidor="..run.sidor.." delayed_count=1 gifts=39456,39457 task=1,1,1 actual_flags=true frame="..frame())
+end
+local function step(a)
+ if run.done or not guard() then return end
+ if not run.started then
+  assert(not file_size(MARK),"existing probe; refuse rerun")
+  run.started=true;run.begin=now();emit("A43_BEGIN mode="..(IS_COLD and "cold" or "save").." no_quest_setters=true")
+  if IS_COLD then run.sidor=cold_id();assert(file_size(POST) and file_size(POST)>100000,"actual sealed cold input absent")
+  else assert(file_size(APP.."/savedgames/quest43.scop")==3884061 and not file_size(POST) and not file_size(TOK),"input size or stale output mismatch")end
+ end
+ if now()-run.begin>110000 then finish(false,"bounded_readiness_or_save_timeout");return end
+ if op22_a43cold_autopause.failed() then finish(false,"original_autopause_failed");return end
+ if not op22_a43cold_autopause.completed() then op22_a43cold_autopause.gameplay_ready(a);return end
+ if not original_ready(a) then run.stable=nil;return end
+ if not run.stable then run.stable=frame();return end
+ if frame()-run.stable<180 then return end
+ if IS_COLD then
+  assert(not run.requested,"cold save forbidden")
+  snapshot(a,"AFTER_RELOAD")
+  emit("A43_COLD_SAME_IDS_ACTIVE_PASS sidor="..run.sidor.." no_save=true")
+  finish(true,"cold_read_only_exact_seven_and_task");return
+ end
+ if not run.requested then
+  snapshot(a,"BEFORE_SAVE")
+  assert(not file_size(POST) and not run.requested and original_ready(a),"named save gate refused")
+  run.requested=true;emit("A43_NATIVE_NAMED_SAVE_REQUEST quest43_persisted frame="..frame())
+  get_console():execute("save quest43_persisted");run.published_at=now();return
+ end
+ if now()-run.published_at<750 then return end
+ local n=file_size(POST);if not n or n<100000 then return end
+ if run.size~=n then run.size=n;run.size_time=now();return end
+ if now()-run.size_time<750 then return end
+ snapshot(a,"AFTER_SAVE")
+ emit("A43_SAVE_PUBLISHED bytes="..n.." sidor="..run.sidor.." one_native_save=true frame="..frame())
+ finish(true,"native_named_save_published_cold_pending")
+end
+function tick(a)
+ if run.done then return end;local ok,e=pcall(step,a)
+ if not ok then pcall(finish,false,tostring(e):gsub("[\r\n]"," ")) end
+end

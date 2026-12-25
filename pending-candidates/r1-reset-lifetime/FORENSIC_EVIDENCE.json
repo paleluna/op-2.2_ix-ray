@@ -1,0 +1,25 @@
+{
+  "status": "ACTUAL_NATIVE_R1_CRASH_FORENSICS_AND_SOURCE_LIFETIME_HYPOTHESIS",
+  "runtime_report_sha256": "58d55890feac71c2a3cd3c0e7b04a44c1272a8f0e2a9877ad08b9e42d3fe394c",
+  "actual_minidump_sha256": "477c4e6c36fc66c348ff629424c9f3bb7d329b1198970b586ad8e97aa8f47e33",
+  "actual_r1_pe_sha256": "7b29700802ea1914342a8dbcf70c694409c2994d105aa94ced3bd4ad9fca32ac",
+  "exception_code": "0xc0000005",
+  "read_address": "0xffffffffffffffff",
+  "r1_exception_rva": "0xdc69",
+  "related_registers": {"rsi": "0x732e4c534c485f4c", "r14": "0x000001f2bf339d90", "rax": "0x20"},
+  "r1_disassembly": [
+    "0xdc39 mov rcx,r14",
+    "0xdc3c call IRenderable::renderable_ROS",
+    "0xdc42 test rax,rax",
+    "0xdc45 je 0xde51",
+    "0xdc57 mov rsi,qword ptr [r14+60h]",
+    "0xdc63 mov eax,dword ptr [rcx+0A8h]",
+    "0xdc69 cmp dword ptr [rsi+10h],eax (actual exception)"
+  ],
+  "actual_engine_export_accessor": {"rva": "0x9eb30", "member_read": "mov rax,qword ptr [rcx+60h]", "member_write_if_lazy_created": "mov qword ptr [rbx+60h],rax"},
+  "pointer_observation": "RSI noncanonical, little-endian bytes ASCII L_HLSL.s, not null. Actual small dump does not capture heap object/vtable, so source stale borrows hypothesis cannot yet uniquely identify actual object or prove UAF.",
+  "original_op_r1": {"call": "FUN_18001cff0", "pseudocode_lines": [22513,22574], "accessor_relative_member": "0x50", "original_engine_accessor": "IRenderable::renderable_ROS@140072a10, original pROS offset 0x50", "conclusion": "Original direct access pattern internally matched original accessor, just as current direct 0x60 matches current accessor; no offset mismatch proven."},
+  "source_lifetime_pattern": "reset_end sets first-frame flag; Level OnRender calls Calculate then Render; R1 Calculate submits raw graph pointers, Render first-reset returns before graph consumption; a later FrameMove may destroy borrowed object. R2 Calculate doesn't collect scene graph; R2 Render collects after reset check.",
+  "r2_selection": "xrCore/xrParams.cpp LoadParams enum_cast of hyphenated value; xrParams.h ECoreParams::r2; xrPlay/Application.cpp ConfigureRenderer chooses renderer_r2. Existing Wave15 R2 saved-state tests passed, fresh R2 not yet tested.",
+  "limitations": "No raw minidump copied, no object memory guessed, no native build or game retry, no user UI input. Exact fresh118 crash attribution remains hypothesis pending candidate runtime." 
+}

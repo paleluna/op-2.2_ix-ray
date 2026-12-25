@@ -1,0 +1,334 @@
+-- A36 isolated native ordinary-ruck trade offer/cancel. No sale, flags or item/wallet setters.
+local APP="_appdata_ixray_wave24_tradeprobe_a36"
+local SCRIPT="_op22_wave24_tradeprobe_scripts_a36"
+local CONFIG="_op22_wave24_tradeprobe_configs_a36"
+local TARGET=39198
+local SECTION="beer_a"
+local SAVE=APP.."/savedgames/trade_probe_post.scop"
+local MARK=APP.."/op22_a36_trade.probe"
+local S={phase="waiting",done=false,lastframe=-1,placements=0,aims=0,seq=0}
+local BASE={[1]="device_torch",[2]="device_pda",[45821]="wpn_pm",[46346]="bandage",[46344]="medkit",[6099]="ammo_9x18_fmj",[6098]="ammo_20x76_buck",[46345]="bandage",[46343]="ammo_12x70_buck",[46848]="medkit",[6034]="wpn_toz34_short",[6033]="wpn_pm",[39194]="ammo_12x76_dart",[39193]="ammo_9x18_pmm",[39195]="bandage",[39196]="energy_drink",[39198]="beer_a"}
+local CANDIDATES={
+ {id=5356,name="esc_wolf",sec="stalker_antisniper",x=-199.870178,y=-19.887737,z=-137.109055},
+ {id=5306,name="esc_lager1",sec="stalker",x=-166.62,y=-19.96,z=-147.88},
+ {id=5320,name="esc_lager3",sec="stalker",x=-212.25,y=-19.85,z=-124.39}
+}
+local GATES={"x_first_run","zvezdochet_talk_start","kordon_doctor_dialog_start","arhara_shaxter_start","open_door_sidor","esc_kill_bandits_quest_kill","tutorial_wounded_give_info","escape_trader_sidor","esc_serious_talk","escape_blockpost_case_done","agroprom_military_case"}
+local STEPS={"select_bag","offer","select_offer","cancel","confirm","leave"}
+local function norm(s)
+ if type(s)~="string" then return "" end
+ return (s:gsub("\\","/"):lower():gsub("^%./",""):gsub("/+$",""))
+end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+ if root=="" then return false end
+ local function exact(n,rel)
+  if not fs:path_exist(n) then return false end
+  local p=norm(fs:update_path(n,""));return p==rel or p==root.."/"..rel
+ end
+ return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_scripts$",SCRIPT) and exact("$game_config$",CONFIG) and exact("$screenshots$",APP.."/screenshots") and exact("$logs$",APP.."/logs") and exact("$game_settings$",APP.."/settings") and save_extension()==".scop"
+end
+local function emit(s)
+ assert(guard(),"A36 alias mismatch");local f=assert(io.open(MARK,"a"));f:write(s.."\n");f:close();if type(SemiLog)=="function" then SemiLog("OP22 A36 TRADE "..s)end
+end
+local function now()return device().dwtime_continual end
+local function frame()return device().frame end
+local function size(p)local f=io.open(p,"rb");if not f then return nil end;local n=f:seek("end");f:close();return n end
+local function phase(p,timeout,delay)S.phase=p;S.deadline=now()+timeout;S.next=now()+(delay or 0)end
+local function finite(n)return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function point(q)return q and finite(q.x) and finite(q.y) and finite(q.z) and {x=q.x,y=q.y,z=q.z} or nil end
+local function dist(x,y)return math.sqrt((x.x-y.x)^2+(x.y-y.y)^2+(x.z-y.z)^2)end
+local function iid(o)return o and o:id() or 65535 end
+local function native(k)
+ assert(guard() and type(k)=="number" and k>0 and key_state(k)==false,"native key/guard unavailable");local act=dik_to_bind(k)
+ assert(type(act)~="number" or level.is_block_action(act)==false,"native action blocked")
+ local ok=pcall(level.press_action,k);local rel=pcall(level.release_action,k);assert(ok and rel,"native press/release failed")
+end
+local function key(name)
+ assert(name=="kUSE","unexpected action");local act=key_bindings[name]
+ assert(type(act)=="number" and level.is_block_action(act)==false and any_binded_key_for_action_pressed_c(act)==false,"native use binding blocked")
+ for i=0,1 do local k=bind_to_dik(act,i);if type(k)=="number" and k>0 and dik_to_bind(k)==act and key_state(k)==false then native(k);emit("NATIVE_KEY "..name.." dik="..k.." frame="..frame());return end end
+ error("unpressed native use binding unavailable")
+end
+local function physical_clear()
+ for _,n in ipairs({"kUSE","kQUIT","kFWD","kBACK","kL_STRAFE","kR_STRAFE","kWPN_FIRE","kWPN_ZOOM","kINVENTORY","kSPRINT_TOGGLE"}) do
+  local k=key_bindings[n];if type(k)=="number" and any_binded_key_for_action_pressed_c(k)~=false then return false end
+ end
+ for _,n in ipairs({"MOUSE_1","MOUSE_2","MOUSE_3"}) do local k=DIK_keys[n];if type(k)=="number" and key_state(k)~=false then return false end end
+ return true
+end
+local function receipt_flags(a,label)
+ local rows={};for _,n in ipairs(GATES)do rows[#rows+1]=n.."="..tostring(a:has_info(n)) end
+ emit(label.." "..table.concat(rows,","))
+end
+local function snapshot(a)
+ local seen,rows={},{};local bolt=false
+ a:iterate_inventory(function(_,o)
+  local id=o:id();local so=server_object(id)
+  if not so and o:section()=="bolt" and not bolt and iid(o:parent())==0 and iid(a:item_in_slot(6))==id and o:clsid()==clsid.obj_bolt then
+   local q=level.object_by_id(id);assert(q and q:id()==id and q:section()=="bolt" and iid(q:parent())==0 and q:clsid()==clsid.obj_bolt,"unverified transient bolt");bolt=true
+  else
+   assert(not seen[id] and BASE[id]==o:section() and so and so.parent_id==0 and so:section_name()==o:section() and iid(o:parent())==0,"actual persistent item custody mismatch id="..id)
+   local c=o:condition();local sl=a:item_in_slot(o);local be=a:item_in_belt(id);assert(finite(c) and c>=0 and c<=1.001 and type(sl)=="boolean" and type(be)=="boolean","native placement/condition unavailable")
+   if id==TARGET then assert(not sl and not be,"genuine target is no longer ruck") end
+   seen[id]=true;rows[#rows+1]=string.format("%d:%s:%0.8f:%s:%s",id,o:section(),c,tostring(sl),tostring(be))
+  end
+  return false
+ end,a)
+ for id in pairs(BASE)do assert(seen[id],"actual persistent ID missing "..id)end
+ table.sort(rows)
+ local slots={};for i=0,31 do slots[#slots+1]=tostring(iid(a:item_in_slot(i))) end
+ return table.concat(rows,"|"),table.concat(slots,","),iid(a:active_item()),a:money()
+end
+local function anchor_ok(a,p,chosen)
+ if not point(p) or not amk_anoms or not amk_anoms.get_nearest_anomaly_for_pos or type(db.zone_by_name)~="table" or type(db.creatures)~="table" or type(isAliveEntity)~="function" then return false end
+ local _,_,_,r=amk_anoms.get_nearest_anomaly_for_pos(p);if not finite(r) or r<3 then return false end
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid()) then local q=point(z:position());if not q or dist(p,q)<6 then return false end end end
+ for _,o in pairs(db.creatures)do
+  if o and o:id()~=a:id() and isAliveEntity(o) then
+   local q=point(o:position());if not q then return false end
+   local d=dist(p,q);if d<1.0 or (d<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy))then return false end
+  end
+ end
+ return not chosen or dist(p,chosen)>1.25
+end
+local function safety(a)
+ assert(a and a:id()==0 and a:alive() and level.present() and level.name()=="l01_escape" and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and a.health>=.25 and a.radiation<=.2 and a.psy_health>=.5 and a:enemy_see_actor()==false and not is_god_mode() and not get_console():get_bool("g_no_clip") and not a:has_info("peshera_go") and not game.has_active_tutorial(),"actual unsafe actor/level")
+ local p=point(a:position());assert(p and finite(a.health) and finite(a.radiation) and finite(a.psy_health),"actual invalid position/condition")
+ if S.hp then assert(a.health>=S.hp-.015 and a.radiation<=S.rad+.015 and a.psy_health>=S.psy-.015,"actual hazard change")end
+ S.hp=math.max(S.hp or a.health,a.health);S.rad=math.min(S.rad or a.radiation,a.radiation);S.psy=math.max(S.psy or a.psy_health,a.psy_health)
+ assert(physical_clear(),"physical input detected")
+end
+local function same_server(c)
+ local so=server_object(c.id);if not so or so.id~=c.id or so:name()~=c.name or so:section_name()~=c.sec or so.parent_id~=65535 then return nil end
+ local q=point(so.position);if not q or dist(q,c)>5 then return nil end
+ return so,q
+end
+local function npc(a,c)
+ local so,q=same_server(c);if not so then return nil end
+ local o=level.object_by_id(c.id)
+ if not o or o:id()~=c.id or o:name()~=c.name or o:section()~=c.sec or not o:alive() or not o:is_talk_enabled() or not o:is_trade_enabled() or a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy then return nil end
+ local p=point(o:position());if not p or dist(p,q)>5 then return nil end
+ return o,p
+end
+local function find_stage(a,c)
+ local so,q=same_server(c);if not so then return nil end
+ for _,off in ipairs({{0,1.8},{1.8,0},{0,-1.8},{-1.8,0},{1.3,1.3},{-1.3,1.3},{1.3,-1.3},{-1.3,-1.3},{0,2.2},{2.2,0},{0,-2.2},{-2.2,0}})do
+  local v=vector():set(q.x+off[1],q.y,q.z+off[2]);local id=level.vertex_id(v)
+  if type(id)=="number" and level.valid_vertex_id(id) and level.is_accessible_vertex_id(id) then
+   local p=level.vertex_position(id);local z=point(p)
+   if z and math.abs(z.y-q.y)<.8 and dist(z,v)<1 and dist(z,q)>1.25 and dist(z,q)<=2.8 and anchor_ok(a,p,q) then return p,id end
+  end
+ end
+end
+local function talk(a)
+ if not S.candidate or not a:is_talking() then return nil end
+ local n=npc(a,S.candidate);local t=level.main_input_receiver()
+ if not n or not n:is_talking() or iid(a:get_talk_partner())~=n:id() or not t or not t:IsAlive() or not t:IsShown() then return nil end
+ if dist(a:position(),n:position())>3.1 then return nil end
+ return t,n
+end
+local function trade(a)
+ local t,n=talk(a)
+ if not t or ActorMenu.get_actor_menu() then return nil end
+ local tag=t:WindowName()
+ if tag~="op22_a36_trade_wide" and tag~="op22_a36_trade_standard" then return nil end
+ return t,n,tag
+end
+local function trim(x)return type(x)=="string" and x:gsub("^%s+",""):gsub("%s+$","") or "" end
+local function prompt_matches()
+ local m=ActorMenu.get_maingame();local prompt=m and m.UIStaticQuickHelp;local a=prompt and prompt:IsShown() and prompt:GetText() or nil
+ local b=game.translate_string("character_use")
+ local function clean(x)return type(x)=="string" and x:gsub("%s*%b()%s*$","") or "" end
+ return clean(a)~="" and b~="character_use" and clean(a)==clean(b)
+end
+local function rect(w)local r=Frect();w:GetAbsoluteRect(r);return r end
+local function mouse(x,y)
+ assert(finite(x) and finite(y) and x>=0 and x<1024 and y>=0 and y<768 and physical_clear(),"native pointer or input gate")
+ SetCursorPosition(vector2():set(x,y));local p=GetCursorPosition();assert(math.abs(p.x-x)<.1 and math.abs(p.y-y)<.1,"native pointer readback")
+ native(DIK_keys.MOUSE_1)
+end
+local function click_control(w,expected)
+ if not w or not w:IsAlive() or not w:IsShown() or not w:IsEnabled() or trim(w:GetText())~=trim(expected) or trim(expected)=="" then return false end
+ local r=rect(w);assert(r.x1>=0 and r.y1>=0 and r.x2<=1024 and r.y2<=800 and r.x2>r.x1 and r.y2>r.y1,"native control invalid extent")
+ local x,y=(r.x1+r.x2)/2,(r.y1+r.y2)/2
+ if y>=768 then return false end
+ mouse(x,y);return true
+end
+local function wallet_text(t,tag)
+ local aw=t:FindStatic("op22_a36_actor_wallet");local pw=t:FindStatic("op22_a36_partner_wallet")
+ if not aw or not pw or not aw:IsShown() or not pw:IsShown() then return nil end
+ return trim(aw:GetText()),trim(pw:GetText())
+end
+local function baseline(a,t,n,tag,label)
+ local inv,slots,active,money=snapshot(a);local nw=n:money();assert(finite(money) and finite(nw) and money>=0 and nw>=0,"native wallet unavailable")
+ local aw,pw=wallet_text(t,tag);if not aw then return false end
+ assert(aw==tostring(money).." RU" and (pw==tostring(nw).." RU" or pw=="? RU"),"actual wallet UI/native mismatch")
+ if not S.baseline then
+  S.baseline={inv=inv,slots=slots,active=active,money=money,other=nw};emit("BASELINE native actor_wallet="..money.." partner_wallet="..nw.." partner="..n:id().." inventory="..inv.." slots="..slots.." active="..active)
+ else
+  local z=S.baseline
+  assert(inv==z.inv and slots==z.slots and active==z.active and money==z.money and nw==z.other,"actual physical custody/placement/condition/active item/wallet changed")
+ end
+ emit(label.." actor_wallet="..money.." partner_wallet="..nw.." native17=true target_ruck=true native_slots_same=true wallet_ui_match=true");return true
+end
+local function in_panel(tag,verb,x,y)
+ if not finite(x) or not finite(y) then return false end
+ if verb=="confirm" then return x==0 and y==0 end
+ local bag=verb=="select_bag" or verb=="offer"
+ local r
+ if tag=="op22_a36_trade_wide" then r=bag and {118,305,366,715} or {394,297,643,461}
+ elseif tag=="op22_a36_trade_standard" then r=bag and {49,307,315,717} or {376,297,679,461}
+ else return false end
+ return x>r[1]+1 and x<r[3]-1 and y>r[2]+1 and y<r[4]-1
+end
+local function gate_parse(line,extra,seq,fr,tag)
+ local ns,nf,v,id,x,y,sha,price=(line or ""):match("^A36:(%d+):(%d+):([a-z_]+):(%d+):([%d.]+):([%d.]+):([a-f0-9]+):(%d+)$")
+ x=tonumber(x);y=tonumber(y);price=tonumber(price)
+ if extra or tonumber(ns)~=seq or tonumber(nf)~=fr or v~=STEPS[seq] or tonumber(id)~=TARGET or not sha or #sha~=64 or not price or price>1000000 then return nil,"stale_or_malformed_review_gate" end
+ if v~="leave" and not in_panel(tag,v,x,y) then return nil,"review_outside_actual_panel" end
+ if (seq<=2 or seq>=5) and price~=0 then return nil,"zero_total_review_required" end
+ if seq==3 and price<=0 then return nil,"positive_offer_total_required" end
+ if seq==4 and (not S.price or price~=S.price) then return nil,"actual_offer_price_changed" end
+ if v=="offer" or v=="cancel" then
+  if not S.selected or math.abs(x-S.selected.x)>1 or math.abs(y-S.selected.y)>1 then return nil,"different_cell_than_reviewed_selected_item" end
+ end
+ return {x=x,y=y,sha=sha,price=price,verb=v}
+end
+local function capture(seq)
+ S.seq=seq;S.shotframe=frame()
+ local name="op22_a36_trade_"..seq.."_"..STEPS[seq].."_"..S.shotframe
+ get_console():execute("screenshot "..name)
+ emit("NATIVE_CAPTURE seq="..seq.." verb="..STEPS[seq].." target="..TARGET.." frame="..S.shotframe.." prefix="..name.." review_actual_ui_hash_and_exact_price=true")
+ phase("review",45000,450)
+end
+local function finish(result,reason)
+ if S.done then return end;S.done=true
+ emit("A36_TRADE_DONE "..result.." reason="..reason.." stage="..tostring(S.placements).." cancellation="..tostring(S.cancel_pass==true).." no_sale=true native_ui_only=true")
+end
+local function step(a)
+ if not op22_a36_autopause.completed() then op22_a36_autopause.gameplay_ready(a);return end
+ safety(a)
+ if S.deadline and now()>S.deadline then
+  if S.cancel_pass then finish("PASS_CANCEL_PARTIAL_SAVE","phase_timeout_"..S.phase)else finish("PARTIAL","phase_timeout_"..S.phase)end
+  return
+ end
+ if S.next and now()<S.next then return end
+ if S.phase=="waiting" then
+  if not op22_a36_autopause.gameplay_ready(a) then return end
+  assert(size(APP.."/savedgames/trade_probe_seed.scop")==3933410 and not size(SAVE),"genuine seed or output guard")
+  assert(dist(a:position(),{x=-35.563835,y=-10.145457,z=-68.100388})<2,"wrong checkpoint position")
+  snapshot(a);receipt_flags(a,"ACTOR_FLAGS_BEFORE")
+  for _,c in ipairs(CANDIDATES)do local o,p=npc(a,c);if o and dist(a:position(),p)<3.0 then S.candidate=c;phase("aim",15000,0);return end end
+  for _,c in ipairs(CANDIDATES)do
+   local p,id=find_stage(a,c)
+   if p then
+    assert(S.placements==0 and level.name()=="l01_escape","unexpected second approach")
+    S.placements=1;S.candidate=c;S.anchor=point(p);S.anchor_node=id
+    emit(string.format("STAGED_SAME_LEVEL_APPROACH exact_saved_npc=%d name=%s node=%d pos=%.4f,%.4f,%.4f natural_traversal=false",c.id,c.name,id,p.x,p.y,p.z))
+    a:set_actor_position(p);phase("approach",18000,750);return
+   end
+  end
+  finish("PARTIAL","no_safe_native_candidate_anchor");return
+ end
+ if S.phase=="approach" then
+  if not op22_a36_autopause.gameplay_ready(a) then return end
+  assert(dist(a:position(),S.anchor)<1 and a:level_vertex_id()==S.anchor_node,"staged position not confirmed")
+  local n,p=npc(a,S.candidate)
+  if not n then
+   for _,c in ipairs(CANDIDATES)do local q,z=npc(a,c);if q and dist(a:position(),z)<=2.8 then S.candidate=c;n=q;p=z;break end end
+  end
+  if not n then return end
+  assert(dist(a:position(),p)<=2.8 and anchor_ok(a,a:position(),p),"actual native candidate approach unsafe")
+  phase("aim",15000,0);return
+ end
+ if S.phase=="aim" then
+  if not op22_a36_autopause.gameplay_ready(a) then return end
+  local n,p=npc(a,S.candidate);if not n then return end
+  assert(dist(a:position(),p)<3.0 and anchor_ok(a,a:position(),p),"actual candidate no safe approach")
+  local q=level.get_target_obj();local d=level.get_target_dist()
+  if q and q:id()==n:id() and finite(d) and d>0 and d<=2.2 and prompt_matches() then
+   emit("ACTUAL_NATIVE_TALK_TARGET id="..q:id().." ray_distance="..d);key("kUSE");phase("talk",15000,450);return
+  end
+  S.aims=S.aims+1;assert(S.aims<=30,"actual talk ray not found");a:actor_look_at_point(n:center());S.next=now()+300;return
+ end
+ if S.phase=="talk" then
+  local t,n=talk(a);if not t then return end
+  local dlg=t:FindWindow("----CUITalkDialogWnd");if not dlg or not dlg:IsShown() then return end
+  local b=dlg:FindStatic("op22_a36_talk_trade");if not b then return end
+  local want=game.translate_string("ui_st_trade");if want=="ui_st_trade" then return end
+  if not b:IsShown() or not b:IsEnabled() or trim(b:GetText())~=trim(want) then finish("PARTIAL","native_trade_button_not_eligible");return end
+  receipt_flags(a,"ACTOR_FLAGS_AT_REAL_DIALOG");get_console():execute("screenshot op22_a36_trade_talk")
+  if not click_control(b,want) then return end
+  emit("NATIVE_REAL_TRADE_BUTTON_CLICK actual_localized_trade_not_upgrade partner="..n:id());phase("trade_open",15000,600);return
+ end
+ if S.phase=="trade_open" then
+  local t,n,tag=trade(a);if not t then return end
+  if not baseline(a,t,n,tag,"TRADE_ACTUAL_OPEN")then return end
+  S.tag=tag;capture(1);return
+ end
+ if S.phase=="review" then
+  local t,n,tag=trade(a);if not t or tag~=S.tag then return end
+  local file=APP.."/op22_a36_trade_step_"..S.seq..".txt";local f=io.open(file,"r");if not f then S.next=now()+150;return end
+  local l=f:read("*l");local extra=f:read("*l");f:close()
+  local gate,reason=gate_parse(l,extra,S.seq,S.shotframe,tag);assert(gate,reason)
+  if not baseline(a,t,n,tag,"REVIEW_PHYSICAL_READBACK")then return end
+  emit("REVIEWED_ACTUAL_UI seq="..S.seq.." verb="..gate.verb.." exact_id="..TARGET.." screenshot_sha="..gate.sha.." reviewed_offer_total="..gate.price)
+  if gate.verb=="leave" then
+   assert(S.cancel_pass,"cancel not verified")
+   local w=t:FindStatic("op22_a36_trade_leave");if not w then return end
+   local r=rect(w);assert(gate.x>r.x1 and gate.x<r.x2 and gate.y>r.y1 and gate.y<r.y2,"reviewed leave outside actual native button")
+   local txt=game.translate_string("ui_st_leave");assert(txt~="ui_st_leave" and click_control(w,txt),"actual native Leave not available")
+   phase("close_wait",12000,500);return
+  end
+  if gate.verb=="confirm" then
+   S.cancel_pass=true;emit("NATIVE_RUCK_OFFER_CANCEL_PASS actual_reviewed_return_once_empty_offers_zero_prices owner_slot_condition_wallet_unchanged=true equipped_cancel_NOT_TESTED")
+   capture(6);return
+  end
+  if gate.verb=="select_bag" or gate.verb=="select_offer" then
+   if gate.verb=="select_offer" then S.price=gate.price end
+   S.selected={x=gate.x,y=gate.y};mouse(gate.x,gate.y);phase("settle",6000,700);return
+  end
+  S.click={x=gate.x,y=gate.y,frame=frame(),t=now(),seq=S.seq};mouse(gate.x,gate.y)
+  S.phase="double";S.next=now();S.deadline=S.click.t+200;return
+ end
+ if S.phase=="double" then
+  local t,n,tag=trade(a);assert(t and tag==S.tag,"actual native trade receiver lost between clicks")
+  if frame()==S.click.frame then return end
+  assert(now()-S.click.t<200 and in_panel(tag,STEPS[S.seq],S.click.x,S.click.y),"distinct native doubleclick timing/coordinate lost")
+  mouse(S.click.x,S.click.y);emit("NATIVE_DISTINCT_FRAME_DOUBLECLICK verb="..STEPS[S.seq].." first="..S.click.frame.." second="..frame())
+  phase("settle",8000,700);return
+ end
+ if S.phase=="settle" then
+  local t,n,tag=trade(a);if not t or tag~=S.tag then return end
+  if not baseline(a,t,n,tag,"POST_ACTION_PHYSICAL_READBACK") then return end
+  capture(S.seq+1);return
+ end
+ if S.phase=="close_wait" then
+  if op22_a36_autopause.gameplay_ready(a) then phase("save_ready",8000,750);return end
+  local t,n=talk(a);if not t then return end
+  local dlg=t:FindWindow("----CUITalkDialogWnd");if dlg and dlg:IsShown() then key("kUSE");phase("save_ready",10000,500);return end
+  return
+ end
+ if S.phase=="save_ready" then
+  if not op22_a36_autopause.gameplay_ready(a) then return end
+  local inv,slots,_,money=snapshot(a);assert(inv==S.baseline.inv and slots==S.baseline.slots and money==S.baseline.money,"actual postclose state changed")
+  receipt_flags(a,"ACTOR_FLAGS_AFTER")
+  if not u3_utils.can_save() or a:has_info("save_prohibited") then finish("PASS_CANCEL_PARTIAL_SAVE","original_save_gate_blocked");return end
+  assert(not size(SAVE),"native save already exists");emit("NATIVE_NAMED_SAVE_REQUEST trade_probe_post");get_console():execute("save trade_probe_post")
+  phase("save_wait",15000,750);return
+ end
+ if S.phase=="save_wait" then
+  local n=size(SAVE);if not n or n<100000 then return end
+  if n~=S.lastsize then S.lastsize=n;S.next=now()+750;return end
+  emit("NATIVE_TRADE_SAVE_PUBLISHED bytes="..n);finish("PASS_CANCEL","native_save_published_offline_compare_pending");return
+ end
+ error("unexpected fixture phase "..S.phase)
+end
+function tick(a)
+ if S.done or not guard() then return end
+ if op22_a36_autopause.failed() then finish("PARTIAL","original_autopause_failed");return end
+ if frame()==S.lastframe then return end;S.lastframe=frame()
+ local ok,err=xpcall(function()step(a)end,(debug and debug.traceback) or tostring)
+ if not ok then finish(S.cancel_pass and "PASS_CANCEL_PARTIAL_SAVE" or "PARTIAL",tostring(err):gsub("[\r\n]+"," | "))end
+end

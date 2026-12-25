@@ -1,0 +1,110 @@
+{
+  "test": "Wave27 A56 intended passive encoding diagnostic",
+  "status": "INCONCLUSIVE fixture exact alias guard fail-closed before any action; official native load/pause 300/0 natural exit0, no diagnostic or gameplay proof",
+  "manifest_sha256": "d0052d284a8f9e759810c8c09f1499a9ac16394c8a0c25995e5f83b0a8a8f712",
+  "source_a54_receipt_sha256": "510ff8f30c91a1e92858318b49b2cd7524b2ae7faee79faf74d61c27faa37f02",
+  "stage_receipt_sha256": "cc4c565adcbc52f59ed75c766bee88e11f2ec12015df8710a79f9ad2b9d698d2",
+  "launch_receipt_sha256": "706ccc808400d60ad39580d6227e77d4d08daff25ed46436e13ee5011d64d086",
+  "run_status_sha256": "2b44df51dbbdedf17112452b1867243dc6d00a59c537b03e317285d233126e60",
+  "native_run": {
+    "pid": 23208,
+    "started": "2026-12-24T15:53:36.3148417+03:00",
+    "finished": "2026-12-24T15:54:42.0291261+03:00",
+    "elapsed_seconds": 65.7142844,
+    "exit_code": 0,
+    "natural_exit": true,
+    "launch_sha256": "706ccc808400d60ad39580d6227e77d4d08daff25ed46436e13ee5011d64d086",
+    "source_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "copy_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "remaining_engine_pids": [],
+    "save_files": [
+      {
+        "name": "safe_probe_seed.scop",
+        "bytes": 3933410,
+        "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+      }
+    ]
+  },
+  "log": {
+    "name": "ixray-2026.12.24-15.53.37-denis.log",
+    "bytes": 32257,
+    "sha256": "96314c255b1ea0c6052474fa6267686df3ec641c0070735cfd86531f0d2252b9",
+    "lines": 719,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 9761 ms": [
+        712
+      ],
+      "[OP22 LOADING]": [
+        713
+      ],
+      "[autotest] frames=300 errors=0": [
+        716
+      ],
+      "[autotest] last calls=19": [
+        718
+      ],
+      "[autotest] RESULT: PASS": [
+        719
+      ],
+      "FATAL ERROR": [],
+      "[LUA] Error:": [],
+      "A56_RAW_ORIGINAL_TRANSLATION_COMPARE": [],
+      "ACTUAL_ACTOR_EXCLUDED": []
+    }
+  },
+  "csv": {
+    "name": "autotest.csv",
+    "bytes": 18279,
+    "sha256": "c3bc26ad33a1bcd4ad530a339c0a996af05f419703e8c0d9ebd7570147e96da5",
+    "rows": 300
+  },
+  "saves": [
+    {
+      "name": "safe_probe_seed.scop",
+      "bytes": 3933410,
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+    }
+  ],
+  "source_seed_unchanged": true,
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "bytes": 8294418,
+      "sha256": "e9d52f566749c8715f7b81fb9c003e00656302801b040455bd6283333e4b568f"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "bb7198abb6216e7935e400e200c6eb733895b94336cc37b797e3d8f94ce33047"
+    }
+  ],
+  "fixture_guard_alias_defect": {
+    "actual_file": {
+      "name": "op22_a34_autopause.script",
+      "bytes": 6856,
+      "sha256": "96b0cd99d3339f90caebb246a6d94420782087cd3aad29794f398cbb090e4f19"
+    },
+    "actual_guard_literals": {
+      "APP": "_appdata_ixray_wave27_safestorage_a56",
+      "SCRIPTS": "_op22_wave26_safestorage_scripts_a54",
+      "CONFIG": "_op22_wave26_safestorage_configs_a54"
+    },
+    "expected_manifest_fsgame_aliases": {
+      "APP": "_appdata_ixray_wave27_safestorage_a56",
+      "SCRIPTS": "_op22_wave27_safestorage_scripts_a56",
+      "CONFIG": "_op22_wave27_safestorage_configs_a56"
+    },
+    "fsgame_sha256": "10156f8bba3ffd0fb43f2afd28c841c29e111fdbd45b8c476a2709b9c48c6915",
+    "app_match": true,
+    "scripts_match": false,
+    "config_match": false
+  },
+  "limits": [
+    "No fixture autopause/storage probe file, no test actions, no raw encoding observation, no deposit/close/cold. Official load/pause result only.",
+    "Fixture guard correctly refused stale script/config aliases. Old exact aliases remain frozen; no active edit. New immutable A56b exact alias-only fix required.",
+    "All next fixture preflights must verify APP/SCRIPTS/CONFIG literals vs manifest/fsgame before clone, scan all test modules for stale prior aliases. No engine defect inference, prior normal/original untouched."
+  ]
+}

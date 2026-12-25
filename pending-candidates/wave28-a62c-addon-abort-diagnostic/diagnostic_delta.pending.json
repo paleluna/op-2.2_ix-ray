@@ -1,0 +1,23 @@
+[
+  {
+    "target": "_g.script",
+    "before": "82f703aaec32582441c11fa4d034e048ab9a13b6ed2891dd804f04a98777729d",
+    "after": "db25d2473e5122a1e6b5b76368724ab1698bfbf0c8b25168c1544c5cd398cb82",
+    "postimage": "_g.diagnostic.postimage.script",
+    "scope": "observer only before actual abort and object_level(nil) crash; original untouched"
+  },
+  {
+    "target": "xr_logic.script",
+    "before": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b",
+    "after": "6dbd25ebc362a7058ccf54ff4bf8e3e50100de55aec658bcf59ab088646522d9",
+    "postimage": "xr_logic.script.diagnostic.postimage.script",
+    "scope": "observer before exact original crash command; reverse exact"
+  },
+  {
+    "target": "dream.script",
+    "before": "3940591925a389abb4e21e9daae7b345480b426e6a64034d294ddc09bb630324",
+    "after": "665f1d10aba7e1b3e391d15ae37f947ac6dc826be9d255a1099815823f2d4f3f",
+    "postimage": "dream.script.diagnostic.postimage.script",
+    "scope": "observer before exact original crash command; reverse exact"
+  }
+]

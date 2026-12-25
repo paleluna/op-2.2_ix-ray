@@ -1,0 +1,196 @@
+{
+  "test": "WAVE20_A04_RUNTIME_VERIFIED",
+  "status": "SCOPED_PASS_NATIVE_LOADING_GATE_NEW_CAMPAIGN_TRANSITION_AND_WARM_RELOAD; GAMEPLAY_ISSUES_REPORTED",
+  "date": "2026-12-24",
+  "timezone": "UTC+03:00",
+  "scope": "Actual fresh manual R2 new campaign, original quest progression under physical user control, first level transition and separate same-level save reload; no game state injection, no original game writes",
+  "candidate": {
+    "root": "C:\\project\\ОП-2.2. dev",
+    "bin": "bin_ixray_wave20_globalwnd_a04",
+    "fsltx": "fsgame_wave20_globalwnd_a04.ltx",
+    "fsltx_sha256": "68b5e9b6654a4bc43c5f17c36452c2a4490af1765fdeb4fd234decbd6c147ce6",
+    "appdata": "_appdata_ixray_wave20_globalwnd_a04",
+    "config": "_op22_wave20_globalwnd_configs_a04",
+    "scripts": "_op22_wave20_globalwnd_scripts_a04",
+    "native_stage_receipt": "docs/WAVE20_BUILD_STAGE.json",
+    "xrGame_sha256": "785612464a2405bb0da64cfd4ab02d04b9345846aeee60e6c9d383d1337566a5",
+    "legacy_loading_pause": true,
+    "pause_on_load": true,
+    "fresh_profile": true,
+    "no_preexisting_user_ltx_log_line": 49,
+    "native_R2_log_line": 26,
+    "default_controls_log_lines": [
+      44,
+      45,
+      46,
+      47
+    ],
+    "command": "\"C:\\project\\ОП-2.2. dev\\bin_ixray_wave20_globalwnd_a04\\xrEngine.exe\" -r2 -fsltx fsgame_wave20_globalwnd_a04.ltx",
+    "pid": 19328,
+    "launch_msk": "2026-12-24T11:17:10+03:00",
+    "no_direct_start": true,
+    "no_nointro": true
+  },
+  "native_log": {
+    "path_relative_to_candidate": "_appdata_ixray_wave20_globalwnd_a04/logs/ixray-2026.12.24-11.17.12-denis.log",
+    "bytes": 65168,
+    "sha256": "083f9f2e5d1b6041414eb05694f52445d897dcd819a1c5197563230300a34abe",
+    "line_count": 1456,
+    "last_write_msk": "2026-12-24T11:43:04.2150567+03:00",
+    "native_handoff_lines": [
+      724,
+      1116,
+      1407
+    ],
+    "native_handoff_count": 3,
+    "intro_start_game_loaded_count": 0,
+    "global_wnd_count": 0,
+    "fatal_error_count": 0,
+    "unhandled_exception_count": 0,
+    "explicit_script_error_count": 0,
+    "stalker_ai_or_new_hit_power_count": 0,
+    "intro_dream2_diagnostic_count": 0
+  },
+  "new_campaign": {
+    "status": "PASS scoped",
+    "native_start_log_line": 387,
+    "l01_escape_HOM_log_line": 513,
+    "save_initial_objects": 37030,
+    "initial_save_log_line": 495,
+    "sync_line": 722,
+    "loading_finished_line": 723,
+    "loading_ms": 36189,
+    "handoff_line": 724,
+    "intro_start_line": 725,
+    "intro_delete_line": 726,
+    "visual": "Root saw advancing cinematic after manual menu start; user subsequently physically played and progressed quests. Separate intro_dream2 registration marker was not observed, so do not claim independent tutorial marker proof."
+  },
+  "first_transition": {
+    "status": "PASS scoped",
+    "from": "l01_escape",
+    "to": "peshera",
+    "user_report_msk": "2026-12-24T11:36:29+03:00",
+    "user_report": "First transition to Cave succeeded, fast, equipped gear retained",
+    "autosave_line": 816,
+    "objects": 33341,
+    "disconnect_line": 817,
+    "destroy_level_line": 818,
+    "native_start_from_net_line": 821,
+    "spawn_points": 24708,
+    "spawn_points_line": 915,
+    "objects_loaded_line": 917,
+    "after_objs_load_callback_line": 922,
+    "save_loaded_line": 924,
+    "save_read_seconds": 2.108,
+    "target_level_warning_line": 945,
+    "target_level_warning": "Occlusion map gamedata/levels/peshera/level.hom not found (nonfatal)",
+    "sync_line": 1114,
+    "loading_finished_line": 1115,
+    "loading_ms": 7686,
+    "handoff_line": 1116,
+    "notes": "Actual map transition, not independent manual warm reload"
+  },
+  "same_level_warm_reload": {
+    "status": "PASS scoped",
+    "user_report_msk": "2026-12-24T11:38:39+03:00",
+    "native_start_from_save_reloading_line": 1172,
+    "save_name": "denis - автоматическое сохранение.scop",
+    "spawn_points": 24708,
+    "objects": 33341,
+    "objects_loaded_line": 1267,
+    "after_objs_load_callback_line": 1272,
+    "save_loaded_line": 1274,
+    "save_read_seconds": 1.842,
+    "loading_finished_line": 1406,
+    "loading_ms": 5004,
+    "handoff_line": 1407,
+    "notes": "Separate same-process save reload after reported death, not cold relaunch. Postload gameplay script/slot activity observed. Exact physical Lua pause dismissal and original death screen unverified."
+  },
+  "saves": [
+    {
+      "name": "12334.scop",
+      "bytes": 3933410,
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+      "last_write_msk": "2026-12-24T11:30:56.5018367+03:00",
+      "native_success_log_line": 797,
+      "role": "explicit save dialog"
+    },
+    {
+      "name": "КПК военного.scop",
+      "bytes": 3935095,
+      "sha256": "6fe28da129e7147a0d226dab885c794507709efc5d370ee18473f1ed0ab2ac06",
+      "last_write_msk": "2026-12-24T11:31:11.4082335+03:00",
+      "native_success_log_line": 803,
+      "role": "original quest autosave"
+    },
+    {
+      "name": "Убить Стрелка.scop",
+      "bytes": 3928768,
+      "sha256": "4eb363fcde0f6580c131f36d8d9c0a2d5703a75043df5e9d59ae5483c3fe520d",
+      "last_write_msk": "2026-12-24T11:26:31.0425083+03:00",
+      "native_success_log_line": 757,
+      "role": "original quest autosave"
+    },
+    {
+      "name": "all.scop",
+      "bytes": 4095630,
+      "sha256": "5141789e9073b017097845716000813cfdfebfb1bb6c0d55a64b89f899c408b7",
+      "last_write_msk": "2026-12-24T11:18:14.7401159+03:00",
+      "native_success_log_line": 495,
+      "role": "initial native world save, not F5"
+    },
+    {
+      "name": "denis - автоматическое сохранение.scop",
+      "bytes": 3939958,
+      "sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634",
+      "last_write_msk": "2026-12-24T11:34:37.0590680+03:00",
+      "native_success_log_line": 816,
+      "role": "level transition autosave, loaded at transition and separate same-level reload"
+    },
+    {
+      "name": "denis - быстрое сохранение [1].scop",
+      "bytes": 3933390,
+      "sha256": "bf129891b4e76f84d5390e56fdbef171be9964c4bc99981ca51e4c6b79625dd8",
+      "last_write_msk": "2026-12-24T11:30:51.4765710+03:00",
+      "native_success_log_line": 791,
+      "role": "ordinary quicksave"
+    }
+  ],
+  "issues": {
+    "death_ui": {
+      "reported_msk": "2026-12-24T11:38:39+03:00",
+      "user_observation": "Died in Cave; death screen did not appear; Esc menu offered last save",
+      "status": "REPORTED_VISUAL_NOT_RESOLVED",
+      "native_actor_call_present": "Actor.cpp:1521–1525 start_tutorial(game_over)",
+      "xml": "ui/game_tutorials.xml:690–713 game_over/global_wnd/guard_key jump/on_tutor_gameover_stop",
+      "original_decompiled": "pseudocode.c:1097283 FUN_18099b210(game_over)",
+      "notes": "No explicit death event in log. Missing native call or XML not established. Separate UI visibility/render lifecycle analysis required."
+    },
+    "soldier": {
+      "reported_msk": "2026-12-24T11:33:37+03:00",
+      "user_observation": "Soldier after КПК военного appears unusually durable, as if immortal, and without weapon",
+      "status": "REPORTED_SEPARATE_NPC_COMPATIBILITY_ISSUE",
+      "notes": "No NPC identity/health/damage/log evidence, no stalker_ai/new_hit_power lines. Not evidence of universal invulnerability."
+    }
+  },
+  "shutdown": {
+    "status": "ORDERLY_SHUTDOWN_OBSERVED",
+    "last_log_time_msk": "2026-12-24T11:43:04.2150567+03:00",
+    "process_absent_verified_msk": "2026-12-24T11:43:09.5388828+03:00",
+    "disconnect_line": 1447,
+    "destroy_level_line": 1448,
+    "profile_save_line": 1455,
+    "direct3d_destroy_line": 1456,
+    "exit_code": null,
+    "notes": "Observed ordered teardown and actual process absent via Win32_Process. No exit code captured; no crash/dump claim."
+  },
+  "limitations": [
+    "No cold exit/relaunch test of an existing save yet.",
+    "Not full campaign, no claim of later locations or all mechanics.",
+    "No explicit dream2 marker; actual intro visual witnessed, independent original dream lifecycle unproven.",
+    "Exact death-screen visual and reported NPC anomaly remain unresolved.",
+    "Native renderer handoff callback is not physical user-input proof.",
+    "Bulk resources metadata matched, not all asset content byte-hashed; original game and D: untouched.",
+    "No original OP legacy save migration tested."
+  ]
+}

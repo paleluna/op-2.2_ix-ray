@@ -1,0 +1,20 @@
+{
+  "scope": "Narrow original fixed-physics prop restore CSE property spelling: old direction raw Euler vector -> actual current angle/o_Angle, still calls existing native set_direction. No physics, position, item clone or ownership strategy change; no live/source/save editing.",
+  "patch_sha256": "e024fa0ba428e8ce10e78416ee585bc32b3844ee44bd21917499be1e82c2382a",
+  "files": [
+    {
+      "file": "gamedata/scripts/binders/bind_physic_object.script",
+      "before_sha256": "eebf342a011aed4e334fc039cab95021709e814f7ece78481aa48d69a7ce4c8b",
+      "after_sha256": "95ae56b2c0dd0bdb56e2b8f42d86c721338d40a5b1cbc903cb36977248d176a9"
+    }
+  ],
+  "status": "exact portable replay and standalone actual Lua DLL regression PASS; actual runtime and deployment pending",
+  "verification": {
+    "file": "ACTUAL_FIXED_PROP_ANGLE_VERIFIED.json",
+    "sha256": "68eae3c2036986a7b21ec7066b90e996948eecdc9fa93c548bdeeccf894230ab",
+    "verifier": "verify_fixed_physics_angle.py",
+    "verifier_sha256": "39e5ec5f72988a00fcfe3a5e22d96ec33b820e959e8aa3c7cd27be6123bb237f",
+    "live_or_source_changed": false,
+    "runtime_tested": false
+  }
+}

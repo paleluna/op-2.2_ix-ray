@@ -1,0 +1,38 @@
+--- a/gamedata/scripts/binders/bind_actor.script
++++ b/gamedata/scripts/binders/bind_actor.script
+@@ -362,6 +362,7 @@
+ 	end
+ 	amk.oau_watchdog = 0
+ 	amk.oau_reason=""
++	op22_doctorprobe_a26.tick(self.object)
+ end
+ 
+ -- Àןהויע 200 לס
+@@ -550,6 +551,7 @@
+ end
+ 
+ function actor_binder:net_destroy()
++	op22_doctorprobe_a26.abort(self.object)
+ 	actor_stats.remove_from_ranking(self.object:id())
+ 
+ 	db.del_actor(self.object)
+--- a/gamedata/scripts/autopause.script
++++ b/gamedata/scripts/autopause.script
+@@ -140,6 +140,7 @@
+ 		mm.tmr:start()
+ 		console:hide()
+ 	end
++	op22_a26_autopause.menu_tick(mm)
+ end
+ function mm_on_kbd(mm,dik, keyboard_action)
+ 	if keyboard_action == ui_events.WINDOW_KEY_PRESSED then
+--- a/gamedata/scripts/___ixr_engine_callbacks.script
++++ b/gamedata/scripts/___ixr_engine_callbacks.script
+@@ -12,6 +12,7 @@
+ ------------------------------------------------------------------------------------------------------
+ function on_frame()
+ 	if ixr_framework then ixr_framework.get_framework().on_frame() end
++	op22_a26_autopause.frame_tick()
+ end
+ 
+ -- called when an inventory item is eaten/used

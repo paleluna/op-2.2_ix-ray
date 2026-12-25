@@ -1,0 +1,108 @@
+diff --git a/src/xrGame/script_game_object_script.cpp b/src/xrGame/script_game_object_script.cpp
+--- a/src/xrGame/script_game_object_script.cpp
++++ b/src/xrGame/script_game_object_script.cpp
+@@ -15,6 +15,9 @@
+ #include "ExoOutfit.h"
+ #include "nvg.h"
+ #include "Inventory.h"
++#include "Weapon.h"
++#include <array>
++#include <atomic>
+ #include "Level.h"
+ #include "ai_space.h"
+ #include "../xrScripts/script_engine.h"
+@@ -196,6 +199,57 @@
+         exo->UpdateBatteryCharge(delta);
+ }
+ 
++enum class Op22LegacyWeaponState : u32
++{
++	eIdle = 0,
++	eFire = 1,
++	eFire2 = 2,
++	eReload = 3,
++	eShowing = 4,
++	eHiding = 5,
++	eHidden = 6,
++	eMisfire = 7,
++	eMagEmpty = 8,
++	eSwitch = 9,
++	eDetachScope = 10,
++	eAttachScope = 11,
++	eDetachGL = 12,
++	eAttachGL = 13,
++	eProcessScope = 16,
++	eProcessGL = 17,
++};
++
++// OP-2.2 original Lua keeps its own logical weapon-state numbering.
++// This query is read-only. Current-only states have no equivalent original value.
++static u32 op22_get_weapon_state(const CScriptGameObject* item)
++{
++    const auto* weapon = item ? item->object().cast_weapon() : nullptr;
++    if (!weapon)
++    {
++        ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "call [get_weapon_state] for non-CWeapon object!");
++        return 0;
++    }
++    const u8 state = weapon->GetState();
++    switch (state)
++    {
++    case CWeapon::eIdle: return static_cast<u32>(Op22LegacyWeaponState::eIdle);
++    case CWeapon::eFire: return static_cast<u32>(Op22LegacyWeaponState::eFire);
++    case CWeapon::eFire2: return static_cast<u32>(Op22LegacyWeaponState::eFire2);
++    case CWeapon::eReload: return static_cast<u32>(Op22LegacyWeaponState::eReload);
++    case CWeapon::eShowing: return static_cast<u32>(Op22LegacyWeaponState::eShowing);
++    case CWeapon::eHiding: return static_cast<u32>(Op22LegacyWeaponState::eHiding);
++    case CWeapon::eHidden: return static_cast<u32>(Op22LegacyWeaponState::eHidden);
++    case CWeapon::eMisfire: return static_cast<u32>(Op22LegacyWeaponState::eMisfire);
++    case CWeapon::eSwitch: return static_cast<u32>(Op22LegacyWeaponState::eSwitch);
++    default:
++        // 255 is explicitly unmapped, outside the original enum, never a fake legacy transition.
++        static std::array<std::atomic_bool, 256> warned{};
++        if (!warned[state].exchange(true, std::memory_order_relaxed))
++            Msg("~ [OP22] get_weapon_state: IX state %u has no exact legacy mapping", static_cast<u32>(state));
++        return 255;
++    }
++}
++
+ static void SetActorMovementRestriction(CScriptGameObject* self, u32 mask)
+ {
+ 	if (auto* actor = self->object().cast_actor())
+@@ -231,6 +285,27 @@
+             .def("discharge", &op22_exo_discharge_flag)
+             .def("set_charge", &op22_exo_set_charge)
+             .def("update_charge", &op22_exo_update_charge),
++
++        class_<enum_exporter<Op22LegacyWeaponState>>("EWeaponStates")
++            .enum_("legacy_weapon_states")
++            [
++                value("eIdle", int(Op22LegacyWeaponState::eIdle)),
++                value("eFire", int(Op22LegacyWeaponState::eFire)),
++                value("eFire2", int(Op22LegacyWeaponState::eFire2)),
++                value("eReload", int(Op22LegacyWeaponState::eReload)),
++                value("eShowing", int(Op22LegacyWeaponState::eShowing)),
++                value("eHiding", int(Op22LegacyWeaponState::eHiding)),
++                value("eHidden", int(Op22LegacyWeaponState::eHidden)),
++                value("eMisfire", int(Op22LegacyWeaponState::eMisfire)),
++                value("eMagEmpty", int(Op22LegacyWeaponState::eMagEmpty)),
++                value("eSwitch", int(Op22LegacyWeaponState::eSwitch)),
++                value("eDetachScope", int(Op22LegacyWeaponState::eDetachScope)),
++                value("eAttachScope", int(Op22LegacyWeaponState::eAttachScope)),
++                value("eDetachGL", int(Op22LegacyWeaponState::eDetachGL)),
++                value("eAttachGL", int(Op22LegacyWeaponState::eAttachGL)),
++                value("eProcessScope", int(Op22LegacyWeaponState::eProcessScope)),
++                value("eProcessGL", int(Op22LegacyWeaponState::eProcessGL))
++            ],
+ 
+         class_<enum_exporter<CActorCondition::EActorMovementRestrictions>>("EActorMovementRestrictions")
+ 			.enum_("movement_restrictions")
+@@ -266,7 +341,7 @@
+ 		
+ 		script_register_game_object_ee(script_register_game_object2(
+ 			script_register_game_object1(
+-				script_register_game_object_trader(std::move(instance).def("set_actor_movement_restriction", &SetActorMovementRestriction).def("get_gbox", &op22_get_gbox).def("get_exo_outfit", &op22_get_exo_outfit).def("get_current_pnv", &op22_get_current_pnv).def("is_pnv", &op22_is_pnv))
++				script_register_game_object_trader(std::move(instance).def("set_actor_movement_restriction", &SetActorMovementRestriction).def("get_gbox", &op22_get_gbox).def("get_exo_outfit", &op22_get_exo_outfit).def("get_current_pnv", &op22_get_current_pnv).def("is_pnv", &op22_is_pnv).def("get_weapon_state", &op22_get_weapon_state))
+ 			)
+ 		)),
+ 

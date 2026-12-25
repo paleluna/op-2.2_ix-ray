@@ -1,0 +1,384 @@
+<?xml version='1.0' encoding='utf-8'?>
+<w>
+  <properties_box>
+    <texture>ui_cb_listbox</texture>
+    <list x="0" y="0" width="10" height="10" item_height="18" always_show_scroll="0" can_select="1" bottom_indent="10" right_ident="10" left_ident="20">
+      <font_s r="218" g="217" b="213" />
+      <font r="131" g="131" b="131" font="letterica16" />
+    </list>
+  </properties_box>
+  <main x="0" y="0" width="1024" height="768"><window_name>op22_p0_inv_default_medium</window_name></main>
+  <mask_frame_window x="0" y="0" width="10" height="10">
+    <texture>ui\select</texture>
+    <frame_color r="255" g="0" b="0" a="255" />
+  </mask_frame_window>
+  <belt_slots x="0" y="-800" width="1024" height="172" stretch="1">
+    <texture>ui_slots_belt</texture>
+  </belt_slots>
+  <back x="0" y="0" width="1024" height="768" stretch="1">
+    <texture x="0" y="234" width="1024" height="790">ui\amk_ui_base_texture</texture>
+  </back>
+  <bottom_static x="0" y="0" width="0" height="0">
+    <texture />
+  </bottom_static>
+  <dragdrop_detector_arts x="20" y="10" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="1">
+    <color_focused r="255" g="250" b="250" a="255" />
+    <color_selected r="16" g="245" b="54" a="255" />
+    <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+  </dragdrop_detector_arts>
+  <dragdrop_detector_anoms x="81" y="10" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="1">
+    <color_focused r="255" g="250" b="250" a="255" />
+    <color_selected r="16" g="245" b="54" a="255" />
+    <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+  </dragdrop_detector_anoms>
+  <dragdrop_pnv x="142" y="10" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="1">
+    <color_focused r="255" g="250" b="250" a="255" />
+    <color_selected r="16" g="245" b="54" a="255" />
+    <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+  </dragdrop_pnv>
+  <dragdrop_apparatus x="203" y="10" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="1">
+    <color_focused r="255" g="250" b="250" a="255" />
+    <color_selected r="16" g="245" b="54" a="255" />
+    <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+  </dragdrop_apparatus>
+  <dragdrop_biodev x="264" y="10" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="1">
+    <color_focused r="255" g="250" b="250" a="255" />
+    <color_selected r="16" g="245" b="54" a="255" />
+    <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+  </dragdrop_biodev>
+  <dragdrop_knife x="370" y="16" width="126" height="80" cell_width="41" cell_height="37" rows_num="2" cols_num="3" show_condition_bar="1">
+    <color_focused r="255" g="250" b="250" a="255" />
+    <color_selected r="16" g="245" b="54" a="255" />
+    <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+  </dragdrop_knife>
+  <dragdrop_pistol x="530" y="16" width="126" height="80" cell_width="41" cell_height="37" rows_num="2" cols_num="3" custom_placement="0" show_condition_bar="1">
+    <color_focused r="255" g="250" b="250" a="255" />
+    <color_selected r="16" g="245" b="54" a="255" />
+    <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+  </dragdrop_pistol>
+  <dragdrop_shotgun x="370" y="114" width="313" height="96" cell_width="47" cell_height="44" rows_num="2" cols_num="6" custom_placement="0" show_condition_bar="1">
+    <color_focused r="255" g="250" b="250" a="255" />
+    <color_selected r="16" g="245" b="54" a="255" />
+    <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+  </dragdrop_shotgun>
+  <dragdrop_automatic x="370" y="232" width="313" height="96" cell_width="47" cell_height="44" rows_num="2" cols_num="6" custom_placement="0" show_condition_bar="1">
+    <color_focused r="255" g="250" b="250" a="255" />
+    <color_selected r="16" g="245" b="54" a="255" />
+    <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+  </dragdrop_automatic>
+  <dragdrop_belt x="708" y="286" width="306" height="100" cell_width="43" cell_height="35" rows_num="2" cols_num="7">
+    <color_focused r="255" g="250" b="250" a="255" />
+    <color_selected r="16" g="245" b="54" a="255" />
+    <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+  </dragdrop_belt>
+  <dragdrop_bag x="8" y="34" width="1010" height="382" cell_width="32" cell_height="28" rows_num="13" cols_num="31" unlimited="1" group_similar="1" show_condition_bar="1" condition_progress_bar="1">
+    <color_focused r="255" g="250" b="250" a="255" />
+    <color_selected r="16" g="245" b="54" a="255" />
+    <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+  </dragdrop_bag>
+  <dragdrop_outfit x="10" y="60" width="300" height="250" cell_width="150" cell_height="83" rows_num="3" cols_num="2" custom_placement="0" adjust_cells="1">
+    <outfit_image x="140" y="8" width="132" height="232" />
+    <color_focused r="255" g="250" b="250" a="255" />
+    <color_selected r="16" g="245" b="54" a="255" />
+    <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+    <battery_icon x="24" y="148" width="80" height="40">
+      <background x="0" y="0" width="80" height="40" a="90">
+        <texture stretch="1">ui_frame_very_small</texture>
+      </background>
+    </battery_icon>
+    <battery_charge_text x="9" y="212" width="110" height="10" stretch="1">
+      <texture>ui_inv_exo_power</texture>
+      <text align="c" x="0" y="-18" font="letterica16" r="240" g="217" b="182">ui_st_bc_desc</text>
+    </battery_charge_text>
+    <battery_charge_progress x="11" y="213" width="107" height="7" horz="1" min="0" max="100" pos="100">
+      <progress>
+        <texture>ui_inv_exo_power_progress</texture>
+      </progress>
+    </battery_charge_progress>
+  </dragdrop_outfit>
+  <dragdrop_quick0 x="20" y="307" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="0" custom_placement="0" group_similar="0">
+    <color_focused r="255" g="250" b="250" a="255" />
+  </dragdrop_quick0>
+  <dragdrop_quick1 x="81" y="307" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="0" custom_placement="0" group_similar="0">
+    <color_focused r="255" g="250" b="250" a="255" />
+  </dragdrop_quick1>
+  <dragdrop_quick2 x="142" y="307" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="0" custom_placement="0" group_similar="0">
+    <color_focused r="255" g="250" b="250" a="255" />
+  </dragdrop_quick2>
+  <dragdrop_quick3 x="203" y="307" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="0" custom_placement="0" group_similar="0">
+    <color_focused r="255" g="250" b="250" a="255" />
+  </dragdrop_quick3>
+  <dragdrop_quick4 x="264" y="307" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="0" custom_placement="0" group_similar="0">
+    <color_focused r="255" g="250" b="250" a="255" />
+  </dragdrop_quick4>
+  <bag_static x="0" y="355" width="1024" height="412" complex_mode="1"><window_name>op22_p0_bag_default_medium</window_name>
+    <text x="374" y="0" font="graffiti22" r="238" g="153" b="26">ui_inv_bag</text>
+  </bag_static>
+  <money_static x="374" y="355" width="274" height="33" stretch="1">
+    <text font="graffiti22" r="238" g="153" b="26" align="r" />
+  </money_static>
+  <time_static x="374" y="355" width="0" height="0" stretch="1">        
+	</time_static>
+  <time_static_str x="0" y="0" width="274" height="30">
+    <text font="graffiti22" r="238" g="153" b="26" align="c" />
+  </time_static_str>
+  <descr_static x="692" y="2" width="330" height="475" stretch="1">
+    <text x="36" y="9" font="graffiti22" r="238" g="153" b="26" />
+  </descr_static>
+  <character_frame_window x="0" y="0" width="400" height="460">
+    <title x="38" y="12" width="240" height="60">
+      <text font="graffiti22" r="238" g="153" b="26" />
+    </title>
+  </character_frame_window>
+  <outfit_info x="710" y="12" width="260" height="272">
+    <auto_static x="7" y="16">
+      <text font="graffiti22" r="238" g="153" b="26" />
+    </auto_static>
+    <immunities_list x="0" y="0" width="210" height="272" item_height="19" always_show_scroll="0" active_bg="0" show_modifiers="1">
+      <text r="238" g="153" b="26" font="letterica16" vert_align="c" align="c" />
+      <static x="0" y="0" width="20" height="18" complex_mode="0">
+        <text font="letterica16" />
+      </static>
+      <static x="24" y="0" width="130" height="18" complex_mode="1">
+        <text x="0" y="1" font="letterica16" vert_align="c" align="l" />
+      </static>
+      <static x="148" y="0" width="40" height="18" complex_mode="1">
+        <text x="0" y="1" font="letterica16" vert_align="c" align="r" />
+      </static>
+      <static x="200" y="0" width="50" height="18" complex_mode="1">
+        <text x="0" y="1" font="letterica16" vert_align="c" align="r" />
+      </static>
+      <icons>
+        <burn>ui_inv_icon_burn_immunity</burn>
+        <strike>ui_inv_icon_strike_immunity</strike>
+        <shock>ui_inv_icon_shock_immunity</shock>
+        <wound>ui_inv_icon_wound_immunity</wound>
+        <radiation>ui_inv_icon_radiation_immunity</radiation>
+        <telepatic>ui_inv_icon_telepatic_immunity</telepatic>
+        <chemical_burn>ui_inv_icon_chemical_burn_immunity</chemical_burn>
+        <explosion>ui_inv_icon_explosion_immunity</explosion>
+        <fire_wound>ui_inv_icon_fire_wound_immunity</fire_wound>
+        <additional_weight>ui_inv_icon_add_weight_speed</additional_weight>
+        <bleeding_restore_speed>ui_inv_icon_bleeding_restore_speed</bleeding_restore_speed>
+        <satiety_restore_speed>ui_inv_icon_satiety_restore_speed</satiety_restore_speed>
+        <radiation_restore_speed>ui_inv_icon_radiation_restore_speed</radiation_restore_speed>
+        <health_restore_speed>ui_inv_icon_health_restore_speed</health_restore_speed>
+        <psy_health_restore_speed>ui_inv_icon_psy_health_restore_speed</psy_health_restore_speed>
+        <power_restore_speed>ui_inv_icon_power_restore_speed</power_restore_speed>
+        <power_loss>ui_inv_icon_power_loss_speed</power_loss>
+        <jump_speed_delta>ui_inv_icon_jump_speed_delta</jump_speed_delta>
+      </icons>
+    </immunities_list>
+    <scroll_view x="0" y="0" width="210" height="272" always_show_scroll="0" vert_interval="1" />
+    <static_burn_immunity x="0" y="0" width="20" height="18" complex_mode="1" stretch="1">
+      <texture>ui_inv_icon_burn_immunity</texture>
+      <text font="letterica16" x="24" y="1" color="ui_clr_1" vert_align="c" align="l" />
+    </static_burn_immunity>
+    <static_shock_immunity x="0" y="0" width="20" height="18" complex_mode="1" stretch="1">
+      <texture>ui_inv_icon_shock_immunity</texture>
+      <text font="letterica16" x="24" y="1" color="ui_clr_1" vert_align="c" align="l" />
+    </static_shock_immunity>
+    <static_chemical_burn_immunity x="0" y="0" width="20" height="18" complex_mode="1" stretch="1">
+      <texture>ui_inv_icon_chemical_burn_immunity</texture>
+      <text font="letterica16" x="24" y="1" color="ui_clr_1" vert_align="c" align="l" />
+    </static_chemical_burn_immunity>
+    <static_radiation_immunity x="0" y="0" width="20" height="18" complex_mode="1" stretch="1">
+      <texture>ui_inv_icon_radiation_immunity</texture>
+      <text font="letterica16" x="24" y="1" color="ui_clr_1" vert_align="c" align="l" />
+    </static_radiation_immunity>
+    <static_telepatic_immunity x="0" y="0" width="20" height="18" complex_mode="1" stretch="1">
+      <texture>ui_inv_icon_telepatic_immunity</texture>
+      <text font="letterica16" x="24" y="1" color="ui_clr_1" vert_align="c" align="l" />
+    </static_telepatic_immunity>
+    <static_wound_immunity x="0" y="0" width="20" height="18" complex_mode="1" stretch="1">
+      <texture>ui_inv_icon_wound_immunity</texture>
+      <text font="letterica16" x="24" y="1" color="ui_clr_1" vert_align="c" align="l" />
+    </static_wound_immunity>
+    <static_fire_wound_immunity x="0" y="0" width="20" height="18" complex_mode="1" stretch="1">
+      <texture>ui_inv_icon_fire_wound_immunity</texture>
+      <text font="letterica16" x="24" y="1" color="ui_clr_1" vert_align="c" align="l" />
+    </static_fire_wound_immunity>
+    <static_strike_immunity x="0" y="0" width="20" height="18" complex_mode="1" stretch="1">
+      <texture>ui_inv_icon_strike_immunity</texture>
+      <text font="letterica16" x="24" y="1" color="ui_clr_1" vert_align="c" align="l" />
+    </static_strike_immunity>
+    <static_explosion_immunity x="0" y="0" width="20" height="18" complex_mode="1" stretch="1">
+      <texture>ui_inv_icon_explosion_immunity</texture>
+      <text font="letterica16" x="24" y="1" color="ui_clr_1" vert_align="c" align="l" />
+    </static_explosion_immunity>
+  </outfit_info>
+  <static_personal x="1" y="285" width="100" height="260" />
+  <rank x="736" y="272" width="75" height="65" stretch="1">
+    <texture>ui_inventory_rank</texture>
+    <pic x="14" y="17" width="46" height="47" stretch="1" />
+  </rank>
+  <progress_background x="28" y="20" width="300" height="215"><window_name>op22_p1_scale_background_default_medium</window_name>
+    <texture />
+  </progress_background>
+  <progress_back_rank x="784" y="40" width="38" height="215" stretch="1">
+    <texture>ui_scale_one</texture>
+  </progress_back_rank>
+  <progress_bar_health x="20" y="52" width="12" height="101" horz="0" min="0" max="100" pos="0">
+    <progress><window_name>op22_p1_scale_default_medium_health</window_name>
+      <texture>ui_scale_red_3</texture>
+    </progress>
+  </progress_bar_health>
+  <progress_bar_psy x="41" y="52" width="12" height="101" horz="0" min="0" max="100" pos="0">
+    <progress><window_name>op22_p1_scale_default_medium_psy</window_name>
+      <texture>ui_scale_green_3</texture>
+    </progress>
+  </progress_bar_psy>
+  <progress_bar_radiation x="62" y="52" width="12" height="101" horz="0" min="0" max="100" pos="0">
+    <progress><window_name>op22_p1_scale_default_medium_radiation</window_name>
+      <texture>ui_scale_yellow_3</texture>
+    </progress>
+  </progress_bar_radiation>
+  <progress_bar_rank x="20" y="22" width="10" height="141" horz="0" min="0" max="100" pos="0">
+    <progress>
+      <texture />
+    </progress>
+  </progress_bar_rank>
+  <exit_button x="2000" y="730" width="157" height="48" stretch="1">
+    <texture>ui_button_main02</texture>
+    <text x="-5" y="-7" font="graffiti19" r="238" g="153" b="26">ui_inv_exit</text>
+  </exit_button>
+  <action_sounds>
+    <snd_open>interface\inv_open</snd_open>
+    <snd_close>interface\inv_close</snd_close>
+    <snd_item_to_slot>interface\inv_slot</snd_item_to_slot>
+    <snd_item_to_belt>interface\inv_belt</snd_item_to_belt>
+    <snd_item_to_ruck>interface\inv_ruck</snd_item_to_ruck>
+    <snd_properties>interface\inv_properties</snd_properties>
+    <snd_drop_item>interface\inv_drop</snd_drop_item>
+    <snd_attach_addon>interface\inv_attach_addon</snd_attach_addon>
+    <snd_detach_addon>interface\inv_detach_addon</snd_detach_addon>
+    <snd_item_use>interface\inv_slot</snd_item_use>
+    <snd_exo_charge />
+    <snd_exo_discharge />
+  </action_sounds>
+  <inventory_slot_wnd>
+    <slot>
+      <slot_dragdrop x="370" y="16" width="126" height="80" cell_width="41" cell_height="37" rows_num="2" cols_num="3" show_condition_bar="1" condition_progress_bar="1">
+        <color_focused r="255" g="250" b="250" a="255" />
+        <color_selected r="16" g="245" b="54" a="255" />
+        <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+      </slot_dragdrop>
+    </slot>
+    <slot>
+      <slot_dragdrop x="530" y="16" width="126" height="80" cell_width="41" cell_height="37" rows_num="2" cols_num="3" custom_placement="0" show_condition_bar="1" condition_progress_bar="1">
+        <color_focused r="255" g="250" b="250" a="255" />
+        <color_selected r="16" g="245" b="54" a="255" />
+        <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+      </slot_dragdrop>
+    </slot>
+    <slot>
+      <slot_dragdrop x="370" y="232" width="313" height="96" cell_width="47" cell_height="44" rows_num="2" cols_num="6" custom_placement="0" show_condition_bar="1" condition_progress_bar="1">
+        <color_focused r="255" g="250" b="250" a="255" />
+        <color_selected r="16" g="245" b="54" a="255" />
+        <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+      </slot_dragdrop>
+    </slot>
+    <slot />
+    <slot>
+      <slot_dragdrop x="203" y="10" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="1">
+        <color_focused r="255" g="250" b="250" a="255" />
+        <color_selected r="16" g="245" b="54" a="255" />
+        <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+      </slot_dragdrop>
+    </slot>
+    <slot />
+    <slot>
+      <slot_dragdrop x="10" y="60" width="300" height="250" cell_width="150" cell_height="83" rows_num="3" cols_num="2" custom_placement="0" adjust_cells="1" use_full_scale_icon="true" full_scale_animation="$editor">
+        <outfit_image x="140" y="8" width="132" height="232" />
+        <color_focused r="255" g="250" b="250" a="255" />
+        <color_selected r="16" g="245" b="54" a="255" />
+        <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+        <battery_icon x="24" y="148" width="80" height="40">
+          <background x="0" y="0" width="80" height="40" a="90">
+            <texture stretch="1">ui_frame_very_small</texture>
+          </background>
+        </battery_icon>
+        <battery_charge_text x="9" y="212" width="110" height="10" stretch="1">
+          <texture>ui_inv_exo_power</texture>
+          <text align="c" x="0" y="-18" font="letterica16" r="240" g="217" b="182">ui_st_bc_desc</text>
+        </battery_charge_text>
+        <battery_charge_progress x="11" y="213" width="107" height="7" horz="1" min="0" max="100" pos="100">
+          <progress>
+            <texture>ui_inv_exo_power_progress</texture>
+          </progress>
+        </battery_charge_progress>
+      </slot_dragdrop>
+    </slot>
+    <slot />
+    <slot>
+      <slot_dragdrop x="20" y="10" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="1">
+        <color_focused r="255" g="250" b="250" a="255" />
+        <color_selected r="16" g="245" b="54" a="255" />
+        <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+      </slot_dragdrop>
+    </slot>
+    <slot />
+    <slot />
+    <slot>
+      <slot_dragdrop x="81" y="10" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="1">
+        <color_focused r="255" g="250" b="250" a="255" />
+        <color_selected r="16" g="245" b="54" a="255" />
+        <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+      </slot_dragdrop>
+    </slot>
+    <slot>
+      <slot_dragdrop x="142" y="10" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="1">
+        <color_focused r="255" g="250" b="250" a="255" />
+        <color_selected r="16" g="245" b="54" a="255" />
+        <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+      </slot_dragdrop>
+    </slot>
+    <slot>
+      <slot_dragdrop x="370" y="114" width="313" height="96" cell_width="47" cell_height="44" rows_num="2" cols_num="6" custom_placement="0" show_condition_bar="1" condition_progress_bar="1">
+        <color_focused r="255" g="250" b="250" a="255" />
+        <color_selected r="16" g="245" b="54" a="255" />
+        <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+      </slot_dragdrop>
+    </slot>
+    <slot>
+      <slot_dragdrop x="264" y="10" width="48" height="48" cell_width="24" cell_height="24" rows_num="2" cols_num="2" adjust_cells="1">
+        <color_focused r="255" g="250" b="250" a="255" />
+        <color_selected r="16" g="245" b="54" a="255" />
+        <color_suitable r="16" g="245" b="54" a="255" anim_time="2500" />
+      </slot_dragdrop>
+    </slot>
+  </inventory_slot_wnd>
+  <item_colors>
+    <default r="255" g="255" b="255" />
+    <slot r="180" g="255" b="180" />
+    <unavaliable r="255" g="100" b="100" />
+  </item_colors>
+  <gamepad_legend x="0" y="730" width="1024" height="30" spacing="5">
+    <auto_static x="0" y="0" width="22" height="30">
+      <window_name>am_use</window_name>
+      <text font="graffiti19" vert_align="c">ui_am_use</text>
+    </auto_static>
+    <auto_static x="0" y="0" width="22" height="30">
+      <window_name>am_actions</window_name>
+      <text font="graffiti19" vert_align="c">ui_am_actions</text>
+    </auto_static>
+    <auto_static x="0" y="0" width="22" height="30">
+      <window_name>am_info</window_name>
+      <text font="graffiti19" vert_align="c">ui_am_info_soc</text>
+    </auto_static>
+    <auto_static x="0" y="0" width="22" height="30">
+      <window_name>am_action</window_name>
+      <text font="graffiti19" vert_align="c">ui_am_take_all</text>
+    </auto_static>
+    <auto_static x="0" y="0" width="22" height="30">
+      <text font="graffiti19" vert_align="c">ui_mm_back_gp</text>
+    </auto_static>
+  </gamepad_legend>
+  <ui_c_navi_inventory>
+    <wnd_selector_info wnd="BagList" wnd_r="OutfitList" wnd_t="PistolList" />
+    <wnd_selector_info wnd="PistolList" wnd_l="" wnd_r="AutomaticList" wnd_t="" wnd_b="BagList" />
+    <wnd_selector_info wnd="AutomaticList" wnd_l="PistolList" wnd_r="BeltList" wnd_t="" wnd_b="BagList" />
+    <wnd_selector_info wnd="BeltList" wnd_l="AutomaticList" wnd_r="" wnd_t="" wnd_b="OutfitList" />
+    <wnd_selector_info wnd="OutfitList" wnd_l="BagList" wnd_r="" wnd_t="BeltList" wnd_b="" />
+  </ui_c_navi_inventory>
+</w>

@@ -1,0 +1,108 @@
+{
+  "test": "Wave23 a12 visible runtime input/focus probe",
+  "date": "2026-12-24",
+  "timezone": "+03:00",
+  "launch": "12:49:28",
+  "pid": 13180,
+  "game_binary": "C:\\project\\ОП-2.2. dev\\bin_ixray_wave23_candidate_a10\\xrEngine.exe",
+  "xrgame_sha256": "25C920542B5AA9EBA9791D13C86DAE1824ED654E65DD3965D0E1F24543554FF3",
+  "fsgame": "C:\\project\\ОП-2.2. dev\\fsgame_wave23_inputprobe_a12.ltx",
+  "fsgame_sha256": "37F57A5B81D66775114094917DEDEEED4803FC81D7111B08F1A9B7377A96054E",
+  "appdata": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave23_inputprobe_a12",
+  "arguments": "-r2 -fsltx fsgame_wave23_inputprobe_a12.ltx",
+  "native_loading": "PASS",
+  "visible_preview": "PASS",
+  "actual_keyboard_focus": "NOT PASS / unattended CUA path not established",
+  "focus_native_marker": "requested=0 minimized=0 old=1 effective=1 forced=1",
+  "focus_marker_line": 380,
+  "seed": {
+    "file": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave23_inputprobe_a12\\savedgames\\cave_probe.scop",
+    "bytes": 3939958,
+    "sha256_before": "B87201BC93A21386109E525D2EE365C5F40676B21AF4B07AE16F3BE3FB890634",
+    "sha256_after": "B87201BC93A21386109E525D2EE365C5F40676B21AF4B07AE16F3BE3FB890634",
+    "only_seed_in_savedgames": true
+  },
+  "preview": {
+    "line": 608,
+    "cse": 0.602753878,
+    "wrapper": 0.602753878,
+    "visual": "Root observed menu cold 60%"
+  },
+  "load": {
+    "file_line": 717,
+    "file_seconds": 2.702,
+    "objects": 33341,
+    "total_line": 910,
+    "total_ms": 12097,
+    "handoff_line": 911
+  },
+  "root_visual_observations": [
+    "Mouse actual menu selection, load and loading screen dismissal worked; game camera responded.",
+    "Normal CUA F5 twice, I, Esc yielded no game action or fresh save; Ctrl+Alt did not hide panel.",
+    "AX minimize click did not actually minimize; camera moved instead.",
+    "Alt+F4 clean closure."
+  ],
+  "input_limits": [
+    "Focus force branch marker exercised; does not establish keyboard gameplay action or physical keyboard failure.",
+    "No fresh save, reload, screenshot, true minimize/focus restoration test or full gameplay acceptance.",
+    "No fatal/assert; four known ge_destroy not found warnings on disconnect."
+  ],
+  "log": {
+    "filename": "ixray-2026.12.24-12.49.29-denis.log",
+    "bytes": 37595,
+    "sha256": "C1A60F8B5AA4A535F4ACE5EA42D8FD8F17F335DEFE8FC6C70355CC86AD0D8967",
+    "line_count": 927,
+    "last_write": "2026-12-24T12:51:47.8581620+03:00",
+    "markers": [
+      {
+        "line": 380,
+        "text": "~ [OP22 FOCUS] requested=0 minimized=0 old=1 effective=1 forced=1"
+      },
+      {
+        "line": 608,
+        "text": "~ [OP22 SAVE HEALTH] native save=cave_probe id=0 cse=0.602753878 wrapper=0.602753878"
+      },
+      {
+        "line": 611,
+        "text": "* Game Loading Timer: Started!"
+      },
+      {
+        "line": 708,
+        "text": "* 24708 spawn points are successfully loaded"
+      },
+      {
+        "line": 710,
+        "text": "* 33341 objects are successfully loaded"
+      },
+      {
+        "line": 717,
+        "text": "* Game cave_probe is successfully loaded from file '_appdata_ixray_wave23_inputprobe_a12\\savedgames\\cave_probe.scop' (2.702s)"
+      },
+      {
+        "line": 910,
+        "text": "* Game Loading Timer: Finished for 12097 ms"
+      },
+      {
+        "line": 911,
+        "text": "~ [OP22 LOADING] native renderer handoff, OP input lifecycle preserved"
+      }
+    ],
+    "last_lines": [
+      "* loading script callback_hit.script",
+      "- Disconnect",
+      "* loading script callback_drop.script",
+      "!SV:ge_destroy: [1249] not found on server",
+      "!SV:ge_destroy: [1951] not found on server",
+      "!SV:ge_destroy: [1953] not found on server",
+      "!SV:ge_destroy: [2199] not found on server",
+      "- Destroying level",
+      "* [ D3D ]: textures[344908 K]",
+      "DestroySingleton::RefCounter: 0",
+      "DestroySingleton::RefCounter: 0",
+      "DestroySingleton::RefCounter: 0",
+      "Config-file [_appdata_ixray_wave23_inputprobe_a12\\user.ltx] saved successfully",
+      "Destroying Direct3D..."
+    ]
+  },
+  "process": "absent 12:51:53.099; orderly exit"
+}

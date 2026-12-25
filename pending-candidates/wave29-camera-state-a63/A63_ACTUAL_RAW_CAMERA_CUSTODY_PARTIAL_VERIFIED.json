@@ -1,0 +1,168 @@
+{
+  "status": "PARTIAL_ACTUAL_CAMERA_ORIGINAL_PICKUP_TASKS_AND_RAW_NATIVE_CUSTODY_PASS_ZERO_GUARD_MISASSUMPTION_BEFORE_SCHEDULER_TEST",
+  "manifest_sha256": "b9d0de38604c2d65c99d4e2d6dd2888bea57d81205451eb15474b97317d63519",
+  "runtime_receipts": {
+    "stage": {
+      "path": ".local/reports/runtime/wave29-cameraprobe-a63-stage.json",
+      "sha256": "d270af91ca739c0a1f8abf4b94cba50bc25ee3a32f1af850cc5726008ba50ccb"
+    },
+    "launch": {
+      "path": ".local/reports/runtime/wave29-cameraprobe-a63-launch.json",
+      "sha256": "8973cc99c3a480dfdd3b3e6aad8fd30c9781c0a053f407e7578182cbdc2a18a9"
+    },
+    "run-status": {
+      "path": ".local/reports/runtime/wave29-cameraprobe-a63-run-status.json",
+      "sha256": "fd6ff3e1b0d1334a9bfd0ff32696376733d333eaf87598c0d354e6221b7dccc0"
+    }
+  },
+  "native_runtime": {
+    "pid": 19444,
+    "started": "2026-12-24T22:50:55.4055035+03:00",
+    "finished": "2026-12-24T22:53:22.8239733+03:00",
+    "exit_code": 0,
+    "natural_exit": true,
+    "official_frames": 300,
+    "official_errors": 0
+  },
+  "probe": {
+    "sha256": "6548d1fc3636d9e78bbd0f1a816da3820062d104ad03048c0434598c1717a2c6",
+    "bytes": 10729,
+    "terminal": "CAMERAPROBE_DONE PARTIAL reason=invalid_camera_condition_or_ammo camera=39224 spawn=true update=false native_showing=false native_hidden=false callback_showing=0 callback_hidden=0 flags_same=true release_ok=true cleanup=0 no_fire=true spawn_count=1 binder_updates=0 custody_same=false ammo=nil binder_load=0 held_updates=0 active_updates=0 posthide_updates=0 held_span_ms=0 active_span_ms=0 posthide_span_ms=0",
+    "native_camera_id": 39224,
+    "native_spawn_count": 1,
+    "binder_virtual_load": 0,
+    "native_state_initial_hidden": 6,
+    "original_tasks_actual": {
+      "foto_ohota_start": true,
+      "foto_ohota_objectives": 110,
+      "foto_anomaly_objectives": 14,
+      "task_states": "both original task.in_progress",
+      "photo_outcomes_unchanged": true
+    },
+    "scheduled_updates_observed": 0,
+    "show_hide_actions_dispatched": false
+  },
+  "native_log": {
+    "name": "ixray-2026.12.24-22.50.57-denis.log",
+    "sha256": "e34a87ee2ae816fe2a9f93d33f98fc58cb3e07b3a460d4dae2434d6178d9e700",
+    "bytes": 33006
+  },
+  "native_csv": {
+    "sha256": "b92e494a01f5f4000308377ae9b30abe5f85aa68ad44bdb5d57066e36b6ed05d",
+    "rows": 300
+  },
+  "actual_saved_records": {
+    "\u0424\u043e\u0442\u043e \u0430\u043d\u043e\u043c\u0430\u043b\u0438\u0439.scop": {
+      "sha256": "697f4f17a01b69a64b4b1d8b5244786d5c4386bcf6f3e6f66461cbe96877d879",
+      "bytes": 3893867,
+      "objects": 32798,
+      "camera_count": 1,
+      "camera": [
+        {
+          "id": 39224,
+          "section": "wpn_fot",
+          "name": "wpn_fot39224",
+          "parent": 0,
+          "v137": 137,
+          "state_packet_sha256": "3268189006ed5568396d49e7464b2f5e18b6e89740437e766beddcf324b0a861",
+          "weapon_state_hex": "00000a00000003000000000000a04100000000",
+          "weapon_update_hex": "ff000a00000000000300000000a0410000000000",
+          "weapon_state_decoded": [
+            0,
+            10,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            20.0,
+            0,
+            0,
+            0
+          ],
+          "weapon_update_decoded": [
+            255,
+            0,
+            10,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            20.0,
+            0,
+            0,
+            0
+          ],
+          "native_magazine_state": 10,
+          "native_magazine_update": 10,
+          "native_chamber_state": 0,
+          "native_chamber_update": 0,
+          "native_update_condition_quantized": 255,
+          "client_condition_f32_offset3": 1.0,
+          "client_raw_hex": "0221080000803f0100000000000a000000000000000000000000000000803f0000000000000000010000000000",
+          "native_slot": {
+            "raw_hex": "0821",
+            "type": 1,
+            "slot": 2,
+            "base": 2,
+            "client_data_bytes": 45
+          }
+        }
+      ]
+    },
+    "all.scop": {
+      "sha256": "3e9704dedc4ae516e87b627f202d4987cf82ed5460c5713da675307fa45c3a18",
+      "bytes": 4090208,
+      "objects": 36967,
+      "camera_count": 0,
+      "camera": []
+    }
+  },
+  "decoder_source_sha256": {
+    "native_structural_v137": "c711809a9d3b234dbadaa9e58944d236e2fae5c4301c55b36362bc117bdb696f",
+    "v137_weapon_layout": "2f285895a57d5ead84a52b794ecd5bb1886d5f8c460dd91e6fc0754bcfa1821a",
+    "actual_wave29_lzo": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b"
+  },
+  "authored_config": {
+    "sha256": "99d40788d1b66823e9783e07ebe7eeb516d792e382c68ac055fb90f9e63162db",
+    "fields": {
+      "ammo_current": {
+        "line": 17,
+        "value": 10
+      },
+      "ammo_elapsed": {
+        "line": 18,
+        "value": 0
+      },
+      "ammo_mag_size": {
+        "line": 20,
+        "value": 10
+      },
+      "startup_ammo": {
+        "line": 90,
+        "value": 10
+      }
+    }
+  },
+  "native_getter_source_sha256": {
+    "script_game_object_script2.cpp": "114f87c527be54bcf1558565ec3af53f7c7e9d364675118028e52e005b879f3f",
+    "script_game_object.cpp": "e68b68dc97295cf0b3f0b5655c7aa970d5567d9e59de9b2acb8895db9007906e",
+    "inventory_item.cpp": "dfa270fe97b0afcae245f205fa9820b40362e1c3b7c43ee3f37d34e455a1c3ce",
+    "inventory_item_object.cpp": "b9a68f9f858a298c76a76dd2729e08ad3f4ee75ea352904d37ac956dae262818"
+  },
+  "native_getter_anchors": [
+    "script_game_object_script2.cpp:103 condition; 180 get_ammo_in_magazine",
+    "script_game_object.cpp:533-540 native cast_weapon/GetAmmoElapsed; 856-864 inventory condition",
+    "inventory_item_object.cpp:177-180 client CPhysicItem prefix then CInventoryItem::save",
+    "inventory_item.cpp:871-874 native u16 place then condition float"
+  ],
+  "diagnosis": "Probe line154 requires ammo==0, but authentic acquisition autosave native STATE/UPDATE magazine10, condition1, physical slot2 actual, and original binder virtual load0 independently. The native Lua method is bound and returned to guard; no evidence of missing API, scheduler or Show/Hidden callback failure since guard stopped before any action/tick. Record actual finite native baseline and invariant separately from virtual load; do not alter camera/game state. Exact live getter number at failed branch not logged, raw autosave confirms 10 at saved checkpoint; subsequent passive rerun must log actual getter and verify unchanged.",
+  "limits": [
+    "No native scheduled update metrics assessed, no Show/Hidden transitions tested, no original full photo progression, no camera move or game fixes claimed.",
+    "Actual original task guard and raw save scoped only; no claim exact legacy startup behavior solely from new save. Original parity agent separate.",
+    "No active changes, inputs, launch or stage; separate native runtime receipt owner runner."
+  ]
+}

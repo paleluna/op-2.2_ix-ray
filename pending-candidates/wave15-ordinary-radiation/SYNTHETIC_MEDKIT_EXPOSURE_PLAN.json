@@ -1,0 +1,39 @@
+{
+  "tag": "radmed01",
+  "input": "op22_ordinary_rad_radmed01_seed",
+  "appdata": "_appdata_ixray_ordinary_rad_radmed01",
+  "scripts": "_op22_ordinary_rad_scripts_radmed01",
+  "config": "_op22_ordinary_rad_configs_radmed01",
+  "fsgame": "fsgame_ordinary_rad_radmed01.ltx",
+  "fsgame_sha": "d0cb0f735e9813c74dbebc48233f198c52009af38b5422d5beeb68998d1da40a",
+  "seed_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "raw_seed_hp": 0.39644449949264526,
+  "raw_seed_actor_owned": {
+    "1": "device_torch",
+    "2": "device_pda",
+    "39450": "wpn_pm"
+  },
+  "schema": "ed00c47735ec6d62f46c8b513766305cfd4183c0f229bab5114585c53107aab8",
+  "payload_hashes": {
+    "binders/bind_actor.script": "c8dcf8c89af3d1d4ba205882b567766caa195b80bd37216ee97281a52b1d8a0a",
+    "op22_ordinary_radiation_probe.script": "345236e4433d9699fdf466d7996093d95416cd4d3ef794f6447940e747e8e568"
+  },
+  "build": {
+    "stage_sha": "326945eb68b1dbe47f3ea1e0b481b283103954718cab0bf1a4f484f1032cf1d1",
+    "verified_sha": "df7ed2107db8bfc64d6564e9e6f05bf28b99c443fa997b04df620b7599e285dd",
+    "engine_sha": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "game_sha": "5e774e941ab49687635189aa1c530ee571e90bf5d0e410c70cb8929d03590c25",
+    "lua_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c"
+  },
+  "no_game_launch": true,
+  "synthetic_medkit_option": true,
+  "medkit_config_sha": "4151dace6568a89e93018e1be7141aa1d2278d67afae72617882829e0f4b32c4",
+  "medkit_native_source_sha": {
+    "ActorInput.cpp": "fe2ba117831feabfb42291b69c41a197a1f62758a223802efbe4bdc3ad8f0ebd",
+    "Inventory.cpp": "93811dcf22bb7d778ebf203f1190566a3f2b41e439f732e7a96978a178cea88f",
+    "eatable_item.cpp": "769e184e82b509bd7f001d4504af3fc68bb2517e8b74e34265821a68d6380ee9",
+    "ActorCondition.cpp": "76d0268f13775279292edd1ea4a98fb32ac19b5f60c0da0f4774b22f15b4a413",
+    "EntityCondition.cpp": "a1904961250df9188420935012d8df56d0c442ed641b9c1f474896511b783cc9"
+  },
+  "gate": "synthetic medkit only native HP>.30 and <=.52 after unchanged hazard/physical-input guard; native health >.52 before radiation source spawn; .50 minimum throughout actual windows, rad <.12, safe no hits/bleeding/hostile nearby/anomaly, no actor movement/setters"
+}

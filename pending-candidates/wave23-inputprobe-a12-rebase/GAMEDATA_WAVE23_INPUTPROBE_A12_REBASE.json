@@ -1,0 +1,17 @@
+{
+  "scope": "a12 visible input probe only; never default or actual gamedata",
+  "source_file": "gamedata/configs/system.ltx",
+  "source_config_alias": "_op22_wave23_previewtest_configs_a10",
+  "source_sha256": "07bf263c58114c4f0d6bdfe7db983d27421802ded6049a99a0f3d59905fd471a",
+  "after_sha256": "1efc33ac111b65f112d6800144cc5f5f5aee5f2e6260f6361be63a245820f8ab",
+  "patch_sha256": "69aae604d3b0d0dbb51bf13d46aefbb58acdbe4a6a5b0dec26527235d1687fa7",
+  "exact_forward_reverse_pass": true,
+  "only_inserted_lines": [
+    "legacy_buffered_keyboard = true ; Isolated opt-in: ordered accepted SDL keyboard transitions.",
+    "legacy_window_focus = true ; Isolated opt-in: native application focus lifecycle."
+  ],
+  "original_patch_sha256": {
+    "op22-gamedata-legacy-buffered-keyboard.patch": "1c3723cf0a05b90dc9ca4d4946319c67295309f48f41154b55d111265fb2185e",
+    "op22-gamedata-legacy-window-focus-after-keyboard.patch": "708d2f7188ba51046868b3e6398c4fd0297b5c28991b64564bc6937560962bef"
+  }
+}

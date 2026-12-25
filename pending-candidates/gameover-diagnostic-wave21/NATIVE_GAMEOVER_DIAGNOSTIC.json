@@ -1,0 +1,35 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "6e95e5f585e18b577d1ff3403bba676d38e069f1b15f557ac4189e998c772cb9",
+  "requires_native_patches": [
+    {
+      "name": "legacy-item-in-slot-object",
+      "manifest_sha256": "32f03b30824270fa0af94b25d4cc93d2a4fd8efca4f2610161e6070a6c34a89d",
+      "patch_sha256": "351d8bb60f51533b069db5217e7f173c22a263e3bf8f0da9ae9702d1b71cba14"
+    }
+  ],
+  "files": [
+    {
+      "file": "src/xrGame/ui/UIGameTutorial.h",
+      "before_sha256": "b7540e05903172dcdbd05895f33ad693bd834c51b9d9fc5382a710db016cabc1",
+      "after_sha256": "8b6d461189ca7f649caedd16b5cc283b1728cdf7cba6d2421829bfe207c76e38"
+    },
+    {
+      "file": "src/xrGame/Actor.cpp",
+      "before_sha256": "3ec634938f98804a0a1e66829cfa99a95f95351062335381032472df0e8f7fb1",
+      "after_sha256": "9727efbe1cb7d69c25e300ea201f64c11e24a5b883917f6c3c489f08b53cb993"
+    },
+    {
+      "file": "src/xrGame/level_script.cpp",
+      "before_sha256": "4f3f309dbde76a458f73bebc89b73f5eb21b955d269b1a746341be656ef18d1f",
+      "after_sha256": "3e66f58134f0009288e9339908cdf1ce5d2bf410757a8029f9bc3a3ef50f2f5f"
+    },
+    {
+      "file": "src/xrGame/ui/UIGameTutorial.cpp",
+      "before_sha256": "439cc21f220bea9428ba137b2ce69c9d362b8ec43912eb8544b1375182e59f18",
+      "after_sha256": "01d0462f38499efbcfe4402cf047ec8959bcabb7f44def879cdc1e4f2ca2461f"
+    }
+  ],
+  "scope": "Diagnostic-only existing OP legacy_loading_pause opt-in + game_over. Source inserts bounded one-shot lifecycle logs (Die/request/guard/attach/render admitted or suppressed/actual child visibility/timer/stop/destroy), no render/state/input/timing/callback semantics changes. Static pointer tracks first frame render owner identity without dereference. No user game edits.",
+  "status": "EXACT_SOURCE_PREIMAGE_AND_POSTIMAGE_CREATED_UNBUILT_NOT_RUNTIME_VERIFIED"
+}

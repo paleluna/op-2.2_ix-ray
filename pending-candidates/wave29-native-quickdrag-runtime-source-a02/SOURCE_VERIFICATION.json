@@ -1,0 +1,101 @@
+{
+  "status": "SOURCE_ONLY_ACTUAL_LUA_SYNTAX_AND_GENUINE_RAW_SEED_PASS_NO_NATIVE_LAUNCH",
+  "native_driver_manifest_sha256": "5d0821b88f40e486ac7e1f59a1f7e23ea5c3465c9212da6c767302e3148b6a8e",
+  "source_candidate_v1_manifest_sha256": "6fd9fb560306ca5d82c53336bb637b460d1fd84754df0dd81f0cbdb2754c71ee",
+  "actual_materialized_pure_P1_base": {
+    "scripts": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave29_p1_ui_normal_scripts_a01",
+    "configs": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave29_p1_ui_normal_configs_a01",
+    "script_count": 704,
+    "config_count": 5319,
+    "sorted_json_hashes_exact": true
+  },
+  "actual_selected_lua_dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "all_10_fixture_lua_syntax": [
+    {
+      "path": "cold/___ixr_engine_callbacks.postimage.script",
+      "sha256": "98fecc9ae7a6531242ca4862d6237371f944eff150cab8bd04c96959462796e1",
+      "actual_lua_syntax": 0
+    },
+    {
+      "path": "cold/autopause.postimage.script",
+      "sha256": "732385f5ae60974be38531cd2a23b26ed937e71e23f4bc90e0394305146d8067",
+      "actual_lua_syntax": 0
+    },
+    {
+      "path": "cold/binders_bind_actor.postimage.script",
+      "sha256": "7b697790a39a170129cdecfa859cbac02cdee118bdaa7674f1be3e88424a16d7",
+      "actual_lua_syntax": 0
+    },
+    {
+      "path": "cold/op22_quickdrag_autopause.script",
+      "sha256": "58b0746e99a3d30aff29425cb8ea22329035158db5c8c7f1b63743f5298fc6bc",
+      "actual_lua_syntax": 0
+    },
+    {
+      "path": "cold/op22_quickdrag_runtime.script",
+      "sha256": "788977cc3548bc7ed41999d44c0a86b87155d06034c3b8733dd49cce697afc49",
+      "actual_lua_syntax": 0
+    },
+    {
+      "path": "warm/___ixr_engine_callbacks.postimage.script",
+      "sha256": "98fecc9ae7a6531242ca4862d6237371f944eff150cab8bd04c96959462796e1",
+      "actual_lua_syntax": 0
+    },
+    {
+      "path": "warm/autopause.postimage.script",
+      "sha256": "732385f5ae60974be38531cd2a23b26ed937e71e23f4bc90e0394305146d8067",
+      "actual_lua_syntax": 0
+    },
+    {
+      "path": "warm/binders_bind_actor.postimage.script",
+      "sha256": "7b697790a39a170129cdecfa859cbac02cdee118bdaa7674f1be3e88424a16d7",
+      "actual_lua_syntax": 0
+    },
+    {
+      "path": "warm/op22_quickdrag_autopause.script",
+      "sha256": "f9c47e240b2d7090425bcbd0f87c0d794e5afcf53ce41212385378bd869c18dd",
+      "actual_lua_syntax": 0
+    },
+    {
+      "path": "warm/op22_quickdrag_runtime.script",
+      "sha256": "3cc3d5e12926d8d4e73dca1375a9885247793aeb1e3dadbd5e25d403d767d2c5",
+      "actual_lua_syntax": 0
+    }
+  ],
+  "actual_23_original_v1_payloads_identical": true,
+  "exact_source_projection_both_modes": true,
+  "in_memory_trace_model_ONLY": {
+    "pass": {
+      "frame": 140,
+      "trace_sha256": "a5eca611b3db7f61fb6a385347152532afb76c5ca64f9c757af8b9b62e170b39",
+      "marker_count": 48,
+      "log_prefix_sha256": "cf45bed5be7b42d43a15f7b236b51100ad63daf205d67c0876cff5c78a9adb83",
+      "expected_refs": [
+        "medkit",
+        "bandage",
+        "energy_drink",
+        "beer_a",
+        null
+      ],
+      "save_token": "OP22_QUICKDRAG_SAVE_A01 140 a5eca611b3db7f61fb6a385347152532afb76c5ca64f9c757af8b9b62e170b39"
+    },
+    "negative_cases": {
+      "missing_final_transport": "incomplete/duplicate native trace",
+      "duplicate_final": "incomplete/duplicate native trace",
+      "wrong_source": "wrong real source ID/coordinates",
+      "wrong_hover": "missing native selected/capture/target/ref proof",
+      "wrong_held": "native driver/transport interleave mismatch",
+      "same_native_frame": "native frame not strictly distinct",
+      "explicit_inconclusive": "native fixture error",
+      "missing_drag": "incomplete/duplicate native trace",
+      "interleaved_out_of_order": "native driver/transport interleave mismatch",
+      "unknown_marker": "unexpected native driver marker: UNEXPECTED"
+    },
+    "actual_runtime": false
+  },
+  "actual_raw_seed_receipt_sha256": "b58d526634b19b4e05284aaedaf11467e93cbd01cfdf588a057b463ef3349192",
+  "official_gate_schema_verified_from_existing_native_runner_status": true,
+  "official_gate_missing_receipt_model_reject": true,
+  "active_source_or_game_modified": false,
+  "native_build_or_launch": false
+}

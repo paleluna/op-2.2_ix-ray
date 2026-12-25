@@ -1,0 +1,61 @@
+{
+  "status": "PARTIAL before trade UI/offer/cancellation; root-authorized early stop exact isolated PID; no official frame result",
+  "stage_receipt_sha256": "fff7cb2d7bae6a4b9b6f0eb8888f51abf4bea19352c19300dde10ce5317e17ec",
+  "launch_sha256": "90c309e0b8435e9c8e7d8899183548f8b7d7737039365925fec3692e60276098",
+  "waiter_status_sha256": "6da693cb14597935bbc09f9200d8066c8d063e1099ed9292e5b225a7cb39c522",
+  "waiter_status_raw": {
+    "pid": 23308,
+    "started": "2026-12-24T22:58:47.9267787+03:00",
+    "finished": "2026-12-24T23:00:35.0026039+03:00",
+    "elapsed_seconds": 107.0758252,
+    "exit_code": -1,
+    "natural_exit": true,
+    "launch_sha256": "90c309e0b8435e9c8e7d8899183548f8b7d7737039365925fec3692e60276098",
+    "source_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "copy_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "normal_a01_empty": true,
+    "remaining_engine_pids": [],
+    "save_files": [
+      {
+        "name": "trade_probe_seed.scop",
+        "bytes": 3933410,
+        "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+      }
+    ]
+  },
+  "waiter_natural_label_override": "raw waiter labels all exits natural, but early verified exact PID Stop-Process receipt proves externally terminated; do not treat as natural or PASS",
+  "early_stop_receipt_sha256": "f99e802036be9f24dcd475d18584d001ca48abb02cf74026d744534d91d84e82",
+  "early_stop": {
+    "status": "terminated_after_fixture_PARTIAL",
+    "pid": 23308,
+    "exact_exe": "C:\\project\\\u041e\u041f-2.2. dev\\bin_ixray_wave27b_script_dialog_stop_candidate_a01\\xrEngine.exe",
+    "exact_commandline": "\"C:\\project\\\u041e\u041f-2.2. dev\\bin_ixray_wave27b_script_dialog_stop_candidate_a01\\xrEngine.exe\" -fsltx fsgame_wave28_tradeprobe_a60.ltx -r2 -autotest -autotest_warmup 9000 -autotest_frames 300 -autotest_timeout 420 -autotest_hash -autotest_shot 150 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(trade_probe_seed/single/alife/load) client(localhost)",
+    "started": "2026-12-24T22:58:47.9267787+03:00",
+    "stop_requested": "2026-12-24T23:00:34.6685972+03:00",
+    "finished": "2026-12-24T23:00:35.0024716+03:00",
+    "method": "verified exact PID Stop-Process",
+    "close_main_window_available": false,
+    "launch_sha256": "90c309e0b8435e9c8e7d8899183548f8b7d7737039365925fec3692e60276098",
+    "terminal_probe_sha256": "644e9fdbf8bb6d761f7394a64e3a89fd76bdef2f419eb7ef07b9c0b117b86ea5",
+    "terminal_probe_file": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave28-tradeprobe-a60-terminal-partial.probe",
+    "terminal": [
+      "A55_TRADE_DONE PARTIAL_PARTIAL reason=[string \"op22_a55_native_trade\"]:328: actual native candidate approach unsafe | stack traceback: | \t[C]: in function 'assert' | \t[string \"op22_a55_native_trade\"]:328: in function 'step' | \t[string \"op22_a55_native_trade\"]:459: in function <[string \"op22_a55_native_trade\"]:459> | \t[C]: in function 'xpcall' | \t[string \"op22_a55_native_trade\"]:459: in function 'tick' | \t[string \"bind_actor\"]:365: in function 'f' | \t[string \"autopause\"]:65: in function <[string \"autopause\"]:64> stage=1 cancellation=false sale=false buyback=false native_save=false native_ui_only=true"
+    ],
+    "seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "no_named_save": true,
+    "no_trade_actions": true,
+    "official_frame_result": "not completed; do not claim official300/0/natural PASS",
+    "remaining_engine_pids": []
+  },
+  "terminal_probe_sha256": "644e9fdbf8bb6d761f7394a64e3a89fd76bdef2f419eb7ef07b9c0b117b86ea5",
+  "terminal_probe_lines": [
+    "ACTOR_FLAGS_BEFORE x_first_run=true,zvezdochet_talk_start=true,kordon_doctor_dialog_start=false,arhara_shaxter_start=false,open_door_sidor=false,esc_kill_bandits_quest_kill=false,tutorial_wounded_give_info=false,escape_trader_sidor=false,esc_serious_talk=false,escape_blockpost_case_done=false,agroprom_military_case=false",
+    "STAGED_SAME_LEVEL_APPROACH exact_saved_npc=5356 name=esc_wolf node=52333 pos=-200.2000,-19.8781,-135.1000 natural_traversal=false",
+    "A55_TRADE_DONE PARTIAL_PARTIAL reason=[string \"op22_a55_native_trade\"]:328: actual native candidate approach unsafe | stack traceback: | \t[C]: in function 'assert' | \t[string \"op22_a55_native_trade\"]:328: in function 'step' | \t[string \"op22_a55_native_trade\"]:459: in function <[string \"op22_a55_native_trade\"]:459> | \t[C]: in function 'xpcall' | \t[string \"op22_a55_native_trade\"]:459: in function 'tick' | \t[string \"bind_actor\"]:365: in function 'f' | \t[string \"autopause\"]:65: in function <[string \"autopause\"]:64> stage=1 cancellation=false sale=false buyback=false native_save=false native_ui_only=true"
+  ],
+  "seed_unchanged": true,
+  "no_native_trade_action": true,
+  "no_named_save": true,
+  "normal_a01_pristine": true,
+  "limits": "Actual approach to exact NPC5356 was unsafe (line328 combines distance and all hazard margins). No actual trade window or sale/cancel. No forced hazard bypass; revise fixture approach observation only before retry."
+}

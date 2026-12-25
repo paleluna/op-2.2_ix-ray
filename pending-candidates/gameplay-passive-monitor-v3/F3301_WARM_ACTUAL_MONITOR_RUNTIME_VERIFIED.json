@@ -1,0 +1,163 @@
+{
+  "status": "ACTUAL_F3301_WARM_SCOPED_PASSIVE_MONITOR_PASS",
+  "pid": 19436,
+  "official_run_receipt": ".local\\reports\\runtime\\wave29-full33-f3301-warm-a01-run-status.json",
+  "official_receipt_sha256": "e2014a1b536c2cd33894a01ed9e1d37893925321529a52a0fbebdf5bcf560841",
+  "native_log_sha256": "95c7b5a0f509e70d0ca2ce4b78052a1b702ba981c7769936255d4e2344e8b678",
+  "native_phase_probe_sha256": "bbf380858fd4fa6502214a0ab421781b4d0bbb916532d902813f409c36fc5098",
+  "monitor_source_sha256": "416c5a65505c226def0d0a560757902eaba4e32ef1fbb86214cf4b25d49f78a8",
+  "local_session": ".local\\reports\\runtime\\gameplay-monitor\\ixray-monitor-20261224T214256Z-pid19436-50fae24d",
+  "exact_payload_sha256": {
+    "events.jsonl": "24eb68912a84febecc010b777e73f12dbc8996537963f6e7c442527fb7263a55",
+    "samples.csv": "e133dee88dbc1e358fdfce5486d64dd332026390f98ac13451c3c0c487d3ff59",
+    "session.json": "2e4998f13e4d90df3183d615b561a9f98ed02930936c58aa71496537d6a6ff16",
+    "summary.json": "35977c2e9f9b481f8b47684f37815068786d85428632d47048e4e1667451e28c"
+  },
+  "samples": 26,
+  "elapsed_s": 125.01,
+  "zero_unread_bytes": true,
+  "authored_abort_count": 0,
+  "native_official": {
+    "natural_exit": true,
+    "exit_code": 0,
+    "frames": 300,
+    "errors": 0,
+    "elapsed_seconds": 147.5826025
+  },
+  "actual_counter_ranges": {
+    "private_bytes": {
+      "min": 3662237696,
+      "max": 3681619968,
+      "first": 3667582976,
+      "last": 3681374208
+    },
+    "working_set_bytes": {
+      "min": 3399057408,
+      "max": 3418529792,
+      "first": 3405889536,
+      "last": 3418529792
+    },
+    "handles": {
+      "min": 585,
+      "max": 595,
+      "first": 593,
+      "last": 585
+    },
+    "threads": {
+      "min": 76,
+      "max": 83,
+      "first": 83,
+      "last": 76
+    }
+  },
+  "classified_error_resource_counts": {
+    "monitor_started": 1,
+    "log_found": 1,
+    "error": 8,
+    "error_context": 187,
+    "resource": 32,
+    "save_load": 5,
+    "monitor_stopped": 1
+  },
+  "distinct_error_resource_lines": {
+    "! SpawnManager: failed to spawn [30_mm_mgun] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf": 1,
+    "! SpawnManager: failed to spawn [lightning] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\physics\\lightning.ogf": 1,
+    "! SpawnManager: failed to spawn [medwed_small] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\monsters\\medwed\\mutant_medwed_small.ogf": 1,
+    "! SpawnManager: failed to spawn [playboy12_7] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\dynamics\\devices\\item_delp1.ogf": 1,
+    "! SpawnManager: failed to spawn [stationary_gauss_turret] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf": 1,
+    "! SpawnManager: failed to spawn [stationary_mgun] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf": 1,
+    "! SpawnManager: failed to spawn [stationary_turret] visual not found: c:\\project\\ОП-2.2. dev\\gamedata\\meshes\\weapons\\wpn_pkm_trenoga.ogf": 1,
+    "! Can't load nvapi64.dll": 1,
+    "! Bumpmap texture not found": 26,
+    "! Detail texture not found": 6
+  },
+  "baseline_resource_summary_sha256": "470d09f4dba96c2fb24738d0d2dbbbd13292bbb2751b8636e7d8a56e4bacccc3",
+  "all_prior_exact_catalog_texture_shader_warning_names_and_counts_match": true,
+  "actual_atlas_phase_counts": [
+    {
+      "phase": "world_start",
+      "frame": 133,
+      "profile": "default_hud",
+      "path": "op22_skin/huds/default_hud/textures/ui/ui_hud",
+      "regions": 84
+    },
+    {
+      "phase": "world_start",
+      "frame": 149,
+      "profile": "default_hud",
+      "path": "op22_skin/huds/default_hud/textures/ui/ui_hud",
+      "regions": 84
+    },
+    {
+      "phase": "hud_choose",
+      "frame": 340,
+      "profile": "default_hud",
+      "path": "op22_skin/huds/default_hud/textures/ui/ui_hud",
+      "regions": 84
+    },
+    {
+      "phase": "inv_choose",
+      "frame": 395,
+      "profile": "default_hud",
+      "path": "op22_skin/huds/default_hud/textures/ui/ui_hud",
+      "regions": 84
+    },
+    {
+      "phase": "resolve",
+      "frame": 439,
+      "profile": "default_hud",
+      "path": "op22_skin/huds/default_hud/textures/ui/ui_hud",
+      "regions": 84
+    },
+    {
+      "phase": "menu_return",
+      "frame": 459,
+      "profile": "default_hud",
+      "path": "op22_skin/huds/default_hud/textures/ui/ui_hud",
+      "regions": 84
+    },
+    {
+      "phase": "world_after_cancel",
+      "frame": 475,
+      "profile": "default_hud",
+      "path": "op22_skin/huds/default_hud/textures/ui/ui_hud",
+      "regions": 84
+    },
+    {
+      "phase": "hud_choose",
+      "frame": 651,
+      "profile": "default_hud",
+      "path": "op22_skin/huds/default_hud/textures/ui/ui_hud",
+      "regions": 84
+    },
+    {
+      "phase": "inv_choose",
+      "frame": 706,
+      "profile": "default_hud",
+      "path": "op22_skin/huds/default_hud/textures/ui/ui_hud",
+      "regions": 84
+    },
+    {
+      "phase": "resolve",
+      "frame": 750,
+      "profile": "default_hud",
+      "path": "op22_skin/huds/default_hud/textures/ui/ui_hud",
+      "regions": 84
+    },
+    {
+      "phase": "menu_return",
+      "frame": 769,
+      "profile": "advancer",
+      "path": "op22_skin/huds/advancer/textures/ui/ui_hud",
+      "regions": 81
+    },
+    {
+      "phase": "world_after_apply",
+      "frame": 785,
+      "profile": "advancer",
+      "path": "op22_skin/huds/advancer/textures/ui/ui_hud",
+      "regions": 81
+    }
+  ],
+  "scope": "Late by 21 s, 125 s sampled. Exact 2/3 gateoff baseline and Full33 actual native roster18/15 separate. Native warm behavioral marker and atlas phase counts only; independent trade/runner raw custody, visual exact, cold and other cases remain separate. No optimization, no leak/performance conclusion, no state writes or intervention."
+}

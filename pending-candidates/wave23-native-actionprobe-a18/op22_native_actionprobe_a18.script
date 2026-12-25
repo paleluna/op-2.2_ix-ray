@@ -1,0 +1,295 @@
+-- Wave23 a18 isolated native game-action probe. Static allowlist, no OS input.
+local APP="_appdata_ixray_wave23_actionprobe_a18"
+local SCRIPTS="_op22_wave23_actionprobe_scripts_a18"
+local CONFIG="_op22_wave23_actionprobe_configs_a18"
+local MARK=APP.."/op22_actionprobe_a18.probe"
+local run={phase="init",done=false,started=false,ticks=0,stable=0,pressed={},inventory="NOT_RUN",movement="NOT_RUN"}
+local ALLOW={kINVENTORY=true,kFWD=true}
+local function norm(s)
+    if type(s)~="string" then return "" end
+    s=s:gsub("\\","/"):lower():gsub("/+$","")
+    while s:sub(1,2)=="./" do s=s:sub(3) end
+    return s
+end
+local function guard()
+    local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+    local function exact(n,rel)
+        if not fs:path_exist(n) then return false end
+        local p=norm(fs:update_path(n,""))
+        return p==rel or (root~="" and p==root.."/"..rel)
+    end
+    return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and
+        exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and
+        exact("$screenshots$",APP.."/screenshots") and exact("$logs$",APP.."/logs") and
+        exact("$game_settings$",APP.."/settings") and save_extension()==".scop"
+end
+local function emit(s)
+    assert(guard(),"action probe alias refused")
+    local f=assert(io.open(MARK,"a"));f:write(s.."\n");f:close()
+end
+local function now() return device().dwtime_continual end
+local function frame() return device().frame end
+local function finite(n) return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function point(a)
+    local p=a:position();if not p or not finite(p.x) or not finite(p.y) or not finite(p.z) then return end
+    return {x=p.x,y=p.y,z=p.z}
+end
+local function distance(a,b)
+    return math.sqrt((a.x-b.x)^2+(a.y-b.y)^2+(a.z-b.z)^2)
+end
+local function actor_ready(a)
+    return level.present() and db and db.actor and a and a:id()==db.actor:id() and a:alive() and
+        game_is_running() and app_ready() and device().precache_frame==0 and
+        not game.has_active_tutorial() and not a:is_talking()
+end
+local function live(a)
+    return actor_ready(a) and not device():is_paused()
+end
+local function normal(a)
+    return live(a) and level.is_ui_shown() and not level.main_input_receiver() and
+        not a:has_info("actor_cant_move") and not a:has_info("paused_on_load") and
+        not is_god_mode() and get_console():get_bool("g_no_clip")==false
+end
+local function real(a,mask) return a:get_movement_state(EMovementStates.eReal,mask) end
+local function wish(a,mask) return a:get_movement_state(EMovementStates.eWishful,mask) end
+local function quiet(a)
+    return not real(a,EMoveCommand.mcAnyMove) and not real(a,EMoveCommand.mcSprint) and
+        not real(a,EMoveCommand.mcJumpSeq) and not wish(a,EMoveCommand.mcSprint) and not wish(a,EMoveCommand.mcJump)
+end
+local function clear_keys()
+    for _,n in ipairs({"kFWD","kBACK","kL_STRAFE","kR_STRAFE","kLEFT","kRIGHT","kUP","kDOWN","kJUMP",
+        "kCROUCH","kACCEL","kINVENTORY","kQUIT","kUSE","kPDA","kQUICK_SAVE","kQUICK_LOAD","kWPN_FIRE","kWPN_ZOOM"}) do
+        local id=key_bindings[n]
+        if type(id)=="number" and any_binded_key_for_action_pressed_c(id)~=false then return false end
+    end
+    for _,n in ipairs({"DIK_MOUSE_1","DIK_MOUSE_2","DIK_MOUSE_3","DIK_X"}) do
+        local k=DIK_keys[n];if type(k)~="number" or key_state(k)~=false then return false end
+    end
+    return true
+end
+local function bound(name)
+    if not ALLOW[name] then return end
+    local id=key_bindings[name]
+    if type(id)~="number" or level.is_block_action(id)~=false or any_binded_key_for_action_pressed_c(id)~=false then return end
+    for slot=0,1 do
+        local k=bind_to_dik(id,slot)
+        if type(k)=="number" and k>0 and dik_to_bind(k)==id and key_state(k)==false then
+            return k,id
+        end
+    end
+end
+local function release_all()
+    local ok=true;local n=0
+    for k in pairs(run.pressed) do
+        local released=pcall(level.release_action,k);ok=ok and released;n=n+1
+    end
+    run.pressed={}
+    return ok,n
+end
+local function press(name,with_hold)
+    if not guard() or not clear_keys() then return false,"scope_or_physical_input" end
+    local k,id=bound(name);if not k then return false,"binding_or_block" end
+    run.pressed[k]=true
+    local ok,err=pcall(level.press_action,k)
+    if not ok then release_all();return false,tostring(err) end
+    if with_hold then
+        local held,msg=pcall(level.hold_action,k)
+        if not held then release_all();return false,tostring(msg) end
+    else
+        local released=release_all()
+        if not released then return false,"release_error" end
+    end
+    emit(string.format("ACTION_REQUEST name=%s action=%d dik=%d hold=%s frame=%d",name,id,k,tostring(with_hold==true),frame()))
+    return true
+end
+local function owned(a)
+    local t={}
+    a:iterate_inventory(function(dummy,item)
+        if item then t[#t+1]=tostring(item:id())..":"..tostring(item:section()) end
+        return false
+    end,a)
+    table.sort(t);return table.concat(t,",")
+end
+local function inventory_top()
+    local top=level.main_input_receiver()
+    if not top or not top:IsAlive() or not top:IsShown() or not top:IsEnabled() or ActorMenu.get_actor_menu() then return false end
+    local r=Frect();top:GetAbsoluteRect(r)
+    return math.abs(r.x1)<.1 and math.abs(r.y1)<.1 and math.abs(r.x2-1024)<.1 and math.abs(r.y2-768)<.1
+end
+local function condition_safe(a)
+    local hp,rad,psy=a.health,a.radiation,a.psy_health
+    if not finite(hp) or not finite(rad) or not finite(psy) or hp<=0 or not a:alive() then
+        return false,"invalid_or_dead_condition"
+    end
+    if a:enemy_see_actor()~=false then return false,"enemy_visibility" end
+    if run.hp and hp<run.hp-.003 or run.rad and rad>run.rad+.015 or run.psy and psy<run.psy-.015 then
+        emit(string.format("CONDITION_ABORT hp=%.9f rad=%.9f psy=%.9f previous_hp_max=%.9f previous_rad_min=%.9f previous_psy_max=%.9f",hp,rad,psy,run.hp,run.rad,run.psy))
+        return false,"actual_damage_or_exposure"
+    end
+    run.hp=math.max(run.hp or hp,hp);run.rad=math.min(run.rad or rad,rad);run.psy=math.max(run.psy or psy,psy)
+    return true
+end
+local function safe_movement(a)
+    local ok,why=condition_safe(a);if not ok then return false,why end
+    local p=point(a);if not p then return false,"invalid_position" end
+    if not amk_anoms or type(amk_anoms.get_nearest_anomaly_for_pos)~="function" or type(amk_anoms.is_anomaly)~="function" or
+        type(db.zone_by_name)~="table" or type(db.creatures)~="table" or type(isAliveEntity)~="function" then return false,"risk_registry_unavailable" end
+    local _,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(a:position())
+    if not finite(d) or d<3 then return false,"registered_anomaly_margin" end
+    for _,z in pairs(db.zone_by_name) do
+        if z and amk_anoms.is_anomaly(z:clsid()) then
+            local q=point(z);if not q or distance(p,q)<6 then return false,"online_anomaly_margin" end
+        end
+    end
+    for _,o in pairs(db.creatures) do
+        if o and o:id()~=a:id() and isAliveEntity(o) then
+            local q=point(o);if not q then return false,"unknown_creature_position" end
+            local d=distance(p,q)
+            if d<1.0 then return false,"collision_margin_"..o:id() end
+            if d<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy) then return false,"hostile_margin_"..o:id() end
+        end
+    end
+    return true
+end
+local function finish(a,reason)
+    if run.done then return end
+    run.done=true
+    local ok,n=true,0
+    if guard() and level.present() and a and db and db.actor and a:id()==db.actor:id() then ok,n=release_all() end
+    if run.started and guard() then
+        local all=ok and run.inventory=="PASS" and run.movement=="PASS"
+        emit(string.format("ACTIONPROBE_DONE %s inventory=%s movement=%s release_ok=%s cleanup=%d reason=%s native_level_only=true no_sdl_claim=true",all and "PASS" or "PARTIAL",run.inventory,run.movement,tostring(ok),n,tostring(reason)))
+    end
+end
+local function begin_move(a)
+    local ok,why=safe_movement(a)
+    if not ok then run.movement="INCONCLUSIVE";finish(a,why);return end
+    run.origin=point(a);run.move_begin=now();run.pulses=0;run.saw_real=false
+    run.phase="move_start";run.stable=0
+end
+local function tick_inner(a)
+    if run.done or not a then return end
+    if not guard() then run.done=true;return end
+    if not run.started then
+        local prior=io.open(MARK,"r")
+        if prior then prior:close();run.done=true;return end
+        run.started=true;run.start=now();emit("ACTIONPROBE_BEGIN a18 static_allowlist=kINVENTORY,kFWD native_level_only=true")
+    end
+    run.ticks=run.ticks+1
+    if db and db.actor and a:id()==db.actor:id() and not a:alive() then finish(a,"actor_dead");return end
+    if now()-run.start>55000 or run.ticks>1800 then finish(a,"bounded_timeout");return end
+    if not actor_ready(a) then
+        if run.phase~="init" then finish(a,"actor_readiness_lost") end
+        return
+    end
+    if not live(a) and run.phase~="inventory_open" and run.phase~="inventory_close" then
+        if run.phase~="init" then finish(a,"live_readiness_lost") end
+        return
+    end
+    if run.phase=="init" then
+        if not normal(a) or not quiet(a) or not clear_keys() then
+            run.stable=0;run.baseline_frame=nil;return
+        end
+        local ok,why=condition_safe(a);if not ok then finish(a,why);return end
+        if not run.baseline_frame then
+            run.baseline_frame=frame();run.baseline_hp=a.health;run.baseline_rad=a.radiation;run.baseline_psy=a.psy_health
+            emit(string.format("BASELINE_START frame=%d hp=%.9f rad=%.9f psy=%.9f alive=true",run.baseline_frame,a.health,a.radiation,a.psy_health))
+        end
+        run.stable=run.stable+1
+        if run.stable<6 or frame()-run.baseline_frame<90 then return end
+        emit(string.format("BASELINE_STABLE frames=%d hp_start=%.9f hp_now=%.9f rad_start=%.9f rad_now=%.9f psy_start=%.9f psy_now=%.9f alive=true no_fixed_threshold=true",frame()-run.baseline_frame,run.baseline_hp,a.health,run.baseline_rad,a.radiation,run.baseline_psy,a.psy_health))
+        if level.name()~="l01_escape" then finish(a,"unexpected_level");return end
+        if ActorMenu.get_actor_menu() then finish(a,"unexpected_modern_inventory");return end
+        run.initial_owned=owned(a);run.initial_slot=a:active_slot()
+        local sent,err=press("kINVENTORY",false)
+        if not sent then run.inventory="INCONCLUSIVE";finish(a,err);return end
+        run.phase="inventory_open";run.phase_time=now();return
+    end
+    if run.phase=="inventory_open" then
+        local safe,why=condition_safe(a);if not safe then run.inventory="INCONCLUSIVE";finish(a,why);return end
+        if inventory_top() then
+            if a:has_info("actor_cant_move") and not run.inventory_seen then
+                run.inventory_seen=true;run.inventory_frame=frame()
+                emit("INVENTORY_OPEN_OBSERVED native_legacy_top=true actor_cant_move=true rect=0,0,1024,768")
+            end
+            if run.inventory_seen and frame()-run.inventory_frame>=3 and not run.inventory_shot then
+                get_console():execute("screenshot op22_actionprobe_a18_inventory")
+                run.inventory_shot=true;run.inventory_shot_frame=frame()
+                emit("SCREENSHOT_REQUEST inventory frame="..frame())
+                return
+            end
+            if (run.inventory_shot and frame()-run.inventory_shot_frame>=3) or now()-run.phase_time>1800 then
+                local sent,err=press("kINVENTORY",false)
+                if not sent then run.inventory="INCONCLUSIVE";finish(a,err);return end
+                run.phase="inventory_close";run.phase_time=now();return
+            end
+        elseif now()-run.phase_time>1800 then
+            run.inventory="INCONCLUSIVE";finish(a,"no_expected_inventory_receiver");return
+        end
+        return
+    end
+    if run.phase=="inventory_close" then
+        local safe,why=condition_safe(a);if not safe then run.inventory="INCONCLUSIVE";finish(a,why);return end
+        if not level.main_input_receiver() and not a:has_info("actor_cant_move") and normal(a) then
+            local same=owned(a)==run.initial_owned and a:active_slot()==run.initial_slot
+            run.inventory=run.inventory_seen and same and "PASS" or "INCONCLUSIVE"
+            emit("INVENTORY_CLOSE_OBSERVED native_top_absent=true actor_cant_move=false contents_and_slot_same="..tostring(same).." result="..run.inventory)
+            if run.inventory~="PASS" then finish(a,"inventory_assertion");return end
+            begin_move(a);return
+        elseif now()-run.phase_time>2000 then run.inventory="INCONCLUSIVE";finish(a,"inventory_close_timeout");return end
+        return
+    end
+    if run.phase=="move_start" then
+        if not normal(a) or not clear_keys() then run.movement="INCONCLUSIVE";finish(a,"movement_readiness");return end
+        local ok,why=safe_movement(a);if not ok then run.movement="INCONCLUSIVE";finish(a,why);return end
+        local d=distance(run.origin,assert(point(a)))
+        if d>.6 or run.pulses>=3 or now()-run.move_begin>500 then
+            run.phase="move_settle";run.phase_time=now();return
+        end
+        local sent,err=press("kFWD",true)
+        if not sent then run.movement="INCONCLUSIVE";finish(a,err);return end
+        run.pulses=run.pulses+1;run.phase="move_sample";return
+    end
+    if run.phase=="move_sample" then
+        local p=point(a)
+        local moving=real(a,EMoveCommand.mcAnyMove)
+        run.saw_real=run.saw_real or moving
+        local released,n=release_all()
+        local d=p and distance(run.origin,p) or 999
+        emit(string.format("MOVE_SAMPLE pulse=%d real_move=%s displacement=%.5f release_ok=%s released=%d",run.pulses,tostring(moving),d,tostring(released),n))
+        if not released or d>.6 then run.movement="INCONCLUSIVE";finish(a,"movement_bound_or_release");return end
+        local safe,why=condition_safe(a);if not safe then run.movement="INCONCLUSIVE";finish(a,why);return end
+        if run.saw_real and d>.02 then run.phase="move_settle";run.phase_time=now();return end
+        run.phase="move_start";return
+    end
+    if run.phase=="move_settle" then
+        local ok,why=safe_movement(a);if not ok then run.movement="INCONCLUSIVE";finish(a,why);return end
+        local d=distance(run.origin,assert(point(a)))
+        if d>.6 then run.movement="INCONCLUSIVE";finish(a,"post_release_displacement_bound");return end
+        if quiet(a) and clear_keys() then
+            local q=assert(point(a))
+            if not run.settle_point or distance(run.settle_point,q)>.02 then
+                run.settle_point=q;run.settle_time=now();run.settle_frame=frame()
+            elseif now()-run.settle_time>=120 and frame()-run.settle_frame>=3 then
+                run.movement=(run.saw_real and d>.02 and run.pulses>0) and "PASS" or "INCONCLUSIVE"
+                emit(string.format("MOVE_STOP_OBSERVED result=%s pulses=%d real_move_seen=%s displacement=%.5f quiet=true stable_ms=%d stable_delta=%.5f",run.movement,run.pulses,tostring(run.saw_real),d,now()-run.settle_time,distance(run.settle_point,q)))
+                get_console():execute("screenshot op22_actionprobe_a18_world")
+                emit("SCREENSHOT_REQUEST world frame="..frame())
+                finish(a,"sequence_complete");return
+            end
+        else
+            run.settle_point=nil
+        end
+        if now()-run.phase_time>750 then run.movement="INCONCLUSIVE";finish(a,"movement_stop_timeout");return end
+    end
+end
+function tick(a)
+    if run.done then return end
+    local ok,err=pcall(tick_inner,a)
+    if not ok then pcall(finish,a,"probe_error:"..tostring(err));run.done=true end
+end
+function abort(a)
+    if run.done or not run.started then return end
+    pcall(finish,a,"actor_destroy")
+end
+

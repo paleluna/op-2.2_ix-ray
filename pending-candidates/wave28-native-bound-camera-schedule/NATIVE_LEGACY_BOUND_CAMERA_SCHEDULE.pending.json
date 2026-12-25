@@ -1,0 +1,42 @@
+{
+  "schema": "pending-native-patch-v1",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "base_native_gate": "Wave27 temporary candidate independent; do not apply until Wave27 registered or exact root-approved replay",
+  "base_wave27_source_candidate_sha256": "a3ff289c3e1b4f00256e1f20edd476ed2878bba3f364c380a54b961ed71ae24e",
+  "gate": "legacy_bound_camera_schedule",
+  "default": "absent/off; exact true opt-in",
+  "scope": "Only exact wpn_fot section + actual WP_SVD class + exact declared bind_fot.init script binding. Restore original inherited physics-holder scheduler. No new layout/vtable slot, parent/active gate, direct Lua call, state callback or general weapon scheduling. Stable predicate through normal spawn/destroy, including binder errors.",
+  "proof": {
+    "actual_a46_partial": "docs/WAVE25_A46_CAMERA_NATIVE_TASK_ACQUISITION_PARTIAL.json",
+    "actual_a46_sha256": "25edc6cf21f3c31946e77e862e334679f203f9c584c455354b134316202e394f",
+    "original_parity": "designated original reference agent verified CWeaponSVD inherits original dynamic physics-holder schedule flag set before CObject native spawn, Needed=!Destroy, native CGameObject->CScriptBinder->Lua update even held; exact durable report binding pending"
+  },
+  "current_contract_source_sha256": {
+    "src/xrGame/PhysicsShellHolder.cpp": "a321caa47fd98cd8abbf9a52918f232747dc73fdf5ac808854962fdbdf5ac44f",
+    "src/xrEngine/xr_object.cpp": "37b9e731fd029184b981b088855754078018138c18ae216df58ab44a003c4394",
+    "src/xrGame/GameObject.cpp": "a9150386a1bdc51b513831e9c7994606f0bf437e63ee6d30ba93fe50330101a9",
+    "src/xrGame/script_binder.cpp": "bbc1dbcfdcebb3ef4d2fb371dc6ef4b5015edcf41333ff436cbc8e93a3399e2d",
+    "src/xrGame/script_binder_object_wrapper.cpp": "0e5b8db916346d7b8727ea6e3b1e36ed0e68e79f7dd8d84eb3b007d653e9a3e9",
+    "src/xrServerEntities/object_factory_register.cpp": "5630ba469366591a29b984088a672bd26280aa4058dbd73086a9ac0270668bcc",
+    "src/xrGame/xrGame.cpp": "1dde456269b74a1f72c85aa0b78e3fde59cbe84bfb652919c8fa38860e404bd9",
+    "src/xrGame/WeaponSVD.h": "344d206650921e9e8194b30d88ae6a6ee5474aeaabd619ed0e105800bea99cf1"
+  },
+  "config_source_sha256": {
+    "weapons/w_fot.ltx": "99d40788d1b66823e9783e07ebe7eeb516d792e382c68ac055fb90f9e63162db",
+    "defines.ltx": "acd47113155a97b566a89f15c36534c52849279fa264bf05fdf055d2f7fc8acf"
+  },
+  "patch_sha256": "811dd7cfe63707b3ef9bd5ad22021ffd120da4d12b4a71be18188c3ef94ed360",
+  "files": [
+    {
+      "file": "src/xrGame/Weapon.cpp",
+      "before_sha256": "77049d3277a7fa3f8ded2c20460b0c5c0d86bd52bc958c30fc20650b1b618c58",
+      "after_sha256": "a3b49180ce3a9fe36afcafc4d961cdfaea1db5ada7d5d79c2e6eeb1d9a76a511"
+    },
+    {
+      "file": "src/xrGame/Weapon.h",
+      "before_sha256": "6dc0c094ec38757fda36a915caa0dfe5ca67fdfbcc87023097a227f87494b586",
+      "after_sha256": "f3223047975dbba5af5ab50f1384e5d8d82274327ea1b8fc0c5b470b43974b26"
+    }
+  ],
+  "status": "pending exact source replay only; model, independent review, and actual native test required. No active source/build/stage edits."
+}

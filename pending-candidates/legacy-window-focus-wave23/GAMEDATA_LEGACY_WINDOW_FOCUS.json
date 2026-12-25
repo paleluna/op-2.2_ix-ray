@@ -1,0 +1,19 @@
+{
+  "patch_sha256": "ee886f73c82a28923da7b5c421e674866a8ded1c6d89899d72972d026f1d7185",
+  "requires_native_patch_sha256": "80274dd28e25c62407513f1c5d8d8d303e3bad1c5ab45bf018474b0486324853",
+  "requires_gamedata_patches": [
+    {
+      "name": "legacy-actor-death",
+      "manifest_sha256": "51bca82af1e60b9587a43ed7e1020298e8abcd601e970bb9da3aef064de3d52d",
+      "patch_sha256": "e3ee2a2cadb4e50a44d9e721e0968057c6b3352e1330bd1f4ada6a3eb9488c94"
+    }
+  ],
+  "files": [
+    {
+      "file": "gamedata/configs/system.ltx",
+      "before_sha256": "0bdfee093403d7e9fdc86325d506011e8c2da6bb41ce105a4435483a6c8ebb0c",
+      "after_sha256": "323adf63840b9a930439513e275e2c744239ff11355caf075e5f33e56218bb45"
+    }
+  ],
+  "scope": "Explicit isolated candidate opt-in only; absent/false native default unchanged. Not applied to shared game or live profile."
+}

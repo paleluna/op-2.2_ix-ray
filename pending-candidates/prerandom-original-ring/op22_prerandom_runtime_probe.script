@@ -1,0 +1,95 @@
+-- Test-only, exact isolated genuine v137 queue mechanics; no story/actor mutation.
+local TAG,APP,SCRIPTS,CONFIG,TOKEN="@@TAG@@","@@APP@@","@@SCRIPTS@@","@@CONFIG@@","@@TOKEN@@"
+local EXPECTED=@@EXPECTED@@ -- exact source raw recurring quest ID map
+local HEADER="OP22_PRERANDOM_NATIVE="..TOKEN
+local prefix=APP.."/op22_prerandom_"..TAG
+local MODE=nil;local done=false;local announced=false;local stable=0
+local function norm(s)if type(s)~="string" then return "" end;return (s:gsub("\\","/"):lower():gsub("/+$",""):gsub("^%./",""))end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""));local function same(k,v)if not fs:path_exist(k) then return false end;local p=norm(fs:update_path(k,""));return p==v or p==root.."/"..v end
+ return same("$app_data_root$",APP) and same("$game_saves$",APP.."/savedgames") and same("$game_scripts$",SCRIPTS) and same("$game_config$",CONFIG) and save_extension()==".scop"
+end
+local function read(path)
+ local f=io.open(path,"rb");if not f then return nil end;local v=f:read("*a");f:close();return v
+end
+local function put(path,data)
+ assert(guard() and read(path)==nil,"fixture output already exists or unsafe alias")
+ local f=assert(io.open(path,"wb"));f:write(data);f:close();assert(read(path)==data)
+end
+local function emit(s)
+ assert(guard() and MODE,"fixture aliases/mode refused")
+ s=tostring(s):gsub(".",function(c)local b=c:byte();if b<32 or b>126 then return string.format("\\x%02X",b)end;return c end)
+ local path=prefix.."_"..MODE..".observe";local f=assert(io.open(path,"a+"));f:seek("set",0);local h=f:read("*l");assert(h==nil or h==HEADER..":"..MODE,"wrong actual phase header");f:seek("end",0);if not h then f:write(HEADER..":"..MODE.."\n")end;f:write(s.."\n");f:close()
+end
+local function normal(a)
+ return level.present() and db and db.actor and a:id()==0 and db.actor:id()==0 and a:alive() and a.health>.10 and a:enemy_see_actor()==false and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and not game.has_active_tutorial() and level.is_ui_shown() and not level.main_input_receiver() and not a:is_talking() and has_info("intro_dream_done") and not Timer:has("op22_intro_dream_retry") and level.name()=="l01_escape"
+end
+local function count(t)local n=0;for _ in pairs(t) do n=n+1 end;return n end
+local function actual()
+ local s=keyvals("OP2"):get("op22_queues");local task=container:get("cycle_task")
+ assert(type(s)=="table" and type(s.items)=="table" and s.last==882 and type(task)=="table" and type(task.rqueues)=="table","native original recurring queue state missing")
+ local refs=task.rqueues;assert(count(refs)==882 and count(EXPECTED)==882,"original recurring queue count differs")
+ for name,id in pairs(EXPECTED) do assert(refs[name]==id and s.items[id]~=nil,"actual recurring quest reference differs "..name)end
+ return s,refs
+end
+local function unpack_at(seq,index)
+ assert(type(seq)=="string" and #seq==4096 and index>=0 and index<1024)
+ local a,b,c,d=seq:byte(index*4+1,index*4+4);local x=a+b*256+c*65536+d*16777216;return x>=2147483648 and x-4294967296 or x
+end
+local function ring(r)
+ assert(r.version==2 and #r.sequence==4096 and type(r.cursor)=="number" and r.cursor>=0 and r.cursor<1024 and r.bag==nil)
+ for i=0,1023 do local x=unpack_at(r.sequence,i);assert(x>=r.lo and x<=r.hi,"ring bounds mismatch")end
+end
+local function uuid(s)return type(s)=="string" and #s==32 and s:sub(9,9)=="-" and s:sub(14,14)=="-" and s:sub(19,19)=="-" and s:sub(24,24)=="-" and #s:gsub("-","")==28 and not s:gsub("-",""):find("[^0-9A-Z]")end
+local function record(label,id,r,q)
+ ring(r);assert(q:get_next_preview()==unpack_at(r.sequence,r.cursor));put(prefix.."_"..label..".ring",r.sequence)
+ emit(string.format("ACTUAL_QUEUE_RECORD label=%s id=%s lo=%d hi=%d cursor=%d preview=%d binary_bytes=4096",label,tostring(id),r.lo,r.hi,r.cursor,q:get_next_preview()))
+ return {id=id,lo=r.lo,hi=r.hi,cursor=r.cursor,preview=q:get_next_preview(),label=label}
+end
+local function create(a)
+ local s,refs=actual();assert(count(s.items)==882,"unexpected preexisting queue count")
+ for id=1,882 do local q=s.items[id];assert(type(q)=="table" and q.version==nil and type(q.bag)=="table" and count(q.bag)==0,"fresh exact legacy queue not empty at "..id)end
+ emit("ACTUAL_SEED_882_REFERENCES_AND_LEGACY_BAGS_PASS native_actor_health="..tostring(a.health).." actual_level="..level.name())
+ local mgr=pr_queues();local old=mgr:get_queue(1);assert(old and s.items[1].version==nil,"old queue migrated before requested access")
+ local result=old:get_next();local ro=s.items[1];ring(ro);assert(ro.cursor==1 and result==unpack_at(ro.sequence,1) and old:get_next_preview()==result)
+ for id=2,882 do assert(s.items[id].version==nil and count(s.items[id].bag)==0,"unexpected other quest queue mutation")end
+ emit("ACTUAL_ONE_LEGACY_QUEUE_LAZY_MIGRATED id=1 other_881_unchanged=true cursor=1")
+ local id1=mgr:new_queue(0,77);local id2=mgr:new_queue(2,2);assert(uuid(id1) and uuid(id2) and id1~=id2 and count(s.items)==884)
+ local new1,new2=mgr:get_queue(id1),mgr:get_queue(id2);local r1,r2=s.items[id1],s.items[id2];ring(r1);ring(r2);assert(r1.cursor==0 and r2.cursor==0)
+ local seq=r1.sequence;local initial=new1:get_next_preview();assert(initial==unpack_at(seq,0) and new1:get_next_preview()==initial)
+ for i=1,2048 do local x=new1:get_next();assert(x==unpack_at(seq,i%1024) and new1:get_next_preview()==x,"actual native ring cursor mismatch")end
+ assert(r1.cursor==0 and r1.sequence==seq and new1:get_next_preview()==initial)
+ for i=1,37 do assert(new1:get_next()==unpack_at(seq,i))end
+ assert(new2:get_next_preview()==2 and new2:get_next()==2 and new2:get_next_preview()==2 and r2.cursor==1)
+ emit("ACTUAL_NATIVE_UUID_AND_2048_FIXED_RING_WRAP_PASS distinct_uuid=true original_reference_map_unchanged=true")
+ actual();local records={record("old",1,ro,old),record("new1",id1,r1,new1),record("new2",id2,r2,new2)}
+ local payload=marshal.encode({records=records,items={[1]=ro,[id1]=r1,[id2]=r2}});local decoded=marshal.decode(payload)
+ for _,rec in ipairs(records) do local x=decoded.items[rec.id];assert(x.sequence==s.items[rec.id].sequence and x.cursor==rec.cursor and x.lo==rec.lo and x.hi==rec.hi)end
+ put(prefix.."_records.txt",table.concat({tostring(records[1].id),records[2].id,records[3].id},"\n").."\n")
+ emit("ACTUAL_GAME_MARSHAL_BINARY_ROUNDTRIP_PASS native_bytes="..#payload.." source_hash_external_required=true")
+ -- Optional native named save in this controlled synthetic mechanics copy only.
+ if u3_utils.can_save() and not a:has_info("save_prohibited") and not a:has_info("teleport_started") then
+  assert(guard());emit("ACTUAL_NATIVE_QUEUE_SAVE_REQUEST name=op22_prerandom_"..TAG.."_out")
+  get_console():execute("save op22_prerandom_"..TAG.."_out")
+  emit("ACTUAL_QUEUE_CREATE_PASS save_requested=true canonical_raw_save_external_required=true")
+ else emit("ACTUAL_QUEUE_CREATE_PASS save_requested=false save_not_permitted=true") end
+end
+local function reload(a)
+ local s,refs=actual();assert(count(s.items)==884 and s.last==882,"actual saved queue count changed")
+ local ids=assert(read(prefix.."_records.txt")):gmatch("([^\n]+)");local id0=tonumber(ids());local id1,id2=ids(),ids();assert(id0==1 and uuid(id1) and uuid(id2) and id1~=id2 and not ids())
+ local checks={{"old",id0,1},{"new1",id1,37},{"new2",id2,1}}
+ for i=2,882 do assert(s.items[i].version==nil and count(s.items[i].bag)==0,"other quest queue changed during reload")end
+ local mgr=pr_queues()
+ for _,row in ipairs(checks) do local r=s.items[row[2]];ring(r);assert(r.cursor==row[3] and r.sequence==read(prefix.."_"..row[1]..".ring"));local q=mgr:get_queue(row[2]);assert(q:get_next_preview()==unpack_at(r.sequence,r.cursor) and r.cursor==row[3]);emit(string.format("ACTUAL_RELOAD_RING_EXACT label=%s id=%s cursor=%d preview=%d",row[1],tostring(row[2]),r.cursor,q:get_next_preview()))end
+ emit("ACTUAL_QUEUE_RELOAD_PASS all_original_references_and_other_881_exact=true three_binary_rings_exact=true no_further_save=true")
+end
+function tick(a)
+ if done or not guard() then return end
+ if not MODE then local text=read(prefix..".phase");if text==HEADER..":create\n" then MODE="create" elseif text==HEADER..":reload\n" then MODE="reload" else return end end
+ if not announced then emit("WAIT_EXACT_NATIVE_SYNC_GATE");announced=true end
+ if read(prefix.."_"..MODE..".gate")~=HEADER..":"..MODE..":ACTUAL_SYNC\n" then return end
+ if not normal(a) then stable=0;return end
+ stable=stable+1;if stable<2 then return end;done=true
+ local ok,err=pcall(function()if MODE=="create" then create(a) else reload(a) end end)
+ if not ok then emit("ACTUAL_QUEUE_PARTIAL error="..tostring(err)) end
+end

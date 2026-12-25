@@ -1,0 +1,472 @@
+diff --git a/src/xrEngine/xr_level_controller.h b/src/xrEngine/xr_level_controller.h
+--- a/src/xrEngine/xr_level_controller.h
++++ b/src/xrEngine/xr_level_controller.h
+@@ -180,6 +180,13 @@
+ 	kINV_UNLOAD_RUCK,
+ 	kQUICK_BOLT,
+ 
++	// Original OP quick-slot actions, appended without renumbering existing actions.
++	kOP22_USE_QUICK_SLOT0,
++	kOP22_USE_QUICK_SLOT1,
++	kOP22_USE_QUICK_SLOT2,
++	kOP22_USE_QUICK_SLOT3,
++	kOP22_USE_QUICK_SLOT4,
++
+ 	kLASTACTION,
+ 	kNOTBINDED,
+ 	kFORCEDWORD		= u32(-1)
+diff --git a/src/xrEngine/xr_level_controller.cpp b/src/xrEngine/xr_level_controller.cpp
+--- a/src/xrEngine/xr_level_controller.cpp
++++ b/src/xrEngine/xr_level_controller.cpp
+@@ -183,6 +183,12 @@
+ 	{ "safemode",			kSAFEMODE				,_both,			agDefault },
+ 	{ "inv_unload_ruck",	kINV_UNLOAD_RUCK		,_both,			agUIGeneral},
+ 	{ "quick_bolt",			kQUICK_BOLT				,_both,			agDefault},
++
++	{ "use_quick_slot0", kOP22_USE_QUICK_SLOT0, _sp, agDefault },
++	{ "use_quick_slot1", kOP22_USE_QUICK_SLOT1, _sp, agDefault },
++	{ "use_quick_slot2", kOP22_USE_QUICK_SLOT2, _sp, agDefault },
++	{ "use_quick_slot3", kOP22_USE_QUICK_SLOT3, _sp, agDefault },
++	{ "use_quick_slot4", kOP22_USE_QUICK_SLOT4, _sp, agDefault },
+ 
+ 	{ nullptr, 				kLASTACTION				,_both,			agDefault}
+ };															
+diff --git a/src/xrGame/key_binding_registrator_script.cpp b/src/xrGame/key_binding_registrator_script.cpp
+--- a/src/xrGame/key_binding_registrator_script.cpp
++++ b/src/xrGame/key_binding_registrator_script.cpp
+@@ -193,6 +193,11 @@
+ 				value("kQUICK_USE_2",			    int(kQUICK_USE_2)),
+ 				value("kQUICK_USE_3",			    int(kQUICK_USE_3)),
+ 				value("kQUICK_USE_4",			    int(kQUICK_USE_4)),
++				value("kUSE_QUICK_SLOT0", int(kOP22_USE_QUICK_SLOT0)),
++				value("kUSE_QUICK_SLOT1", int(kOP22_USE_QUICK_SLOT1)),
++				value("kUSE_QUICK_SLOT2", int(kOP22_USE_QUICK_SLOT2)),
++				value("kUSE_QUICK_SLOT3", int(kOP22_USE_QUICK_SLOT3)),
++				value("kUSE_QUICK_SLOT4", int(kOP22_USE_QUICK_SLOT4)),
+ 				value("kALIFE_CMD",			        int(kALIFE_CMD)),
+ 				value("kUSE_BANDAGE",	            int(kUSE_BANDAGE)),
+ 				value("kUSE_MEDKIT",	            int(kUSE_MEDKIT)),
+diff --git a/src/xrGame/Actor.h b/src/xrGame/Actor.h
+--- a/src/xrGame/Actor.h
++++ b/src/xrGame/Actor.h
+@@ -26,6 +26,9 @@
+ 
+ using namespace ACTOR_DEFS;
+ 
++// Independent original OP slot profile; modern IX quick slots are unchanged.
++bool Op22LegacyQuickSlotsEnabled();
++
+ class CInfoPortion;
+ struct GAME_NEWS_DATA;
+ class CActorCondition;
+@@ -457,6 +460,16 @@
+ 	bool					use_Vehicle				(CHolderCustom* object);
+ 	void					ActorUse				();
+ 	void					ActorQuickSlotUse		(int cmd);
++
++public:
++	static constexpr u8 Op22QuickSlotCount = 5;
++	bool Op22LegacyQuickSlotsEnabled() const;
++	const shared_str& Op22QuickSlotSection(u8 index) const;
++	PIItem Op22QuickSlotItem(u8 index);
++	bool Op22SetQuickSlot(u8 index, const shared_str& section);
++	void Op22ClearQuickSlot(u8 index);
++	bool Op22MoveQuickSlot(u8 from, u8 to);
++	bool Op22UseQuickSlot(u8 index);
+ 
+ protected:
+ 	bool					m_bAnimTorsoPlayed;
+diff --git a/src/xrGame/alife_storage_manager.h b/src/xrGame/alife_storage_manager.h
+--- a/src/xrGame/alife_storage_manager.h
++++ b/src/xrGame/alife_storage_manager.h
+@@ -9,6 +9,12 @@
+ #pragma once
+ 
+ #include "alife_simulator_base.h"
++#include <array>
++
++inline constexpr u8 OP22QuickSlotReferenceCount = 5;
++using OP22QuickSlotReferences = std::array<shared_str, OP22QuickSlotReferenceCount>;
++bool OP22QuickSlotReferencesValid(const OP22QuickSlotReferences& slots);
++bool OP22QuickSlotMayAssign(const OP22QuickSlotReferences& slots, u8 index, const shared_str& section);
+ 
+ class NET_Packet;
+ 
+@@ -29,6 +35,8 @@
+ 
+ public:
+ 	xr_vector<u8> marshal_save_data;
++	// Original quick slots are per-saved-world references, not modern IX item slots.
++	OP22QuickSlotReferences op22_quick_slots{};
+ 	IC				CALifeStorageManager	(xrServer *server, const char* section);
+ 	virtual			~CALifeStorageManager	();
+ 			bool	load					(const char*	save_name = 0);
+diff --git a/src/xrGame/ActorInput.cpp b/src/xrGame/ActorInput.cpp
+--- a/src/xrGame/ActorInput.cpp
++++ b/src/xrGame/ActorInput.cpp
+@@ -52,6 +52,9 @@
+ #include "nvg.h"
+ #include "Bolt.h"
+ #include "../xrEngine/IGame_Persistent.h"
++#include "ai_space.h"
++#include "alife_simulator.h"
++#include "inventory_item.h"
+ 
+ extern u32 hud_adj_mode;
+ 
+@@ -307,6 +310,13 @@
+ 		ActorQuickSlotUse(bind);
+ 	}
+ 	break;
++	case kOP22_USE_QUICK_SLOT0:
++	case kOP22_USE_QUICK_SLOT1:
++	case kOP22_USE_QUICK_SLOT2:
++	case kOP22_USE_QUICK_SLOT3:
++	case kOP22_USE_QUICK_SLOT4:
++		Op22UseQuickSlot(static_cast<u8>(bind - kOP22_USE_QUICK_SLOT0));
++		break;
+ 	case kSHOW_QUICK_SLOTS:
+ 	{
+ 		// Only process if hide quick slots option is enabled
+@@ -1178,6 +1188,14 @@
+ 				ActorQuickSlotUse(bind);
+ 			break;
+ 		}
++		case kOP22_USE_QUICK_SLOT0:
++		case kOP22_USE_QUICK_SLOT1:
++		case kOP22_USE_QUICK_SLOT2:
++		case kOP22_USE_QUICK_SLOT3:
++		case kOP22_USE_QUICK_SLOT4:
++			if (!IsZoomAimingMode())
++				Op22UseQuickSlot(static_cast<u8>(bind - kOP22_USE_QUICK_SLOT0));
++			break;
+ 		case kWPN_RADIAL_MENU:
+ 		{
+ 			if (!IsZoomAimingMode())
+@@ -2646,6 +2664,131 @@
+ 
+ #endif //DEBUG
+ 
++bool Op22LegacyQuickSlotsEnabled()
++{
++    return pSettings && g_pGamePersistent && IsGameTypeSingle() &&
++        pSettings->section_exist("op22_compatibility") &&
++        pSettings->line_exist("op22_compatibility", "legacy_quick_slots") &&
++        pSettings->r_bool("op22_compatibility", "legacy_quick_slots");
++}
++
++namespace
++{
++PIItem op22_find_ruck_section(CActor& actor, const shared_str& section, bool useful)
++{
++    if (!section.size()) return nullptr;
++    // Original CQuickSlots selects first useful matching section in the ruck,
++    // not the lowest-condition member of the modern quick-slot array.
++    for (PIItem item : actor.inventory().m_ruck)
++    {
++        if (!item || item->m_pInventory != &actor.inventory() || item->m_section_id != section ||
++            item->object().H_Parent() != &actor || item->object().getDestroy() ||
++            !item->cast_game_object() || item->cast_game_object()->object_removed()) continue;
++        if (!useful || item->Useful()) return item;
++    }
++    return nullptr;
++}
++}
++
++bool CActor::Op22LegacyQuickSlotsEnabled() const
++{
++    return ::Op22LegacyQuickSlotsEnabled() && ai().get_alife();
++}
++
++const shared_str& CActor::Op22QuickSlotSection(u8 index) const
++{
++    static const shared_str empty;
++    if (!Op22LegacyQuickSlotsEnabled() || index >= Op22QuickSlotCount) return empty;
++    return ai().get_alife()->op22_quick_slots[index];
++}
++
++PIItem CActor::Op22QuickSlotItem(u8 index)
++{
++    return op22_find_ruck_section(*this, Op22QuickSlotSection(index), true);
++}
++
++bool CActor::Op22SetQuickSlot(u8 index, const shared_str& section)
++{
++    if (!Op22LegacyQuickSlotsEnabled() || index >= Op22QuickSlotCount || !section.size() ||
++        !op22_find_ruck_section(*this, section, false)) return false;
++    auto& slots = ai().get_alife()->op22_quick_slots;
++    // The original bag-drop performs the group-cap check before clearing the
++    // target and any prior assignment of the same section. References are unique.
++    if (!OP22QuickSlotMayAssign(slots, index, section)) return false;
++    auto next = slots;
++    for (auto& old : next)
++        if (old == section) old = nullptr;
++    next[index] = section;
++    if (!OP22QuickSlotReferencesValid(next)) return false;
++    slots = std::move(next);
++    return true;
++}
++
++void CActor::Op22ClearQuickSlot(u8 index)
++{
++    if (Op22LegacyQuickSlotsEnabled() && index < Op22QuickSlotCount)
++        ai().get_alife()->op22_quick_slots[index] = nullptr;
++}
++
++bool CActor::Op22MoveQuickSlot(u8 from, u8 to)
++{
++    if (!Op22LegacyQuickSlotsEnabled() || from >= Op22QuickSlotCount || to >= Op22QuickSlotCount)
++        return false;
++    auto& slots = ai().get_alife()->op22_quick_slots;
++    if (!slots[from].size()) return false;
++    if (from == to) return true;
++    auto next = slots;
++    std::swap(next[from], next[to]);
++    if (!OP22QuickSlotReferencesValid(next)) return false;
++    slots = std::move(next);
++    return true;
++}
++
++bool CActor::Op22UseQuickSlot(u8 index)
++{
++    if (!Op22LegacyQuickSlotsEnabled() || !g_Alive() || Remote() || !OnServer() || IsTalking() ||
++        Holder() || IsCameraFocusInputLocked() || !CurrentGameUI()) return false;
++    if (HudAnimator() && HudAnimator()->IsAnyAnimatorActive()) return false;
++    PIItem item = Op22QuickSlotItem(index);
++    if (!item) return false;
++    // Existing OP-specific use-only event preserves inventory custody and calls
++    // callback.use_object; ordinary eatable items use the established native path.
++    if (item->Op22UseOnly())
++    {
++        NET_Packet event;
++        CGameObject::u_EventGen(event, GEG_OP22_PLAYER_ITEM_USE_ONLY, ID());
++        event.w_u16(item->object_id());
++        CGameObject::u_EventSend(event);
++        return true; // dispatch, not a claim that arbitrary scripted use succeeded
++    }
++    if (item->cast_eatable_item()) return inventory().Eat(item);
++
++    // Original secondary path equips an eligible non-eatable section from the
++    // ruck. Preserve native restrictions; no ownership drop, no forced slots.
++    auto& inv = inventory();
++    const u16 slot = item->BaseSlot();
++    if (slot < inv.FirstSlot() || slot > inv.LastSlot() || slot == GRENADE_SLOT ||
++        inv.SlotIsPersistent(slot) || inv.IsSlotBlocked(item) || !inv.CanPutInSlot(item, slot, true))
++        return false;
++    const u16 id = item->object_id();
++    const u16 actorId = ID();
++    CObject* const identity = item->object().dcast_CObject();
++    auto* previous = inv.ItemFromSlot(slot);
++    if (previous && (!inv.CanPutInRuck(previous) || !inv.OP22MoveOwnedItemToRuck(previous)))
++        return false;
++    // Native moves invoke Lua; re-resolve actor/item identities before using pointers.
++    if (Level().Objects.net_Find(actorId) != this) return false;
++    CObject* object = Level().Objects.net_Find(id);
++    if (!object || object != identity || object->getDestroy() || object->H_Parent() != this) return false;
++    auto* gameObject = object->cast_game_object();
++    item = gameObject ? gameObject->cast_inventory_item() : nullptr;
++    if (!item || item->m_pInventory != &inv || !inv.InRuck(item) || !inv.CanPutInSlot(item, slot)) return false;
++    if (!inv.Slot(slot, item, true)) return false;
++    if (Level().Objects.net_Find(actorId) != this || inv.ItemFromSlot(slot) != item) return false;
++    inv.Activate(slot);
++    return true;
++}
++
+ void CActor::ActorQuickSlotUse(int cmd)
+ {
+ 	// Show quick slots panel on item use
+diff --git a/src/xrGame/alife_storage_manager.cpp b/src/xrGame/alife_storage_manager.cpp
+--- a/src/xrGame/alife_storage_manager.cpp
++++ b/src/xrGame/alife_storage_manager.cpp
+@@ -23,6 +23,7 @@
+ #include "autosave_manager.h"
+ #include "../xrEngine/string_table.h"
+ #include "../xrCore/FullCommandLine.h"
++#include <cstring>
+ 
+ XRCORE_API string_path g_bug_report_file;
+ 
+@@ -59,6 +60,148 @@
+ 	}
+ 	callback();
+ 	Msg("* OP22 after_objs_load_callback completed");
++}
++
++namespace
++{
++// Original OP top-level 0xB is occupied by IX PDA time. Use a namespaced,
++// optional IX-only chunk; preserve actor packet offsets and script-binder ABI.
++constexpr u32 kOp22QuickSlotChunk = 0x32325153;
++constexpr u32 kOp22QuickSlotMagic = 0x3153514F;
++constexpr u8 kOp22QuickSlotVersion = 3;
++constexpr size_t kOp22QuickSlotMaxSection = 255;
++struct OP22QuickSlotGroup
++{
++    u8 limit{};
++    xr_vector<shared_str> allowed;
++};
++
++bool read_op22_quick_slot_groups(xr_vector<OP22QuickSlotGroup>& result)
++{
++    if (!pSettings || !pSettings->section_exist("quick_slots_main") ||
++        !pSettings->line_exist("quick_slots_main", "groups")) return false;
++    xr_vector<shared_str> groupNames;
++    _SequenceToList(groupNames, pSettings->r_string("quick_slots_main", "groups"));
++    if (groupNames.empty()) return false;
++    for (const auto& name : groupNames)
++    {
++        if (!name.size() || !pSettings->section_exist(*name) ||
++            !pSettings->line_exist(*name, "count") || !pSettings->line_exist(*name, "allow")) return false;
++        OP22QuickSlotGroup group;
++        group.limit = pSettings->r_u8(*name, "count");
++        xr_vector<shared_str> categories;
++        _SequenceToList(categories, pSettings->r_string(*name, "allow"));
++        for (const auto& category : categories)
++        {
++            if (!category.size() || !pSettings->section_exist(*category)) return false;
++            for (const auto& row : pSettings->r_section(*category).Data)
++                if (row.first.size()) group.allowed.push_back(row.first);
++        }
++        if (group.allowed.empty()) return false;
++        result.push_back(std::move(group));
++    }
++    return true;
++}
++
++int op22_quick_slot_group(const xr_vector<OP22QuickSlotGroup>& groups, const shared_str& section)
++{
++    if (!section.size() || section.size() > kOp22QuickSlotMaxSection || !pSettings ||
++        !pSettings->section_exist(*section)) return -1;
++    for (size_t i = 0; i < groups.size(); ++i)
++        if (std::find(groups[i].allowed.begin(), groups[i].allowed.end(), section) != groups[i].allowed.end())
++            return static_cast<int>(i);
++    return -1;
++}
++
++bool op22_quick_slot_refs_valid(const OP22QuickSlotReferences& slots, const xr_vector<OP22QuickSlotGroup>& groups)
++{
++    xr_vector<unsigned> counts(groups.size(), 0);
++    for (size_t i = 0; i < slots.size(); ++i)
++    {
++        const auto& section = slots[i];
++        if (!section.size()) continue;
++        const int group = op22_quick_slot_group(groups, section);
++        if (group < 0 || ++counts[group] > groups[group].limit) return false;
++        for (size_t prev = 0; prev < i; ++prev)
++            if (slots[prev] == section) return false;
++    }
++    return true;
++}
++
++bool read_op22_quick_slot_data(IReader& input, OP22QuickSlotReferences& next)
++{
++    if (input.length() < 6 + OP22QuickSlotReferenceCount ||
++        input.length() > 6 + OP22QuickSlotReferenceCount * (kOp22QuickSlotMaxSection + 2)) return false;
++    if (input.r_u32() != kOp22QuickSlotMagic || input.r_u8() != kOp22QuickSlotVersion ||
++        input.r_u8() != OP22QuickSlotReferenceCount) return false;
++    for (auto& section : next)
++    {
++        if (input.elapsed() < 1) return false;
++        const u8 present = input.r_u8();
++        if (present > 1) return false;
++        if (!present) continue;
++        if (input.elapsed() < 2) return false;
++        const size_t scan = std::min(static_cast<size_t>(input.elapsed()), kOp22QuickSlotMaxSection + 1);
++        if (!std::memchr(input.pointer(), 0, scan)) return false;
++        input.r_stringZ(section);
++        if (!section.size()) return false;
++    }
++    return input.elapsed() == 0 && OP22QuickSlotReferencesValid(next);
++}
++
++void load_op22_quick_slot_refs(IReader& source, OP22QuickSlotReferences& slots)
++{
++    slots = {};
++    IReader* chunk = source.open_chunk(kOp22QuickSlotChunk);
++    if (!chunk) return; // older IX save: no OP quick-slot assignment
++    OP22QuickSlotReferences next{};
++    if (read_op22_quick_slot_data(*chunk, next)) slots = std::move(next);
++    else Msg("! ERROR OP22 quick-slot references invalid; optional chunk ignored");
++    chunk->close();
++}
++
++void save_op22_quick_slot_refs(IWriter& stream, const OP22QuickSlotReferences& slots)
++{
++    if (std::none_of(slots.begin(), slots.end(), [](const shared_str& s) { return s.size() != 0; })) return;
++    if (!OP22QuickSlotReferencesValid(slots))
++    {
++        Msg("! ERROR OP22 quick-slot references invalid; optional chunk not written");
++        return;
++    }
++    stream.open_chunk(kOp22QuickSlotChunk);
++    stream.w_u32(kOp22QuickSlotMagic);
++    stream.w_u8(kOp22QuickSlotVersion);
++    stream.w_u8(OP22QuickSlotReferenceCount);
++    for (const auto& section : slots)
++    {
++        stream.w_u8(section.size() ? 1 : 0);
++        if (section.size()) stream.w_stringZ(section);
++    }
++    stream.close_chunk();
++}
++}
++
++bool OP22QuickSlotReferencesValid(const OP22QuickSlotReferences& slots)
++{
++    if (std::none_of(slots.begin(), slots.end(), [](const shared_str& s) { return s.size() != 0; })) return true;
++    xr_vector<OP22QuickSlotGroup> groups;
++    return read_op22_quick_slot_groups(groups) && op22_quick_slot_refs_valid(slots, groups);
++}
++
++bool OP22QuickSlotMayAssign(const OP22QuickSlotReferences& slots, u8 index, const shared_str& section)
++{
++    if (index >= slots.size()) return false;
++    xr_vector<OP22QuickSlotGroup> groups;
++    if (!read_op22_quick_slot_groups(groups) || !op22_quick_slot_refs_valid(slots, groups)) return false;
++    const int group = op22_quick_slot_group(groups, section);
++    if (group < 0) return false;
++    // Original check is against occupancy before destination or duplicate clear.
++    // Replacing an assigned section in the same group is allowed even at cap.
++    if (op22_quick_slot_group(groups, slots[index]) == group) return true;
++    unsigned count = 0;
++    for (const auto& old : slots)
++        if (op22_quick_slot_group(groups, old) == group) ++count;
++    return count < groups[group].limit;
+ }
+ 
+ CALifeStorageManager::~CALifeStorageManager()
+@@ -110,6 +253,7 @@
+ 		spawns().save(stream);
+ 		objects().save(stream);
+ 		registry().save(stream);
++		save_op22_quick_slot_refs(stream, op22_quick_slots);
+ 
+ 		const auto current_dev_mode = op22_current_save_dev_mode();
+ 		// True is sticky in the loaded world. Unknown legacy provenance stays
+@@ -169,6 +313,7 @@
+ 	if (m_op22_saved_dev_mode.value_or(false))
+ 		Msg("! %s save created on DEVELOPER mode!", file_name);
+ 	header().load(source);
++	load_op22_quick_slot_refs(source, op22_quick_slots);
+ 	
+ 	if (auto MarshalChunk = source.open_chunk(MARSHAL_CHUNK_DATA); MarshalChunk)
+ 	{
+diff --git a/src/xrGame/alife_update_manager.cpp b/src/xrGame/alife_update_manager.cpp
+--- a/src/xrGame/alife_update_manager.cpp
++++ b/src/xrGame/alife_update_manager.cpp
+@@ -113,6 +113,7 @@
+ void CALifeUpdateManager::new_game_for_editor()
+ {
+ 	m_op22_saved_dev_mode = false;
++	op22_quick_slots = {};
+ 	Msg("* Creating new game...");
+ 	unload();
+ 	reload(m_section);
+@@ -259,6 +260,7 @@
+ void CALifeUpdateManager::new_game			(const char* save_name)
+ {
+ 	m_op22_saved_dev_mode = false;
++	op22_quick_slots = {};
+ 	CActor::ResetDeathStatCarryOver();
+ 	g_pGamePersistent->SetLoadStageTitle("st_creating_new_game");
+ 	g_pGamePersistent->LoadTitle		();

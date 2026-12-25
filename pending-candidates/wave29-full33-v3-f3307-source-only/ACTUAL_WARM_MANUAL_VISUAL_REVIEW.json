@@ -1,0 +1,68 @@
+{
+  "case": "F33-07",
+  "mode": "warm",
+  "reviewer": "max_trade_native",
+  "scope": "Independent ten native PNG contact review plus full-res Asket v2/Default Light. Exact single authored +1 source DDS bottom UV (ui_hud_s12 1690,935,1780,1025) native registry preserved, original R2 shader hardware clamp proven separately, actual frame visually intact; no broad permissiveness/pixel-perfect claim. Original selection callback lifecycle, no physical mouse claim.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "395b20b29b51d444794e348fa26036ba0466051ecc29e4e97ceff2c749e26b9f",
+      "visual_reviewed": true,
+      "visual_observation": "Actual baseline Default HUD broad map, five refs beneath, lower-left red health and lower-right ammo icon/count."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "f27b6240564ed6836a0e8ce3b8a213868808775069dd45f54d5a95550bbd5814",
+      "visual_reviewed": true,
+      "visual_observation": "Actual baseline Default Medium left actor, center weapons, right belt/wide lower bag, red-green bars and visible items."
+    },
+    {
+      "label": "cancel_hud_preview",
+      "sha256": "75b84ad18a854fac09d4083993016c325e7786f2617547e5385fb9fa85f580f4",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original Asket v2 preview selected; intentionally minimal HUD authored screenshot and original profile description visible."
+    },
+    {
+      "label": "cancel_inventory_preview",
+      "sha256": "ee1a7fe97d9136aa3314e34c2d7ee9f31a9d99a8481ecb38d14d519447af0538",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Default Light original preview, center weapon cells left actor/right belt/full-width lower bag and light tone shown."
+    },
+    {
+      "label": "cancel_hud",
+      "sha256": "5559bb480ff2070cef15fcebf03690b8fe0545a22bc6c16944506acc8eb9b527",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel actual Default HUD restored with broad minimap/five refs/HP/ammo and native save toast."
+    },
+    {
+      "label": "cancel_inventory",
+      "sha256": "e03de04e38ea2824f5b25917b2386e0fd84c3149063392018ea65241152de027",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel actual Default Medium restored original geometry and visible same item types/counts and totals."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "75b84ad18a854fac09d4083993016c325e7786f2617547e5385fb9fa85f580f4",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Asket v2 original preview selected again with authored minimal HUD description."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "d4beba60c2cd05d372408a1439613dfc20cdba9370b8012c9a95381a4d022fcc",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Default Light original preview selected again, visibly lighter source style."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "61777e7065b61bff3b0d8021fac1d413c2b8159f68f1d50286e8433d7df2fc56",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Asket v2 deliberately no minimap/clock/health/radiation/armor (authored offscreen); five lower-left refs, small translucent lower-right weapon card fully visible, orange ammo icon and legible 12x70 др. (1),2/15. Native ui_hud_s12 exact raw endpoint1025 not clipped; no apparent visual edge artifact."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "8a989c7cdfa9f19a2c4802e49fa4967727e636dd1a8fefc139662099fe1a4801",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Default Light light gray transparent native left actor red-green vertical scale/empty radiation, center weapons/right belt/full-width lower bag; same genuine visible item row and unchanged7.5/80.0/08:23/40 RU."
+    }
+  ]
+}

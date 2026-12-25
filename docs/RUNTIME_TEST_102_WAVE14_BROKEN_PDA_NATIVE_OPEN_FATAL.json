@@ -1,0 +1,164 @@
+{
+  "status": "PARTIAL_ACTUAL_WAVE14_BROKEN_PDA_NATIVE_OPEN_FATAL",
+  "scope": "Separate explicitly synthetic empty info pda_dont_work in disposable copy only. Actual normal bound PDA first cycle and original physical close successful; then empty original flag granted and actual bound PDA open caused fatal, before cover/actual render/close/recovery. NO broken PDA success, no ordinary progression or save claim. Normal report101 remains verified.",
+  "bin": "bin_ixray_wave14",
+  "schema": "v137",
+  "m_netpk_exact_sha": "ed00c47735ec6d62f46c8b513766305cfd4183c0f229bab5114585c53107aab8",
+  "modules": {
+    "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "xrGame.dll": "5e774e941ab49687635189aa1c530ee571e90bf5d0e410c70cb8929d03590c25",
+    "xrUI.dll": "9799b70e8b26ccabe9c974013577b373f840ff6cecd79ba7b453fc52ccdb86c7",
+    "xrEngineCore.dll": "d127428f40b59d15c84f75d34bd65c0a97a8222c9ef7104fec05ffbfa6c9898d",
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c"
+  },
+  "source_seed_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "native_run": {
+    "pid": 20476,
+    "elapsed_seconds": 56.0,
+    "exit_code": -1,
+    "forced_close_exact_own_pid": true,
+    "reason": "confirmed_fatal",
+    "two_native_sync_before_probe": true,
+    "engine_closed_verified_elevated": true
+  },
+  "actual_native_probe": [
+    "NATIVE_PDA_IDENTITY_MARK_SET",
+    "BASELINE_NATIVE_HUD_READY actual_fresh_postquest hidden_request_refused=true mode=broken",
+    "CAPTURE_REQUEST phase=HUD_BASELINE epoch=1798052429 frame=191 tag=pda14broken01",
+    "NATIVE_BOUND_PDA_OPEN dik=19",
+    "ACTUAL_PDA_OPEN index=1 broken=false owner_shown=true actual_top=__op22_pda_pda14broken01 button=button_off",
+    "CAPTURE_REQUEST phase=NORMAL_1 epoch=1798052431 frame=272 tag=pda14broken01",
+    "NATIVE_ORIGINAL_BUTTON_FOCUS index=1 rect=320.000,0.000,387.000,20.000 frame=272",
+    "NATIVE_MOUSE_CLICK index=1",
+    "ORIGINAL_BUTTON_CALLBACK_REQUEST_TRUE index=1",
+    "ACTUAL_PDA_HIDE_ENTRY index=1",
+    "ACTUAL_PDA_HIDE_RETURN index=1",
+    "ACTUAL_PDA_CLOSE_HUD_RESTORED index=1 no_addon=true",
+    "CAPTURE_REQUEST phase=HUD_AFTER_1 epoch=1798052432 frame=312 tag=pda14broken01",
+    "SYNTHETIC_ISOLATED_EMPTY_INFO pda_dont_work=true",
+    "NATIVE_BOUND_PDA_OPEN dik=19"
+  ],
+  "actual_error": "[LUA] Error: 1143.3264887064; script runtime error; FATAL ERROR; CScriptStorage::print_output:584",
+  "actual_error_frames": [
+    "Frame 1: xrScripts!CScriptStorage::print_output+0xDB",
+    "Frame 2: xrGame!`CScriptCallbackEx<void>::operator()<CScriptGameObject *,char const *>'::`1'::catch$0+0x2E",
+    "Frame 3: VCRUNTIME140_1!_CxxFrameHandler4+0x210",
+    "Frame 4: VCRUNTIME140_1+0x2552",
+    "Frame 5: ntdll!RtlCaptureContext2+0x4A6",
+    "Frame 6: xrGame!CScriptCallbackEx<void>::operator()<CScriptGameObject *,char const *>+0xCF",
+    "Frame 7: xrGame!CActor::OnReceiveInfo+0xF5",
+    "Frame 8: xrGame!CInventoryOwner::TransferInfo+0x1A2",
+    "Frame 9: xrGame!InventoryUtilities::SendInfoToActor+0x73",
+    "Frame 10: xrGame!CUIPdaWnd::OnMenuStarted+0x44",
+    "Frame 11: xrUI!CDialogHolder::StartMenu+0x256",
+    "Frame 12: xrUI!CUIDialogWnd::ShowDialog+0x6F",
+    "Frame 13: xrGame!CUIGameSP::IR_UIOnKeyboardPress+0x3DD",
+    "Frame 14: xrGame!CLevel::IR_OnKeyboardPress+0x5B3",
+    "Frame 15: xrGame!press_action_script+0x1F",
+    "Frame 16: xrGame!luabind::detail::free_functions::function_callback_s<void (__cdecl*)(int)>::apply+0x43"
+  ],
+  "exact_live_source_guard": {
+    "gamedata/scripts/pda_addons.script": "7e7a8a1d4d44f86de342797e057c39576527615afcf1176faa5280c59740cb1d",
+    "gamedata/scripts/binders/bind_actor.script": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "gamedata/scripts/m_netpk.script": "ed00c47735ec6d62f46c8b513766305cfd4183c0f229bab5114585c53107aab8",
+    "gamedata/configs/ui/ui_pda_add.xml": "964bf0d5bda81096c72eb4a021db88798bf715d423d21d9ddba15e58ecf46793",
+    "gamedata/textures/ui/ui_bsod.dds": "b348e3f83fd059cbea4aee74394a7f0a3ef50d80fdc5b7b612640aeeb5cc11fa"
+  },
+  "live_source_guard_postchecked": "Selected current live paired Lua, actor binder, schema, resources exact after fixture failure. No live edits. Profile 2 files exact SHA unchanged; source and isolated seed exact unchanged, no extra save. Whole-tree clone/live identical at prepare; no claim complete post-run whole-tree check (slot released).",
+  "actual_partial_screenshots": [
+    {
+      "phase": "HUD_BASELINE",
+      "file": "HUD_BASELINE.png",
+      "sha256": "20d4391419052523ff3643c356725dface17de11b34bbb4f50e75f34fedb0a20",
+      "scope": "initial normal branch only; no broken rendering claim"
+    },
+    {
+      "phase": "NORMAL_1",
+      "file": "NORMAL_1.png",
+      "sha256": "be441ff9181c063d545af5a5debb6859df5df3d58389dc4d74ae8a0f178c0d8f",
+      "scope": "initial normal branch only; no broken rendering claim"
+    },
+    {
+      "phase": "HUD_AFTER_1",
+      "file": "HUD_AFTER_1.png",
+      "sha256": "c9c50bd4250e25ff50d46aee7070b8c450d36c2766d988a1ed96c5be2ce7ed7a",
+      "scope": "initial normal branch only; no broken rendering claim"
+    }
+  ],
+  "evidence_root": ".local/agent-staging/actor-events/wave14-pda-lifecycle-pda14broken01",
+  "evidence_files": {
+    "HUD_AFTER_1.png": "c9c50bd4250e25ff50d46aee7070b8c450d36c2766d988a1ed96c5be2ce7ed7a",
+    "HUD_BASELINE.png": "20d4391419052523ff3643c356725dface17de11b34bbb4f50e75f34fedb0a20",
+    "live_profile_before.json": "99328c318720a84f1a9cdc37bc5da0dbe2670c667dc3a6e37258bbedab10c8bb",
+    "manifest.json": "ff46db1df8ca98637b33da01f53d3f988ece794c93da1a6b8fe3ed7ead270e38",
+    "NORMAL_1.png": "be441ff9181c063d545af5a5debb6859df5df3d58389dc4d74ae8a0f178c0d8f",
+    "op22_pda_lifecycle_pda14broken01.probe": "9150e4508640a844e0edffe923056861392c3751c777660ca44a12a3d6d46c46",
+    "run.json": "170477811d44628a9cc12d4748c8ca1599814fb4031525a6714d2cf79ddfa320",
+    "runtime.log": "34aa168d2fbe85bf7352ccf407daccfddc9d0511f500ee3dca634216dc879569"
+  },
+  "diagnosis": {
+    "status": "source signature mismatch proven, exact runtime fatal location not Lua source line; causal diagnosis strongly supported by numeric argument and native callback stack, fixed runtime still pending",
+    "original_formula_result": {
+      "width": 1920,
+      "height": 1200,
+      "computed_original_height": 1143.3264887063654,
+      "float32_native_height": 1143.3265380859375
+    },
+    "native_binding_contract": {
+      "xrUI/Widgets/UIStatic_script.cpp": {
+        "sha256": "206801db97441503888dd39f61d31de225115e1272edaeadb249882dcbe87836",
+        "anchors": {
+          ".def(\"SetOriginalRect\",": [
+            65
+          ],
+          "&CUIStatic::SetTextureRect_script)": [
+            62,
+            65
+          ]
+        }
+      },
+      "xrUI/Widgets/UIStatic.h": {
+        "sha256": "5567b2c91b5ce3e353bb15d6346e110a73e7081b8d3303e96b55b55bb39e99bf",
+        "anchors": {
+          "SetTextureRect_script\t(Frect* pr)": [
+            95
+          ],
+          "m_UIStaticItem.SetTextureRect(*pr);": [
+            95
+          ]
+        }
+      },
+      "xrScripts/exports/script_fvector_script.cpp": {
+        "sha256": "9977ea42b08a60669deee670804a9d6b450aa0b110b1ca610bc797136fac2d77",
+        "anchors": {
+          "class_<Frect>(\"Frect\")": [
+            138
+          ],
+          "(Frect & (Frect::*)(float,float,float,float))(&Frect::set)": [
+            140
+          ]
+        }
+      },
+      "xrCore/_rect.h": {
+        "sha256": "cda060ce470d9484c660188b7e2dd9e0c4b883ecef6f94040f8759dd1bb5fb51",
+        "anchors": {
+          "SelfRef\tset(const T _x1, const T _y1, const T _x2, const T _y2)": [
+            42
+          ]
+        }
+      }
+    },
+    "actual_runtime_observation": "Original callback fails after opening with broken flag before observe_open; native UIStack OnMenuStarted -> InventoryUtilities::SendInfoToActor -> CActor::OnReceiveInfo -> Lua callback. Numeric value matches h exactly. The unchanged legacy Lua call contributes four scalar arguments but IX native export accepts only one Frect pointer. No evidence fractional numerical value itself is invalid.",
+    "candidate": "pending-candidates/wave15-pda-broken-rect",
+    "candidate_manifest_sha256": "44f71db31cd85b1aa46d5059a50c0391de6b5b0d392fa30f3a2180c56cdef62d",
+    "candidate_after_sha256": "7d6731d16988e8541c4debbd2721cd50da81647260d926173c97b13ac17a98d1",
+    "candidate_patch_sha256": "f671d252fe1037e0daf935b500d5e84fc8134993528b5afa90cf56a6c2fdd241",
+    "candidate_model": {
+      "old_expected_shape_rejected": 4,
+      "new_rect_shape_accepted": 4,
+      "actual_game_lua_compiler": "PASS",
+      "actual_native_UI_execution": "not run"
+    },
+    "retest": "Separate isolated exact broken-case clone with narrow patched source only; same bound sequence, actual broken visual plus mapped close and normal recovery. No runtime or deployment yet."
+  }
+}

@@ -1,0 +1,377 @@
+diff --git a/src/xrUI/Op22UIProfiles.cpp b/src/xrUI/Op22UIProfiles.cpp
+--- a/src/xrUI/Op22UIProfiles.cpp
++++ b/src/xrUI/Op22UIProfiles.cpp
+@@ -1,8 +1,38 @@
+ #include "stdafx.h"
+ #include "Op22UIProfiles.h"
++#include "UITextureMaster.h"
+ #include "../xrCore/Op22ProfileTexturePath.h"
+ 
+ bool LegacyUIProfilesEnabled() { return Op22ProfileTexture::Enabled(); }
++bool LegacyUIFullRosterEnabled()
++{
++    if (!LegacyUIProfilesEnabled() ||
++        !pSettings->line_exist("op22_compatibility","legacy_ui_profile_full_roster")) return false;
++    const char* gate = pSettings->r_string("op22_compatibility","legacy_ui_profile_full_roster");
++    return gate && xr_strcmp(gate,"true") == 0;
++}
++namespace
++{
++bool IsFullRosterName(bool hud, const xr_string& name)
++{
++    static constexpr const char* huds[] = {
++        "advancer", "asket", "asket_v2", "cop", "cop_v2", "cop_v3", "default_hud", "heroin_zero", "heroin_zero_v2", "modern", "neoclassic", "oracle_new", "overhaul", "overhaul_2", "overhaul_light", "pda", "serafim", "stalker_shoc"
++    };
++    static constexpr const char* inventories[] = {
++        "alter_dark", "alter_light", "alter_medium", "classic_fly_dark", "classic_fly_light", "classic_fly_medium", "default", "default_light", "default_medium", "homyak_dark", "homyak_light", "homyak_medium", "project_x_dark", "project_x_light", "project_x_medium"
++    };
++    if (hud)
++        return std::any_of(std::begin(huds), std::end(huds), [&](const char* n){ return name == n; });
++    return std::any_of(std::begin(inventories), std::end(inventories), [&](const char* n){ return name == n; });
++}
++bool QualifiedRosterName(bool hud, const xr_string& name)
++{
++    if (!IsFullRosterName(hud, name)) return false;
++    if (LegacyUIFullRosterEnabled()) return true;
++    return hud ? (name == "default_hud" || name == "cop") :
++        (name == "default" || name == "default_medium" || name == "project_x_medium");
++}
++}
+ Op22UIProfiles& Op22HudProfiles() { static Op22UIProfiles m(true); return m; }
+ Op22UIProfiles& Op22InventoryProfiles() { static Op22UIProfiles m(false); return m; }
+ const Op22UIProfile* Op22UIProfiles::Selected() const
+@@ -51,7 +81,7 @@
+     {
+         xr_string n(entry);
+         if (!n.empty() && (n.back() == '\\' || n.back() == '/')) n.pop_back();
+-        if (!IsName(n)) continue;
++        if (!IsName(n) || !QualifiedRosterName(m_hud,n)) continue;
+         Op22UIProfile p;
+         p.name = n; p.folder = n;
+         // Advertise only generated native-compatible geometry.
+@@ -74,6 +104,8 @@
+         p.preview = xr_string("op22_skin\\") + Kind() + "\\" + n + "\\" + preview;
+         string_path real;
+         if (!Op22ProfileTexture::Resolve(real, p.preview.c_str())) continue;
++        // Test the complete original atlas without mutating registry before advertising a full-roster HUD.
++        if (m_hud && LegacyUIFullRosterEnabled() && !CUITextureMaster::ValidateOp22HudAtlas(p)) continue;
+         m_profiles.push_back(std::move(p));
+     }
+     FS.file_list_close(folders);
+@@ -114,7 +146,9 @@
+     const xr_string stem = n.substr(0, n.size()-4);
+     // Atlas is applied separately; never shadow base descriptor parsing.
+     if (m_hud && stem != "maingame" && stem != "motion_icon" && stem != "zone_map" &&
+-        stem != "car_panel" && stem != "maingame_pda_msg") return {};
++        stem != "car_panel" && stem != "maingame_pda_msg" &&
++        !(LegacyUIFullRosterEnabled() && stem == "messages_window" &&
++            (p->name == "cop_v2" || p->name == "serafim"))) return {};
+     if (!m_hud && stem != "inventory_new") return {};
+     auto test = [&](const xr_string& suffix) -> xr_string {
+         auto path = XmlPath(*p, (stem + suffix + ".xml").c_str());
+diff --git a/src/xrUI/Op22UIProfiles.h b/src/xrUI/Op22UIProfiles.h
+--- a/src/xrUI/Op22UIProfiles.h
++++ b/src/xrUI/Op22UIProfiles.h
+@@ -39,6 +39,7 @@
+     shared_str TextureFor(const Op22UIProfile& p, const char* filename) const;
+ };
+ UI_API bool LegacyUIProfilesEnabled();
++UI_API bool LegacyUIFullRosterEnabled();
+ UI_API Op22UIProfiles& Op22HudProfiles();
+ UI_API Op22UIProfiles& Op22InventoryProfiles();
+ UI_API shared_str Op22ResolveProfileXml(const char* filename);
+diff --git a/src/xrUI/UITextureMaster.cpp b/src/xrUI/UITextureMaster.cpp
+--- a/src/xrUI/UITextureMaster.cpp
++++ b/src/xrUI/UITextureMaster.cpp
+@@ -66,31 +66,181 @@
+ //		m_shTex.insert(std::make_pair(texture, regs));
+ //	}
+ }
+-bool CUITextureMaster::ApplyOp22HudAtlas(const Op22UIProfile& p)
++namespace
++{
++struct Op22AtlasContract { const char* profile; int width,height,count,exceptions; };
++struct Op22AtlasException { const char* profile; const char* id; int x,y,w,h; };
++static constexpr Op22AtlasContract op22FullAtlases[] = {
++    {"advancer",1024,1024,81,0},
++    {"asket",2048,1024,84,0},
++    {"asket_v2",2048,1024,84,1},
++    {"cop",1024,1024,86,0},
++    {"cop_v2",1024,1024,87,0},
++    {"cop_v3",1024,1024,87,0},
++    {"default_hud",2048,1024,84,0},
++    {"heroin_zero",1024,1024,85,0},
++    {"heroin_zero_v2",1024,1024,83,1},
++    {"modern",1024,1024,81,1},
++    {"neoclassic",1024,1024,81,0},
++    {"oracle_new",1024,1024,82,8},
++    {"overhaul",1024,1024,83,6},
++    {"overhaul_2",1024,1024,83,6},
++    {"overhaul_light",1024,1024,83,6},
++    {"pda",1024,1024,81,0},
++    {"serafim",2048,1024,84,0},
++    {"stalker_shoc",1024,1024,82,6},
++};
++static constexpr Op22AtlasException op22FullExceptions[] = {
++    {"asket_v2","ui_hud_s12",1690,935,90,90},
++    {"heroin_zero_v2","ui_hud_stamina_full",0,0,0,0},
++    {"modern","ui_hud_icon_PDA",920,760,0,0},
++    {"oracle_new","ui_hud_frame_patron",0,0,0,0},
++    {"oracle_new","ui_hud_icon_PDA",0,0,0,0},
++    {"oracle_new","ui_hud_map_counter",0,0,0,0},
++    {"oracle_new","ui_hud_shkala_armor",0,0,0,0},
++    {"oracle_new","ui_hud_shkala_car",0,0,0,0},
++    {"oracle_new","ui_hud_shkala_health",0,0,0,0},
++    {"oracle_new","ui_hud_shkala_rad",0,0,0,0},
++    {"oracle_new","ui_hud_stamina_full",0,0,0,0},
++    {"overhaul","ui_hud_icon_PDA",0,0,0,0},
++    {"overhaul","ui_hud_map_counter",0,0,0,0},
++    {"overhaul","ui_hud_shk_rad",0,0,0,0},
++    {"overhaul","ui_hud_shkala_armor",0,0,0,0},
++    {"overhaul","ui_hud_shkala_rad",0,0,0,0},
++    {"overhaul","ui_hud_stamina_full",0,0,0,0},
++    {"overhaul_2","ui_hud_icon_PDA",0,0,0,0},
++    {"overhaul_2","ui_hud_map_counter",0,0,0,0},
++    {"overhaul_2","ui_hud_shk_rad",0,0,0,0},
++    {"overhaul_2","ui_hud_shkala_armor",0,0,0,0},
++    {"overhaul_2","ui_hud_shkala_rad",0,0,0,0},
++    {"overhaul_2","ui_hud_stamina_full",0,0,0,0},
++    {"overhaul_light","ui_hud_icon_PDA",0,0,0,0},
++    {"overhaul_light","ui_hud_map_counter",0,0,0,0},
++    {"overhaul_light","ui_hud_shk_rad",0,0,0,0},
++    {"overhaul_light","ui_hud_shkala_armor",0,0,0,0},
++    {"overhaul_light","ui_hud_shkala_rad",0,0,0,0},
++    {"overhaul_light","ui_hud_stamina_full",0,0,0,0},
++    {"stalker_shoc","ui_hud_icon_PDA",0,0,0,0},
++    {"stalker_shoc","ui_hud_map_counter",0,0,0,0},
++    {"stalker_shoc","ui_hud_shk_car",0,0,0,0},
++    {"stalker_shoc","ui_hud_shk_rad",0,0,0,0},
++    {"stalker_shoc","ui_hud_shkala_car",0,0,0,0},
++    {"stalker_shoc","ui_hud_shkala_rad",0,0,0,0},
++};
++const Op22AtlasContract* FindOp22AtlasContract(const xr_string& name)
++{
++    for (const auto& atlas : op22FullAtlases)
++        if (name == atlas.profile) return &atlas;
++    return nullptr;
++}
++bool ParseOp22FullCoordinate(const char* raw, int& value)
++{
++    if (!raw || !*raw) return false;
++    int n = 0;
++    for (const char* q = raw; *q; ++q)
++    {
++        if (*q < '0' || *q > '9') return false;
++        n = n*10 + (*q-'0');
++        if (n > 4096) return false;
++    }
++    value = n;
++    return true;
++}
++bool Op22FullRegionAllowed(const Op22AtlasContract& atlas, const char* id,
++    float x1, float y1, float x2, float y2, int& acceptedExceptions)
++{
++    if (!id || !*id || !std::isfinite(x1) || !std::isfinite(y1) ||
++        !std::isfinite(x2) || !std::isfinite(y2) || x1 < 0.f || y1 < 0.f)
++        return false;
++    for (const auto& e : op22FullExceptions)
++    {
++        if (xr_strcmp(atlas.profile,e.profile) != 0 || xr_strcmp(id,e.id) != 0) continue;
++        // Exact old source rectangle. Zero-placeholder DDS samples are transparent;
++        // asket_v2's sole y=1025 endpoint uses original hud/default hardware CLAMP.
++        if (x1 != e.x || y1 != e.y || x2 != e.x+e.w || y2 != e.y+e.h) return false;
++        ++acceptedExceptions;
++        return true;
++    }
++    return x2 > x1 && y2 > y1 && x2 <= atlas.width && y2 <= atlas.height;
++}
++bool Op22FullAtlasHeaderMatches(const unsigned char* header, size_t length, const Op22AtlasContract& atlas)
++{
++    if (!header || length != size_t(128 + atlas.width*atlas.height)) return false;
++    const auto at = [header](size_t o) {
++        return u32(header[o]) | (u32(header[o+1])<<8) | (u32(header[o+2])<<16) | (u32(header[o+3])<<24);
++    };
++    return at(0)==0x20534444u && at(4)==124 && at(12)==u32(atlas.height) &&
++        at(16)==u32(atlas.width) && at(28)==1 && at(76)==32 && at(84)==0x35545844u;
++}
++bool Op22FullAtlasFileMatches(const Op22UIProfile& p, const Op22AtlasContract& atlas)
++{
++    const xr_string path = p.folder + "\\textures\\ui\\ui_hud.dds";
++    IReader* reader = FS.r_open(Op22HudProfiles().Alias(), path.c_str());
++    if (!reader) return false;
++    unsigned char header[128]{};
++    const size_t size = reader->length();
++    if (size >= sizeof(header)) reader->r(header,sizeof(header));
++    FS.r_close(reader);
++    return size >= sizeof(header) && Op22FullAtlasHeaderMatches(header,size,atlas);
++}
++bool ReadOp22HudAtlas(const Op22UIProfile& p, xr_map<shared_str, TEX_INFO>& next)
+ {
+     CUIXml xml;
+     xr_string directory = xr_string("ui\\") + Op22HudProfiles().XmlPath(p, "");
+     directory.pop_back(); // XmlPath appends the final separator; public Load supplies it.
+     if (!xml.Load(CONFIG_PATH, directory.c_str(), "ui_hud.xml")) return false;
+-    const auto texture = Op22HudProfiles().TextureFor(p, xml.Read("file_name", 0, ""));
++    const char* file = xml.Read("file_name", 0, "");
++    const auto texture = Op22HudProfiles().TextureFor(p, file);
+     if (!texture.size()) return false;
+-    xr_map<shared_str, TEX_INFO> next;
+     const int count = xml.GetNodesNum("", 0, "texture");
+     if (count <= 0 || count > 4096) return false;
++    const bool full = LegacyUIFullRosterEnabled();
++    const auto* atlas = full ? FindOp22AtlasContract(p.name) : nullptr;
++    if (full && (!atlas || count != atlas->count || !file ||
++        xr_strcmp(file,"ui\\ui_hud") != 0 || !Op22FullAtlasFileMatches(p,*atlas))) return false;
++    int acceptedExceptions = 0;
+     for (int i = 0; i < count; ++i)
+     {
+         TEX_INFO t;
+         t.file = texture;
+-        t.rect.x1 = xml.ReadAttribFlt("texture",i,"x");
+-        t.rect.y1 = xml.ReadAttribFlt("texture",i,"y");
+-        t.rect.x2 = t.rect.x1 + xml.ReadAttribFlt("texture",i,"width");
+-        t.rect.y2 = t.rect.y1 + xml.ReadAttribFlt("texture",i,"height");
++        if (full)
++        {
++            // The normalized original roster uses only bounded decimal integers.
++            // Unlike atof-style legacy reads, malformed text cannot masquerade as an authored zero.
++            int x,y,w,h;
++            if (!ParseOp22FullCoordinate(xml.ReadAttrib("texture",i,"x",nullptr),x) ||
++                !ParseOp22FullCoordinate(xml.ReadAttrib("texture",i,"y",nullptr),y) ||
++                !ParseOp22FullCoordinate(xml.ReadAttrib("texture",i,"width",nullptr),w) ||
++                !ParseOp22FullCoordinate(xml.ReadAttrib("texture",i,"height",nullptr),h)) return false;
++            t.rect.set(float(x),float(y),float(x+w),float(y+h));
++        }
++        else
++        {
++            t.rect.x1 = xml.ReadAttribFlt("texture",i,"x");
++            t.rect.y1 = xml.ReadAttribFlt("texture",i,"y");
++            t.rect.x2 = t.rect.x1 + xml.ReadAttribFlt("texture",i,"width");
++            t.rect.y2 = t.rect.y1 + xml.ReadAttribFlt("texture",i,"height");
++        }
+         shared_str id = xml.ReadAttrib("texture",i,"id");
+-        if (!id.size() || !std::isfinite(t.rect.x1) || !std::isfinite(t.rect.y1) ||
+-            !std::isfinite(t.rect.x2) || !std::isfinite(t.rect.y2) ||
+-            t.rect.x1 < 0.f || t.rect.y1 < 0.f || t.rect.width() <= 0.f || t.rect.height() <= 0.f ||
+-            !next.emplace(id,t).second) return false;
++        const bool valid = full ? Op22FullRegionAllowed(*atlas,id.c_str(),
++            t.rect.x1,t.rect.y1,t.rect.x2,t.rect.y2,acceptedExceptions) :
++            (id.size() && std::isfinite(t.rect.x1) && std::isfinite(t.rect.y1) &&
++             std::isfinite(t.rect.x2) && std::isfinite(t.rect.y2) &&
++             t.rect.x1 >= 0.f && t.rect.y1 >= 0.f && t.rect.width() > 0.f && t.rect.height() > 0.f);
++        if (!valid || !next.emplace(id,t).second) return false;
+     }
++    return !full || (acceptedExceptions == atlas->exceptions && next.find("ui_hud_map") != next.end());
++}
++}
++bool CUITextureMaster::ValidateOp22HudAtlas(const Op22UIProfile& p)
++{
++    xr_map<shared_str,TEX_INFO> next;
++    return ReadOp22HudAtlas(p,next);
++}
++bool CUITextureMaster::ApplyOp22HudAtlas(const Op22UIProfile& p)
++{
++    xr_map<shared_str,TEX_INFO> next;
++    if (!ReadOp22HudAtlas(p,next)) return false;
+     // Restore only the prior overlay, then install the fully parsed next one.
+     for (auto& id : s_op22AtlasAdded) m_textures.erase(id);
+     for (auto& entry : s_op22AtlasBackup) m_textures.insert_or_assign(entry.first, entry.second);
+diff --git a/src/xrUI/UITextureMaster.h b/src/xrUI/UITextureMaster.h
+--- a/src/xrUI/UITextureMaster.h
++++ b/src/xrUI/UITextureMaster.h
+@@ -38,6 +38,7 @@
+ 
+ 	static void ParseShTexInfo			(const char* xml_file);
+ 	static void ParseShTexInfoLegacy	(const char* xml_file); // for SoC
++    static bool ValidateOp22HudAtlas(const Op22UIProfile& profile);
+     static bool ApplyOp22HudAtlas(const Op22UIProfile& profile);
+     static bool ApplyOp22InventoryScaleAtlas();
+ 	static void FreeTexInfo				();
+diff --git a/src/xrGame/ui/UIHudStatesWnd.cpp b/src/xrGame/ui/UIHudStatesWnd.cpp
+--- a/src/xrGame/ui/UIHudStatesWnd.cpp
++++ b/src/xrGame/ui/UIHudStatesWnd.cpp
+@@ -15,6 +15,7 @@
+ #include "../../xrUI/UIFontDefines.h"
+ #include "../Grenade.h"
+ #include "../../xrUI/UITextureMaster.h"
++#include "../../xrUI/Op22UIProfiles.h"
+ #include "../../xrUI/Widgets/UIStatic.h"
+ #include "../../xrUI/Widgets/UI3dStatic.h"
+ #include "../../xrUI/Widgets/UIProgressBar.h"
+@@ -37,6 +38,36 @@
+ namespace
+ {
+ 
++// OP22 old main HUD attached health, armor, then weapon. Only exact affected authored profiles use this order.
++bool Op22OriginalWeaponLayerContract(const char* profile, const char* healthTexture,
++    const char* weaponTexture, bool healthStretch, bool weaponTextureNode)
++{
++    if (!profile || !healthTexture || !healthStretch || !weaponTextureNode ||
++        (weaponTexture && weaponTexture[0])) return false;
++    if (xr_strcmp(profile, "oracle_new") == 0)
++        return xr_strcmp(healthTexture, "ui_hud_map2") == 0;
++    if (xr_strcmp(profile, "advancer") == 0 || xr_strcmp(profile, "cop") == 0 ||
++        xr_strcmp(profile, "cop_v2") == 0 || xr_strcmp(profile, "cop_v3") == 0)
++        return xr_strcmp(healthTexture, "ui_hud_frame_patron") == 0;
++    return false;
++}
++bool Op22OriginalWeaponLayerOrder(CUIXml& xml)
++{
++    if (!pSettings || !LegacyUIProfilesEnabled() ||
++        !pSettings->line_exist("op22_compatibility", "legacy_ui_profile_weapon_layer_order")) return false;
++    const char* gate = pSettings->r_string("op22_compatibility", "legacy_ui_profile_weapon_layer_order");
++    if (!gate || xr_strcmp(gate, "true") != 0) return false;
++    const auto* profile = Op22HudProfiles().Applied();
++    if (!profile || !xml.NavigateToNode("static_health", 0) || !xml.NavigateToNode("static_weapon", 0))
++        return false;
++    const bool weaponTextureNode = xml.NavigateToNode("static_weapon:texture", 0) != nullptr;
++    const char* healthTexture = xml.Read("static_health:texture", 0, nullptr);
++    const char* weaponTexture = xml.Read("static_weapon:texture", 0, nullptr);
++    const bool healthStretch = xml.ReadAttribInt("static_health", 0, "stretch", 0) == 1;
++    return Op22OriginalWeaponLayerContract(profile->GetName(), healthTexture,
++        weaponTexture, healthStretch, weaponTextureNode);
++}
++
+ bool IsWpnIconModeAttrib(CUIXml& xml, XML_NODE* root, int index, const char* value)
+ {
+     const char* mode = xml.ReadAttrib(root, "static_wpn_icon", index, "mode", nullptr);
+@@ -262,16 +293,21 @@
+ 
+     m_back            = UIHelper::CreateStatic( xml, "back", this, false );
+ 
+-    m_static_weapon = UIHelper::CreateStatic(xml, "static_weapon", this, false);
+-	if (m_static_weapon)
+-	{
+-		GadgetText = UIHelper::CreateStatic(xml, "static_weapon:gadget_text", m_static_weapon, false);
+-		if (GadgetText)
+-		{
+-			GadgetText->SetEllipsis(1, 0);
+-			GadgetText->Show(false);
+-		}
+-	}
++    const bool originalWeaponLayer = Op22OriginalWeaponLayerOrder(xml);
++    const auto initWeaponPanel = [&]()
++    {
++        m_static_weapon = UIHelper::CreateStatic(xml, "static_weapon", this, false);
++    	if (m_static_weapon)
++    	{
++    		GadgetText = UIHelper::CreateStatic(xml, "static_weapon:gadget_text", m_static_weapon, false);
++    		if (GadgetText)
++    		{
++    			GadgetText->SetEllipsis(1, 0);
++    			GadgetText->Show(false);
++    		}
++    	}
++    };
++    if (!originalWeaponLayer) initWeaponPanel();
+ 
+     CUIWindow* healthBarParent = this;
+     m_static_health = UIHelper::CreateStatic(xml, "static_health", this, false);
+@@ -290,6 +326,7 @@
+ 
+     m_back_v = UIHelper::CreateStatic(xml, "back_v", this, false);
+     m_static_armor = UIHelper::CreateStatic(xml, "static_armor", this, false);
++    if (originalWeaponLayer) initWeaponPanel();
+ 
+     m_resist_back[ALife::infl_rad]  = UIHelper::CreateStatic( xml, "resist_back_rad", this, false );
+     m_resist_back[ALife::infl_fire] = UIHelper::CreateStatic( xml, "resist_back_fire", this, false );

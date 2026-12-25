@@ -37,13 +37,16 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--status-name',default='baseline-build-status.json')
     parser.add_argument('--report-name',default='verified-baseline.json')
+    parser.add_argument('--include-r1',action='store_true',help='Also verify the newly built R1 renderer PE/PDB identity')
     args=parser.parse_args()
     for name in (args.status_name,args.report_name):
         if not re.fullmatch(r'[A-Za-z0-9_-]+\.json',name):raise ValueError('Specify a report basename only')
     status=json.loads((LOCAL/'reports/build'/args.status_name).read_text(encoding='utf-8-sig'))
     if status['status']!='success':raise RuntimeError('Baseline did not finish successfully: '+status['status'])
     directory=LOCAL/'build'/status['preset']/'bin'/status['configuration'];records=[]
-    for name in ('xrEngine.exe','xrGame.dll','xrScripts.dll','xrCore.dll','xrEngineCore.dll','xrUI.dll','xrRender_R2.dll'):
+    modules=('xrEngine.exe','xrGame.dll','xrScripts.dll','xrCore.dll','xrEngineCore.dll','xrUI.dll','xrRender_R2.dll')
+    if args.include_r1: modules+=('xrRender_R1.dll',)
+    for name in modules:
         binary=directory/name
         if not binary.is_file():raise FileNotFoundError(name)
         cv=inspect(binary)['codeview'];matches=[]

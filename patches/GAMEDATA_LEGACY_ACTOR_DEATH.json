@@ -1,0 +1,19 @@
+{
+  "patch_sha256": "e3ee2a2cadb4e50a44d9e721e0968057c6b3352e1330bd1f4ada6a3eb9488c94",
+  "requires_native_patch_sha256": "605c974dd26ad0bbfd1813a9d1a2e1218d5c31cdba00245f64cf768846c46e1c",
+  "requires_gamedata_patches": [
+    {
+      "name": "legacy-loading-pause",
+      "manifest_sha256": "e8acf7d42180b96871c36dfefe8a2a5842ccd05f3cb5186fe6c923ce111a4e54",
+      "patch_sha256": "ed59fa8bcba6034523b1816f084adacad32917aab76afab13e387c089d39496c"
+    }
+  ],
+  "files": [
+    {
+      "file": "gamedata/configs/system.ltx",
+      "before_sha256": "e0aa95ff13a052a1649b1cc369a5bae1cf5b8ded844491eceb548c1583cb4975",
+      "after_sha256": "0bdfee093403d7e9fdc86325d506011e8c2da6bb41ce105a4435483a6c8ebb0c"
+    }
+  ],
+  "scope": "Append independent legacy_actor_death=true only in exact isolated OP config after legacy_loading_pause. Never shared original/normal production config. Default false absent."
+}

@@ -1,0 +1,467 @@
+-- Wave24 a30 isolated genuine first quest driver. No quest writes, no OS input.
+local APP="_appdata_ixray_wave24_questprobe_a30"
+local SCRIPTS="_op22_wave24_questprobe_scripts_a30"
+local CONFIG="_op22_wave24_questprobe_configs_a30"
+local MARK=APP.."/op22_zvezquest_a30.probe"
+local run={phase="init",done=false,started=false,ticks=0,stable=0,pressed={},inventory="NOT_RUN",movement="NOT_RUN"}
+local ALLOW={kFWD=true,kUSE=true,kQUICK_SAVE=true}
+local function norm(s)
+    if type(s)~="string" then return "" end
+    s=s:gsub("\\","/"):lower():gsub("/+$","")
+    while s:sub(1,2)=="./" do s=s:sub(3) end
+    return s
+end
+local function guard()
+    local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+    local function exact(n,rel)
+        if not fs:path_exist(n) then return false end
+        local p=norm(fs:update_path(n,""))
+        return p==rel or (root~="" and p==root.."/"..rel)
+    end
+    return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and
+        exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and
+        exact("$screenshots$",APP.."/screenshots") and exact("$logs$",APP.."/logs") and
+        exact("$game_settings$",APP.."/settings") and save_extension()==".scop"
+end
+local function emit(s)
+    assert(guard(),"action probe alias refused")
+    local f=assert(io.open(MARK,"a"));f:write(s.."\n");f:close()
+end
+local function now() return device().dwtime_continual end
+local function frame() return device().frame end
+local function finite(n) return type(n)=="number" and n==n and math.abs(n)<100000000 end
+local function point(a)
+    local p=a:position();if not p or not finite(p.x) or not finite(p.y) or not finite(p.z) then return end
+    return {x=p.x,y=p.y,z=p.z}
+end
+local function distance(a,b)
+    return math.sqrt((a.x-b.x)^2+(a.y-b.y)^2+(a.z-b.z)^2)
+end
+local function horizontal(a,b) return math.sqrt((a.x-b.x)^2+(a.z-b.z)^2) end
+local function actor_ready(a)
+    return level.present() and db and db.actor and a and a:id()==db.actor:id() and a:alive() and
+        game_is_running() and app_ready() and device().precache_frame==0 and
+        not game.has_active_tutorial() and not a:is_talking()
+end
+local function live(a)
+    return actor_ready(a) and not device():is_paused()
+end
+local function normal(a)
+    return live(a) and level.is_ui_shown() and not level.main_input_receiver() and
+        not a:has_info("actor_cant_move") and not a:has_info("paused_on_load") and
+        not is_god_mode() and get_console():get_bool("g_no_clip")==false
+end
+local function real(a,mask) return a:get_movement_state(EMovementStates.eReal,mask) end
+local function wish(a,mask) return a:get_movement_state(EMovementStates.eWishful,mask) end
+local function quiet(a)
+    return not real(a,EMoveCommand.mcAnyMove) and not real(a,EMoveCommand.mcSprint) and
+        not real(a,EMoveCommand.mcJumpSeq) and not wish(a,EMoveCommand.mcSprint) and not wish(a,EMoveCommand.mcJump) and not wish(a,EMoveCommand.mcAnyMove)
+end
+local function clear_keys()
+    for _,n in ipairs({"kFWD","kBACK","kL_STRAFE","kR_STRAFE","kLEFT","kRIGHT","kUP","kDOWN","kJUMP",
+        "kCROUCH","kACCEL","kINVENTORY","kQUIT","kUSE","kPDA","kQUICK_SAVE","kQUICK_LOAD","kWPN_FIRE","kWPN_ZOOM"}) do
+        local id=key_bindings[n]
+        if type(id)=="number" and any_binded_key_for_action_pressed_c(id)~=false then return false end
+    end
+    for _,n in ipairs({"DIK_MOUSE_1","DIK_MOUSE_2","DIK_MOUSE_3","DIK_X"}) do
+        local k=DIK_keys[n];if type(k)~="number" or key_state(k)~=false then return false end
+    end
+    return true
+end
+local function bound(name)
+    if not ALLOW[name] then return end
+    local id=key_bindings[name]
+    if type(id)~="number" or level.is_block_action(id)~=false or any_binded_key_for_action_pressed_c(id)~=false then return end
+    for slot=0,1 do
+        local k=bind_to_dik(id,slot)
+        if type(k)=="number" and k>0 and dik_to_bind(k)==id and key_state(k)==false then
+            return k,id
+        end
+    end
+end
+local function release_all()
+    local ok=true;local n=0
+    for k in pairs(run.pressed) do
+        local released=pcall(level.release_action,k);ok=ok and released;n=n+1
+    end
+    run.pressed={}
+    return ok,n
+end
+local function press(name,with_hold)
+    if not guard() or not clear_keys() then return false,"scope_or_physical_input" end
+    local k,id=bound(name);if not k then return false,"binding_or_block" end
+    run.pressed[k]=true
+    local ok,err=pcall(level.press_action,k)
+    if not ok then release_all();return false,tostring(err) end
+    if with_hold then
+        local held,msg=pcall(level.hold_action,k)
+        if not held then release_all();return false,tostring(msg) end
+    else
+        local released=release_all()
+        if not released then return false,"release_error" end
+    end
+    emit(string.format("ACTION_REQUEST name=%s action=%d dik=%d hold=%s frame=%d",name,id,k,tostring(with_hold==true),frame()))
+    return true
+end
+local function owned(a)
+    local t={}
+    a:iterate_inventory(function(dummy,item)
+        if item then t[#t+1]=tostring(item:id())..":"..tostring(item:section()) end
+        return false
+    end,a)
+    table.sort(t);return table.concat(t,",")
+end
+local function condition_safe(a)
+    local hp,rad,psy=a.health,a.radiation,a.psy_health
+    if not finite(hp) or not finite(rad) or not finite(psy) or hp<=0 or not a:alive() then
+        return false,"invalid_or_dead_condition"
+    end
+    if a:enemy_see_actor()~=false then return false,"enemy_visibility" end
+    if run.hp and hp<run.hp-.003 or run.rad and rad>run.rad+.015 or run.psy and psy<run.psy-.015 then
+        emit(string.format("CONDITION_ABORT hp=%.9f rad=%.9f psy=%.9f previous_hp_max=%.9f previous_rad_min=%.9f previous_psy_max=%.9f",hp,rad,psy,run.hp,run.rad,run.psy))
+        return false,"actual_damage_or_exposure"
+    end
+    run.hp=math.max(run.hp or hp,hp);run.rad=math.min(run.rad or rad,rad);run.psy=math.max(run.psy or psy,psy)
+    return true
+end
+local function safe_movement(a)
+    local ok,why=condition_safe(a);if not ok then return false,why end
+    local p=point(a);if not p then return false,"invalid_position" end
+    if not amk_anoms or type(amk_anoms.get_nearest_anomaly_for_pos)~="function" or type(amk_anoms.is_anomaly)~="function" or
+        type(db.zone_by_name)~="table" or type(db.creatures)~="table" or type(isAliveEntity)~="function" then return false,"risk_registry_unavailable" end
+    local _,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(a:position())
+    if not finite(d) or d<3 then return false,"registered_anomaly_margin" end
+    for _,z in pairs(db.zone_by_name) do
+        if z and amk_anoms.is_anomaly(z:clsid()) then
+            local q=point(z);if not q or distance(p,q)<6 then return false,"online_anomaly_margin" end
+        end
+    end
+    for _,o in pairs(db.creatures) do
+        if o and o:id()~=a:id() and isAliveEntity(o) then
+            local q=point(o);if not q then return false,"unknown_creature_position" end
+            local d=distance(p,q)
+            if d<1.0 then return false,"collision_margin_"..o:id() end
+            if d<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy) then return false,"hostile_margin_"..o:id() end
+        end
+    end
+    return true
+end
+
+local function finish(a,result,reason)
+    if run.done then return end
+    run.done=true
+    local ok,n=true,0
+    if guard() and level.present() then ok,n=release_all() end
+    if run.started and guard() then
+        emit(string.format("ZVEZQUEST_DONE %s reason=%s native_use=%s reviewed_choices=%d release_ok=%s cleanup=%d",result,reason,tostring(run.used==true),run.choices or 0,tostring(ok),n))
+    end
+end
+local function fresh(a)
+    return not a:has_info("zvezdochet_talk_start") and not a:has_info("zvezdochet_talk1_start")
+end
+local function npc()
+    local se=server_object("esc_zvezdochet")
+    if not se or not se.id then return end
+    local n=level.object_by_id(se.id)
+    if n and n:id()==se.id and n:alive() and n:is_talk_enabled() then return n end
+end
+local function prompt_matches()
+    local main=ActorMenu.get_maingame();local prompt=main and main.UIStaticQuickHelp
+    local actual=prompt and prompt:IsShown() and prompt:GetText() or nil
+    local expected=game.translate_string("character_use")
+    if not actual or not expected or expected=="" or expected=="character_use" then return false end
+    local function base(t)return (t:gsub("%s*%b()%s*$","")) end
+    return base(actual)==base(expected) and base(actual)~=""
+end
+-- Native child traversal uses TryEnter on each render-held window lock.
+-- A nil child is not proof of actual conversation termination. Never keep UI objects across ticks.
+local function talk_facts(a)
+    local se=server_object("esc_zvezdochet");local n=se and se.id and level.object_by_id(se.id)
+    local actor_talking=a:is_talking()
+    local partner=actor_talking and a:get_talk_partner() or nil
+    local partner_id=partner and partner:id() or -1
+    local nid=n and n:id() or -1
+    local nalive=n and n:alive() or false
+    local ntalk=n and n:is_talking() or false
+    local nallowed=n and n:is_talk_enabled() or false
+    local p,q=point(a),n and point(n)
+    local dist=p and q and distance(p,q) or -1
+    local top=level.main_input_receiver()
+    local topalive=top and top:IsAlive() or false
+    local topshown=topalive and top:IsShown() or false
+    local topname="nil"
+    if topalive then local ok,v=pcall(function()return top:WindowName()end);if ok then topname=tostring(v) else topname="unavailable" end end
+    local function child(name)
+        if not topshown then return "no_top" end
+        local c=top:FindWindow(name)
+        if not c then return "nil_or_render_lock" end
+        return c:IsShown() and "shown" or "hidden"
+    end
+    local dialog,questions,answers=child("----CUITalkDialogWnd"),child("---UIQuestionsList"),child("---UIAnswersList")
+    local fact={actor_talking=actor_talking,partner=partner_id,npc=nid,npc_alive=nalive,npc_talking=ntalk,npc_allowed=nallowed,dist=dist,top_alive=topalive,top_shown=topshown,top_name=topname,dialog=dialog,questions=questions,answers=answers,traded=db and db.traded==true,paused=device():is_paused(),wish=wish(a,EMoveCommand.mcAnyMove),real=real(a,EMoveCommand.mcAnyMove)}
+    local reliable=actor_talking and partner_id==run.npc and nid==run.npc and nalive and ntalk
+    local valid=reliable and nallowed and topalive and topshown and dialog=="shown" and questions=="shown" and answers=="shown"
+    local status=valid and "VALID" or (reliable and "TRANSIENT_UI" or "RELIABLE_INVALID")
+    local key=table.concat({status,tostring(actor_talking),tostring(partner_id),tostring(nid),tostring(nalive),tostring(ntalk),tostring(nallowed),tostring(topalive),tostring(topshown),topname,dialog,questions,answers,tostring(fact.traded),tostring(fact.paused),tostring(fact.wish),tostring(fact.real)}, "|")
+    if run.last_talk_key~=key or not run.last_diag_time or now()-run.last_diag_time>=1000 then
+        run.last_talk_key=key;run.last_diag_time=now()
+        emit(string.format("TALK_FACTS frame=%d status=%s actor_talking=%s partner=%d npc=%d npc_alive=%s npc_talking=%s npc_allowed=%s center=%.4f top_alive=%s top_shown=%s top_name=%s dialog=%s questions=%s answers=%s traded=%s paused=%s wish=%s real=%s",frame(),status,tostring(actor_talking),partner_id,nid,tostring(nalive),tostring(ntalk),tostring(nallowed),dist,tostring(topalive),tostring(topshown),topname,dialog,questions,answers,tostring(fact.traded),tostring(fact.paused),tostring(fact.wish),tostring(fact.real)))
+    end
+    return valid,status
+end
+local function actual_talk(a)
+    local valid,status=talk_facts(a)
+    if status=="RELIABLE_INVALID" then
+        if not run.invalid_since then run.invalid_since=now();run.invalid_frame=frame();run.invalid_count=0 end
+        run.invalid_count=run.invalid_count+1
+    else
+        run.invalid_since=nil;run.invalid_count=0
+    end
+    return valid,status
+end
+local function failure_capture(a,reason)
+    run.failed_reason=reason;run.phase="failure_capture";run.phase_time=now();run.fail_frame=frame()
+    get_console():execute("screenshot op22_zvezquest_a30_failure")
+    emit("FAILURE_CAPTURE frame="..run.fail_frame.." reason="..reason)
+end
+local expected_ids={"zvezdochet_talk_0","zvezdochet_talk_2","zvezdochet_talk_4","zvezdochet_talk_6"}
+local function normalized(t)
+    if type(t)~="string" then return nil end
+    return (t:gsub("%s+"," "):gsub("^ ",""):gsub(" $",""))
+end
+local function read_expected_row()
+    local expected=expected_ids[run.step]
+    if not expected then return nil,"expected_sequence_exhausted" end
+    local expected_text=normalized(game.translate_string(expected))
+    if not expected_text or expected_text=="" or expected_text==expected then return nil,"localization_unavailable" end
+    local top=level.main_input_receiver()
+    if not top or not top:IsAlive() or not top:IsShown() then return nil,"top_unavailable" end
+    local questions=top:FindWindow("---UIQuestionsList")
+    if not questions or not questions:IsShown() then return nil,"questions_unavailable" end
+    local row=questions:FindWindow("question_item")
+    if not row or not row:IsShown() then return nil,"row_unavailable" end
+    local number=row:FindStatic("op22_test_question_number")
+    local content=row:FindStatic("op22_test_question_content")
+    if not number or not content or not number:IsShown() or not content:IsShown() then return nil,"row_names_or_render_lock" end
+    local digit=(normalized(number:GetText()) or ""):match("^([1-9])%.$")
+    local actual=normalized(content:GetText())
+    if not digit then return nil,"row_number_unavailable" end
+    if actual~=expected_text then return nil,"first_row_text_not_expected" end
+    return digit,expected
+end
+local function counts(a)
+    local med,pm=0,0
+    a:iterate_inventory(function(dummy,item)
+        if item then local name=item:section();if name=="medkit" then med=med+1 elseif name=="wpn_pm" then pm=pm+1 end end
+        return false
+    end,a)
+    local task=a:get_task("storyline_eliminate_gunslinger",false)
+    local objectives=task and task:get_objectives_cnt() or 0
+    return med,pm,objectives
+end
+local function quest_state(a)
+    local med,pm,obj=counts(a)
+    return a:has_info("zvezdochet_talk_start") and med>run.med and pm>run.pm and obj>=3,med,pm,obj
+end
+local function aim(a,n)
+    local c=n:center()
+    if not c or not finite(c.x) or not finite(c.y) or not finite(c.z) then return false end
+    local ok=pcall(function()a:actor_look_at_point(c)end)
+    if ok then emit(string.format("AIM_NATIVE npc=%d center=(%.3f,%.3f,%.3f) frame=%d",n:id(),c.x,c.y,c.z,frame())) end
+    return ok
+end
+local function geometry(a,n)
+    local ap,np=point(a),point(n);local c=n:center();local cp,cd=device().cam_pos,device().cam_dir
+    if not ap or not np or not c or not cp or not cd then return end
+    for _,v in ipairs({c,cp,cd}) do if not finite(v.x) or not finite(v.y) or not finite(v.z) then return end end
+    local ax,az=c.x-cp.x,c.z-cp.z
+    local an,dn=math.sqrt(ax*ax+az*az),math.sqrt(cd.x*cd.x+cd.z*cd.z)
+    if an<.05 or dn<.05 then return end
+    local hit=level.get_target_obj();local ray=level.get_target_dist()
+    if not finite(ray) or ray<=0 then return end
+    return {ap=ap,np=np,center=distance(ap,np),dot=(ax*cd.x+az*cd.z)/(an*dn),ray=ray,hit=hit and hit:id() or -1}
+end
+local function tick_inner(a)
+    if run.done or not a then return end
+    if not guard() then run.done=true;return end
+    if not run.started then
+        local prior=io.open(MARK,"r");if prior then prior:close();run.done=true;return end
+        run.started=true;run.start=now();run.choices=0;emit("ZVEZQUEST_BEGIN a30 native_actions_only=true")
+    end
+    if now()-run.start>175000 then finish(a,"PARTIAL","total_timeout");return end
+    if not level.present() or not db or not db.actor or a:id()~=db.actor:id() or not a:alive() then
+        if run.phase~="init" then finish(a,"PARTIAL","actor_lost");return end
+        return
+    end
+    if level.name()~="l01_escape" then finish(a,"PARTIAL","unexpected_level");return end
+    if run.phase=="init" then
+        if not normal(a) or not quiet(a) or not clear_keys() then run.baseline_frame=nil;return end
+        if not fresh(a) then finish(a,"PARTIAL","quest_already_started");return end
+        local ok,why=condition_safe(a);if not ok then finish(a,"PARTIAL",why);return end
+        local n=npc();if not n then return end
+        local f=geometry(a,n);if not f then return end
+        if not run.baseline_frame then run.baseline_frame=frame();return end
+        if frame()-run.baseline_frame<60 then return end
+        if distance(f.ap,{x=79.3192,y=-.0741,z=462.9201})>8 or f.center>9 or f.center<.8 then finish(a,"PARTIAL","outside_fresh_spawn");return end
+        run.med,run.pm,run.obj=counts(a);if run.obj~=0 then finish(a,"PARTIAL","task_already_present");return end
+        run.npc=n:id();run.origin=f.ap;run.nav_start=now();run.pulses=0;run.no_progress=0;run.start_distance=f.center;run.last_distance=f.center
+        emit(string.format("NAV_START npc=%d center=%.4f med=%d pm=%d task_objectives=%d",run.npc,f.center,run.med,run.pm,run.obj))
+        if not aim(a,n) then finish(a,"PARTIAL","aim_failure");return end
+        run.phase="nav";run.wait_frame=frame()+2;return
+    end
+    if run.phase=="nav" or run.phase=="nav_sample" then
+        if not normal(a) or not fresh(a) or not clear_keys() then finish(a,"PARTIAL","navigation_readiness");return end
+        local n=npc();if not n or n:id()~=run.npc or n:is_talking() then finish(a,"PARTIAL","npc_unavailable");return end
+        local ok,why=safe_movement(a);if not ok then finish(a,"PARTIAL",why);return end
+        local f=geometry(a,n);if not f then finish(a,"PARTIAL","invalid_geometry");return end
+        if now()-run.nav_start>45000 or run.pulses>=320 or distance(run.origin,f.ap)>6.5 or f.center<1.10 then finish(a,"PARTIAL","navigation_bound");return end
+        if run.phase=="nav_sample" then
+            local released=release_all();if not released then finish(a,"PARTIAL","release_failure");return end
+            if run.last_distance-f.center>.003 then run.no_progress=0 else run.no_progress=run.no_progress+1 end
+            if run.pulses%10==0 or f.center<2 then emit(string.format("NAV_PROGRESS pulse=%d center=%.4f moved=%.4f ray=%.4f target=%d",run.pulses,f.center,horizontal(run.origin,f.ap),f.ray,f.hit)) end
+            run.last_distance=f.center
+            if run.no_progress>=30 then finish(a,"PARTIAL","no_natural_navigation_progress");return end
+            run.phase="nav";return
+        end
+        if frame()<(run.wait_frame or 0) then return end
+        if f.center<2 and f.ray<2 and f.hit==run.npc and prompt_matches() then
+            if not quiet(a) then run.use_frame=nil;return end
+            if not run.use_frame then run.use_frame=frame();run.use_time=now();return end
+            if frame()-run.use_frame<3 or now()-run.use_time<250 then return end
+            emit(string.format("NATIVE_USE_ELIGIBLE npc=%d center=%.4f ray=%.4f pulses=%d",run.npc,f.center,f.ray,run.pulses))
+            op22_a30_story_observer.snapshot(a,"BEFORE_TALK")
+            local sent,err=press("kUSE",false);if not sent then finish(a,"PARTIAL",err);return end
+            run.used=true;run.phase="talk_wait";run.phase_time=now();run.step=1;return
+        end
+        run.use_frame=nil
+        if f.dot<.96 or (f.hit~=run.npc and f.center<2) then
+            run.aim_attempts=(run.aim_attempts or 0)+1
+            if run.aim_attempts>12 or not aim(a,n) then finish(a,"PARTIAL","target_alignment");return end
+            run.wait_frame=frame()+3;return
+        end
+        if f.hit~=run.npc and f.ray<.65 then finish(a,"PARTIAL","close_obstruction");return end
+        if f.center<1.65 then finish(a,"PARTIAL","no_exact_talk_prompt");return end
+        local sent,err=press("kFWD",true);if not sent then finish(a,"PARTIAL",err);return end
+        run.pulses=run.pulses+1
+        if not wish(a,EMoveCommand.mcFwd) then finish(a,"PARTIAL","native_wish_missing");return end
+        run.phase="nav_sample";return
+    end
+    if run.phase=="talk_wait" or run.phase=="choice_wait" then
+        local ok,why=condition_safe(a);if not ok then finish(a,"PARTIAL",why);return end
+        local completed,med,pm,obj=quest_state(a)
+        if completed then
+            emit(string.format("QUEST_STATE_OBSERVED flag=true med=%d pm=%d task_objectives=%d reviewed_choices=%d",med,pm,obj,run.choices))
+            if run.choices~=#expected_ids then finish(a,"PARTIAL","quest_state_without_all_reviewed_choices");return end
+            local obs=op22_a30_story_observer.snapshot(a,"AFTER_QUEST")
+            local expected={"buusty_dialog.koshmar_peshera","arhara_dialog.moroz_sms","arhara_dialog.kanal_sms","arhara_dialog.garbage_adren_sms","arhara_dialog.gar_naemn_grup1_sms","arhara_dialog.lysyi_sms"}
+            local exact=0
+            for _,name in ipairs(expected) do
+                local list=obs and obs.restrictors and obs.restrictors[name]
+                if list and #list==1 and list[1]:find("pos_exact=true",1,true) and list[1]:find("ini_exact=true",1,true) and list[1]:find("graph_exact=true",1,true) and list[1]:find("node_exact=true",1,true) then exact=exact+1 end
+            end
+            run.restrictors_ok=exact==#expected
+            emit(string.format("FIRST_DIALOG_RESTRICTORS exact=%d expected=6 seventh_separate=true",exact))
+            run.phase="postquest_close";run.phase_time=now();return
+        end
+        local valid,status=actual_talk(a)
+        if not valid then
+            if run.phase=="talk_wait" then run.talk_frame=nil end
+            if status=="RELIABLE_INVALID" and run.invalid_since and now()-run.invalid_since>=500 and frame()-run.invalid_frame>=8 and run.invalid_count>=5 and now()-run.phase_time>1500 then
+                failure_capture(a,"native_talk_not_present_reliable");return
+            end
+            if run.phase=="choice_wait" and now()-run.shot_time>25000 then failure_capture(a,"review_timeout_ui_transient");return end
+            if run.phase=="talk_wait" and now()-run.phase_time>10000 then failure_capture(a,"talk_wait_timeout_ui_transient");return end
+            return
+        end
+        if run.phase=="talk_wait" then
+            if not run.talk_frame then run.talk_frame=frame();run.talk_time=now();emit("NATIVE_TALK_OPEN partner="..run.npc.." named_questions_answers=true") end
+            if frame()-run.talk_frame<3 or now()-run.talk_time<700 then return end
+            if run.step>#expected_ids then failure_capture(a,"choice_sequence_exhausted");return end
+            run.shot_frame=frame();run.shot_time=now()
+            get_console():execute("screenshot op22_zvezquest_a30_choice_"..run.step)
+            emit(string.format("CHOICE_CAPTURE step=%d frame=%d partner=%d",run.step,run.shot_frame,run.npc))
+            run.phase="choice_wait";return
+        end
+        if now()-run.shot_time>25000 then failure_capture(a,"review_timeout");return end
+        if frame()-run.shot_frame<3 or now()-run.shot_time<400 then return end
+        local digit,reason=read_expected_row()
+        local hash=nil
+        local provenance="auto_exact_native_widget"
+        if digit then
+            local again,expected=read_expected_row()
+            if again~=digit or expected~=reason then return end
+            emit(string.format("CHOICE_AUTO_TEXT_MATCH step=%d expected_id=%s actual_number=%s screenshot_frame=%d",run.step,reason,digit,run.shot_frame))
+        else
+            if run.last_row_reason~=reason then run.last_row_reason=reason;emit("CHOICE_READBACK_WAIT step="..run.step.." reason="..tostring(reason)) end
+            -- If the expected text is not the first accessible row, root may review the actual screenshot,
+            -- identify the exact expected authored phrase elsewhere, and send one hash-bound digit.
+            local path=APP.."/op22_zvezquest_a30_choice_"..run.step..".cmd"
+            local file=io.open(path,"r");if not file then return end
+            local data=file:read(128);local extra=file:read(1);file:close()
+            if extra or not data then finish(a,"PARTIAL","choice_size");return end
+            local step,fnum
+            step,fnum,digit,hash=data:match("^A30:(%d+):(%d+):([1-9]):([0-9a-f]+)%s*$")
+            if tonumber(step)~=run.step or tonumber(fnum)~=run.shot_frame or not hash or #hash~=64 then finish(a,"PARTIAL","choice_malformed_or_stale");return end
+            provenance="reviewed_native_screenshot"
+        end
+        local dik=DIK_keys["DIK_"..digit]
+        if type(dik)~="number" or key_state(dik)~=false or not clear_keys() or device().precache_frame~=0 or device():is_paused() or game.has_active_tutorial() then finish(a,"PARTIAL","choice_input_unavailable");return end
+        local bind=dik_to_bind(dik)
+        if type(bind)~="number" or level.is_block_action(bind)~=false then finish(a,"PARTIAL","choice_binding_blocked");return end
+        if not actual_talk(a) then return end
+        local chosen=run.step
+        run.step=run.step+1;run.phase="talk_wait";run.phase_time=now();run.talk_frame=nil;run.invalid_since=nil;run.invalid_count=0
+        emit(string.format("CHOICE_PRESS step=%d digit=%s dik=%d expected_id=%s provenance=%s screenshot_sha256=%s",chosen,digit,dik,expected_ids[chosen],provenance,hash or "verify_after_capture"))
+        run.pressed[dik]=true
+        local pok=pcall(level.press_action,dik);local rok=release_all()
+        if not pok or not rok then finish(a,"PARTIAL","choice_dispatch_failed");return end
+        run.choices=run.choices+1
+        emit("CHOICE_RELEASE step="..chosen.." ok=true");return
+    end
+    if run.phase=="failure_capture" then
+        if frame()-run.fail_frame>=3 or now()-run.phase_time>=500 then finish(a,"PARTIAL",run.failed_reason) end
+        return
+    end
+    if run.phase=="postquest_close" then
+        local completed=quest_state(a);if not completed then finish(a,"PARTIAL","postquest_state_lost");return end
+        if normal(a) and quiet(a) then
+            run.phase="save_wait";run.phase_time=now();return
+        end
+        if not run.close_requested and actual_talk(a) and clear_keys() then
+            -- Existing native CUITalkWnd handles bound Use press as ordinary HideDialog, if permitted.
+            run.close_requested=true
+            local sent,err=press("kUSE",false)
+            if not sent then failure_capture(a,err);return end
+            emit("POSTQUEST_NATIVE_CLOSE_REQUEST same_partner=true action=kUSE once=true")
+            run.phase="save_wait";run.phase_time=now();return
+        end
+        if now()-run.phase_time>5000 then failure_capture(a,"postquest_close_not_eligible");return end
+        return
+    end
+    if run.phase=="save_wait" then
+        local completed=quest_state(a);if not completed then finish(a,"PARTIAL","postquest_state_lost");return end
+        if not normal(a) or not quiet(a) or not clear_keys() then
+            run.hud_frame=nil
+            if now()-run.phase_time>5000 then failure_capture(a,"postquest_ui_not_closed") end;return
+        end
+        if not run.hud_frame then run.hud_frame=frame();run.hud_time=now();return end
+        if frame()-run.hud_frame<3 or now()-run.hud_time<100 then return end
+        emit("POSTQUEST_HUD_RESTORED talking=false top=nil hud=true stable=true")
+        op22_a30_story_observer.snapshot(a,"BEFORE_SAVE")
+        local sent,err=press("kQUICK_SAVE",false);if not sent then finish(a,"PARTIAL",err);return end
+        run.phase="saved";run.phase_time=now();emit("NATIVE_F5_REQUEST after_exact_task_and_items=true");return
+    end
+    if run.phase=="saved" and now()-run.phase_time>=2000 then
+        op22_a30_story_observer.snapshot(a,"AFTER_SAVE")
+        get_console():execute("screenshot op22_zvezquest_a30_postquest")
+        finish(a,run.restrictors_ok and "PASS" or "PARTIAL",run.restrictors_ok and "native_actual_quest_state_restrictors_and_save_requested" or "native_actual_quest_state_save_requested_restrictor_mismatch");return
+    end
+end
+function tick(a)
+    if run.done then return end
+    local ok,err=pcall(tick_inner,a)
+    if not ok then pcall(finish,a,"PARTIAL","probe_error:"..tostring(err));run.done=true end
+end
+function abort(a)
+    if not run.done and run.started then pcall(finish,a,"PARTIAL","actor_teardown") end
+end

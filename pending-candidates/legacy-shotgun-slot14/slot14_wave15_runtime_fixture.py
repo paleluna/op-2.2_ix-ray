@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Root-exclusive Wave15 slot14 physical fixture builder, input gates and save/reload verifier.
+No engine launch or original/live writes. Explicit root stage/build SHA and paired-data mode required.
+"""
+from pathlib import Path
+import argparse,hashlib,importlib.util,json,math,os,re,shutil,struct,subprocess,sys
+S=Path(__file__).resolve().parent;R=Path(os.environ.get('OP22_REPO',str(S.parents[1]))).resolve()
+def load(n,p):
+ spec=importlib.util.spec_from_file_location(n,p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+p=load('slot14_plan_reuse',S/'slot14_fixture_plan.py');h=p.h;v=p.v;hf=h.hashfile;sha=p.sha;require=p.require
+SYSTEM='c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848';SCHEMA='81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a';COMMIT='ebfe2458295a73b4e3e1c011576a5f621f629ce4';USER=p.USER
+PREVIOUS_GAME='5e774e941ab49687635189aa1c530ee571e90bf5d0e410c70cb8929d03590c25'
+PE=('xrEngine.exe','xrGame.dll','xrScripts.dll','xrCore.dll','xrEngineCore.dll','xrUI.dll','xrRender_R2.dll');EXTRA=('lua51.dll','lzo2.dll')
+CHAIN_SHA='0611b6fa4ba9a41207b15ed971877b91a0fc547b359b07bb2a7907b39f639ff7'
+VERIFIED_LUA_SHA='87f46652195e4f1fa2c5fe90f6f26ca6f6e938339c99f11d5075989ac39285e5'
+ACTOR_MENU='fa0f8dcd95d3dce625ce32e8d8642578bb33b4cd88e2de7c5322d9cdc7c9cdb2';PDA='7d6731d16988e8541c4debbd2721cd50da81647260d926173c97b13ac17a98d1';REPAIR='fa8df49ae001ec2e5893cf7d55ab8360a3d866d772e82566ad8d145c98e80184'
+NATIVE_PATCHES={
+ 'NATIVE_SHOTGUN_SLOT14.json':('op22-native-shotgun-slot14.patch','2f8b46b4978c8ad14d22dfd9188c05302cb41564c3787f784c1f2198f2a72fdf'),
+ 'NATIVE_LEGACY_SATIETY.json':('op22-native-legacy-satiety.patch','1e80659c1aeb682a60bce887c8c5b95f0673a0130830e04e6b98033a65e1d8e8'),
+ 'NATIVE_LEGACY_OUTFIT_REPAIR_DROP.json':('op22-native-legacy-outfit-repair-drop.patch','983d89d98665f37b5b03d56849039c1cb899c49b73a10949a74f55b93a686acc')}
+# Keep this order: system.ltx first slot14 and then actual rebased satiety.
+CLONE_PATCHES={
+ 'GAMEDATA_SHOTGUN_SLOT14_CONFIG.json':('op22-gamedata-shotgun-slot14-config.patch','e2fb08a2e4365fa95dcee664ced0c47a43266c210c0ac60edd0d51b42c6de2fe'),
+ 'GAMEDATA_LEGACY_SATIETY_AFTER_SHOTGUN_SLOT14.json':('op22-gamedata-legacy-satiety-after-shotgun-slot14.patch','8f4adecf1b4ba97cdaefbab43e43c23bd2a9b93cd9f94c8757dd31f9c0e72c6a'),
+ 'GAMEDATA_SHOTGUN_SLOT14_UI.json':('op22-gamedata-shotgun-slot14-ui.patch','4031034b6c3dfea60e5ecacc5e08ddc9be02ec17c38e012420561ffe1d6ee186'),
+ 'GAMEDATA_SHOTGUN_SLOT14_LABELS.json':('op22-gamedata-shotgun-slot14-labels.patch','f9a6aa5167e455f474d5f25f0004b6745a0f6f3c951f177a017db9a220deff07'),
+ 'GAMEDATA_LEGACY_OUTFIT_REPAIR_DROP.json':('op22-gamedata-legacy-outfit-repair-drop.patch','6c3b40fc14b073879a55e6cf78e41bd35d1d1832894c8b15b565e5e9e8533f46')}
+LIVE_LUA_PATCHES={
+ 'GAMEDATA_SKELETON_DISABLED_BONES.json':('op22-gamedata-skeleton-disabled-bones.patch','68c9ac2fe16eaf4e6db32b4d6ed913cf6b23baea7bdd3be845e624fd19276903'),
+ 'GAMEDATA_LEGACY_MONEY_CONTEXT.json':('op22-gamedata-legacy-money-context.patch','1d5a8fd473f8d9d57ce924377631985ab69b03193359590dcd33423218f63acd'),
+ 'GAMEDATA_PDA_BROKEN_RECT.json':('op22-gamedata-pda-broken-rect.patch','f671d252fe1037e0daf935b500d5e84fc8134993528b5afa90cf56a6c2fdd241')}
+MANIFEST='slot14_runtime_manifest.json';SEAL='slot14_create_seal.json'
+def readj(f):return json.loads(f.read_text(encoding='utf-8-sig'))
+def digest(x):return isinstance(x,str) and re.fullmatch(r'[0-9a-f]{64}',x) is not None
+
+def _exact_patch(name,patch,expected):
+ m=readj(R/'patches'/name);d=(R/'patches'/patch).read_bytes();require(m['patch_sha256']==sha(d)==expected,'foreign root patch manifest/bytes '+name)
+ sections={a.splitlines()[0].decode():re.split(rb'(?m)^diff --git ',a,1)[0] for a in re.split(rb'(?m)^--- a/',d)[1:]}
+ require(set(sections)=={x['file'] for x in m['files']} and len(m['files'])==len(sections),'exact patch/manifest paths differ '+name)
+ return m,sections
+
+def paired_plan(dev,mode):
+ # Two explicit coherent states only. Never accept a partially deployed or foreign live data state.
+ require(mode in ('isolated-old','live-final'),'explicit paired-data mode required')
+ source=(R/'.local/ixray-source').resolve(strict=True);require(subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD']).decode().strip()==COMMIT,'pinned native source moved')
+ chain=R/'docs/WAVE15_NATIVE_CHAIN_DEPLOYMENT.json';require(hf(chain)==CHAIN_SHA,'root exact native97 chain report changed');j=readj(chain);require(j['status']=='verified' and j['source_commit']==COMMIT and j['patch_count']==97 and j['source_file_count']==167 and len({x['patch'] for x in j['steps']})==97,'unexpected native97 chain')
+ final={r['canonical_git_file']:r['after_sha256'] for r in j['steps']};require(len(final)==167,'native97 canonical source count mismatch')
+ for n,expected in final.items():
+  t=(source/n).resolve(strict=True);require(t.is_relative_to(source/'src') and hf(t)==expected,'native97 source not exact deployed '+n)
+ native={}
+ for name,(patch,expected) in NATIVE_PATCHES.items():
+  m,_=_exact_patch(name,patch,expected);require(m['source_commit']==COMMIT,'wrong native patch source revision')
+  for f in m['files']:
+   n=f['file'];require(final.get(n)==f['after_sha256'],'native source chain does not contain expected postimage '+n);native[n]=f['after_sha256']
+ require(len(native)==8,'unexpected slot/satiety/repair native file count')
+ # The three independently verified Lua fixes are already deployed live, exact final only.
+ lua_report=R/'docs/WAVE15_VERIFIED_LUA_DEPLOYMENT.json';require(hf(lua_report)==VERIFIED_LUA_SHA,'root exact verified Lua report changed');lr=readj(lua_report);require(lr['status']=='deployed_exact_on_dev','verified Lua group deployment missing')
+ required={};expected_live={'gamedata/scripts/m_netpk.script':SCHEMA,'gamedata/scripts/actor_menu.script':ACTOR_MENU,'gamedata/scripts/pda_addons.script':PDA}
+ for name,(patch,expected) in LIVE_LUA_PATCHES.items():
+  m,_=_exact_patch(name,patch,expected)
+  for f in m['files']:
+   n=f['file'];require(expected_live.get(n)==f['after_sha256'],'unexpected verified Lua postimage '+n);t=(dev/n).resolve(strict=True);require(t.is_relative_to(dev/'gamedata/scripts') and hf(t)==f['after_sha256'],'verified Lua not exact deployed '+n);required[n]=f['after_sha256']
+ require(required==expected_live,'incomplete verified live Lua set')
+ # Parse exact candidate groups, preserve the two successive system.ltx hashes and scope repair to one script.
+ sys.path.insert(0,str(R/'tools'));from verify_native_patch_chain import apply_delta
+ steps={}
+ for name,(patch,expected) in CLONE_PATCHES.items():
+  m,sections=_exact_patch(name,patch,expected)
+  if name=='GAMEDATA_LEGACY_SATIETY_AFTER_SHOTGUN_SLOT14.json':require(m['requires_prior_gamedata_patch_sha256']==CLONE_PATCHES['GAMEDATA_SHOTGUN_SLOT14_CONFIG.json'][1] and m['requires_native_sha256']==NATIVE_PATCHES['NATIVE_LEGACY_SATIETY.json'][1],'satiety dependency mismatch')
+  if name=='GAMEDATA_LEGACY_OUTFIT_REPAIR_DROP.json':require(m['requires_native_patch_sha256']==NATIVE_PATCHES['NATIVE_LEGACY_OUTFIT_REPAIR_DROP.json'][1],'repair dependency mismatch')
+  for f in m['files']:
+   n=f['file'];require(n.startswith(('gamedata/configs/','gamedata/scripts/')),'unsafe candidate path '+n)
+   seq=steps.setdefault(n,[])
+   if seq:require(seq[-1]['after']==f['before_sha256'],'candidate sequential preimage differs '+n)
+   seq.append({'patch_sha':expected,'before':f['before_sha256'],'after':f['after_sha256'],'section':sections[n]})
+ require(len(steps)==8 and len(steps['gamedata/configs/system.ltx'])==2 and steps['gamedata/configs/system.ltx'][-1]['after']==SYSTEM and steps['gamedata/scripts/repair_check.script'][-1]['after']==REPAIR,'wrong merged config/repair clone set')
+ live={};clone={};payload={};audit={}
+ for n,seq in steps.items():
+  t=(dev/n).resolve(strict=True);require(t.is_relative_to(dev/'gamedata'),'unsafe paired data target '+n);before=t.read_bytes();actual=sha(before);want=seq[0]['before'] if mode=='isolated-old' else seq[-1]['after']
+  require(actual==want,f'{mode} requires coherent exact {"old" if mode=="isolated-old" else "final"} preimage: {n} actual={actual} expected={want}')
+  after=before
+  if mode=='isolated-old':
+   for e in seq:
+    require(sha(after)==e['before'],'paired clone replay preimage differs '+n);after=apply_delta(after,e['section']);require(sha(after)==e['after'],'paired clone replay postimage differs '+n)
+  require(sha(after)==seq[-1]['after'],'paired final byte hash differs '+n)
+  live[n]=actual;clone[n]=sha(after);audit[n]=[{k:v for k,v in e.items() if k!='section'} for e in seq]
+  if after!=before:payload[n]=after
+ require(set(payload)==set(steps) if mode=='isolated-old' else not payload,'coherent isolated overlay payload count mismatch')
+ out={'mode':mode,'native_chain_sha':CHAIN_SHA,'native_chain_sources':167,'verified_lua_deployment_sha':VERIFIED_LUA_SHA,'native_postimages':native,'verified_live_lua':required,'live_data_preimages':live,'clone_final_data':clone,'delta_audit':audit}
+ return out,payload
+
+def expected_files(dev,mode='live-final'):
+ # Historical callers without an explicit mode still require fully deployed final data; no fallback.
+ return paired_plan(dev,mode)[0]
+
+def verify_stage(dev,a,previous=None,full=True):
+ # Future actual stage names are explicitly provided, not guessed; require root SHA of both exact reports and exact build tag.
+ require(re.fullmatch(r'bin_ixray_wave15(?:_[a-z0-9_]+)?',a.bin) and digest(a.stage_sha) and digest(a.verified_sha) and re.fullmatch(r'wave15-[a-zA-Z0-9_-]+',a.build_patch),'root-confirmed Wave15 build/stage parameters required')
+ stage=(R/'docs'/a.stage_report).resolve(strict=True);verified=(R/'docs'/a.verified_report).resolve(strict=True);require(stage.parent==verified.parent==(R/'docs').resolve() and stage.name==a.stage_report and verified.name==a.verified_report and stage!=verified,'unsafe build/stage report names')
+ require(hf(stage)==a.stage_sha and hf(verified)==a.verified_sha,'root exact stage/build report SHA mismatch');m=readj(stage);vv=readj(verified);build=vv['build']
+ require(m['target']=='dev/'+a.bin and m['existing_bin_unchanged'] is True and m['build_directory']==vv['directory'] and build['status']=='success' and build['commit']==COMMIT and build['configuration']=='RelWithDebInfo' and build['patch']==a.build_patch,'not root-verified new Wave15 native stage')
+ d=(dev/a.bin).resolve(strict=True);require(d.parent==dev,'bad native bin root');files={x['name']:x for x in m['files']};pairs={x['binary']:x for x in vv['verified_module_pdb_pairs']};require(len(files)==m['file_count']==len(m['files']) and set(PE)==pairs.keys() and set((*PE,*EXTRA))<=files.keys(),'incomplete native stage/PE/PDB pairs')
+ require(files['xrGame.dll']['sha256']!=PREVIOUS_GAME,'not new native Wave15 binary')
+ if previous:require(previous['stage_sha']==a.stage_sha and previous['verified_sha']==a.verified_sha and previous['build_patch']==a.build_patch,'actual stage identity changed')
+ if full:
+  sys.path.insert(0,str(R/'tools'));from read_pdb_ids import inspect as inspect_pe;from verify_local_build import pdb_id
+ actual={};stamps={};cvpairs={}
+ def exact(n):
+  f=(d/n).resolve(strict=True);require(f.parent==d,'native stage escape');st=f.stat();x=files[n];stamp={'size':st.st_size,'mtime_ns':st.st_mtime_ns};require(st.st_size==x['size'],'native stage size differs '+n)
+  if full or previous is None:require(hf(f)==x['sha256'],'native stage hash differs '+n)
+  else:require(previous['file_stamps'][n]==stamp and previous['files'][n]==x['sha256'],'native stage changed from complete verification '+n)
+  actual[n]=x['sha256'];stamps[n]=stamp;return f
+ for n in (*PE,*EXTRA):exact(n)
+ for n in PE:
+  r=pairs[n];require(r['sha256']==files[n]['sha256'] and r['bytes']==files[n]['size'] and len(r['matching_pdbs'])==1,'verified PE mismatch '+n);pr=r['matching_pdbs'][0];pn=pr['name'];require(pn==n.rsplit('.',1)[0]+'.pdb' and pn in files and pr['sha256']==files[pn]['sha256'] and pr['bytes']==files[pn]['size'],'verified PDB mismatch '+pn);pf=exact(pn)
+  if full:
+   cv=inspect_pe(d/n)['codeview'];require(len(cv)==1 and cv[0]['pdb_name']==pn,'actual PE CodeView mismatch '+n);guid,age=pdb_id(pf);require(guid.lower()==cv[0]['guid'].lower()==pr['guid'].lower() and age==cv[0]['age']==pr['age'],'actual staged PE/PDB GUID/age mismatch '+n)
+  else:guid,age=pr['guid'],pr['age'];require(previous['codeview'][n]=={'pdb':pn,'guid':guid,'age':age},'PE/PDB verification identity changed')
+  cvpairs[n]={'pdb':pn,'guid':guid,'age':age}
+ result={'bin':a.bin,'stage_sha':a.stage_sha,'verified_sha':a.verified_sha,'stage_report':a.stage_report,'verified_report':a.verified_report,'build_patch':a.build_patch,'files':actual,'file_stamps':stamps,'codeview':cvpairs}
+ if previous:require(result==previous,'actual root native stage evidence differs')
+ return result
+
+def raw_proof(file,lzo,expected,ids=None):
+ hs,env,rows=v.records(R,file,lzo,137);require(hs==expected,'immutable native save SHA differs');actor=rows[0];health=v.base_visual(actor['state']).take('BBBf')[-1];update=struct.unpack_from('<f',actor['update'],2)[0]
+ require(actor['section']=='actor' and actor['parent']==65535 and math.isfinite(health) and .27<=health<=1 and abs(update-health)<1e-5,'native actor save STATE/UPDATE unsafe');owned={i:x['section'] for i,x in rows.items() if x['parent']==0};want=dict(p.BASE)
+ if ids:
+  f,s=ids;require(f!=s and f not in want and s not in want,'aliased disposable IDs');want.update({f:'wpn_izh43',s:'wpn_izh43_obrez'})
+ require(owned==want,'actual native server actor-owned inventory differs');return {'sha':hs,'bytes':file.stat().st_size,'actor_health':health,'actor_update_health':update,'actor_owned':{str(k):x for k,x in owned.items()},'envelope':env,'scope':'canonical v137 CSE identity/ownership. Client physical slot is verified by actual reload, not inferred from CSE parent id.'}
+
+def paths(dev,a,phase=None):return p.paths(dev,a.tag,phase or a.phase)
+def seed():
+ f=p.SOURCE.resolve(strict=True);require(f.is_relative_to(R) and hf(f)==p.SHA and f.stat().st_size==2150016,'actual report93 immutable seed mismatch');return f
+
+def manifest(dev,a,full=True,phase=None):
+ x=paths(dev,a,phase);m=readj(x['app']/MANIFEST);require(m['tag']==x['tag'] and m['phase']==(phase or a.phase) and m['save_name']==x['save'],'actual fixture identity mismatch')
+ require(m['paired_data_mode']==a.paired_data_mode,'same explicit paired-data mode required for this fixture');stage=verify_stage(dev,a,m['build'],full=full);require(expected_files(dev,a.paired_data_mode)==m['paired_context'],'live paired code/config or preimage changed')
+ require(hf(x['fs'])==m['fsgame_sha'] and m['profile_sha_at_prepare']==USER and m['profile_runtime_mutable'] is True,'fixture aliases/profile provenance changed')
+ # Engine may write user.ltx on clean close; native control actions always verify actual bound keys in probe.
+ for f,d in m['payloads'].items():require(hf(x['scripts']/f)==d,'isolated script payload changed '+f)
+ require(hf(x['scripts']/'m_netpk.script')==SCHEMA and hf(x['configs']/'system.ltx')==SYSTEM and hf(x['configs']/'op22_params.ltx')==m['pause_isolated_sha'],'isolated schema/config changed')
+ for n,d in {**m['paired_context']['clone_final_data'],**m['paired_context']['verified_live_lua']}.items():
+  base,rel=(x['configs'],n.removeprefix('gamedata/configs/')) if n.startswith('gamedata/configs/') else (x['scripts'],n.removeprefix('gamedata/scripts/'));require(hf(base/rel)==d,'isolated exact paired data changed '+n)
+ require(hf(x['app']/'savedgames'/(x['save']+'.scop'))==m['source_sha'],'immutable copied input changed')
+ require(hf(seed())==p.SHA,'root original seed changed')
+ if full:
+  require(h.tree_hash(x['scripts'])==m['clone_scripts_sha'] and h.tree_hash(x['configs'])==m['clone_configs_sha'],'isolated trees changed')
+  require(h.tree_hash(dev/'gamedata/scripts')==m['live_scripts_sha'] and h.tree_hash(dev/'gamedata/configs')==m['live_configs_sha'],'live trees changed')
+ return x,m,stage
+
+def sealed_source(dev,a,full=True):
+ x,m,stage=manifest(dev,a,full=full,phase='create');z=readj(x['app']/SEAL);require(z['status']=='ACTUAL_SLOT14_CREATE_NATIVE_UI_KEYS_AND_CANONICAL_SAVE_PASS' and z['manifest_sha']==hf(x['app']/MANIFEST) and z['genuine_seed_sha']==p.SHA,'actual create seal not verified');f=(dev/z['output_relative']).resolve(strict=True);require(f.parent==(x['app']/'savedgames').resolve(strict=True) and f.name!=x['save']+'.scop' and hf(f)==z['output_sha'],'actual create save changed');require(raw_proof(f,dev/a.bin/'lzo2.dll',z['output_sha'],z['ids'])==z['raw_output'],'actual created raw proof differs');return f,z
+
+def prepare(dev,a):
+ h.no_engine();x=paths(dev,a);require(not any(x[k].exists() for k in ('app','scripts','configs','fs')),'fresh isolated alias only');stage=verify_stage(dev,a);paired,overlays=paired_plan(dev,a.paired_data_mode)
+ source=seed();source_sha=p.SHA;ids=None;seal=None
+ if a.phase=='reload':source,seal=sealed_source(dev,a);source_sha=seal['output_sha'];ids=seal['ids']
+ proof=raw_proof(source,dev/a.bin/'lzo2.dll',source_sha,ids)
+ p.SCHEMA=SCHEMA # deliberately only the exact root paired newly deployed schema, never the older plan default.
+ data=p.payload(dev,a.tag,a.phase,dev/a.bin/'lua51.dll',*(ids or [65535,65535]));src=(dev/'gamedata/scripts').resolve(strict=True);cfg=(dev/'gamedata/configs').resolve(strict=True)
+ template=dev/'_appdata_ixray_early_heal15';require(hf(template/'user.ltx')==USER,'not exact proven report93 original control profile')
+ # Compile final Lua scripts in memory, including the paired native repair bridge even in old-live mode.
+ for n,d in {**paired['clone_final_data'],**paired['verified_live_lua']}.items():
+  if n.startswith('gamedata/scripts/'):
+   b=overlays[n] if n in overlays else (dev/n).read_bytes();require(sha(b)==d,'isolated paired Lua postimage mismatch');h.compile_only(b,dev/a.bin/'lua51.dll')
+ h.require_plain_tree(src);h.require_plain_tree(cfg);before_scripts=h.tree_hash(src);before_configs=h.tree_hash(cfg)
+ m={'tag':x['tag'],'phase':a.phase,'save_name':x['save'],'source_sha':source_sha,'source_path':str(source),'source_proof':proof,'genuine_seed_sha':p.SHA,'ids':ids,'build':stage,'paired_data_mode':a.paired_data_mode,'paired_context':paired,'schema_sha':SCHEMA,'system_sha':SYSTEM,'payloads':data['syntax_payloads'],'fsgame_sha':data['fsgame_sha'],'pause_live_sha':data['pause_live_sha'],'pause_isolated_sha':data['pause_isolated_sha'],'profile_sha_at_prepare':USER,'profile_runtime_mutable':True,'live_scripts_sha':before_scripts,'live_configs_sha':before_configs,'create_seal_sha':hf(paths(dev,a,'create')['app']/SEAL) if seal else None,'profile_aspect':'verified 1920x1200; native _16 selection; no claim ultrawide'}
+ shutil.copytree(src,x['scripts']);shutil.copytree(cfg,x['configs'])
+ for f,b in data['payload_bytes'].items():
+  q=(x['scripts']/f).resolve();require(q.is_relative_to(x['scripts']),'payload escape');q.write_bytes(b);require(q.read_bytes()==b,'payload write mismatch')
+ q=x['configs']/'op22_params.ltx';q.write_bytes(data['params']);require(hf(q)==m['pause_isolated_sha'],'isolated native option mismatch')
+ script_overlays=[];config_overlays=[]
+ for n,b in overlays.items():
+  if n.startswith('gamedata/configs/'):
+   base,rel=x['configs'],n.removeprefix('gamedata/configs/');config_overlays.append(rel)
+  else:base,rel=x['scripts'],n.removeprefix('gamedata/scripts/');script_overlays.append(rel)
+  dest=(base/rel).resolve(strict=True);require(dest.is_relative_to(base) and hf(dest)==paired['live_data_preimages'][n],'isolated overlay target/preimage mismatch '+n);dest.write_bytes(b);require(hf(dest)==paired['clone_final_data'][n],'isolated overlay write mismatch '+n)
+ for n,d in {**paired['clone_final_data'],**paired['verified_live_lua']}.items():
+  base,rel=(x['configs'],n.removeprefix('gamedata/configs/')) if n.startswith('gamedata/configs/') else (x['scripts'],n.removeprefix('gamedata/scripts/'));require(hf(base/rel)==d,'final isolated paired data mismatch '+n)
+ script_ignore=tuple(data['payload_bytes'])+tuple(script_overlays);config_ignore=('op22_params.ltx',)+tuple(config_overlays)
+ require(h.tree_hash(x['scripts'],script_ignore)==h.tree_hash(src,script_ignore) and h.tree_hash(x['configs'],config_ignore)==h.tree_hash(cfg,config_ignore),'unexpected clone differences')
+ m['clone_scripts_sha']=h.tree_hash(x['scripts']);m['clone_configs_sha']=h.tree_hash(x['configs']);app=x['app'];app.mkdir();[(app/k).mkdir() for k in ('savedgames','logs','screenshots','settings')]
+ for name in ('user.ltx','ixr_options.ixr','ixr_options.ltx'):
+  q=template/name
+  if q.is_file():shutil.copy2(q,app/name)
+ for q in (template/'settings').glob('*.ltx'):shutil.copy2(q,app/'settings'/q.name)
+ shutil.copy2(source,app/'savedgames'/(x['save']+'.scop'));require(hf(app/'savedgames'/(x['save']+'.scop'))==hf(source)==source_sha and hf(app/'user.ltx')==USER,'immutable copied seed/profile changed')
+ h.put_new(x['fs'],data['fsgame']);require(hf(x['fs'])==m['fsgame_sha'] and h.tree_hash(src)==before_scripts and h.tree_hash(cfg)==before_configs and expected_files(dev,a.paired_data_mode)==paired and hf(seed())==p.SHA,'live tree, paired preimages, seed or fsgame changed');h.put_new(app/MANIFEST,json.dumps(m,indent=2,ensure_ascii=True).encode('ascii'))
+ print(json.dumps({'status':'PREPARED_ISOLATED_ALIAS_NO_ENGINE_LAUNCH','manifest_sha':hf(app/MANIFEST),'run_command':{'script':str(R/'tools/run_dev_newgame_test.ps1'),'GameRoot':str(dev),'Bin':a.bin,'Tag':f'wave15-slot14-{a.tag}-{a.phase}','LoadSave':x['save'],'FsLtx':x['fs'].name,'AppDataName':app.name,'TimeoutSeconds':480,'StopOnFatal':True,'Execute':True},'manifest':m},indent=2,ensure_ascii=True))
+
+def probe(x):return x['app']/('op22_slot14_'+x['tag']+'.probe')
+def screenshot_rows(x,log):
+ refs=re.findall(r'^NATIVE_UI_CAPTURE prefix=([a-z0-9_]+) ',log,re.M);shots=sorted((x['app']/'screenshots').glob('*.png'),key=lambda f:(f.stat().st_mtime_ns,f.name));require(refs and len(shots)==len(refs),'pending or unrelated actual screenshot count; wait')
+ nums=[re.search(r'_(\d+)\.png$',q.name,re.I) for q in shots];require(all(nums) and [int(n[1]) for n in nums]==list(range(int(nums[0][1]),int(nums[0][1])+len(nums))),'nonsequential native PNGs')
+ rows=[]
+ for q,prefix in zip(shots,refs):
+  require(q.resolve().parent==(x['app']/'screenshots').resolve() and q.read_bytes()[:8]==b'\x89PNG\r\n\x1a\n','invalid native PNG');rows.append({'prefix':prefix,'file':q.name,'sha256':hf(q),'bytes':q.stat().st_size})
+ return rows
+
+def ui_step(dev,a):
+ x,m,_=manifest(dev,a,full=False);log=probe(x).read_text('ascii');require('NATIVE_LEGACY_UI_OPEN actual_receiver=true' in log and 'NATIVE_UI_CLOSE_PASS ' not in log and 'SLOT14_DONE ' not in log,'actual open inventory not proved/closed')
+ require(1<=a.sequence<=999 and a.verb in ('capture','close','select_full','select_short','equip_full','equip_short','ruck_full','ruck_short'),'unsupported UI gate verb/sequence');require(a.phase=='create' or a.verb in ('capture','close'),'reload UI read only')
+ existing=sorted(x['app'].glob('op22_slot14_'+x['tag']+'_step_*.txt'));require(len(existing)==a.sequence-1 and all(q.name.endswith(f'_{i:03d}.txt') for i,q in enumerate(existing,1)),'previous one-shot gate sequence mismatch')
+ digest_='-';xpos=ypos=0
+ if a.verb not in ('capture','close'):
+  require(a.x is not None and a.y is not None and 0<=a.x<1024 and 0<=a.y<768 and digest(a.screenshot),'reviewed actual native PNG/point required');rows=screenshot_rows(x,log);last=rows[-1];require(last['prefix'].startswith('op22_slot14_'+x['tag']+'_'+str(a.sequence-1)+'_') and last['sha256']==a.screenshot,'reviewed latest actual native screenshot/prefix differs');digest_=a.screenshot;xpos,ypos=a.x,a.y
+ gate=x['app']/f'op22_slot14_{x["tag"]}_step_{a.sequence:03d}.txt';line=f'{x["tag"]} {a.sequence} {a.verb} {xpos:.3f} {ypos:.3f} {digest_}\n'.encode('ascii');h.put_new(gate,line);print(json.dumps({'status':'one reviewed native UI gate written','gate':str(gate),'sha':sha(line),'screenshot_sha':digest_},indent=2,ensure_ascii=True))
+
+def actual_runner(dev,a,x,m):
+ tag=f'wave15-slot14-{a.tag}-{a.phase}';rr=R/'.local/reports/runtime'/(tag+'.json');lg=rr.with_suffix('.log');r=readj(rr);require(r['test']==tag and r['bin']==a.bin and r['engine_sha256'].lower()==m['build']['files']['xrEngine.exe'] and r['exit_code']==0 and r['log_present'] and r['log_sha256'].lower()==hf(lg) and not r['fatal_fields'] and not r['class_registration'] and not r['callbacks'] and r['dltx_errors']==0 and x['fs'].name in r['command'] and x['save']+'/single/alife/load' in r['command'],'actual exact runner/clean exit mismatch')
+ text=lg.read_text(encoding='cp1251',errors='replace');require('* Creating new game' not in text and '* Game '+x['save']+' is successfully loaded' in text,'actual named isolated save not loaded')
+ for pat in [r'^FATAL ERROR\s*$',r'\[LUA\] Error:',r'!!!DLTX ERROR',r'Cannot register class',r'OP22 missing callback:']:require(not re.search(pat,text,re.M),'actual engine fatal/error '+pat)
+ cv=re.findall(r'^~?\s*\[OP22 CONDITION\] actor=0 legacy HUD independent condition-disable=(\d)->0 god=(\d)\s*$',text,re.M);require(cv==[('1','0')],'actual native condition spawn evidence mismatch')
+ return {'report_sha':hf(rr),'log_sha':hf(lg),'native_condition_spawn':'1->0 god=0'},text
+
+def native_dispatch_evidence(lines,mode):
+ keys=[]
+ for i,l in enumerate(lines):
+  if l.startswith('NATIVE_KEY '):
+   m=re.fullmatch(r'NATIVE_KEY action=(k[A-Z0-9_]+) dik=(\d+) actual_bound=true',l);require(m and int(m[2])>0,'unverified native binding/action');keys.append((i,m[1],int(m[2])))
+ names=[k[1] for k in keys];require(names.count('kINVENTORY')==2 and names.count('kWPN_2')==1 and names.count('kWPN_4') in (2,3) and names.count('kQUICK_SAVE')==(1 if mode=='create' else 0) and set(names)<= {'kINVENTORY','kWPN_2','kWPN_4','kQUICK_SAVE'},'unexpected native bound action count')
+ actual=[(i,re.match(r'NATIVE_HOTKEY_PASS action=(kWPN_[24]) ',l)[1]) for i,l in enumerate(lines) if l.startswith('NATIVE_HOTKEY_PASS ')]
+ wp=[(i,name) for i,name,dik in keys if name in ('kWPN_2','kWPN_4')];require(len(wp)==len(actual) and all(ki<ai and name==an and (k==len(wp)-1 or ai<wp[k+1][0]) for k,((ki,name),(ai,an)) in enumerate(zip(wp,actual))),'actual hotkey observation not after genuine native dispatch')
+ return [{'action':n,'dik':d,'line':i+1} for i,n,d in keys]
+
+def ui_evidence(x,a,lines):
+ log='\n'.join(lines);rows=screenshot_rows(x,log);opens=[r for r in rows if r['prefix']=='op22_slot14_'+x['tag']+'_0_open_render'];require(len(opens)==1 and digest(a.review_open_sha) and opens[0]['sha256']==a.review_open_sha,'exact visually reviewed inventory-open native render SHA required');gates=[]
+ for f in sorted(x['app'].glob('op22_slot14_'+x['tag']+'_step_*.txt')):
+  require(f.resolve().parent==x['app'].resolve(),'gate escape');m=re.fullmatch(r'([a-z0-9_]+) (\d+) ([a-z_]+) ([\d.]+) ([\d.]+) ([a-f0-9-]+)\n',f.read_text('ascii'));require(m and m[1]==x['tag'] and int(m[2])==len(gates)+1,'actual gate identity/order mismatch');verb=m[3];d=m[6]
+  if verb not in ('capture','close'):
+   good=[r for r in rows if r['prefix'].startswith('op22_slot14_'+x['tag']+'_'+str(int(m[2])-1)+'_')];require(good and good[-1]['sha256']==d and digest(d),'reviewed actual PNG prior sequence/hash mismatch')
+   prefix='NATIVE_VISUAL_SELECT_EXPECTED action=' if verb.startswith('select_') else 'NATIVE_UI_ACTION_CLICK action='
+   require(sum(l.startswith(prefix+verb+' ') and l.endswith('screenshot_sha='+d) for l in lines)==1,'actual native click/select marker not bound to exact screenshot')
+  gates.append({'file':f.name,'sha256':hf(f),'verb':verb,'screenshot_sha':d})
+ require(gates and gates[-1]['verb']=='close','actual normal UI close gate missing');return {'actual_open_render_review_sha':a.review_open_sha,'actual_pngs':rows,'actual_reviewed_input_gates':gates,'scope':'SHA-guarded actual screenshot evidence and real native inputs; reviewer visually identifies actual item/menu action, legacy selected-item getter absent.'}
+
+def seal_create(dev,a):
+ h.no_engine();x,m,_=manifest(dev,a);lines=probe(x).read_text('ascii').splitlines();proof=p.check_markers(lines,'create');proof['native_dispatches']=native_dispatch_evidence(lines,'create');ui=ui_evidence(x,a,lines);rr,text=actual_runner(dev,a,x,m);f,s=proof['full'],proof['short'];q=[l for l in lines if l.startswith('NATIVE_QUICKSAVE_REQUEST ')];require(len(q)==1,'actual sole F5 request missing');epoch=int(re.search(r'epoch=(\d+)',q[0])[1]);found=[]
+ for n,rel in re.findall(r"^\* Game (.+?\.scop) is successfully saved to file '([^\r\n]+)'\s*$",text,re.M):
+  z=(dev/Path(rel)).resolve(strict=True);require(z.parent==(x['app']/'savedgames').resolve(strict=True) and z.name==n and z.name!=x['save']+'.scop' and z.stat().st_mtime>=epoch-2,'actual native save path/time mismatch');found.append(z)
+ require(len(set(found))==1,'actual native output save missing/ambiguous');output=found[0];require({z.resolve() for z in (x['app']/'savedgames').glob('*.scop')}=={output,(x['app']/'savedgames'/(x['save']+'.scop')).resolve()},'unexpected isolated saves')
+ oh=hf(output);raw=raw_proof(output,dev/a.bin/'lzo2.dll',oh,[f,s]);z={'status':'ACTUAL_SLOT14_CREATE_NATIVE_UI_KEYS_AND_CANONICAL_SAVE_PASS','genuine_seed_sha':p.SHA,'output_sha':oh,'output_relative':output.relative_to(dev).as_posix(),'ids':[f,s],'raw_output':raw,'manifest_sha':hf(x['app']/MANIFEST),'probe_sha':hf(probe(x)),'runner':rr,'actual_log':proof,'ui':ui,'paired_data_mode':m['paired_data_mode'],'isolated_paired_final_data':m['paired_context']['clone_final_data'],'scope':'Actual inventory and hotkeys, canonical v137 native save CSE ownership. Physical slot persistence needs isolated reload.'};h.put_new(x['app']/SEAL,json.dumps(z,indent=2,ensure_ascii=True).encode('ascii'));print(json.dumps(z,indent=2,ensure_ascii=True))
+
+def check_reload(dev,a):
+ h.no_engine();x,m,_=manifest(dev,a);source,z=sealed_source(dev,a);require(hf(source)==m['source_sha'] and m['create_seal_sha']==hf(paths(dev,a,'create')['app']/SEAL),'actual create seal changed');lines=probe(x).read_text('ascii').splitlines();pr=p.check_markers(lines,'reload');pr['native_dispatches']=native_dispatch_evidence(lines,'reload');require([pr['full'],pr['short']]==z['ids']==m['ids'],'actual reload exact disposable IDs differ');ui=ui_evidence(x,a,lines);rr,text=actual_runner(dev,a,x,m);require(not re.search(r"^\* Game .+?\.scop is successfully saved",text,re.M) and len(list((x['app']/'savedgames').glob('*.scop')))==1,'reload must not create another save');out={'status':'ACTUAL_SLOT14_NATIVE_UI_HOTKEYS_AND_SAME_SAVE_RELOAD_PASS','genuine_seed_sha':p.SHA,'sealed_create_output_sha_unchanged':hf(source),'actual_reloaded_copy_sha_unchanged':hf(x['app']/'savedgames'/(x['save']+'.scop')),'ids':z['ids'],'creation_seal_sha':m['create_seal_sha'],'manifest_sha':hf(x['app']/MANIFEST),'probe_sha':hf(probe(x)),'runner':rr,'actual_log':pr,'ui':ui,'paired_data_mode':m['paired_data_mode'],'isolated_paired_final_data':m['paired_context']['clone_final_data'],'scope':'Controlled virtual full and short sections physical slot14+2, genuine ordinary native input in isolated 1920x1200 profile. Other virtual items, other aspect/skins, controls 5/6/7 and campaign are not claimed.'};h.put_new(x['app']/'slot14_reload_evidence.json',json.dumps(out,indent=2,ensure_ascii=True).encode('ascii'));print(json.dumps(out,indent=2,ensure_ascii=True))
+
+def main():
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--game-root',type=Path,required=True);ap.add_argument('--tag',required=True);ap.add_argument('--phase',choices=['create','reload'],default='create');ap.add_argument('--bin',required=True);ap.add_argument('--stage-report',required=True);ap.add_argument('--verified-report',required=True);ap.add_argument('--stage-sha',required=True);ap.add_argument('--verified-sha',required=True);ap.add_argument('--build-patch',required=True);ap.add_argument('--paired-data-mode',choices=['isolated-old','live-final'],required=True);ap.add_argument('--sequence',type=int,default=0);ap.add_argument('--verb');ap.add_argument('--x',type=float);ap.add_argument('--y',type=float);ap.add_argument('--screenshot');ap.add_argument('--review-open-sha')
+ g=ap.add_mutually_exclusive_group(required=True);g.add_argument('--verify-stage',action='store_true');g.add_argument('--prepare',action='store_true');g.add_argument('--ui-step',action='store_true');g.add_argument('--seal',action='store_true');g.add_argument('--check',action='store_true');a=ap.parse_args();dev=a.game_root.resolve(strict=True);require(dev.name.casefold().endswith(' dev') and re.fullmatch(r'[a-z0-9]{1,10}',a.tag),'DEV and safe tag only');require(re.fullmatch(r'WAVE15(?:_[A-Z0-9]+)*_BUILD_STAGE\.json',a.stage_report) and re.fullmatch(r'WAVE15(?:_[A-Z0-9]+)*_BUILD_VERIFIED\.json',a.verified_report),'explicit Wave15 report names only')
+ if a.verify_stage:print(json.dumps({'status':'EXACT_ROOT_NEW_STAGE_AND_PAIRED_POSTIMAGES_VERIFIED','build':verify_stage(dev,a),'paired_context':expected_files(dev,a.paired_data_mode)},indent=2));return
+ if a.prepare:prepare(dev,a);return
+ if a.ui_step:ui_step(dev,a);return
+ if a.seal:require(a.phase=='create','create seal phase only');seal_create(dev,a);return
+ require(a.phase=='reload','reload check phase only');check_reload(dev,a)
+if __name__=='__main__':main()

@@ -1,0 +1,42 @@
+{
+  "result": "EXACT_CURRENT_WAVE17_LEGACY_DRESSED_OUTFIT_DROP_CONTROL_SOURCE_REPLAY_MODEL_PASS_UNBUILT",
+  "original_pseudocode_sha256": "5925245a354098fe92a3f2d4ee57c9bfec131a22bf96c402b940a3169f0b39cb",
+  "original_source_ranges": [
+    "FUN_18086d890 direct DropItem 1138848\u20131138864/1138956\u20131139007: no configured event1",
+    "FUN_180aaed00 legacy menu 1329757\u20131329764 RTTI; 1329872\u20131329955 undress nonruck movable not persistent; 1330271\u20131330289 Drop/DropAll omit dressed outfits",
+    "FUN_180aad9a0 1328931\u20131328971 original property action -> FUN_180aa6f60 direct send; only originates from offered native property menu",
+    "FUN_18086f3c0 1139340\u20131139349 original negated InRuck predicate"
+  ],
+  "source_files": [
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase.h",
+      "before_sha256": "c37a90b538b80c9f8907e369855dfb5c36fa553b7aff7e4a1d2db41131905d63",
+      "after_sha256": "6ecc0b9531af5d6323168a6e8663d4bdad962a71a70c10dc5f123cfb1b27d833"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase.cpp",
+      "before_sha256": "d17b308420297867c35fc2c53613f9dabfe07b53f7e2aa90f23bad13c4ad4257",
+      "after_sha256": "b636a2d50765a185b76de220a7d8e0044dc8515e00c53eacecaa9af47a1a2364"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_props.cpp",
+      "before_sha256": "d71d38005366ade2230cb20e28dd5a065507c5d426089010ac8c8726976b899b",
+      "after_sha256": "6e3cfda04d2ff2557c4b673cafc1b2cf5ee2cbfef61bd6883a90f6c1c9b726fa"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_callbacks.cpp",
+      "before_sha256": "7b8bcdc8cd40ad4f2b98603392062b67e74e3753981a8de695a866061d04eca6",
+      "after_sha256": "f59f0a0761d0e3a068e9b170196783012af4ad6664afaf49dc1203d2f91ede85"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_events.cpp",
+      "before_sha256": "8dec51a4d8f1512ea4d264218fd963bedbfc9c978e8ee9769df3bbc3a28f7f12",
+      "after_sha256": "d7e42905301898fdc7a8f55fca40dc397002509b0bb06a3d4dea5d3ebb9f7fb5"
+    }
+  ],
+  "patch_sha256": "0a8a7cb846b5707b4fa2d96af2bf88730293223dc1c2707b05c456de28a276a4",
+  "scope_model_cases": 8192,
+  "user_route_model_cases": 10,
+  "not_covered": "Original native ownership drop does not notify slot removal. Separate current UI CarBody/Trade calls InitInventoryContents (nonpersistent slot can be projected into bag), present direct transfer controls/ToDeadBodyBag and Trade callbacks may transfer it; original carbody predicate FUN_180ab61a0 checks weight/partner and no direct known dressed guard, actual original list exposure not fully verified. Forced script/native drop untouched. Do not activate Nano on basis of this limited UI control parity. No native build/game/source/deployment/Git.",
+  "manifest_sha256": "3c6bfdb5e581bdcd86667d58637a98d1ffaea76cd86856f7f75ecf82af426df3"
+}

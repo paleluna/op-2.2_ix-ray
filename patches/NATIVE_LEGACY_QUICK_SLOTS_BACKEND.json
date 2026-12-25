@@ -1,0 +1,50 @@
+{
+  "scope": "Candidate original five-key action dispatch, separate validated per-ALife references, use branches and optional chunk serialization; legacy UI companion mandatory.",
+  "patch_sha256": "66aeb26ee179402d61fb35886041a5e0eb48c853a6e4bbe62fb869f584a09418",
+  "files": [
+    {
+      "file": "src/xrEngine/xr_level_controller.h",
+      "before_sha256": "8f90580f82214e1a3a83851086387b02a61850029e92af500c899ad6b058dcce",
+      "after_sha256": "12cc3666dcf221cc3052d896de34654515abe22d96b94b43a7bfe951d16c91bf"
+    },
+    {
+      "file": "src/xrEngine/xr_level_controller.cpp",
+      "before_sha256": "1f6ffdbaa8e668a7a696765160969a3153c36593e816d7e6ea6e7ac27b280995",
+      "after_sha256": "46c75a960c061442363f76763b8074bb9d7f6a1cf4e7c1333ae12f91a7a5c92e"
+    },
+    {
+      "file": "src/xrGame/key_binding_registrator_script.cpp",
+      "before_sha256": "4b13360fa30562fa7603bb2a25948041c11ad2e9c7f57ef02d06dd961eb5497e",
+      "after_sha256": "99ba310dc28ee2aa02f5fe4ce1229e9c42f7ab8cb5c444ae9e28565c08f10f38"
+    },
+    {
+      "file": "src/xrGame/Actor.h",
+      "before_sha256": "ea489f507f971bd7c505f1c3a124bb9fc2fb4703b2d4ea7be394964b5e277f88",
+      "after_sha256": "bfaacfe4c1986d79667cec5ec7c7745b701e11ce80e514088ba90d9b9033d325"
+    },
+    {
+      "file": "src/xrGame/alife_storage_manager.h",
+      "before_sha256": "074827e03a068ca3c349051f69fef71e2e749fcb989b0840b1bc35d1425ff8af",
+      "after_sha256": "75918ee0a7b8f4b92dd0dff570955b179ae918ebb7c804e07e4863b54a4060e3"
+    },
+    {
+      "file": "src/xrGame/ActorInput.cpp",
+      "before_sha256": "fe2ba117831feabfb42291b69c41a197a1f62758a223802efbe4bdc3ad8f0ebd",
+      "after_sha256": "6931ec479c45635aa1b7d67dd93afc5baaaf378cf3a6d6c11446c7fb90d67f22"
+    },
+    {
+      "file": "src/xrGame/alife_storage_manager.cpp",
+      "before_sha256": "448626f2efc08b7daac1c33840cc9d9887784b285abf3a11958e62e06e541962",
+      "after_sha256": "01413465b31afeeaf52f5dacecbf7c53152626580682e8a79dddf9f6a12ee2c6"
+    },
+    {
+      "file": "src/xrGame/alife_update_manager.cpp",
+      "before_sha256": "556f9cae076a2151e4dcd8bf5c6a823892090a4d17457b96b68f9096898cdcef",
+      "after_sha256": "86bc0336971b76c02bf37c5a0e8dc067bae76190a9777733fab1a1932a7a6281"
+    }
+  ],
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "verification": "Exact byte replay PASS; no C++ build or native runtime in this lane. Source candidate only, requires UI and runtime gate.",
+  "prerequisite_report": "WAVE15_QUICK_SLOT_CONTRACT_GAP.json",
+  "prerequisite_report_sha256": "ca740317ead2fdc26e37805ecad5c42196d48a4d87f8f16c3a20a33eb49b176b"
+}

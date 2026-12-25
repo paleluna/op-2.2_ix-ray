@@ -1,0 +1,13 @@
+--- a/gamedata/scripts/pda_addons.script
++++ b/gamedata/scripts/pda_addons.script
+@@ -40,7 +40,9 @@
+ 		self.bsod:Init(25,32,974,696)
+ 		self.bsod:SetAutoDelete(true)
+ 		self.bsod:InitTexture("ui\\ui_bsod")
+-		self.bsod:SetOriginalRect(0,0,w,h)
++		local original_rect=Frect()
++		original_rect:set(0,0,w,h)
++		self.bsod:SetOriginalRect(original_rect)
+ 		self.bsod:SetStretchTexture(true)
+ 		self:AttachChild(self.bsod)
+ 		self:Register(xml:InitButton("btn_off",self),"button_off")

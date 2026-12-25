@@ -1,0 +1,19 @@
+{
+  "patch_sha256": "708d2f7188ba51046868b3e6398c4fd0297b5c28991b64564bc6937560962bef",
+  "requires_native_patch_sha256": "80274dd28e25c62407513f1c5d8d8d303e3bad1c5ab45bf018474b0486324853",
+  "requires_gamedata_patches": [
+    {
+      "name": "legacy-buffered-keyboard",
+      "manifest_sha256": "9071d11c8cbadebe190a819861adbdb63b05c164a45c892396f275f2cc6aff35",
+      "patch_sha256": "1c3723cf0a05b90dc9ca4d4946319c67295309f48f41154b55d111265fb2185e"
+    }
+  ],
+  "files": [
+    {
+      "file": "gamedata/configs/system.ltx",
+      "before_sha256": "dbed9fede5182c064e41ba6c43cdcc528ec064396cafea9685a5f6157eac4d80",
+      "after_sha256": "abbb5b99a966369681c4e223068de86d8f63552200580a4a82e44a127c23a034"
+    }
+  ],
+  "scope": "Explicit isolated candidate opt-in only; absent/false native default unchanged. Not applied to shared game or live profile."
+}

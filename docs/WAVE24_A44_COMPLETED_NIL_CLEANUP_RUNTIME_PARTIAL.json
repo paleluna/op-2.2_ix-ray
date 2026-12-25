@@ -1,0 +1,106 @@
+{
+  "test": "Wave24 A44 actual completed-nil cleanup control (scoped fixture)",
+  "status": "PARTIAL actual safety gate hostile_margin_5237 before creation; independent raw original checkpoint confirmed corpse false positive; official smoke PASS",
+  "manifest_sha256": "2d0094d785d87f690e81ac6ec15ff6719eae1ceb0d34db7f1b235b3d56164694",
+  "stage_receipt_sha256": "4fe0368c42a3c8f9f5a31ea6d11c690041b6f8d8e0d2e37e66b2c937344b1d5f",
+  "launch_receipt_sha256": "bda26fa7db9275b4a2455e48b8a37b816da4758373f7d64bf39b355b274fef6e",
+  "run_status_sha256": "689b6067b408a42210b6362a43885692ad2b452efdc66e94572a622b40d3e224",
+  "native_run": {
+    "pid": 20240,
+    "started": "2026-12-24T14:54:14.4535767+03:00",
+    "ended": "2026-12-24T14:56:39.5759057+03:00",
+    "elapsed_seconds": 145.122329,
+    "exit_code": 0,
+    "natural_exit": true,
+    "remaining_engine_pids": [],
+    "seed_after_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "launch_receipt_sha256": "bda26fa7db9275b4a2455e48b8a37b816da4758373f7d64bf39b355b274fef6e"
+  },
+  "log": {
+    "name": "ixray-2026.12.24-14.54.15-denis.log",
+    "bytes": 33061,
+    "sha256": "5243a84bde8c9d024458318c94a7393b9ed4a2bc075c5bbbd36dc76387fdc416",
+    "lines": 725,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 8751 ms": [
+        714
+      ],
+      "[OP22 LOADING]": [
+        715
+      ],
+      "[autotest] frames=300 errors=0": [
+        722
+      ],
+      "[autotest] RESULT: PASS": [
+        725
+      ],
+      "FATAL ERROR": [],
+      "SCRIPT RUNTIME ERROR": [],
+      "STACK TRACE": []
+    }
+  },
+  "csv": {
+    "name": "autotest.csv",
+    "bytes": 20979,
+    "sha256": "1d12c6657958d4eb7d5c2020c3e2f6edd5a8646b5eff5d5b36ba30e6643c96d0",
+    "rows": 300
+  },
+  "probe": {
+    "name": "op22_restrictorprobe_a44.probe",
+    "bytes": 185,
+    "sha256": "41a0280e49b28f680a5b7170695a35f3c92695268da2c9a0f954cdd51b1dc7f0",
+    "lines": [
+      "A44_BEGIN synthetic disposable restrictor native activation only",
+      "A44_DONE PARTIAL reason=hostile_margin_5237 id=nil enters=0 exits=0 releases=0 pulses=0 cleanup_keys=true key_count=0"
+    ]
+  },
+  "autopause": {
+    "name": "op22_a44_autopause.probe",
+    "bytes": 472,
+    "sha256": "af6a3251d5f13ab32471d34a694688ad426927c168f597ae2f059dc19cb557c9",
+    "lines": [
+      "PAUSE_READY actual child/sound/paused frame=112 level=l01_escape play_sounds=true sound=1.000000/1.000000/1.000000",
+      "PAUSE_CAPTURE_REQUEST frame=112 epoch=1798113269",
+      "DIRECT_REAL_RECEIVER_DISPATCH once frame=127 dik=44 original OnKeyboard WINDOW_KEY_PRESSED; not SDL",
+      "DIRECT_RECEIVER_RETURN consumed=true; await original state restoration",
+      "AUTOPAUSE_REAL_RESUME_PASS frame=130 actor=0 level=l01_escape native not paused/HUD/no receiver, original handlers+volumes restored"
+    ]
+  },
+  "saves": [
+    {
+      "name": "restrictor_probe_seed.scop",
+      "bytes": 3933410,
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+    }
+  ],
+  "source_seed_unchanged": true,
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "bytes": 8294418,
+      "sha256": "b7c5c588928027952af4c1bec4583ec9562690951a0bac87021f9a818994cbcb"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "b446e39e46a1fb389dd1172cc4901a213f17ad7608435136db5b6a781b7ea007"
+    }
+  ],
+  "independent_guard_diagnosis": {
+    "id": 5237,
+    "section": "dead_military_esc",
+    "health": 0.0,
+    "distance_m": 7.449,
+    "observed_in_genuine_seed": true,
+    "guard": "iam_any.isAliveEntity class-only helper; no actual life test"
+  },
+  "limits": [
+    "No synthetic restrictor created, no native enter/exit/release, no named before/after saves. No actual completed-nil mechanism verdict.",
+    "Original auto-release control still open. No cold stage or raw verifier applicable.",
+    "A47 pending fixture-only correction recognizes only verified dead+HP<=0 corpses; all living hazards and physical collision margins preserved.",
+    "Original/reference, normal Wave25 a01, previous files untouched; no production patch or physical SDL claim."
+  ]
+}

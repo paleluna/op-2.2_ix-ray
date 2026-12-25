@@ -1,0 +1,80 @@
+{
+  "schema": "op22-native-runtime-receipt-v1",
+  "iteration": "A62c",
+  "status": "PARTIAL_NATIVE_CUSTODY_AND_ORIGINAL_DROP_CALLBACK_COMPLETED_WATCHDOG_DIAG_PROVEN_NO_ATTACH_RETURN",
+  "native_official": {
+    "frames": 300,
+    "errors": 0,
+    "exit_code": 0,
+    "natural_exit": true,
+    "elapsed_s": 84.8432254
+  },
+  "manifest": {
+    "path": "C:\\git\\op-2.2_ix-ray\\pending-candidates\\wave28-a62c-addon-abort-diagnostic\\manifest.sealed.json",
+    "bytes": 15156,
+    "sha256": "27608607ad95de4faafb89eab056d3706ffd047b691538343c5c5f5b5dd2773d"
+  },
+  "records": [
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave28-addonprobe-a62c-stage.json",
+      "bytes": 2038,
+      "sha256": "820695f874fa104a0850e32ddb5aed482be774eecbcc21003d1f8e69b8014ff3"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave28-addonprobe-a62c-attach-launch.json",
+      "bytes": 957,
+      "sha256": "80fc98d9770e13d9a4c498314abb3c8ddfe5e7bed4a27fbf30413821f0a538e9"
+    },
+    {
+      "path": "C:\\git\\op-2.2_ix-ray\\.local\\reports\\runtime\\wave28-addonprobe-a62c-attach-run-status.json",
+      "bytes": 724,
+      "sha256": "093abe5848245d6bde7c952cde674c4ec5a645ba1d8c07c0ff15ec98716de6cf"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62c\\op22_a62_addon.probe",
+      "bytes": 593,
+      "sha256": "16f457a041188e21177d48e6763f67f4862af4314e370ef07bc238f420a1dbc1"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62c\\op22_a62_autopause.probe",
+      "bytes": 466,
+      "sha256": "3ebb0948e0793cc7fe8844875ae5ee3d53158bf58e0d3b806d9bea17e89fc0fa"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62c\\op22_a62c_abort_diag.probe",
+      "bytes": 15362,
+      "sha256": "4bb069418882803c092a05265a2f8a01ef47ffefe450ac152c1e7ab33da57ca7"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62c\\logs\\ixray-2026.12.24-23.59.58-denis.log",
+      "bytes": 36043,
+      "sha256": "2915b38e58e38099b6c630d155e62bfc7af83f7dcc3957a94dc8dfe975c666b6"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62c\\logs\\autotest.csv",
+      "bytes": 21279,
+      "sha256": "3b8903edcb248d72041f8f80f56bdf8dfc0c89cf8b8ba9e90d9de758ddced22d"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave28_addonprobe_a62c\\savedgames\\addon_probe_seed.scop",
+      "bytes": 3939958,
+      "sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634"
+    },
+    {
+      "path": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave24_caveprobe_a25\\savedgames\\cave_probe_seed.scop",
+      "bytes": 3939958,
+      "sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634"
+    }
+  ],
+  "seed_only": true,
+  "proven_scope": "Actual live healthy actor HP60.5743%, registered original Cave box48149 exact108 at3.006m, actual existing item48257 native owner0 slot14 and item48255 native owner0, original negative48256 untouched at transfer gate. Both explicitly staged native transfers verified, not UI pickup. Actual native attach request frame168, server scope consumed; original actor drop and all six downstream callbacks completed frame169; client remains temporarily parent0.",
+  "unknown_command_crash": {
+    "count": 136,
+    "first_line": 693,
+    "last_line": 832,
+    "attach_request_line": 691,
+    "callback_drop_load_line": 692
+  },
+  "failure": "Actual authored _g.abort frame177 reason Watchdog 188.Reason music begin, stack bind_stalker:152; repeated diagnostic frames192/207. The original actor update250 watchdog holds guard188 during test callback; reason may be stale rather than audio subsystem defect. Native Attach never returned, no installed bit or save/cold. Next isolate invocation outside guarded actor update with actual receiver/event and guard clear, do not suppress watchdog.",
+  "normal_a01_empty": true
+}

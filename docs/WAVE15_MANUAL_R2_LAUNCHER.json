@@ -1,0 +1,23 @@
+{
+  "status": "MANUAL_R2_PROFILE_AND_SHORTCUT_CREATED_VERIFIED_NOT_LAUNCHED",
+  "scope": "Exact Wave15 paired DEV inputs; R2 startup workaround for fresh118 default R1 fatal; fresh R2 new game not yet verified; no game launch or old save import",
+  "launcher_script": "tools/launch_wave15_manual.ps1",
+  "launcher_sha": "12dde82e43e07b63ae08f3908dc292341ef4b2c4a432410669b1727bdd3e79c8",
+  "shortcut": "dev/OP-2.2 Wave15 R2.lnk",
+  "shortcut_sha": "8b08a122d16d9ab7b1b6f178016921014844eccc73cd2d498a4a4f7cf3bbe626",
+  "target": "dev/bin_ixray_wave15/xrEngine.exe",
+  "arguments": "-r2 -fsltx fsgame_wave15_manual_a01.ltx",
+  "working_directory": "dev/",
+  "alias": "fsgame_wave15_manual_a01.ltx",
+  "alias_sha": "0b9a00d78e2e29d8d08068f6943dfa6be7de4cd0293d9a53d1cecdee328b8870",
+  "appdata": "_appdata_ixray_wave15_manual_a01",
+  "initial_profile_files": [
+    "op22_wave15_manual_profile.txt"
+  ],
+  "exact_native_files": 58,
+  "game_launched": false,
+  "original_and_default_profile_unchanged": true,
+  "fatal_report": "docs/RUNTIME_TEST_118_WAVE15_FRESH_LIVE_NEWGAME_R1_FATAL_BLOCKED.json",
+  "fatal_report_sha": "58d55890feac71c2a3cd3c0e7b04a44c1272a8f0e2a9877ad08b9e42d3fe394c",
+  "renderer_source": "src/xrPlay/Application.cpp:239-255"
+}

@@ -1,0 +1,323 @@
+{
+  "test": "Wave27 A56b corrected alias actual passive original safe close encoding diagnosis",
+  "status": "RAW_ENCODING_ROOT_CAUSE_VERIFIED actual raw legacy CP1251 translated desc/skipword/sub before unchanged ncasecmp (invalid UTF8); intentional native FAIL 300/11 exit1; no conversion/save/cold",
+  "manifest_sha256": "fac3f95029b24e8b759e76992dd06924e230027a03863e4aa19d51dc518cfe1c",
+  "source_a54_receipt_sha256": "510ff8f30c91a1e92858318b49b2cd7524b2ae7faee79faf74d61c27faa37f02",
+  "stage_receipt_sha256": "c0a92d471e7e90a96910c61df690ef48941710763199dd61f85eacae6f9b7adf",
+  "launch_receipt_sha256": "72b4d9c6e14f4cdc39dbbc9f2d6599969724ebb9f971fe3301e61363d2fb96e0",
+  "run_status_sha256": "3ce34d0a28e5f1a4a596d6f4c331f533ef57c79498b5375985f568b9a369de15",
+  "native_run": {
+    "pid": 11840,
+    "started": "2026-12-24T15:56:56.1557873+03:00",
+    "finished": "2026-12-24T15:58:02.8617741+03:00",
+    "elapsed_seconds": 66.7059868,
+    "exit_code": 1,
+    "natural_exit": true,
+    "launch_sha256": "72b4d9c6e14f4cdc39dbbc9f2d6599969724ebb9f971fe3301e61363d2fb96e0",
+    "source_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "copy_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "remaining_engine_pids": [],
+    "save_files": [
+      {
+        "name": "safe_probe_seed.scop",
+        "bytes": 3933410,
+        "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+      }
+    ]
+  },
+  "native_candidate_stage_sha256": "58d85de73203c6448f0cb484c4c7f59cf200570a3be8dbb5f85ad1c6e890d38d",
+  "new_bin_hashes": {
+    "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+    "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+    "xrGame.dll": "c994c8427e0558f50f19580edb3db0ade11e41a9797a3450188ddde263ec53e3",
+    "xrUI.dll": "789a133ad137865fa025e7e498aa5b71ee2801ab0076a4c71851072790299658",
+    "xrRender_R2.dll": "27dad210bc739aea20c5d13dd0c6170b2c5c227afcafecfed5f63df113a9200d",
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "lzo2.dll": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b"
+  },
+  "log": {
+    "name": "ixray-2026.12.24-15.56.57-denis.log",
+    "bytes": 48877,
+    "sha256": "87ae715c153a87d932ca44a350d610f142752ca710854994d7a94a026a87ad89",
+    "lines": 886,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 9214 ms": [
+        714
+      ],
+      "[OP22 LOADING]": [
+        715
+      ],
+      "A54_NATIVE_STOP_SYMBOL_BOUND": [
+        719
+      ],
+      "A53_NATIVE_STOP_REGISTRATION_OBSERVE": [
+        742
+      ],
+      "ORIGINAL_VIRTUAL_DEPOSIT_PASS old_id=39196": [
+        755
+      ],
+      "A54_ORIGINAL_CLOSEVIEWER_PRE_HIDE phase=begin": [
+        760
+      ],
+      "A56_RAW_ORIGINAL_TRANSLATION_COMPARE": [
+        761
+      ],
+      "[string \"safe_storageviewer\"]:172: invalid UTF-8 code": [
+        764,
+        822,
+        864
+      ],
+      "A53_ORIGINAL_REAL_RECEIVER_RETURN": [
+        878
+      ],
+      "actual native phase timeout close": [
+        880
+      ],
+      "[autotest] frames=300 errors=11": [
+        883
+      ],
+      "[autotest] RESULT: FAIL": [
+        886
+      ],
+      "FATAL ERROR": [
+        779,
+        815
+      ],
+      "[LUA] Error:": [
+        764,
+        864
+      ],
+      "in function 'ncasecmp'": [
+        766,
+        824,
+        866
+      ]
+    }
+  },
+  "csv": {
+    "name": "autotest.csv",
+    "bytes": 20979,
+    "sha256": "d7c137892d4270724519ad729126c3c9ef1087092c7ddc893c23be7d6bbdc0f0",
+    "rows": 300
+  },
+  "probe": {
+    "name": "op22_a34_storage.probe",
+    "bytes": 5422,
+    "sha256": "ef4641d0521fcf50531904349baeefd613c7b0d26da8d0d3b3045e2e03d694fb",
+    "lines": [
+      "A54_NATIVE_STOP_SYMBOL_BOUND event_value=107 gate=true",
+      "A50_FIXTURE_ACTUAL_ACTOR_EXCLUDED id=0 clsid=102 name=\"\" real_profile_type=nil",
+      "TRADER_DISTANCE profile=escape_trader id=5297 dist=219.7537689209",
+      "TRADER_DISTANCE profile=esc_soldier_commander id=5539 dist=225.75637817383",
+      "TRADER_DISTANCE profile=esc_akim id=6399 dist=745.02655029297",
+      "A50_FIXTURE_TRADER_SCAN_COMPLETE actor_skipped=1 real_profiles=2272 configured_traders=3",
+      "STAGED_SINGLE_AUTHORED_PREREQUISITE treasure_item id=1194 no final safe/flags",
+      "NATIVE_KEY kINVENTORY dik=12 frame=143",
+      "NATIVE_EAT_REQUEST exact authored prerequisite with actual native inventory receiver",
+      "ORIGINAL_SAFE_PHYSICS_READBACK fixed_bones=link physic_type=0 mass=1000",
+      "ORIGINAL_NATIVE_SAFE_SPAWN_PASS id=1228 registered_afar=true wallet_unchanged=true prerequisite_consumed=true",
+      "NATIVE_USE exact safe ray id=1228 distance=1.6314208507538",
+      "A53_NATIVE_STOP_REGISTRATION_OBSERVE safe_id=1228 viewer_name=StorageViewer event_value=107 event_type=number callback_count=1",
+      "ORIGINAL_STORAGE_VIEWER_CONSTRUCTED native_safe_id=1228",
+      "A53_NATIVE_STOP_EVENT_AT_OPEN viewer_name=StorageViewer event_value=107 event_type=number registration_observed=1",
+      "NATIVE_KEY kUSE dik=9 frame=312",
+      "REAL_STORAGE_UI_OPEN id=1228 actual_group=6 section=energy_drink",
+      "A51_CURSOR_POSITION_ONLY label=deposit_row frame=354 cursor=169.500,358.500 row=14.000,349.000,325.000,368.000 clip=14.000,64.000,338.000,728.000 hover_at_set=false",
+      "A51_NATIVE_HOVER_READY label=deposit_row prepared_frame=354 hover_frame=355 cursor=169.500,358.500 row_hover=true clip_hover=true",
+      "A51_REAL_ROW_HOVER index=15 focus=15 selected=-1 section=energy_drink",
+      "A51_NATIVE_CLICK_DISPATCH label=deposit_row frame=356",
+      "A51_NATIVE_FIRST_SELECTION before=-1 after=15 expected=15 hover=true focus=15",
+      "ORIGINAL_REGISTERED_DOUBLECLICK_CALLBACK direction=deposit index=15 section=energy_drink count=1 condition=100",
+      "A51_NATIVE_CLICK_DISPATCH label=deposit_row frame=357",
+      "ORIGINAL_VIRTUAL_DEPOSIT_PASS old_id=39196 removed=true count=1 condition100 section=energy_drink",
+      "A53_CLOSE_GATE before_original_receiver frame=375 actor_talking=false can_save=false client_actor_cant_move=true client_biznes_remove_special_item=true client_paused_on_load=false client_save_prohibited=true client_ui_rukzak=true client_ui_rukzak_hide=false close_begin=0 close_end=0 gameplay=false hud=false indicators=false no_receiver=false no_save=false paused=false precache=0 registration_mapped=true registration_observed=1 same_viewer=false server_actor_cant_move=true server_biznes_remove_special_item=true server_paused_on_load=false server_save_prohibited=true server_ui_rukzak=true server_ui_rukzak_hide=false stop_value=107 timer_ok=true top=StorageViewer tutorial=false no_save_type=boolean stop_event=107 stop_event_type=number",
+      "A53_ORIGINAL_REAL_RECEIVER_ESC_DISPATCH once frame=375 dik=41 no_direct_close_callback",
+      "A53_CLOSE_GATE ORIGINAL_CLOSEVIEWER_begin frame=375 actor_talking=false can_save=false client_actor_cant_move=true client_biznes_remove_special_item=true client_paused_on_load=false client_save_prohibited=true client_ui_rukzak=true client_ui_rukzak_hide=false close_begin=1 close_end=0 gameplay=false hud=false indicators=false no_receiver=false no_save=false paused=false precache=0 registration_mapped=true registration_observed=1 same_viewer=false server_actor_cant_move=true server_biznes_remove_special_item=true server_paused_on_load=false server_save_prohibited=true server_ui_rukzak=true server_ui_rukzak_hide=false stop_value=107 timer_ok=true top=StorageViewer tutorial=false no_save_type=boolean stop_event=107 stop_event_type=number",
+      "A54_ORIGINAL_CLOSEVIEWER_PRE_HIDE phase=begin actual_shown=true actual_receiver=StorageViewer",
+      "A56_RAW_ORIGINAL_TRANSLATION_COMPARE index=1 frame=375 storage=1228 desc_type=string desc_len=33 desc_hex=ddede5f0e3e5f2e8f7e5f1eae8e920ede0efe8f2eeea20224e6f6e2053746f7022 desc_truncated=false sw_type=string sw_len=7 sw_hex=efe0f2f0eeedfb sw_truncated=false spart_type=string spart_len=33 spart_hex=ddede5f0e3e5f2e8f7e5f1eae8e920ede0efe8f2eeea20224e6f6e2053746f7022 spart_truncated=false original_ncasecmp_next=true",
+      "A53_ORIGINAL_REAL_RECEIVER_RETURN ok=true consumed=true",
+      "A53_CLOSE_GATE immediate_after_receiver frame=375 actor_talking=false can_save=true client_actor_cant_move=true client_biznes_remove_special_item=true client_paused_on_load=false client_save_prohibited=true client_ui_rukzak=true client_ui_rukzak_hide=false close_begin=1 close_end=0 gameplay=true hud=true indicators=false no_receiver=true no_save=false paused=false precache=0 registration_mapped=true registration_observed=1 same_viewer=false server_actor_cant_move=true server_biznes_remove_special_item=true server_paused_on_load=false server_save_prohibited=true server_ui_rukzak=true server_ui_rukzak_hide=false stop_value=107 timer_ok=true top=<none> tutorial=false no_save_type=boolean stop_event=107 stop_event_type=number",
+      "INCONCLUSIVE [string \"op22_a34_safe_storage\"]:262: actual native phase timeout close | stack traceback: | \t[C]: in function 'assert' | \t[string \"op22_a34_safe_storage\"]:262: in function 'tick_inner' | \t[string \"op22_a34_safe_storage\"]:392: in function <[string \"op22_a34_safe_storage\"]:392> | \t[C]: in function 'xpcall' | \t[string \"op22_a34_safe_storage\"]:392: in function 'tick' | \t[string \"bind_actor\"]:365: in function 'f' | \t[string \"autopause\"]:65: in function <[string \"autopause\"]:64>"
+    ]
+  },
+  "autopause": {
+    "name": "op22_a34_autopause.probe",
+    "bytes": 472,
+    "sha256": "20473093c7fcff3848e0a2af5412569e45287d94bc72f10c718bb5bf1116e835",
+    "lines": [
+      "PAUSE_READY actual child/sound/paused frame=112 level=l01_escape play_sounds=true sound=1.000000/1.000000/1.000000",
+      "PAUSE_CAPTURE_REQUEST frame=112 epoch=1798117030",
+      "DIRECT_REAL_RECEIVER_DISPATCH once frame=127 dik=44 original OnKeyboard WINDOW_KEY_PRESSED; not SDL",
+      "DIRECT_RECEIVER_RETURN consumed=true; await original state restoration",
+      "AUTOPAUSE_REAL_RESUME_PASS frame=130 actor=0 level=l01_escape native not paused/HUD/no receiver, original handlers+volumes restored"
+    ]
+  },
+  "raw_original_operands": {
+    "desc": {
+      "hex": "ddede5f0e3e5f2e8f7e5f1eae8e920ede0efe8f2eeea20224e6f6e2053746f7022",
+      "bytes": 33,
+      "cp1251": "\u042d\u043d\u0435\u0440\u0433\u0435\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043d\u0430\u043f\u0438\u0442\u043e\u043a \"Non Stop\"",
+      "valid_utf8": false,
+      "truncated": false
+    },
+    "sw": {
+      "hex": "efe0f2f0eeedfb",
+      "bytes": 7,
+      "cp1251": "\u043f\u0430\u0442\u0440\u043e\u043d\u044b",
+      "valid_utf8": false,
+      "truncated": false
+    },
+    "spart": {
+      "hex": "ddede5f0e3e5f2e8f7e5f1eae8e920ede0efe8f2eeea20224e6f6e2053746f7022",
+      "bytes": 33,
+      "cp1251": "\u042d\u043d\u0435\u0440\u0433\u0435\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043d\u0430\u043f\u0438\u0442\u043e\u043a \"Non Stop\"",
+      "valid_utf8": false,
+      "truncated": false
+    }
+  },
+  "actual_original_compare_frame": 375,
+  "actual_safe_id": 1228,
+  "observer_errors": 0,
+  "actual_close_gate": {
+    "before": {
+      "frame": "375",
+      "actor_talking": "false",
+      "can_save": "false",
+      "client_actor_cant_move": "true",
+      "client_biznes_remove_special_item": "true",
+      "client_paused_on_load": "false",
+      "client_save_prohibited": "true",
+      "client_ui_rukzak": "true",
+      "client_ui_rukzak_hide": "false",
+      "close_begin": "0",
+      "close_end": "0",
+      "gameplay": "false",
+      "hud": "false",
+      "indicators": "false",
+      "no_receiver": "false",
+      "no_save": "false",
+      "paused": "false",
+      "precache": "0",
+      "registration_mapped": "true",
+      "registration_observed": "1",
+      "same_viewer": "false",
+      "server_actor_cant_move": "true",
+      "server_biznes_remove_special_item": "true",
+      "server_paused_on_load": "false",
+      "server_save_prohibited": "true",
+      "server_ui_rukzak": "true",
+      "server_ui_rukzak_hide": "false",
+      "stop_value": "107",
+      "timer_ok": "true",
+      "top": "StorageViewer",
+      "tutorial": "false",
+      "no_save_type": "boolean",
+      "stop_event": "107",
+      "stop_event_type": "number"
+    },
+    "entry": {
+      "frame": "375",
+      "actor_talking": "false",
+      "can_save": "false",
+      "client_actor_cant_move": "true",
+      "client_biznes_remove_special_item": "true",
+      "client_paused_on_load": "false",
+      "client_save_prohibited": "true",
+      "client_ui_rukzak": "true",
+      "client_ui_rukzak_hide": "false",
+      "close_begin": "1",
+      "close_end": "0",
+      "gameplay": "false",
+      "hud": "false",
+      "indicators": "false",
+      "no_receiver": "false",
+      "no_save": "false",
+      "paused": "false",
+      "precache": "0",
+      "registration_mapped": "true",
+      "registration_observed": "1",
+      "same_viewer": "false",
+      "server_actor_cant_move": "true",
+      "server_biznes_remove_special_item": "true",
+      "server_paused_on_load": "false",
+      "server_save_prohibited": "true",
+      "server_ui_rukzak": "true",
+      "server_ui_rukzak_hide": "false",
+      "stop_value": "107",
+      "timer_ok": "true",
+      "top": "StorageViewer",
+      "tutorial": "false",
+      "no_save_type": "boolean",
+      "stop_event": "107",
+      "stop_event_type": "number"
+    },
+    "after": {
+      "frame": "375",
+      "actor_talking": "false",
+      "can_save": "true",
+      "client_actor_cant_move": "true",
+      "client_biznes_remove_special_item": "true",
+      "client_paused_on_load": "false",
+      "client_save_prohibited": "true",
+      "client_ui_rukzak": "true",
+      "client_ui_rukzak_hide": "false",
+      "close_begin": "1",
+      "close_end": "0",
+      "gameplay": "true",
+      "hud": "true",
+      "indicators": "false",
+      "no_receiver": "true",
+      "no_save": "false",
+      "paused": "false",
+      "precache": "0",
+      "registration_mapped": "true",
+      "registration_observed": "1",
+      "same_viewer": "false",
+      "server_actor_cant_move": "true",
+      "server_biznes_remove_special_item": "true",
+      "server_paused_on_load": "false",
+      "server_save_prohibited": "true",
+      "server_ui_rukzak": "true",
+      "server_ui_rukzak_hide": "false",
+      "stop_value": "107",
+      "timer_ok": "true",
+      "top": "<none>",
+      "tutorial": "false",
+      "no_save_type": "boolean",
+      "stop_event": "107",
+      "stop_event_type": "number"
+    }
+  },
+  "saves": [
+    {
+      "name": "safe_probe_seed.scop",
+      "bytes": 3933410,
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+    }
+  ],
+  "source_seed_unchanged": true,
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "bytes": 8294418,
+      "sha256": "7a52b21dad19e9d93ebb5c2b6fba39ee65cc7de6e5f620f7df81d44a932505a7"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "d76e26b01b91c6a50c7f7656ead667929b55d0dececd76aeb13e84a4d5d91708"
+    }
+  ],
+  "confirmed_actual_execution": [
+    "Actual same native gate107 and original safe spawn/open/deposit/STOP entry before hide reproduced.",
+    "Passive observer exact single raw line before original unchanged comparison. desc and sw are original translated CP1251 bytes, both invalid strict UTF8; original spart unexpectedly full desc due utf8 len/sub behavior on invalid bytes. All three raw lengths/readbacks exact and untruncated.",
+    "Original unchanged ncasecmp immediately raised invalid UTF-8 code at diagnostic-shifted line172, native log duplicated one distinct error, official 11 total errors. Original CloseViewer begin1/end0, flags stuck, no save."
+  ],
+  "limits": [
+    "No correction applied. Narrow compatibility must preserve original CP1251 map string semantics and valid UTF8 originals, avoid global conversion/flags/direct callback.",
+    "Diagnostic forbids any named save/cold regardless of outcome, sole genuine source/copy seed unchanged. Original/reference and normal Wave25/Wave26 a01 untouched. No physical SDL or full gameplay claim."
+  ]
+}

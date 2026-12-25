@@ -1,0 +1,13 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "2ea9ef9f7f7f01abd86676ac7fd30fc0055a1adebcaf3780d09ad8e22a582fa7",
+  "files": [
+    {
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "d20c9a676c902794ec53ccf63d79d2560b6c9b5492ee824c3e95c364b6476d7f",
+      "after_sha256": "741a2f9e6ea0a17717261aa53bf0ef49af76dae42b6c087139567b3a1f29869c"
+    }
+  ],
+  "scope": "Original client Lua read-only get_weapon_state and exact EWeaponStates constants; shared logical IX states mapped explicitly, current-only unmapped sentinel 255+once/state diagnostic, original nonweapon return0/log. No state transition, server CSE alias, event dispatch, gameplay simulation or callback mutation.",
+  "status": "OFFLINE_ORIGINAL_EVIDENCE_EXACT_SOURCE_REPLAY_ACTUAL_LUA_MODEL_PASS_UNBUILT_NOT_RUNTIME_VERIFIED"
+}

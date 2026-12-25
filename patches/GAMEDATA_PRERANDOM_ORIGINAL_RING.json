@@ -1,0 +1,19 @@
+{
+  "patch_sha256": "8bdcc247a6cbe88294b1a97b83d547f877d341a3de12741d034c8ef8fcddbeb5",
+  "files": [
+    {
+      "file": "gamedata/scripts/op22_compat.script",
+      "before_sha256": "56fb7fea88c131c7515458ca2730659650ba19391adb5b406d44e32385fbeff5",
+      "after_sha256": "a2dbb64d06a46e47716d60eb707e7f11590625af97c66a92fec1166e42179296"
+    }
+  ],
+  "scope": "Exact original pre-random queue manager block only; legacy numeric IDs and other compatibility bytes unchanged; compact private MT19937 ring, preview/wrap, native UUID new queues, lazy old adapter migration. Tested in exact Wave15 paired context.",
+  "status": "ACTUAL_WAVE15_NATIVE_CREATE_SAVE_RELOAD_PASS_NOT_LIVE_DEPLOYED",
+  "runtime_report": "docs/RUNTIME_TEST_116_WAVE15_PRERANDOM_RING_NATIVE_SAVE_RELOAD_PASS.json",
+  "runtime_report_sha256": "f73a93237c1a3bbf13a6bfa225dca97b7054d2ed677663903fb8e04abf627a92",
+  "required_native_stage_sha256": "21af6860eb7b87c9041e1995c60111a791fcd2990f4d087b39550950a29fa3d4",
+  "required_verified_build_sha256": "f305f513f404271c59acd33c199089e35ead67320fd778c81a09c35a8897ef52",
+  "required_schema_sha256": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+  "required_paired_system_sha256": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+  "required_paired_repair_lua_sha256": "fa8df49ae001ec2e5893cf7d55ab8360a3d866d772e82566ad8d145c98e80184"
+}

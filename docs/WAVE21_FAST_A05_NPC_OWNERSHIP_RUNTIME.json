@@ -1,0 +1,1775 @@
+{
+  "scope": "authored checkpoint/bridge/quest-sniper only; wpn_/ammo_ section-name ownership, not equipment or ammo rounds",
+  "limitations": "absence from post registry is observed, not independent proof of deletion; ID reuse/identity changes reported separately; same-world saves only; ordinary gameplay may legitimately alter inventories",
+  "summary": {
+    "alive_same_identity_npcs": 16,
+    "alive_npcs_initially_armed": 16,
+    "alive_npc_firearm_same_parent": 17
+  },
+  "npcs": [
+    {
+      "id": 5502,
+      "same_identity": true,
+      "pre": {
+        "id": 5502,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_bridge_soldier1",
+        "spawn_id": 3001,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5504,
+            "parent": 5502,
+            "section": "ammo_9x18_pmm",
+            "name": "ammo_9x18_pmm5504",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5508,
+            "parent": 5502,
+            "section": "wpn_bizon1",
+            "name": "wpn_bizon15508",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5502,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_bridge_soldier1",
+        "spawn_id": 3001,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5504,
+            "parent": 5502,
+            "section": "ammo_9x18_pmm",
+            "name": "ammo_9x18_pmm5504",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5508,
+            "parent": 5502,
+            "section": "wpn_bizon1",
+            "name": "wpn_bizon15508",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5504,
+            "parent": 5502,
+            "section": "ammo_9x18_pmm",
+            "name": "ammo_9x18_pmm5504",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5504,
+            "parent": 5502,
+            "section": "ammo_9x18_pmm",
+            "name": "ammo_9x18_pmm5504",
+            "spawn_id": 65535
+          }
+        },
+        {
+          "item": {
+            "id": 5508,
+            "parent": 5502,
+            "section": "wpn_bizon1",
+            "name": "wpn_bizon15508",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5508,
+            "parent": 5502,
+            "section": "wpn_bizon1",
+            "name": "wpn_bizon15508",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": []
+    },
+    {
+      "id": 5509,
+      "same_identity": true,
+      "pre": {
+        "id": 5509,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_bridge_soldier2",
+        "spawn_id": 3002,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5511,
+            "parent": 5509,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5511",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5515,
+            "parent": 5509,
+            "section": "wpn_ak74u",
+            "name": "wpn_ak74u5515",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5509,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_bridge_soldier2",
+        "spawn_id": 3002,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5511,
+            "parent": 5509,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5511",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5515,
+            "parent": 5509,
+            "section": "wpn_ak74u",
+            "name": "wpn_ak74u5515",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5511,
+            "parent": 5509,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5511",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5511,
+            "parent": 5509,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5511",
+            "spawn_id": 65535
+          }
+        },
+        {
+          "item": {
+            "id": 5515,
+            "parent": 5509,
+            "section": "wpn_ak74u",
+            "name": "wpn_ak74u5515",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5515,
+            "parent": 5509,
+            "section": "wpn_ak74u",
+            "name": "wpn_ak74u5515",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": []
+    },
+    {
+      "id": 5516,
+      "same_identity": true,
+      "pre": {
+        "id": 5516,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_bridge_soldier3",
+        "spawn_id": 3003,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5518,
+            "parent": 5516,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5518",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5523,
+            "parent": 5516,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745523",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5516,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_bridge_soldier3",
+        "spawn_id": 3003,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5518,
+            "parent": 5516,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5518",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5523,
+            "parent": 5516,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745523",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5518,
+            "parent": 5516,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5518",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5518,
+            "parent": 5516,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5518",
+            "spawn_id": 65535
+          }
+        },
+        {
+          "item": {
+            "id": 5523,
+            "parent": 5516,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745523",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5523,
+            "parent": 5516,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745523",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": []
+    },
+    {
+      "id": 5524,
+      "same_identity": true,
+      "pre": {
+        "id": 5524,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_bridge_soldier4",
+        "spawn_id": 3004,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5526,
+            "parent": 5524,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5526",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5529,
+            "parent": 5524,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745529",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5524,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_bridge_soldier4",
+        "spawn_id": 3004,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5526,
+            "parent": 5524,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5526",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5529,
+            "parent": 5524,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745529",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5526,
+            "parent": 5524,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5526",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5526,
+            "parent": 5524,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5526",
+            "spawn_id": 65535
+          }
+        },
+        {
+          "item": {
+            "id": 5529,
+            "parent": 5524,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745529",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5529,
+            "parent": 5524,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745529",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": []
+    },
+    {
+      "id": 5530,
+      "same_identity": true,
+      "pre": {
+        "id": 5530,
+        "parent": 65535,
+        "section": "stalker_antisniper",
+        "name": "esc_bridge_soldier5",
+        "spawn_id": 3005,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5532,
+            "parent": 5530,
+            "section": "ammo_7.62x39_ap",
+            "name": "ammo_7.62x39_ap5532",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5533,
+            "parent": 5530,
+            "section": "wpn_fort_m1",
+            "name": "wpn_fort_m15533",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          {
+            "id": 5534,
+            "parent": 5530,
+            "section": "wpn_rpk47_m1",
+            "name": "wpn_rpk47_m15534",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5530,
+        "parent": 65535,
+        "section": "stalker_antisniper",
+        "name": "esc_bridge_soldier5",
+        "spawn_id": 3005,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5532,
+            "parent": 5530,
+            "section": "ammo_7.62x39_ap",
+            "name": "ammo_7.62x39_ap5532",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5533,
+            "parent": 5530,
+            "section": "wpn_fort_m1",
+            "name": "wpn_fort_m15533",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          {
+            "id": 5534,
+            "parent": 5530,
+            "section": "wpn_rpk47_m1",
+            "name": "wpn_rpk47_m15534",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5532,
+            "parent": 5530,
+            "section": "ammo_7.62x39_ap",
+            "name": "ammo_7.62x39_ap5532",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5532,
+            "parent": 5530,
+            "section": "ammo_7.62x39_ap",
+            "name": "ammo_7.62x39_ap5532",
+            "spawn_id": 65535
+          }
+        },
+        {
+          "item": {
+            "id": 5533,
+            "parent": 5530,
+            "section": "wpn_fort_m1",
+            "name": "wpn_fort_m15533",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5533,
+            "parent": 5530,
+            "section": "wpn_fort_m1",
+            "name": "wpn_fort_m15533",
+            "spawn_id": 65535
+          }
+        },
+        {
+          "item": {
+            "id": 5534,
+            "parent": 5530,
+            "section": "wpn_rpk47_m1",
+            "name": "wpn_rpk47_m15534",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5534,
+            "parent": 5530,
+            "section": "wpn_rpk47_m1",
+            "name": "wpn_rpk47_m15534",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": []
+    },
+    {
+      "id": 5566,
+      "same_identity": true,
+      "pre": {
+        "id": 5566,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier1",
+        "spawn_id": 3013,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5568,
+            "parent": 5566,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5568",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5573,
+            "parent": 5566,
+            "section": "wpn_aks74m",
+            "name": "wpn_aks74m5573",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5566,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier1",
+        "spawn_id": 3013,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5573,
+            "parent": 5566,
+            "section": "wpn_aks74m",
+            "name": "wpn_aks74m5573",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          {
+            "id": 39452,
+            "parent": 5566,
+            "section": "ammo_5.45x39_ap",
+            "name": "ammo_5.45x39_ap39452",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5568,
+            "parent": 5566,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5568",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "absent_from_post_registry",
+          "post": null
+        },
+        {
+          "item": {
+            "id": 5573,
+            "parent": 5566,
+            "section": "wpn_aks74m",
+            "name": "wpn_aks74m5573",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5573,
+            "parent": 5566,
+            "section": "wpn_aks74m",
+            "name": "wpn_aks74m5573",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": [
+        {
+          "item": {
+            "id": 39452,
+            "parent": 5566,
+            "section": "ammo_5.45x39_ap",
+            "name": "ammo_5.45x39_ap39452",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        }
+      ]
+    },
+    {
+      "id": 5574,
+      "same_identity": true,
+      "pre": {
+        "id": 5574,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier2",
+        "spawn_id": 3014,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5576,
+            "parent": 5574,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5576",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5580,
+            "parent": 5574,
+            "section": "wpn_aks74m",
+            "name": "wpn_aks74m5580",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5574,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier2",
+        "spawn_id": 3014,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5580,
+            "parent": 5574,
+            "section": "wpn_aks74m",
+            "name": "wpn_aks74m5580",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          {
+            "id": 38916,
+            "parent": 5574,
+            "section": "wpn_knife",
+            "name": "wpn_knife38916",
+            "spawn_id": 65535,
+            "kind": "knife"
+          },
+          {
+            "id": 39453,
+            "parent": 5574,
+            "section": "ammo_5.45x39_ap",
+            "name": "ammo_5.45x39_ap39453",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5576,
+            "parent": 5574,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5576",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "absent_from_post_registry",
+          "post": null
+        },
+        {
+          "item": {
+            "id": 5580,
+            "parent": 5574,
+            "section": "wpn_aks74m",
+            "name": "wpn_aks74m5580",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5580,
+            "parent": 5574,
+            "section": "wpn_aks74m",
+            "name": "wpn_aks74m5580",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": [
+        {
+          "item": {
+            "id": 38916,
+            "parent": 5574,
+            "section": "wpn_knife",
+            "name": "wpn_knife38916",
+            "spawn_id": 65535,
+            "kind": "knife"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        },
+        {
+          "item": {
+            "id": 39453,
+            "parent": 5574,
+            "section": "ammo_5.45x39_ap",
+            "name": "ammo_5.45x39_ap39453",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        }
+      ]
+    },
+    {
+      "id": 5581,
+      "same_identity": true,
+      "pre": {
+        "id": 5581,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier3",
+        "spawn_id": 3015,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5583,
+            "parent": 5581,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5583",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5587,
+            "parent": 5581,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745587",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5581,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier3",
+        "spawn_id": 3015,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5587,
+            "parent": 5581,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745587",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          {
+            "id": 37689,
+            "parent": 5581,
+            "section": "wpn_knife",
+            "name": "wpn_knife37689",
+            "spawn_id": 65535,
+            "kind": "knife"
+          },
+          {
+            "id": 39456,
+            "parent": 5581,
+            "section": "ammo_5.45x39_ap",
+            "name": "ammo_5.45x39_ap39456",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5583,
+            "parent": 5581,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5583",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "absent_from_post_registry",
+          "post": null
+        },
+        {
+          "item": {
+            "id": 5587,
+            "parent": 5581,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745587",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5587,
+            "parent": 5581,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745587",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": [
+        {
+          "item": {
+            "id": 37689,
+            "parent": 5581,
+            "section": "wpn_knife",
+            "name": "wpn_knife37689",
+            "spawn_id": 65535,
+            "kind": "knife"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        },
+        {
+          "item": {
+            "id": 39456,
+            "parent": 5581,
+            "section": "ammo_5.45x39_ap",
+            "name": "ammo_5.45x39_ap39456",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        }
+      ]
+    },
+    {
+      "id": 5588,
+      "same_identity": true,
+      "pre": {
+        "id": 5588,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier4",
+        "spawn_id": 3016,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5590,
+            "parent": 5588,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5590",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5595,
+            "parent": 5588,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055595",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5588,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier4",
+        "spawn_id": 3016,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5595,
+            "parent": 5588,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055595",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          {
+            "id": 38918,
+            "parent": 5588,
+            "section": "wpn_knife",
+            "name": "wpn_knife38918",
+            "spawn_id": 65535,
+            "kind": "knife"
+          },
+          {
+            "id": 39464,
+            "parent": 5588,
+            "section": "ammo_5.45x39_ap",
+            "name": "ammo_5.45x39_ap39464",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5590,
+            "parent": 5588,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5590",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "absent_from_post_registry",
+          "post": null
+        },
+        {
+          "item": {
+            "id": 5595,
+            "parent": 5588,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055595",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5595,
+            "parent": 5588,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055595",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": [
+        {
+          "item": {
+            "id": 38918,
+            "parent": 5588,
+            "section": "wpn_knife",
+            "name": "wpn_knife38918",
+            "spawn_id": 65535,
+            "kind": "knife"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        },
+        {
+          "item": {
+            "id": 39464,
+            "parent": 5588,
+            "section": "ammo_5.45x39_ap",
+            "name": "ammo_5.45x39_ap39464",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        }
+      ]
+    },
+    {
+      "id": 5596,
+      "same_identity": true,
+      "pre": {
+        "id": 5596,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier5",
+        "spawn_id": 3017,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5598,
+            "parent": 5596,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5598",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5601,
+            "parent": 5596,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745601",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5596,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier5",
+        "spawn_id": 3017,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5601,
+            "parent": 5596,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745601",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          {
+            "id": 38914,
+            "parent": 5596,
+            "section": "wpn_knife",
+            "name": "wpn_knife38914",
+            "spawn_id": 65535,
+            "kind": "knife"
+          },
+          {
+            "id": 39468,
+            "parent": 5596,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj39468",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5598,
+            "parent": 5596,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5598",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "absent_from_post_registry",
+          "post": null
+        },
+        {
+          "item": {
+            "id": 5601,
+            "parent": 5596,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745601",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5601,
+            "parent": 5596,
+            "section": "wpn_ak74",
+            "name": "wpn_ak745601",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": [
+        {
+          "item": {
+            "id": 38914,
+            "parent": 5596,
+            "section": "wpn_knife",
+            "name": "wpn_knife38914",
+            "spawn_id": 65535,
+            "kind": "knife"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        },
+        {
+          "item": {
+            "id": 39468,
+            "parent": 5596,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj39468",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        }
+      ]
+    },
+    {
+      "id": 5602,
+      "same_identity": true,
+      "pre": {
+        "id": 5602,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier6",
+        "spawn_id": 3018,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5604,
+            "parent": 5602,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5604",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5608,
+            "parent": 5602,
+            "section": "wpn_aks74m",
+            "name": "wpn_aks74m5608",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5602,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier6",
+        "spawn_id": 3018,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5608,
+            "parent": 5602,
+            "section": "wpn_aks74m",
+            "name": "wpn_aks74m5608",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          {
+            "id": 37690,
+            "parent": 5602,
+            "section": "wpn_knife",
+            "name": "wpn_knife37690",
+            "spawn_id": 65535,
+            "kind": "knife"
+          },
+          {
+            "id": 39459,
+            "parent": 5602,
+            "section": "ammo_5.45x39_ap",
+            "name": "ammo_5.45x39_ap39459",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5604,
+            "parent": 5602,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5604",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "absent_from_post_registry",
+          "post": null
+        },
+        {
+          "item": {
+            "id": 5608,
+            "parent": 5602,
+            "section": "wpn_aks74m",
+            "name": "wpn_aks74m5608",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5608,
+            "parent": 5602,
+            "section": "wpn_aks74m",
+            "name": "wpn_aks74m5608",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": [
+        {
+          "item": {
+            "id": 37690,
+            "parent": 5602,
+            "section": "wpn_knife",
+            "name": "wpn_knife37690",
+            "spawn_id": 65535,
+            "kind": "knife"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        },
+        {
+          "item": {
+            "id": 39459,
+            "parent": 5602,
+            "section": "ammo_5.45x39_ap",
+            "name": "ammo_5.45x39_ap39459",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        }
+      ]
+    },
+    {
+      "id": 5609,
+      "same_identity": true,
+      "pre": {
+        "id": 5609,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier7",
+        "spawn_id": 3019,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5611,
+            "parent": 5609,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5611",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5615,
+            "parent": 5609,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055615",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5609,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier7",
+        "spawn_id": 3019,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5615,
+            "parent": 5609,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055615",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          {
+            "id": 39469,
+            "parent": 5609,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj39469",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5611,
+            "parent": 5609,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5611",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "absent_from_post_registry",
+          "post": null
+        },
+        {
+          "item": {
+            "id": 5615,
+            "parent": 5609,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055615",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5615,
+            "parent": 5609,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055615",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": [
+        {
+          "item": {
+            "id": 39469,
+            "parent": 5609,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj39469",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        }
+      ]
+    },
+    {
+      "id": 5616,
+      "same_identity": true,
+      "pre": {
+        "id": 5616,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier8",
+        "spawn_id": 3020,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5618,
+            "parent": 5616,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5618",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5622,
+            "parent": 5616,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055622",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5616,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier8",
+        "spawn_id": 3020,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5622,
+            "parent": 5616,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055622",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          {
+            "id": 39460,
+            "parent": 5616,
+            "section": "ammo_5.45x39_ap",
+            "name": "ammo_5.45x39_ap39460",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5618,
+            "parent": 5616,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5618",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "absent_from_post_registry",
+          "post": null
+        },
+        {
+          "item": {
+            "id": 5622,
+            "parent": 5616,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055622",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5622,
+            "parent": 5616,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055622",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": [
+        {
+          "item": {
+            "id": 39460,
+            "parent": 5616,
+            "section": "ammo_5.45x39_ap",
+            "name": "ammo_5.45x39_ap39460",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        }
+      ]
+    },
+    {
+      "id": 5623,
+      "same_identity": true,
+      "pre": {
+        "id": 5623,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier9",
+        "spawn_id": 3021,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5625,
+            "parent": 5623,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5625",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5629,
+            "parent": 5623,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055629",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5623,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_blokpost_soldier9",
+        "spawn_id": 3021,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5629,
+            "parent": 5623,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055629",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          {
+            "id": 39467,
+            "parent": 5623,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj39467",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5625,
+            "parent": 5623,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj5625",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "absent_from_post_registry",
+          "post": null
+        },
+        {
+          "item": {
+            "id": 5629,
+            "parent": 5623,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055629",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5629,
+            "parent": 5623,
+            "section": "wpn_ak105",
+            "name": "wpn_ak1055629",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": [
+        {
+          "item": {
+            "id": 39467,
+            "parent": 5623,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj39467",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        }
+      ]
+    },
+    {
+      "id": 5630,
+      "same_identity": true,
+      "pre": {
+        "id": 5630,
+        "parent": 65535,
+        "section": "stalker_sniper",
+        "name": "esc_blokpost_commander",
+        "spawn_id": 3022,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5632,
+            "parent": 5630,
+            "section": "ammo_7.62x39_k",
+            "name": "ammo_7.62x39_k5632",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 5634,
+            "parent": 5630,
+            "section": "wpn_rpk47_m1",
+            "name": "wpn_rpk47_m15634",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 5630,
+        "parent": 65535,
+        "section": "stalker_sniper",
+        "name": "esc_blokpost_commander",
+        "spawn_id": 3022,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 5634,
+            "parent": 5630,
+            "section": "wpn_rpk47_m1",
+            "name": "wpn_rpk47_m15634",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          {
+            "id": 38658,
+            "parent": 5630,
+            "section": "wpn_knife",
+            "name": "wpn_knife38658",
+            "spawn_id": 65535,
+            "kind": "knife"
+          },
+          {
+            "id": 39466,
+            "parent": 5630,
+            "section": "ammo_7.62x39_fmj",
+            "name": "ammo_7.62x39_fmj39466",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 5632,
+            "parent": 5630,
+            "section": "ammo_7.62x39_k",
+            "name": "ammo_7.62x39_k5632",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "absent_from_post_registry",
+          "post": null
+        },
+        {
+          "item": {
+            "id": 5634,
+            "parent": 5630,
+            "section": "wpn_rpk47_m1",
+            "name": "wpn_rpk47_m15634",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 5634,
+            "parent": 5630,
+            "section": "wpn_rpk47_m1",
+            "name": "wpn_rpk47_m15634",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": [
+        {
+          "item": {
+            "id": 38658,
+            "parent": 5630,
+            "section": "wpn_knife",
+            "name": "wpn_knife38658",
+            "spawn_id": 65535,
+            "kind": "knife"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        },
+        {
+          "item": {
+            "id": 39466,
+            "parent": 5630,
+            "section": "ammo_7.62x39_fmj",
+            "name": "ammo_7.62x39_fmj39466",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "new_id_in_post",
+          "pre": null
+        }
+      ]
+    },
+    {
+      "id": 6015,
+      "same_identity": true,
+      "pre": {
+        "id": 6015,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_bridge_soldier1_0000",
+        "spawn_id": 3337,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 6017,
+            "parent": 6015,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj6017",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 6020,
+            "parent": 6015,
+            "section": "wpn_ak74",
+            "name": "wpn_ak746020",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "post": {
+        "id": 6015,
+        "parent": 65535,
+        "section": "stalker",
+        "name": "esc_bridge_soldier1_0000",
+        "spawn_id": 3337,
+        "health_update": 1.0,
+        "owned_items": [
+          {
+            "id": 6017,
+            "parent": 6015,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj6017",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          {
+            "id": 6020,
+            "parent": 6015,
+            "section": "wpn_ak74",
+            "name": "wpn_ak746020",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          }
+        ]
+      },
+      "pre_item_outcomes": [
+        {
+          "item": {
+            "id": 6017,
+            "parent": 6015,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj6017",
+            "spawn_id": 65535,
+            "kind": "ammo_object"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 6017,
+            "parent": 6015,
+            "section": "ammo_5.45x39_fmj",
+            "name": "ammo_5.45x39_fmj6017",
+            "spawn_id": 65535
+          }
+        },
+        {
+          "item": {
+            "id": 6020,
+            "parent": 6015,
+            "section": "wpn_ak74",
+            "name": "wpn_ak746020",
+            "spawn_id": 65535,
+            "kind": "firearm_section"
+          },
+          "state": "same_parent",
+          "post": {
+            "id": 6020,
+            "parent": 6015,
+            "section": "wpn_ak74",
+            "name": "wpn_ak746020",
+            "spawn_id": 65535
+          }
+        }
+      ],
+      "post_item_incoming": []
+    }
+  ],
+  "pre_save": {
+    "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave21_fasttest_a05\\savedgames\\all.scop",
+    "sha256": "0267316b4f76198bf9937c0356f00c6ad386d9520c709d3d70adc90830feb7d0",
+    "objects": 37076
+  },
+  "post_save": {
+    "path": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave21_fasttest_a05\\savedgames\\denis - \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 [1].scop",
+    "sha256": "dd231de77b6cb134ae175be6bebb36a4e0f1b4129ab6cfe17d474195bbe28753",
+    "objects": 33394
+  },
+  "model": "v137 accepted, v136/v138/truncated rejected",
+  "status": "PASS controlled physical F5 early runtime save; original firearm registry ownership retained for all 16 tested live NPCs. Quest sniper not yet spawned; later combat and transitions not verified.",
+  "tool_sha256": "0e6aba1b8cfbc7b8217f66e520d5392847c048966bcbfa14d2f6188c61a391dc",
+  "ammo_object_summary": {
+    "pre": 16,
+    "post": 16,
+    "new_refill_ids": 10,
+    "original_retained": 6
+  },
+  "scope_note": "Bridge NPCs retain original ammo, checkpoint all ten receive new ammo IDs with retained weapons, consistent with authored first_update refill. Counts are ammo objects, not rounds. No changes written to saves or game."
+}

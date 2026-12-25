@@ -1,0 +1,48 @@
+--- a/src/xrGame/script_game_object.h
++++ b/src/xrGame/script_game_object.h
+@@ -738,6 +738,7 @@
+ 			void				make_object_visible_somewhen		(CScriptGameObject *object);
+ 
+ 			CScriptGameObject	*item_in_slot						(u32 slot_id) const;
++			bool				op22_item_in_slot				(CScriptGameObject* candidate) const;
+ 			CScriptGameObject	*active_detector					() const;
+ 			u32					active_slot							();
+ 			void				activate_slot						(u32 slot_id);
+--- a/src/xrGame/script_game_object_inventory_owner.cpp
++++ b/src/xrGame/script_game_object_inventory_owner.cpp
+@@ -1594,6 +1594,25 @@
+ 	return 0;
+ }
+ 
++bool CScriptGameObject::op22_item_in_slot(CScriptGameObject* candidate) const
++{
++	// Original object overload checks the actual slot cell, not a configured slot or section.
++	if (!candidate)
++		return false;
++	auto* owner = object().cast_inventory_owner();
++	auto* item = candidate->object().cast_inventory_item();
++	if (!owner || !item || object().getDestroy() || candidate->object().getDestroy())
++		return false;
++
++	const auto& inventory = owner->inventory();
++	if (item->m_pInventory != &inventory || candidate->object().H_Parent() != object().dcast_CObject() ||
++		item->CurrPlace() != eItemPlaceSlot)
++		return false;
++
++	const u16 slot = item->CurrSlot();
++	return slot >= inventory.FirstSlot() && slot <= inventory.LastSlot() && inventory.ItemFromSlot(slot) == item;
++}
++
+ void CScriptGameObject::GiveTaskToActor(CGameTask* t, u32 dt, bool bCheckExisting, u32 t_timer)
+ {
+ 	Level().GameTaskManager()->GiveGameTaskToActor(t, dt, bCheckExisting, t_timer);
+--- a/src/xrGame/script_game_object_script2.cpp
++++ b/src/xrGame/script_game_object_script2.cpp
+@@ -361,6 +361,7 @@
+ 		.def("vertex_in_direction",			&CScriptGameObject::vertex_in_direction)
+ 
+ 		.def("item_in_slot",				&CScriptGameObject::item_in_slot)
++		.def("item_in_slot", &CScriptGameObject::op22_item_in_slot)
+ 		.def("active_detector",				&CScriptGameObject::active_detector)
+ 		.def("active_slot",					&CScriptGameObject::active_slot)
+ 		.def("activate_slot",				&CScriptGameObject::activate_slot)

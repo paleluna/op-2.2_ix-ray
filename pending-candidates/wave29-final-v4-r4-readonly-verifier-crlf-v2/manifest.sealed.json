@@ -1,0 +1,20 @@
+{
+  "status": "SEALED_READ_ONLY_CRLF_SOURCE_CORRECTION_ONLY_NO_RUNTIME_CLAIM",
+  "original_final_manifest_sha256": "0d1ff83816037f9f2d7276d2bee00fde3d1b78d12a955660aa55faf2db4c3d91",
+  "original_verifier_sha256": "fa4e659c1d27d995be29d02a630ca74fa27d23ed4dfc2bb587e0827e3a31a19a",
+  "corrected_verifier_sha256": "accf708c63a90ceb3adc73d0fee03130d22d7edd88c22cd981d622e945f3b2b4",
+  "delta": "trace inputs normalize CRLF to LF only; raw hashes and all predicates unchanged; exact reverse verified",
+  "unchanged_raw_helpers": {
+    "verify_safe_map_hint.py": "826cef8121a7c83a3647ca2671500649a8c7447e70ee336e0de66d989f4629b5",
+    "verify_safe_storage.wave27b.py": "5cbca79f734aab6c0018ccbb5b5041ea1cc5d4df6f23c9466e3f9e0193290b47",
+    "verify_virtual_keyvals.py": "cdc50dbaab0907632a2f06e7f0315ec87c1c46d14b1b0971c855741018892a65"
+  },
+  "test_model_not_runtime": true,
+  "LF_previous_equals_CRLF_corrected": true,
+  "negative_model_results": [
+    "missing/duplicate ^R4_ACTUAL_PROFILE_PASS hud=default_hud inventory=default_medium registered_existing_safe_only=true$",
+    "exact distinct capture order",
+    "original COLD-only fixture readiness/extra branch failure"
+  ],
+  "actual_runtime_receipt": null
+}

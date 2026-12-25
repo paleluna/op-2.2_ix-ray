@@ -1,0 +1,45 @@
+{
+  "scope": "a24 real Cordon PM bound slot selection/reload, ordinary named save, separate cold reload passive verify; no firing/teleport/health/item setters",
+  "status": "LUA_SYNTAX_PASS_NO_LAUNCH",
+  "source_root": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave23_npcprobe_scripts_a13",
+  "dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "seed": {
+    "name": "weapon_probe_seed.scop",
+    "sha256": "6fe28da129e7147a0d226dab885c794507709efc5d370ee18473f1ed0ab2ac06",
+    "bytes": 3935095
+  },
+  "output": "weapon_probe_post.scop",
+  "patch_sha256": "c217c5a92da623fa0d8eb1e18ecb0b0bf9bb90692ba3c4e51080aef081627b97",
+  "files": [
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "c92befcdb42f89fc57ed1f5d2fc6fc3be9a0576c2b07194ecad478ed3287e2de",
+      "postimage": "autopause.postimage.script"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "7704215084743f0458f1436edec277b242a876d945b04e8057ab28a7d52bada4",
+      "postimage": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "42dc4675ca55f2cf2008c87e4fcc08e0b1e8891ee3d9ae673b80d63786c1efd6",
+      "postimage": "binders_bind_actor.postimage.script"
+    },
+    {
+      "target": "op22_a24_autopause.script",
+      "before": null,
+      "after": "1922e60af1f2c702a8803e331fb7dda83c9c6b6e15280866fe59cca8ccec4e29",
+      "postimage": "op22_a24_autopause.script"
+    },
+    {
+      "target": "op22_a24_weapon_lifecycle.script",
+      "before": null,
+      "after": "638bd172c18c8bb68406f3db57c3cbdebd0c91162cb483b6d414280a249a1a44",
+      "postimage": "op22_a24_weapon_lifecycle.script"
+    }
+  ]
+}

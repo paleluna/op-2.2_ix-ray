@@ -1,0 +1,208 @@
+{
+  "status": "PENDING_SOURCE_ONLY_RUNTIME_FIXTURE_NO_STAGE_NO_NATIVE_BUILD_NO_LAUNCH",
+  "native_driver_manifest_sha256": "5d0821b88f40e486ac7e1f59a1f7e23ea5c3465c9212da6c767302e3148b6a8e",
+  "base_P0_normal_scripts_path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave29_p0_ui_normal_scripts_a01",
+  "base_P0_normal_configs_path": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave29_p0_ui_normal_configs_a01",
+  "base_pure_P1_plan_sha256": "b2149de7c7529b5659ab5bf3bf6e5745f43f3caec196446dab653a1df1bea6a6",
+  "seed": {
+    "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "bytes": 3933410,
+    "expected_owned_count": 17,
+    "expected_refs_before": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "expected_refs_after": [
+      "medkit",
+      "bandage",
+      "energy_drink",
+      "beer_a",
+      null
+    ]
+  },
+  "modes": {
+    "warm": {
+      "aliases": {
+        "app": "_appdata_ixray_wave29_quickdrag_a01",
+        "scripts": "_op22_wave29_quickdrag_scripts_a01",
+        "config": "_op22_wave29_quickdrag_configs_a01",
+        "fsgame": "fsgame_wave29_quickdrag_a01.ltx"
+      },
+      "script_delta": [
+        {
+          "target": "autopause.script",
+          "pre": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+          "post": "732385f5ae60974be38531cd2a23b26ed937e71e23f4bc90e0394305146d8067",
+          "payload": "warm/autopause.postimage.script"
+        },
+        {
+          "target": "___ixr_engine_callbacks.script",
+          "pre": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+          "post": "98fecc9ae7a6531242ca4862d6237371f944eff150cab8bd04c96959462796e1",
+          "payload": "warm/___ixr_engine_callbacks.postimage.script"
+        },
+        {
+          "target": "binders/bind_actor.script",
+          "pre": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+          "post": "7b697790a39a170129cdecfa859cbac02cdee118bdaa7674f1be3e88424a16d7",
+          "payload": "warm/binders_bind_actor.postimage.script",
+          "scope": "fixture tick only after unchanged original watchdog reason/reset at actor update tail"
+        },
+        {
+          "target": "op22_quickdrag_autopause.script",
+          "pre": null,
+          "post": "f9c47e240b2d7090425bcbd0f87c0d794e5afcf53ce41212385378bd869c18dd",
+          "payload": "warm/op22_quickdrag_autopause.script"
+        },
+        {
+          "target": "op22_quickdrag_runtime.script",
+          "pre": null,
+          "post": "3cc3d5e12926d8d4e73dca1375a9885247793aeb1e3dadbd5e25d403d767d2c5",
+          "payload": "warm/op22_quickdrag_runtime.script"
+        }
+      ],
+      "config_delta": [
+        {
+          "target": "system.ltx",
+          "pre": "3efabaccd19c243a581dfee969b89c4f5127c856977a91ecb65f47a7ac6b594c",
+          "post": "accad0f9eca4211fbf093c14b6aac7bc580be546fbc6a8d1cdf6641763cd850a",
+          "payload": "warm/system.ltx.postimage"
+        },
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+          "pre": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+          "post": "5fe78273362241f616cc75c8fc744d1e9c4958dbee3f725976c64b24aed30f81",
+          "payload": "warm/ui_op22_profiles_inventory_default_medium_inventory_new.xml.postimage"
+        },
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+          "pre": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+          "post": "f4c7fa4cd0ca4839a119fc288303069a43d5dea3424ea7ce8b07bc86195aad4a",
+          "payload": "warm/ui_op22_profiles_inventory_default_medium_inventory_new_16.xml.postimage"
+        },
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+          "pre": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+          "post": "36b59a30a5d797d8a474e511aae158618a2bc30df50376c3d6257570feaf852b",
+          "payload": "warm/ui_op22_profiles_inventory_default_medium_inventory_new_21.xml.postimage"
+        }
+      ],
+      "script_count": 706,
+      "config_count": 5319,
+      "target_scripts_sorted_json_sha256": "28dd7307a6070265d5ce02bbd704601aee885c92ba92b77dcb99d46b9a866e24",
+      "target_config_sorted_json_sha256": "8e645f0ac821888e834087550be97f89bb1aad54b5817ed3c782b898b09d3d1d",
+      "source_scripts_sorted_json_sha256": "1cebbc1e4e56119cb5d9f66abe080cee65cbc8a13804d8579e4487aea2f99ef4",
+      "source_pure_P1_config_sorted_json_sha256": "3c823abeac971961e6242ee6704f6d513eeb3f864f8137832ede78c0eecc5d51",
+      "driver_gate": true,
+      "launch_saved_seed": "quickdrag_seed",
+      "marker_token": "op22_quickdrag_save.expect (runner strict live native trace only)"
+    },
+    "cold": {
+      "aliases": {
+        "app": "_appdata_ixray_wave29_quickdrag_cold_a01",
+        "scripts": "_op22_wave29_quickdrag_cold_scripts_a01",
+        "config": "_op22_wave29_quickdrag_cold_configs_a01",
+        "fsgame": "fsgame_wave29_quickdrag_cold_a01.ltx"
+      },
+      "script_delta": [
+        {
+          "target": "autopause.script",
+          "pre": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+          "post": "732385f5ae60974be38531cd2a23b26ed937e71e23f4bc90e0394305146d8067",
+          "payload": "cold/autopause.postimage.script"
+        },
+        {
+          "target": "___ixr_engine_callbacks.script",
+          "pre": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+          "post": "98fecc9ae7a6531242ca4862d6237371f944eff150cab8bd04c96959462796e1",
+          "payload": "cold/___ixr_engine_callbacks.postimage.script"
+        },
+        {
+          "target": "binders/bind_actor.script",
+          "pre": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+          "post": "7b697790a39a170129cdecfa859cbac02cdee118bdaa7674f1be3e88424a16d7",
+          "payload": "cold/binders_bind_actor.postimage.script",
+          "scope": "fixture tick only after unchanged original watchdog reason/reset at actor update tail"
+        },
+        {
+          "target": "op22_quickdrag_autopause.script",
+          "pre": null,
+          "post": "58b0746e99a3d30aff29425cb8ea22329035158db5c8c7f1b63743f5298fc6bc",
+          "payload": "cold/op22_quickdrag_autopause.script"
+        },
+        {
+          "target": "op22_quickdrag_runtime.script",
+          "pre": null,
+          "post": "788977cc3548bc7ed41999d44c0a86b87155d06034c3b8733dd49cce697afc49",
+          "payload": "cold/op22_quickdrag_runtime.script"
+        }
+      ],
+      "config_delta": [
+        {
+          "target": "system.ltx",
+          "pre": "3efabaccd19c243a581dfee969b89c4f5127c856977a91ecb65f47a7ac6b594c",
+          "post": "3efabaccd19c243a581dfee969b89c4f5127c856977a91ecb65f47a7ac6b594c",
+          "payload": "cold/system.ltx.postimage"
+        },
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new.xml",
+          "pre": "8dad6034fe74b6f81afb61b00bea53df20b9a813d7cc2529df5c455532c77ff5",
+          "post": "5fe78273362241f616cc75c8fc744d1e9c4958dbee3f725976c64b24aed30f81",
+          "payload": "cold/ui_op22_profiles_inventory_default_medium_inventory_new.xml.postimage"
+        },
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new_16.xml",
+          "pre": "93b9f31aa371d2e4c02c4335a1c038adaffe5d2dce58aab7dc8bd909949ef612",
+          "post": "f4c7fa4cd0ca4839a119fc288303069a43d5dea3424ea7ce8b07bc86195aad4a",
+          "payload": "cold/ui_op22_profiles_inventory_default_medium_inventory_new_16.xml.postimage"
+        },
+        {
+          "target": "ui/op22_profiles/inventory/default_medium/inventory_new_21.xml",
+          "pre": "94a92545689fd140bd3312e8a0c4d856f5e719354e6ea59deea60f389b2116e9",
+          "post": "36b59a30a5d797d8a474e511aae158618a2bc30df50376c3d6257570feaf852b",
+          "payload": "cold/ui_op22_profiles_inventory_default_medium_inventory_new_21.xml.postimage"
+        }
+      ],
+      "script_count": 706,
+      "config_count": 5319,
+      "target_scripts_sorted_json_sha256": "df099de7db7c27d66ddaddb48a77962799ee0bc34c667f16810b7065ea31f453",
+      "target_config_sorted_json_sha256": "bf7dcdf5dec9cacc6df66658cd11c42201faddc90e6c05985d632c892d3d2bac",
+      "source_scripts_sorted_json_sha256": "1cebbc1e4e56119cb5d9f66abe080cee65cbc8a13804d8579e4487aea2f99ef4",
+      "source_pure_P1_config_sorted_json_sha256": "3c823abeac971961e6242ee6704f6d513eeb3f864f8137832ede78c0eecc5d51",
+      "driver_gate": false,
+      "launch_saved_seed": "quickdrag_assigned",
+      "marker_token": "op22_quickdrag_cold.expect (actual warm raw+official+visual receipt only)"
+    }
+  },
+  "payload_sha256": {
+    "verify_quickdrag.py": "4f182cff4a030faca0fc381357f8a0fec3220eab4213cfe09cefacecf7cbc384",
+    "warm/autopause.postimage.script": "732385f5ae60974be38531cd2a23b26ed937e71e23f4bc90e0394305146d8067",
+    "warm/___ixr_engine_callbacks.postimage.script": "98fecc9ae7a6531242ca4862d6237371f944eff150cab8bd04c96959462796e1",
+    "warm/binders_bind_actor.postimage.script": "7b697790a39a170129cdecfa859cbac02cdee118bdaa7674f1be3e88424a16d7",
+    "warm/op22_quickdrag_autopause.script": "f9c47e240b2d7090425bcbd0f87c0d794e5afcf53ce41212385378bd869c18dd",
+    "warm/op22_quickdrag_runtime.script": "3cc3d5e12926d8d4e73dca1375a9885247793aeb1e3dadbd5e25d403d767d2c5",
+    "warm/system.ltx.postimage": "accad0f9eca4211fbf093c14b6aac7bc580be546fbc6a8d1cdf6641763cd850a",
+    "warm/ui_op22_profiles_inventory_default_medium_inventory_new.xml.postimage": "5fe78273362241f616cc75c8fc744d1e9c4958dbee3f725976c64b24aed30f81",
+    "warm/ui_op22_profiles_inventory_default_medium_inventory_new_16.xml.postimage": "f4c7fa4cd0ca4839a119fc288303069a43d5dea3424ea7ce8b07bc86195aad4a",
+    "warm/ui_op22_profiles_inventory_default_medium_inventory_new_21.xml.postimage": "36b59a30a5d797d8a474e511aae158618a2bc30df50376c3d6257570feaf852b",
+    "warm/fsgame_wave29_quickdrag_a01.ltx": "9e1e1b63069b57f2fcc6fe2648259ce98589fb342c2d80b148a251d486fe1692",
+    "warm/user.ltx.seed": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64",
+    "warm/op22_quickdrag.expect": "d8e6bddf76cdf99fdbb11ed22cb954715059732a4bd82f44aa0ce86120c698aa",
+    "cold/autopause.postimage.script": "732385f5ae60974be38531cd2a23b26ed937e71e23f4bc90e0394305146d8067",
+    "cold/___ixr_engine_callbacks.postimage.script": "98fecc9ae7a6531242ca4862d6237371f944eff150cab8bd04c96959462796e1",
+    "cold/binders_bind_actor.postimage.script": "7b697790a39a170129cdecfa859cbac02cdee118bdaa7674f1be3e88424a16d7",
+    "cold/op22_quickdrag_autopause.script": "58b0746e99a3d30aff29425cb8ea22329035158db5c8c7f1b63743f5298fc6bc",
+    "cold/op22_quickdrag_runtime.script": "788977cc3548bc7ed41999d44c0a86b87155d06034c3b8733dd49cce697afc49",
+    "cold/system.ltx.postimage": "3efabaccd19c243a581dfee969b89c4f5127c856977a91ecb65f47a7ac6b594c",
+    "cold/ui_op22_profiles_inventory_default_medium_inventory_new.xml.postimage": "5fe78273362241f616cc75c8fc744d1e9c4958dbee3f725976c64b24aed30f81",
+    "cold/ui_op22_profiles_inventory_default_medium_inventory_new_16.xml.postimage": "f4c7fa4cd0ca4839a119fc288303069a43d5dea3424ea7ce8b07bc86195aad4a",
+    "cold/ui_op22_profiles_inventory_default_medium_inventory_new_21.xml.postimage": "36b59a30a5d797d8a474e511aae158618a2bc30df50376c3d6257570feaf852b",
+    "cold/fsgame_wave29_quickdrag_cold_a01.ltx": "11d9bb744823c712cfb10f3af4b5fc1ce89372a648329c15c9e03e5402d7a128",
+    "cold/user.ltx.seed": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64"
+  },
+  "source_scope": "Exact existing original autopause controller/hook, native level press/release inventory only, fixture tick after actual original watchdog reset, warm actual native strict driver trace token before real close/save; independent raw native refs and custody/no use. Cold separate aliases+no driver token/gate, actual genuine warm named save only, native inventory screenshot and native second normal named save, exact refs preserved. No direct ref/condition/item setters or physical SDL claim. Root/runner separate native build and actual successful warm receipt required before any cold action."
+}

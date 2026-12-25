@@ -1,0 +1,113 @@
+-- A62B genuine pre-collection Cave save (60.275% native actor HP), existing fictional items only.
+-- Two staged original custody transfers only; native SP CanAttach/Attach/CanDetach/Detach API. NOT physical UI/SDL drag.
+local APP="_appdata_ixray_wave28_addonprobe_a62b"
+local SEED=APP.."/savedgames/addon_probe_seed.scop"
+local POST=APP.."/savedgames/addon_probe_attached.scop"
+local FINAL=APP.."/savedgames/addon_probe_detached.scop"
+local TOKEN=APP.."/op22_a62_addon.expect"
+local WPN=48257;local NEG=48256;local OLD=48255;local BOX=48149;local SECTION="wpn_addon_scope_cmore"
+local BASE={[1]="device_torch",[2]="device_pda"}
+local S={phase="waiting",done=false,failed=false}
+local function guard()return op22_a62_autopause.guard()end
+local function emit(s)assert(guard(),"A62B alias mismatch");local f=assert(io.open(APP.."/op22_a62_addon.probe","a"));f:write(s.."\n");f:close();if type(SemiLog)=="function" then SemiLog("OP22 A62B ADDON "..s)end end
+local function size(p)local f=io.open(p,"rb");if not f then return nil end;local n=f:seek("end");f:close();return n end
+local function now()return device().dwtime_continual end
+local function phase(p,timeout,delay)S.phase=p;S.deadline=now()+timeout;S.next=now()+delay;S.minframe=device().frame+3 end
+local function finite(v)return type(v)=="number" and v==v and math.abs(v)<10000000 end
+local function id(o)return o and o:id() or 65535 end
+local function dist(x,y)return math.sqrt((x.x-y.x)^2+(x.y-y.y)^2+(x.z-y.z)^2)end
+local function safe(a)
+ local p=a:position();if not (a:id()==0 and a:alive() and level.name()=="peshera" and has_info("peshera_go") and p and finite(p.x) and finite(p.y) and finite(p.z) and finite(a.health) and a.health>=.27 and a.radiation<=.2 and a.psy_health>=.5 and not is_god_mode() and not get_console():get_bool("g_no_clip") and a:enemy_see_actor()==false) then error("actual Cave actor safety/quest gate hp="..tostring(a.health).." rad="..tostring(a.radiation).." psy="..tostring(a.psy_health).." alive="..tostring(a:alive()).." level="..tostring(level.name()).." quest="..tostring(has_info("peshera_go")).." god="..tostring(is_god_mode()).." no_clip="..tostring(get_console():get_bool("g_no_clip")).." enemy_see="..tostring(a:enemy_see_actor()))end
+ if not S.origin then S.origin={x=p.x,y=p.y,z=p.z};S.hp=a.health end;assert(dist(p,S.origin)<.8 and a.health>=S.hp-.004,"actual actor displacement/damage");S.hp=math.max(S.hp,a.health)
+ if S.risk and now()-S.risk<200 then return end;S.risk=now()
+ assert(amk_anoms and type(amk_anoms.get_nearest_anomaly_for_pos)=="function" and type(amk_anoms.is_anomaly)=="function" and type(db.zone_by_name)=="table" and type(db.creatures)=="table" and type(isAliveEntity)=="function","actual risk registry unavailable")
+ local _,_,_,d=amk_anoms.get_nearest_anomaly_for_pos(p);assert(finite(d) and d>=3,"registered anomaly margin")
+ for _,z in pairs(db.zone_by_name)do if z and amk_anoms.is_anomaly(z:clsid())then local q=z:position();assert(q and finite(q.x) and finite(q.y) and finite(q.z) and dist(p,q)>=6,"online anomaly margin")end end
+ for _,o in pairs(db.creatures)do if o and o:id()~=a:id() and isAliveEntity(o)then
+  local q=o:position();assert(q and finite(q.x) and finite(q.y) and finite(q.z),"creature position unavailable");local dd=dist(p,q);assert(finite(dd) and dd>=1,"collision margin")
+  if dd<30 and (a:relation(o)==game_object.enemy or o:relation(a)==game_object.enemy) then local ok,alive,hp=pcall(function()return o:alive(),o.health end);assert(ok and alive==false and finite(hp) and hp<=0,"living/unknown nearby hostile id="..o:id())end
+ end end
+end
+local function live(i,sec)local o=assert(level.object_by_id(i),"actual native item missing "..i);assert(o:id()==i and o:section()==sec,"actual native item identity mismatch "..i);return o end
+local function parent(i,sec)local o=assert(server_object(i),"actual server object missing "..i);assert(o.id==i and o:section_name()==sec,"actual server identity mismatch");return o.parent_id end
+local function transient(a,o)local i=o:id();local q=level.object_by_id(i);return not server_object(i) and o:section()=="bolt" and id(o:parent())==0 and id(a:item_in_slot(6))==i and o:clsid()==clsid.obj_bolt and q and q:id()==i and q:section()=="bolt" and id(q:parent())==0 and q:clsid()==clsid.obj_bolt end
+-- Native iterator may swallow callback errors. Latch each inner pcall failure and assert outside.
+local function checked_iterate(owner,which,fn)
+ local err=nil;owner[which](owner,function(_,o)local ok,why=pcall(fn,o);if not ok and not err then err=tostring(why)end;return false end,owner);assert(not err,"native iterator callback failed: "..tostring(err))
+end
+local function scan(a)
+ local got,scopes,bolt={}, {},0
+ checked_iterate(a,"iterate_inventory",function(o)local i=o:id();if transient(a,o)then bolt=bolt+1;assert(bolt<=1,"duplicate transient bolt") else assert(not got[i],"duplicate actual persistent ID");got[i]=o;if o:section()==SECTION then scopes[#scopes+1]=i end end end)
+ return got,scopes
+end
+local function inventory(a,has_weapon,extra,discover)
+ local got,scopes=scan(a);if discover then assert(#scopes==1,"actual detached addon count differs");extra=scopes[1]end
+ local n=0;for i,o in pairs(got)do local expected=BASE[i] or (has_weapon and i==WPN and "wpn_usas20") or (extra and i==extra and SECTION);assert(expected and o:section()==expected and parent(i,expected)==0 and id(o:parent())==0,"unexpected actual actor custody id="..i);n=n+1 end
+ for i in pairs(BASE)do assert(got[i],"missing original owned item "..i)end
+ assert(n==(2+(has_weapon and 1 or 0)+(extra and 1 or 0)) and (not has_weapon or got[WPN]) and (not extra or got[extra]),"actual persistent actor count differs")
+ assert(#scopes==(extra and 1 or 0),"actual addon duplicates/custody mismatch")
+ return got,extra
+end
+local function exact_box(a,want_weapon,want_scope)
+ assert(parent(BOX,"m_inventory_box16")==65535,"authored box parent changed");local b=live(BOX,"m_inventory_box16");assert(b:inv_box_closed_status()==false,"authored box locked")
+ local d=dist(a:position(),b:position());assert(finite(d) and d<=4.5,"actor outside original box margin")
+ local n,found_w,found_s,found_e,seen=0,false,false,false,{};checked_iterate(b,"iterate_inventory_box",function(o)local i=o:id();assert(not seen[i],"duplicate box ID");seen[i]=true;n=n+1
+  if i==WPN then assert(o:section()=="wpn_usas20" and parent(i,"wpn_usas20")==BOX);found_w=true end
+  if i==OLD then assert(o:section()==SECTION and parent(i,SECTION)==BOX);found_s=true end
+  if i==NEG then assert(o:section()=="wpn_eagle_mark" and parent(i,"wpn_eagle_mark")==BOX);found_e=true end
+ end)
+ assert(n==(106+(want_weapon and 1 or 0)+(want_scope and 1 or 0)) and found_w==want_weapon and found_s==want_scope and found_e,"actual box child custody/count mismatch")
+ return b,d
+end
+local function typed_check(w,sec,ammo,attached)
+ assert(w:section()==sec and type(w.weapon_is_scope)=="function" and type(w.weapon_get_scope)=="function" and type(w.weapon_addon_attach)=="function" and type(w.weapon_addon_detach)=="function","actual native mechanism API unavailable")
+ assert(w:weapon_is_scope()==attached and w:weapon_get_scope()==0 and w:get_ammo_in_magazine()==ammo and w:get_ammo_in_magazine_and_chamber()==ammo and w:get_ammo_type()==0,"actual scope/ammo baseline changed")
+ assert(math.abs(w:condition()-1)<.000003,"actual weapon condition changed")
+end
+local function config_check()
+ assert(config and config:line_exist("wpn_usas20","scope_status") and config:r_string("wpn_usas20","scope_status")=="2" and config:r_string("wpn_usas20","scope_name")==SECTION and config:r_string("wpn_eagle_mark","scope_status")=="0","actual authored compatibility differs")
+end
+local function negative_check()
+ assert(parent(NEG,"wpn_eagle_mark")==BOX,"negative original control moved")
+ local e=live(NEG,"wpn_eagle_mark");typed_check(e,"wpn_eagle_mark",7,false)
+end
+local function weapon_check(a,attached,extra,discover)
+ local got,new=inventory(a,true,extra,discover);local w=got[WPN];assert(id(a:item_in_slot(14))==WPN,"original auto physical slot14 weapon changed")
+ config_check();typed_check(w,"wpn_usas20",20,attached);negative_check()
+ if extra or discover then assert(got[new] and math.abs(got[new]:condition()-1)<.000003,"actual addon condition differs")end
+ return w,new
+end
+local function old_gone()return not server_object(OLD) and not level.object_by_id(OLD)end
+local function save_ready(a)return op22_a62_autopause.gameplay_ready(a) and u3_utils.can_save() and not has_info("save_prohibited") and not has_info("actor_cant_move") and not a:has_info("save_prohibited") and not a:has_info("actor_cant_move") and Timer and type(Timer.has)=="function" and Timer:has("no_save")==false and not game.has_active_tutorial()end
+local function write_token()assert(not size(TOKEN));local f=assert(io.open(TOKEN,"w"));f:write("A62B 48257 48255\n");f:close()end
+local function read_token()local f=assert(io.open(TOKEN,"r"));local t=f:read("*a");f:close();assert(t:match("^A62B 48257 48255%s*$"),"invalid actual attached token")end
+local function step(a)
+ if not op22_a62_autopause.completed() then op22_a62_autopause.gameplay_ready(a);return end
+ safe(a);if S.deadline then assert(now()<=S.deadline,"actual phase timeout "..S.phase)end;if S.next and (now()<S.next or device().frame<S.minframe)then return end
+ if not op22_a62_autopause.gameplay_ready(a) then return end
+ if S.phase=="waiting" then
+  assert(size(SEED)==3939958 and not size(FINAL) and ((size(POST) and size(TOKEN)) or (not size(POST) and not size(TOKEN))),"exact seed/output/token custody gate")
+  if size(POST) then read_token();weapon_check(a,true);exact_box(a,false,false);assert(old_gone(),"original addon still present after cold");emit("A62B_COLD_NATIVE_ATTACHED_PASS same_weapon=48257 scope=true old_addon_absent=true ammo20 condition_unchanged=true");phase("detach",12000,500);return end
+  inventory(a,false);config_check();negative_check();local box,d=exact_box(a,true,true);assert(parent(WPN,"wpn_usas20")==BOX and parent(OLD,SECTION)==BOX,"actual original box item parent differs")
+  local w=live(WPN,"wpn_usas20");typed_check(w,"wpn_usas20",20,false);assert(math.abs(live(OLD,SECTION):condition()-1)<.000003,"actual original scope condition")
+  emit("A62B_GENUINE_PRECOLLECTION_READY hp="..a.health.." rad="..a.radiation.." psy="..a.psy_health.." box_children=108 distance="..d)
+  emit("A62B_STAGED_ORIGINAL_BOX_TRANSFER source=48149 target=0 id=48257 distance="..d.." NOT_natural_UI_pickup");phase("weapon_transport_wait",12000,500);box:transfer_item(w,a);return
+ end
+ if S.phase=="weapon_transport_wait" then
+  if parent(WPN,"wpn_usas20")~=0 then return end
+  weapon_check(a,false);local box,d=exact_box(a,false,true);assert(parent(OLD,SECTION)==BOX);local scope=live(OLD,SECTION)
+  emit("A62B_NATIVE_TRANSFER_CUSTODY_PASS id=48257 parent=0 actor_owned=true original_slot14=true")
+  emit("A62B_STAGED_ORIGINAL_BOX_TRANSFER source=48149 target=0 id=48255 distance="..d.." NOT_natural_UI_pickup");phase("transport_wait",12000,500);box:transfer_item(scope,a);return
+ end
+ if S.phase=="transport_wait" then if parent(OLD,SECTION)~=0 then return end;local w=weapon_check(a,false,OLD);exact_box(a,false,false);local scope=live(OLD,SECTION);assert(id(scope:parent())==0,"actual transferred scope client parent")
+  emit("A62B_NATIVE_TRANSFER_CUSTODY_PASS id=48255 parent=0 actor_owned=true");emit("A62B_NATIVE_SP_ATTACH_REQUEST weapon=48257 item=48255 actual_CanAttach_Attach_no_setters_no_fire");phase("attach_wait",15000,500);w:weapon_addon_attach(scope);return
+ end
+ if S.phase=="attach_wait" then local w=live(WPN,"wpn_usas20");if not w:weapon_is_scope() or not old_gone() then return end;weapon_check(a,true);exact_box(a,false,false);emit("A62B_NATIVE_ATTACH_PASS weapon=48257 scope=true original_addon_destroyed_server_client=true inventory_exact ammo20 condition_unchanged=true");phase("attach_save",18000,500);return end
+ if S.phase=="attach_save" then weapon_check(a,true);assert(old_gone());if not save_ready(a) then return end;assert(not size(POST) and not size(TOKEN));emit("A62B_NATIVE_NAMED_SAVE_REQUEST addon_probe_attached");get_console():execute("save addon_probe_attached");phase("attach_published",20000,750);return end
+ if S.phase=="attach_published" then local n=size(POST);if not n or n<100000 then return end;if S.last~=n then S.last=n;phase("attach_published",20000,750);return end;weapon_check(a,true);assert(old_gone());write_token();emit("A62B_ATTACHED_SAVE_PUBLISHED bytes="..n.." cold_required=true");S.done=true;return end
+ if S.phase=="detach" then local w=weapon_check(a,true);assert(old_gone());emit("A62B_NATIVE_SP_DETACH_REQUEST weapon=48257 section="..SECTION.." old_generation_absent=true actual_CanDetach_Detach_no_setters");phase("detach_wait",15000,500);w:weapon_addon_detach(SECTION,true);return end
+ if S.phase=="detach_wait" then local w=live(WPN,"wpn_usas20");if w:weapon_is_scope() then return end;local _,scopes=scan(a);if #scopes==0 then return end;local _,new=weapon_check(a,false,nil,true);S.new=new;exact_box(a,false,false);emit("A62B_NATIVE_DETACH_PASS weapon=48257 scope=false new_generation_id="..new.." parent=0 exact_count1 ammo20 condition_unchanged=true");phase("detach_save",18000,500);return end
+ if S.phase=="detach_save" then weapon_check(a,false,S.new);if not save_ready(a) then return end;assert(not size(FINAL));emit("A62B_NATIVE_NAMED_SAVE_REQUEST addon_probe_detached");get_console():execute("save addon_probe_detached");phase("detach_published",20000,750);return end
+ if S.phase=="detach_published" then local n=size(FINAL);if not n or n<100000 then return end;if S.last~=n then S.last=n;phase("detach_published",20000,750);return end;weapon_check(a,false,S.new);exact_box(a,false,false);emit("A62B_DETACHED_SAVE_PUBLISHED bytes="..n.." new_generation_id="..S.new);S.done=true;return end
+end
+function tick(a)if not guard() or S.done or S.failed then return end;if op22_a62_autopause.failed() then S.failed=true;emit("INCONCLUSIVE original autopause failed");return end;local ok,e=xpcall(function()step(a)end,(debug and debug.traceback)or tostring);if not ok then S.failed=true;emit("INCONCLUSIVE "..tostring(e):gsub("[\r\n]+"," | "))end end

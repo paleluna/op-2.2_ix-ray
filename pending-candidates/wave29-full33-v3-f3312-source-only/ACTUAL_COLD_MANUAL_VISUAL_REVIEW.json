@@ -1,0 +1,44 @@
+{
+  "case": "F33-12",
+  "mode": "cold_restore",
+  "reviewer": "max_trade_native",
+  "scope": "Actual Overhaul/Project X Light native persisted on cold process then original Default HUD/Medium restored; yellow clock and ammo visually confirmed. No physical input claim.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "9dc2aac198c5105a4586debe62ce0ec84c634e6c13614fb8898c42b8bea3d68f",
+      "visual_reviewed": true,
+      "visual_observation": "Cold Overhaul persisted minimal map, yellow08:22, lower-left red/green bars and five refs, shell and2/15 visible."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "c21775128066c09aa428a04eebcc6a33cf0c396561c2dc2df8b660359889d993",
+      "visual_reviewed": true,
+      "visual_observation": "Cold persisted Project X Light tall right bag, translucent left equipment/central actor with horizontal bars; same visual custody."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "e02ac729276fae14a59ce09bb6987aa24f7a64058b0ef32767ee2f91ec7f64a1",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original default HUD preview selected for restore."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "329993fe7699af685e873fe4e21bf8202087302e65a587366d6b85f7d08dac0f",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original Default Medium wide bag preview selected for restore."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "21782558cee47d6a5b55d36498aa6709a438788e6d76b51f59ddbcdc30fce825",
+      "visual_reviewed": true,
+      "visual_observation": "Restored original ornate top-left default HUD and lower corner bars/ammo."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "fce68e8f8f2657e6ddab9621bb3151c821a76543f7b3bb5e3c29c4374df8ebbb",
+      "visual_reviewed": true,
+      "visual_observation": "Restored native Default Medium wide lower bag with left actor vertical health/status and same visual items."
+    }
+  ]
+}

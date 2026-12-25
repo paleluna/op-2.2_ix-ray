@@ -1,0 +1,33 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "bffce9bef5cf79dd8808163ac2ac7819a22529ebd0ba6c6cbb15f2297a693d35",
+  "files": [
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase.h",
+      "before_sha256": "c37a90b538b80c9f8907e369855dfb5c36fa553b7aff7e4a1d2db41131905d63",
+      "after_sha256": "6ecc0b9531af5d6323168a6e8663d4bdad962a71a70c10dc5f123cfb1b27d833"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase.cpp",
+      "before_sha256": "d17b308420297867c35fc2c53613f9dabfe07b53f7e2aa90f23bad13c4ad4257",
+      "after_sha256": "0c7a7518e04a947e4b6f9eacb0949f19fdc13783383ae39e48cc27ddf0d74a32"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_props.cpp",
+      "before_sha256": "d71d38005366ade2230cb20e28dd5a065507c5d426089010ac8c8726976b899b",
+      "after_sha256": "6e3cfda04d2ff2557c4b673cafc1b2cf5ee2cbfef61bd6883a90f6c1c9b726fa"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_callbacks.cpp",
+      "before_sha256": "7b8bcdc8cd40ad4f2b98603392062b67e74e3753981a8de695a866061d04eca6",
+      "after_sha256": "f59f0a0761d0e3a068e9b170196783012af4ad6664afaf49dc1203d2f91ede85"
+    },
+    {
+      "file": "src/xrGame/ui/UIActorMenuBase_events.cpp",
+      "before_sha256": "8dec51a4d8f1512ea4d264218fd963bedbfc9c978e8ee9769df3bbc3a28f7f12",
+      "after_sha256": "d7e42905301898fdc7a8f55fca40dc397002509b0bb06a3d4dea5d3ebb9f7fb5"
+    }
+  ],
+  "scope": "Original OP legacy inventory equipped movable nonpersistent real outfit not in actual ruck suppresses Drop/DropAll. Guard original CUIInventoryWnd SP actor-owned actual slot only, actual bag vector and base persistent policy, no modern volume-based CanPutInRuck; same scoped recheck stale property, keyboard and trash drag (consume deny), amount/all and native UI send. No engine-wide script/ownership restrictions, no Nano activation or fabricated REMOVE event; CarBody/Trade direct transfer unresolved/preserved. Native not built/tested. Dedicated paired [op22_compatibility] legacy_dressed_outfit_drop opt-in; null settings, absent section/key or false is no-op (stock legacy preserved). Use only this revision, not both native alternatives.",
+  "alternative_for_patch_sha256": "0a8a7cb846b5707b4fa2d96af2bf88730293223dc1c2707b05c456de28a276a4"
+}

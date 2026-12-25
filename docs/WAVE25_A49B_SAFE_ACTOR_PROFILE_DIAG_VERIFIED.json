@@ -1,0 +1,183 @@
+{
+  "test": "Wave25 A49b passive actual server identity diagnosis on original native authored Eat route",
+  "status": "ROOT_CAUSE_VERIFIED actor ID0 is only missing profile type, original name-only actor exclusion mismatch; expected diagnostic native autotest FAIL 300/22 natural exit1",
+  "manifest_sha256": "4a35516556fb9a556ebf52906d7741dd2f7c71e0ae46755cc4ea365cd56272f4",
+  "source_a45_receipt_sha256": "1953b3c0e34e639741cdb5408f9ae16e4d6cd133c58b74a6a41ff809eae2b73c",
+  "stage_receipt_sha256": "4466669c1a2089dd29043f0b1302373f6c14d1cd189bb426b0d7243caa183bbb",
+  "launch_receipt_sha256": "6ee6a7a2909c5e651fd941c4c67a1e99cfbc53dd3e38be89414686337e33affd",
+  "run_status_sha256": "bcf6a78c054c47c8d0164b4bb1ab3ecb730b5572d3ee78bd6d19200fc0b6efd6",
+  "native_run": {
+    "pid": 18496,
+    "started": "2026-12-24T15:08:08.8029549+03:00",
+    "finished": "2026-12-24T15:09:14.8171378+03:00",
+    "elapsed_seconds": 66.0141829,
+    "exit_code": 1,
+    "natural_exit": true,
+    "launch_sha256": "6ee6a7a2909c5e651fd941c4c67a1e99cfbc53dd3e38be89414686337e33affd",
+    "source_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "copy_seed_sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "remaining_engine_pids": [],
+    "save_files": [
+      {
+        "name": "safe_probe_seed.scop",
+        "bytes": 3933410,
+        "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+      }
+    ]
+  },
+  "log": {
+    "name": "ixray-2026.12.24-15.08.09-denis.log",
+    "bytes": 50661,
+    "sha256": "ed044dfd526468e43e113d60ce56fd77ab5677f7d119b0c9d6495931dfcbdc6d",
+    "lines": 949,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 8602 ms": [
+        715
+      ],
+      "[OP22 LOADING]": [
+        716
+      ],
+      "[autotest] frames=300 errors=22": [
+        946
+      ],
+      "[autotest] RESULT: FAIL": [
+        949
+      ],
+      "FATAL ERROR": [
+        735,
+        766,
+        846,
+        880
+      ],
+      "[LUA] Error:": [
+        723,
+        807,
+        831,
+        927
+      ],
+      "attempt to call method 'profile_name' (a nil value)": [
+        723,
+        773,
+        807,
+        831,
+        887,
+        927
+      ],
+      "[string \"op22_a34_safe_storage\"]:67:": [
+        723,
+        725,
+        773,
+        775,
+        807,
+        809
+      ],
+      "[string \"safe_stealmanager\"]:448:": [
+        831,
+        833,
+        887,
+        889,
+        927,
+        929
+      ],
+      "[string \"callback_use\"]:105:": [
+        835,
+        891,
+        931
+      ],
+      "OP22 A34 STORAGE INCONCLUSIVE": [
+        943
+      ]
+    }
+  },
+  "csv": {
+    "name": "autotest.csv",
+    "bytes": 20979,
+    "sha256": "b63bdc28416d9a9a8123ce9e3e34cf546d530370b32e00fdf219675d099af6bf",
+    "rows": 300
+  },
+  "probe": {
+    "name": "op22_a34_storage.probe",
+    "bytes": 909,
+    "sha256": "25ac17492db39ede8b17aa3c7be99e2505bc9c9af83c1234538fcf778df5d348",
+    "lines": [
+      "TRADER_DISTANCE profile=escape_trader id=5297 dist=219.7537689209",
+      "TRADER_DISTANCE profile=esc_soldier_commander id=5539 dist=225.75637817383",
+      "TRADER_DISTANCE profile=esc_akim id=6399 dist=745.02655029297",
+      "STAGED_SINGLE_AUTHORED_PREREQUISITE treasure_item id=1194 no final safe/flags",
+      "NATIVE_KEY kINVENTORY dik=12 frame=132",
+      "NATIVE_EAT_REQUEST exact authored prerequisite with actual native inventory receiver",
+      "INCONCLUSIVE [string \"op22_a34_safe_storage\"]:168: actual native phase timeout spawn_wait | stack traceback: | \t[C]: in function 'assert' | \t[string \"op22_a34_safe_storage\"]:168: in function 'tick_inner' | \t[string \"op22_a34_safe_storage\"]:287: in function <[string \"op22_a34_safe_storage\"]:287> | \t[C]: in function 'xpcall' | \t[string \"op22_a34_safe_storage\"]:287: in function 'tick' | \t[string \"bind_actor\"]:365: in function 'f' | \t[string \"autopause\"]:65: in function <[string \"autopause\"]:64>"
+    ]
+  },
+  "autopause": {
+    "name": "op22_a34_autopause.probe",
+    "bytes": 472,
+    "sha256": "62029cda75cfd7781cfb73a79b94eea02bb09fe3a226adf6ca08be35fc2cee6a",
+    "lines": [
+      "PAUSE_READY actual child/sound/paused frame=112 level=l01_escape play_sounds=true sound=1.000000/1.000000/1.000000",
+      "PAUSE_CAPTURE_REQUEST frame=112 epoch=1798114102",
+      "DIRECT_REAL_RECEIVER_DISPATCH once frame=127 dik=44 original OnKeyboard WINDOW_KEY_PRESSED; not SDL",
+      "DIRECT_RECEIVER_RETURN consumed=true; await original state restoration",
+      "AUTOPAUSE_REAL_RESUME_PASS frame=130 actor=0 level=l01_escape native not paused/HUD/no receiver, original handlers+volumes restored"
+    ]
+  },
+  "identity_trace": {
+    "name": "op22_a49_profilediag.probe",
+    "bytes": 1739250,
+    "sha256": "bccec80e9cd32577934d229a421f62528a9264229ead90930b3fe1483c1b57b4",
+    "lines": 9096,
+    "candidates": 2274,
+    "pointer_compares": 6822,
+    "observer_errors": 0,
+    "profile_type_counts": {
+      "fixture:nil": 1,
+      "fixture:function": 2272,
+      "original:nil": 1
+    },
+    "exact_actor_lines": [
+      "PROFILE_CANDIDATE source=fixture id=0 name=\"\" section=\"actor\" clsid=102 class_actor=true class_stalker=false profile_type=nil actor_id=0 actor_name=\"\" actor_section=\"actor\" actor_clsid=102 actor_profile_type=nil same_actor=true",
+      "PROFILE_POINTER_COMPARE source=fixture candidate_id=0 lookup=server_object present=true id=0 name=\"\" section=\"actor\" clsid=102 profile_type=nil same_native_id=true",
+      "PROFILE_POINTER_COMPARE source=fixture candidate_id=0 lookup=alife_object_true present=true id=0 name=\"\" section=\"actor\" clsid=102 profile_type=nil same_native_id=true",
+      "PROFILE_POINTER_COMPARE source=fixture candidate_id=0 lookup=client_object present=true id=0 name=\"actor\" section=\"actor\" clsid=102 profile_type=function same_native_id=true",
+      "PROFILE_CANDIDATE source=original id=0 name=\"\" section=\"actor\" clsid=102 class_actor=true class_stalker=false profile_type=nil actor_id=0 actor_name=\"\" actor_section=\"actor\" actor_clsid=102 actor_profile_type=nil same_actor=true",
+      "PROFILE_POINTER_COMPARE source=original candidate_id=0 lookup=server_object present=true id=0 name=\"\" section=\"actor\" clsid=102 profile_type=nil same_native_id=true",
+      "PROFILE_POINTER_COMPARE source=original candidate_id=0 lookup=alife_object_true present=true id=0 name=\"\" section=\"actor\" clsid=102 profile_type=nil same_native_id=true",
+      "PROFILE_POINTER_COMPARE source=original candidate_id=0 lookup=client_object present=true id=0 name=\"actor\" section=\"actor\" clsid=102 profile_type=function same_native_id=true"
+    ]
+  },
+  "saves": [
+    {
+      "name": "safe_probe_seed.scop",
+      "bytes": 3933410,
+      "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+    }
+  ],
+  "source_seed_unchanged": true,
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "bytes": 8294418,
+      "sha256": "ae5022f609cbc062e9ddc72d9ab29db7bf7002b725e5b361737f9c9d35303331"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "873831913be91f7a466c80c10fbe781c66163043ad53e1e619eb8f9333fb645f"
+    }
+  ],
+  "confirmed_actual_execution": [
+    "Both existing fixture and untouched original name-filter line reached actor ID0, empty native server name, actor section, clsid102, same as actual actor; profile member lookup nil.",
+    "Independent alternate server_object and alife_object_true both same native ID0 and nil; actual client ID0 name actor and member type function.",
+    "All 2272 non-actor observed fixture candidates expose function. Original actor candidate is first and throws; observer made no profile invocation.",
+    "Original old save read-only reference agent found actor ID0 named single_player; exact existing authored exclusion depends on that name. IX actor server NAME empty brings actor into original trader loop. No legitimate trader API defect demonstrated.",
+    "A45 reproduced same two distinct error sites (diagnostic lines shifted by one); no physical safe, no manager registration, deposit or save."
+  ],
+  "limits": [
+    "Only identity diagnosis is verified; intentional original error retained, official result FAIL, no cold.",
+    "Narrow isolated original actor identity guard pending A50; no native/global rename or fake API, no production activation until deposit/cold evidence.",
+    "Original/reference, normal Wave25 a01, previous files untouched; no physical SDL claim."
+  ]
+}

@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Read-only parser for later approved steady Native Autotest measurements. No game/OS access or file output. Metrics are not acceptance."""
+from pathlib import Path
+import argparse,csv,hashlib,io,json,math,re,statistics
+COLUMNS=['frame','calc_ms','dump_ms','total_ms','calls','verts','polys','static_dips','hash','frame_ms','device_frame']
+def need(ok,msg):
+ if not ok:raise ValueError(msg)
+def read_exact(path,sha):
+ b=path.read_bytes();need(hashlib.sha256(b).hexdigest()==sha.lower(),'SHA mismatch: '+str(path));return b
+def nr(v,p):return sorted(v)[math.ceil(p*len(v))-1]
+def summary(v):return {'median':statistics.median(v),'nearest_rank_p50':nr(v,.5),'p95':nr(v,.95),'p99':nr(v,.99),'max':max(v)}
+def metrics(raw,n,minimum_ms=30000):
+ reader=csv.DictReader(io.StringIO(raw.decode('ascii')));need(reader.fieldnames==COLUMNS,'incorrect official CSV schema');rows=list(reader);need(len(rows)==n and n>0,'wrong measured row count');a=[];prev=None
+ for i,r in enumerate(rows):
+  need(set(r)==set(COLUMNS) and all(v is not None for v in r.values()),'native CSV row shape mismatch');need(int(r['frame'])==i,'nonsequential measured index');df=int(r['device_frame']);need(df>=0 and (prev is None or df==prev+1),'native DeviceFrame gap');prev=df;need(r['hash']=='00000000','hash/readback was enabled');v={k:float(r[k])for k in ('frame_ms','calc_ms','dump_ms','total_ms')};need(all(math.isfinite(x)and x>=0 for x in v.values())and v['frame_ms']>0,'nonfinite/invalid timing');c={k:int(r[k])for k in ('calls','verts','polys','static_dips')};need(all(x>=0 for x in c.values()),'invalid native cache counter');a.append(dict(device_frame=df,**v,**c))
+ frames=[z['frame_ms']for z in a];total=math.fsum(frames);need(total>=minimum_ms,'valid steady window shorter than required 30 seconds; extend same N for every comparison and rerun');slow=sorted(frames)[-math.ceil(.01*n):];d={'actual_measured_rows':n,'first_device_frame':a[0]['device_frame'],'last_device_frame':a[-1]['device_frame'],'frame_interval_ms_sum':total,'mean_fps':1000*n/total,'frame_ms':summary(frames),'slowest_1pct_mean_fps':1000/statistics.mean(slow),'slowest_1pct_count':len(slow),'budget_misses_per_1000':{str(x):1000*sum(f>x for f in frames)/n for x in (16.67,33.33,50,100)},'native_cpu_render_timers_ms':{k:summary([z[k]for z in a])for k in ('calc_ms','dump_ms','total_ms')},'native_scene_counters':{k:summary([z[k]for z in a])for k in ('calls','verts','polys','static_dips')},'worst_exact_device_frames':[{'device_frame':z['device_frame'],'frame_ms':z['frame_ms']}for z in sorted(a,key=lambda z:z['frame_ms'],reverse=True)[:10]]}
+ if n>1:d['first_interval_sensitivity_only_not_primary']={'mean_fps_without_first':1000*(n-1)/math.fsum(frames[1:]),'p95_without_first':nr(frames[1:],.95)}
+ return d
+def selftest():
+ hdr=','.join(COLUMNS)+'\n';row=lambda i,df,ms,h='00000000':f'{i},1,2,3,44,55,66,7,{h},{ms},{df}\n';good=(hdr+row(0,100,10)+row(1,101,20)+row(2,102,30)+row(3,103,40)).encode();out=metrics(good,4,0);need(out['mean_fps']==40 and out['frame_ms']['p95']==40 and out['slowest_1pct_mean_fps']==25 and out['first_device_frame']==100,'model metrics');bad=[(good.replace(b',102\n',b',104\n'),4,0),(good.replace(b',20,101',b',nan,101'),4,0),(good.replace(b',20,101',b',0,101'),4,0),(good.replace(b',00000000,',b',deadbeef,'),4,0),(good,5,0),(good,4,30000),(good.replace(b'frame_ms',b'wrong'),4,0)]
+ for b,n,m in bad:
+  try:metrics(b,n,m)
+  except ValueError:pass
+  else:raise ValueError('bad model accepted')
+ return {'status':'PASS_SYNTHETIC_PARSER_MODEL_ONLY_NOT_BENCHMARK','checks':8}
+def main():
+ a=argparse.ArgumentParser(description=__doc__);a.add_argument('--selftest',action='store_true');a.add_argument('--csv',type=Path);a.add_argument('--csv-sha');a.add_argument('--log',type=Path);a.add_argument('--log-sha');a.add_argument('--run-status',type=Path);a.add_argument('--run-status-sha');a.add_argument('--launch',type=Path);a.add_argument('--launch-sha');a.add_argument('--expected-frames',type=int);x=a.parse_args()
+ if x.selftest:print(json.dumps(selftest(),indent=2));return
+ need(all((x.csv,x.csv_sha,x.log,x.log_sha,x.run_status,x.run_status_sha,x.launch,x.launch_sha,x.expected_frames))and x.expected_frames>=1800,'all exact actual native evidence is required; >=1800 frames');s=json.loads(read_exact(x.run_status,x.run_status_sha));l=json.loads(read_exact(x.launch,x.launch_sha));need(s.get('natural_exit')is True and s.get('exit_code')==0,'native natural success not proven');need(s.get('launch_sha256')==x.launch_sha.lower() and s.get('pid')==l.get('pid'),'exact native launch/status binding mismatch');args=l.get('args','');need(isinstance(args,str)and '-autotest' in args and '-autotest_hash' not in args and '-autotest_shot' not in args and '-autotest_post_cmd' not in args,'steady timed run must exclude readbacks and post-command/reload');need(re.search(r'(?:^| )-autotest_frames '+str(x.expected_frames)+r'(?: |$)',args)is not None,'requested native frame mismatch');log=read_exact(x.log,x.log_sha).decode('cp1251',errors='replace');need(len(re.findall(r'(?m)^~ \[autotest\] RESULT: PASS\s*$',log))==1 and len(re.findall(r'(?m)^~ \[autotest\] frames='+str(x.expected_frames)+r' errors=0 out=',log))==1,'official native success/count missing');need(re.search(r'(?mi)^.*(?:FATAL ERROR|\[LUA\] Error|LUA error|\[autotest\] timed out|\[autotest\].*\.tga\s*$|Unknown command: crash)',log)is None,'native error/readback gate breach');result=metrics(read_exact(x.csv,x.csv_sha),x.expected_frames);print(json.dumps(dict(status='ACTUAL_STEADY_NATIVE_METRICS_READ_ONLY_NOT_RELEASE_OR_BENCHMARK_ACCEPTANCE',source_sha256={'csv':x.csv_sha.lower(),'log':x.log_sha.lower(),'run_status':x.run_status_sha.lower(),'launch':x.launch_sha.lower()},requires_separate_actual_profile_seed_readiness_stability_and_hardware_admission=True,requires_independent_visual_and_gameplay_retention=True,scope='Native hidden window frame intervals include preceding game wait; render timers are CPU timers, not GPU time; no hardware polling, no timing launch, no output file.',metrics=result),indent=2))
+if __name__=='__main__':main()

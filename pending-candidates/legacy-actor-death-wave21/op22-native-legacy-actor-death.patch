@@ -1,0 +1,27 @@
+--- a/src/xrGame/Entity.cpp
++++ b/src/xrGame/Entity.cpp
+@@ -263,8 +263,22 @@
+ 
+ 		Actor()->RegisterPlayerDeath();
+ 		Actor()->use_HolderEx(nullptr, true);
+-		Actor()->callback(GameObject::eActorBeforeDeath)(whoID);
+-		return;
++		// OP's original actor death has no AVO continuation. Preserve an actual
++		// registered callback and stock behavior, and use the native event only
++		// with explicit opt-in when no script owns the continuation.
++		const bool LegacyActorDeath = pSettings && pSettings->section_exist("op22_compatibility") &&
++			pSettings->line_exist("op22_compatibility", "legacy_actor_death") &&
++			pSettings->r_bool("op22_compatibility", "legacy_actor_death");
++		auto& BeforeDeath = Actor()->callback(GameObject::eActorBeforeDeath);
++		if (!LegacyActorDeath || BeforeDeath)
++		{
++			BeforeDeath(whoID);
++			return;
++		}
++		// Detaching the holder can run Lua and finish the native death already.
++		if (AlreadyDie() || m_killer_id != ALife::_OBJECT_ID(-1))
++			return;
++		Msg("~ [OP22 GAMEOVER] legacy_actor_death_emit id=%u killer=%u", unsigned(ID()), unsigned(whoID));
+ 	}
+ 
+ 	if (whoID != ID()) {

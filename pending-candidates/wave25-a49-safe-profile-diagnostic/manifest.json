@@ -1,0 +1,130 @@
+{
+  "status": "PENDING_A49_READ_ONLY_IDENTITY_OBSERVATION_WITH_ORIGINAL_AUTHORED_EAT_NO_ACTIVE_STAGE_NO_LAUNCH",
+  "scope": "A49 same exact A45 native seed and explicit one original treasure_item prerequisite; passive once per source/ID before existing profile_name call, never call profile method via observer or replace names; preserve original Lua logic errors/behavior. If original registration unexpectedly succeeds test stops before movement/deposit/save. No regular production edit, manual safe creation or save.",
+  "source_a45_manifest_sha256": "d5e1797ca4a533f15d4419cddb6451493a9e3c32ecf91a4a0f00717b963ca002",
+  "source_a45_terminal_probe_sha256": "7de8a4ba58769aa8b57807f87070fd9f87831421ac6694cd6bdc468e864c7217",
+  "source_root": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave25_normal_scripts_a01",
+  "config_root": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave24_safeuiprobe_configs_a19",
+  "source_aliases": {
+    "scripts": "_op22_wave25_normal_scripts_a01",
+    "scripts_count": 704,
+    "scripts_canonical_sha256": "ce63d094cef56fba9b9ceb92839cb8394220efaf4c1a7b1fcb246869368377d2",
+    "config": "_op22_wave24_safeuiprobe_configs_a19",
+    "config_count": 5270,
+    "config_canonical_sha256": "753f437c6ac8c82836021fcfdec9aead40e066356ab04f904c6bb7184e6d8271",
+    "fsgame": "fsgame_wave24_safeuiprobe_a19.ltx",
+    "fsgame_sha256": "811980b78751e6f3953e6af5c9c0c366be4db89a305cf4d7e7375a785a06d75d"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave25_safestorage_a49",
+    "scripts": "_op22_wave25_safestorage_scripts_a49",
+    "config": "_op22_wave25_safestorage_configs_a49",
+    "fsgame": "fsgame_wave25_safestorage_a49.ltx",
+    "fsgame_sha256": "39bbc64f0a567326b119ee59c0e2c7b2de23039326253c33aac19911f7ba7832",
+    "scripts_count": 707,
+    "scripts_canonical_sha256": "871d0214719ede41e7e72ff5439a58ee92839f50438b9f921fd52f36503da0da",
+    "config_count": 5270,
+    "config_canonical_sha256": "c6b0297550cfacd99c4ec8b5fda557ba6de5422e88cbdd020a39edc496d607d0"
+  },
+  "files": [
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+      "postimage": "autopause.postimage.script",
+      "prior_a45_raw_sha256": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+      "postimage": "___ixr_engine_callbacks.postimage.script",
+      "prior_a45_raw_sha256": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+      "postimage": "binders_bind_actor.postimage.script",
+      "prior_a45_raw_sha256": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147"
+    },
+    {
+      "target": "nsafe/safe_storageviewer.script",
+      "before": "a0a27acbbb83c4221cc359568e0d155d47bdc7958d8a4ba13e8e49272edb4d4f",
+      "after": "b9c73c44bc7f0567716710460ef87b1dde9a7c6f009d4efafc1fc1584c52c7f3",
+      "postimage": "nsafe_safe_storageviewer.postimage.script",
+      "prior_a45_raw_sha256": "b9c73c44bc7f0567716710460ef87b1dde9a7c6f009d4efafc1fc1584c52c7f3"
+    },
+    {
+      "target": "op22_a34_autopause.script",
+      "before": null,
+      "after": "f218d350d10e60e6168da468917a797e3f930c9eb26bbf7ed5772189679426ed",
+      "postimage": "op22_a34_autopause.script",
+      "prior_a45_raw_sha256": "21be5e95ef67a9b9279b235334d764077cfe36fc590f1450378a393bae07f166"
+    },
+    {
+      "target": "op22_a34_safe_storage.script",
+      "before": null,
+      "after": "52ad5f647580d91ec09f65c5b228fcc77312a4fdee5eee2b11e2c2d9cfc5fcc8",
+      "postimage": "op22_a34_safe_storage.script",
+      "prior_a45_raw_sha256": "c8bed202e834796cf7af7eda3fe0075dc2f0d9d559bc6bd82202dacf9970db6d"
+    },
+    {
+      "target": "nsafe/safe_stealmanager.script",
+      "before": "334efd15c625ac0cbb69629c76a0da28b49ab910d818f49febfaa937009ea89f",
+      "after": "6ccb397a30bc1943c6e8cd03ae1f422af973922cf92452df4b6949412fe6cb71",
+      "postimage": "safe_stealmanager.postimage.script",
+      "exact_observer_insert_only": true
+    },
+    {
+      "target": "op22_a49_profilediag.script",
+      "before": null,
+      "after": "ee06c71b1282f63c6fe47f57fdbd0d3b85a470b33b6bf5be7af385efbcc28b97",
+      "postimage": "op22_a49_profilediag.script"
+    }
+  ],
+  "config_delta": {
+    "target": "system.ltx",
+    "before": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "after": "0a75b112eeab6e28f39a4c7d062bcf5caefeac799e8bb16312a019b6a518ce13",
+    "postimage": "system.opt-in.postimage.ltx",
+    "count": 5270,
+    "expected_target_canonical_sha256": "c6b0297550cfacd99c4ec8b5fda557ba6de5422e88cbdd020a39edc496d607d0",
+    "exact_append_only": true
+  },
+  "production_fix_exact": {
+    "binders/bind_restrictor.script": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+    "xr_logic.script": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b",
+    "system.ltx": "0a75b112eeab6e28f39a4c7d062bcf5caefeac799e8bb16312a019b6a518ce13"
+  },
+  "seed": {
+    "name": "safe_probe_seed.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "bytes": 3933410,
+    "source": "_appdata_ixray_wave20_globalwnd_a04/savedgames/12334.scop"
+  },
+  "native_cmd": "start server(safe_probe_seed/single/alife/load) client(localhost)",
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "bin_hashes": {
+    "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+    "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+    "xrGame.dll": "25c920542b5aa9eba9791d13c86dae1824ed654e65dd3965d0e1f24543554ff3"
+  },
+  "dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "lua_syntax_ok": 10,
+  "a49_model_sha256": "1e399077896205729408476e749a0884c7602ad0b10a3566bbad02579a37246d",
+  "a49_model": "Exact observer code in native shipped Lua model, nil/function profile metadata observed without calling, same-source duplicate suppression, separate source, inactive alias, failure logged; no gameplay result.",
+  "payload_sha256": {
+    "___ixr_engine_callbacks.postimage.script": "741ca9e57fca25b579195fc93ff33483dd0e011280d24fba53900b6b245833a1",
+    "a49_observer_model.lua": "1e399077896205729408476e749a0884c7602ad0b10a3566bbad02579a37246d",
+    "autopause.postimage.script": "c7afae0f6cd077324d0335e9479a5cf3b0bb3142dedf563a0d64fe2087dbbba7",
+    "binders_bind_actor.postimage.script": "bd758ff6304772cab05698e07d7511de491cb85fa50903c7228cc89e8e845147",
+    "fsgame_wave25_safestorage_a49.ltx": "39bbc64f0a567326b119ee59c0e2c7b2de23039326253c33aac19911f7ba7832",
+    "nsafe_safe_storageviewer.postimage.script": "b9c73c44bc7f0567716710460ef87b1dde9a7c6f009d4efafc1fc1584c52c7f3",
+    "op22_a34_autopause.script": "f218d350d10e60e6168da468917a797e3f930c9eb26bbf7ed5772189679426ed",
+    "op22_a34_safe_storage.script": "52ad5f647580d91ec09f65c5b228fcc77312a4fdee5eee2b11e2c2d9cfc5fcc8",
+    "op22_a49_profilediag.script": "ee06c71b1282f63c6fe47f57fdbd0d3b85a470b33b6bf5be7af385efbcc28b97",
+    "safe_stealmanager.postimage.script": "6ccb397a30bc1943c6e8cd03ae1f422af973922cf92452df4b6949412fe6cb71",
+    "system.opt-in.postimage.ltx": "0a75b112eeab6e28f39a4c7d062bcf5caefeac799e8bb16312a019b6a518ce13"
+  }
+}

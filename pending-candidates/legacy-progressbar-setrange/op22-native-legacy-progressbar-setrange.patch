@@ -1,0 +1,10 @@
+--- a/src/xrUI/Widgets/UIProgressBar_script.cpp
++++ b/src/xrUI/Widgets/UIProgressBar_script.cpp
+@@ -16,6 +16,7 @@
+ 
+ 		.def("GetRange_min",			&CUIProgressBar::GetRange_min)
+ 		.def("GetRange_max",			&CUIProgressBar::GetRange_max)
++		.def("SetRange",				&CUIProgressBar::SetRange)
+ 		.def("ShowBackground", &CUIProgressBar::ShowBackground)
+ 		.def("SetColor", &CUIProgressBar::SetColor)
+ 		.def("UseColor", &CUIProgressBar::UseColor)

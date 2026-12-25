@@ -1,0 +1,268 @@
+{
+  "status": "PARTIAL_ACTUAL_WAVE14_DEFAULT_CONTROLS_NATIVE_PREVIEW_CANCEL_COMMIT_PERSISTED_APPLY_CALLBACK_FAILURE",
+  "scope": "Standalone actual original Russian Controls tab; actual original visible buttons plus real registered Lua callbacks directly invoked in exact native dialog, no physical mouse or OS-input claim. Preview/Cancel/reopen/preview native transactions succeeded; Apply native stock reset ran and persisted, but full Apply UI callback failed in original general difficulty setting before returning to main menu. No world load, no game save, no live changes; candidate only staged.",
+  "native_bin": "bin_ixray_wave14",
+  "schema": "v137",
+  "m_netpk_exact_sha": "ed00c47735ec6d62f46c8b513766305cfd4183c0f229bab5114585c53107aab8",
+  "system_ltx_exact_sha": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+  "modules": {
+    "lua51.dll": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+    "xrEngine.exe": "cac182da501ede56bbbcc464fdde1241b9e2f320819699baf71f248da4e04b52",
+    "xrEngineCore.dll": "d127428f40b59d15c84f75d34bd65c0a97a8222c9ef7104fec05ffbfa6c9898d",
+    "xrGame.dll": "5e774e941ab49687635189aa1c530ee571e90bf5d0e410c70cb8929d03590c25",
+    "xrUI.dll": "9799b70e8b26ccabe9c974013577b373f840ff6cecd79ba7b453fc52ccdb86c7"
+  },
+  "run": {
+    "pid_from_runner_start": 20812,
+    "exit_code": 0,
+    "forced_close": false,
+    "elapsed_seconds": 28.1,
+    "reason": "probe_inconclusive"
+  },
+  "actual_native_probe": [
+    "MAIN_READY actual receiver",
+    "DEFAULT_SNAPSHOT before",
+    "OPTIONS_CALLBACK_RETURNED first_open",
+    "OPTIONS_READY actual Controls tab",
+    "CAPTURE_REQUEST phase=CONTROLS_ORIGINAL epoch=1798053856 frame=352 tag=controls14tx01",
+    "NATIVE_ORIGINAL_CONTROL_BUTTON name=btn_keyb_default rect=865.000,412.000,976.000,441.000 callback_only=true",
+    "DEFAULT_SNAPSHOT preview",
+    "CAPTURE_REQUEST phase=CONTROLS_PREVIEW epoch=1798053859 frame=708 tag=controls14tx01",
+    "NATIVE_ORIGINAL_CONTROL_BUTTON name=btn_cancel rect=773.000,717.000,930.000,765.000 callback_only=true",
+    "DEFAULT_SNAPSHOT after_cancel",
+    "CANCEL_RETURNED",
+    "CAPTURE_REQUEST phase=MAIN_CANCEL epoch=1798053861 frame=1064 tag=controls14tx01",
+    "OPTIONS_CALLBACK_RETURNED second_open",
+    "CAPTURE_REQUEST phase=CONTROLS_REOPEN epoch=1798053864 frame=1422 tag=controls14tx01",
+    "NATIVE_ORIGINAL_CONTROL_BUTTON name=btn_keyb_default rect=865.000,412.000,976.000,441.000 callback_only=true",
+    "DEFAULT_SNAPSHOT preview_again",
+    "CAPTURE_REQUEST phase=CONTROLS_PREVIEW_AGAIN epoch=1798053866 frame=1778 tag=controls14tx01",
+    "NATIVE_ORIGINAL_CONTROL_BUTTON name=btn_accept rect=607.000,717.000,764.000,765.000 callback_only=true",
+    "INCONCLUSIVE PROBE_ERROR [string \"ui_mm_opt_creator\"]:173: attempt to index field 'Inventory' (a nil value)"
+  ],
+  "native_binding_pass": {
+    "snapshots": [
+      "before",
+      "preview",
+      "after_cancel",
+      "preview_again"
+    ],
+    "snapshot_count": 4,
+    "rows_per_snapshot": 153,
+    "values_per_row": 4,
+    "total_compared_values_per_snapshot": 612,
+    "all_native_bind_list_rows_identical": true,
+    "all_cfg_snapshot_bytes_identical": true,
+    "sentinels": "custom1 primary kF11, secondary kF10, gamepad cSTART/cBACK, actual native console serialization bind_console rs_fps_limit F8, slot_0 bandage preserved unchanged until Apply",
+    "console_F8_source": "xrEngine/xr_level_controller.cpp:1666\u20131669 ConsoleBindCmds::save serializes dik_to_keyname (human F8), not original kF8 console input token"
+  },
+  "native_commit_persisted_after_partial_apply": {
+    "exact_stock_bindings": true,
+    "expected_count": 152,
+    "actual_count": 152,
+    "missing": [],
+    "extra": [],
+    "expected_quickslots": {
+      "slot_0": "medkit",
+      "slot_1": "bandage",
+      "slot_2": "antirad",
+      "slot_3": "conserva"
+    },
+    "actual_quickslots": {
+      "slot_0": "medkit",
+      "slot_1": "bandage",
+      "slot_2": "antirad",
+      "slot_3": "conserva"
+    },
+    "console_binder_after": [],
+    "custom1_after": [],
+    "exact_stock_quickslots": true
+  },
+  "native_stock_files": {
+    "default_controls.ltx": "1e52be75252ad8cff94171899bbbaf2977bd7d3f810456e60cb2c5127604d197",
+    "default_controls_soc.ltx": "6083817b6dafefea6b13bd346e925ccab4fc0c81edb286ff5b1d1a8a6d62d7a1"
+  },
+  "persisted_user_scope": "Actual clean native exit wrote isolated user.ltx, independently compared stock base+SoC action/group conflict simulator using exact 153 rows/257 canonical key names: all 152 nonempty expected binding tuples match, all four stock quick slots match, no console/custom1 sentinel. This is native commit persistence evidence after failed separate UI callback, not after_accept snapshot or full Apply pass.",
+  "failure": "INCONCLUSIVE PROBE_ERROR [string \"ui_mm_opt_creator\"]:173: attempt to index field 'Inventory' (a nil value)",
+  "source_diagnosis": {
+    "preimage": "0d502018b36062641f49e4be4c546c45b6cb4396c6cc3fec1a34f0f1e027fae1",
+    "original_archive_proof_sha": "9a3846f66ec58385a373844c91ecba10cebf636bf3e34039388235effe15ea8e",
+    "source_contract": {
+      "gamedata/scripts/_g.script": {
+        "sha256": "82f703aaec32582441c11fa4d034e048ab9a13b6ed2891dd804f04a98777729d",
+        "anchors": {
+          "Inventory = nil": [
+            33,
+            147
+          ]
+        }
+      },
+      "gamedata/scripts/binders/bind_actor.script": {
+        "sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+        "anchors": {
+          "function actor_binder:required_pre_init()": [
+            186
+          ],
+          "_G.Inventory = inventory.CInventory()": [
+            188
+          ]
+        }
+      },
+      "gamedata/scripts/inventory.script": {
+        "sha256": "3279c67d5b4c4aa21f28e71a09f1dcb3a0b2a6c045b8a3546b2c629a32e0301d",
+        "anchors": {
+          "function CInventory:__init()": [
+            5
+          ],
+          "self.need_update = true": [
+            7,
+            179,
+            188,
+            200
+          ]
+        }
+      },
+      "gamedata/scripts/ui/ui_mm_opt_creator.script": {
+        "sha256": "0d502018b36062641f49e4be4c546c45b6cb4396c6cc3fec1a34f0f1e027fae1",
+        "anchors": {
+          "setter_console_param(\"g_game_difficulty\",param_value)": [
+            172
+          ],
+          "_G.Inventory.need_update = true": [
+            173
+          ]
+        }
+      },
+      "ixray/src/xrGame/level_script.cpp": {
+        "sha256": "4f3f309dbde76a458f73bebc89b73f5eb21b955d269b1a746341be656ef18d1f",
+        "anchors": {
+          "bool is_level_present()": [
+            649
+          ],
+          "return (!!g_pGameLevel);": [
+            651
+          ],
+          "is_level_present),": [
+            2143
+          ]
+        }
+      }
+    },
+    "explanation": "Difficulty save sets console value then sets Inventory.need_update. No world is loaded in actual standalone menu, native level.present()==false; original actor binder has not constructed Inventory (global nil by source). Later actor CInventory constructor begins dirty. Exact original archive base/patch UI creator has same unconditional dirty assignment. Candidate skips only absent Inventory AND absent native level, preserves setter, normal inventory and anomalous nil+level errors.",
+    "candidate": "pending-candidates/wave15-menu-difficulty-inventory-guard",
+    "manifest_sha": "a45bd6e5bcb4830e811dce74f8e50503143abaace85c1b5d7d8a9a8c0fcc21a1",
+    "after_sha": "d6ef0a3aa734fec9e49cbed5afece39ff87d8f49bb55a410a87a24744b2457db",
+    "patch_sha": "3e31f35cc8f22d34bbeb178911649e64b8dc44957574987731dd0f57704d65ff",
+    "actual_native_lua_model": {
+      "old_expected_nil_fail_reproduced": true,
+      "new_controls_pass": 6,
+      "native_game_lua_compiler": "PASS",
+      "actual_native_UI_execution": "not rerun"
+    },
+    "retest": "Exact isolated controls menu with candidate; require actual Apply returned to main, after_accept snapshot + all 5 native bind-list/cfg snapshots, 7 actual renders, stock persistence, untouched live profile; no game until parent allocates."
+  },
+  "live_and_isolated_unchanged": {
+    "live_scripts": "e05a1815b5ee5359c9eeab5e8c37e737cbe82bd2454cc35ab695d916628fc196",
+    "live_configs": "d206a11eff03415580d4dfc2a10ab0d1f24fbd67f9b1ff5bfd4a1ce113766b90",
+    "isolated_scripts": "3769824953181e64438bd370726304b34474aff613ce6cd9a1ce3091b550c613",
+    "isolated_configs": "d206a11eff03415580d4dfc2a10ab0d1f24fbd67f9b1ff5bfd4a1ce113766b90",
+    "live_profile": {
+      "user.ltx": "39f0a38038d4b142f1b2350e6c8e886e111faf958463ff61eb3f096c55a68e47",
+      "ixr_options.ixr": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "live_profile_settings": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "before_clone": {
+    "scripts": "3769824953181e64438bd370726304b34474aff613ce6cd9a1ce3091b550c613",
+    "configs": "d206a11eff03415580d4dfc2a10ab0d1f24fbd67f9b1ff5bfd4a1ce113766b90"
+  },
+  "no_game_or_save": true,
+  "captures": [
+    {
+      "phase": "CONTROLS_ORIGINAL",
+      "file": "CONTROLS_ORIGINAL.png",
+      "sha256": "3e21c800de5e296ee47d03ae994b78956e8426e13fbd2afaadb4fac5160da68f",
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "frame": 352,
+      "epoch": 1798053856,
+      "visual_review": "Actual original Russian Controls tab, visible rows, Default/Apply/Cancel buttons."
+    },
+    {
+      "phase": "CONTROLS_PREVIEW",
+      "file": "CONTROLS_PREVIEW.png",
+      "sha256": "0f3b70c51b8ede59c49bf8d7bcdcba472885e0535b473f42213b2e6581bc3367",
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "frame": 708,
+      "epoch": 1798053859,
+      "visual_review": "Actual Controls remains visible after native StageDefaultControls; first visible rows unchanged because custom1 sentinel is outside first scroll view, no visual custom1 row claim."
+    },
+    {
+      "phase": "MAIN_CANCEL",
+      "file": "MAIN_CANCEL.png",
+      "sha256": "895533eae7374c4efd652bf866a84cce9f6330c444d2550040f8e122007647f6",
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "frame": 1064,
+      "epoch": 1798053861,
+      "visual_review": "Actual original OP main menu with fire art and options menu closed after Cancel."
+    },
+    {
+      "phase": "CONTROLS_REOPEN",
+      "file": "CONTROLS_REOPEN.png",
+      "sha256": "6b88e254fa7a70ff1472df102629b2507c5baf87245d477cf34db15279e820ad",
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "frame": 1422,
+      "epoch": 1798053864,
+      "visual_review": "Actual Controls tab reopens successfully after Cancel."
+    },
+    {
+      "phase": "CONTROLS_PREVIEW_AGAIN",
+      "file": "CONTROLS_PREVIEW_AGAIN.png",
+      "sha256": "3e21c800de5e296ee47d03ae994b78956e8426e13fbd2afaadb4fac5160da68f",
+      "dimensions": [
+        1920,
+        1200
+      ],
+      "frame": 1778,
+      "epoch": 1798053866,
+      "visual_review": "Actual Controls after second native preview; same visible panel content as original screenshot (byte-identical possible), no Apply-return image because callback failed."
+    }
+  ],
+  "contact_sheet": {
+    "file": "visual_contact.png",
+    "sha256": "fae49fb3cea6c1d967e5f7dbd9f15df8d94a1addcf5259e17d75c0ef84af5c7e",
+    "scope": "Derived diagnostic overview of all five exact native screenshots, visually inspected; no Apply return render."
+  },
+  "evidence_root": ".local/agent-staging/actor-events/wave14-controls-tx-controls14tx01",
+  "evidence_files": {
+    "check_partial_controls108.py": "33e379a400eaf5b0a95dc1deb87409ec6aa267397d7bc312166f68a49f3ab6c1",
+    "CONTROLS_ORIGINAL.png": "3e21c800de5e296ee47d03ae994b78956e8426e13fbd2afaadb4fac5160da68f",
+    "CONTROLS_PREVIEW.png": "0f3b70c51b8ede59c49bf8d7bcdcba472885e0535b473f42213b2e6581bc3367",
+    "CONTROLS_PREVIEW_AGAIN.png": "3e21c800de5e296ee47d03ae994b78956e8426e13fbd2afaadb4fac5160da68f",
+    "CONTROLS_REOPEN.png": "6b88e254fa7a70ff1472df102629b2507c5baf87245d477cf34db15279e820ad",
+    "isolated_final_user.ltx": "39f0a38038d4b142f1b2350e6c8e886e111faf958463ff61eb3f096c55a68e47",
+    "MAIN_CANCEL.png": "895533eae7374c4efd652bf866a84cce9f6330c444d2550040f8e122007647f6",
+    "manifest.json": "15825de6dd0c5173bcfc378c1cffc162cea34b94981204aa671576e04606aa77",
+    "op22_defaults_after_cancel.ltx": "761567e521d73a97f990005600ca26564c25fa4c3f48a48b9bd9824bd9df748b",
+    "op22_defaults_before.ltx": "761567e521d73a97f990005600ca26564c25fa4c3f48a48b9bd9824bd9df748b",
+    "op22_defaults_preview.ltx": "761567e521d73a97f990005600ca26564c25fa4c3f48a48b9bd9824bd9df748b",
+    "op22_defaults_preview_again.ltx": "761567e521d73a97f990005600ca26564c25fa4c3f48a48b9bd9824bd9df748b",
+    "partial_evidence.json": "e3971eb111cbdafdfd1ed7bef427c2ce276c2041689bdff980b094d046d29d86",
+    "probe.txt": "16a9240baeb0a94b062c63e79c72c212b62fc4de7fbea8769db2f6f4def8edfa",
+    "run.json": "28fa76f3c6234d18c629f09a06486e73c2a56ae4d2eb7aafbfe5f6f53424c243",
+    "runtime.log": "47f259c0428be833a839047d666b82892f6db05c70e8e545a57aeaefefd1ff4d",
+    "visual_contact.png": "fae49fb3cea6c1d967e5f7dbd9f15df8d94a1addcf5259e17d75c0ef84af5c7e"
+  },
+  "recommendation": "Keep verified native default controls implementation; fix only standalone Difficulty guard, then retry complete callback transaction. Separate inspect/actual test in-game option apply remains future; no changes deployed."
+}

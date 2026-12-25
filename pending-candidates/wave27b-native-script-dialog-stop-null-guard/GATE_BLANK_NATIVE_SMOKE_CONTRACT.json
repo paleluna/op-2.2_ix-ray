@@ -1,0 +1,32 @@
+{
+  "status": "pending negative control actual Wave27b blank LTX, no staging or launch; after A57 success and root approved Wave27b build",
+  "native_v2_manifest_sha256": "8fb20a51b745674e83d33d1660816fbef3195538d4c0b08d696f38055efc7bdf",
+  "source_normal_wave26_scripts": {
+    "alias": "_op22_wave26_normal_scripts_a01",
+    "count": 704,
+    "canonical_sha256": "3d89ea925d573637ae8462a664174a6ebab78bff39478fb645633a1f0e6714ef"
+  },
+  "source_normal_wave26_configs": {
+    "alias": "_op22_wave26_normal_configs_a01",
+    "count": 5270,
+    "canonical_sha256": "20be3fb848faaa3aa2f80afbc264f0cba2181bea3d72f3b82bcc0f506cde40c9"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave27b_stop_blank_a01",
+    "scripts": "_op22_wave27b_stop_blank_scripts_a01",
+    "config": "_op22_wave27b_stop_blank_configs_a01",
+    "fsgame": "fsgame_wave27b_stop_blank_a01.ltx",
+    "fsgame_sha256": "1413620aeb94f4d13fb8afed0d32d8d2e6b6f2fe0a4b23a39cb08d4f292b086d",
+    "config_canonical_sha256": "85723f299828f79bb337a9615fa621988f13f3ab45621caa0282c617375b600c"
+  },
+  "system_only_delta": {
+    "before_sha256": "4ff92d0a54e7cae483a4cd942f54f885de0fc87cfaf8b43bcb579cf4c79d966e",
+    "postimage": "system.blank-opt-in.postimage.ltx",
+    "after_sha256": "3c9bd526d97ddca663dfe7363782441e2388546a128be1812363837007b7cad2",
+    "appended_exact_hex": "6c65676163795f7363726970745f6469616c6f675f73746f70203d0d0a"
+  },
+  "expected_gate_semantics": "present but empty LTX value yields nullptr; native gate false, STOP symbol remains absent. No other config changes; exact normal full intro remains; no level start or save.",
+  "command_line_last": "-autotest_cmd run_string log1(string.format('op22_stop_gateoff stop=%s start=%s map_hide=%s map_select=%s down=%s move=%s key=%s click=%s track=%s quick=%s',type(ui_events[string.upper('window_stop_dialog')]),type(ui_events[string.upper('window_start_dialog')]),type(ui_events[string.upper('map_hide_hint')]),type(ui_events[string.upper('map_select_spot')]),tostring(ui_events[string.upper('window_lbutton_down')]),tostring(ui_events[string.upper('window_mouse_move')]),tostring(ui_events[string.upper('window_key_pressed')]),tostring(ui_events[string.upper('button_clicked')]),tostring(ui_events[string.upper('track_value_changed')]),tostring(ui_events[string.upper('inventory_to_quick_slot_1')])));quit",
+  "expected_exact_native_log_substring": "op22_stop_gateoff stop=nil start=nil map_hide=nil map_select=nil down=0 move=6 key=10 click=17 track=93 quick=101",
+  "acceptance": "exact native Wave27b stage verified, blank config exact hash, actual menu log marker once without Lua/FATAL or level/save, natural quit (may exit1 because no AutoTest frames). Also rerun absent gate control and actual cold safe persistence separately; no full gameplay claim."
+}

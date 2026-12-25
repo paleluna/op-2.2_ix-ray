@@ -1,0 +1,50 @@
+{
+  "result": "EXACT_WAVE16_PREIMAGES_AND_TYPE_ACCESS_SOURCE_REVIEW_PASS_V2_HELD_FOR_LATER_BUILD",
+  "slot_patch_sha": "6696d265e36cc6e310e407685db3233ade1fd78e3283d8039c629fcfb19ef6d9",
+  "slot_manifest_sha": "9b56c75680ef8f78222fc44e1d3fc22952fc81edfb699338982f0e1226a7d5db",
+  "actual_native_dependency_postimages": [
+    {
+      "file": "src/xrGame/Inventory.cpp",
+      "wave16_after": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958"
+    },
+    {
+      "file": "src/xrGame/InventoryOwner_script.cpp",
+      "wave16_after": "46ce9f3bb844854707983a48658e874277681823a430a2058bb0fa53507c9b73"
+    },
+    {
+      "file": "src/xrServerEntities/inventory_space.h",
+      "wave16_after": "d515254913ca5a5305b0a04eed98c24b9705035d6349d5b65dd212dc1c43773a"
+    },
+    {
+      "file": "src/xrGame/script_game_object.h",
+      "wave16_after": "dd06cc1e1755166025a96f04bacc18dbabf308c3bd9bdcdb1a23c26004ada40b"
+    },
+    {
+      "file": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "wave16_after": "13bd54c692a8bc1b7ab3a085be9aef97ced27246e61455171ed72f0d3a98f746"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script2.cpp",
+      "wave16_after": "11b24e72d1a59cdbc6f6748d6ee3cf674b4cbb2be581b0e5229bdd1ae338d381"
+    }
+  ],
+  "direct_v2_replay": [
+    {
+      "file": "src/xrGame/Inventory.cpp",
+      "before_sha256": "9c8410031f7700c1a46aba3341c42388ad033ea336ec419af9787d0ceb63e958",
+      "after_sha256": "871327c2856052b377182bbc28521c678a37f8eb9db380aae29cd36faa1a0624"
+    },
+    {
+      "file": "src/xrGame/script_game_object_script.cpp",
+      "before_sha256": "d20c9a676c902794ec53ccf63d79d2560b6c9b5492ee824c3e95c364b6476d7f",
+      "after_sha256": "8ee379d7ce1bd5a272e859df7abb7ac07edd50b3d27b916e90e46fbf6d5dfa1c"
+    }
+  ],
+  "active_callback_lua_sha_at_check": "ac8a12e801966b5534a0c60b961410141295b55f6c7823c1a18870f92360aa8c",
+  "paired_lua_required_sha": "2739bf7cc13d191eb5c84967f4e239ba9c5eac53316e884934c9acdb16552891",
+  "compile_access_source_review": "Public actual owner/item virtual casts and public item inventory pointer; IGame_Level* extern g_pGameLevel; native net_Find returns CObject*; slot lookup returns stored raw pointer without item dereference; CActor -> CObject already used in native source; existing project thread_local; exact CCustomOutfit RTTI wrapper same native include pattern. No actual C++ compile.",
+  "provisional_cleanup_model_cases": 45,
+  "client_lifetime_source": "Online release sends GE_DESTROY; DropItem/TransferItem Lua sends ownership packets; CLevel::OnMessage receives through IPureClient, actual ClientReceive game event queue; ProcessGameEvents and destroy queue separate. g_bDebugEvents processing occurs in ClientReceive, not directly in usual Lua callback send. Queued flag alone unchanged, no source revival. Actual current original callback special branches can synchronously trigger info/tasks but direct target deletion not observed.",
+  "known_ui_scope_caveat": "Owned direct CUIActorMenuBase::ToSlot/ToBag/ToBelt and ToActorTrade use real native placement then raw UI cell work. Existing Verify/R_ASSERT on failed move and drag continuation need explicit separate UI continuity audit if arbitrary true owner/item/receiver loss occurs; native success after completed destination intentionally not a false fallback. No generic synchronous arbitrary replacement callback or forced level teardown guarantee. Hold V2 for Wave17 or later until root review and real isolated validation.",
+  "status": "Read-only exact replay; source not applied, no game/build/Git."
+}

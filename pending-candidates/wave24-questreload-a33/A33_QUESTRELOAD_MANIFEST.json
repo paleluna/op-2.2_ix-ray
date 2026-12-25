@@ -1,0 +1,70 @@
+{
+  "status": "BLOCKED_ON_REAL_A30_POSTQUEST_F5_SAVE_RECEIPT_DO_NOT_STAGE",
+  "scope": "Read-only actual cold reload of unchanged A30 genuine postquest save; no native actions/console eval/quest setters. Observer once after real HUD 60 frames. Compare actual saved IDs/parent and six exact restrictor IDs/INI/position/graph/node same, no duplicate; structural PASS requires external same-ID comparator.",
+  "source_aliases": {
+    "app": "_appdata_ixray_wave24_questprobe_a30",
+    "scripts": "_op22_wave23_npcprobe_scripts_a13",
+    "config": "_op22_wave24_questprobe_configs_a30",
+    "fsgame_sha256": "5603df2be0e6e0d7c83d4947ba93ae75b1cc3171dbd09a9fa1f2cd623b0ce07c",
+    "system_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+    "config_canonical_sha256": "9415b4902fe86cb149d8ad957e10fc68cfff553a5c633cb25d9b6b775029770a"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave24_questreload_a33",
+    "scripts": "_op22_wave24_questreload_scripts_a33",
+    "config": "_op22_wave24_questreload_configs_a33",
+    "fsgame": "fsgame_wave24_questreload_a33.ltx",
+    "fsgame_sha256": "f8bd2a5e4380a60d0b6f012ce123257f932528d429a0684417dfa5f3ebddbf9c"
+  },
+  "binder": {
+    "path": "binders/bind_actor.script",
+    "before_sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "after_sha256": "ec12f6e862a9931378adc25cc17a0ddcae48dcf494043cd9eca347ffb68b93a1",
+    "patch": "op22-gamedata-a33-observer-binder.patch",
+    "patch_sha256": "784c1374e56edbfb54757c25579086f11c3facf9eddc94acb8888b70af7bc13b"
+  },
+  "module": {
+    "path": "op22_questreload_a33.script",
+    "sha256": "eb4cc61d5f241a1a32c32d941e2b195226f331e1377c51910c21eff6bd964994"
+  },
+  "additional_observer_module": {
+    "path": "op22_a33_story_observer.script",
+    "sha256": "9c4fd3a71b5c16a7014a0ab60167981fb8754956e8f9fca186006f050e6cf81f"
+  },
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "expected_core_sha256": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+  "seed": {
+    "source_filename": null,
+    "sha256": null,
+    "bytes": null,
+    "a30_result_receipt_sha256": null,
+    "a30_AFTER_SAVE_observer_sha256": null,
+    "copy_basename": "quest33",
+    "expected_gift_ids": null,
+    "expected_restrictor_ids": null
+  },
+  "verification": {
+    "runtime_not_run": true,
+    "script": "verify_questreload.py",
+    "script_sha256": "2e01066a67268c81b4a4666e23656d0ebaacbb28a3e1d12985134fb74024059e",
+    "cases": [
+      "success",
+      "wrong_alias",
+      "stale",
+      "paused",
+      "no_hud",
+      "top",
+      "wrong_actor",
+      "observer_error",
+      "duplicate",
+      "flag_missing",
+      "task_mismatch",
+      "gift_missing"
+    ],
+    "actual_lua_syntax": [
+      "driver",
+      "binder",
+      "observer"
+    ]
+  }
+}

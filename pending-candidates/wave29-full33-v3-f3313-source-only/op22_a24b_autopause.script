@@ -1,0 +1,120 @@
+-- Exact A24B disposable cold-load UI probe; only real original receiver dispatch.
+local APP="_appdata_ixray_wave29_uiprofile_f3313v3a01"
+local SCRIPTS="_op22_wave29_uiprofile_scripts_f3313v3a01"
+local CONFIG="_op22_wave29_uiprofile_configs_f3313v3a01"
+local S={phase="waiting",last_frame=-1,ready=false,failed=false}
+local function norm(p)
+    if type(p)~="string" then return "" end
+    p=p:gsub("\\","/"):lower():gsub("/+$","")
+    while p:sub(1,2)=="./" do p=p:sub(3) end
+    return p
+end
+function guard()
+    local fs=getFS(); local root=norm(fs:update_path("$fs_root$",""))
+    local function exact(n,rel)
+        if not fs:path_exist(n) then return false end
+        local p=norm(fs:update_path(n,""))
+        return p==rel or (root~="" and p==root.."/"..rel)
+    end
+    return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and
+        exact("$screenshots$",APP.."/screenshots") and exact("$game_scripts$",SCRIPTS) and
+        exact("$game_config$",CONFIG) and save_extension()==".scop"
+end
+local function emit(s)
+    assert(guard(),"A24B alias mismatch")
+    local f=assert(io.open(APP.."/op22_a24b_autopause.probe","a")); f:write(s.."\n"); f:close()
+    if type(SemiLog)=="function" then SemiLog("OP22 A24B AUTOPAUSE "..s) end
+end
+local function fail(err)
+    if S.failed then return end
+    S.failed=true; S.phase="failed"
+    emit("INCONCLUSIVE "..tostring(err):gsub("[\r\n]+"," | "))
+end
+local function frame() return device().frame,device().dwtime_continual end
+local function jump_key()
+    local action=key_bindings.kJUMP
+    assert(type(action)=="number","jump binding unavailable")
+    for i=0,1 do
+        local k=bind_to_dik(action,i)
+        if type(k)=="number" and k>0 and dik_to_bind(k)==action and key_state(k)==false then return k end
+    end
+    error("no exact unpressed bound jump key")
+end
+local function actual_child(mm)
+    if not mm or not mm:IsAlive() or not mm.start_btn or not mm.start_btn:IsAlive() or not mm.start_btn:IsShown() or not mm.tmr then return false end
+    local parent=mm.start_btn:GetParent()
+    return parent and parent:IsAlive() and parent:WindowName()==mm:WindowName() and (not mm.play_sounds or mm.call_sound~=nil)
+end
+local function menu_step(mm)
+    if S.failed or S.phase=="dispatched" or S.ready then return end
+    if not level.present() or not db or not db.actor or level.name()~="l01_escape" then return end
+    if not has_info("paused_on_load") or not actual_child(mm) then return end
+    if not game_is_running() or not device():is_paused() then return end
+    local n,t=frame()
+    if S.phase=="waiting" then
+        S.receiver=mm; S.old_name=mm:WindowName(); S.nonce="op22_p0_pause_"..n; mm:SetWindowName(S.nonce); S.original_keyboard=_G.ap_mm_on_kbd; S.original_update=_G.ap_mm_upd
+        assert(type(S.original_keyboard)=="function" and type(S.original_update)=="function","original restore references missing")
+        assert(_G.ui_main_menu.main_menu.OnKeyboard~=S.original_keyboard,"original autopause keyboard wrapper not installed")
+        assert(type(mm.sv)=="number" and type(mm.sound_volume_eff)=="number" and type(mm.sound_volume_music)=="number","actual original sound snapshot unavailable")
+        S.sv=mm.sv; S.eff=mm.sound_volume_eff; S.music=mm.sound_volume_music
+        S.frame=n; S.time=t; S.phase="captured"
+        emit(string.format("PAUSE_READY actual child/sound/paused frame=%d level=%s play_sounds=%s sound=%.6f/%.6f/%.6f",n,level.name(),tostring(mm.play_sounds),S.sv,S.eff,S.music))
+        get_console():execute("screenshot op22_a24b_autopause")
+        emit("PAUSE_CAPTURE_REQUEST frame="..n.." epoch="..os.time())
+        return
+    end
+    assert(S.phase=="captured","invalid phase")
+    if n-S.frame<3 or t-S.time<500 then return end
+    assert(S.receiver and S.receiver:IsAlive() and S.receiver:WindowName()==S.nonce and mm:WindowName()==S.nonce and actual_child(mm),"autopause receiver changed"); mm:SetWindowName(S.old_name or "")
+    assert(_G.ui_main_menu.main_menu.OnKeyboard~=S.original_keyboard,"autopause keyboard wrapper vanished")
+    local key=jump_key()
+    S.phase="dispatched" -- mark before invocation, never retry
+    S.dispatch_frame=n; S.dispatch_time=t
+    emit("DIRECT_REAL_RECEIVER_DISPATCH once frame="..n.." dik="..key.." original OnKeyboard WINDOW_KEY_PRESSED; not SDL")
+    local consumed=mm:OnKeyboard(key,ui_events.WINDOW_KEY_PRESSED)
+    assert(consumed==true,"real original autopause receiver did not consume")
+    S.receiver=nil -- do not retain UI ptr after original menu closes
+    emit("DIRECT_RECEIVER_RETURN consumed=true; await original state restoration")
+end
+function menu_tick(mm)
+    if not guard() or S.failed or S.ready then return end
+    local ok,err=xpcall(function() menu_step(mm) end,(debug and debug.traceback) or tostring)
+    if not ok then fail(err) end
+end
+local function close(a,b) return type(a)=="number" and type(b)=="number" and math.abs(a-b)<0.002 end
+local function normal(a)
+    return a and a:alive() and level.present() and level.name()=="l01_escape" and db and db.actor and
+        db.actor:id()==a:id() and game_is_running() and app_ready() and device().precache_frame==0 and
+        not device():is_paused() and level.is_ui_shown() and not level.main_input_receiver() and
+        not a:is_talking() and not game.has_active_tutorial() and not has_info("paused_on_load")
+end
+local function resume_readback(a)
+    if S.phase~="dispatched" or S.failed or S.ready then return end
+    local n,t=frame()
+    if n==S.last_frame then return end
+    S.last_frame=n
+    if t-S.dispatch_time>15000 then error("original resume readiness timeout") end
+    if n-S.dispatch_frame<3 or not normal(a) then return end
+    if _G.ui_main_menu.main_menu.OnKeyboard~=S.original_keyboard or _G.ui_main_menu.main_menu.Update~=S.original_update then return end
+    local c=get_console()
+    assert(close(level.get_snd_volume(),S.sv) and close(c:get_float("snd_volume_eff"),S.eff) and close(c:get_float("snd_volume_music"),S.music),"original sound restoration mismatch")
+    S.ready=true; S.phase="resumed"
+    emit("AUTOPAUSE_REAL_RESUME_PASS frame="..n.." actor="..a:id().." level="..level.name().." native not paused/HUD/no receiver, original handlers+volumes restored")
+end
+function frame_tick()
+    -- Existing engine GameThread callback is concurrent with rendering. Readback only;
+    -- no input, screenshot, menu mutation, or gameplay state setter in this callback.
+    if S.phase~="dispatched" or S.failed or S.ready or not guard() then return end
+    local ok,err=xpcall(function() resume_readback(db and db.actor) end,(debug and debug.traceback) or tostring)
+    if not ok then fail(err) end
+end
+function completed() return guard() and S.ready and not S.failed end
+function gameplay_ready(a)
+    if not guard() or S.failed then return false end
+    if S.phase=="dispatched" then
+        local ok,err=xpcall(function() resume_readback(a) end,(debug and debug.traceback) or tostring)
+        if not ok then fail(err) end
+    end
+    return S.ready and normal(a)
+end
+function failed() return S.failed end

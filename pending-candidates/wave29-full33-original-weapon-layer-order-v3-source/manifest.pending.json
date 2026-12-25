@@ -1,0 +1,34 @@
+{
+  "status": "PENDING_SOURCE_ONLY_FULL33_V3_ORIGINAL_WEAPON_LAYER_ORDER_NO_ACTIVE_BUILD_STAGE_LAUNCH",
+  "base_full33_v2_manifest_sha256": "b90fc1fceea388446f5d4babfffd3d06b457fe0013aeb727c18ad5e3ad91411d",
+  "source_risk_reference_path": "pending-candidates/wave29-full-roster-qualification-plan/FULL33_AMMO_LAYER_SOURCE_RISK_REFERENCE.json",
+  "source_risk_reference_sha256": "96ad7c8e97d3a5268676883bb2d26c8061415697f71b7c93b9a2911b53afeef2",
+  "actual_visual_partial_sha256": "abdcbaa05027350ea19033518c66e922645c6442d9dd7558e8c75f0406f73e86",
+  "native_file": "src/xrGame/ui/UIHudStatesWnd.cpp",
+  "pre_sha256": "57d27a47a44049996dcae1476c701ed50ab2d0adcdc1f83c2ecd0a32bb4af69c",
+  "post_sha256": "a185fca17fc87d90f967c282764effe67932510ca0a9eb89fe7b57b3bcaf222b",
+  "patch_sha256": "7f2e961689b3e0b442f7f92dc9e2e13f1832dc3a926d340620c96a069cb7b567",
+  "reverse_exact": true,
+  "git_apply_check_exit": 0,
+  "gate": "legacy_ui_profile_weapon_layer_order exact true only, pSettings valid and LegacyUIProfilesEnabled, actual Applied profile (not preview), exact five names and authored health texture + stretch and present empty weapon texture, default off and every other unchanged order",
+  "scope": "Original old health\u2192armor\u2192weapon sibling order; sign/icon children and full creation body unchanged, no reparent/delete/alpha/geometry/other UI changes. No back_v authored in the five 36 layouts. Preserve stock old creation order when off and for all unrelated profiles. Original old native attach/draw proof from dedicated reference required independent review.",
+  "new_config_gate_only": "legacy_ui_profile_weapon_layer_order = true only in separate future isolated test candidate, no current source/normal edit",
+  "expected_impacted": [
+    "advancer",
+    "cop",
+    "cop_v2",
+    "cop_v3",
+    "oracle_new"
+  ],
+  "required_actual_retests": [
+    "CoP existing P0",
+    "Advancer existing F33-01",
+    "CoP v3 partial F33-03",
+    "CoP v2 F33-08",
+    "oracle_new F33-11",
+    "representative unaffected Asket F33-02 with gate on; gate-off control before qualification"
+  ],
+  "model_path": "exact_order_model.cpp",
+  "model_sha256": "1adc158c5a5b5187df2bd0d1af530d3b5e3453d53ef485a79b694a079a3d2751",
+  "actual_native_build": null
+}

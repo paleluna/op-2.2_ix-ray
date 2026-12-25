@@ -1,0 +1,15 @@
+--- a/gamedata/configs/system.ltx
++++ b/gamedata/configs/system.ltx
+@@ -276,6 +276,7 @@
+ slot_persistent_12  = false     ;detector_anoms  11
+ slot_persistent_13  = false     ;pnv  12
+ slot_persistent_14  = false     ;shotgun  13
++slot_active_14      = true      ; OP22 shotgun / SMG physical slot
+ slot_persistent_15  = false     ;biodev  14
+ 
+ default_container_size = 50 	;items
+@@ -422,3 +423,4 @@
+ [op22_compatibility]
+ legacy_hud_condition = true ; Original OP HUD visibility and condition rules are independent.
+ legacy_food_psy_health = true ; Original OP consumables may restore signed psy-health immediately.
++legacy_shotgun_slot = true ; OP inventory slot 13, physical IX slot 14; original keys 4-7.

@@ -1,0 +1,25 @@
+{
+  "status": "ACTUAL_WAVE16_BUILD_FAILED_TWO_UI_RECT_REFERENCE_TYPE_ERRORS",
+  "native_chain_sha": "2869332961aa90340a2cd7eceb8ab55292b44dc2f23392145bd7e836cd20b5f2",
+  "build_status_sha": "48f9438fd152b738788e1a7ce984eb5942800f97562665067baf88e069b00d4d",
+  "compiler_log": "20261223-233733-build.log",
+  "compiler_log_sha": "f90cec6bc2bab564f634038d13fd829dc2b01fb67c9c42124fb4e5f0f5708db0",
+  "errors": [
+    {
+      "file": "src/xrGame/ui/UIInventoryWnd.cpp",
+      "line": 232,
+      "code": "C2665",
+      "detail": "Frect::in requires Fvector2 non-const lvalue reference; cursor getter returns value"
+    },
+    {
+      "file": "src/xrGame/ui/UIInventoryWnd.cpp",
+      "line": 260,
+      "code": "C2665",
+      "detail": "Same API call type mismatch"
+    }
+  ],
+  "r1_renderer_compiled_in_same_build": true,
+  "whole_build_success": false,
+  "live_game_unchanged": true,
+  "stage_created": false
+}

@@ -1,0 +1,244 @@
+{
+  "status": "ACTUAL_V3_NATIVE_LUA_SYNTAX_AND_GENUINE_RAW_SEED_PASS_SOURCE_MODEL_ONLY_NO_LAUNCH",
+  "source_actual_V3_case_stage_sha256": "f9da8b4a50e4d90c34df0e6dd90cb042076f6c514fbbef0cdf051755ad9fd344",
+  "source_actual_V3_model_bin": "bin_ixray_wave29_full33_ui_profiles_v3_candidate_a01",
+  "source_actual_V3_lua_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "source_actual_V3_lzo_sha256": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+  "native_driver_manifest_sha256": "2dba67cd88db3e1e71c3fce478c84187813e3c396b82fb5c5b555e84dcc8be42",
+  "actual_pure_P1_704_scripts_5319_configs": true,
+  "exact_full33_added356_plus_actual_V3_system_projection_5675_configs": true,
+  "actual_source_10_scripts_lua_syntax": {
+    "cold/___ixr_engine_callbacks.postimage.script": "98fecc9ae7a6531242ca4862d6237371f944eff150cab8bd04c96959462796e1",
+    "cold/autopause.postimage.script": "732385f5ae60974be38531cd2a23b26ed937e71e23f4bc90e0394305146d8067",
+    "cold/binders_bind_actor.postimage.script": "7b697790a39a170129cdecfa859cbac02cdee118bdaa7674f1be3e88424a16d7",
+    "cold/op22_quickdrag_autopause.script": "40d66391b1e029d3f571fd9e74706946d830f7e52786dd6ed1b828256742d177",
+    "cold/op22_quickdrag_runtime.script": "90d941b93654623b5cb8e5b67ee0ba246529a4111d77f15f8f6090f11c93eca9",
+    "warm/___ixr_engine_callbacks.postimage.script": "98fecc9ae7a6531242ca4862d6237371f944eff150cab8bd04c96959462796e1",
+    "warm/autopause.postimage.script": "732385f5ae60974be38531cd2a23b26ed937e71e23f4bc90e0394305146d8067",
+    "warm/binders_bind_actor.postimage.script": "7b697790a39a170129cdecfa859cbac02cdee118bdaa7674f1be3e88424a16d7",
+    "warm/op22_quickdrag_autopause.script": "c6418053fd8f1760da621a1e3015dbc33639e59cf096eddd2ee371ffb80437ec",
+    "warm/op22_quickdrag_runtime.script": "5fc39ee34230e94ff25207eb9e58ae558aa396717b540e59e7e2353e2fec0c7c"
+  },
+  "actual_genuine_seed_receipt_sha256": "b58d526634b19b4e05284aaedaf11467e93cbd01cfdf588a057b463ef3349192",
+  "in_memory_native_trace_model_ONLY": {
+    "inventory_new.xml": {
+      "pass": {
+        "frame": 125,
+        "trace_sha256": "9afeea7fc7fb07f877854a5ee5736de05759a7776dbd13e4465d17049b3cb098",
+        "marker_count": 49,
+        "log_prefix_sha256": "3b60c3ef097676ad93c88b9297e3310b223ad423330ddd095793da3fc13a385f",
+        "expected_refs": [
+          "medkit",
+          "bandage",
+          "energy_drink",
+          "beer_a",
+          null
+        ],
+        "actual_native_layout": {
+          "root": [
+            0.0,
+            0.0,
+            1024.0,
+            768.0
+          ],
+          "bag": [
+            8.0,
+            389.0,
+            1018.0,
+            771.0
+          ],
+          "targets": [
+            [
+              20.0,
+              307.0,
+              68.0,
+              355.0
+            ],
+            [
+              81.0,
+              307.0,
+              129.0,
+              355.0
+            ],
+            [
+              142.0,
+              307.0,
+              190.0,
+              355.0
+            ],
+            [
+              203.0,
+              307.0,
+              251.0,
+              355.0
+            ],
+            [
+              264.0,
+              307.0,
+              312.0,
+              355.0
+            ]
+          ],
+          "variant": "inventory_new.xml"
+        },
+        "save_token": "OP22_FULL33_QUICKDRAG_SAVE_A01 125 9afeea7fc7fb07f877854a5ee5736de05759a7776dbd13e4465d17049b3cb098"
+      },
+      "negative_cases": {
+        "wrong_profile": "unexpected native driver marker: FULL33_LAYOUT frame=100 hud=cop inventory=default_medium roster=18,15 root=0.00,0.00,1024.00,768.00 bag=8.00,389.00,1018.00,771.00 q0=20.00,307.00,68.00,355.00 q1=81.00,307.00,129.00,355.00 q2=142.00,307.00,190.00,355.00 q3=203.00,307.00,251.00,355.00 q4=264.00,307.00,312.00,355.00",
+        "wrong_coord": "native coordinates not within exact live discovered root/list rects",
+        "wrong_root": "actual native full33 layout does not match exactly one original strict XML variant",
+        "missing_layout": "incomplete/duplicate native trace",
+        "duplicate_layout": "incomplete/duplicate native trace",
+        "out_of_order": "incomplete/duplicate native trace",
+        "wrong_atlas": "actual native full33/profile proof missing"
+      }
+    },
+    "inventory_new_16.xml": {
+      "pass": {
+        "frame": 125,
+        "trace_sha256": "ebb9a838a5096dbd4b20f6578f7df14b04761b893e1f5d1453460fe0f39df1e1",
+        "marker_count": 49,
+        "log_prefix_sha256": "a75030dc24193467fddf04b3dfc6dd74399416e32b82e65ff41dfe72a45ec968",
+        "expected_refs": [
+          "medkit",
+          "bandage",
+          "energy_drink",
+          "beer_a",
+          null
+        ],
+        "actual_native_layout": {
+          "root": [
+            0.0,
+            0.0,
+            1024.0,
+            768.0
+          ],
+          "bag": [
+            8.0,
+            385.0,
+            1018.0,
+            767.0
+          ],
+          "targets": [
+            [
+              123.0,
+              307.0,
+              159.0,
+              355.0
+            ],
+            [
+              164.0,
+              307.0,
+              200.0,
+              355.0
+            ],
+            [
+              204.0,
+              307.0,
+              240.0,
+              355.0
+            ],
+            [
+              244.0,
+              307.0,
+              280.0,
+              355.0
+            ],
+            [
+              284.0,
+              307.0,
+              320.0,
+              355.0
+            ]
+          ],
+          "variant": "inventory_new_16.xml"
+        },
+        "save_token": "OP22_FULL33_QUICKDRAG_SAVE_A01 125 ebb9a838a5096dbd4b20f6578f7df14b04761b893e1f5d1453460fe0f39df1e1"
+      },
+      "negative_cases": {
+        "wrong_profile": "unexpected native driver marker: FULL33_LAYOUT frame=100 hud=cop inventory=default_medium roster=18,15 root=0.00,0.00,1024.00,768.00 bag=8.00,385.00,1018.00,767.00 q0=123.00,307.00,159.00,355.00 q1=164.00,307.00,200.00,355.00 q2=204.00,307.00,240.00,355.00 q3=244.00,307.00,280.00,355.00 q4=284.00,307.00,320.00,355.00",
+        "wrong_coord": "native coordinates not within exact live discovered root/list rects",
+        "wrong_root": "actual native full33 layout does not match exactly one original strict XML variant",
+        "missing_layout": "incomplete/duplicate native trace",
+        "duplicate_layout": "incomplete/duplicate native trace",
+        "out_of_order": "incomplete/duplicate native trace",
+        "wrong_atlas": "actual native full33/profile proof missing"
+      }
+    },
+    "inventory_new_21.xml": {
+      "pass": {
+        "frame": 125,
+        "trace_sha256": "82e46cadaec1f277fd4485d1861beac0b3285528f85e0605f630dc58e6fc54ac",
+        "marker_count": 49,
+        "log_prefix_sha256": "63960dcc9ba523be2633cd4ad08649cba93c59d7e5d69d4baf7d12c09b7d4cab",
+        "expected_refs": [
+          "medkit",
+          "bandage",
+          "energy_drink",
+          "beer_a",
+          null
+        ],
+        "actual_native_layout": {
+          "root": [
+            0.0,
+            0.0,
+            1024.0,
+            768.0
+          ],
+          "bag": [
+            143.0,
+            380.0,
+            882.0,
+            764.0
+          ],
+          "targets": [
+            [
+              152.0,
+              307.0,
+              180.0,
+              355.0
+            ],
+            [
+              187.0,
+              307.0,
+              215.0,
+              355.0
+            ],
+            [
+              222.0,
+              307.0,
+              250.0,
+              355.0
+            ],
+            [
+              257.0,
+              307.0,
+              285.0,
+              355.0
+            ],
+            [
+              292.0,
+              307.0,
+              320.0,
+              355.0
+            ]
+          ],
+          "variant": "inventory_new_21.xml"
+        },
+        "save_token": "OP22_FULL33_QUICKDRAG_SAVE_A01 125 82e46cadaec1f277fd4485d1861beac0b3285528f85e0605f630dc58e6fc54ac"
+      },
+      "negative_cases": {
+        "wrong_profile": "unexpected native driver marker: FULL33_LAYOUT frame=100 hud=cop inventory=default_medium roster=18,15 root=0.00,0.00,1024.00,768.00 bag=143.00,380.00,882.00,764.00 q0=152.00,307.00,180.00,355.00 q1=187.00,307.00,215.00,355.00 q2=222.00,307.00,250.00,355.00 q3=257.00,307.00,285.00,355.00 q4=292.00,307.00,320.00,355.00",
+        "wrong_coord": "native coordinates not within exact live discovered root/list rects",
+        "wrong_root": "actual native full33 layout does not match exactly one original strict XML variant",
+        "missing_layout": "incomplete/duplicate native trace",
+        "duplicate_layout": "incomplete/duplicate native trace",
+        "out_of_order": "incomplete/duplicate native trace",
+        "wrong_atlas": "actual native full33/profile proof missing"
+      }
+    }
+  },
+  "active_source_or_original_game_modified": false,
+  "native_build_stage_launch": false,
+  "final_normal_qualification": null
+}

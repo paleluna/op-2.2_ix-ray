@@ -1,0 +1,453 @@
+{
+  "gamedata/configs/gameplay/dialogs_arhara.xml": {
+    "sha256": "274dca5b9d9313c3c7a24d6fd4dfe80a685466ce01eeb55b26e958e5de210b39",
+    "anchors": {
+      "<dialog id=\"kordon_doctor_dialog\">": [
+        1141
+      ],
+      "<dialog id=\"arhara_shaxter\">": [
+        1954
+      ]
+    }
+  },
+  "gamedata/configs/gameplay/characters_storyline.xml": {
+    "sha256": "1f0b21e34a61d299ec78729f905db8274b9eab818d6d89ccd12a36dc4c297610",
+    "anchors": {
+      "<specific_character id=\"doktor1\"": [
+        6499
+      ]
+    }
+  },
+  "gamedata/configs/gameplay/characters_arhara.xml": {
+    "sha256": "48d71d8d2ed02b8bc5486cb63b540a9ccb5e06493e193c86fe1231ee2561389a",
+    "anchors": {
+      "<specific_character id=\"peshera_shaxter\"": [
+        141
+      ]
+    }
+  },
+  "gamedata/configs/gameplay/info_arhara.xml": {
+    "sha256": "89c915d277f7d726fbf27dd12fa954abf372b1f3b496b78cfc2cc2e5419ea7fc",
+    "anchors": {
+      "<info_portion id=\"kordon_doctor_dialog_start\">": [
+        4353
+      ],
+      "<info_portion id=\"arhara_shaxter_start\">": [
+        4458
+      ],
+      "<info_portion id=\"zvezdochet_talk_start\">": [
+        4553
+      ]
+    }
+  },
+  "gamedata/configs/gameplay/info_encyclopedia.xml": {
+    "sha256": "0cf4270b8bdf878de428c1a21f190cd8b9c4b5538555f5334d698cee944897b7",
+    "anchors": {
+      "<info_portion id=\"encyclopedy\">": [
+        5
+      ]
+    }
+  },
+  "gamedata/configs/gameplay/game_tasks.xml": {
+    "sha256": "bac50ecc27df2721e685435bff5d5a6209f434539257377f0372a3a7968d1d66",
+    "anchors": {
+      "#include \"gameplay\\tasks_storyline.xml\"": [
+        3
+      ]
+    }
+  },
+  "gamedata/configs/gameplay/tasks_storyline.xml": {
+    "sha256": "ed48dbc2492e09ce5199d197625b958ec73b60ed546472b608833e91f75ae068",
+    "anchors": {
+      "<game_task id=\"storyline_eliminate_gunslinger\">": [
+        1466
+      ]
+    }
+  },
+  "gamedata/configs/game_story_ids.ltx": {
+    "sha256": "a29bb00620ca525d68ce8849b8f338846e57cd0cdcc87099d563b7bceae5e59a",
+    "anchors": {
+      "9503  = \"Doktor1\"": [
+        670
+      ],
+      "9999  = \"peshera_shaxter\"": [
+        783
+      ]
+    }
+  },
+  "gamedata/configs/scripts/esc/esc_doktor1.ltx": {
+    "sha256": "1ddff757a1436a6163a565cbc07111d44eca97a67e7a4b0f20255469ccabc0df",
+    "anchors": {
+      "on_info = {+kordon_doctor_dialog_start} walker2": [
+        9
+      ]
+    }
+  },
+  "gamedata/scripts/sak.script": {
+    "sha256": "2ea14a0f4352e61e557ed02c7f02cc7c82528b6831ed492aaca7032bd2561bf8",
+    "anchors": {
+      "function add_medkit(": [
+        831
+      ]
+    }
+  },
+  "gamedata/scripts/arhara_dialog.script": {
+    "sha256": "0cf6c3105fd0f396a5a520df33c14d6cb34fae5a37708d8f28b5dd3bf9c4c1fe",
+    "anchors": {
+      "function new_inventory16(": [
+        267
+      ],
+      "function af_part_monolit_spawn(": [
+        272
+      ],
+      "function peshera_veshabar_have(": [
+        280
+      ],
+      "function shaxter_izaytie_habara(": [
+        292
+      ],
+      "function arhara_shaxter_done(": [
+        317
+      ],
+      "function spawn_teleport_aver_baza_vxod(": [
+        1206
+      ],
+      "function spawn_teleport_land_baza_vuxod(": [
+        1212
+      ],
+      "function spawn_teleport_aver_taynik(": [
+        1218
+      ],
+      "function sidor_piyn_sms(": [
+        2471
+      ],
+      "function otkryvaem_door_sidora(": [
+        2476
+      ]
+    }
+  },
+  "gamedata/scripts/spawn_restrictor.script": {
+    "sha256": "5eee7fc74809f27e48bf4970c3eaa0ddee2cddd8c76b02d34a89c7ef22a98377",
+    "anchors": {
+      "function bandit_krisyk_done_sr(": [
+        1291
+      ],
+      "function bandit_krisyk_done_sr1(": [
+        1298
+      ],
+      "function bandit_krisyk_done_sr2(": [
+        1305
+      ],
+      "function breakup_after_peshera(": [
+        464
+      ]
+    }
+  },
+  "gamedata/configs/scripts/val/bandit_krisyk_done_sr.ltx": {
+    "sha256": "3efbd061b3fa2b9b5cd1fc8aa9448345796ffc869ae31f4e38eef81bdc7c5edd",
+    "anchors": {
+      "on_actor_inside = {-bandit_krisyk_done}": [
+        5
+      ]
+    }
+  },
+  "gamedata/configs/creatures/spawn_sections.ltx": {
+    "sha256": "aa5b95d36e45151c7888ed721ea108180eb468cc21898d513e302eb5828ac45b",
+    "anchors": {
+      "[m_inventory_box16]:inventory_box": [
+        4957
+      ]
+    }
+  },
+  "gamedata/configs/scripts/treasure/m_inventory_box16.ltx": {
+    "sha256": "19d10c239307fb3db2f87a028c95058e14ffd03d98eb5fd3da42b97f838b49c6",
+    "anchors": {
+      "[spawn]": [
+        1
+      ]
+    }
+  },
+  "gamedata/scripts/kostya_dialog.script": {
+    "sha256": "715ef93d2a65e232f07846258e100d15ec774e0ec1c4098d585569f7e12c1201",
+    "anchors": {
+      "local function peshera_items(": [
+        84
+      ],
+      "function peshera_go(": [
+        93
+      ],
+      "function peshera_start(": [
+        101
+      ],
+      "function peshera_end(": [
+        129
+      ]
+    }
+  },
+  "gamedata/scripts/callbacks/callback_use.script": {
+    "sha256": "385683c22e81cf5acc6c20d4493e85997e2516385d879d10837a7eab0909332f",
+    "anchors": {
+      "[\"snotvornoe_tele\"]": [
+        147
+      ],
+      "[\"shaxter_tele\"]": [
+        152
+      ]
+    }
+  },
+  "gamedata/scripts/spawn_level_changer.script": {
+    "sha256": "2f2a1de07c9903e21d22e3e831c9b731c935aa3b8733c5298ff11cba08187cc3",
+    "anchors": {
+      "[\"exit_peshera\"]": [
+        77
+      ],
+      "[\"exit_peshera1\"]": [
+        78
+      ],
+      "[\"snotvornoe_tele_custom\"]": [
+        296
+      ],
+      "[\"shaxter_tele_custom\"]": [
+        301
+      ],
+      "function jumpTo(": [
+        384
+      ],
+      "function create_lc(": [
+        400
+      ],
+      "function telepot_allowed(": [
+        425
+      ],
+      "function actor_is_in_danger(": [
+        465
+      ],
+      "function teleport_start(": [
+        479
+      ],
+      "function teleport_fail(": [
+        511
+      ],
+      "function remove_old_teleport(": [
+        525
+      ]
+    }
+  },
+  "gamedata/scripts/protected_items.script": {
+    "sha256": "cd6b7f6ce91c5a225cce40236d06d5c17e6d6b3c4d1e6a4115b1e864730daf62",
+    "anchors": {
+      "function actor_items_keep(": [
+        217
+      ]
+    }
+  },
+  "gamedata/scripts/op22_compat.script": {
+    "sha256": "56fb7fea88c131c7515458ca2730659650ba19391adb5b406d44e32385fbeff5",
+    "anchors": {
+      "local function values(self)": [
+        3
+      ],
+      "function methods:get(k,default)": [
+        10
+      ]
+    }
+  },
+  "gamedata/scripts/timers.script": {
+    "sha256": "2d18b4c7692100374cb24ef07d7c84b47a69fd8f8c75ff52bf99346c0d259591",
+    "anchors": {
+      "function CTimer:__init()": [
+        7
+      ]
+    }
+  },
+  "gamedata/scripts/_g.script": {
+    "sha256": "82f703aaec32582441c11fa4d034e048ab9a13b6ed2891dd804f04a98777729d",
+    "anchors": {
+      "function got(s,i)": [
+        154
+      ],
+      "function timer(name, delay, parameters)": [
+        336
+      ],
+      "function create_teleport(": [
+        343
+      ],
+      "function release_teleport(": [
+        349
+      ]
+    }
+  },
+  "gamedata/scripts/inventory.script": {
+    "sha256": "3279c67d5b4c4aa21f28e71a09f1dcb3a0b2a6c045b8a3546b2c629a32e0301d",
+    "anchors": {
+      "function CInventory:got(": [
+        48
+      ]
+    }
+  },
+  "gamedata/scripts/binders/bind_actor.script": {
+    "sha256": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+    "anchors": {
+      "spawn_level_changer.remove_old_teleport()": [
+        230
+      ],
+      "kostya_dialog.checking_taken_item(obj)": [
+        713
+      ],
+      "timer(\"no_save\", 5)": [
+        527
+      ]
+    }
+  },
+  "gamedata/scripts/snp.script": {
+    "sha256": "f8b058bb110c29bcb283486056b639e816423385ba55c010c6ec751d8c949b6f",
+    "anchors": {
+      "function emb_found_receipt(": [
+        1770
+      ],
+      "function invul_on(": [
+        1987
+      ],
+      "function invul_off(": [
+        1990
+      ]
+    }
+  },
+  "gamedata/scripts/restr_spawn.script": {
+    "sha256": "59052c43b648e83d24e3d0ac89f0486079bd7799324805bbba3ec91a01d82a4e",
+    "anchors": {
+      "function esc_restrictor_sidor_sms_sr(": [
+        665
+      ]
+    }
+  },
+  "gamedata/scripts/buusty_dialog.script": {
+    "sha256": "7eab8b8ffc2134fd32e703263aec4873e08981849aa7fb11d7481eb82a655910",
+    "anchors": {
+      "function breakup_after_peshera(": [
+        3930
+      ]
+    }
+  },
+  "gamedata/scripts/level_weathers.script": {
+    "sha256": "c71a501f8cb343b2c36f4f7b4fc2b00dde72b1998d64a5ce752f3dd8f481455e",
+    "anchors": {
+      "function WeatherManager:reset()": [
+        296
+      ]
+    }
+  },
+  "gamedata/configs/scripts/esc/esc_trader_door.ltx": {
+    "sha256": "951e38003998280f110c66041e9353f9602795f357d8b6c189a0d03106d6fe2e",
+    "anchors": {
+      "+open_door_sidor": [
+        7
+      ]
+    }
+  },
+  "ixray/src/xrGame/PhraseDialog.cpp": {
+    "sha256": "ca5509b261142273fbcbc61c7fbce3dc9b0100856ae0970856c4b6384a5bc6a3",
+    "anchors": {
+      "last_phrase->GetScriptHelper()->Action(": [
+        111
+      ]
+    }
+  },
+  "ixray/src/xrGame/PhraseScript.cpp": {
+    "sha256": "5e566785e1bb138d813af1d6e965698628639a95b4b3a959fac24caaae50bbf4",
+    "anchors": {
+      "void  CDialogScriptHelper::TransferInfo": [
+        69
+      ],
+      "void CDialogScriptHelper::Action": [
+        129,
+        177
+      ],
+      "TransferInfo(smart_cast<const CInventoryOwner*>(pSpeakerGO1));": [
+        179
+      ]
+    }
+  },
+  "ixray/src/xrGame/inventory_owner_info.cpp": {
+    "sha256": "e36d2d089409b30eda990b3dd6be804f20319118797d3e37d990a7f2f76ef3d1",
+    "anchors": {
+      "bool CInventoryOwner::OnReceiveInfo": [
+        63
+      ],
+      "info_portion.RunScriptActions": [
+        95
+      ],
+      "void CInventoryOwner::TransferInfo": [
+        144
+      ]
+    }
+  },
+  "ixray/src/xrGame/actor_communication.cpp": {
+    "sha256": "4b0255ed9954cc5de0e43e4fcf38baa7134a1c0328b240fd803f38795cf0c250",
+    "anchors": {
+      "bool CActor::OnReceiveInfo": [
+        219
+      ],
+      "AddEncyclopediaArticle(&info_portion)": [
+        227
+      ],
+      "AddGameTask(&info_portion)": [
+        228
+      ]
+    }
+  },
+  "ixray/src/xrGame/script_game_object2.cpp": {
+    "sha256": "11d1b64f574ac7b81a1bfc10d0c620ce1c39612e404404f28b123f40c0509ffc",
+    "anchors": {
+      "void CScriptGameObject::SetActorPosition(Fvector pos)": [
+        386
+      ],
+      "actor->ForceTransform(F);": [
+        398
+      ]
+    }
+  },
+  "ixray/src/xrGame/script_game_object_script2.cpp": {
+    "sha256": "9dfd495b1a38d654cae5221230f879307d5f2b01a2b08bb00f126baea3a1921d",
+    "anchors": {
+      ".def(\"set_actor_position\"": [
+        346
+      ]
+    }
+  },
+  "ixray/src/xrGame/alife_simulator_base.cpp": {
+    "sha256": "44f499f8a5913b9fdc64c074147911bab4f2da5d62f3c7ee4a85a56ee66cca86",
+    "anchors": {
+      "spawn_supplies": [
+        146,
+        187,
+        234
+      ]
+    }
+  },
+  "ixray/src/xrGame/alife_storage_manager.cpp": {
+    "sha256": "448626f2efc08b7daac1c33840cc9d9887784b285abf3a11958e62e06e541962",
+    "anchors": {
+      "PerformIDgen(id)": [
+        200
+      ]
+    }
+  },
+  "gamedata/spawns/all.spawn": {
+    "sha256": "6e6d87ebb7ec252f484a779dac6cbf4a953fa64fd57f3321280149a635eca5ae",
+    "verified_source_name_offsets": {
+      "doktor1": "0xf1c10",
+      "peshera_shaxter": "0x5d11c1",
+      "l01_escape_inventory_box_0003": "0xe5415"
+    }
+  },
+  "gamedata/levels/l01_escape/level.ai": {
+    "sha256": "26b13aa78aad4f745187286535301b965f811481ed6c26c019a451afc4b9f234"
+  },
+  "gamedata/levels/peshera/level.ai": {
+    "sha256": "fd6a24d9d8fcb3e0c03769af444b665cf46ff31962e43cc317dca29d2d67fde0"
+  },
+  "gamedata/game.graph": {
+    "sha256": "5c7a14b0797150e1770767b7a02609acc84ca20babfd7acf94a566eed00fc35d"
+  }
+}

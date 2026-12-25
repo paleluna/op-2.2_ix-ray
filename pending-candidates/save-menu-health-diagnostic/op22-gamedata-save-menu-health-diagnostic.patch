@@ -1,0 +1,15 @@
+--- a/gamedata/scripts/ui/ui_load_dialog.script
++++ b/gamedata/scripts/ui/ui_load_dialog.script
+@@ -170,7 +170,11 @@
+ 		
+ 		local time_table=sg:game_time():get_table()
+ 		local date_time = string.format("%02d.%02d.%04d %02d:%02d", time_table["day"], time_table["month"], time_table["year"], time_table["hour"], time_table["min"])
+-		local health = string.format("\\n"..translate("ui_load_health")..": %d%%", sg:actor_health()*100)
++		local raw_actor_health = sg:actor_health()
++		local health = string.format("\\n"..translate("ui_load_health")..": %d%%", raw_actor_health*100)
++		if engine_log then
++			engine_log(string.format("[OP22 SAVE HEALTH] Lua save=%q raw=%.9f rendered=%q", fname, raw_actor_health, health))
++		end
+ 		-- Older staged IX-Ray builds may not export dev_mode yet.
+ 		-- Absent capability is unknown, not a confirmed non-developer save.
+ 		if type(sg.dev_mode)=="function" then

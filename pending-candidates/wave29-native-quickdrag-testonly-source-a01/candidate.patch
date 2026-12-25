@@ -1,0 +1,644 @@
+diff --git a/src/xrEngine/xr_input.h b/src/xrEngine/xr_input.h
+--- a/src/xrEngine/xr_input.h
++++ b/src/xrEngine/xr_input.h
+@@ -56,6 +56,24 @@
+ #define DEF_XR_INPUT_MAX_INPUT_CONNECTED_GAMEPAD_COUNT 1
+ 
+ #define DEF_XR_INPUT_MAX_INPUT_CONNECTED_DEVICES_COUNT (DEF_XR_INPUT_MAX_INPUT_CONNECTED_MOUSE_COUNT + DEF_XR_INPUT_MAX_INPUT_CONNECTED_KEYBOARD_COUNT + DEF_XR_INPUT_MAX_INPUT_CONNECTED_GAMEPAD_COUNT)
++
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++// Fixture-only native driver interface; absent from all qualified builds.
++enum class Op22QuickDragTestOp : u8 { Idle, Move, Press, Release, Complete, Halt };
++struct Op22QuickDragTestSnapshot
++{
++    u32 frame;
++    bool left, owned, foreign, ready;
++};
++struct Op22QuickDragTestCommand
++{
++    Op22QuickDragTestOp op = Op22QuickDragTestOp::Idle;
++    int dx = 0, dy = 0;
++};
++using Op22QuickDragTestDriver = Op22QuickDragTestCommand (*)(const Op22QuickDragTestSnapshot&);
++ENGINE_API bool Op22InstallQuickDragTestDriver(Op22QuickDragTestDriver driver);
++ENGINE_API bool Op22ConsumeQuickDragTestMotion(int dx, int dy);
++#endif
+ 
+ class ENGINE_API CInput
+ 	:
+diff --git a/src/xrEngine/xr_input.cpp b/src/xrEngine/xr_input.cpp
+--- a/src/xrEngine/xr_input.cpp
++++ b/src/xrEngine/xr_input.cpp
+@@ -35,6 +35,41 @@
+ 	pInput->acquire();
+ }
+ 
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++namespace
++{
++Op22QuickDragTestDriver op22QuickDragDriver = nullptr;
++bool op22QuickDragOwned = false, op22QuickDragForeign = false, op22QuickDragInjecting = false;
++bool op22QuickDragHalt = false, op22QuickDragInstalled = false;
++bool op22QuickDragMotionQueued = false, op22QuickDragMotionDispatch = false, op22QuickDragMotionConsumed = false;
++u32 op22QuickDragMotionFrame = u32(-1);
++int op22QuickDragDX = 0, op22QuickDragDY = 0;
++void Op22QuickDragForeignInput()
++{
++    if (op22QuickDragDriver && !op22QuickDragInjecting) op22QuickDragForeign = true;
++}
++}
++bool Op22InstallQuickDragTestDriver(Op22QuickDragTestDriver driver)
++{
++    if (!driver || op22QuickDragInstalled || !Autotest::Active() || Device.IsEditorMode() ||
++        !pSettings || !pSettings->line_exist("op22_compatibility", "legacy_ui_profile_quickdrag_probe")) return false;
++    const char* gate = pSettings->r_string("op22_compatibility", "legacy_ui_profile_quickdrag_probe");
++    if (!gate || xr_strcmp(gate,"true") != 0) return false;
++    op22QuickDragDriver = driver;
++    op22QuickDragInstalled = true;
++    Msg("~ OP22_QUICKDRAG_TRANSPORT installed_autotest_only=1 physical_input_proof=0");
++    return true;
++}
++bool Op22ConsumeQuickDragTestMotion(int dx, int dy)
++{
++    // Only the one real CInput IR_OnMouseMove call admitted on this native frame.
++    if (!op22QuickDragMotionDispatch || op22QuickDragMotionConsumed ||
++        Device.dwFrame != op22QuickDragMotionFrame || dx != op22QuickDragDX || dy != op22QuickDragDY) return false;
++    op22QuickDragMotionConsumed = true;
++    return true;
++}
++#endif
++
+ CInput::CInput(bool bExclusive, int deviceForInit)
+ {
+ 	g_exclusive = !!bExclusive;
+@@ -71,6 +106,9 @@
+ 
+ void CInput::MouseMotion(float dx, float dy)
+ {
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++    Op22QuickDragForeignInput();
++#endif
+ 	mouseMoved = true;
+ 	// Keep the fractional part: with the system pointer scale enabled a single event
+ 	// carries a fraction of a pixel, and truncating it here would stall slow motion.
+@@ -80,22 +118,34 @@
+ 
+ void CInput::MouseScroll(float d)
+ {
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++    Op22QuickDragForeignInput();
++#endif
+ 	mouseScrolled = true;
+ 	offs[2] += d;
+ }
+ 
+ void CInput::MousePressed(int button)
+ {
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++    Op22QuickDragForeignInput();
++#endif
+ 	mouseState[button] = 1;
+ }
+ 
+ void CInput::MouseReleased(int button)
+ {
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++    Op22QuickDragForeignInput();
++#endif
+ 	mouseState[button] = 0;
+ }
+ 
+ void CInput::KeyboardButtonUpdate(SDL_Scancode scancode, bool IsPressed)
+ {
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++    Op22QuickDragForeignInput();
++#endif
+ 	if (legacyBufferedKeyboard)
+ 	{
+ 		const int key = static_cast<int>(scancode);
+@@ -118,12 +168,18 @@
+ 
+ void CInput::GamepadButtonUpdate(int SDLCode, bool IsPressed)
+ {
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++    Op22QuickDragForeignInput();
++#endif
+ 	GPState[SDLCode] = IsPressed;
+ }
+ 
+ #define DEADZONE_RADIUS_UI 0.375f
+ void CInput::LeftAxisUpdate(bool IsX, float value)
+ {
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++    Op22QuickDragForeignInput();
++#endif
+ 	if (IsX)
+ 	{
+ 		LeftAxis.x = value;
+@@ -168,6 +224,9 @@
+ 
+ void CInput::RightAxisUpdate(bool IsX, float value)
+ {
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++    Op22QuickDragForeignInput();
++#endif
+ 	if (IsX)
+ 	{
+ 		RightAxis.x = value;
+@@ -212,6 +271,9 @@
+ 
+ void CInput::AdaptiveTriggerUpdate(bool IsX, float value)
+ {
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++    Op22QuickDragForeignInput();
++#endif
+ 	if (IsX)
+ 	{
+ 		AdaptiveTrigger.x = value;
+@@ -224,12 +286,18 @@
+ 
+ void CInput::GamepadGyroscopeUpdate(Fvector3 value)
+ {
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++    Op22QuickDragForeignInput();
++#endif
+ 	Gyroscope += value;
+ 	gyroscopeMoved = true;
+ }
+ 
+ void CInput::TouchpadUpdate(Fvector2 value)
+ {
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++    Op22QuickDragForeignInput();
++#endif
+ 	Touchpad.add(value);
+ 	touchpadMoved = true;
+ }
+@@ -577,7 +645,27 @@
+ 		mouseMoved = false;
+ 
+ 		if (dx != 0 || dy != 0) {
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++            if (op22QuickDragMotionQueued)
++            {
++                op22QuickDragMotionDispatch = Device.dwFrame == op22QuickDragMotionFrame &&
++                    dx == op22QuickDragDX && dy == op22QuickDragDY;
++                op22QuickDragMotionConsumed = false;
++            }
++#endif
+ 			cbStack.back()->IR_OnMouseMove(dx, dy);
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++            if (op22QuickDragMotionQueued)
++            {
++                if (!op22QuickDragMotionDispatch || !op22QuickDragMotionConsumed)
++                {
++                    Msg("! OP22_QUICKDRAG_INCONCLUSIVE native motion not consumed exactly frame=%u",Device.dwFrame);
++                    op22QuickDragForeign = true;
++                }
++                op22QuickDragMotionQueued = false;
++                op22QuickDragMotionDispatch = false;
++            }
++#endif
+ 		}
+ 	}
+ 
+@@ -734,6 +822,60 @@
+ 	CScopeTimer Input(RDEVICE.Statistic->Input);
+ 
+ 	dwCurTime = RDEVICE.TimerAsync_MMT();
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++    if (op22QuickDragHalt) return; // isolated FAIL: do not deliver an unknown pending mouse edge
++    if (op22QuickDragDriver)
++    {
++        bool foreign = op22QuickDragForeign || mouseMoved || mouseScrolled || op22QuickDragMotionQueued ||
++            (mouseState[0] != old_mouseState[0]) || bool(mouseState[0]) != op22QuickDragOwned ||
++            std::memcmp(KBState,old_KBState,sizeof(KBState)) != 0 ||
++            std::memcmp(GPState,old_GPState,sizeof(GPState)) != 0;
++        for (int i=1;i<COUNT_MOUSE_BUTTONS;++i) foreign = foreign || mouseState[i] || old_mouseState[i];
++        const bool ready = Autotest::Active() && !Device.dwPrecacheFrame && CurrentIR() &&
++            !CImGuiManager::Instance().IsCapturingInputs() && !GetControllerMode();
++        const Op22QuickDragTestSnapshot snapshot{Device.dwFrame,bool(mouseState[0]),op22QuickDragOwned,foreign,ready};
++        const auto cmd = op22QuickDragDriver(snapshot);
++        bool accepted = false;
++        if (cmd.op == Op22QuickDragTestOp::Halt || foreign || !ready)
++        {
++            Msg("! OP22_QUICKDRAG_TRANSPORT halt frame=%u foreign=%d ready=%d held=%d",Device.dwFrame,foreign,ready,op22QuickDragOwned);
++            op22QuickDragHalt = true;
++            return;
++        }
++        if (cmd.op == Op22QuickDragTestOp::Complete && !op22QuickDragOwned && !snapshot.left)
++        {
++            op22QuickDragDriver = nullptr;
++            accepted = true;
++        }
++        else if (cmd.op == Op22QuickDragTestOp::Idle) accepted = true;
++        else if (cmd.op == Op22QuickDragTestOp::Press && !op22QuickDragOwned && !snapshot.left)
++        {
++            op22QuickDragInjecting = true; MousePressed(0); op22QuickDragInjecting = false;
++            op22QuickDragOwned = true; accepted = true;
++        }
++        else if (cmd.op == Op22QuickDragTestOp::Release && op22QuickDragOwned && snapshot.left)
++        {
++            op22QuickDragInjecting = true; MouseReleased(0); op22QuickDragInjecting = false;
++            op22QuickDragOwned = false; accepted = true;
++        }
++        else if (cmd.op == Op22QuickDragTestOp::Move && (cmd.dx || cmd.dy) &&
++            cmd.dx >= -4096 && cmd.dx <= 4096 && cmd.dy >= -4096 && cmd.dy <= 4096 &&
++            std::abs(offs[0]) < 0.0001f && std::abs(offs[1]) < 0.0001f)
++        {
++            op22QuickDragMotionFrame=Device.dwFrame; op22QuickDragDX=cmd.dx; op22QuickDragDY=cmd.dy;
++            op22QuickDragMotionQueued=true;
++            op22QuickDragInjecting=true; MouseMotion(float(cmd.dx),float(cmd.dy)); op22QuickDragInjecting=false;
++            accepted=true;
++        }
++        if (!accepted)
++        {
++            Msg("! OP22_QUICKDRAG_INCONCLUSIVE rejected native command frame=%u op=%d",Device.dwFrame,int(cmd.op));
++            op22QuickDragHalt=true; return;
++        }
++        if (cmd.op!=Op22QuickDragTestOp::Idle)
++            Msg("~ OP22_QUICKDRAG_TRANSPORT frame=%u op=%d dx=%d dy=%d held=%d",Device.dwFrame,int(cmd.op),cmd.dx,cmd.dy,op22QuickDragOwned);
++    }
++#endif
+ #if !defined(MASTER_GOLD)
+ 	if (!Device.IsEditorMode() && CImGuiManager::Instance().IsCapturingInputs())
+ 	{
+diff --git a/src/xrUI/UICursor.cpp b/src/xrUI/UICursor.cpp
+--- a/src/xrUI/UICursor.cpp
++++ b/src/xrUI/UICursor.cpp
+@@ -176,7 +176,14 @@
+ 	{
+ 		vPrevPos = vPos;
+ 
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++        // Autotest uses absolute SDL mouse; only an admitted native synthetic move uses
++        // the ordinary relative delta formula. No SDL cursor warp or mode change.
++        const bool op22VirtualNativeDelta = Op22ConsumeQuickDragTestMotion(_dx,_dy);
++        if (op22VirtualNativeDelta || SDL_GetWindowRelativeMouseMode(g_AppInfo.Window))
++#else
+ 		if (SDL_GetWindowRelativeMouseMode(g_AppInfo.Window))
++#endif
+ 		{
+ 			vPos.x += _dx * (UI_BASE_WIDTH / (float)Device.TargetWidth);
+ 			vPos.y += _dy * (UI_BASE_HEIGHT / (float)Device.TargetHeight);
+diff --git a/src/xrGame/ui/UIInventoryWnd.h b/src/xrGame/ui/UIInventoryWnd.h
+--- a/src/xrGame/ui/UIInventoryWnd.h
++++ b/src/xrGame/ui/UIInventoryWnd.h
+@@ -26,6 +26,10 @@
+ // Original OP ui_windows_types registration (verified PE enum constants).
+ enum class EOp22UIWindowType : int { Unknown=-1, Inventory=0, Trade=1, CarBody=2 };
+ 
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++struct Op22QuickDragTestSnapshot;
++struct Op22QuickDragTestCommand;
++#endif
+ class CUIInventoryWnd: public CUIActorMenuBase
+ {
+ private:
+@@ -59,6 +63,9 @@
+     void ClearAllSuitables();
+     void SetSuitableBySection(const char* section);
+ private:
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++    static Op22QuickDragTestCommand Op22QuickDragTestFrame(const Op22QuickDragTestSnapshot& snapshot);
++#endif
+ 	static constexpr int Op22QuickUiCount = 5;
+ 	std::array<CUIDragDropListEx*, Op22QuickUiCount> m_op22QuickLists{};
+ 	std::array<shared_str, Op22QuickUiCount> m_op22QuickShownSections{};
+diff --git a/src/xrGame/ui/UIInventoryWnd.cpp b/src/xrGame/ui/UIInventoryWnd.cpp
+--- a/src/xrGame/ui/UIInventoryWnd.cpp
++++ b/src/xrGame/ui/UIInventoryWnd.cpp
+@@ -39,6 +39,11 @@
+ #include "../../xrUI/Widgets/UI3tButton.h"
+ #include "ui_drop_amount.h"
+ #include "../WeaponMagazined.h"
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++#include "../../xrEngine/xr_input.h"
++#include "../xrServerEntities/xrServer_Objects.h"
++#include <cctype>
++#endif
+ 
+ namespace
+ {
+@@ -475,6 +480,311 @@
+ 	Op22UpdateQuickVisuals();
+ }
+ 
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++namespace
++{
++// One fixed genuine actor-only assignment fixture, no general coordinate/input API.
++constexpr const char* op22QuickDragToken =
++    "OP22_QUICKDRAG_A01:88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9:assign4";
++constexpr const char* op22QuickDragSeed = "quickdrag_seed.scop";
++struct Op22QuickDragItem { const char* section; u16 ids[3]; unsigned count; };
++constexpr Op22QuickDragItem op22QuickDragItems[] = {
++    {"medkit",{46344,46848,0},2}, {"bandage",{46346,46345,39195},3},
++    {"energy_drink",{39196,0,0},1}, {"beer_a",{39198,0,0},1}
++};
++enum class Op22QuickDragPhase { Wait, Aim, Pressed, Started, Target, Released, Gap, Done, Failed };
++struct Op22QuickDragIdentity { u16 id,place,slot; };
++struct Op22QuickDragState
++{
++    Op22QuickDragPhase phase=Op22QuickDragPhase::Wait;
++    unsigned step=0, stable=0;
++    u32 startFrame=0,startTime=0,actionFrame=0,bagGeneration=0,targetGeneration=0;
++    CUIInventoryWnd* window=nullptr;
++    CActor* actor=nullptr;
++    CUIDragDropListEx* bag=nullptr; CUIDragDropListEx* target=nullptr;
++    CUICellItem* cell=nullptr; CUIDragItem* drag=nullptr;
++    Fvector2 aim{}, nudge{}, destination{};
++    xr_vector<Op22QuickDragIdentity> inventory;
++};
++Op22QuickDragState op22QuickDrag;
++using Op=Op22QuickDragTestOp;
++using Cmd=Op22QuickDragTestCommand;
++bool Op22QuickDragWord(const char* args,const char* word)
++{
++    if (!args || !word) return false;
++    const size_t n=xr_strlen(word);
++    for (const char* q=args; (q=strstr(q,word))!=nullptr; q+=n)
++        if ((q==args || std::isspace(static_cast<unsigned char>(q[-1]))) &&
++            (!q[n] || std::isspace(static_cast<unsigned char>(q[n])))) return true;
++    return false;
++}
++xr_string Op22QuickDragNormalize(const char* raw)
++{
++    xr_string s=raw?raw:"";
++    for (char& ch:s) ch=ch=='\\'?'/':static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
++    while (s.size()>2 && s.compare(0,2,"./")==0) s.erase(0,2);
++    while (!s.empty() && s.back()=='/') s.pop_back();
++    return s;
++}
++bool Op22QuickDragGate()
++{
++    if (!pSettings || !pSettings->line_exist("op22_compatibility","legacy_ui_profile_quickdrag_probe")) return false;
++    const char* gate=pSettings->r_string("op22_compatibility","legacy_ui_profile_quickdrag_probe");
++    if (!gate || xr_strcmp(gate,"true") || !Op22QuickDragWord(Core.Params,"-op22_quickdrag_a01") ||
++        !Op22QuickDragWord(Core.Params,"-fsltx") || !Op22QuickDragWord(Core.Params,"fsgame_wave29_quickdrag_a01.ltx") ||
++        !FS.path_exist("$fs_root$")) return false;
++    string_path rootPath; FS.update_path(rootPath,"$fs_root$","");
++    const xr_string root=Op22QuickDragNormalize(rootPath);
++    const auto exact=[&](const char* alias,const char* expected) {
++        if (!FS.path_exist(alias)) return false;
++        string_path full; FS.update_path(full,alias,""); const xr_string actual=Op22QuickDragNormalize(full);
++        return actual==expected || (!root.empty() && actual==root+"/"+expected);
++    };
++    if (!exact("$app_data_root$","_appdata_ixray_wave29_quickdrag_a01") ||
++        !exact("$game_saves$","_appdata_ixray_wave29_quickdrag_a01/savedgames") ||
++        !exact("$screenshots$","_appdata_ixray_wave29_quickdrag_a01/screenshots") ||
++        !exact("$game_scripts$","_op22_wave29_quickdrag_scripts_a01") ||
++        !exact("$game_config$","_op22_wave29_quickdrag_configs_a01")) return false;
++    IReader* token=FS.r_open("$app_data_root$","op22_quickdrag.expect");
++    if (!token) return false;
++    char text[96]{}; const size_t n=xr_strlen(op22QuickDragToken);
++    const bool length=token->length()==n && n<sizeof(text);
++    if (length) token->r(text,n);
++    FS.r_close(token);
++    if (!length || std::memcmp(text,op22QuickDragToken,n)) return false;
++    IReader* seed=FS.r_open("$game_saves$",op22QuickDragSeed);
++    if (!seed) return false;
++    const bool present=seed->length()>0; FS.r_close(seed);
++    // Runner must raw-hash exact seed before launch; native gate also verifies all actual identities.
++    return present;
++}
++bool Op22QuickDragVisible(CUIWindow* w,CUIWindow* root)
++{
++    if (!w || !root) return false;
++    for (unsigned i=0;w && i<32;++i,w=w->GetParent()) {
++        if (!w->IsShown() || !w->IsEnabled()) return false;
++        if (w==root) return true;
++    }
++    return false;
++}
++bool Op22QuickDragPoint(CUIWindow* w,CUIWindow* root,const Fvector2& p)
++{
++    if (!Op22QuickDragVisible(w,root)) return false;
++    Frect r; w->GetAbsoluteRect(r); return r.in(p);
++}
++bool Op22QuickDragInside(Frect a,const Frect& b,Fvector2& center,Fvector2* nudge=nullptr)
++{
++    a.x1=std::max(a.x1,b.x1); a.y1=std::max(a.y1,b.y1);
++    a.x2=std::min(a.x2,b.x2); a.y2=std::min(a.y2,b.y2);
++    if (!std::isfinite(a.x1) || !std::isfinite(a.y1) || !std::isfinite(a.x2) || !std::isfinite(a.y2) ||
++        a.width()<12.f || a.height()<12.f || a.x1<0.f || a.y1<0.f || a.x2>UI_BASE_WIDTH || a.y2>UI_BASE_HEIGHT) return false;
++    center.set((a.x1+a.x2)*.5f,(a.y1+a.y2)*.5f);
++    if (nudge) nudge->set(center.x+3.f,center.y+2.f);
++    return true;
++}
++Cmd Op22QuickDragMove(const Fvector2& target)
++{
++    const auto pos=GetUICursor().GetCursorPosition();
++    if (!Device.TargetWidth || !Device.TargetHeight || !std::isfinite(pos.x) || !std::isfinite(pos.y)) return {Op::Halt};
++    int dx=int(std::lround((target.x-pos.x)*float(Device.TargetWidth)/UI_BASE_WIDTH));
++    int dy=int(std::lround((target.y-pos.y)*float(Device.TargetHeight)/UI_BASE_HEIGHT));
++    if (dx==0 && dy==0) dx=1; // authentic hover event, still within admitted interior
++    return {Op::Move,dx,dy};
++}
++bool Op22QuickDragRealItem(CActor* actor,PIItem item,const Op22QuickDragItem& expected)
++{
++    if (!actor || !item || !Level().Server) return false;
++    auto& inv=actor->inventory();
++    if (std::find(inv.m_all.begin(),inv.m_all.end(),item)==inv.m_all.end() ||
++        std::find(inv.m_ruck.begin(),inv.m_ruck.end(),item)==inv.m_ruck.end() ||
++        item->m_pInventory!=&inv || item->CurrPlace()!=eItemPlaceRuck || item->is_helper_item()) return false;
++    auto* obj=item->cast_game_object(); if (!obj || obj->H_Parent()!=actor || !obj->Local() || obj->getDestroy() ||
++        obj->object_removed() || obj->cNameSect()!=expected.section || Level().Objects.net_Find(obj->ID())!=obj) return false;
++    bool id=false;for(unsigned i=0;i<expected.count;++i) id=id || obj->ID()==expected.ids[i];
++    if (!id) return false;
++    auto* server=Level().Server->ID_to_entity(obj->ID());
++    return server && server->ID_Parent==actor->ID() && server->s_name==obj->cNameSect();
++}
++bool Op22QuickDragCustody(CActor* actor,xr_vector<Op22QuickDragIdentity>& snapshot)
++{
++    auto& inv=actor->inventory(); if (inv.m_all.size()>128) return false;
++    for (PIItem item:inv.m_all) {
++        if (!item) return false;
++        if (item->is_helper_item()) continue;
++        auto* obj=item->cast_game_object();
++        if (!obj || item->m_pInventory!=&inv || obj->H_Parent()!=actor || obj->getDestroy() || obj->object_removed()) return false;
++        snapshot.push_back({obj->ID(),item->CurrPlace(),item->CurrSlot()});
++    }
++    std::sort(snapshot.begin(),snapshot.end(),[](const Op22QuickDragIdentity& a,const Op22QuickDragIdentity& b){return a.id<b.id;});
++    for (size_t i=1;i<snapshot.size();++i) if(snapshot[i-1].id==snapshot[i].id) return false;
++    for (const auto& expected:op22QuickDragItems) for(unsigned i=0;i<expected.count;++i) {
++        auto found=std::find_if(inv.m_all.begin(),inv.m_all.end(),[&](PIItem item){return item && item->object_id()==expected.ids[i];});
++        if(found==inv.m_all.end() || !Op22QuickDragRealItem(actor,*found,expected)) return false;
++    }
++    return true;
++}
++bool Op22QuickDragSameCustody(CActor* actor,const xr_vector<Op22QuickDragIdentity>& baseline)
++{
++    xr_vector<Op22QuickDragIdentity> now;
++    if (!Op22QuickDragCustody(actor,now) || now.size()!=baseline.size()) return false;
++    for(size_t i=0;i<now.size();++i) if(now[i].id!=baseline[i].id || now[i].slot!=baseline[i].slot || now[i].place!=baseline[i].place) return false;
++    return true;
++}
++}
++Cmd CUIInventoryWnd::Op22QuickDragTestFrame(const Op22QuickDragTestSnapshot& s)
++{
++    extern xrCriticalSection ui_lock;
++    xrCriticalSectionGuard lock(ui_lock);
++    auto& t=op22QuickDrag;
++    auto* ui=CurrentGameUI();
++    auto* window=ui?dynamic_cast<CUIInventoryWnd*>(ui->TopInputReceiver()):nullptr;
++    auto* drag=CUIDragDropListEx::m_drag_item;
++    const auto fail=[&](const char* why)->Cmd {
++        // Cancel only an exact fixture-owned live drag after revalidating its current window/list.
++        if (window && window==t.window && t.bag==window->m_pUIBagList && t.bag &&
++            t.bag->ContentGeneration()==t.bagGeneration && drag && drag==t.drag &&
++            t.cell && drag->ParentItem()==t.cell && t.bag->GetParent() && t.bag->GetParent()->GetMouseCapturer()==drag)
++            CUIDragDropListEx::EndDragSession();
++        Msg("! OP22_QUICKDRAG_INCONCLUSIVE step=%u frame=%u phase=%d reason=%s held=%d",t.step,s.frame,int(t.phase),why,s.owned);
++        t.phase=Op22QuickDragPhase::Failed;
++        // Fail closed: no release into unknown receiver, runner terminates this isolated process.
++        return {Op::Halt};
++    };
++    if (t.phase==Op22QuickDragPhase::Failed) return {Op::Halt};
++    if (t.phase==Op22QuickDragPhase::Done) return {Op::Complete};
++    if (!s.ready || s.foreign || s.left!=s.owned) return fail("input transport not clean");
++    if (!t.startFrame) {t.startFrame=s.frame;t.startTime=Device.dwTimeContinual;}
++    if (s.frame-t.startFrame>180 || Device.dwTimeContinual-t.startTime>20000) return fail("bounded fixture timeout");
++    if (!window || !window->IsShown() || !window->IsEnabled() || !window->IR_process() ||
++        window->GetMenuMode()!=mmInventory || !GetUICursor().IsVisible() || !IsGameTypeSingle() ||
++        !g_pGameLevel || pInput->CurrentIR()!=static_cast<IInputReceiver*>(&Level()) || Device.Paused())
++        return t.window ? fail("receiver/level lost") : Cmd{};
++    auto* actor=window->Op22QuickSlotActor();
++    if (!actor || actor->ID()!=0 || Level().CurrentViewEntity()!=actor || !actor->Local() || !actor->g_Alive() ||
++        !actor->conditions().GetHealth() || actor->conditions().GetHealth()<.27f ||
++        actor->conditions().GetRadiation()>.2f || actor->conditions().GetPsyHealth()<.5f ||
++        (window->m_UIPropertiesBox && window->m_UIPropertiesBox->IsShown())) return fail("actual actor/menu gate");
++    if (!t.window)
++    {
++        if (drag || s.owned || window->GetMouseCapturer()) return fail("initial capture");
++        for (u8 i=0;i<5;++i) if(actor->Op22QuickSlotSection(i).size()) return fail("initial quick refs not empty");
++        if (!Op22QuickDragCustody(actor,t.inventory)) return fail("actual seed custody mismatch");
++        t.window=window; t.actor=actor;
++        Msg("~ OP22_QUICKDRAG_READY frame=%u actor=0 native_owned=%u exact_four_sections=1",s.frame,unsigned(t.inventory.size()));
++    }
++    if (window!=t.window || actor!=t.actor || !Op22QuickDragSameCustody(actor,t.inventory)) return fail("window/actor/custody changed");
++    const auto refs=[&](unsigned done) {
++        for (u8 i=0;i<5;++i) {
++            const shared_str actual=actor->Op22QuickSlotSection(i);
++            if (i<done ? actual!=op22QuickDragItems[i].section : actual.size()!=0) return false;
++        }
++        return true;
++    };
++    if (!refs(t.step+(t.phase==Op22QuickDragPhase::Released?1u:0u))) return fail("unexpected native quick refs");
++    if (t.phase==Op22QuickDragPhase::Gap)
++    {
++        if (s.owned || drag || window->GetMouseCapturer()) return fail("capture after release");
++        if (s.frame-t.actionFrame<4) return {};
++        if(t.step==4) {
++            Msg("~ OP22_QUICKDRAG_ASSIGN4_PASS frame=%u refs=medkit,bandage,energy_drink,beer_a,empty native_custody_unchanged=1 physical_sdl=0",s.frame);
++            t.phase=Op22QuickDragPhase::Done;return {Op::Complete};
++        }
++        t.phase=Op22QuickDragPhase::Wait;
++    }
++    if (t.step>=4) return fail("step overflow");
++    auto* bag=window->m_pUIBagList; auto* target=window->m_op22QuickLists[t.step];
++    if (!bag || !target || !Op22QuickDragVisible(bag,window) || !Op22QuickDragVisible(target,window)) return fail("bag or target unavailable");
++    const auto unambiguous=[&](const Fvector2& p,CUIDragDropListEx* wanted) {
++        if (!Op22QuickDragPoint(wanted,window,p)) return false;
++        auto other=[&](CUIDragDropListEx* list){return list && list!=wanted && Op22QuickDragPoint(list,window,p);};
++        if(other(window->m_pUIBagList)||other(window->m_pUIBeltList)||other(window->m_pTrashList)) return false;
++        for(auto* list:window->m_pInvList) if(other(list)) return false;
++        for(auto* list:window->m_op22QuickLists) if(other(list)) return false;
++        return true;
++    };
++    const auto sourceCurrent=[&] {
++        if (bag!=t.bag || bag->ContentGeneration()!=t.bagGeneration || bag->ItemsCount()>128 || !t.cell) return false;
++        bool exists=false; for(u32 i=0;i<bag->ItemsCount();++i) if(bag->GetItemIdx(i)==t.cell) exists=true;
++        return exists && t.cell->OwnerList()==bag && t.cell->IsOwnerListValid() && t.cell->HasValidInventoryBinding() &&
++            Op22QuickDragRealItem(actor,static_cast<PIItem>(t.cell->m_pData),op22QuickDragItems[t.step]);
++    };
++    if(t.phase==Op22QuickDragPhase::Wait)
++    {
++        if(s.owned || drag || window->GetMouseCapturer() || target->ItemsCount() || bag->ItemsCount()>128) return fail("prefilled/captured source or target");
++        CUICellItem* cell=nullptr;
++        for(u32 i=0;i<bag->ItemsCount();++i) {
++            auto* candidate=bag->GetItemIdx(i);
++            if(!candidate || !candidate->HasValidInventoryBinding() || !candidate->IsOwnerListValid() || candidate->OwnerList()!=bag) continue;
++            if(!Op22QuickDragRealItem(actor,static_cast<PIItem>(candidate->m_pData),op22QuickDragItems[t.step])) continue;
++            if(candidate->ChildsCount()>=op22QuickDragItems[t.step].count) return fail("unexpected grouped cell count");
++            bool group=true;for(u32 k=0;k<candidate->ChildsCount();++k) {
++                auto* child=candidate->Child(k);
++                if(!child || !Op22QuickDragRealItem(actor,static_cast<PIItem>(child->m_pData),op22QuickDragItems[t.step])) group=false;
++            }
++            if(!group) continue;
++            Frect cellRect,bagRect;candidate->GetAbsoluteRect(cellRect);bag->GetClientArea(bagRect);
++            if(!Op22QuickDragInside(cellRect,bagRect,t.aim,&t.nudge) || !unambiguous(t.aim,bag) || !unambiguous(t.nudge,bag) ||
++                bag->GetItemAtPos(t.aim)!=candidate || bag->GetItemAtPos(t.nudge)!=candidate) continue;
++            cell=candidate;break;
++        }
++        Frect dest,root;target->GetClientArea(dest);window->GetAbsoluteRect(root);
++        if(!cell || !Op22QuickDragInside(dest,root,t.destination) || !unambiguous(t.destination,target)) return fail("no exact visible source/target geometry");
++        t.bag=bag;t.target=target;t.cell=cell;t.drag=nullptr;t.bagGeneration=bag->ContentGeneration();t.targetGeneration=target->ContentGeneration();
++        t.phase=Op22QuickDragPhase::Aim;t.actionFrame=s.frame;t.stable=0;
++        Msg("~ OP22_QUICKDRAG_AIM step=%u frame=%u source_id=%u source=%.2f,%.2f target=%.2f,%.2f",t.step,s.frame,static_cast<PIItem>(cell->m_pData)->object_id(),t.aim.x,t.aim.y,t.destination.x,t.destination.y);
++        return Op22QuickDragMove(t.aim);
++    }
++    if(!sourceCurrent() || target!=t.target) return fail("source generation or identity lost");
++    if(t.phase!=Op22QuickDragPhase::Released && (target->ContentGeneration()!=t.targetGeneration || target->ItemsCount())) return fail("target unexpectedly changed");
++    const auto pos=GetUICursor().GetCursorPosition();
++    if(t.phase==Op22QuickDragPhase::Aim)
++    {
++        if(s.owned || drag || window->GetMouseCapturer()) return fail("unexpected capture before press");
++        if(!unambiguous(pos,bag) || bag->GetItemAtPos(pos)!=t.cell || !t.cell->CursorOverWindow()) {
++            if(s.frame-t.actionFrame>8) return fail("actual hover not observed"); return {};
++        }
++        if(++t.stable<2) return {};
++        t.phase=Op22QuickDragPhase::Pressed;t.actionFrame=s.frame;
++        Msg("~ OP22_QUICKDRAG_PRESS step=%u frame=%u actual_hover=1",t.step,s.frame);return {Op::Press};
++    }
++    if(t.phase==Op22QuickDragPhase::Pressed)
++    {
++        if(!s.owned || drag || bag->GetSelectedItem()!=t.cell || window->m_pCurrentCellItem!=t.cell ||
++            bag->GetItemAtPos(pos)!=t.cell || !t.cell->CursorOverWindow()) return fail("native press did not select exact source");
++        t.phase=Op22QuickDragPhase::Started;t.actionFrame=s.frame;
++        Msg("~ OP22_QUICKDRAG_HELD_MOVE step=%u frame=%u selected=1 left_held=1",t.step,s.frame);return Op22QuickDragMove(t.nudge);
++    }
++    if(t.phase==Op22QuickDragPhase::Started)
++    {
++        if(!s.owned || !drag || drag->ParentItem()!=t.cell || !bag->GetParent() || bag->GetParent()->GetMouseCapturer()!=drag ||
++            bag->GetSelectedItem()!=t.cell) return fail("real drag/capture not created");
++        t.drag=drag;t.phase=Op22QuickDragPhase::Target;t.actionFrame=s.frame;t.stable=0;
++        Msg("~ OP22_QUICKDRAG_REAL_DRAG step=%u frame=%u source_capture=1",t.step,s.frame);return Op22QuickDragMove(t.destination);
++    }
++    if(t.phase==Op22QuickDragPhase::Target)
++    {
++        if(!s.owned || drag!=t.drag || !drag || drag->ParentItem()!=t.cell || !bag->GetParent() || bag->GetParent()->GetMouseCapturer()!=drag)
++            return fail("live drag identity lost");
++        if(!unambiguous(pos,target) || drag->BackList()!=target) {
++            if(s.frame-t.actionFrame>8) return fail("exact native BackList not admitted"); return {};
++        }
++        if(++t.stable<2) return {};
++        t.phase=Op22QuickDragPhase::Released;t.actionFrame=s.frame;
++        Msg("~ OP22_QUICKDRAG_RELEASE step=%u frame=%u exact_target_backlist=1",t.step,s.frame);return {Op::Release};
++    }
++    if(t.phase==Op22QuickDragPhase::Released)
++    {
++        if(s.owned || drag || window->GetMouseCapturer()) return fail("native release did not end capture");
++        if(target->ItemsCount()!=1 || !target->GetItemIdx(0) || target->GetItemIdx(0)->m_pData) {
++            if(s.frame-t.actionFrame>8) return fail("section-only reference visual not admitted"); return {};
++        }
++        Msg("~ OP22_QUICKDRAG_STEP_PASS step=%u frame=%u section=%s native_ref=1 physical_custody_unchanged=1",t.step,s.frame,op22QuickDragItems[t.step].section);
++        ++t.step;t.phase=Op22QuickDragPhase::Gap;t.actionFrame=s.frame;t.cell=nullptr;t.drag=nullptr;return {};
++    }
++    return fail("unexpected phase");
++}
++#endif
++
+ void CUIInventoryWnd::Show(bool status) 
+ { 
+ 	inherited::Show			(status);
+@@ -513,6 +823,9 @@
+ 
+ 		Update();
+ 		PlaySnd(eSndOpen);
++#if defined(OP22_NATIVE_DRAG_AUTOTEST)
++        if (Op22QuickDragGate()) Op22InstallQuickDragTestDriver(&CUIInventoryWnd::Op22QuickDragTestFrame);
++#endif
+ 	}
+ 	else
+ 	{

@@ -1,0 +1,151 @@
+--- a/src/xrEngine/device.h
++++ b/src/xrEngine/device.h
+@@ -204,6 +204,7 @@
+ public:
+ 	u32										dwPrecacheTotal;
+ 	void									OnWM_Activate(bool active, bool minimized);
++	bool LegacyWindowFocusEnabled();
+ 
+ public:
+ 	IRenderDeviceRender						*m_pRender;
+--- a/src/xrEngine/device.cpp
++++ b/src/xrEngine/device.cpp
+@@ -195,8 +195,12 @@
+ 	Platform::SetThreadName("X-Ray Primary Thread");
+ 
+ 	Device.BeginRender();
+-	const bool Minimized = SDL_GetWindowFlags(g_AppInfo.Window) & SDL_WINDOW_MINIMIZED;
+-	const bool Focus = psDeviceFlags.test(rsFullscreen) || (!Minimized && !main_menu_active && !CImGuiManager::Instance().IsCapturingInputs());
++	const auto WindowFlags = SDL_GetWindowFlags(g_AppInfo.Window);
++	const bool Minimized = WindowFlags & SDL_WINDOW_MINIMIZED;
++	const bool LegacyFocusAllowsGrab = !LegacyWindowFocusEnabled() ||
++		((WindowFlags & SDL_WINDOW_INPUT_FOCUS) && !(WindowFlags & (SDL_WINDOW_MINIMIZED | SDL_WINDOW_HIDDEN)));
++	const bool Focus = LegacyFocusAllowsGrab &&
++		(psDeviceFlags.test(rsFullscreen) || (!Minimized && !main_menu_active && !CImGuiManager::Instance().IsCapturingInputs()));
+ 
+ 	SDL_SetWindowMouseGrab(g_AppInfo.Window, !g_dedicated_server && !Autotest::Active() && Focus);
+ 	SDL_SetWindowRelativeMouseMode(g_AppInfo.Window, !g_dedicated_server && !Autotest::Active() && Focus);
+@@ -690,6 +694,14 @@
+ 	return g_pauseMngr.Paused();
+ };
+ 
++bool CRenderDevice::LegacyWindowFocusEnabled()
++{
++	return !IsEditorMode() && !g_dedicated_server && pSettings &&
++		pSettings->section_exist("op22_compatibility") &&
++		pSettings->line_exist("op22_compatibility", "legacy_window_focus") &&
++		pSettings->r_bool("op22_compatibility", "legacy_window_focus");
++}
++
+ void CRenderDevice::OnWM_Activate(bool active, bool minimized)
+ {
+ 	bool NewState = (active && (!minimized)) ? true : false;
+@@ -697,6 +709,22 @@
+ 
+ 	Device.b_is_Active = psDeviceFlags.test(rsDeviceActive) || NewState;
+ 
++	if (LegacyWindowFocusEnabled())
++	{
++		static unsigned LegacyFocusLogCount = 0;
++		if (LegacyFocusLogCount < 64)
++		{
++			++LegacyFocusLogCount;
++			Msg("~ [OP22 FOCUS] requested=%u minimized=%u old=%u effective=%u forced=%u",
++				unsigned(active), unsigned(minimized), unsigned(OldState),
++				unsigned(Device.b_is_Active), unsigned(psDeviceFlags.test(rsDeviceActive)));
++		}
++	}
++
++	if (LegacyWindowFocusEnabled() && !psDeviceFlags.test(rsDeviceActive) &&
++		Device.b_is_Active == OldState)
++		return;
++
+ 	if (Device.b_is_Active && !OldState)
+ 	{
+ 		Device.seqAppActivate.Process<&pureAppActivate::OnAppActivate>();
+@@ -707,7 +735,8 @@
+ 			SDL_ShowCursor();
+ 		}
+ 	}
+-	else if (!psDeviceFlags.test(rsDeviceActive))
++	else if (!psDeviceFlags.test(rsDeviceActive) &&
++		(!LegacyWindowFocusEnabled() || (OldState && !Device.b_is_Active)))
+ 	{
+ 		app_inactive_time_start = TimerMM.GetElapsed_ms();
+ 		Device.seqAppDeactivate.Process<&pureAppDeactivate::OnAppDeactivate>();
+--- a/src/xrEngine/Device_wndproc.cpp
++++ b/src/xrEngine/Device_wndproc.cpp
+@@ -218,17 +218,56 @@
+ 	switch (Event.type)
+ 	{
+ 		case SDL_EVENT_WINDOW_MOUSE_ENTER:
+-		{	OnWM_Activate(true, false);
++		{
++			if (!LegacyWindowFocusEnabled())
++				OnWM_Activate(true, false);
+ 			break;
+ 		}
+ 		case SDL_EVENT_WINDOW_MOUSE_LEAVE:
+ 		{
+-			OnWM_Activate(false, false);
++			if (!LegacyWindowFocusEnabled())
++				OnWM_Activate(false, false);
++			break;
++		}
++		case SDL_EVENT_WINDOW_FOCUS_GAINED:
++		{
++			if (LegacyWindowFocusEnabled())
++				OnWM_Activate(true, false);
++			break;
++		}
++		case SDL_EVENT_WINDOW_FOCUS_LOST:
++		{
++			if (LegacyWindowFocusEnabled())
++				OnWM_Activate(false, false);
++			break;
++		}
++		case SDL_EVENT_WINDOW_MINIMIZED:
++		{
++			if (LegacyWindowFocusEnabled())
++				OnWM_Activate(false, true);
++			break;
++		}
++		case SDL_EVENT_WINDOW_RESTORED:
++		case SDL_EVENT_WINDOW_MAXIMIZED:
++		{
++			if (LegacyWindowFocusEnabled())
++			{
++				const auto flags = SDL_GetWindowFlags(g_AppInfo.Window);
++				OnWM_Activate(!!(flags & SDL_WINDOW_INPUT_FOCUS),
++					!!(flags & (SDL_WINDOW_MINIMIZED | SDL_WINDOW_HIDDEN)));
++			}
+ 			break;
+ 		}
+ 		case SDL_EVENT_WINDOW_SHOWN:
+ 		{
+-			OnWM_Activate(true, false);
++			if (LegacyWindowFocusEnabled())
++			{
++				const auto flags = SDL_GetWindowFlags(g_AppInfo.Window);
++				OnWM_Activate(!!(flags & SDL_WINDOW_INPUT_FOCUS),
++					!!(flags & (SDL_WINDOW_MINIMIZED | SDL_WINDOW_HIDDEN)));
++			}
++			else
++				OnWM_Activate(true, false);
+ 			break;
+ 		}
+ 		case SDL_EVENT_WINDOW_HIDDEN:
+--- a/src/xrEngine/Xr_input.cpp
++++ b/src/xrEngine/Xr_input.cpp
+@@ -813,7 +813,10 @@
+ 	}
+ 
+ 	IsAcquire = true;
+-	SDL_SetWindowRelativeMouseMode(g_AppInfo.Window, true);
++	// Legacy focus opt-in uses the actual-focus/menu-gated idle policy.
++	// Never request relative mode transiently from a queued activation.
++	if (!Device.LegacyWindowFocusEnabled())
++		SDL_SetWindowRelativeMouseMode(g_AppInfo.Window, true);
+ }
+ 
+ void  CInput::feedback(u16 s1, u16 s2, float time)

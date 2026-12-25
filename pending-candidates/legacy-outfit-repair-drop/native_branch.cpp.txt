@@ -1,0 +1,48 @@
+    // OP FUN_180aac490 invokes the original void drop callback with actual
+    // dragged/focused cells, then consumes the drop even if repair is denied.
+    // Scope here is the original nonweapon outfit kit in the legacy inventory.
+    if (IsGameTypeSingle() && m_currMenuMode == mmInventory &&
+        dynamic_cast<CUIInventoryWnd*>(this) && old_owner == GetActorList() &&
+        t_old == iActorBag && (new_owner == GetActorList() ||
+                             (t_new == iActorSlot && new_owner == GetSlotList(OUTFIT_SLOT))))
+    {
+        auto* owner = GetInventoryOwner();
+        auto* actor = owner ? owner->cast_actor() : nullptr;
+        CInventory* inventory = actor ? GetInventory() : nullptr;
+        CUICellItem* target = new_owner->GetItemAtPos(GetUICursor().GetCursorPosition());
+        PIItem kit = static_cast<PIItem>(itm->m_pData);
+        PIItem target_item = target && target != itm && target->OwnerList() == new_owner
+            ? static_cast<PIItem>(target->m_pData) : nullptr;
+        auto* outfit = target_item ? dynamic_cast<CCustomOutfit*>(target_item->cast_game_object()) : nullptr;
+        auto* kit_object = kit ? kit->cast_game_object() : nullptr;
+        if (actor && actor->Local() && actor->g_Alive() && inventory && kit && outfit && kit_object &&
+            kit != target_item && kit->m_pInventory == inventory && target_item->m_pInventory == inventory &&
+            kit_object->H_Parent() == actor && outfit->H_Parent() == actor &&
+            kit_object->Local() && !kit_object->getDestroy() && !kit_object->object_removed() &&
+            outfit->Local() && !outfit->getDestroy() && !outfit->object_removed() &&
+            !kit->is_helper_item() && !target_item->is_helper_item() &&
+            target_item->BaseSlot() == OUTFIT_SLOT &&
+            xr_strcmp(kit_object->cNameSect().c_str(), "repair_item_outfit") == 0)
+        {
+            const bool grouped_target = target->ChildsCount() != 0;
+            const float previous_condition = outfit->GetCondition();
+            luabind::functor<void> repair;
+            R_ASSERT2(ai().script_engine().functor("repair_check.op22_repair_outfit_drop", repair),
+                "failed to get OP22 outfit repair drop functor");
+            repair(kit_object->lua_game_object(), outfit->lua_game_object());
+            // Original repair changes only the target condition and queues the
+            // kit release. Never remove/delete the source cell manually.
+            if (outfit->GetCondition() != previous_condition)
+            {
+                Op22ExoStackRefreshPending |= grouped_target;
+                SetCurrentItem(nullptr);
+                UpdateConditionProgressBars();
+                target->UpdateConditionProgressBar();
+                RequestSortRefresh();
+            }
+            // True consumes the drag at CUIDragDropListEx::OnItemDrop; false
+            // would fall through to native generic RemoveItem/SetItem.
+            return true;
+        }
+    }
+

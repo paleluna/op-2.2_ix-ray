@@ -1,0 +1,68 @@
+{
+  "case": "F33-15",
+  "mode": "warm",
+  "reviewer": "max_trade_native",
+  "scope": "Actual Serafim original visual/select/Cancel/Apply with Default Medium unaffected. Pure UI only; separate cold native message constructor not yet proven. No physical input claim.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "ce01a8628af3ee78bf396b28021dbcb19407f930379107f0100c4d8bbbc4f73e",
+      "visual_reviewed": true,
+      "visual_observation": "Default ornate top-left map, refs, lower bars and ammo."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "16b1a8ac6a089b3e3be0947b89cd6c9a463778436613bb3e77b27d1bf8a96607",
+      "visual_reviewed": true,
+      "visual_observation": "Default Medium wide lower bag with left actor/vertical status and center equipment."
+    },
+    {
+      "label": "cancel_hud_preview",
+      "sha256": "2c52c44b5b664ef85b4248f73db8d9604cc03874482d58a7966797135a4a6077",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original Serafim preview shows bottom-left map and center HUD."
+    },
+    {
+      "label": "cancel_inventory_preview",
+      "sha256": "2a13ec2e73c6bc1ac91f89b44d0761c19e31bdf9c5d040ed51547f4459bc4bec",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original unchanged Default Medium preview selected."
+    },
+    {
+      "label": "cancel_hud",
+      "sha256": "88c856d7e8ee56b269c005ffe0ca79aa2d6e2b4033897b4d0aeb2446af7dfa66",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel retains default ornate HUD and ammo."
+    },
+    {
+      "label": "cancel_inventory",
+      "sha256": "f3ba91d9c60439426c3d1363679e9bf8a32de1bd0443c369e6b1b051f1e672e4",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel retains original Default Medium wide bag and same visual inventory."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "2c52c44b5b664ef85b4248f73db8d9604cc03874482d58a7966797135a4a6077",
+      "visual_reviewed": true,
+      "visual_observation": "Reselected Serafim authored preview bottom-left map."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "329993fe7699af685e873fe4e21bf8202087302e65a587366d6b85f7d08dac0f",
+      "visual_reviewed": true,
+      "visual_observation": "Reselected Default Medium original inventory preview."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "d771f77500efef8ab89dd085bc894a53458e7f4a920f8899df652648b38b6536",
+      "visual_reviewed": true,
+      "visual_observation": "Actual Serafim bottom-left partly clipped map as authored, yellow08:23 visible, refs above, center-bottom red/green child progress and right ammo2/15."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "5cda0119f9476b67609cc43746bad19b0373c9e1d4c14382b548b5043ef0b5aa",
+      "visual_reviewed": true,
+      "visual_observation": "Actual unchanged Default Medium native visual wide bottom bag, vertical bars and center equipment, 7.5/80 and40 RU."
+    }
+  ]
+}

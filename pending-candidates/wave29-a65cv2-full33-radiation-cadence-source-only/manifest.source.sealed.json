@@ -1,0 +1,151 @@
+{
+  "status": "SEALED_A65CV2_CADENCE_SOURCE_ONLY_CONDITIONAL_NO_CANONICAL_FINAL_BIN_STAGE_OR_LAUNCH",
+  "source_a65b_manifest_sha256": "2e3fbf4aa366b4411aaaaa28293bb604d9aafab655fe251af6aa4434ad8f9648",
+  "source_a65b_runtime_stage_path": ".local/reports/runtime/wave28-radiationprobe-a65b-stage.json",
+  "actual_pure_P1_normal_stage_sha256": "69122988dbe61da8c034fa9e93df72922c173f6fdba176d8ffb7cac45903d093",
+  "actual_P1_source_scripts_count": 704,
+  "actual_P1_source_scripts_canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+  "expected_future_Full33_config_manifest_sha256": "b90fc1fceea388446f5d4babfffd3d06b457fe0013aeb727c18ad5e3ad91411d",
+  "expected_future_Full33_config_count": 5675,
+  "expected_future_Full33_config_canonical_sha256": "5ed6e8f1b6ee39dde58eb5d156d4f273a5d3549b592a678faaf80de2f1358f9b",
+  "source_Full33_normal_actual_stage_sha256": null,
+  "future_final_qualified_bin_stage_sha256": null,
+  "source_actual_model_only_Full33_candidate_bin_stage_sha256": "40e2f6685cfb10d7333b6c7bd4b861f08c4bf0057b6d64dff506dba7cd94b515",
+  "source_model_Lua_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "source_model_LZO_same_seed_decoder_sha256": "98d9c51e17402c8b0c04b91d0879915f92fc4f15bb6f9dade1c666f8153eec8b",
+  "target_aliases": {
+    "app": "_appdata_ixray_wave29_radiationprobe_a65cv2",
+    "scripts": "_op22_wave29_radiationprobe_scripts_a65cv2",
+    "config": "_op22_wave29_radiationprobe_configs_a65cv2",
+    "fsgame": "fsgame_wave29_radiationprobe_a65cv2.ltx",
+    "scripts_count": 706,
+    "scripts_canonical_sha256": "72a48d5b417af33ff053ceb949e5d15754581e1baf0e7fe7feaff2f031aeea47",
+    "config_count": 5675,
+    "config_canonical_sha256": "5ed6e8f1b6ee39dde58eb5d156d4f273a5d3549b592a678faaf80de2f1358f9b",
+    "fsgame_sha256": "946678a14dbd22b47e1de33100c7bbb86eab51131fbc2cf8aba8df62b50ad2b5"
+  },
+  "files": [
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "bf19b8e32e24ec7138f06f35e8fea251e3359eb4406ccb28e0475a3e24e9d87b",
+      "postimage": "autopause.postimage.script",
+      "prior_a65_raw_sha256": "bf19b8e32e24ec7138f06f35e8fea251e3359eb4406ccb28e0475a3e24e9d87b",
+      "prior_a65b_post_sha256": "bf19b8e32e24ec7138f06f35e8fea251e3359eb4406ccb28e0475a3e24e9d87b"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "446439e91bd7cb1a3ac3e94ba9c0412a80af74beede6df11e9d1c9c64e9c137b",
+      "postimage": "___ixr_engine_callbacks.postimage.script",
+      "prior_a65_raw_sha256": "446439e91bd7cb1a3ac3e94ba9c0412a80af74beede6df11e9d1c9c64e9c137b",
+      "prior_a65b_post_sha256": "446439e91bd7cb1a3ac3e94ba9c0412a80af74beede6df11e9d1c9c64e9c137b"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "20a773ea2f1382fe2c1a1a8f3f533b831978a46cd9922c6d3f6db61538cdea10",
+      "postimage": "binders_bind_actor.postimage.script",
+      "prior_a65_raw_sha256": "7873ed1975d951319f291e2e67771b3c47780de2a25a45112d65e0ffcfb1d61e",
+      "prior_a65b_post_sha256": "7873ed1975d951319f291e2e67771b3c47780de2a25a45112d65e0ffcfb1d61e"
+    },
+    {
+      "target": "op22_a37_autopause.script",
+      "before": null,
+      "after": "e74948755a7d87dbc17a4b7a0a8858011c75eedfc1c2fc8c46dfc572ef0417e9",
+      "postimage": "op22_a37_autopause.script",
+      "prior_a65_raw_sha256": "4fa2818af5bed5e7aae90b6ce34a4e7cb55c650ee9ae70a8b9b88393eff87aff",
+      "prior_a65b_post_sha256": "c73d6706e949a5442063b8ab97840057cafcf4b23e67e1ef7677402a745979ab"
+    },
+    {
+      "target": "op22_a37_radiation.script",
+      "before": null,
+      "after": "e49857788aa72152e08f72739cc86ac04ad7be4017175dd8e09e7f5d242492ed",
+      "postimage": "op22_a37_radiation.script",
+      "prior_a65_raw_sha256": "50f00329bece0ea4d2bdd35fdbba3c82ad3a4b9e417095d63c06c657aa2cea8d",
+      "prior_a65b_post_sha256": "6e5f419bacca8b84c5206f7aebc0f2eb3eb4090111e1a56fd6b80a7c7608e584"
+    }
+  ],
+  "functional_guard_changes": "Only new passive per-actor-scheduled-tick timeline after unchanged original watchdog clear before existing due tick, snapshot actual actor rad/dt/frame/ownership/source values, no state writes. Old windows 8\u201316 game sec, old source safety/cleanup/genuine medkit unchanged. Zero background guard retained and model fit required. Replace only invalid fixed positive/negative rate criteria with sign outside bounded float32 tolerance and >=2 actual predicted signed impulses in every surviving cadence candidate. Validate all actual samples and fit, no blind lowering.",
+  "actual_Lua_syntax": {
+    "___ixr_engine_callbacks.postimage.script": "446439e91bd7cb1a3ac3e94ba9c0412a80af74beede6df11e9d1c9c64e9c137b",
+    "a65_exact_corpse_iterator_model.lua": "bd760beb2f6d41aaa12dd6d064d15aa6e45d2df94c061b46f1ed3415188de074",
+    "a65b_exact_early_id_model.lua": "8c4d0868082180d0e9e3f18435dac8900090dec11611c386d00fbceb5a73c413",
+    "a65c_exact_due_watchdog_model.lua": "723586173165ee035adf372f9935c9b0d6b2520a7cbda834ace7b3fe6b7be782",
+    "autopause.postimage.script": "bf19b8e32e24ec7138f06f35e8fea251e3359eb4406ccb28e0475a3e24e9d87b",
+    "binders_bind_actor.postimage.script": "20a773ea2f1382fe2c1a1a8f3f533b831978a46cd9922c6d3f6db61538cdea10",
+    "op22_a37_autopause.script": "e74948755a7d87dbc17a4b7a0a8858011c75eedfc1c2fc8c46dfc572ef0417e9",
+    "op22_a37_radiation.script": "e49857788aa72152e08f72739cc86ac04ad7be4017175dd8e09e7f5d242492ed",
+    "a65cv2_exact_timing_model.lua": "31616bae88ed2b7e462854dfa9bc51ddb3291a7c7c54ff8f869c142e5f02bc11"
+  },
+  "actual_extracted_models_pass": [
+    "a65b_exact_early_id_model.lua",
+    "a65_exact_corpse_iterator_model.lua",
+    "a65c_exact_due_watchdog_model.lua",
+    "a65cv2_exact_timing_model.lua"
+  ],
+  "seed": {
+    "source": "C:\\project\\\u041e\u041f-2.2. dev\\_appdata_ixray_wave20_globalwnd_a04\\savedgames\\12334.scop",
+    "name": "radiation_probe_seed.scop",
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9",
+    "bytes": 3933410,
+    "actor_health": 0.46146851778030396,
+    "native_medicine_ids": [
+      46344,
+      46848
+    ],
+    "actor_graph": 111
+  },
+  "no_new_save": true,
+  "native_launch": "start server(radiation_probe_seed/single/alife/load) client(localhost)",
+  "runtime_warmup": 3600,
+  "runtime_frames": 300,
+  "runtime_timeout": 240,
+  "verification": {
+    "file": "verify_a37.py",
+    "sha256": "ff1008e624eb0250547f73d81fff92b98f9104c9d65964d6cffabd0cce2fbe80"
+  },
+  "future_final_manifest_requirement": "After actual Full33 canonical normal stage root GO, compare exact scripts704/config5675/no diagnostic gates/fsgame alias reverse, exact all58 actual latest qualified bin and Lua/LZO, create final manifest.json with bin and fields for existing exact verify_a37.py, rerun actual seed-only. No old profile overwrite, no stage/launch before independent source+final manifest review. Actual F33 source stage unqualified now, used syntax/model only, not final release proof. Independent cadence source/actual telemetry review mandatory; final V3 normal config target may differ by qualified weapon presentation order flag, recompute actual canonical normal and final fsgame. No final runtime claim from Lua model.",
+  "payload_sha256": {
+    "README.md": "e3f0378fc7bd0c5cd6a7be206a0065becb0210a6a71c96f8622b9cddd9443436",
+    "___ixr_engine_callbacks.postimage.script": "446439e91bd7cb1a3ac3e94ba9c0412a80af74beede6df11e9d1c9c64e9c137b",
+    "a65_exact_corpse_iterator_model.lua": "bd760beb2f6d41aaa12dd6d064d15aa6e45d2df94c061b46f1ed3415188de074",
+    "a65b_exact_early_id_model.lua": "8c4d0868082180d0e9e3f18435dac8900090dec11611c386d00fbceb5a73c413",
+    "a65c_exact_due_watchdog_model.lua": "723586173165ee035adf372f9935c9b0d6b2520a7cbda834ace7b3fe6b7be782",
+    "a65cv2_exact_timing_model.lua": "31616bae88ed2b7e462854dfa9bc51ddb3291a7c7c54ff8f869c142e5f02bc11",
+    "autopause.postimage.script": "bf19b8e32e24ec7138f06f35e8fea251e3359eb4406ccb28e0475a3e24e9d87b",
+    "binders_bind_actor.postimage.script": "20a773ea2f1382fe2c1a1a8f3f533b831978a46cd9922c6d3f6db61538cdea10",
+    "fsgame_wave29_radiationprobe_a65cv2.ltx": "946678a14dbd22b47e1de33100c7bbb86eab51131fbc2cf8aba8df62b50ad2b5",
+    "op22_a37_autopause.script": "e74948755a7d87dbc17a4b7a0a8858011c75eedfc1c2fc8c46dfc572ef0417e9",
+    "op22_a37_radiation.script": "e49857788aa72152e08f72739cc86ac04ad7be4017175dd8e09e7f5d242492ed",
+    "verify_a37.py": "ff1008e624eb0250547f73d81fff92b98f9104c9d65964d6cffabd0cce2fbe80"
+  },
+  "source_A65c_manifest_sha256": "cb6f7b64634f0e21130a9c488902e46ed9b3357880134c881f80965cb2ffe839",
+  "actual_A65b_receipt": {
+    "path": "docs/WAVE28_A65B_NATIVE_MEDKIT_PASS_SIGNED_POSITIVE_RATE_BELOW_GUARD_PARTIAL.json",
+    "sha256": "2efe9b6d6dc67bdd08b7e65429adc7e0af8a04f0fc93d1ea76ad37b8f313442f"
+  },
+  "old_A65b_and_A65c_frozen_no_override": true,
+  "cadence_model": {
+    "old_native_PE": {
+      "accumulator": "FUN1807FB790 1807FB7AF threshold 180C52C08 raw cdcccc3d; add prior fdelta field 1807FB7D7/7E7/7EE and return; >= .1 copies prior accumulator 1807FB7FD/805, reset0 1807FB80B/80E, no current delta, signed float+18C 1807FBE2F*prior acc 1807FBE77 then ChangeRadiation1808380D0",
+      "clock": "FUN180835C50: SP game state getter 1807D0E30; updated delta stored +E8 180835D1C, last updated 180835DAE, divisor const180C52ECC=1000.0",
+      "decay": "FUN180835790 positive current rad+74, subtract radiation_v+ A8 * default factor1 * dt+E8 at1808357B6-7EA; default factor1 180C52CB0 passed1808365EE/5FE; original radiation_v load FUN1808351C0 180835229\u219218083527D, caller18083630A passes +A8"
+    },
+    "current_native": [
+      "Actor.cpp:3498-3517,3567-3578",
+      "EntityCondition.cpp:290-315,354-366,759-763",
+      "GameObject.cpp:1009",
+      "entity_alive.cpp:255-256",
+      "Actor.cpp:2922",
+      "game_base.cpp:294-295",
+      "xr_time.cpp:17,105-110"
+    ],
+    "cap": 512,
+    "actual_game_seconds_per_sample_max": 1.5,
+    "initial_candidates": "0..99 integer game ms plus >=.1 due sentinel, pending zero proved actual zero context",
+    "tolerance": "2e-6 + i*1e-8 absolute radiation float32 bound; threshold branch ambiguity +/-5e-8, require signed effect outside max tolerance",
+    "actual_acceptance": "Positive and negative model all-sample fit, real actual signed dr, at least two signed pending impulses in every surviving candidate; no exact old fixed rate floor. No fixture state mutation beyond previous two disposable game source values and existing cleanup."
+  },
+  "source_model_actual_V3_stage_sha256": "b6752266431a93b00ddfd0314bd282ae2d3fcb8d4b6dadc063355f1d52ed7ec0"
+}

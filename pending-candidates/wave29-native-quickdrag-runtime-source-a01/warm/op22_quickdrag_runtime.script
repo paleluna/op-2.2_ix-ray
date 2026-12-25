@@ -1,0 +1,135 @@
+-- OP22 isolated native Quickdrag runtime orchestration. No direct input state, refs, use, or game item setters.
+local APP="_appdata_ixray_wave29_quickdrag_a01"
+local MODE="warm"
+local SEED_SHA="88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+local DRIVER_TOKEN="OP22_QUICKDRAG_A01:"..SEED_SHA..":assign4"
+local BASE={[1]="device_torch",[2]="device_pda",[45821]="wpn_pm",[46346]="bandage",[46344]="medkit",[6099]="ammo_9x18_fmj",[6098]="ammo_20x76_buck",[46345]="bandage",[46343]="ammo_12x70_buck",[46848]="medkit",[6034]="wpn_toz34_short",[6033]="wpn_pm",[39194]="ammo_12x76_dart",[39193]="ammo_9x18_pmm",[39195]="bandage",[39196]="energy_drink",[39198]="beer_a"}
+local ELIGIBLE={[46344]=true,[46848]=true,[46346]=true,[46345]=true,[39195]=true,[39196]=true,[39198]=true}
+local FLAGS={"tutorial_end","esc_serious_talk","kvest_art_started","test_quest_art_otdan","peshera_go"}
+local S={phase="waiting",last=-1,failed=false,done=false,next=0}
+local function guard() return op22_quickdrag_autopause.guard() end
+local function read(p,max) local f=io.open(p,"rb");if not f then return nil end;local n=f:seek("end");if not n or n>max then f:close();error("oversized fixture token")end;f:seek("set",0);local b=f:read("*a");f:close();return b end
+local function size(p)local f=io.open(p,"rb");if not f then return nil end;local n=f:seek("end");f:close();return n end
+local function finite(v)return type(v)=="number" and v==v and math.abs(v)<100000000 end
+local function now()return device().dwtime_continual end
+local function frame()return device().frame end
+local function id(o)return o and o:id() or 65535 end
+local function emit(s)assert(guard(),"fixture alias mismatch");local f=assert(io.open(APP.."/op22_quickdrag_runtime.probe","a"));f:write(s.."\n");f:close();if type(SemiLog)=="function" then SemiLog("OP22 QUICKDRAG RUNTIME "..s)end end
+local function fail(err)if not S.failed then S.failed=true;S.phase="failed";emit("INCONCLUSIVE "..tostring(err):gsub("[\r\n]+"," | "))end end
+local function phase(p,timeout,delay)S.phase=p;S.deadline=now()+timeout;S.next=now()+(delay or 0);S.minframe=frame()+3 end
+local function rect(w)local r=Frect();w:GetAbsoluteRect(r);return r end
+local function exactrect(r,a)return r and finite(r.x1) and finite(r.y1) and finite(r.x2) and finite(r.y2) and math.abs(r.x1-a[1])<.06 and math.abs(r.y1-a[2])<.06 and math.abs(r.x2-a[3])<.06 and math.abs(r.y2-a[4])<.06 end
+local function inventory_ui()
+ local w=level.main_input_receiver();if not w or not w:IsAlive() or not w:IsShown() or not w:IsEnabled() or w:WindowName()~="op22_quickdrag_inventory" or not exactrect(rect(w),{0,0,1024,768}) then return false end
+ local b=w:FindStatic("op22_quickdrag_bag");if not b or not b:IsAlive() or not b:IsShown() then return false end
+ local parent=b:GetParent();return parent and parent:IsAlive() and parent:WindowName()==w:WindowName() and exactrect(rect(b),{0,355,1024,767})
+end
+local function game_ready(a)return op22_quickdrag_autopause.gameplay_ready(a) and not ActorMenu.get_actor_menu() and not level.main_input_receiver() end
+local function save_ready(a)return game_ready(a) and Timer and type(Timer.has)=="function" and not Timer:has("no_save") and u3_utils.can_save() and not has_info("save_prohibited") and not has_info("actor_cant_move") and not game.has_active_tutorial() end
+local function action_inventory()
+ local k=key_bindings.kINVENTORY;assert(type(k)=="number" and level.is_block_action(k)==false and any_binded_key_for_action_pressed_c(k)==false,"native inventory binding blocked")
+ for i=0,1 do local d=bind_to_dik(k,i);if type(d)=="number" and d>0 and dik_to_bind(d)==k and key_state(d)==false then
+  local ok,err=pcall(level.press_action,d);local rel,err2=pcall(level.release_action,d);assert(ok and rel,"native level action failure "..tostring(err or err2));emit("NATIVE_LEVEL_INVENTORY_ACTION frame="..frame().." dik="..d.." no_physical_SDL=1");return
+ end end
+ error("no exact unpressed inventory key")
+end
+local function safety(a)
+ assert(a and a:id()==0 and a:alive() and level.present() and level.name()=="l01_escape" and db.actor:id()==0 and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and not is_god_mode() and not get_console():get_bool("g_no_clip") and not a:is_talking() and not game.has_active_tutorial() and not has_info("paused_on_load"),"actual real Cordon/player readiness lost")
+ local p=a:position();assert(p and finite(p.x) and finite(p.y) and finite(p.z) and finite(a.health) and finite(a.radiation) and finite(a.psy_health) and a.health>=.27 and a.radiation<=.2 and a.psy_health>=.5 and a:enemy_see_actor()==false,"actual safety state lost")
+ if not S.origin then S.origin={x=p.x,y=p.y,z=p.z};S.hp=a.health else local dx,dy,dz=p.x-S.origin.x,p.y-S.origin.y,p.z-S.origin.z;assert(dx*dx+dy*dy+dz*dz<.75*.75 and a.health>=S.hp-.005,"actual actor displaced/damaged");S.hp=math.max(S.hp,a.health)end
+end
+local function snapshot(a,label)
+ safety(a);local seen,rows={},{};local err=nil;local count=0;local bolt=false
+ local ok,why=pcall(function()a:iterate_inventory(function(_,o)
+  if err then return false end
+  local good,reason=pcall(function()
+   count=count+1;assert(count<=18 and o and type(o.id)=="function","native inventory bound exceeded")
+   local i=o:id();local sec=o:section();local so=server_object(i);local co=level.object_by_id(i)
+   if not so and sec=="bolt" and not bolt and i==id(a:item_in_slot(6)) and id(o:parent())==0 and o:clsid()==clsid.obj_bolt and co and co:id()==i and co:section()==sec and id(co:parent())==0 then bolt=true;return end
+   assert(not seen[i] and BASE[i]==sec and so and so.id==i and so.parent_id==0 and so:section_name()==sec and co and co:id()==i and co:section()==sec and id(co:parent())==0 and id(o:parent())==0,"native item custody mismatch "..i)
+   local c=o:condition();local sl=a:item_in_slot(o);local be=a:item_in_belt(i)
+   assert(finite(c) and c>=0 and c<=1.001 and type(sl)=="boolean" and type(be)=="boolean","native item placement/condition missing")
+   seen[i]=true;rows[#rows+1]=i..":"..sec..":"..tostring(sl)..":"..tostring(be)..":"..(ELIGIBLE[i] and string.format("%.6f",c) or "uncompared")
+  end)
+  if not good then err=reason;return false end;return true
+ end,a)end)
+ assert(ok and not err,"native iterator failed "..tostring(err or why));for i,s in pairs(BASE)do assert(seen[i],"missing original item "..i)end
+ assert(#rows==17 and (count==17 or count==18),"actual original ownership count incorrect");table.sort(rows)
+ local slots={};for n=0,31 do local o=a:item_in_slot(n);slots[#slots+1]=n==6 and (o and o:section()=="bolt" and "transient-bolt" or tostring(id(o))) or tostring(id(o))end
+ local flags={};for _,n in ipairs(FLAGS)do flags[#flags+1]=n.."="..tostring(a:has_info(n)) end
+ local money=a:money();assert(finite(money),"native money unavailable")
+ local sig=table.concat(rows,",").."|slots="..table.concat(slots,",").."|money="..money.."|flags="..table.concat(flags,",")
+ if not S.snapshot then S.snapshot=sig else assert(S.snapshot==sig,"native physical ownership/placement/eligible condition changed")end
+ emit("QUICKDRAG_ACTUAL_CUSTODY phase="..label.." "..sig)
+end
+local function warm_token()
+ local text=read(APP.."/op22_quickdrag_save.expect",256);if not text then return nil end
+ local frame_s,digest=text:match("^OP22_QUICKDRAG_SAVE_A01 (%d+) ([0-9a-f]+)$")
+ assert(frame_s and digest and #digest==64,"invalid runner native proof token")
+ local native=tonumber(frame_s);assert(native>=S.open_frame and native<=frame() and native-S.open_frame<=480,"native completion frame out of admitted window")
+ return native,digest
+end
+local function cold_prereq()
+ local text=read(APP.."/op22_quickdrag_cold.expect",256);if not text then return false end
+ local digest,n=text:match("^OP22_QUICKDRAG_COLD_A01 ([0-9a-f]+) (%d+)$")
+ assert(digest and #digest==64 and tonumber(n)>100000 and size(APP.."/savedgames/quickdrag_assigned.scop")==tonumber(n),"wrong actual cold input proof/size")
+ assert(not read(APP.."/op22_quickdrag.expect",256) and not size(APP.."/savedgames/quickdrag_seed.scop"),"driver trigger must be absent in cold alias")
+ S.cold_digest=digest;return true
+end
+local function step(a)
+ if S.phase=="waiting" then
+  if not game_ready(a) then return end
+  if MODE=="warm" then
+   assert(read(APP.."/op22_quickdrag.expect",256)==DRIVER_TOKEN and size(APP.."/savedgames/quickdrag_seed.scop")==3933410,"exact original warm trigger/seed size")
+   assert(not read(APP.."/op22_quickdrag_save.expect",256) and not size(APP.."/savedgames/quickdrag_assigned.scop"),"pre-existing completion token/output")
+  else
+   assert(MODE=="cold" and cold_prereq() and not size(APP.."/savedgames/quickdrag_cold_roundtrip.scop"),"exact verified warm input required")
+  end
+  assert(get_console():get_string("g_current_inventory")=="default_medium","actual inventory profile incompatible with fixture")
+  snapshot(a,"initial");emit("QUICKDRAG_NATIVE_OPEN_REQUEST mode="..MODE.." frame="..frame());S.open_frame=frame();phase("wait_inventory",15000,0);action_inventory();return
+ end
+ safety(a)
+ if now()>S.deadline then error("bounded phase timeout "..S.phase)end
+ if now()<S.next or frame()<S.minframe then return end
+ if S.phase=="wait_inventory" then
+  if not inventory_ui() then return end
+  emit("QUICKDRAG_ACTUAL_INVENTORY_ROOT mode="..MODE.." live_root=1 bag_geometry=1 frame="..frame());snapshot(a,"inventory_open")
+  if MODE=="warm" then phase("wait_driver",45000,0) else phase("capture",10000,500) end;return
+ end
+ if S.phase=="wait_driver" then
+  assert(inventory_ui(),"actual inventory lost while native driver pending")
+  local n,digest=warm_token();if not n then return end
+  S.driver_frame=n;S.trace_sha=digest;emit("QUICKDRAG_NATIVE_PROOF_TOKEN_ACCEPT frame="..n.." sha="..digest);snapshot(a,"native_driver_completed");phase("capture",10000,500);return
+ end
+ if S.phase=="capture" then
+  assert(inventory_ui(),"native inventory absent before capture")
+  local name=MODE=="warm" and "op22_quickdrag_assigned_inventory" or "op22_quickdrag_cold_inventory"
+  get_console():execute("screenshot "..name);emit("QUICKDRAG_ACTUAL_INVENTORY_CAPTURE mode="..MODE.." frame="..frame().." name="..name.." physical_SDL=0")
+  phase("close_inventory",10000,750);return
+ end
+ if S.phase=="close_inventory" then
+  assert(inventory_ui(),"inventory disappeared before native close");snapshot(a,"before_close");phase("wait_save",30000,500);action_inventory();return
+ end
+ if S.phase=="wait_save" then
+  if not save_ready(a) then return end;snapshot(a,"before_named_save")
+  if MODE=="warm" then assert(S.driver_frame and S.trace_sha,"native four-step PASS token absent")else assert(S.cold_digest,"verified cold input absent")end
+  local name=MODE=="warm" and "quickdrag_assigned" or "quickdrag_cold_roundtrip"
+  S.output=APP.."/savedgames/"..name..".scop";assert(not size(S.output),"pre-existing output")
+  emit("QUICKDRAG_NATIVE_NAMED_SAVE_REQUEST mode="..MODE.." frame="..frame().." name="..name.." original_can_save=1")
+  phase("published",30000,500);get_console():execute("save "..name);return
+ end
+ if S.phase=="published" then
+  local n=size(S.output);if not n or n<100000 then return end
+  if S.last_size~=n then S.last_size=n;S.next=now()+750;return end
+  snapshot(a,"after_named_save");emit("QUICKDRAG_NATIVE_SAVE_STABLE mode="..MODE.." bytes="..n.." frame="..frame().." raw_verifier_required=1 no_use=1")
+  S.done=true;S.phase="done";return
+ end
+ error("invalid runtime phase")
+end
+function tick(a)
+ if not guard() or S.done or S.failed then return end
+ if op22_quickdrag_autopause.failed() then fail("original autopause failed");return end
+ if not amk or amk.oau_watchdog~=0 then fail("fixture reached guarded actor update");return end
+ local f=frame();if f==S.last then return end;S.last=f
+ local ok,err=xpcall(function()step(a)end,(debug and debug.traceback)or tostring);if not ok then fail(err)end
+end

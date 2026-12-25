@@ -1,0 +1,15 @@
+diff --git a/src/xrUI/UITextureMaster.cpp b/src/xrUI/UITextureMaster.cpp
+--- a/src/xrUI/UITextureMaster.cpp
++++ b/src/xrUI/UITextureMaster.cpp
+@@ -69,8 +69,9 @@
+ bool CUITextureMaster::ApplyOp22HudAtlas(const Op22UIProfile& p)
+ {
+     CUIXml xml;
+-    const xr_string path = xr_string("ui\\") + Op22HudProfiles().XmlPath(p, "ui_hud.xml");
+-    if (!xml.Load(CONFIG_PATH, path.c_str())) return false;
++    xr_string directory = xr_string("ui\\") + Op22HudProfiles().XmlPath(p, "");
++    directory.pop_back(); // XmlPath appends the final separator; public Load supplies it.
++    if (!xml.Load(CONFIG_PATH, directory.c_str(), "ui_hud.xml")) return false;
+     const auto texture = Op22HudProfiles().TextureFor(p, xml.Read("file_name", 0, ""));
+     if (!texture.size()) return false;
+     xr_map<shared_str, TEX_INFO> next;

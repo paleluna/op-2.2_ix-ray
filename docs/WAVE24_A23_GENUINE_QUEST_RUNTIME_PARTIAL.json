@@ -1,0 +1,159 @@
+{
+  "test": "Wave24 a23 genuine native first quest attempt",
+  "status": "PARTIAL actual approach and native talk open; conversation closed before reviewed choices; official autotest PASS",
+  "pid": 23100,
+  "started_msk": "2026-12-24T13:41:08.9979197+03:00",
+  "ended_msk": "2026-12-24T13:44:40.9179290+03:00",
+  "elapsed_seconds": 211.9120676,
+  "exit_code": 0,
+  "natural_exit": true,
+  "stage_receipt_sha256": "fde7ca233aca41b3df368a3a10c98a09e017d7be8d795bc366571757c9be9c34",
+  "launch_receipt_sha256": "23074f17d723d4497fd3e2a112a6fbd4157133ee27340b8540e1ad03c911c136",
+  "args": "-fsltx fsgame_wave24_questprobe_a23.ltx -r2 -autotest -autotest_warmup 5400 -autotest_frames 300 -autotest_timeout 300 -autotest_hash -autotest_shot 150 -autotest_cmd rs_fps_limit 30;rs_main_menu_fps_limit 30;keypress_on_start 1;start server(all/single/alife/new) client(localhost)",
+  "fsgame_sha256": "48fc8a5044987264e67269f54daa2e53580e67fdb9d9d8d82e0b2520b91a87df",
+  "profile_initial_empty": true,
+  "log": {
+    "name": "ixray-2026.12.24-13.41.09-denis.log",
+    "bytes": 33085,
+    "sha256": "566926037633639b4a683273077e2198f5186a06026afef3bcfa4a11e611f888",
+    "lines": 740,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Started": [
+        378
+      ],
+      "Game Loading Timer: Finished for 13837 ms": [
+        715
+      ],
+      "[OP22 LOADING]": [
+        716
+      ],
+      "[autotest] frames=300 errors=0": [
+        737
+      ],
+      "[autotest] RESULT: PASS": [
+        740
+      ],
+      "FATAL ERROR": [],
+      "SCRIPT RUNTIME ERROR": [],
+      "STACK TRACE": []
+    }
+  },
+  "csv": {
+    "bytes": 20979,
+    "sha256": "cd3e365761086a5bf6aebd2cf03c8b3c933f6a13038f4a85dc703b27a3de7e39",
+    "rows": 300,
+    "first": {
+      "frame": "0",
+      "calc_ms": "0.2580",
+      "dump_ms": "0.4470",
+      "total_ms": "1.2140",
+      "calls": "513",
+      "verts": "228410",
+      "polys": "179079",
+      "static_dips": "135",
+      "hash": "75144980",
+      "frame_ms": "33.3230",
+      "device_frame": "5511"
+    },
+    "last": {
+      "frame": "299",
+      "calc_ms": "0.2420",
+      "dump_ms": "0.4670",
+      "total_ms": "1.3080",
+      "calls": "512",
+      "verts": "227922",
+      "polys": "178562",
+      "static_dips": "134",
+      "hash": "2ca352f1",
+      "frame_ms": "33.3160",
+      "device_frame": "5810"
+    }
+  },
+  "probe": {
+    "path": "op22_zvezquest_a23.probe",
+    "sha256": "527e52b8dabf9f971f5ffe831c641d8c318875b88c1040a9a2282caf8bf9a0df",
+    "native_navigation_requests": 113,
+    "last_navigation": "NAV_PROGRESS pulse=113 center=1.9951 moved=1.6486 ray=1.9610 target=6348",
+    "eligibility": "NATIVE_USE_ELIGIBLE npc=6348 center=1.9807 ray=1.9471 pulses=113",
+    "native_use": "ACTION_REQUEST name=kUSE action=41 dik=9 hold=false frame=1340",
+    "talk_open": "NATIVE_TALK_OPEN partner=6348 named_questions_answers=true",
+    "capture": "CHOICE_CAPTURE step=1 frame=1362 partner=6348",
+    "terminal": "ZVEZQUEST_DONE PARTIAL reason=native_talk_not_present native_use=true reviewed_choices=0 release_ok=true cleanup=0",
+    "reviewed_choices": 0,
+    "choice_files": 0
+  },
+  "story_observer": {
+    "path": "op22_a23_story.observe",
+    "sha256": "23d7da8dc2d0ff921fd6cb162e607cd77c1c0ee12202ba4bc3212e7197fe30c6",
+    "snapshot_count": 1,
+    "scope": "BEFORE_TALK only; no quest completion evidence",
+    "snapshot_head": [
+      "SNAPSHOT_BEGIN=BEFORE_TALK time=59174 frame=1340 level=l01_escape",
+      "info.x_first_run=true",
+      "info.global_dialogs=true",
+      "info.zvezdochet_talk_start=false",
+      "info.helping_fox=false",
+      "info.kordon_doctor_dialog_start=false",
+      "info.peshera_go=false",
+      "info.arhara_shaxter_start=false",
+      "info.encyclopedy=false",
+      "info.open_door_sidor=false",
+      "info.save_prohibited=false",
+      "info.teleport_started=false",
+      "info.biznes_remove_special_item=false",
+      "info.agroprom_military_case=false",
+      "task.storyline_eliminate_gunslinger=absent",
+      "item.device_pda=count=1 IDs=2:2:device_pda:device_pda0002:parent=0:client_present",
+      "item.snp_pda1=count=0 IDs=",
+      "item.medkit=count=0 IDs=",
+      "item.wpn_pm=count=0 IDs=",
+      "item.snotvornoe_tele=count=0 IDs="
+    ]
+  },
+  "dialogue_screenshot": {
+    "name": "ss_denis_12-24-26_13-42-11_(Кордон)_1.png",
+    "sha256": "c991bb8fd79f8a3002857b3abef0588b30fcb83d86b5f9290bf4a9bdef4fe665",
+    "bytes": 2382596,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "actual_visual": "Actual native dialogue open between Mеченый and Звездочёт; Привет and 3 numbered original choices visible, first Голова гудит... Где это я?, second Что можешь интересного рассказать?, third До встречи! No choice applied."
+  },
+  "renderer_captures": [
+    {
+      "name": "autotest_0000.tga",
+      "sha256": "68f8611b65515cf404a48a7403fe82a0387b05d4bf7f3c0766b2c79fcb774b8d",
+      "bytes": 8294418,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "name": "autotest_0150.tga",
+      "sha256": "9de081e685c19a421dea677e1f70e6203062e49dc6dbc505a14d4460c5ea55c2",
+      "bytes": 8294418,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    }
+  ],
+  "generated_saves": [
+    {
+      "name": "all.scop",
+      "sha256": "aef754a60048ca8bf30c911a023dbd9f4129feb135761a041b65740de4dc5f0e",
+      "bytes": 4089816
+    }
+  ],
+  "limits": [
+    "No reviewed choice was written or applied; dialogue closed before review response; reason not yet proven.",
+    "No first quest/post-dialogue F5 proof; only genuine initial all.scop persisted.",
+    "No test-only story states, direct infoportion writes, movement setters, CUA or physical input.",
+    "Do not retry until exact causal diagnosis; official frame smoke PASS not plot PASS."
+  ]
+}

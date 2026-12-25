@@ -1,0 +1,51 @@
+-- A47 cold absence/no replay control. No object creation, release, save or gameplay action.
+local APP="_appdata_ixray_wave25_restrictorprobe_a47cold"
+local SCRIPTS="_op22_wave25_restrictorprobe_scripts_a47cold"
+local CONFIG="_op22_wave25_restrictorprobe_configs_a47cold"
+local SID=32025047
+local MARK=APP.."/op22_restrictorprobe_a47cold.probe"
+local run={started=false,done=false,bad=false}
+local function norm(s)
+ if type(s)~="string" then return "" end
+ s=s:gsub("\\","/"):lower():gsub("/+$","");while s:sub(1,2)=="./" do s=s:sub(3)end;return s
+end
+local function guard()
+ local fs=getFS();local root=norm(fs:update_path("$fs_root$",""))
+ local function exact(n,rel)if not fs:path_exist(n) then return false end;local p=norm(fs:update_path(n,""));return p==rel or(root~="" and p==root.."/"..rel)end
+ return exact("$app_data_root$",APP) and exact("$game_saves$",APP.."/savedgames") and exact("$game_scripts$",SCRIPTS) and exact("$game_config$",CONFIG) and exact("$screenshots$",APP.."/screenshots") and exact("$logs$",APP.."/logs") and exact("$game_settings$",APP.."/settings") and save_extension()==".scop"
+end
+local function emit(s)assert(guard(),"cold A47 alias");local f=assert(io.open(MARK,"a"));f:write(s.."\n");f:close()end
+local function finish(pass,why)if run.done then return end;run.done=true;emit("A47_COLD_DONE "..(pass and "PASS" or "PARTIAL").." reason="..why.." frame="..device().frame.." no_save=true")end
+function on_enter(actor,zone)run.bad=true;if guard() then emit("A47_COLD_UNEXPECTED_REPLAY_ENTER id="..tostring(zone and zone:id()));finish(false,"completed_effect_replayed")end end
+function on_exit(actor,zone)run.bad=true;if guard() then emit("A47_COLD_UNEXPECTED_REPLAY_EXIT id="..tostring(zone and zone:id()));finish(false,"completed_effect_replayed")end end
+function abort(a)if run.started and guard() and not run.done then finish(false,"actor_destroy_before_observation")end end
+local function token()
+ local f=assert(io.open(APP.."/a47_expected.txt","r"),"sealed exact token missing");local s=f:read("*a");f:close()
+ local k,d=s:match("^A47 (%d+) ([a-f0-9]+)%s*$");local n=tonumber(k);assert(n and n>2 and n<65535 and d and #d==64,"invalid exact token");return n
+end
+local function ready(a)
+ return level.present() and level.name()=="l01_escape" and a and a:id()==0 and a:alive() and db and db.actor and db.actor:id()==a:id() and game_is_running() and app_ready() and device().precache_frame==0 and not device():is_paused() and level.is_ui_shown() and not level.main_input_receiver() and not game.has_active_tutorial() and not a:is_talking()
+end
+local function step(a)
+ if run.done or not guard() then return end
+ if not run.started then run.started=true;run.begin=device().dwtime_continual;run.id=token();emit("A47_COLD_BEGIN exact_released_id="..run.id.." read_only=true")end
+ if device().dwtime_continual-run.begin>90000 then finish(false,"readiness_timeout");return end
+ if run.bad or op22_a47cold_autopause.failed() then finish(false,"unexpected_replay_or_pause");return end
+ if not op22_a47cold_autopause.completed() then op22_a47cold_autopause.gameplay_ready(a);return end
+ if not ready(a) or not Timer or Timer:has("no_save") or a:has_info("save_prohibited") then run.stable=nil;return end
+ if not run.stable then run.stable=device().frame;return end
+ if device().frame-run.stable<180 then return end
+ local count,marked,scanned=0,0,0
+ alife():iterate_alife_objects(function(o)
+  scanned=scanned+1;assert(scanned<=65536,"registry bound")
+  if o and o.id==run.id then count=count+1 end
+  if o and o:section_name()=="space_restrictor" then local ini=o:get_ini_lua_string();if type(ini)=="string" and ini:find("op22_restrictorprobe_a47.",1,true) then marked=marked+1 end end
+ end)
+ assert(not server_object(run.id) and not level.object_by_id(run.id) and not story_object(SID) and count==0 and marked==0 and not db.storage[run.id] and not db.zone_by_name[string.format("space_restrictor%04d",run.id)],"released native ID or fixture marker present/reused")
+ emit("A47_COLD_NATIVE_ABSENCE_PASS id="..run.id.." server=false client=false story=false registry_ids=0 markers=0 no_effect_replay=true")
+ finish(true,"same_released_id_absent_no_replay")
+end
+function tick(a)
+ if not guard() or run.done then return end
+ local ok,e=pcall(step,a);if not ok then pcall(finish,false,tostring(e):gsub("[\r\n]"," ")) end
+end

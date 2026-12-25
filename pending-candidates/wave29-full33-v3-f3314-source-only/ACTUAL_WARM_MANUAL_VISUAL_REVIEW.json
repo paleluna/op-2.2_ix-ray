@@ -1,0 +1,68 @@
+{
+  "case": "F33-14",
+  "mode": "warm",
+  "reviewer": "max_trade_native",
+  "scope": "Actual Overhaul Light authored minimal HUD; status HP/armor/radiation intentionally offscreen via original source, not a missing-widget defect. Actual Default Medium unchanged, original callback lifecycle only.",
+  "captures": [
+    {
+      "label": "baseline_hud",
+      "sha256": "0714427afda09bfcacbcb7743825d8ef2c72571c4b2cac0c610123a4e14fc6d5",
+      "visual_reviewed": true,
+      "visual_observation": "Default HUD ornate top-left map, refs, lower bars and ammo."
+    },
+    {
+      "label": "baseline_inventory",
+      "sha256": "a930db995de2fa57918e87a1b5bf75ab99b654eea39ebe3435b3be426c25b5f8",
+      "visual_reviewed": true,
+      "visual_observation": "Default Medium wide lower bag, left actor vertical health/status and center equipment."
+    },
+    {
+      "label": "cancel_hud_preview",
+      "sha256": "6fb21b598cd3fbddd195951056221982c4ee3c6b46c132b7d41c944314208eaf",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original Overhaul Light preview selected."
+    },
+    {
+      "label": "cancel_inventory_preview",
+      "sha256": "80a9e10ca8845b94aa31d52440ad32e1e3e9da427dca5ea43854c19ed7bdd956",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original unchanged Default Medium preview selected."
+    },
+    {
+      "label": "cancel_hud",
+      "sha256": "e51c78a18ef2a404a90a00ba4b98f3a54f1234c8ec03aa6b55a1d8689d49d105",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel retains default ornate HUD and ammo."
+    },
+    {
+      "label": "cancel_inventory",
+      "sha256": "eeddc5f360ccb0293dbe141127acffbed3f1416de0f37fb2e55460cfdc5c8032",
+      "visual_reviewed": true,
+      "visual_observation": "Cancel retains original Default Medium wide bag and custody visuals."
+    },
+    {
+      "label": "apply_hud_preview",
+      "sha256": "e57a7a8942720a072daa88d9a34235f0530a357d7675d93ffe77909a1209a6dd",
+      "visual_reviewed": true,
+      "visual_observation": "Reselected Overhaul Light preview with intentional absent HP frame."
+    },
+    {
+      "label": "apply_inventory_preview",
+      "sha256": "2bde6d60d40864e55049619bdad071098d4e21a6b9ec044b55b138df22d8a65b",
+      "visual_reviewed": true,
+      "visual_observation": "Reselected Default Medium original inventory preview."
+    },
+    {
+      "label": "apply_hud",
+      "sha256": "b5b96c77cfaddc9b77626a56e26ef4dce17070cca5ba802e1715e6e5ef760884",
+      "visual_reviewed": true,
+      "visual_observation": "Actual minimal Overhaul Light top-left map yellow08:23; lower-left five refs, right2/15 readable; authored HP/armor/rad offscreen absent."
+    },
+    {
+      "label": "apply_inventory",
+      "sha256": "39b777d9c964273af573222977064aac0229ffca663f326e546c81025eaddfb3",
+      "visual_reviewed": true,
+      "visual_observation": "Actual original unchanged Default Medium visual wide bottom bag, vertical red/green bars, center equipment, 7.5/80 and40 RU."
+    }
+  ]
+}

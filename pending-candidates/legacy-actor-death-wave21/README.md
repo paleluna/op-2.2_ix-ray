@@ -1,0 +1,3 @@
+# Legacy actor death (unpromoted)
+
+Original decompiled `FUN_18082fb80` directly emits GE_DIE; `FUN_1807f5af0` calls game_over. IX intercepts single-player actor death and returns after AVO actor_before_death callback. OP active 704 scripts do not register that callback, causing no native death event. Independent default-false compatibility option permits native event only when no real registered callback after holder detach. No kill/quest injection or direct tutorial call. Exact extracted MSVC release-style model 19 cases passes; full native build and ordinary natural death runtime required. See manifests and verifier.

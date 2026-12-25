@@ -1,0 +1,77 @@
+{
+  "status": "PENDING_WAVE25_NORMAL_NEW_ALIAS_A43_COLD_PASS_AND_ROOT_GO_REQUIRED",
+  "source_promotion_plan_sha256": "9ade48cc8b819379a5f64cfd0faad3ad01309a6ea608bb19889a877b478bbce5",
+  "source_v2_manifest_sha256": "9d11ed108183b1849179200de8ca4868325085b50cf055a31cbb90a583456631",
+  "aliases": {
+    "app": "_appdata_ixray_wave25_normal_a01",
+    "scripts": "_op22_wave25_normal_scripts_a01",
+    "config": "_op22_wave25_normal_configs_a01",
+    "fsgame": "fsgame_wave25_normal_a01.ltx"
+  },
+  "scripts": {
+    "source": "_op22_wave23_npcprobe_scripts_a13",
+    "count": 704,
+    "canonical_before": "b07ceaf05a38242b9fc9a01ae02bc9c2402bb554f1a6dba9403d78a40f48f5b1",
+    "canonical_after": "ce63d094cef56fba9b9ceb92839cb8394220efaf4c1a7b1fcb246869368377d2",
+    "exact_delta": [
+      {
+        "target": "binders/bind_restrictor.script",
+        "before": "f7c6a8e9ef4f67517dcff68eee664c2af882d1c52655e892be1e5cd79d4fa1c5",
+        "after": "667b7897184500022f6ed2cf4cd0a621dc534442c26dcbfc10ec71fa96a0b75c",
+        "postimage": "bind_restrictor.postimage.script"
+      },
+      {
+        "target": "xr_logic.script",
+        "before": "098fee48bf44ccdeedba41ba7864771affb7926a93b5867a8c6854167edc9a66",
+        "after": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b",
+        "postimage": "xr_logic.postimage.script"
+      }
+    ]
+  },
+  "configs": {
+    "source": "_op22_wave24_safeuiprobe_configs_a19",
+    "count": 5270,
+    "canonical_before": "753f437c6ac8c82836021fcfdec9aead40e066356ab04f904c6bb7184e6d8271",
+    "canonical_after": "4c73a5dba5f22ff1a7e13383ef9200ebdcc3c0d2cfe1927c59d47400b385edd3",
+    "exact_delta": [
+      {
+        "target": "ui/ui_movies.xml",
+        "before": "c666a6d5675323dc0d5422f4b406ff8f0be38d1622c941ed8ecb67c39ee863c7",
+        "after": "9132f50b29600b093cfe468d35f70799b105ffdbdf8f844d7b8e64989cccb44f",
+        "postimage": "ui_ui_movies.xml.postimage",
+        "reason": "verified full authored intro"
+      },
+      {
+        "target": "op22_params.ltx",
+        "before": "e33e3108ac56df24cac5e8a56eeec77c23f694722cfc364f61f626908b1e0f41",
+        "after": "f46c0b94fb18a00c53db754d17b3031ede236707b832b23a25e0d7255d6eaaaf",
+        "postimage": "op22_params.ltx.postimage",
+        "reason": "pristine game=0; remove test-only accumulated counter"
+      },
+      {
+        "target": "system.ltx",
+        "before": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+        "after": "5e41938433474a3d27d1cebd112c7b341edd9daafe587d9f74ee8b0a4630cbfb",
+        "postimage": "system.ltx.postimage",
+        "reason": "remove explicitly test-only health diagnostic flag; append one new functional opt-in, keep all prior compat flags"
+      }
+    ],
+    "talk_16_original_sha256": "b766b5f90e38d9ef6489022fc6ef2a405f31cac041c0fbed19226e385ce1a450",
+    "normal_config_patch_sha256": "a9d7d4cd2d6cc45e17f4e7ba4c5d90659f1a7de1dbde721a7aa8465b76f58b21"
+  },
+  "fsgame": {
+    "source": "fsgame_wave24_safeuiprobe_a19.ltx",
+    "before": "811980b78751e6f3953e6af5c9c0c366be4db89a305cf4d7e7375a785a06d75d",
+    "after": "ef6ab573df72de64bcdad449bc68284068fb9320c7d035e1ecf4a6f2f3a924f1"
+  },
+  "bin": "bin_ixray_wave24_safeui_candidate_a19",
+  "bin_hashes": {
+    "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+    "xrEngineCore.dll": "0d57c0f22be5b137fe61c3ea6bfe92916c9b9929e7e0684c5d3de977c0b888fd",
+    "xrGame.dll": "25c920542b5aa9eba9791d13c86dae1824ed654e65dd3965d0e1f24543554ff3"
+  },
+  "prior_patch_inventory_sha256": "f651d2242a28ef6c04c9474e056d25a6bf470dee1021f650dafa45d370f79667",
+  "pending_repo_manifest_sha256": "6b0b9962298690ff83f9bfea406f469231531d7186771dd9ec74ea265fa25118",
+  "stage_pending": true,
+  "scope": "New isolated normal clone only. No test hooks, no saved game copied or generated; all prior old aliases and shared DEV/original untouched. Full normal intro, pristine prior counter, omit health diagnostic-only logging, existing functional flags unchanged, new gate true only isolated config. No production promote/launch before root after A43 cold PASS."
+}

@@ -1,0 +1,541 @@
+{
+  "status": "ACTUAL_FULL33_SPECIAL_ATLAS_NATIVE_AND_VISUAL_COMPLETE_ACROSS_V3_UNAFFECTED_AND_V4_ORACLE",
+  "matrix_sha256": "4b32049ed6f666809ae502e577f2a7b098c64cfa72dbd3a9fd3e30f083fd5794",
+  "matrix_source_sha256": "a2b544c1149d51fd3f0bc06517b44fddadb4ebf971c96d299b498d959cd70a8c",
+  "native_exact_distinct_slots_both_phases": 35,
+  "fully_visual_verified_distinct_slots_both_phases": 35,
+  "native_exact_individual_observations": 301,
+  "expected_total_distinct_slots": 35,
+  "expected_zero_slots": 34,
+  "expected_positive_original_OOB_slots": 1,
+  "remaining_native_cases": [],
+  "partial_visual_cases": [],
+  "coverage": {
+    "asket_v2": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    },
+    "heroin_zero_v2": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    },
+    "modern": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    },
+    "oracle_new": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    },
+    "overhaul": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    },
+    "overhaul_2": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    },
+    "overhaul_light": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    },
+    "stalker_shoc": {
+      "warm": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      },
+      "cold": {
+        "native_exact": true,
+        "visual_event": "ACTUAL_PHASE_PASS"
+      }
+    }
+  },
+  "scope": "All 35 exact authored exceptional atlas slots read from real native registries, 34 zeros and one original OOB. Prior V3 Oracle visual partial preserved, corrected V4 Oracle visual PASS. 301 observations including historical V3 partial; 245 latest approved. No physical input, full game states, or message constructor claim. Both message proofs still separate.",
+  "v4_oracle_correction_native_and_visual": [
+    {
+      "case": "F33-11",
+      "profile": "oracle_new",
+      "phase": "warm",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "V4 actual Oracle clock visible and legible after original navigation draw order, previous V3 blank; exact native 82 atlas rows including zero placeholders, same ammo/control layout and Project X Dark. Actual Default gate-on baseline/Cancel unchanged. No physical input claim.",
+      "visual_receipt": {
+        "bytes": 25964,
+        "path": "docs/WAVE29_FULL33_V4_F3311_WARM_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "9be3998853b92665939cb5bad58b0a1e826b716c8835bc90c7c49be8a8036fa0"
+      },
+      "native_receipt": {
+        "bytes": 12555,
+        "path": "docs/WAVE29_FULL33_V4_F3311_WARM_NATIVE_CANCEL_APPLY_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "4eb3d3c489c6696c2d43ae56f4a15ec66f5659710f24e3443dbf1ae5f006636a"
+      },
+      "probe_archive": {
+        "bytes": 66609,
+        "path": ".local/reports/runtime/wave29-full33-v4-f3311-warm-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "458966c1d898bf8e0d78bb46f008255784cfd4c0b3280b3e00ceb0a82bf57258"
+      },
+      "actual_target_observations": 2,
+      "actual_special_rows": 16,
+      "samples": [
+        {
+          "frame": 766,
+          "phase": "menu_return",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 782,
+          "phase": "world_after_apply",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "F33-11",
+      "profile": "oracle_new",
+      "phase": "cold",
+      "visual_event": "ACTUAL_PHASE_PASS",
+      "visual_scope": "V4 actual same committed Oracle New/Project X Dark on fresh cold process; original yellow clock visible and legible, objective union0\u2192206 vs V3 blank. Map, red HP, ammo and refs unchanged. Actual Default gate-on restoration unaffected. No physical input claim.",
+      "visual_receipt": {
+        "bytes": 21996,
+        "path": "docs/WAVE29_FULL33_V4_F3311_COLD_ACTUAL_VISUAL_RAW_CFG_VERIFIED.json",
+        "sha256": "909cdbf3a4fbe85146640ad124727c5d1ab4fa45035ccca79e9e7440147bf821"
+      },
+      "native_receipt": {
+        "bytes": 15028,
+        "path": "docs/WAVE29_FULL33_V4_F3311_COLD_NATIVE_PERSIST_RESTORE_ATLAS_RAW_CFG_PASS.json",
+        "sha256": "435a3d42688c538637496c21dc84ce8461d6fbe35c4c9fe3b53faf8813943680"
+      },
+      "probe_archive": {
+        "bytes": 106779,
+        "path": ".local/reports/runtime/wave29-full33-v4-f3311-cold-a01-evidence/op22_uiprofile_p0.probe",
+        "sha256": "93f9fbc5e49902665353628279dd79eee688d94afb238d5e0131fefaa7447e40"
+      },
+      "actual_target_observations": 5,
+      "actual_special_rows": 40,
+      "samples": [
+        {
+          "frame": 134,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 150,
+          "phase": "world_start",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 341,
+          "phase": "hud_choose",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 396,
+          "phase": "inv_choose",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "frame": 440,
+          "phase": "resolve",
+          "atlas_path": "op22_skin/huds/oracle_new/textures/ui/ui_hud",
+          "actual_special_rects": {
+            "ui_hud_frame_patron": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_map_counter": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_car": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_armor": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_health": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_shkala_rad": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_stamina_full": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ui_hud_icon_PDA": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "prior_v3_evidence": {
+    "path": "pending-candidates/wave29-full-roster-qualification-plan/FULL33_V3_ACTUAL_ATLAS_EXCEPTIONS_NATIVE35_VERIFIED.json",
+    "sha256": "ce80ebb5908b72fa0bd86d4293dd0500c80edb2fa5d5aa570839c280951d1547"
+  },
+  "native_exact_individual_observations_latest_pass_selection": 245,
+  "verifier_sha256": "127ff3046ff9a2b5fdd87a959d0ec4d5dc51328cb290baf6f9714c37bcac3182"
+}

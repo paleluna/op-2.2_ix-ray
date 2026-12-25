@@ -1,0 +1,56 @@
+--- a/autopause.script
++++ b/autopause.script
+@@ -140,6 +140,7 @@
+ 		mm.tmr:start()
+ 		console:hide()
+ 	end
++	op22_a34_autopause.menu_tick(mm)
+ end
+ function mm_on_kbd(mm,dik, keyboard_action)
+ 	if keyboard_action == ui_events.WINDOW_KEY_PRESSED then
+--- a/___ixr_engine_callbacks.script
++++ b/___ixr_engine_callbacks.script
+@@ -12,6 +12,7 @@
+ ------------------------------------------------------------------------------------------------------
+ function on_frame()
+ 	if ixr_framework then ixr_framework.get_framework().on_frame() end
++	op22_a34_autopause.frame_tick()
+ end
+ 
+ -- called when an inventory item is eaten/used
+--- a/binders/bind_actor.script
++++ b/binders/bind_actor.script
+@@ -362,6 +362,7 @@
+ 	end
+ 	amk.oau_watchdog = 0
+ 	amk.oau_reason=""
++	op22_a34_safe_storage.tick(self.object)
+ end
+ 
+ -- Апдейт 200 мс
+--- a/nsafe/safe_storageviewer.script
++++ b/nsafe/safe_storageviewer.script
+@@ -67,6 +67,7 @@
+ 	give_info("save_prohibited")
+ 	give_info("ui_rukzak")
+ 	--log("open "..self.binderObject.storageID)
++	op22_a34_safe_storage.viewer_open(self)
+ end
+ 
+ function StorageViewer:GetDataSize(data_table)
+@@ -703,6 +704,7 @@
+ 
+ --итем хранилище->актор
+ function StorageViewer:StartTransferStorageToActor()
++	op22_a34_safe_storage.callback_entry(self,"withdraw")
+ 	local selectedIndex=self.storage_inv.list:GetSelectedItem()
+ 	local selectedItem=self.storage_inv.list:GetItem(selectedIndex)
+ 	if selectedItem==nil or selectedItem.separator then
+@@ -793,6 +795,7 @@
+ 
+ --итем актор->хранилище
+ function StorageViewer:StartTransferActorToStorage()
++	op22_a34_safe_storage.callback_entry(self,"deposit")
+ 	local selectedIndex=self.actor_inv.list:GetSelectedItem()
+ 	local selectedItem=self.actor_inv.list:GetItem(selectedIndex)
+ 	if selectedItem==nil or selectedItem.separator then

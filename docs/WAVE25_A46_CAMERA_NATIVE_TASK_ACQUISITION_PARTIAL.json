@@ -1,0 +1,184 @@
+{
+  "test": "Wave25 A46 corrected intro-stable representative actual camera acquisition/readiness",
+  "status": "PARTIAL original intro stable, one actual native camera and original natural tasks verified; actual binder update/slot activation unobserved, no show/hide callback verdict; official smoke 300/0 natural exit0",
+  "manifest_sha256": "3f8f1bfe168b241b63bcffdea825a1136eb2606fc62bb02eabc792f984627259",
+  "stage_receipt_sha256": "b40a2a4235dc0c2f1e5eae0ee852818a70ef9c3b1ae4059af1957a2d67a7b2c9",
+  "launch_receipt_sha256": "0a303f390c159f581ce8bb2415ba614fcec2e60e39542b1ce4c0463f4b92a0d0",
+  "run_status_sha256": "6d4bdcfe0edc0c9c6d95aa4ac1055d95a2d2f6104ba8fc7e3e693950814f2b9d",
+  "native_run": {
+    "pid": 20964,
+    "started": "2026-12-24T15:34:20.1467992+03:00",
+    "finished": "2026-12-24T15:36:12.8370785+03:00",
+    "elapsed_seconds": 112.6902793,
+    "exit_code": 0,
+    "natural_exit": true,
+    "launch_sha256": "0a303f390c159f581ce8bb2415ba614fcec2e60e39542b1ce4c0463f4b92a0d0",
+    "remaining_engine_pids": [],
+    "save_files": [
+      {
+        "name": "\u0424\u043e\u0442\u043e \u0430\u043d\u043e\u043c\u0430\u043b\u0438\u0439.dds",
+        "bytes": 65664,
+        "sha256": "e2bd0a128948cd0c1bba3ac862326a72fbfd66fcfa667b8c4f7f968f71d17b49"
+      },
+      {
+        "name": "\u0424\u043e\u0442\u043e \u0430\u043d\u043e\u043c\u0430\u043b\u0438\u0439.scop",
+        "bytes": 3892149,
+        "sha256": "97bdd094609e04d95de58423a62dab9f9a1e1c556a92e1afbfa641cd5c030eb4"
+      },
+      {
+        "name": "all.scop",
+        "bytes": 4089242,
+        "sha256": "353b7cd39f3db32c9726be9bf1896a8cdde70e2cf14e0457f7379d0a6c2b9264"
+      }
+    ]
+  },
+  "log": {
+    "name": "ixray-2026.12.24-15.34.20-denis.log",
+    "bytes": 33002,
+    "sha256": "150f937cc10c8ef7b6dbcdfc7f369e4478f85533fab047c6b703220eb9105880",
+    "lines": 737,
+    "markers": {
+      "Loading DLL: xrRender_R2": [
+        22
+      ],
+      "Game Loading Timer: Finished for 14369 ms": [
+        712
+      ],
+      "[OP22 LOADING]": [
+        713
+      ],
+      "36880 objects are successfully saved": [
+        484
+      ],
+      "32727 objects are successfully saved": [
+        726
+      ],
+      "[autotest] frames=300 errors=0": [
+        734
+      ],
+      "[autotest] RESULT: PASS": [
+        737
+      ],
+      "FATAL ERROR": [],
+      "[LUA] Error:": [],
+      "SCRIPT RUNTIME ERROR": []
+    }
+  },
+  "csv": {
+    "name": "autotest.csv",
+    "bytes": 20980,
+    "sha256": "208d57ed02b6c249dc629f8a99398bc7beed704f571b19584ea79fd5396964d2",
+    "rows": 300
+  },
+  "probe": {
+    "name": "op22_cameraprobe_a46.probe",
+    "bytes": 16359,
+    "sha256": "c6109a0f3aab66b559da00683d603e459cd1c24b2b7c5f54b34c78f8ced64d21",
+    "lines": [
+      "CAMERAPROBE_BEGIN synthetic_camera_prerequisite_only=true no_fire=true",
+      "WAIT_ORIGINAL_INTRO frame=55 alive=true running=true app_ready=true precache=57 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=false intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=56 alive=true running=true app_ready=true precache=56 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=false intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=60 alive=true running=true app_ready=true precache=53 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=true run_timer=false quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=84 alive=true running=true app_ready=true precache=29 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=true run_timer=false quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=113 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=true run_timer=false quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=143 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=173 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=203 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=232 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=262 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=292 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=322 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=352 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=382 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=412 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=442 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=472 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=502 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=532 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=562 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=592 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=622 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=652 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=682 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=712 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=742 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=772 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=802 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=832 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=862 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=892 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=922 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=952 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=982 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=1011 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "WAIT_ORIGINAL_INTRO frame=1041 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=false receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=true quiet=true keys_clear=true",
+      "ORIGINAL_INTRO_COMPLETE_STABLE frame=1132 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "SYNTHETIC_OBJECT_PREREQUISITE actual_native_camera_id=39222 parent=0 original_section=wpn_fot inventory_slot2_required=true",
+      "BINDER_NET_SPAWN actual_camera=39222",
+      "NATIVE_STATE_READBACK camera=39222 state=6 frame=1133 where=actor_update phase=spawn_wait",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1133 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1161 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1191 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1221 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1242 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1272 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1302 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1332 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1362 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1392 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1422 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1452 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1483 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1513 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1543 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1573 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1603 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1633 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1662 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "WAIT_ACTUAL_CAMERA_AND_TASKS frame=1692 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "FINAL_READINESS frame=1719 alive=true running=true app_ready=true precache=0 paused=false tutorial=false hud=true receiver=false talking=false actor_cant_move=false paused_on_load=false intro_done=true intro_retry=false run_timer=false quiet=true keys_clear=true",
+      "FINAL_AUTHOR_TASK foto_start=true original_tasks=true outcomes_unchanged=true",
+      "CAMERAPROBE_DONE PARTIAL reason=camera_slot_binder_or_original_photo_task_not_observed camera=39222 spawn=true update=false native_showing=false native_hidden=false callback_showing=0 callback_hidden=0 flags_same=true release_ok=true cleanup=0 no_fire=true"
+    ]
+  },
+  "saves": [
+    {
+      "name": "all.scop",
+      "bytes": 4089242,
+      "sha256": "353b7cd39f3db32c9726be9bf1896a8cdde70e2cf14e0457f7379d0a6c2b9264"
+    },
+    {
+      "name": "\u0424\u043e\u0442\u043e \u0430\u043d\u043e\u043c\u0430\u043b\u0438\u0439.dds",
+      "bytes": 65664,
+      "sha256": "e2bd0a128948cd0c1bba3ac862326a72fbfd66fcfa667b8c4f7f968f71d17b49"
+    },
+    {
+      "name": "\u0424\u043e\u0442\u043e \u0430\u043d\u043e\u043c\u0430\u043b\u0438\u0439.scop",
+      "bytes": 3892149,
+      "sha256": "97bdd094609e04d95de58423a62dab9f9a1e1c556a92e1afbfa641cd5c030eb4"
+    }
+  ],
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "bytes": 8294418,
+      "sha256": "d40fea8ec806ea184455d267e2c495097fe5d7df801ecd9e90dcf6a053e073f5"
+    },
+    {
+      "name": "autotest_0150.tga",
+      "bytes": 8294418,
+      "sha256": "9d4f2027f358b677d0aa9adc6c9463bccda66e4e9a2ae17383c4d1a9472894f0"
+    }
+  ],
+  "confirmed_actual_execution": [
+    "Fresh isolated FAST original intro completion: stable frame1132, HUD true/receiver false/no pause/no retry/no run timer, actor quiet and keys clear.",
+    "One explicitly synthetic native authored camera id39222 parent0, native BINDER_NET_SPAWN and native hidden state6 readback frame1133.",
+    "Natural original photo-start and original tasks true (no manual flags or photo outcomes). Actual authored \u0424\u043e\u0442\u043e \u0430\u043d\u043e\u043c\u0430\u043b\u0438\u0439.scop autosave native32727 objects and initial all.scop native36880.",
+    "Terminal after waiting original task/slot/binder gate, binder update false, show/hide states and handlers not observed, release cleanup0 no Fire; no engine error."
+  ],
+  "limits": [
+    "No native camera equip/unequip dispatch performed, no actual showing state4 or original binder update after actions, hence cannot claim missing native callback or fix.",
+    "No photo outcome or campaign progression beyond natural task pickup. No physical SDL or original/full story claim.",
+    "This fixture is Wave25 base (pure prior restrictor fix); normal Wave25 and Wave26 a01 remain pristine; original/reference unchanged."
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "test": "Wave23 a11 safe UI synthetic fixture",
+  "status": "INCONCLUSIVE_SYNTHETIC_UI_NOT_REACHED; OFFICIAL_AUTOTEST_PASS",
+  "launch": "2026-12-24T12:47:24.3242280+03:00",
+  "pid": 9188,
+  "end": "2026-12-24T12:47:53.5028776+03:00",
+  "elapsed_seconds": 29.1765024,
+  "exit_code": 0,
+  "arguments": "-r2 -fsltx fsgame_wave23_safeuiprobe_a11.ltx -autotest -autotest_frames 720 -autotest_warmup 100 -autotest_timeout 180 -autotest_hash -autotest_shot 60 -autotest_cmd start server(cave_probe/single/alife/load) client(localhost)",
+  "stage_receipt_sha256": "fdce3a17529743cbb35c5a5c6ebf4c2484318d8c92bdcfcb43dfb8274a472b96",
+  "fsgame_sha256": "f4faadfed7cc4b8ebc3fe353fa0df3e9d1b795fea594c47596dd3f65d212da4a",
+  "xrGame_sha256": "25c920542b5aa9eba9791d13c86dae1824ed654e65dd3965d0e1f24543554ff3",
+  "xrEngine_sha256": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+  "seed_sha256_after": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634",
+  "seed_bytes_after": 3939958,
+  "seed_unchanged": true,
+  "log": {
+    "relative_path": "_appdata_ixray_wave23_safeuiprobe_a11\\logs\\ixray-2026.12.24-12.47.25-denis.log",
+    "sha256": "58e70af71de70dc87193d4048fda6c57792f194706dd453eea652f2a6195f4f6",
+    "bytes": 35815,
+    "markers_lines": {
+      "Game cave_probe is successfully loaded": [
+        480
+      ],
+      "Game Loading Timer: Started": [
+        374
+      ],
+      "Game Loading Timer: Finished": [
+        674
+      ],
+      "End of synchronization": [
+        369,
+        673,
+        799
+      ],
+      "~ [autotest] frames=720 errors=0": [
+        808
+      ],
+      "~ [autotest] RESULT: PASS": [
+        811
+      ]
+    },
+    "fatal_field_counts": {
+      "FATAL ERROR": 0,
+      "SCRIPT RUNTIME ERROR": 0,
+      "STACK TRACE": 0
+    }
+  },
+  "probe": {
+    "relative_path": "_appdata_ixray_wave23_safeuiprobe_a11\\op22_safe_ui_wave23_a11.probe",
+    "sha256": "7aa660aca975db5f27ee40164e844533b8d0dd6e3d0870d7c95a491bafa5473a",
+    "bytes": 93,
+    "markers": [
+      "OP22_SAFE_UI_SESSION=wave23_a11",
+      "[OP22-SAFE-UI] MODULE_LOADED",
+      "[OP22-SAFE-UI] MODULE_LOADED"
+    ],
+    "missing": [
+      "PASS_PROGRESS",
+      "PASS_LIST",
+      "PASS_RECT",
+      "PASS_CLIPPER_STATE",
+      "CAPTURE_PHASE CLIPPED_BEGIN",
+      "CAPTURE_PHASE UNCLIPPED_END",
+      "CAPTURE_PHASE CLIPPED_RETURN",
+      "PASS_NATIVE_SAFE_UI_BINDINGS",
+      "CLOSED reason=complete"
+    ],
+    "verdict": "NOT REACHED"
+  },
+  "csv": {
+    "relative_path": "_appdata_ixray_wave23_safeuiprobe_a11\\logs\\autotest.csv",
+    "sha256": "53ec8a7b2d9509b73fab7fc1ff917596e9e16a66892df55edf867b827719237f",
+    "rows": 720,
+    "first_device_frame": 211,
+    "last_device_frame": 972
+  },
+  "captures": [
+    {
+      "name": "autotest_0000.tga",
+      "sample_index": 0,
+      "device_frame": 211,
+      "render_hash": "20b291b2",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "a6f18c114dea3afd369a283010e282f40dc58b7d5e71ad5f0ca75552515e2f5a",
+      "visual_test_fixture_present": false
+    },
+    {
+      "name": "autotest_0060.tga",
+      "sample_index": 60,
+      "device_frame": 271,
+      "render_hash": "7eb60aa9",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "94479c7f8b4c2c179271a341072bc46f941000a862b6b2119e81c2665af7808c",
+      "visual_test_fixture_present": false
+    },
+    {
+      "name": "autotest_0120.tga",
+      "sample_index": 120,
+      "device_frame": 331,
+      "render_hash": "e04f816e",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "19660f5eddf646541819eba174e4e1c3e028e798452bc8b4f43369a11d489fd5",
+      "visual_test_fixture_present": false
+    },
+    {
+      "name": "autotest_0180.tga",
+      "sample_index": 180,
+      "device_frame": 391,
+      "render_hash": "c8011fd0",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "042f77acdecbd54afabf5b5e1b0346f7d883c5748e2baae8a3bfb7e998bc9650",
+      "visual_test_fixture_present": false
+    },
+    {
+      "name": "autotest_0240.tga",
+      "sample_index": 240,
+      "device_frame": 493,
+      "render_hash": "d20dd57b",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "b23bd45fb7424debb25a9dc84e46df96925315e9e07785393dcbefb25f8bed40",
+      "visual_test_fixture_present": false
+    },
+    {
+      "name": "autotest_0300.tga",
+      "sample_index": 300,
+      "device_frame": 553,
+      "render_hash": "cf7ae700",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "c9143941556a8199a295fa03950070e87a18f50f14bbb68b65f664de12709279",
+      "visual_test_fixture_present": false
+    },
+    {
+      "name": "autotest_0360.tga",
+      "sample_index": 360,
+      "device_frame": 613,
+      "render_hash": "9a192ce4",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "4be81c774c4d0fbd98826a0acea87970d3b7133fdefaf802af3d80e9ad8bd942",
+      "visual_test_fixture_present": false
+    },
+    {
+      "name": "autotest_0420.tga",
+      "sample_index": 420,
+      "device_frame": 673,
+      "render_hash": "2cb7e9c8",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "a90d70a51d0f506e1173bde913a56064e24c90034bebcb56c85733be95eec305",
+      "visual_test_fixture_present": false
+    },
+    {
+      "name": "autotest_0480.tga",
+      "sample_index": 480,
+      "device_frame": 733,
+      "render_hash": "85bbf90c",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "af8fcb8f1c552a98b380adf30ddd00624cf95f62bd8c128bc56b34ad89fc84c1",
+      "visual_test_fixture_present": false
+    },
+    {
+      "name": "autotest_0540.tga",
+      "sample_index": 540,
+      "device_frame": 793,
+      "render_hash": "6c401e96",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "763c9bf4e8af8c454f7165fcfbb81a1324edd0adb6fffa52ad54fc886844c525",
+      "visual_test_fixture_present": false
+    },
+    {
+      "name": "autotest_0600.tga",
+      "sample_index": 600,
+      "device_frame": 853,
+      "render_hash": "d6e94534",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "5938ba517f98e3709321efaac1d6ee7b775100c3f4d19c7c86c2539c5fcdc8e5",
+      "visual_test_fixture_present": false
+    },
+    {
+      "name": "autotest_0660.tga",
+      "sample_index": 660,
+      "device_frame": 913,
+      "render_hash": "5c049c0c",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 8294418,
+      "sha256": "f638b9a51aa0972cb7dfcafebaede1acd8b18f63174f27e4e655e824bb87a78b",
+      "visual_test_fixture_present": false
+    }
+  ],
+  "visual_inspection": "Actual 12 original TGA captures visually inspected via temporary PNG contact sheet in sequence. Repeated framed Cave-themed slideshow/loading-screen imagery (rock tunnel, artifacts, Miner, cursor overlay), no synthetic safe UI label/list/bar in any capture. No proof of clipping, progress, scroll or other fixture behavior; no genuine safe/transfer/storage persistence verdict. Native loading timer Started line374 and Finished line674, successful genuine save load line480 and 720 sampled frames, but no OP22 native renderer handoff marker observed. Precise reason fixture tick/HUD readiness was not reached is not independently established. Do not equate official autotest PASS to fixture success.",
+  "next": "Use a separate fresh isolated FAST intro profile or documented wait for actual renderer handoff/actor-HUD readiness; no editing existing save, quest flags or gameplay state. No rerun or concurrent process performed by this agent."
+}

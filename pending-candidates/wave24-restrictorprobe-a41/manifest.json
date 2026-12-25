@@ -1,0 +1,72 @@
+{
+  "scope": "A41 A32b exact v2 alias/SID rebase with genuine safe 12334, original autopause native receiver and strengthened condition, no gameplay setters; no original campaign or cold reload claim",
+  "status": "LUA_SYNTAX_PASS_NO_LAUNCH",
+  "source_root": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave23_npcprobe_scripts_a13",
+  "config_root": "C:\\project\\\u041e\u041f-2.2. dev\\_op22_wave24_safeuiprobe_configs_a19",
+  "config_system_sha256": "fe95650d6ac3b50ef8ceeaafc211099f9bbf4865ace973c8c1cd6e4de87637e9",
+  "source_aliases": {
+    "config": "_op22_wave24_safeuiprobe_configs_a19",
+    "config_canonical_sha256": "753f437c6ac8c82836021fcfdec9aead40e066356ab04f904c6bb7184e6d8271",
+    "scripts": "_op22_wave23_npcprobe_scripts_a13",
+    "scripts_canonical_sha256": "b07ceaf05a38242b9fc9a01ae02bc9c2402bb554f1a6dba9403d78a40f48f5b1",
+    "fsgame_sha256": "811980b78751e6f3953e6af5c9c0c366be4db89a305cf4d7e7375a785a06d75d"
+  },
+  "target_aliases": {
+    "app": "_appdata_ixray_wave24_restrictorprobe_a41",
+    "scripts": "_op22_wave24_restrictorprobe_scripts_a41",
+    "config": "_op22_wave24_restrictorprobe_configs_a41",
+    "fsgame": "fsgame_wave24_restrictorprobe_a41.ltx",
+    "fsgame_sha256": "86bd542c37cbf4b5ae37dbef78e526fdb758bb9014b7b7f6f59ae1958deaddde"
+  },
+  "seed": {
+    "source": "_appdata_ixray_wave20_globalwnd_a04/savedgames/12334.scop",
+    "name": "restrictor_probe_seed.scop",
+    "bytes": 3933410,
+    "sha256": "88b691d1b99f849283d31b03549ccd0803f154fef389a941bb109a08128081b9"
+  },
+  "dll_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "files": [
+    {
+      "target": "op22_restrictorprobe_a41.script",
+      "before": null,
+      "after": "7e6a6b876b322fbbe2692f816ed40e796facdc49e86a8d8eba3ea12172386b67",
+      "postimage": "op22_restrictorprobe_a41.script"
+    },
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "97d5a322e5ca65de3e8c482782588fb03748842754ba77eb2e327a899fd7dd31",
+      "postimage": "autopause.postimage.script"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "cffd0df47b2621894b73c8a2913fe101975cc1170461e3f9176e00f4cb9dd964",
+      "postimage": "___ixr_engine_callbacks.postimage.script"
+    },
+    {
+      "target": "op22_a41_autopause.script",
+      "before": null,
+      "after": "b826be1fa523d6c124c477a1026f6a2d7e310c04c7b307ce9d0efb08c8915054",
+      "postimage": "op22_a41_autopause.script"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "6deaf3abc114f84ebda55a9f8287446e05f58c568c3e97aac92ab114199af898",
+      "postimage": "binders_bind_actor.postimage.script"
+    }
+  ],
+  "synthetic_story_id": 32024041,
+  "native_saves": [
+    "op22_a41_pending.scop",
+    "op22_a41_released.scop"
+  ],
+  "verification": {
+    "file": "verify_native_saves.py",
+    "sha256": "fb330a297d6abf1ed5e214f1e6c6049d1a5f8f395b3bbc6dd406af5acfef57b0"
+  },
+  "readme_sha256": "15b2b3a638fdfe5105dd1ab5919f0f327b0a17e425b3e4728a7b8a8a9230de6d",
+  "base_manifest_sha256": "9f45014800d79d695ee332ea09dea6e4520afc89e97210140f5d8d92359dac77",
+  "original_guards": "original native enemy visibility, hostile30, collision1, anomaly3/6, camera/ray geometry, inventory exact, displacement1.35m and vertical.22, native save gate; stronger actual hp>=.25, rad<=.20, psy>=.50 and actor0 Cordon. No game state setters."
+}

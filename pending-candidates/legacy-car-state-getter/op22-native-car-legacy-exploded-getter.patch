@@ -1,0 +1,20 @@
+--- a/src/xrGame/Car.h
++++ b/src/xrGame/Car.h
+@@ -532,6 +532,7 @@
+ 	CCameraBase*			Camera						()			{return active_camera;}
+ 	void					SetExplodeTime				(u32 et)	;
+ 			u32				ExplodeTime					()			;
++	bool IsLegacyExploded() const { return b_exploded; }
+ 
+ 		  void						VisualUpdate						(float fov=90.0f);
+ protected:
+--- a/src/xrGame/CarScript.cpp
++++ b/src/xrGame/CarScript.cpp
+@@ -35,6 +35,7 @@
+ 		.def("SetExplodeTime",	&CCar::SetExplodeTime)
+ 		.def("ExplodeTime",		&CCar::ExplodeTime)
+ 		.def("CarExplode",		&CCar::CarExplode)
++		.def("IsExploded",		&CCar::IsLegacyExploded)
+ 			
+ 		// FX: [AIW]
+ 		.def("add_fuel",			&CCar::AddFuel)

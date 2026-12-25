@@ -1,0 +1,206 @@
+{
+  "status": "SEALED_A62E_SOURCE_ONLY_NATIVE_RETURN_BOUNDARY_DIAGNOSTIC_PENDING_REVIEW_NO_BUILD_STAGE_OR_LAUNCH",
+  "scope": "TEST-ONLY, same exact A62d healthy genuine seed and outside original watchdog fixture; aliases only, no save or cold. Actual native direct binding and actual C++ method markers, process one-shot exact item/owner+section/SP and exact six FS aliases gate; bounded 32 markers, pointer identity/thread-local observation only, no dereference consumed addon after destroy. Existing CanAttach and Attach each evaluated exactly once; native stages/return order and original behavior unaffected. No original watchdog/audio/drop suppression, no firing or condition/bit setters; no physical UI claim.",
+  "source_a62d_manifest_sha256": "30aba30575572f5e26ff3a73a86e70c436e39eb413d3262db4ea2d2f1d0b1844",
+  "source_a62d_actual_durable_path": "docs\\WAVE28_A62D_NATIVE_ADDON_OUTSIDE_WATCHDOG_QUIET_NO_RETURN_PARTIAL.json",
+  "source_a62d_actual_durable_sha256": "3090610afb191db2124ae57a13a7256d0d496676a31525540fa6a4e72269cd68",
+  "source_wave28_ref_chain_path": "pending-candidates\\wave28-normal-promotion-pending\\NATIVE_CHAIN_124_OFFICIAL_VERIFIED.json",
+  "source_wave28_ref_chain_sha256": "56db3fac1d3420fd08d028391f2f5739f9728ad41984cac9405c9fe5145d4ee0",
+  "source_p0_ref_chain_path": "pending-candidates\\wave29-p0-ui-normal-promotion\\NATIVE_CHAIN_125_OFFICIAL_VERIFIED.json",
+  "source_p0_ref_chain_sha256": "d20b6fec3d0e400e247b2d6482db9e4afc32789fd1436c218df5d4bc3d38c8ee",
+  "native_source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "native_source_preimage_proof": "WeaponMagazined exact pinned git blob 8a3360; wrapper exact chain124 and125 final step336 dc955e; neither native file changed by P0/P1. New header absent.",
+  "native_files": [
+    {
+      "target": "src/xrGame/WeaponMagazined.cpp",
+      "before": "8a336095477ecdffda45597e037a36bb3cb595f732544154bc957ff61adb195c",
+      "after": "794153c1ff14664dfc9aa6bcef8decad0fa33c20e415aaa8fe276750179589e6",
+      "postimage": "WeaponMagazined.cpp.postimage"
+    },
+    {
+      "target": "src/xrGame/script_game_object_inventory_owner.cpp",
+      "before": "dc955ecf2b736e66b6d0c492692095a0a5d6d625bc9092a1f636709e65d17b66",
+      "after": "d888bfb5bd89140e8ad706739c003270898cff30aafab01577a78153c0a1075d",
+      "postimage": "script_game_object_inventory_owner.cpp.postimage"
+    },
+    {
+      "target": "src/xrGame/Op22AddonNativeReturnProbe.h",
+      "before": null,
+      "after": "5c3dd8d7e4be0e6410c76d2514eaf803cc16253e5f092b716b967260a1782bb4",
+      "postimage": "Op22AddonNativeReturnProbe.h.postimage"
+    }
+  ],
+  "native_reverse_exact_verified": true,
+  "native_patch_sha256": "9c1420649f232bc9cc06b31e3ebece2a2af870e66a21b54367ec5bbc640e2482",
+  "native_gate": "legacy_addon_native_return_probe=true",
+  "native_off_default_and_unknown": true,
+  "native_expected_marker_prefix": [
+    "wrapper_enter",
+    "before_can_attach",
+    "after_can_attach",
+    "wrapper_before_attach",
+    "native_attach_enter",
+    "native_result",
+    "before_destroy",
+    "after_destroy",
+    "before_UpdateAltScope",
+    "after_UpdateAltScope",
+    "before_UpdateAddonsVisibility",
+    "after_UpdateAddonsVisibility",
+    "before_UpdateHUDAddonsVisibility",
+    "after_UpdateHUDAddonsVisibility",
+    "before_ProcessScope",
+    "after_ProcessScope",
+    "before_InitAddons",
+    "after_InitAddons",
+    "native_return_true",
+    "wrapper_after_attach",
+    "wrapper_return"
+  ],
+  "native_marker_value_convention": "before/after generic calls -1; before_can_attach -1, after_can_attach actual boolean; native_attach_enter actual send flag; native_result actual computed bool; native_return_true1; wrapper_after_attach actual bool; wrapper_return1. A strict prefix SCOPED PARTIAL if missing boundary; no Lua/native completion claim just from 300/0.",
+  "native_after_actual_build": {
+    "bin": null,
+    "bin_hashes": null,
+    "stage_sha256": null,
+    "build_receipt_sha256": null,
+    "hold": "Root selects exact isolated source chain (no diagnostic shipping), compare actual base before CAS, actual compiler/build/stage PE/PDB all58 required; bind final seal then run. Do not select P1 observer normal gate."
+  },
+  "source_aliases": {
+    "scripts": "_op22_wave28_normal_scripts_a01",
+    "scripts_count": 704,
+    "scripts_canonical_sha256": "854422f2adef74a2d2db0a350abfa877688e379601228238ed9d01c9eb221068",
+    "config": "_op22_wave28_normal_configs_a01",
+    "config_count": 5270,
+    "config_canonical_sha256": "136183e7153c8f0c7eb23a5579bf710c59317e6d2506796c15d98019709f7c23",
+    "fsgame": "fsgame_wave28_normal_a01.ltx",
+    "fsgame_sha256": "e6e4be4e6a1c8f127ea228330b488322bedc92a900fdb0a1d69349f9846f3e72"
+  },
+  "source_root": "C:\\project\\ОП-2.2. dev\\_op22_wave28_normal_scripts_a01",
+  "config_root": "C:\\project\\ОП-2.2. dev\\_op22_wave28_normal_configs_a01",
+  "target_aliases": {
+    "app": "_appdata_ixray_wave28_addonprobe_a62e",
+    "scripts": "_op22_wave28_addonprobe_scripts_a62e",
+    "config": "_op22_wave28_addonprobe_configs_a62e",
+    "fsgame": "fsgame_wave28_addonprobe_a62e.ltx",
+    "fsgame_sha256": "2a8ab66f5861e01ba7cfe518d0537d38b8dde8606bd960b523701ab0f791dec6",
+    "scripts_count": 706,
+    "scripts_canonical_sha256": "3f54e2c3e503e2587cbac808399405df0d4c0ba4d5ef343e6d5d4b3f839f915b",
+    "config_count": 5270,
+    "config_canonical_sha256": "583be47ac037071e4d2df018db3d046ca479e872e7d91ed26b256cb9e420ada1"
+  },
+  "files": [
+    {
+      "target": "autopause.script",
+      "before": "453bc2d82f73c0b3d0c62405c32be3f8ff2c4dbab0f0a08109faffa77466884e",
+      "after": "e4fa9904fcfb1ca914077f5348dda31bcbf22b20b7f8decbbcd96f33a9ea9bd7",
+      "postimage": "autopause.postimage.script",
+      "prior_a25_sha256": "bf72f71a8341a6d111f4b4e6fd023b02eeae2cbdc8aef03f2abc6b5a1c6fa35a",
+      "source_a62d_post_sha256": "e4fa9904fcfb1ca914077f5348dda31bcbf22b20b7f8decbbcd96f33a9ea9bd7"
+    },
+    {
+      "target": "___ixr_engine_callbacks.script",
+      "before": "6c146ed0e3502e7393a5350debdc7fa220dce6197c2dea9a835ac4dcdf8e161e",
+      "after": "d688e02321945df4f6c4855834d9a537afdc3ee1d0cfb82259ae00ee2cd4bec3",
+      "postimage": "___ixr_engine_callbacks.postimage.script",
+      "prior_a25_sha256": "8acd03544b45308ecfc1fbf245d726f447f4c8f7a7fc051909c0aaf112dc4386",
+      "source_a62d_post_sha256": "d688e02321945df4f6c4855834d9a537afdc3ee1d0cfb82259ae00ee2cd4bec3"
+    },
+    {
+      "target": "binders/bind_actor.script",
+      "before": "35899bb363462622fca8607acc449306bedd4a14bbddcf7d35483cbf29310c49",
+      "after": "99687d43fe32fc122c82a73e9cc9784dff23c2c836c504c814c5af23b8557fb5",
+      "postimage": "binders_bind_actor.postimage.script",
+      "prior_a25_sha256": "8438996898b878317686649d1db346a95682f362bf35624c6959c09bbc41316e",
+      "source_a62d_post_sha256": "99687d43fe32fc122c82a73e9cc9784dff23c2c836c504c814c5af23b8557fb5"
+    },
+    {
+      "target": "op22_a62_autopause.script",
+      "before": null,
+      "after": "b1791792fc6f2788f862597da3585a811ed89755a95bf6d0c31655611ee8cc52",
+      "postimage": "op22_a62_autopause.script",
+      "source_a62d_post_sha256": "ec876c798541211fcea2fd08c809693fbe4626a92138eaa201bf40122db4cb6b"
+    },
+    {
+      "target": "op22_a62_addon_lifecycle.script",
+      "before": null,
+      "after": "2c7bcd038bb4ca016f9e366d4512744d0a8186c2859d860f5acfb21352a2be93",
+      "postimage": "op22_a62_addon_lifecycle.script",
+      "source_a62d_post_sha256": "0a2925f38bdbe48dda5b8253e9aeec3cda42c4a774b25d7e3d1a82741b7a583c"
+    },
+    {
+      "target": "_g.script",
+      "before": "82f703aaec32582441c11fa4d034e048ab9a13b6ed2891dd804f04a98777729d",
+      "after": "db25d2473e5122a1e6b5b76368724ab1698bfbf0c8b25168c1544c5cd398cb82",
+      "postimage": "_g.diagnostic.postimage.script",
+      "scope": "observer only before actual abort and object_level(nil) crash; original untouched",
+      "source_a62d_post_sha256": "db25d2473e5122a1e6b5b76368724ab1698bfbf0c8b25168c1544c5cd398cb82"
+    },
+    {
+      "target": "xr_logic.script",
+      "before": "29612d13b4b2ad928731a4ad257334d0749af05c056fd5cc6e1bd81e5b9df47b",
+      "after": "6dbd25ebc362a7058ccf54ff4bf8e3e50100de55aec658bcf59ab088646522d9",
+      "postimage": "xr_logic.script.diagnostic.postimage.script",
+      "scope": "observer before exact original crash command; reverse exact",
+      "source_a62d_post_sha256": "6dbd25ebc362a7058ccf54ff4bf8e3e50100de55aec658bcf59ab088646522d9"
+    },
+    {
+      "target": "dream.script",
+      "before": "3940591925a389abb4e21e9daae7b345480b426e6a64034d294ddc09bb630324",
+      "after": "665f1d10aba7e1b3e391d15ae37f947ac6dc826be9d255a1099815823f2d4f3f",
+      "postimage": "dream.script.diagnostic.postimage.script",
+      "scope": "observer before exact original crash command; reverse exact",
+      "source_a62d_post_sha256": "665f1d10aba7e1b3e391d15ae37f947ac6dc826be9d255a1099815823f2d4f3f"
+    }
+  ],
+  "config_file": {
+    "target": "system.ltx",
+    "before": "86e47d90911183a96ed823e3a72e6578d2089f1197bc84f7f4e0a4d3f2f8d70b",
+    "after": "8f1dd4671d0b4c18e8326c304224aea036528cbd140c1141b2c45ec66c5c0697",
+    "postimage": "system.ltx.postimage.ltx",
+    "sole_change": "legacy_addon_native_return_probe = true ; A62e isolated native diagnostics only, never ship."
+  },
+  "source_a62d_all_fixture_reverse_exact": true,
+  "actual_lua_syntax": [
+    "autopause.postimage.script",
+    "___ixr_engine_callbacks.postimage.script",
+    "binders_bind_actor.postimage.script",
+    "op22_a62_autopause.script",
+    "op22_a62_addon_lifecycle.script",
+    "_g.diagnostic.postimage.script",
+    "xr_logic.script.diagnostic.postimage.script",
+    "dream.script.diagnostic.postimage.script",
+    "a62_actual_alias_guard_model.lua",
+    "a62_actual_iterator_latch_model.lua",
+    "a62c_bounded_abort_diag_model.lua"
+  ],
+  "native_lua_reference_sha256": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "seed": {
+    "source": "C:\\project\\ОП-2.2. dev\\_appdata_ixray_wave24_caveprobe_a25\\savedgames\\cave_probe_seed.scop",
+    "name": "addon_probe_seed.scop",
+    "sha256": "b87201bc93a21386109e525d2ee365c5f40676b21af4b07ae16f3be3fb890634",
+    "bytes": 3939958
+  },
+  "native_launch_attach": "start server(addon_probe_seed/single/alife/load) client(localhost)",
+  "no_output_or_cold": true,
+  "hold": "Independent reviewer and parent exact source GO required; runner only actual isolated native CAS/build and later stage/launch; no save or cold before actual attachment mechanism independent proof. Preserve all old pending/profile/production folders.",
+  "payload_sha256": {
+    "Op22AddonNativeReturnProbe.h.postimage": "5c3dd8d7e4be0e6410c76d2514eaf803cc16253e5f092b716b967260a1782bb4",
+    "WeaponMagazined.cpp.postimage": "794153c1ff14664dfc9aa6bcef8decad0fa33c20e415aaa8fe276750179589e6",
+    "___ixr_engine_callbacks.postimage.script": "d688e02321945df4f6c4855834d9a537afdc3ee1d0cfb82259ae00ee2cd4bec3",
+    "_g.diagnostic.postimage.script": "db25d2473e5122a1e6b5b76368724ab1698bfbf0c8b25168c1544c5cd398cb82",
+    "a62_actual_alias_guard_model.lua": "a65e1d75bf9d2e4f86f2f2705f1ab685c270298ab0451e462b9bf55c041c9fa9",
+    "a62_actual_iterator_latch_model.lua": "9179108881387f5c0105e4aa38305747b07e81e0687d76afd05f9a5bd4c5d3dc",
+    "a62c_bounded_abort_diag_model.lua": "14c51127e6f271b5102d39f5b68aeff70112a38386c9e8505785c8c01f9dbd02",
+    "autopause.postimage.script": "e4fa9904fcfb1ca914077f5348dda31bcbf22b20b7f8decbbcd96f33a9ea9bd7",
+    "binders_bind_actor.postimage.script": "99687d43fe32fc122c82a73e9cc9784dff23c2c836c504c814c5af23b8557fb5",
+    "candidate.patch": "9c1420649f232bc9cc06b31e3ebece2a2af870e66a21b54367ec5bbc640e2482",
+    "dream.script.diagnostic.postimage.script": "665f1d10aba7e1b3e391d15ae37f947ac6dc826be9d255a1099815823f2d4f3f",
+    "fsgame_wave28_addonprobe_a62e.ltx": "2a8ab66f5861e01ba7cfe518d0537d38b8dde8606bd960b523701ab0f791dec6",
+    "op22_a62_addon_lifecycle.script": "2c7bcd038bb4ca016f9e366d4512744d0a8186c2859d860f5acfb21352a2be93",
+    "op22_a62_autopause.script": "b1791792fc6f2788f862597da3585a811ed89755a95bf6d0c31655611ee8cc52",
+    "script_game_object_inventory_owner.cpp.postimage": "d888bfb5bd89140e8ad706739c003270898cff30aafab01577a78153c0a1075d",
+    "system.ltx.postimage.ltx": "8f1dd4671d0b4c18e8326c304224aea036528cbd140c1141b2c45ec66c5c0697",
+    "verify_addon_save.py": "08e7de7b28eb6e96ae7ad961810b8b24d1b508c88c04333bb432caefa44fa2c3",
+    "xr_logic.script.diagnostic.postimage.script": "6dbd25ebc362a7058ccf54ff4bf8e3e50100de55aec658bcf59ab088646522d9"
+  }
+}

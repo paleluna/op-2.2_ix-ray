@@ -1,0 +1,31 @@
+{
+  "tag": "sat01",
+  "profile": "passive-home-rat25",
+  "input": "op22_satiety_sat01_seed",
+  "appdata": "_appdata_ixray_satiety_sat01",
+  "scripts": "_op22_satiety_scripts_sat01",
+  "config": "_op22_satiety_configs_sat01",
+  "fsgame": "fsgame_satiety_sat01.ltx",
+  "fsgame_sha": "87190a173444cd6100503f9aac982074ce78ed4d99fd699c3f7098f7e5e94ce6",
+  "seed_sha": "5f0bb4dee73b1983a7db15bf998aa2f181200be44c989951dc44e064082f81e2",
+  "raw_input_hp": 0.39644449949264526,
+  "raw_actor_owned": {
+    "1": "device_torch",
+    "2": "device_pda",
+    "39450": "wpn_pm"
+  },
+  "live_schema_sha": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+  "live_system_sha": "520aa45f9d1115f4077950630dc87e2d0fbb98859dfaa3a7aaaa0e2203f76ef6",
+  "clone_schema_sha": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a",
+  "clone_system_sha": "c51d59cabff190899be416dfaefcd06c337fc621f3ee22aa9a6b1577ae523848",
+  "payload_hashes": {
+    "binders/bind_actor.script": "15db57cc0cc8c38eeffccb858d21877e4679f00fe2af3124ef20bb526440f88d",
+    "op22_satiety_passive_probe.script": "108c89894c260488b8ad3785e2ea67f2740829a6bc7aeee6de863f17f9799d1d",
+    "m_netpk.script": "81d29909fbecdc6cabee0b20006425def4c6f7bbe6e2e3dfb957a5d9aa016a3a"
+  },
+  "syntax_dll_sha": "09fd13282c381f5b9afae3debb986474656d466006c80591e9da251f0ddcc47c",
+  "build": null,
+  "no_game_launch": true,
+  "passive_only": true,
+  "gate": "strict30 or explicitly approved known actual home rat>=25m, no vision/target, no native hits/motion/bleeding/boosters/damage/rad; no actor setters/input/items/save, short positive health discrimination only"
+}

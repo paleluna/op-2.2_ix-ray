@@ -1,0 +1,27 @@
+{
+  "status": "P1_PURE_QUALIFIED_NORMAL_ATTACH_ONLY_LAUNCHER_SOURCE_AND_NO_PROCESS_REFUSAL_VERIFIED",
+  "launcher": "monitor_p1_pure_normal_dev.ps1",
+  "launcher_sha256": "4fb408ab6dbc55401d354055ad2699dfe46de1dfac9cd51206521e977d5285d8",
+  "monitor_sha256": "416c5a65505c226def0d0a560757902eaba4e32ef1fbb86214cf4b25d49f78a8",
+  "prior_P0_launcher_unchanged_sha256": "70436d7eaeb4a73e8447dccc83c4eeb5eec596136914bbacb4c19ebe16f4d660",
+  "normal_stage": "docs\\WAVE29_P1_UI_NORMAL_A01_QUALIFIED_STAGE_VERIFIED.json",
+  "normal_stage_sha256": "69122988dbe61da8c034fa9e93df72922c173f6fdba176d8ffb7cac45903d093",
+  "actual_native_stage_sha256": "2f78f6e9add208d99587faa9cf5f7a3eb2fc13145311be77e4d1ebd4884b337a",
+  "engine": "C:\\project\\ОП-2.2. dev\\bin_ixray_wave29_p1_ui_widgets_scale_candidate_a01\\xrEngine.exe",
+  "actual_module_sha256": {
+    "xrEngine.exe": "c2395d027aca85370a0cbb30c3e10910ffa81b0dd9c79f56d7033fa3a53e5672",
+    "xrGame.dll": "a05004d05be8f17e19b1ee30e74a1e328cc2edd2bdcbbbb3de4861f3d5e6b30f",
+    "xrUI.dll": "f71bf2f7db1eef9d15a50a7f1c5cc382c89a5fd085c5c782df6bde6f676a94f2"
+  },
+  "fsgame": "C:\\project\\ОП-2.2. dev\\fsgame_wave29_p1_ui_normal_a01.ltx",
+  "fsgame_sha256": "2b2062b53d3aa3e5ff23dd22b010f6dd1c01cd837b2631607575921a6d6bcb78",
+  "actual_app_files_after_no_process_test": {
+    "user.ltx": "60ce34ea870a5e16b5e9c6814c7e9c05daf68320f3d88ed5363193c611a6ec64"
+  },
+  "actual_powershell_parser_syntax": "PASS",
+  "actual_no_process_invocation": "PASS: MONITOR REFUSED: no xrEngine.exe is running. Start the qualified DEV game yourself first. No game was launched.",
+  "before_and_after_game_count": 0,
+  "actual_normal_app_before_after_unchanged": true,
+  "user_command": "& \"C:\\git\\op-2.2_ix-ray\\pending-candidates\\gameplay-passive-monitor-v3\\monitor_p1_pure_normal_dev.ps1\"",
+  "scope": "Attach only to already running exact qualified normal DEV P1 game. P0 launcher retained. No launch, elevation, settings change or actual gameplay monitor claim. Validates exact engine, xrGame, xrUI on disk and fsgame plus V3 runtime PID/commandline/alias guards. No optimization or full33 exposure."
+}

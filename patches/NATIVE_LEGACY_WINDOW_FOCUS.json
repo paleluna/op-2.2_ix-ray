@@ -1,0 +1,41 @@
+{
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "patch_sha256": "80274dd28e25c62407513f1c5d8d8d303e3bad1c5ab45bf018474b0486324853",
+  "files": [
+    {
+      "file": "src/xrEngine/device.h",
+      "before_sha256": "3f4513b9a630021f74b58e0d543f096086cd9f4f285f8ad4469fb4954d6985c7",
+      "after_sha256": "ab56ac128ca051a5dc572d056977516b9ce83984dc7ba6f6a1fddc4709a51758"
+    },
+    {
+      "file": "src/xrEngine/device.cpp",
+      "before_sha256": "c3906f79338af8174a5b5e2582f88fb2fe77c5e55d4f9ccd572762ee527489bf",
+      "after_sha256": "10822d7152147f13f2497d43cbedb24f5d63d138f527a4bb3780fef6208ce1c2"
+    },
+    {
+      "file": "src/xrEngine/Device_wndproc.cpp",
+      "before_sha256": "f49ffe13c5f46cd6e89119813cb4c0d36df16cbb33a26df0a03e47c5c820eaf0",
+      "after_sha256": "befd5b7e3a4a7a7a91403ece83600cb4920252d8db6f7070ec584d6f43c407a6"
+    },
+    {
+      "file": "src/xrEngine/Xr_input.cpp",
+      "before_sha256": "b24d38ea34a8c4a1b7bab9f8dfe8ff41369d89320a0e2a28f81e087df9adcfd2",
+      "after_sha256": "7a9504de0433c7bf9895eb1bda92182316fc0d56f78dcf800b00cb2b9cc4e173"
+    }
+  ],
+  "scope": "Default-off separate legacy_window_focus, excludes editor/dedicated; original WM_ACTIVATE transition parity via SDL keyboard focus events and visible/minimized gates. Existing grab policy only further constrained by real SDL focus. Bounded 64 transition logs; no OS dialog or permission automation. Source candidate only. With legacy focus enabled, acquire defers relative-mode request to actual-focus-gated on_idle; duplicate non-forced state does not touch cursor. Runtime flags remain independent; source order requires keyboard candidate because Xr_input.cpp preimage.",
+  "status": "EXACT_SOURCE_PREIMAGE_AND_POSTIMAGE_CREATED_MSVC_EXTRACTED_MODEL_PASS_14_RUNTIME_PENDING",
+  "requires_native_patches": [
+    {
+      "name": "legacy-buffered-keyboard",
+      "manifest_sha256": "82f20806a0cd8de28a6f9d40242b1f2d154a79cb4323172bf3e286b9ad945ee0",
+      "patch_sha256": "9d673d2b6dc5995a470d9bdaa27270bd94dcc91b50f239ed77115774fd0b7c57"
+    }
+  ],
+  "focused_model": {
+    "status": "exact source isolated sequential git apply and extracted actual C++ MSVC 14/14 PASS; combined 7/7 PASS; full native build/runtime pending",
+    "test_sha256": "e06384f28bfb218cb6fda9ba676f2cac4c96a5a30c210d7322376d3b057ad69a",
+    "combined_test_sha256": "e8481993027c60d5f2997db1b68c19ae94929acd2a403a01db024dad4b27dd1a",
+    "active_source_unchanged": true
+  }
+}

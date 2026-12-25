@@ -1,0 +1,865 @@
+{
+  "schema": "op22-giver-dynamic-v1",
+  "game_graph_sha256": "5c7a14b0797150e1770767b7a02609acc84ca20babfd7acf94a566eed00fc35d",
+  "source_sha256": {
+    "scripts/aem_manager.script": "c9649c277e273e030ff376d677c64aa298194c0cf0155abc7f6eb43c41b6c8f1",
+    "configs/creatures/aem_stalkers.ltx": "14a659ba5d65d156b56ea29499aa670c3d8f04f21261ac719ad83a7e20d16f41",
+    "scripts/buusty_dialog.script": "7eab8b8ffc2134fd32e703263aec4873e08981849aa7fb11d7481eb82a655910",
+    "configs/creatures/spawn_sections.ltx": "aa5b95d36e45151c7888ed721ea108180eb468cc21898d513e302eb5828ac45b",
+    "scripts/fly_island.script": "fcfce899c9fdd7c75ad248d2ff88355e1a6e49d9d1eb990c432905b679c3d1ac",
+    "configs/creatures/spawn_sections_snp.ltx": "d81e29231cb80c53ca1b3b480987280d2da4492ac8d7b04e651e6d4d82934139",
+    "scripts/kostya_dialog.script": "715ef93d2a65e232f07846258e100d15ec774e0ec1c4098d585569f7e12c1201",
+    "scripts/new_spawn.script": "b7dc1d5ba195804461ab29461e2267f62391fead0a0fe43da177b6a0827f21d6",
+    "scripts/oksana_spawn.script": "eaa9652974a62f0c64ab323c3178a6e9cd0cc3c2932b2b4b8fcfb87f47cce402",
+    "scripts/snp.script": "f8b058bb110c29bcb283486056b639e816423385ba55c010c6ec751d8c949b6f",
+    "scripts/snp_spawn.script": "db60f754592bf4f65bf483de51dd2b58bc71bdaff079308db2ddfdff7ccdc53c",
+    "scripts/akill/dragunov_ohota.script": "bba48f80504c4a8405228bde432ed49ecb0db1ada425dca3f32250b7d9934667",
+    "scripts/akill/fantoms_pda.script": "c3a906bd28d34eb7245f9be1122cbac01bb5888f7931994731057e7fdb20eee4",
+    "scripts/akill/find_mina.script": "281c8dcaba3764b340ea6e882a7bb7c01213ea940ef687d2a6406e47cd0240f1",
+    "scripts/akill/greshnik_trap.script": "06a38b49493a0511cbb245f4b40f1320a127fe036e0465aff56394b9c1841009",
+    "scripts/akill/grom_poison.script": "2ca2e0023b05e42c2dbcaf0ab34905e312bf1c956e28abad53f696037d3ffbac",
+    "scripts/akill/informator_pda.script": "07568c63186571b6990c7744e91ca7e06e55e14a9c1fb84e908546d4fc196534",
+    "scripts/akill/living_dead.script": "15d01ec457671b700e788ce5313c32cc26a1bf1e7d614c93d8cab75bc6500821",
+    "scripts/akill/mines_dyak.script": "4754e3c0b044c7fe28566dd04fb1b15747a77efd35807bdd2826753940e90402",
+    "scripts/akill/noi_dovod.script": "809c1bf30c42cbc4f40be748323499531dfb75d0d0f1edde7538673e403685dd",
+    "scripts/akill/saper_code.script": "ef248f9441ad49219619bcd162521dc197b93956cf6ca21e673be43cdb5ab10c",
+    "scripts/akill/shturm_station.script": "b06192d7b7ccb4e7c475a017b7d308d457ce122e67fbc5e9c2089df1c74d0e81",
+    "scripts/akill/sledopyt_bomba.script": "a0f7c8bcd61891c2e7275ea1e0305218ae02f0d5cc1c7e2e0ee907eaa7537498",
+    "scripts/akill/trofim_joke.script": "36190d6221d784aebe7b9bd7ce814af46b38eeeedb01f9a92b38a9971f1e4eed",
+    "scripts/akill/varg_support.script": "233a341bf20a7a307b8927e0c7e58c94eec1cc6aa8efbcb9c6125baf4ca468c3",
+    "scripts/akill/viking_proverka.script": "5f858c5434f2e27e9b4d4f7c24563766e1343826a14b5c3e667f9fa2666b7b2a",
+    "scripts/akill/volna_day0.script": "093287dbf79cd67f004d462823b1e3daa1724e8e689fd14f18e5a34af38ae4bd",
+    "scripts/akill/volna_day2.script": "e87bd2bbefc94e1adada1977a1821772868ff55e7a8ce9e1ad540abeb6c72312",
+    "scripts/akill/volna_day4.script": "3f742149b65ebf67ab0fb389c190288834324a9d88fe6d6bbae811205455ce92",
+    "scripts/_g.script": "82f703aaec32582441c11fa4d034e048ab9a13b6ed2891dd804f04a98777729d",
+    "scripts/amk/amk.script": "32e6f3a1b25e7e2a1c1f8b58302e32c2bc7fa36ac648bd80c4912503870714b4"
+  },
+  "dynamic_giver_spawn": {
+    "aem_arny": [
+      {
+        "profile": "aem_arny",
+        "npc_profile": "aem_arny",
+        "section": "aem_arny",
+        "spawn_source": "scripts/aem_manager.script",
+        "spawn_line": 828,
+        "profile_source": "configs/creatures/aem_stalkers.ltx",
+        "profile_line": 329,
+        "game_vertex": 1179,
+        "level": "l05_bar",
+        "call": "create",
+        "statement": "local obj = create(\"aem_arny\", xyz(164.18342590332,-0.00028347969055176,68.960754394531),42568,1179)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "anna": [
+      {
+        "profile": "anna",
+        "npc_profile": "anna",
+        "section": "anna_jupiter",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 1178,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 333,
+        "game_vertex": 3708,
+        "level": "jupiter",
+        "call": "create",
+        "statement": "obj = create(\"anna_jupiter\",xyz(-222.07434082031,-3.3452470302582,83.116653442383),340907,3708)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      },
+      {
+        "profile": "anna",
+        "npc_profile": "anna",
+        "section": "anna_zaton",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 1147,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 321,
+        "game_vertex": 3686,
+        "level": "zaton",
+        "call": "create",
+        "statement": "obj = create(\"anna_zaton\",xyz(130.02600097656,-7.3398327827454,177.09588623047),1189961,3686)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      },
+      {
+        "profile": "anna",
+        "npc_profile": "anna",
+        "section": "anna_zaton2",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 2086,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 327,
+        "game_vertex": 3686,
+        "level": "zaton",
+        "call": "create",
+        "statement": "obj = create(\"anna_zaton2\",xyz(138.39352416992,-7.3401217460632,179.81733703613),1203770,3686)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "backwater_journalist": [
+      {
+        "profile": "backwater_journalist",
+        "npc_profile": "backwater_journalist",
+        "section": "backwater_journalist",
+        "spawn_source": "scripts/oksana_spawn.script",
+        "spawn_line": 1955,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 5665,
+        "game_vertex": 3678,
+        "level": "zaton",
+        "call": "create",
+        "statement": "create (\"backwater_journalist\",xyz(-146.525,23.585,-430.122),649710,3678)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "boroda": [
+      {
+        "profile": "boroda",
+        "npc_profile": "boroda",
+        "section": "boroda_jupiter",
+        "spawn_source": "scripts/snp_spawn.script",
+        "spawn_line": 533,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 409,
+        "game_vertex": 3732,
+        "level": "jupiter",
+        "call": "create",
+        "statement": "create(\"boroda_jupiter\",xyz(172.392578125,-8.8557348251343,209.92704772949),996811,3732)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      },
+      {
+        "profile": "boroda",
+        "npc_profile": "boroda",
+        "section": "boroda_zaton",
+        "spawn_source": "scripts/snp_spawn.script",
+        "spawn_line": 578,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 415,
+        "game_vertex": 3686,
+        "level": "zaton",
+        "call": "create",
+        "statement": "local obj = create(\"boroda_zaton\",xyz(135.22779846191,-7.3403596878052,187.80056762695),1198135,3686)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "brodaga": [
+      {
+        "profile": "brodaga",
+        "npc_profile": "brodaga",
+        "section": "brodaga_zaton",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 62,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 403,
+        "game_vertex": 3686,
+        "level": "zaton",
+        "call": "create",
+        "statement": "se_obj = create(\"brodaga_zaton\",xyz(122.5481262207,-7.3221473693848,185.99839782715),1176929,3686)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "brother_shade_monolit": [
+      {
+        "profile": "brother_shade_monolit",
+        "npc_profile": "brother_shade_monolit",
+        "section": "tm_brother_2chaes",
+        "spawn_source": "scripts/kostya_dialog.script",
+        "spawn_line": 35,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 3060,
+        "game_vertex": 2566,
+        "level": "l12_stancia_2",
+        "call": "create",
+        "statement": "local se_obj = create(\"tm_brother_2chaes\",xyz(84.960639953613,8.7271690368652,113.30625152588),56965,2566)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "bubulyka": [
+      {
+        "profile": "bubulyka",
+        "npc_profile": "bubulyka",
+        "section": "bubulyka_zaton",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 1149,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 385,
+        "game_vertex": 3686,
+        "level": "zaton",
+        "call": "create",
+        "statement": "obj = create(\"bubulyka_zaton\",xyz(125.23503112793,-7.3206615447998,189.49803161621),1181710,3686)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "capitan_filatov": [
+      {
+        "profile": "capitan_filatov",
+        "npc_profile": "capitan_filatov",
+        "section": "capitan_filatov",
+        "spawn_source": "scripts/akill/find_mina.script",
+        "spawn_line": 3,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2342,
+        "game_vertex": 676,
+        "level": "l03_agroprom",
+        "call": "create",
+        "statement": "create(\"capitan_filatov\",xyz(-28.599334716797,-0.41261440515518,-175.13388061523),211654,676)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      },
+      {
+        "profile": "capitan_filatov",
+        "npc_profile": "capitan_filatov",
+        "section": "capitan_filatov_zaton",
+        "spawn_source": "scripts/akill/volna_day4.script",
+        "spawn_line": 45,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2346,
+        "game_vertex": 3673,
+        "level": "zaton",
+        "call": "create",
+        "statement": "create(\"capitan_filatov_zaton\",xyz(-152.96566772461,14.272410392761,-256.41458129883),635470,3673)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "chess_jaiia_1": [
+      {
+        "profile": "chess_jaiia_1",
+        "npc_profile": "chess_jaiia_1",
+        "section": "chess_jaiia_1",
+        "spawn_source": "scripts/oksana_spawn.script",
+        "spawn_line": 5114,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 6100,
+        "game_vertex": 3703,
+        "level": "jupiter",
+        "call": "create",
+        "statement": "local obj= create (\"chess_jaiia_1\",xyz(-378.752,4.212,397.494),111768,3703)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "commando_seriy": [
+      {
+        "profile": "commando_seriy",
+        "npc_profile": "commando_seriy",
+        "section": "commando_seriy",
+        "spawn_source": "scripts/oksana_spawn.script",
+        "spawn_line": 1849,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 5447,
+        "game_vertex": 1582,
+        "level": "l07_military",
+        "call": "create",
+        "statement": "local obj= create (\"commando_seriy\",xyz(15.062,-7.308,16.139),322395,1582)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      },
+      {
+        "profile": "commando_seriy",
+        "npc_profile": "commando_seriy",
+        "section": "commando_seriy_0",
+        "spawn_source": "scripts/oksana_spawn.script",
+        "spawn_line": 4159,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 5453,
+        "game_vertex": 3770,
+        "level": "pripyat",
+        "call": "create",
+        "statement": "create (\"commando_seriy_0\",xyz(212.896,-0.204,38.045),438575,3770)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "dragunof_npc": [
+      {
+        "profile": "dragunof_npc",
+        "npc_profile": "dragunof_npc",
+        "section": "dragunof_npc",
+        "spawn_source": "scripts/akill/mines_dyak.script",
+        "spawn_line": 7,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 1983,
+        "game_vertex": 2219,
+        "level": "l11_pripyat",
+        "call": "create",
+        "statement": "local obj = create(\"dragunof_npc\",xyz(191.67535400391,2.8055994510651,212.01971435547),260495,2219)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "dshor_homa": [
+      {
+        "profile": "dshor_homa",
+        "npc_profile": "dshor_homa",
+        "section": "dshor_homa",
+        "spawn_source": "scripts/buusty_dialog.script",
+        "spawn_line": 6040,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 9141,
+        "game_vertex": 4188,
+        "level": "l40_dshor",
+        "call": "create",
+        "statement": "local obj = create(\"dshor_homa\",xyz(64.04,-5.51,-332.14),379770,4188)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "elsa_2": [
+      {
+        "profile": "elsa_2",
+        "npc_profile": "elsa_2",
+        "section": "elsa_yantar_2",
+        "spawn_source": "scripts/oksana_spawn.script",
+        "spawn_line": 1763,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 5478,
+        "game_vertex": 3708,
+        "level": "jupiter",
+        "call": "create",
+        "statement": "create (\"elsa_yantar_2\",xyz(-396.473,11.416,-12.793),50631,3708)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      },
+      {
+        "profile": "elsa_2",
+        "npc_profile": "elsa_2",
+        "section": "elsa_yantar_3",
+        "spawn_source": "scripts/oksana_spawn.script",
+        "spawn_line": 2043,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 5484,
+        "game_vertex": 1480,
+        "level": "l08_yantar",
+        "call": "create",
+        "statement": "local obj= create(\"elsa_yantar_3\",xyz(25.495,-11.719,-273.436),51612,1480)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "esc_ranger1": [
+      {
+        "profile": "esc_ranger1",
+        "npc_profile": "esc_ranger1",
+        "section": "esc_ranger1",
+        "spawn_source": "scripts/new_spawn.script",
+        "spawn_line": 455,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 9355,
+        "game_vertex": 143,
+        "level": "l01_escape",
+        "call": "create",
+        "statement": "local obj = create(\"esc_ranger1\",xyz(315.09,3.90,118.72),572772,143)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "fenix_volna": [
+      {
+        "profile": "fenix_volna",
+        "npc_profile": "fenix_volna",
+        "section": "fenix_volna",
+        "spawn_source": "scripts/akill/shturm_station.script",
+        "spawn_line": 3,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2184,
+        "game_vertex": 3683,
+        "level": "zaton",
+        "call": "create",
+        "statement": "local obj = create(\"fenix_volna\",xyz(121.78497314453,28.3440990448,-401.53509521484),1175042,3683)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "fenrir": [
+      {
+        "profile": "fenrir",
+        "npc_profile": "fenrir",
+        "section": "fenrir_zaton",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 1137,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 267,
+        "game_vertex": 3686,
+        "level": "zaton",
+        "call": "create",
+        "statement": "obj = create(\"fenrir_zaton\",xyz(138.73059082031,-7.3394303321838,178.58042907715),1203766,3686)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      },
+      {
+        "profile": "fenrir",
+        "npc_profile": "fenrir",
+        "section": "fenrir_zaton",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 2079,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 267,
+        "game_vertex": 3686,
+        "level": "zaton",
+        "call": "create",
+        "statement": "local obj = create(\"fenrir_zaton\",xyz(138.73059082031,-7.3394303321838,178.58042907715),1203766,3686)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "fenrir_jupiter": [
+      {
+        "profile": "fenrir_jupiter",
+        "npc_profile": "fenrir_jupiter",
+        "section": "fenrir_jupiter",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 1351,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 279,
+        "game_vertex": 3708,
+        "level": "jupiter",
+        "call": "create",
+        "statement": "local obj = create(\"fenrir_jupiter\",xyz(-223.79888916016,-3.3462553024292,81.488891601563),337173,3708)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "fotograf_npc": [
+      {
+        "profile": "fotograf_npc",
+        "npc_profile": "fotograf_npc",
+        "section": "fotograf_npc",
+        "spawn_source": "scripts/akill/dragunov_ohota.script",
+        "spawn_line": 8,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 1991,
+        "game_vertex": 2889,
+        "level": "aver",
+        "call": "create",
+        "statement": "local obj = create(\"fotograf_npc\",xyz(-407.95184326172,0.62288904190063,69.41822052002),166298,2889)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "greshnik_npc": [
+      {
+        "profile": "greshnik_npc",
+        "npc_profile": "greshnik_npc",
+        "section": "greshnik_npc",
+        "spawn_source": "scripts/akill/greshnik_trap.script",
+        "spawn_line": 28,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2118,
+        "game_vertex": 3727,
+        "level": "jupiter",
+        "call": "create",
+        "statement": "local sobj = create(\"greshnik_npc\",xyz(56.713550567627,28.042196273804,-182.45788574219),811447,3727)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "grom_npc": [
+      {
+        "profile": "grom_npc",
+        "npc_profile": "grom_npc",
+        "section": "grom_npc",
+        "spawn_source": "scripts/akill/grom_poison.script",
+        "spawn_line": 3,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2022,
+        "game_vertex": 1480,
+        "level": "l08_yantar",
+        "call": "create",
+        "statement": "local obj = create(\"grom_npc\",xyz(27.76,-10.92,-280.11),54978,1480)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "kogot_npc": [
+      {
+        "profile": "kogot_npc",
+        "npc_profile": "kogot_npc",
+        "section": "kogot_npc",
+        "spawn_source": "scripts/akill/fantoms_pda.script",
+        "spawn_line": 96,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2037,
+        "game_vertex": 3828,
+        "level": "jupiter_underground",
+        "call": "create",
+        "statement": "local obj = create(\"kogot_npc\",xyz(84.63,4.80,-237.42),41189,3828)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "kogot_volna": [
+      {
+        "profile": "kogot_volna",
+        "npc_profile": "kogot_volna",
+        "section": "kogot_volna",
+        "spawn_source": "scripts/akill/volna_day2.script",
+        "spawn_line": 14,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2168,
+        "game_vertex": 3693,
+        "level": "zaton",
+        "call": "create",
+        "statement": "local obj = create(\"kogot_volna\",xyz(407.45401000977,39.446308135986,-5.3833456039429),1635479,3693)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "kotobegemot": [
+      {
+        "profile": "kotobegemot",
+        "npc_profile": "kotobegemot",
+        "section": "kotobegemot_bar",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 10,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 243,
+        "game_vertex": 1239,
+        "level": "l05_bar",
+        "call": "create",
+        "statement": "se_obj = create(\"kotobegemot_bar\",xyz(115.00399780273,-5.3044028282166,14.159286499023),33614,1239)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      },
+      {
+        "profile": "kotobegemot",
+        "npc_profile": "kotobegemot",
+        "section": "kotobegemot_zaton",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 2068,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 249,
+        "game_vertex": 3686,
+        "level": "zaton",
+        "call": "create",
+        "statement": "local obj = create(\"kotobegemot_zaton\",xyz(132.33285522461,-7.3398036956787,177.00312805176),1193473,3686)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "lobsang": [
+      {
+        "profile": "lobsang",
+        "npc_profile": "lobsang",
+        "section": "lobsang_zaton",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 449,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 391,
+        "game_vertex": 3686,
+        "level": "zaton",
+        "call": "create",
+        "statement": "se_obj = create(\"lobsang_zaton\",xyz(132.97550964355,-7.3394374847412,189.05435180664),1194666,3686)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "ludmila": [
+      {
+        "profile": "ludmila",
+        "npc_profile": "ludmila",
+        "section": "ludmila_zaton",
+        "spawn_source": "scripts/snp.script",
+        "spawn_line": 1569,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 339,
+        "game_vertex": 3686,
+        "level": "zaton",
+        "call": "create",
+        "statement": "local obj = create(\"ludmila_zaton\",xyz(130.02600097656,-7.3398327827454,177.09588623047),1189961,3686)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "maria": [
+      {
+        "profile": "maria",
+        "npc_profile": "maria",
+        "section": "maria_kordon",
+        "spawn_source": "scripts/fly_island.script",
+        "spawn_line": 637,
+        "profile_source": "configs/creatures/spawn_sections_snp.ltx",
+        "profile_line": 345,
+        "game_vertex": 58,
+        "level": "l01_escape",
+        "call": "create",
+        "statement": "local obj = create(\"maria_kordon\",xyz(-204.1490020752,-19.89564704895,-134.2516784668),48497,58)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "marsh_ariadna": [
+      {
+        "profile": "marsh_ariadna",
+        "npc_profile": "marsh_ariadna",
+        "section": "marsh_ariadna",
+        "spawn_source": "scripts/buusty_dialog.script",
+        "spawn_line": 614,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 4424,
+        "game_vertex": 3461,
+        "level": "marsh",
+        "call": "create",
+        "statement": "local obj = create(\"marsh_ariadna\",xyz(111.07360839844,0.80768406391144,335.32708740234),201895,3461)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "mil_trader_gavr": [
+      {
+        "profile": "mil_trader_gavr",
+        "npc_profile": "mil_trader_gavr",
+        "section": "mil_trader_gavr",
+        "spawn_source": "scripts/akill/informator_pda.script",
+        "spawn_line": 41,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 101,
+        "game_vertex": 1587,
+        "level": "l07_military",
+        "call": "create",
+        "statement": "local obj = create(\"mil_trader_gavr\",xyz(25.325489,-8.35158157,-17.512226425),330707,1587)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "nazar_npc": [
+      {
+        "profile": "nazar_npc",
+        "npc_profile": "nazar_npc",
+        "section": "nazar_npc",
+        "spawn_source": "scripts/akill/living_dead.script",
+        "spawn_line": 3,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2152,
+        "game_vertex": 3746,
+        "level": "jupiter",
+        "call": "create",
+        "statement": "local obj = create(\"nazar_npc\",xyz(394.06866455078,3.3480923175812,338.92059326172),1337623,3746)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "nazar_volna": [
+      {
+        "profile": "nazar_volna",
+        "npc_profile": "nazar_volna",
+        "section": "nazar_volna",
+        "spawn_source": "scripts/akill/volna_day0.script",
+        "spawn_line": 5,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2164,
+        "game_vertex": 3679,
+        "level": "zaton",
+        "call": "create",
+        "statement": "local obj = create(\"nazar_volna\",xyz(-48.429752349854,-5.4333939552307,-3.4940474033356),848956,3679)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "nebo_messenger": [
+      {
+        "profile": "nebo_messenger",
+        "npc_profile": "nebo_messenger",
+        "section": "nebo_messenger",
+        "spawn_source": "scripts/oksana_spawn.script",
+        "spawn_line": 3292,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 5707,
+        "game_vertex": 2987,
+        "level": "av_peshera",
+        "call": "create",
+        "statement": "create (\"nebo_messenger\",xyz(-105.396,39.637,478.041),151426,2987)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "noi_npc": [
+      {
+        "profile": "noi_npc",
+        "npc_profile": "noi_npc",
+        "section": "noi_npc",
+        "spawn_source": "scripts/akill/noi_dovod.script",
+        "spawn_line": 3,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2144,
+        "game_vertex": 3677,
+        "level": "zaton",
+        "call": "create",
+        "statement": "local obj = create(\"noi_npc\",xyz(-1.4443928003311,-0.51428008079529,40.688896179199),941221,3677)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "saper_npc": [
+      {
+        "profile": "saper_npc",
+        "npc_profile": "saper_npc",
+        "section": "saper_npc",
+        "spawn_source": "scripts/akill/saper_code.script",
+        "spawn_line": 3,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2060,
+        "game_vertex": 3689,
+        "level": "zaton",
+        "call": "create",
+        "statement": "create(\"saper_npc\",xyz(359.759765625,-7.0059771537781,475.8151550293),1562436,3689)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "simulator_dealer": [
+      {
+        "profile": "simulator_dealer",
+        "npc_profile": "simulator_dealer",
+        "section": "simulator_dealer",
+        "spawn_source": "scripts/oksana_spawn.script",
+        "spawn_line": 2691,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 5554,
+        "game_vertex": 3719,
+        "level": "jupiter",
+        "call": "create",
+        "statement": "local obj= create(\"simulator_dealer\",xyz(-56.403,3.487,204.948),624982,3719)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "sledopyt_npc": [
+      {
+        "profile": "sledopyt_npc",
+        "npc_profile": "sledopyt_npc",
+        "section": "sledopyt_npc",
+        "spawn_source": "scripts/akill/sledopyt_bomba.script",
+        "spawn_line": 3,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2003,
+        "game_vertex": 1832,
+        "level": "l07_military",
+        "call": "create",
+        "statement": "local obj = create(\"sledopyt_npc\",xyz(-268.72946166992,-22.13306427002,299.72396850586),69291,1832)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "stalker_kalancha": [
+      {
+        "profile": "stalker_kalancha",
+        "npc_profile": "stalker_kalancha",
+        "section": "stalker_kalancha",
+        "spawn_source": "scripts/oksana_spawn.script",
+        "spawn_line": 2510,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 5467,
+        "game_vertex": 3348,
+        "level": "marsh",
+        "call": "create",
+        "statement": "local obj= create(\"stalker_kalancha\",xyz(-283.587,0.964,33.396),6012,3348)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      },
+      {
+        "profile": "stalker_kalancha",
+        "npc_profile": "stalker_kalancha",
+        "section": "stalker_kalancha_2",
+        "spawn_source": "scripts/oksana_spawn.script",
+        "spawn_line": 3355,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 5473,
+        "game_vertex": 3361,
+        "level": "marsh",
+        "call": "create",
+        "statement": "local obj= create(\"stalker_kalancha_2\",xyz(-173.488,2.463,416.076),55547,3361)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "trofim_npc": [
+      {
+        "profile": "trofim_npc",
+        "npc_profile": "trofim_npc",
+        "section": "trofim_npc",
+        "spawn_source": "scripts/akill/trofim_joke.script",
+        "spawn_line": 3,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2098,
+        "game_vertex": 949,
+        "level": "l04_darkvalley",
+        "call": "create",
+        "statement": "local obj = create(\"trofim_npc\",xyz(96.73291015625,2.346161365509,-506.64483642578),291167,949)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "vanga_npc": [
+      {
+        "profile": "vanga_npc",
+        "npc_profile": "vanga_npc",
+        "section": "vanga_npc",
+        "spawn_source": "scripts/buusty_dialog.script",
+        "spawn_line": 5476,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 8944,
+        "game_vertex": 4259,
+        "level": "l37_kurchatov",
+        "call": "create",
+        "statement": "local npc=create(\"vanga_npc\", xyz(72.38,-5.06,107.90),104014,4259)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "varg_npc": [
+      {
+        "profile": "varg_npc",
+        "npc_profile": "varg_npc",
+        "section": "varg_npc",
+        "spawn_source": "scripts/akill/varg_support.script",
+        "spawn_line": 17,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2102,
+        "game_vertex": 486,
+        "level": "l03_agroprom",
+        "call": "create",
+        "statement": "local obj = create(\"varg_npc\",xyz(-35.426776885986,9.4302825927734,-5.7865142822266),205055,486)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "viking_npc": [
+      {
+        "profile": "viking_npc",
+        "npc_profile": "viking_npc",
+        "section": "viking_npc",
+        "spawn_source": "scripts/akill/viking_proverka.script",
+        "spawn_line": 3,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 2053,
+        "game_vertex": 1185,
+        "level": "l05_bar",
+        "call": "create",
+        "statement": "create(\"viking_npc\",xyz(177.84049987793,-0.0067478120326996,64.816444396973),44688,1185)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "warlab_sekret_ekolog2": [
+      {
+        "profile": "warlab_sekret_ekolog2",
+        "npc_profile": "warlab_sekret_ekolog2",
+        "section": "warlab_sekret_ekolog2",
+        "spawn_source": "scripts/oksana_spawn.script",
+        "spawn_line": 862,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 5352,
+        "game_vertex": 1480,
+        "level": "l08_yantar",
+        "call": "create",
+        "statement": "local obj = create (\"warlab_sekret_ekolog2\",xyz(41.664,-11.893,-275.241),60062,1480)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ],
+    "ystinov_npc": [
+      {
+        "profile": "ystinov_npc",
+        "npc_profile": "ystinov_npc",
+        "section": "ystinov_npc",
+        "spawn_source": "scripts/buusty_dialog.script",
+        "spawn_line": 3217,
+        "profile_source": "configs/creatures/spawn_sections.ltx",
+        "profile_line": 8538,
+        "game_vertex": 1140,
+        "level": "l04u_labx18",
+        "call": "create",
+        "statement": "create(\"ystinov_npc\",xyz(28.12,-6.62,-15.31),6744,1140)",
+        "location_kind": "conditional_author_spawn_not_runtime"
+      }
+    ]
+  },
+  "excluded_spawn": [
+    [
+      "scripts/oksana_spawn.script",
+      1094,
+      "land_sniper_chimaera1",
+      "aver",
+      "immediate on_death or corpse identity"
+    ],
+    [
+      "scripts/oksana_spawn.script",
+      4144,
+      "elsa_yantar_4",
+      "pripyat",
+      "immediate on_death or corpse identity"
+    ]
+  ],
+  "proof_contract": {
+    "create": [
+      "scripts/_g.script",
+      232,
+      234
+    ],
+    "amk.spawn_item": [
+      "scripts/amk/amk.script",
+      40,
+      44
+    ]
+  }
+}

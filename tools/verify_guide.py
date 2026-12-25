@@ -585,7 +585,17 @@ def verify(repo_root: Path, guide_root: Path, require_menu_previews: bool = Fals
                     if re.match(r"^(?:https?:)?//", url, re.I):
                         error(f"{path.name}: внешний CSS/шрифт/изображение {url}.")
             if path.suffix == ".js" and re.search(r"\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(", text):
-                warn(f"{path.name}: проверить, что нет сетевой загрузки данных при открытии file://.")
+                # The local report helper is a deliberate loopback-only exception.
+                # The executable Node test separately proves no requests in file://.
+                local_report_api = (path.name == "user-reports.js"
+                    and text.count("root.fetch(path,") == 1
+                    and len(re.findall(r"\bfetch\s*\(", text)) == 1
+                    and not re.search(r"\b(?:XMLHttpRequest|WebSocket)\s*\(", text)
+                    and "root?.location?.protocol==='http:'&&root.location.hostname==='127.0.0.1'" in text
+                    and "if(!projectMode()||!/^\\/api\\/(?:session|user-reports)" in text
+                    and "redirect:'error',cache:'no-store',credentials:'same-origin'" in text)
+                if not local_report_api:
+                    warn(f"{path.name}: проверить, что нет сетевой загрузки данных при открытии file://.")
 
     counts["sections"] = len(sections_by_id)
     counts["entries"] = len(entries_by_id)

@@ -1,33 +1,51 @@
-/* OP-2.2 local user reports. Portable schema; no network or automatic repository writes. */
+/* OP-2.2 local reports. Explicit same-origin helper writes; file:// stays offline. */
 (function(root){
 "use strict";
-const SCHEMA="op22-user-report-v1", MiB=1024*1024, MAX_FILES=5, MAX_FILE=5*MiB, MAX_TOTAL=15*MiB, MAX_JSON=23*MiB;
+const SCHEMA="op22-user-report-v1", MiB=1024*1024, MAX_FILES=5, MAX_FILE=5*MiB, MAX_TOTAL=15*MiB, MAX_JSON=22*MiB;
 const TYPES={idea:{label:"Идеи",status:"Идея"},planned:{label:"Запланированные",status:"Запланировано"},bug:{label:"Баги",status:"Новый"},incorrect:{label:"Некорректная работа",status:"Новый"}};
-const LIMITS={title:180,description:12000,steps:12000,actual:12000,expected:12000,build:250,location:250,repeat:150,save:500,log:2000};
+const LIMITS={title:180,description:16000,steps:16000,actual:16000,expected:16000,build:300,location:300,repeat:200,save:1000,log:2000};
 const FIELD_LABELS={description:"Описание",steps:"Как воспроизвести",actual:"Фактический результат",expected:"Ожидаемый результат",build:"Сборка",location:"Локация / место",repeat:"Повторяемость",save:"Сохранение",log:"Лог / подробности ошибки"};
 const MIME=new Set(["image/png","image/jpeg","image/webp"]);
 const ID=/^UR-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DB_NAME="op22-user-reports-v1", STORE="reports", LS_KEY="op22.ixray.user-reports.v1";
 const fail=message=>{throw new Error(message)};
+const codePointLength=s=>Array.from(s).length;
+function validUnicode(v){
+ // for...of iterates each Unicode code point; unpaired surrogate units are invalid UTF-8.
+ return !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(v)&&![...v].some(c=>{const n=c.codePointAt(0);return n>=0xd800&&n<=0xdfff});
+}
 function text(v,field,required=false){
- if(v==null)v="";
+ if(v===undefined)v="";
  if(typeof v!=="string")fail("Поле «"+(FIELD_LABELS[field]||"Название")+"» должно быть текстом.");
+ if(!validUnicode(v))fail("Поле «"+(FIELD_LABELS[field]||"Название")+"» содержит недопустимые символы.");
+ if(codePointLength(v)>LIMITS[field])fail("Слишком длинное поле «"+(FIELD_LABELS[field]||"Название")+"».");
  v=v.trim();if(required&&!v)fail("Заполни поле «"+(FIELD_LABELS[field]||"Название")+"».");
- if(v.length>LIMITS[field])fail("Слишком длинное поле «"+(FIELD_LABELS[field]||"Название")+"».");
  return v;
 }
-function date(v,label){
- const m=typeof v==="string"?v.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(\.\d{1,6})?(Z|[+-]\d{2}:\d{2})$/):null;
- if(!m||!Number.isFinite(Date.parse(v)))fail("Некорректная дата "+label+".");
+function dateInfo(v,label){
+ const bad=()=>fail("Некорректная дата "+label+".");
+ if(typeof v!=="string"||codePointLength(v)>64||!validUnicode(v))bad();
+ const value=v.trim(),m=value.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})([.,]\d+)?(Z|[+-]\d{2}(?:(?:\d{2}(?:\d{2})?)|(?::\d{2}(?::\d{2})?))?(?:[.,]\d+)?)$/);
+ if(!m)bad();
  const [year,month,day,hour,minute,second]=m.slice(1,7).map(Number);
+ if(year<1||year>9999)bad();
  const check=new Date(0);check.setUTCFullYear(year,month-1,day);check.setUTCHours(hour,minute,second,0);
- if(check.getUTCFullYear()!==year||check.getUTCMonth()!==month-1||check.getUTCDate()!==day||check.getUTCHours()!==hour||check.getUTCMinutes()!==minute||check.getUTCSeconds()!==second)fail("Некорректная календарная дата "+label+".");
- return new Date(v).toISOString();
+ if(check.getUTCFullYear()!==year||check.getUTCMonth()!==month-1||check.getUTCDate()!==day||check.getUTCHours()!==hour||check.getUTCMinutes()!==minute||check.getUTCSeconds()!==second)bad();
+ const micro=p=>BigInt((p||'').slice(1).padEnd(6,'0').slice(0,6));let offset=0n;
+ if(m[8]!=='Z'){
+  const z=m[8],parts=z.slice(1).split(/[.,]/),digits=parts[0].replace(/:/g,''),h=Number(digits.slice(0,2)),mi=Number(digits.slice(2,4)||0),se=Number(digits.slice(4,6)||0);
+  // Match datetime.fromisoformat's offset normalization (including offset seconds).
+  const whole=h*3600+mi*60+se;
+  offset=BigInt(whole)*1000000n+(whole&&parts[1]?BigInt(parts[1].padEnd(6,'0').slice(0,6)):0n);
+  if(offset>=86400000000n)bad();if(z[0]==='-')offset=-offset;
+ }
+ const ticks=BigInt(check.getTime())*1000n+micro(m[7])-offset;
+ return {value,ticks};
 }
 function cleanName(v){
  if(typeof v!=="string")fail("У изображения нет имени.");
- const s=v.replace(/\\/g,"/").split("/").pop().replace(/[\u0000-\u001f]/g,"").trim().slice(0,150);
- if(!s||s==="."||s==="..")fail("Некорректное имя изображения.");return s;
+ if(!validUnicode(v)||codePointLength(v)>240)fail("Некорректное имя изображения.");
+ const s=v.trim();if(!s||s==="."||s===".."||/[\\/:]/.test(s))fail("Некорректное имя изображения.");return s;
 }
 function validateAttachment(a){
  if(!a||typeof a!=="object"||!MIME.has(a.mime))fail("Допустимы только PNG, JPEG и WebP.");
@@ -49,12 +67,13 @@ function validateRecord(input){
  if(!input||typeof input!=="object"||Array.isArray(input)||input.schema!==SCHEMA)fail("Формат JSON не поддерживается (ожидается "+SCHEMA+").");
  if(typeof input.id!=="string"||!ID.test(input.id))fail("Некорректный идентификатор записи.");
  if(!Object.prototype.hasOwnProperty.call(TYPES,input.type))fail("Неизвестный тип доработки.");
- const created_at=date(input.created_at,"создания"),updated_at=date(input.updated_at,"обновления");
- if(updated_at<created_at)fail("Дата обновления раньше даты создания.");
- const r={schema:SCHEMA,id:input.id,created_at,updated_at,type:input.type};
- for(const k of Object.keys(LIMITS))r[k]=text(input[k],k,k==="title"||k==="description");
- if(!Array.isArray(input.attachments)||input.attachments.length>MAX_FILES)fail("Не более 5 изображений в одной записи.");
- r.attachments=input.attachments.map(validateAttachment);
+ const created=dateInfo(input.created_at,"создания"),updated=dateInfo(input.updated_at,"обновления");
+ if(updated.ticks<created.ticks)fail("Дата обновления раньше даты создания.");
+ const r={schema:SCHEMA,id:input.id,created_at:created.value,updated_at:updated.value,type:input.type};
+ for(const k of Object.keys(LIMITS))r[k]=text(input[k],k,k==="title");
+ const attachments=input.attachments===undefined?[]:input.attachments;
+ if(!Array.isArray(attachments)||attachments.length>MAX_FILES)fail("Не более 5 изображений в одной записи.");
+ r.attachments=attachments.map(validateAttachment);
  if(r.attachments.reduce((n,a)=>n+a.size,0)>MAX_TOTAL)fail("Суммарный размер изображений превышает 15 МиБ.");
  return r;
 }
@@ -65,7 +84,7 @@ function uuid(){
  const h=[...a].map(b=>b.toString(16).padStart(2,"0")).join("");
  return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20);
 }
-function makeRecord(fields,attachments){const now=new Date().toISOString();return validateRecord({...fields,schema:SCHEMA,id:"UR-"+uuid(),created_at:now,updated_at:now,attachments});}
+function makeRecord(fields,attachments){text(fields.description,"description",true);const now=new Date().toISOString();return validateRecord({...fields,schema:SCHEMA,id:"UR-"+uuid(),created_at:now,updated_at:now,attachments});}
 function toEntry(record,origin){
  const t=TYPES[record.type], details={"ID":record.id,"Создано":record.created_at,"Обновлено":record.updated_at,"Тип":t.label,"Хранение":origin};
  for(const k of ["build","location","repeat","save"])if(record[k])details[FIELD_LABELS[k]]=record[k];
@@ -92,7 +111,7 @@ function readDB(){return new Promise((resolve,reject)=>{let tx, req;try{tx=db.tr
 function putDB(w){return new Promise((resolve,reject)=>{let tx;try{tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(w)}catch(e){reject(e);return}tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||new Error("Ошибка записи"));tx.onabort=()=>reject(tx.error||new Error("Запись прервана"))})}
 function readLS(){try{const x=JSON.parse(root.localStorage.getItem(LS_KEY)||"[]");return Array.isArray(x)?x:[]}catch{return[]}}
 function putLS(w){const stored=root.localStorage.getItem(LS_KEY),raw=stored?JSON.parse(stored):[];if(!Array.isArray(raw))fail("Локальная резервная база повреждена; существующие данные оставлены без изменений.");const a=raw.filter(x=>x?.id!==w.id&&x?.record?.id!==w.id);a.push(w);root.localStorage.setItem(LS_KEY,JSON.stringify(a));}
-function insertLoaded(w){if(!w)return;const old=records.get(w.id);if(!old||old.record.updated_at<w.record.updated_at)records.set(w.id,w)}
+function insertLoaded(w){if(!w)return;const old=records.get(w.id);if(!old||dateInfo(old.record.updated_at,"обновления").ticks<dateInfo(w.record.updated_at,"обновления").ticks)records.set(w.id,w)}
 async function load(){
  let idb=[],ls=readLS();try{db=await openDB();idb=await readDB()}catch{dbUnavailable=true;db=null}
  // Read both stores; never discard an older record. For duplicated IDs keep the newest dated version.
@@ -122,6 +141,61 @@ async function saveJSON(record){
  catch(e){if(e?.name==="AbortError")return "cancel";if(e?.name==="SecurityError"||e?.name==="NotSupportedError"){downloadJSON(record);return "download"}throw e}
  const stream=await handle.createWritable();try{await stream.write(formatJSON(record));await stream.close()}catch(e){try{await stream.abort()}catch{}throw e}return "file";
 }
+// Only the explicitly launched loopback helper is allowed to receive records.
+function projectMode(){return root?.location?.protocol==='http:'&&root.location.hostname==='127.0.0.1'&&!!root.location.port&&typeof root.fetch==='function'}
+let sessionToken=null, serverRepoRoot="";
+function projectRoot(){return projectMode()?serverRepoRoot:""}
+class ProjectError extends Error{constructor(message,code='project_error',status=0){super(message);this.name='ProjectError';this.code=code;this.status=status}}
+async function requestProject(path,options={}){
+ if(!projectMode()||!/^\/api\/(?:session|user-reports)(?:\?cursor=UR-[0-9a-f-]{36})?$/i.test(path))throw new ProjectError('Локальный помощник не запущен. Запись можно скачать как JSON.','offline');
+ const controller=typeof root.AbortController==='function'?new root.AbortController():null;
+ const timer=controller?setTimeout(()=>controller.abort(),30000):null;
+ try{
+  const response=await root.fetch(path,{...options,signal:controller?.signal,redirect:'error',cache:'no-store',credentials:'same-origin'});
+  let body;try{body=await response.json()}catch{throw new ProjectError('Локальный помощник вернул непонятный ответ. Запись не подтверждена в проекте.','invalid_response',response.status)}
+  if(!response.ok||body?.ok!==true){
+   const message=response.status===409?'Запись с таким ID уже есть в проекте и отличается. Существующий файл не заменён.':typeof body?.message==='string'?body.message.slice(0,800):'Ошибка локального помощника (HTTP '+response.status+').';
+   throw new ProjectError(message,body?.error||'http_error',response.status);
+  }
+  return body;
+ }catch(e){if(e instanceof ProjectError)throw e;throw new ProjectError(e?.name==='AbortError'?'Локальный помощник не ответил вовремя. Повтори сохранение: совпадающий ID не создаст дубликат.':'Не удалось связаться с локальным помощником. Запись не подтверждена в проекте.','network')}
+ finally{if(timer!==null)clearTimeout(timer)}
+}
+async function getSession(refresh=false){
+ if(sessionToken&&!refresh)return sessionToken;
+ const body=await requestProject('/api/session');
+ if(typeof body.token!=='string'||body.token.length<16||body.token.length>256||/\s/.test(body.token))throw new ProjectError('Локальный помощник не подтвердил сеанс.','invalid_token');
+ if(typeof body.repoRoot==="string"&&/^[A-Za-z]:[\\/]/.test(body.repoRoot)&&body.repoRoot.length<=1024&&!/[\u0000-\u001f]/.test(body.repoRoot))serverRepoRoot=body.repoRoot;
+ return sessionToken=body.token;
+}
+async function withSession(path,options={}){
+ for(let attempt=0;attempt<2;attempt++){
+  const token=await getSession(attempt===1);
+  try{return await requestProject(path,{...options,headers:{...(options.headers||{}),'X-OP22-Token':token}})}catch(e){if(![401,403].includes(e.status)||attempt===1)throw e;sessionToken=null}
+ }
+}
+function projectReceipt(receipt,record){
+ if(!receipt||receipt.id!==record.id||receipt.path!=='guide/user-reports/'+record.id+'.json'||typeof receipt.sha256!=='string'||! /^[0-9a-f]{64}$/i.test(receipt.sha256))throw new ProjectError('Помощник не подтвердил точный ID, путь и контрольную сумму. Сохранение не подтверждено.','invalid_receipt');
+ return {id:record.id,path:receipt.path,sha256:receipt.sha256.toLowerCase(),record};
+}
+async function saveProject(record){
+ const r=validateRecord(record);if(r.id!==r.id.toLowerCase().replace(/^ur-/,"UR-"))throw new ProjectError("ID старой локальной записи содержит заглавные символы UUID. Не заменяем его автоматически; сохрани JSON для ручной проверки.","invalid_id");const body=await withSession('/api/user-reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)});
+ return projectReceipt(body,r);
+}
+async function listProject(onPage){
+ let cursor=null;const seen=new Set();let count=0;
+ do{
+  const result=await withSession('/api/user-reports'+(cursor?'?cursor='+encodeURIComponent(cursor):''));
+  if(!Array.isArray(result.reports)||result.reports.length>50)throw new ProjectError('Некорректный список записей проекта.','invalid_list');
+  const page=result.reports.map(item=>{const record=validateRecord(item.record);return projectReceipt({...item,id:record.id},record)});
+  if(page.some(x=>seen.has(x.id)))throw new ProjectError('Помощник повторил запись при чтении страниц.','invalid_list');
+  for(const item of page)seen.add(item.id);count+=page.length;if(onPage)onPage(page);
+  if(!result.truncated)return {count};
+  if(!page.length||typeof result.nextCursor!=='string'||!ID.test(result.nextCursor)||result.nextCursor===cursor||result.nextCursor!==page[page.length-1].id)throw new ProjectError('Помощник вернул некорректный указатель следующей страницы.','invalid_list');
+  cursor=result.nextCursor;
+ }while(count<10000);
+ throw new ProjectError('Список проекта ограничен 10 000 записями за одно открытие.','list_limit');
+}
 function verifyRaster(attachment){
  const a=validateAttachment(attachment);
  if(typeof root.Image!=="function")return Promise.resolve(a);
@@ -139,7 +213,7 @@ function readFileImage(file){return new Promise((resolve,reject)=>{
  if(file.size<=0||file.size>MAX_FILE)return reject(new Error("Файл «"+file.name+"» больше 5 МиБ или пуст."));
  const reader=new FileReader();reader.onerror=()=>reject(new Error("Не удалось прочитать "+file.name));reader.onload=()=>{try{verifyRaster({name:file.name,mime:file.type,size:file.size,dataUrl:reader.result}).then(resolve,reject)}catch(e){reject(e)}};reader.readAsDataURL(file);
 })}
-const api={SCHEMA,TYPES,LIMITS,FIELD_LABELS,MAX_FILES,MAX_FILE,MAX_TOTAL,MAX_JSON,validateAttachment,validateRecord,makeRecord,toEntry,safeImageData,load,save,get,all,noteExport,formatJSON,downloadJSON,saveJSON,readFileImage,verifyRaster};
+const api={SCHEMA,TYPES,LIMITS,FIELD_LABELS,MAX_FILES,MAX_FILE,MAX_TOTAL,MAX_JSON,validateAttachment,validateRecord,makeRecord,toEntry,safeImageData,load,save,get,all,noteExport,formatJSON,downloadJSON,saveJSON,projectMode,projectRoot,saveProject,listProject,readFileImage,verifyRaster};
 if(typeof module==="object"&&module.exports)module.exports=api;
 if(root)root.OP22_USER_REPORTS=api;
 })(typeof window!=="undefined"?window:globalThis);

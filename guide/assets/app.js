@@ -1,4 +1,4 @@
-/* Local project guide: no network requests, no eval, untrusted catalog text via DOM. */
+/* Local project guide: offline except explicit loopback report helper, no eval. */
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
@@ -17,6 +17,7 @@ if(!guide||!Array.isArray(guide.entries)||!Array.isArray(guide.sections)){
 const meta=guide.meta||{},entries=guide.entries.filter(e=>e&&e.id!=null&&e.title), sections=guide.sections.filter(s=>s&&s.id!=null&&s.title);
 const em=new Map(entries.map(e=>[String(e.id),e])),sm=new Map(sections.map(s=>[String(s.id),s])),bySection=new Map();
 const reports=window.OP22_USER_REPORTS, reportPrefix="user-report-UR-", projectReportIds=new Set(entries.filter(e=>String(e.id).startsWith(reportPrefix)).map(e=>String(e.id)));
+const diskReports=new Map(), reportOperation=new Map(), projectMode=!!reports?.projectMode();
 const backlog=sm.get("backlog");if(backlog&&reports){backlog.subsections=arr(backlog.subsections);for(const t of Object.values(reports.TYPES))if(!backlog.subsections.some(x=>x.id===t.label||x.title===t.label))backlog.subsections.push({id:t.label,title:t.label});}
 for(const e of entries){const k=String(e.section||"");if(!bySection.has(k))bySection.set(k,[]);bySection.get(k).push(e)}
 const sectionOf=e=>sm.get(String(e?.section));
@@ -39,7 +40,7 @@ const anchor=(label,href,cls)=>{const a=el("a",cls,label);a.href=href;return a};
 const btn=(label,cls,fn,attrs={})=>{const b=el("button",cls||"button",label);b.type="button";for(const[k,v]of Object.entries(attrs))if(v!=null)b.setAttribute(k,String(v));if(fn)b.addEventListener("click",fn);return b};
 function safeHref(raw,base=location.href,external=true){if(typeof raw!=="string")return null;const s=raw.trim().replace(/\\/g,"/");if(!s||/[\u0000-\u001f]/.test(s)||s.startsWith("//"))return null;if(s.startsWith("#"))return s;if(/^[a-z][a-z0-9+.-]*:/i.test(s)){if(!external||!/^https?:\/\//i.test(s))return null;try{const u=new URL(s);return /^https?:$/.test(u.protocol)?u.href:null}catch{return null}}try{const u=new URL(s,base),r=new URL("../",location.href);return u.protocol===r.protocol&&u.host===r.host&&dec(u.pathname).toLowerCase().startsWith(dec(r.pathname).toLowerCase())?u.href:null}catch{return null}}
 const safeAnchor=(label,href,cls,base)=>{const u=safeHref(href,base);if(!u)return el("span","muted",label+" (ссылка недоступна)");const a=anchor(label,u,cls);if(/^https?:\/\//i.test(u)){a.target="_blank";a.rel="noopener noreferrer"}return a};
-const repoRoot=()=>{try{const u=new URL("../",location.href);if(u.protocol!=="file:")return"";let p=dec(u.pathname).replace(/\/$/,"");if(/^\/[a-z]:\//i.test(p))p=p.slice(1).replace(/\//g,"\\");if(u.hostname)p="\\\\"+u.hostname+p.replace(/\//g,"\\");return p}catch{return""}};
+const repoRoot=()=>{try{const u=new URL("../",location.href);if(u.protocol!=="file:")return reports?.projectRoot?.()||"";let p=dec(u.pathname).replace(/\/$/,"");if(/^\/[a-z]:\//i.test(p))p=p.slice(1).replace(/\//g,"\\");if(u.hostname)p="\\\\"+u.hostname+p.replace(/\//g,"\\");return p}catch{return""}};
 const rootFor=s=>val(state.paths[s]).trim()||(s==="repo"?repoRoot():"");
 const fullPath=p=>{const raw=val(p?.path||p);if(!raw||/^[a-z]:[\\/]|^\\\\|^\//i.test(raw))return raw;const root=rootFor(p?.scope||"repo");if(!root)return raw;const sep=/^[a-z]:|\\/i.test(root)?"\\":"/";return root.replace(/[\\/]+$/,"")+sep+raw.replace(/^[\\/]+/,"").replace(/[\\/]/g,sep)};
 function toast(msg,error=false){const t=$("toast");t.textContent=msg;t.classList.toggle("error",error);t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3200)}
@@ -156,7 +157,7 @@ function article(e){
  if(kv(e.details).length){const p=panel("Сведения","ПАСПОРТ ЗАПИСИ"),g=el("div","detail-grid");kv(e.details).forEach(([l,v])=>{if(v==null||v==="")return;const c=el("dl","detail-cell");c.append(el("dt",null,l),el("dd",null,val(v)));g.append(c)});p.append(g);body.append(p)}
  if(arr(e.images).length){const p=panel("Превью и атласы","ВИЗУАЛЬНЫЕ МАТЕРИАЛЫ");p.append(gallery(arr(e.images)));body.append(p)}
  if(e.body){const p=panel("Описание",isReportEntry(e)?"ПОЛЬЗОВАТЕЛЬСКАЯ ЗАПИСЬ":"ДОКУМЕНТАЦИЯ");if(isReportEntry(e))p.append(plainReport(e));else p.append(markdown(e.body,e));body.append(p)}
- if(arr(e.paths).length){const p=panel("Файлы и каталоги","РАСПОЛОЖЕНИЕ"),l=el("div","path-list");arr(e.paths).forEach(raw=>{const path=typeof raw==="string"?{path:raw,scope:"repo"}:raw;if(!path?.path)return;const row=el("div","path-line"),info=el("div"),full=fullPath(path),rel=!rootFor(path.scope||"repo")&&!/^[a-z]:[\\/]|^\\\\|^\//i.test(full);info.append(el("strong",null,val(path.label)||"Файл"),el("code",null,full));if(rel)info.append(el("small",null,"Относительный путь • укажи каталог в «Пути»"));row.append(info,btn("Копировать","button small",()=>copyText(fullPath(path),rel?"Относительный путь скопирован":"Полный путь скопирован")));if((path.scope||"repo")==="repo"&&safeHref("../"+String(path.path).replace(/\\/g,"/")))row.append(safeAnchor("Открыть","../"+String(path.path).replace(/\\/g,"/"),"button small subtle"));l.append(row)});p.append(l);body.append(p)}
+ if(arr(e.paths).length){const p=panel("Файлы и каталоги","РАСПОЛОЖЕНИЕ"),l=el("div","path-list");if(projectMode&&e.paths.some(x=>/graph(?:ify)?[^/\\]*.*\.html$/i.test(val(x?.path||x))))p.append(el("p","muted","Если интерактивный граф зависит от внешних ресурсов и не открывается в локальном помощнике, скопируй путь и открой этот HTML-файл вручную. Настройки безопасности помощника не изменяются."));arr(e.paths).forEach(raw=>{const path=typeof raw==="string"?{path:raw,scope:"repo"}:raw;if(!path?.path)return;const row=el("div","path-line"),info=el("div"),full=fullPath(path),rel=!rootFor(path.scope||"repo")&&!/^[a-z]:[\\/]|^\\\\|^\//i.test(full);info.append(el("strong",null,val(path.label)||"Файл"),el("code",null,full));if(rel)info.append(el("small",null,"Относительный путь • укажи каталог в «Пути»"));row.append(info,btn("Копировать","button small",()=>copyText(fullPath(path),rel?"Относительный путь скопирован":"Полный путь скопирован")));if((path.scope||"repo")==="repo"&&safeHref("../"+String(path.path).replace(/\\/g,"/")))row.append(safeAnchor("Открыть","../"+String(path.path).replace(/\\/g,"/"),"button small subtle"));l.append(row)});p.append(l);body.append(p)}
  if(arr(e.commands).length){const p=panel("Команды и примеры","ПРАКТИКА");arr(e.commands).forEach(c=>{const s=typeof c==="string"?c:val(c.text||c.code);if(s)p.append(codeBlock(s,val(c.label)||"КОМАНДА"))});body.append(p)}
  if(arr(e.links).length){const p=panel("Документы и источники","ПЕРЕКРЁСТНЫЕ ССЫЛКИ"),l=el("div","link-list");arr(e.links).forEach(x=>{const href=typeof x==="string"?x:x.href;if(href)l.append(safeAnchor(val(x.label||href)+" ↗",href))});p.append(l);body.append(p)}
  const rs=arr(e.related).map(r=>em.get(String(typeof r==="object"?r.id:r))).filter(Boolean);if(rs.length){const p=panel("Связанные записи","СМ. ТАКЖЕ"),g=el("div","related-grid");rs.forEach(r=>g.append(anchor(r.title+" ›",hash({type:"entry",id:r.id}))));p.append(g);body.append(p)}
@@ -166,24 +167,52 @@ function article(e){
 let reportLoaded=false, reportMessage="",reportMessageError=false, reportReady=null, reportAttachments=[],reportEpoch=0,reportReading=false,reportSaving=false;
 const isReportEntry=e=>String(e?.id||"").startsWith(reportPrefix);
 const reportId=e=>String(e?.id||"").replace(/^user-report-/,"");
+function inProject(id){return projectReportIds.has(String(id))||diskReports.has(String(id).replace(/^user-report-/,""))}
+function reportConflict(id){const d=diskReports.get(id),w=reports?.get(id);return !!(d&&w&&JSON.stringify(d.record)!==JSON.stringify(w.record));}
 function reportOrigin(e){
- const w=reports?.get(reportId(e)), inProject=projectReportIds.has(String(e?.id));
- if(inProject)return w?"В каталоге проекта · локальная копия":"В каталоге проекта";
+ const id=reportId(e),w=reports?.get(id),d=diskReports.get(id);
+ if(d)return reportConflict(id)?"Сохранено в проекте · другая локальная копия":"Сохранено в проекте";
+ if(projectReportIds.has(String(e?.id)))return w?"В каталоге проекта · локальная копия":"В каталоге проекта";
  if(!w)return "Локальная запись";
  if(!w.persisted)return "Только в текущей вкладке · не сохранено";
  if(w.exportState==="file")return "В браузере · JSON записан в выбранный файл";
  if(w.exportState==="download")return "В браузере · скачивание JSON запрошено";
  return "Только в браузере · "+w.storage;
 }
+function upsertReport(fresh){
+ const old=em.get(fresh.id);
+ if(old){Object.assign(old,fresh);}
+ else{entries.unshift(fresh);em.set(fresh.id,fresh);if(!bySection.has("backlog"))bySection.set("backlog",[]);bySection.get("backlog").unshift(fresh);}
+ index=null;
+ const f=$("footer-data");if(f)f.textContent=count(entries.length)+" записей · "+(projectMode?"Локальный помощник":"Автономный режим")+(storageOK?"":" · сохранение ограничено браузером");
+}
 function mergeReport(w){
  if(!w?.record||!reports)return;
  const id="user-report-"+w.record.id;
- if(projectReportIds.has(id))return; // preserve the generated canonical card, never duplicate
- const fresh=reports.toEntry(w.record,reportOrigin({id})),old=em.get(id);
- if(old){Object.assign(old,fresh);}
- else{entries.unshift(fresh);em.set(id,fresh);if(!bySection.has("backlog"))bySection.set("backlog",[]);bySection.get("backlog").unshift(fresh);}
- index=null;
- const f=$("footer-data");if(f)f.textContent=count(entries.length)+" записей · Автономный режим"+(storageOK?"":" · сохранение ограничено браузером");
+ if(inProject(id))return; // preserve the project record, never duplicate
+ upsertReport(reports.toEntry(w.record,reportOrigin({id})));
+}
+function mergeDiskReport(item){
+ if(!item?.record||!reports)return;
+ diskReports.set(item.id,item);const id="user-report-"+item.id;
+ const fresh=reports.toEntry(item.record,reportOrigin({id}));
+ fresh.details["Файл в проекте"]=item.path;fresh.details["SHA256 JSON"]=item.sha256;
+ fresh.paths=[{label:"JSON пользовательской записи",path:item.path,scope:"repo"}];
+ upsertReport(fresh);
+}
+function noteOperation(id,text,error=false,pending=false){
+ reportOperation.set(id,{text,error,pending});setReportMessage(text,error);
+ const entryId="user-report-"+id;if(route.type==="entry"&&route.id===entryId&&em.has(entryId))article(em.get(entryId));
+ else if(route.type==="section"&&route.id==="backlog"){renderNav();renderList();}
+}
+async function saveToProject(id){
+ if(reportOperation.get(id)?.pending)return;
+ const w=reports?.get(id);if(!w)return;
+ noteOperation(id,"Сохраняем JSON в папку проекта…",false,true);
+ try{
+  const receipt=await reports.saveProject(w.record);mergeDiskReport(receipt);
+  noteOperation(id,"Сохранено в проекте: "+receipt.path);toast("Сохранено в проекте");
+ }catch(e){const msg="Не сохранено в проекте: "+(e?.message||"неизвестная ошибка")+(w.persisted?" Локальная копия сохранена.":" Запись только в текущей вкладке — скачай JSON.");noteOperation(id,msg,true);toast(msg,true);}
 }
 function setReportMessage(text,error=false){
  reportMessage=text;reportMessageError=error;
@@ -191,29 +220,38 @@ function setReportMessage(text,error=false){
 }
 function reportControls(){
  const box=el("div","report-controls"),t=el("div","report-controls-text"),actions=el("div","report-control-buttons");
- t.append(el("strong",null,"Пользовательский журнал"),el("p",null,"Добавляй идеи, планы и замечания прямо из КПК. Записи сохраняются локально. Для общего проекта передай JSON в guide/user-reports/ и обнови каталог."));
- const pending=reports?.all().filter(w=>!projectReportIds.has("user-report-"+w.id)).length||0;
- const unsaved=reports?.all().filter(w=>!w.persisted).length||0;
- let message=reportMessage||(!reportLoaded?"Загрузка пользовательских записей…":count(projectReportIds.size)+" в каталоге проекта · "+count(pending)+" только локально"+(unsaved?" · "+count(unsaved)+" без постоянного сохранения":""));
+ t.append(el("strong",null,"Пользовательский журнал"),el("p",null,projectMode?"Добавляй идеи, планы и замечания. Кнопка «Сохранить» сразу записывает JSON в guide/user-reports/ без выбора папки. Для переноса достаточно добавить этот файл в твой Git; путеводитель не делает коммит или push.":"Автономный режим: записи сохраняются в браузере. Чтобы передать их в проект, сохрани отдельный JSON или открой КПК через OPEN_GUIDE.cmd."));
+ if(projectMode)t.append(el("p","muted","Старые записи из file:// находятся в отдельном хранилище браузера. Открой старый index.html, скачай JSON каждой локальной записи, импортируй их здесь и нажми «Сохранить в проект»."));
+ const ids=new Set([...projectReportIds,...[...diskReports.keys()].map(id=>"user-report-"+id)]);
+ const pending=reports?.all().filter(w=>!inProject("user-report-"+w.id)||reportConflict(w.id)).length||0;
+ const unsaved=reports?.all().filter(w=>!w.persisted&&!diskReports.has(w.id)).length||0;
+ let message=reportMessage||(!reportLoaded?"Загрузка пользовательских записей…":count(ids.size)+" в проекте/каталоге · "+count(pending)+" только локально или отличаются"+(unsaved?" · "+count(unsaved)+" без постоянного сохранения":""));
  const n=el("p","report-status-note"+((reportMessageError||unsaved)?" error":""),message);n.id="report-control-status";n.setAttribute("role","status");t.append(n);
  actions.append(btn("Добавить доработку","button primary",openReportForm,{id:"add-user-report"}),btn("Импорт JSON","button",()=>{$("report-import-files").click()},{id:"import-user-report"}));
  if(!reports){actions.querySelectorAll("button").forEach(b=>b.disabled=true);n.textContent="Модуль локальных записей недоступен. Проверь guide/assets/user-reports.js.";n.classList.add("error");}
  box.append(t,actions);return box;
 }
 function reportBanner(e){
- const w=reports?.get(reportId(e)),inProject=projectReportIds.has(String(e.id)),box=el("div","report-banner"+(w&&!w.persisted?" warning":"")),t=el("div","report-banner-text");
+ const id=reportId(e),w=reports?.get(id),d=diskReports.get(id),catalog=projectReportIds.has(String(e.id)),conflict=reportConflict(id),op=reportOperation.get(id),hasDisk=!!d,box=el("div","report-banner"+((op?.error||w&&!w.persisted&&!hasDisk||conflict)?" warning":"")),t=el("div","report-banner-text");
  t.append(el("strong",null,reportOrigin(e)));
- if(inProject)t.append(el("div",null,"Запись обнаружена в сгенерированном каталоге проекта. Исходный JSON доступен в документах записи."));
+ if(d){t.append(el("div",null,"JSON подтверждён локальным помощником: "+d.path),el("div","muted","Файл уже находится в проекте. Коммит и push выполняешь ты."));}
+ else if(catalog)t.append(el("div",null,"Запись обнаружена в сгенерированном каталоге проекта. Исходный JSON доступен в документах записи."));
  else if(w&&!w.persisted)t.append(el("div",null,"ВНИМАНИЕ: постоянное хранилище недоступно. Запись исчезнет при закрытии вкладки. Сохрани JSON прямо сейчас."));
- else t.append(el("div",null,"Запись пока не входит в общий каталог. Сохрани JSON в guide/user-reports/ и пересобери путеводитель. Скачать файл — ещё не значит добавить его в проект."));
- if(w?.exportState==="file")t.append(el("div","muted","JSON записан в выбранный пользователем файл. Папка и наличие файла в репозитории автоматически не проверяются."));
- if(w?.exportState==="download")t.append(el("div","muted","Скачивание JSON запрошено. Перемести файл в guide/user-reports/ вручную."));
+ else t.append(el("div",null,projectMode?"Запись пока только в браузере. Нажми «Сохранить в проект», чтобы напрямую записать JSON.":"Запись пока не входит в общий каталог. Открой OPEN_GUIDE.cmd или сохрани JSON в guide/user-reports/ и пересобери путеводитель."));
+ if(conflict)t.append(el("div","report-warning","Локальная копия отличается от файла проекта. Ни одна версия не заменена. Скачай локальную копию отдельно."+(w&&!w.persisted?" Локальная копия есть только в этой вкладке.":"")));
+ if(op){const n=el("div",op.error?"report-warning":"muted",op.text);n.id="report-project-status";n.setAttribute("role",op.error?"alert":"status");t.append(n);}
+ if(w?.exportState==="file"&&!d)t.append(el("div","muted","JSON записан в выбранный пользователем файл. Папка и наличие файла в репозитории автоматически не проверяются."));
+ if(w?.exportState==="download"&&!d)t.append(el("div","muted","Скачивание JSON запрошено. Перемести файл в guide/user-reports/ вручную или импортируй его через OPEN_GUIDE.cmd."));
  box.append(t);
- if(w){if(!inProject)box.append(btn("Сохранить JSON в проект","button primary",ev=>exportReport(w.id,"file",ev.currentTarget),{id:"save-report-json"}));box.append(btn(inProject?"Скачать локальную копию JSON":"Скачать JSON","button",ev=>exportReport(w.id,"download",ev.currentTarget),{id:"download-report-json"}));if(inProject&&!w.persisted)t.append(el("div",null,"Локальная копия не сохранена постоянно; исходная запись в каталоге не изменена."));}
- return box;
+ const actions=el("div","report-control-buttons");
+ if(d){actions.append(btn("Копировать путь","button",()=>copyText(d.path,"Путь к JSON скопирован"),{id:"copy-project-report-path"}),safeAnchor("Открыть JSON","../"+d.path,"button subtle"),btn("Скачать JSON","button",()=>reports.downloadJSON(d.record),{id:"download-report-json"}));}
+ if(w&&projectMode&&(!d||conflict)){const b=btn(op?.pending?"Сохраняем…":op?.error?"Повторить сохранение в проект":"Сохранить в проект","button primary",()=>saveToProject(id),{id:"save-report-json"});b.disabled=!!op?.pending;actions.append(b);}
+ if(w&&!projectMode&&!catalog)actions.append(btn("Сохранить JSON в проект","button primary",ev=>exportReport(w.id,"file",ev.currentTarget),{id:"save-report-json"}));
+ if(w&&(!d||conflict))actions.append(btn(catalog||conflict?"Скачать локальную копию JSON":"Скачать JSON","button",ev=>exportReport(w.id,"download",ev.currentTarget),{id:d?"download-local-report-json":"download-report-json"}));
+ box.append(actions);return box;
 }
 function plainReport(e){
- const wrapper=reports?.get(reportId(e)),r=!projectReportIds.has(String(e.id))?wrapper?.record:null,container=el("div");
+ const wrapper=reports?.get(reportId(e)),r=diskReports.get(reportId(e))?.record||(!projectReportIds.has(String(e.id))?wrapper?.record:null),container=el("div");
  if(!r){container.append(el("pre","report-plain",val(e.body)));return container}
  const fields=["description","steps","actual","expected","log"];
  for(const k of fields){if(!r[k])continue;const block=el("div","report-plain-block");block.append(el("h3",null,reports.FIELD_LABELS[k]),el("p","report-plain",r[k]));container.append(block);}
@@ -248,7 +286,9 @@ function openReportForm(){
  if(!reports){toast("Модуль пользовательских записей недоступен",true);return}
  const form=$("user-report-form");form.reset();reportEpoch++;reportAttachments=[];reportReading=false;reportSaving=false;reportError("");updateReportAttachments();
  const t=Object.entries(reports.TYPES).find(([,x])=>x.label===route.sub)?.[0]||"idea";
- $("report-type").value=t;$("report-build").value=val(meta.build).slice(0,reports.LIMITS.build);
+ $("report-type").value=t;$("report-build").value=Array.from(val(meta.build)).slice(0,reports.LIMITS.build).join("");
+ $("submit-user-report").textContent=projectMode?"Сохранить":"Добавить доработку";
+ $("report-form-note").textContent=projectMode?"Сохрани одним нажатием: запись появится в КПК и отдельный JSON будет записан в папку проекта. При ошибке останется локальная копия; повторное сохранение не заменяет отличающийся файл.":"Запись сразу появится в путеводителе и сохранится в браузере. Для проекта сохрани отдельный JSON после создания карточки или открой КПК через OPEN_GUIDE.cmd.";
  show($("user-report-dialog"));$("report-title").focus();
 }
 async function addReportFiles(files){
@@ -281,7 +321,8 @@ async function submitReport(ev){
   setReportMessage(saved?"Доработка сохранена в браузере ("+result.wrapper.storage+").":"ВНИМАНИЕ: запись не сохранена постоянно. Сохрани JSON сейчас.",!saved);
   if(epoch===reportEpoch){close($("user-report-dialog"));reportAttachments=[];reportError("");}
   // A direct route immediately shows the created card regardless of old list filters.
-  goto({type:"entry",id:"user-report-"+record.id});toast(reportMessage,!saved);
+  goto({type:"entry",id:"user-report-"+record.id});
+  if(projectMode)await saveToProject(record.id);else toast(reportMessage,!saved);
  }catch(e){if(epoch===reportEpoch)reportError(e?.message||"Не удалось создать доработку.")}
  finally{if(epoch===reportEpoch){reportSaving=false;updateReportAttachments()}}
 }
@@ -291,13 +332,14 @@ async function importReports(files){
  let added=0,duplicates=0,conflicts=0,unsaved=0,lastId="",errors=[];
  for(const file of files.slice(0,10)){
   try{
-   if(file.size>reports.MAX_JSON)throw new Error("JSON больше 23 МиБ.");
+   if(file.size>reports.MAX_JSON)throw new Error("JSON больше 22 МиБ.");
    let raw=JSON.parse(await file.text()),items=Array.isArray(raw)?raw:[raw];
    if(items.length>100)throw new Error("Слишком много записей в одном JSON.");
    for(const item of items){
     try{
      const r=reports.validateRecord(item);for(const a of r.attachments)await reports.verifyRaster(a);const result=await reports.save(r);
      if(result.conflict){conflicts++;continue}if(result.duplicate){duplicates++;mergeReport(result.wrapper);continue}
+     if(reportConflict(r.id))conflicts++;
      mergeReport(result.wrapper);added++;if(!result.wrapper.persisted)unsaved++;lastId="user-report-"+r.id;
     }catch(e){errors.push(file.name+": "+(e?.message||"Неизвестный формат."))}
    }
@@ -306,6 +348,7 @@ async function importReports(files){
  if(files.length>10)errors.push("За один раз импортируются первые 10 файлов.");
  let msg="Импорт: добавлено "+added+", дубликатов "+duplicates+", конфликтов "+conflicts+".";
  if(conflicts)msg+=" Существующие записи не заменены.";
+ if(projectMode&&added)msg+=" Чтобы перенести импортированную локальную запись на диск проекта, открой карточку и нажми «Сохранить в проект».";
  if(unsaved)msg+=" ВНИМАНИЕ: "+unsaved+" записей только в текущей вкладке, сохрани JSON.";
  if(errors.length)msg+=" Ошибки: "+errors.slice(0,3).join("; ")+(errors.length>3?" …":"");
  setReportMessage(msg,!!(unsaved||conflicts||errors.length));toast(msg,reportMessageError);
@@ -342,7 +385,11 @@ if(reports){
   if(!files.length)files=Array.from(ev.clipboardData?.items||[]).filter(i=>i.kind==="file"&&i.type?.startsWith("image/")).map(i=>i.getAsFile()).filter(Boolean);
   if(files.length){ev.preventDefault();addReportFiles(files)}
  });
- reportReady=reports.load().then(ws=>{ws.forEach(mergeReport);reportLoaded=true;render()}).catch(e=>{reportLoaded=true;setReportMessage("Локальная база недоступна: "+(e?.message||"ошибка"),true);render()});
+ reportReady=(async()=>{
+  try{const ws=await reports.load();ws.forEach(mergeReport);}catch(e){setReportMessage("Локальная база недоступна: "+(e?.message||"ошибка"),true);}
+  reportLoaded=true;render();
+ })();
+ if(projectMode)reportReady.then(()=>reports.listProject(page=>{page.forEach(mergeDiskReport);render();})).catch(e=>{setReportMessage("Не удалось прочитать все записи проекта: "+(e?.message||"ошибка")+". Локальные записи не удалены.",true);render();});
 }else{reportLoaded=true;reportReady=Promise.resolve()}
 if(!location.hash&&route.type!=="home"){try{history.replaceState(null,"",hash(route))}catch{location.hash=hash(route).slice(1)}}render();
 })();

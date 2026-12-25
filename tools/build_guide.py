@@ -532,43 +532,112 @@ def git_cards(root: Path) -> list[T]:
     return rows
 
 
-def task_cards(root: Path, rels: list[str]) -> list[T]:
+def task_cards(root: Path, rels: list[str], giver_dataset: T | None = None) -> list[T]:
     rel="compatibility-audit/STORY_NAVIGATION/task_cards.json"
     if rel not in rels:
         return []
     obj=read_json(root/rel, 3*1024*1024)
     if not isinstance(obj,dict) or not isinstance(obj.get("tasks"),dict):
         return []
+    giver_dataset=giver_dataset or {}
+    lookup=giver_dataset.get("tasks",{})
     rows=[]
+    kind_labels={"direct":"Явная привязка NPC к диалогу",
+                 "callback":"Косвенная связь через функцию диалога",
+                 "logic":"Условная связь через файл логики NPC",
+                 "vendor":"Числовой реестр циклических заданий (шаблон)",
+                 "legacy":"Старый реестр заданий (доступность не проверена)"}
     for key, t in sorted(obj["tasks"].items()):
-        if not isinstance(t,dict):
-            continue
-        ident=str(t.get("id",key))
-        label=str(t.get("label",ident))
-        family=str(t.get("family","Не определена"))
-        src=t.get("source",[])
-        loc=t.get("locations",[]) or []
-        starts=t.get("start_flags",[]) or []
-        details={"Идентификатор":ident,"Семейство":family,
-                 "Локации по статическим сведениям":", ".join(map(str,loc)) or "Не определены",
-                 "Условия начала":", ".join(map(str,starts)) or "Не извлечены",
-                 "Выполнение в игре":"Не доказано этой статической карточкой"}
+        if not isinstance(t,dict):continue
+        ident=str(t.get("id",key));label=str(t.get("label",ident))
+        family=str(t.get("family","Не определена"));src=t.get("source",[])
+        g=lookup.get(ident,{})
+        giver=g.get("giver","Квестодатель не установлен по проверенным источникам")
+        where=g.get("location","Не подтверждена")
+        candidates=g.get("candidates",[])
+        raw_profiles=g.get("rawProfiles",[])
+        raw_levels=g.get("rawLevels",[])
+        verified_starts=[c["condition"] for c in g.get("startFlags",[]) if c.get("evidence",{}).get("verified")]
+        target_locations=g.get("targetLocations",[])
+        details={"Квестодатель (статические источники)":giver,
+                 "Где искать квестодателя":where,
+                 "Профили квестодателей (ID)":", ".join(raw_profiles) or "Не установлены",
+                 "Локации квестодателей (ID)":", ".join(raw_levels) or "Не установлены",
+                 "Локации целей (не квестодатель)":", ".join(l["name"] for l in target_locations) or "Не установлены",
+                 "Идентификаторы локаций целей":", ".join(l["id"] for l in target_locations) or "Не установлены",
+                 "Идентификатор задания":ident,"Семейство":family,
+                 "Стартовые поршни (сверенные)":", ".join(verified_starts) or "Не извлечены из сверенных источников",
+                 "Выполнение в игре":"Эта статическая карточка не доказывает runtime-прохождение"}
         paths=[path_item(rel,"Источник карточек")]
-        if isinstance(src,list) and len(src)>=2:
+        added_paths=set()
+        def add_proof(proof,label_override=None):
+            if not isinstance(proof,dict) or not proof.get("verified"):return
+            path=proof.get("path","")
+            if not path or path in added_paths or len(added_paths)>=12:return
+            if re.match(r"^[A-Za-z]:|^[/\\]",path) or ".." in PurePosixPath(path).parts:return
+            added_paths.add(path)
+            line=proof.get("line")
+            title=label_override or proof.get("relation","Источник")
+            if line is not None:title+=" · строка/смещение "+str(line)
+            paths.append(path_item(path,title,"dev"))
+        if g.get("taskSource",{}).get("verified"):
+            add_proof(g["taskSource"],"Активный XML задания")
+            details["Исходная строка"]=str(g["taskSource"]["line"])
+        elif isinstance(src,list) and len(src)>=2:
             game_rel=posix(str(src[0]))
-            if not game_rel.startswith("gamedata/"):
-                game_rel="gamedata/"+game_rel
-            paths.append(path_item(game_rel,"Исходный XML (строка "+str(src[1])+")","original"))
-            details["Исходная строка"]=str(src[1])
-        body=["Карточка автоматически извлечена из статического индекса. Она показывает авторские зависимости, но не гарантирует обязательность задания, последовательность прохождения или успешный runtime."]
+            if not game_rel.startswith("gamedata/"):game_rel="gamedata/"+game_rel
+            paths.append(path_item(game_rel,"Исторический XML (строка "+str(src[1])+")","original"))
+        body=["### Квестодатель\n\n**"+giver+"**",
+              "**Где искать:** "+where+".",
+              "Квестодатель отделён от NPC, к которому нужно прийти по заданию. "
+              "Там, где связь найдена, речь об авторской привязке исходников; NPC может появляться условно, перемещаться или быть недоступен. "
+              "Полное прохождение и доступность сейчас проверяются в игре."]
+        if giver_dataset and not giver_dataset.get("stageMatches",True):
+            body.append("**Внимание:** это проверенный кэш предыдущей сборки. Текущие DEV-файлы пока не сверены.")
+        if giver_dataset.get("stageSource"):
+            details["Сборка, по которой сверено"]=giver_dataset["stageSource"]
+        if candidates:
+            body.append("### Варианты и основания")
+            for c in candidates[:12]:
+                proof_status="сверено" if c.get("verified") else "текущие исходники не совпали/не подтверждены"
+                human=c.get("name") or "Русское имя не установлено"
+                locs=c.get("locations",[])
+                locations=", ".join(l.get("name") if l.get("nameEvidence") else "название не найдено" for l in locs) or "не установлена"
+                title="- **"+human+"** · профиль "+c.get("profile","?")+" · "+kind_labels.get(c.get("kind"),"Источник")+" ("+proof_status+")"
+                if c.get("dialog"):title+=" · диалог "+c["dialog"]
+                if c.get("vendorStoryNumber") is not None:title+=" · Story ID "+str(c["vendorStoryNumber"])+" · вариантов: "+str(c.get("variantCount",0))
+                body.append(title+". Авторская локация: "+locations+".")
+                for q in c.get("nameEvidence",[]):add_proof(q,"Источник русского имени")
+                for q in c.get("evidence",[]):add_proof(q)
+                for l in locs:
+                    for q in l.get("nameEvidence",[]):add_proof(q,"Русское название локации")
+                    for sp in l.get("spawnRecords",[])[:4]:
+                        if sp.get("conditions"):
+                            body.append("  - Условие появления NPC: "+", ".join(sp["conditions"]))
+                        for q in sp.get("evidence",[]):add_proof(q)
+            if len(candidates)>12:body.append("Остальные варианты доступны в полном отчёте квестодателей.")
+        unresolved=g.get("unresolved",[])
+        if unresolved:
+            body.append("### Неоднозначные источники")
+            body.extend("- "+str(x.get("source","Не установлен"))+": "+str(x.get("reason","Нет доказательства выдачи NPC")) for x in unresolved[:10])
+        conditions=g.get("conditions",[])
+        if conditions:
+            body.append("### Явные условия выдачи (не полный порядок прохождения)")
+            for c in conditions[:20]:
+                body.append("- "+str(c["condition"]));add_proof(c.get("evidence",{}),"Источник условия")
+            if len(conditions)>20:body.append("Остальные условия конкретных вариантов — в полном отчёте.")
+        else:
+            body.append("### Условия выдачи\n\nНепосредственные условия не извлечены из сверенных источников; это не значит, что квест не имеет условий.")
+        if target_locations:
+            body.append("### Локации целей — не место выдачи\n\n"+", ".join(l["name"] for l in target_locations)+".")
         producers=t.get("producers",[]) or []
         if producers:
-            body.append("### Кто выдаёт задание")
+            body.append("### Технические источники запуска (сырой ID)")
             for x in producers:
                 if isinstance(x,dict):
                     body.append("- "+str(x.get("source",""))+" · "+str(x.get("trigger_flag","")))
         if t.get("objectives"):
-            body.append("### Цели и условия")
+            body.append("### Цели и условия выполнения")
             for objv in t["objectives"]:
                 if isinstance(objv,dict):
                     body.append("- "+str(objv.get("id","")))
@@ -582,13 +651,14 @@ def task_cards(root: Path, rels: list[str]) -> list[T]:
             body.append("### Обнаруженные эффекты")
             body.extend("- "+" · ".join(map(str,x)) for x in t["callback_item_or_money_effects"] if isinstance(x,list))
         links=[link(rel,"Исходная таблица заданий"),link("compatibility-audit/STORY_NAVIGATION/STORY_MAP.html","Интерактивная карта сюжета")]
+        if lookup:links.append({"label":"Полный отчёт о квестодателях и доказательствах","href":"data/quest-givers.json"})
         family_file="compatibility-audit/STORY_NAVIGATION/quest_families/"+family+".md"
         if family_file in rels: links.append(link(family_file,"Сюжетная ветка"))
         rows.append({"id":stable_id(ident,"quest"),"title":label,
                      "section":"story","subsection":"Карточки квестов","category":"Квест",
-                     "status":"Не подтверждено","priority":"Не задан","summary":ident+" · "+family,
+                     "status":"Не подтверждено","priority":"Не задан","summary":giver+" · "+where,
                      "body":"\n\n".join(body),"details":details,"links":links,
-                     "paths":paths,"tags":["сюжет","квест",ident,family]+list(map(str,loc))})
+                     "paths":paths,"tags":["сюжет","квест",ident,family]+raw_profiles+raw_levels+verified_starts})
     return rows
 
 
@@ -713,7 +783,16 @@ def build(root: Path, output: Path, content: Path, dev: Path | None, orig: Path 
     budget=TextBudget()
     indexable_rels=[rel for rel in rels if rel!="compatibility-audit/PLAYER_BUG_REPORTS.md"]
     file_rows=[file_entry(root,rel,budget) for rel in sorted(indexable_rels,key=entry_priority)]
-    extras=[home_card(root,rels,stage_rel,stage,meta),*folder_cards(root,rels),*git_cards(root),*task_cards(root,rels)]
+    giver_dataset={}
+    if Path(__file__).with_name("guide_quest_givers.py").is_file():
+        from guide_quest_givers import load_or_build_quest_givers
+        giver_dataset=load_or_build_quest_givers(root,output,dev,stage_rel,stage)
+        giver_counts=giver_dataset.get("counts",{})
+        meta["questGivers"]={"status":giver_dataset.get("status"),"stageSource":giver_dataset.get("stageSource"),
+                              "stageMatches":giver_dataset.get("stageMatches",False),"counts":giver_counts}
+        if giver_counts:
+            stats.append({"label":"Квесты с проверенным именем выдающего NPC","value":pretty_num(giver_counts["with_verified_name"])})
+    extras=[home_card(root,rels,stage_rel,stage,meta),*folder_cards(root,rels),*git_cards(root),*task_cards(root,rels,giver_dataset)]
     entries=[normalize(row) for row in [*curated,*optional,*extras,*file_rows]]
     ids=set()
     for row in entries:
@@ -798,4 +877,3 @@ def main() -> int:
 
 if __name__=="__main__":
     raise SystemExit(main())
-

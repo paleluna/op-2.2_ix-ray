@@ -1,0 +1,108 @@
+{
+  "status": "A07_ACTUAL_NATIVE_BUILD_DATA_AND_ACTOR_EVENT_SCOPED_PASS_FRESH_NEWGAME_VISUAL_STRICT_PARTIAL_ACTIVE_RESTORE_TRADE_HOLD",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "previous_A06_source_candidate": "../wave30-a06-cover-alpha-source-only/MANIFEST.json",
+  "new_native_groups": [
+    {
+      "group": "talk-actor-info-legacy-pair-v1",
+      "order": 13,
+      "manifest": "native/13-talk-actor-info-legacy-pair-v1.json",
+      "patch": "native/13-talk-actor-info-legacy-pair-v1.patch",
+      "manifest_sha256": "966c1f8f889284b57dfa07782422db89ad349aaa0c97f418bf921a659f2be12e",
+      "patch_sha256": "0021a51800aa37cb3c25e5237e39c82802f9c3830680dace784a195fa80aad2a",
+      "targets": 1
+    }
+  ],
+  "combined_native_groups": 13,
+  "combined_native_unique_targets": 24,
+  "combined_native_sequential_edges": 26,
+  "new_unique_native_targets": 0,
+  "new_native_edge_count": 1,
+  "canonical_source_chain_promoted": false,
+  "configuration_or_script_delta_count": 0,
+  "source_composition_sha256": "d5aa7fad6f99fc9d00da0c765196c7aa96f680d4beccc99b3a9df9c599c7ae32",
+  "independent_source_review_sha256": "74d879c0c0b76b7921d999d6546625010b448d3a69e54f507a3f352463dd52d7",
+  "actual_preflight_independent_sha256": "cce12ad174298c9c3bd185259362ff35652a9ef5cb12b05a2a6cda4100cb8730",
+  "actual_native_stage_accepted_at_snapshot": true,
+  "actual_runtime_accepted_at_snapshot": false,
+  "release_ready": false,
+  "actual_native_stage_current_snapshot": {
+    "final_sha256": "784b8b7532ebedb1df4b5a3f2269a555d15e47829e2fa8875c8190eea5b739bf",
+    "stage_sha256": "1b115d49c205ba8a47b2171c3b0b380329b08f47f4ebc43039b9fe57e2bc2312",
+    "independent_review_sha256": [
+      "d53efe9febd62f9850027b23f91ad29ed597a457b22be33156e147d1083da577",
+      "50c7d77ba20cd66bffa795aa92b44e21d1cd4ccdf6ab1565323b958f8904c3aa"
+    ],
+    "native_bin_canonical": "d3ac7df7be3a2b23a4719881b30440a1947beae18533cf0fade985d9111a0792",
+    "files": 58,
+    "PE_PDB_pairs": 9,
+    "unchanged_from_A06": 54,
+    "source_restored_24": true,
+    "canonical_207_exact": true
+  },
+  "actual_data_current_snapshot": {
+    "stage_sha256": "d5cdac65f27245c5960a2ef8deaf821453c48dfc74bbee050802d5a6c94189b1",
+    "independent_review_sha256": "b2f208a533b605e652b58e0f3ee485e67a0b8680032cf25f4f4e8273803c92af",
+    "scripts": 704,
+    "configs": 5677,
+    "config_delta_count": 0,
+    "shared_asset_write_count": 0,
+    "clean_alias_count": 6
+  },
+  "actual_gameplay_current_snapshot": {
+    "status": "ACTUAL_ACTOR_EVENT_SCOPE_PASS_NO_ACTIVE_RESTORE_OR_TRADE",
+    "actual_actor_event_scope_PASS": true,
+    "actual_legacy_show_hide_reciprocal": true,
+    "actual_modern_mode10_11": true,
+    "actual_native_open_close": true,
+    "actual_visual_dialogue_open": true,
+    "actual_visual_close_screenshot": false,
+    "actual_native_close_readback": true,
+    "actual_post_close_samples": 57,
+    "actual_active_item_restored": false,
+    "measured_frames": 300,
+    "measured_errors": 0,
+    "exit_code": 0,
+    "gameover": 0,
+    "independent_raw_reviews_sha256": [
+      "b91a43bbfb434ea12eda9d925e6561cc58aaf3f559463444f132ca34c3a44b3f",
+      "8061ff59243a960c517f295b71bcdac67e3f67b6c1398f24ca31f56407a2de0c"
+    ],
+    "independent_visual_review_sha256": "37a18bace24c3df3b0cb2867a30db1b6a981dd9c3e4dfb8a2a2d8def46da5048",
+    "fresh_player_engine_1200_outcome_pending": false,
+    "trade_release_ready": false,
+    "fresh_player_engine_1200_strict_PARTIAL": true,
+    "fresh_player_engine_1200_newgame_intro_save_render_scope": true,
+    "fresh_player_engine_1200_visual_review_pending": false,
+    "fresh_player_engine_1200_actual_verifier_sha256": "38ea167d2f356f4247db721575737de45a8606f0a02430c21195d2ad90e6b5ff",
+    "fresh_player_engine_1200_independent_raw_reviews_sha256": [
+      "334580707e880057f51da5dde697cb3f12af675fa16712f030f4b128874153bc",
+      "545f014f41f61427c6e83688603427df4991cd6581ddbb994895dfd43a5e282f"
+    ],
+    "fresh_player_engine_1200_intro_frames": 4513,
+    "fresh_player_engine_1200_new_save_objects": [
+      36928,
+      32964
+    ],
+    "fresh_player_engine_1200_no_old_saves": true,
+    "strict_failures_preserved": true,
+    "fresh_player_engine_1200_native_visual_scope_confirmed": true,
+    "fresh_player_engine_1200_visual_review_sha256": "308175ed763ea3044b1801b5a263a5200e4521bf5a248ff6120016a9ae559eb7",
+    "fresh_player_engine_1200_developer_overlay_absent_both_frames": true,
+    "fresh_player_engine_1200_cfg_491_of_495_exact_ordered": true,
+    "fresh_player_engine_1200_four_explained_native_launch_differences": true,
+    "fresh_player_engine_1200_quality_exposure_ghosting_HOLD": true,
+    "separate_slot_observer_actual_native_build_STAGE_PASS": true,
+    "separate_slot_observer_actual_runtime_accepted": false,
+    "separate_slot_observer_not_production_or_PR": true,
+    "separate_slot_observer_actual_diagnostic_cause_observed": true,
+    "separate_slot_observer_unsigned_counter_wrap_slot2_0_to_255": true,
+    "separate_slot_observer_no_activation_previous_item_eligible": true,
+    "separate_slot_observer_dialogue_PARTIAL_no_trade_or_save": true,
+    "separate_slot_observer_actual_independent_reviews_sha256": [
+      "40a0f80e7c7cf538fc7b37d116773c4d6eec9b0d27e3a87b899483eb1d771f5d",
+      "36b922a0fd53b26892a3ce33e0e5931f3de14c68b82b78c91de6fe740fc4993a"
+    ]
+  },
+  "snapshot_cutoff_MSK": "2026-12-26 07:00"
+}

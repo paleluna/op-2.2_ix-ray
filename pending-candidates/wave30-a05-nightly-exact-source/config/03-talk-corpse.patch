@@ -1,0 +1,484 @@
+diff --git a/ui/textures_descr/op22_legacy_talk_body.xml b/ui/textures_descr/op22_legacy_talk_body.xml
+--- /dev/null
++++ b/ui/textures_descr/op22_legacy_talk_body.xml
+@@ -0,0 +1,14 @@
++<?xml version='1.0' encoding='utf-8'?>
++<textures>
++    <file name="ui\op22_legacy_inventory2">
++        <texture id="op22_tb_ui_charinfo_left" x="1200" y="0" width="155" height="217" />
++        <texture id="op22_tb_ui_charinfo_right" x="1200" y="0" width="155" height="217" />
++        <texture id="op22_tb_talk_button" x="1400" y="40" width="128" height="28" />
++        <texture id="op22_tb_talk_button_d" x="1530" y="40" width="128" height="28" />
++        <texture id="op22_tb_talk_button_e" x="1660" y="40" width="128" height="28" />
++        <texture id="op22_tb_talk_button_h" x="1790" y="40" width="128" height="28" />
++        <texture id="op22_tb_talk_button_t" x="1920" y="40" width="128" height="28" />
++        <texture id="op22_tb_ui_item_bag" x="1752" y="87" width="296" height="468" />
++        <texture id="op22_tb_ui_item_trade_info" x="1480" y="80" width="260" height="480" />
++    </file>
++</textures>
+diff --git a/ui/op22_legacy_talk_body_character_16.xml b/ui/op22_legacy_talk_body_character_16.xml
+--- /dev/null
++++ b/ui/op22_legacy_talk_body_character_16.xml
+@@ -0,0 +1,33 @@
++<?xml version='1.0' encoding="UTF-8"?>
++<window>
++	<icon_static x="5" y="47" width="115" height="122"/>
++	
++	<name_static x="4" y="10" width="116" height="28">
++		<text align="c" vert_align="c" font="graffiti22" r="238" g="155" b="23" complex_mode="1"/>
++	</name_static>
++
++	<rank_caption x="8" y="175" width="108" height="15">
++		<text align="l" font="letterica16" r="216" g="186" b="140">ui_st_rank</text>
++	</rank_caption>
++	<rank_static x="8" y="175" width="108" height="15">
++		<text align="r" font="letterica16" r="240" g="217" b="182"/>
++	</rank_static>
++	
++
++	<community_caption x="8" y="193" width="108" height="15">
++		<text align="l" font="letterica16" r="216" g="186" b="140">ui_st_community</text>
++	</community_caption>
++	<community_static x="8" y="193" width="108" height="15">
++		<text align="r" font="letterica16" r="240" g="217" b="182"/>
++	</community_static>
++
++
++	<relation_caption x="8" y="211" width="108" height="15">
++		<text align="l" font="letterica16" r="216" g="186" b="140">ui_st_relation</text>
++	</relation_caption>
++	<relation_static x="8" y="211" width="108" height="15">
++		<text align="r" font="letterica16" r="240" g="217" b="182"/>
++	</relation_static>
++
++</window>
++
+diff --git a/ui/talk_16.xml b/ui/talk_16.xml
+--- a/ui/talk_16.xml
++++ b/ui/talk_16.xml
+@@ -1,4 +1,115 @@
+ <?xml version='1.0' encoding="UTF-8"?>
+ <window>
++
++	<left_character_icon op22_character_profile="1" x="60" y="32" width="124" height="236"  stretch="1">
++		<texture>op22_tb_ui_charinfo_left</texture>
++	</left_character_icon>
++	
++	<right_character_icon x="840" y="32" width="124" height="236" stretch="1">
++		<texture>op22_tb_ui_charinfo_right</texture>
++	</right_character_icon>
++	
++	<top_background x="0" y="0" width="1024" height="768" stretch="1">
++		<texture>ui\dialog_w</texture>
++	</top_background>
++
++	<bottom_background x="0" y="736" width="1024" height="32">
++		<texture></texture>
++	</bottom_background>
++
++	<button x="457" y="730" width="128" height="28" hR="255" hB="83" hG="179" highlight_text="1" accel="kX">
++		<texture>op22_tb_talk_button</texture>
++		<text align="c"	font="graffiti22" r="238" g="153" b="26">ui_st_trade</text>
++	</button>
++
++	<frame_line_window x="218" y="56" width="600" height="440" vertical="1">
++		<texture>ui_talk_dialogue</texture>		
++		<title x="2025" y="3" width="190" height="22">
++			<text font="graffiti22" r="238" g="153" b="26" complex_mode="0"/>
++		</title>
++	</frame_line_window>
++
++	<frame_line_window x="218" y="440" width="600" height="280" vertical="1">
++		<texture>ui_talk_dialogue2</texture>		
++		<title x="2025" y="60" width="190" height="22">
++			<text font="graffiti22" r="238" g="153" b="26" complex_mode="0"/>
++		</title>
++	</frame_line_window>
++
++	<questions_list 	x="12" y="70" width="565" height="190" right_ident="5" always_show_scroll="0"/>
++
++	<answers_list	x="12" y="16" width="565" height="380" right_ident="0" always_show_scroll="0"/>
++
++
++	<question_item x="0" y="0" width="548" height="20" min_height="13">
++		<content_text x="0" y="0" width="540" height="20">
++		<text font="letterica18" r="255" g="232" b="208" align="l" complex_mode="1"/>
++		<text_color>
++			<t r="231" g="168" b="12"/> <e r="255" g="232" b="208"/> <h r="255" g="255" b="255"/>
++		</text_color>
++		
++		</content_text>
++	</question_item>
++	
++	<other_answer_item x="0" y="0" width="548" height="0" min_height="13" bottom_footer="5">
++		<name_caption x="0" y="0" width="540" height="10">
++			<text font="graffiti22" r="238" g="153" b="26" complex_mode="0"/>
++		</name_caption>
++		
++		<content_text x="6" y="22" width="544" height="10" complex_mode="1">
++			<text font="letterica18" r="216" g="186" b="140"/>
++		</content_text>
++	</other_answer_item>
++
++	<actor_answer_item x="0" y="0" width="548" height="0" min_height="13" bottom_footer="10">
++		<name_caption x="0" y="0" width="540" height="10">
++			<text font="graffiti22" r="135" g="183" b="116" complex_mode="0"/>
++		</name_caption>
++		
++		<content_text x="6" y="22" width="544" height="10" complex_mode="1">
++			<text font="letterica18" r="255" g="232" b="208"/>
++		</content_text>
++	</actor_answer_item>
++
++	<iconed_answer_item x="0" y="0" width="548" height="0" min_height="30" bottom_footer="5">
++		<name_caption x="0" y="0" width="0" height="0"/>
++		
++		<content_text x="75" y="0" width="470" height="29" complex_mode="1">
++			<text font="letterica18" r="255" g="255" b="255"/>
++		</content_text>
++		
++		<msg_icon x="20" y="3" width="49" height="29">
++		</msg_icon>
++	</iconed_answer_item>
++
++
++	<iconed_trade_info x="0" y="0" width="548" height="0" min_height="20" bottom_footer="5">
++		<name_caption x="0" y="0" width="0" height="0"/>
++		
++		<content_text x="60" y="2" width="530" height="20" complex_mode="1">
++			<text font="letterica18" r="216" g="186" b="140"/>
++		</content_text>
++		
++		<msg_icon x="20" y="0" width="32" height="20">
++		</msg_icon>
++	</iconed_trade_info>
++
++	<simple_answer_item x="0" y="0" width="548" height="0" min_height="20" bottom_footer="5">
++		<name_caption x="0" y="0" width="0" height="0"/>		
++		<content_text x="6" y="0" width="544" height="20" complex_mode="1">
++			<text font="letterica18" r="216" g="186" b="140"/>
++		</content_text>
++		<msg_icon x="0" y="0" width="0" height="0">
++		</msg_icon>
++	</simple_answer_item>
++	
++	<tm_no_icon x="0" y="0" width="548" height="0" min_height="20">
++		<name_caption x="0" y="0" width="0" height="0"/>		
++		<content_text x="6" y="-2" width="544" height="20" complex_mode="1">
++			<text font="letterica18" r="216" g="186" b="140"/>
++		</content_text>
++		<msg_icon x="0" y="0" width="0" height="0">
++		</msg_icon>
++	</tm_no_icon>
+ 
+ 	<gamepad_legend x="0" y="724" width="1024" height="30" spacing="5">
+@@ -19,128 +130,3 @@
+ 		</auto_static>
+ 	</gamepad_legend>
+-	
+-	<left_character_icon x="111" y="32" width="150" height="220"  stretch="1">
+-		<texture>ui_charinfo_left</texture>
+-		<texture_offset x="-4" y="0"/>
+-	</left_character_icon>
+-	
+-	<right_character_icon x="777" y="32" width="150" height="220" stretch="1">
+-		<texture>ui_charinfo_right</texture>
+-		<texture_offset x="4" y="0"/>
+-	</right_character_icon>
+-	
+-	<top_background x="85" y="0" width="854" height="32" stretch="1">
+-		<texture>ui\ui_top_background</texture>
+-	</top_background>
+-
+-	<bottom_background x="85" y="736" width="854" height="32" stretch="1">
+-		<texture>ui\ui_bottom_background</texture>
+-	</bottom_background>
+-	<!-- BUTTONS -->
+-	<button x="447" y="726" width="131" height="48" hR="255" hB="83" hG="179" highlight_text="1" stretch="1">
+-		<texture>ui_button_main01</texture>
+-		<text align="c"	font="graffiti22" r="238" g="153" b="26">ui_st_trade</text>
+-	</button>
+-
+-	<frame_top x="258" y="42" width="500" height="470" stretch="1">
+-		<auto_static x="0" y="0" width="500" height="75" stretch="1">
+-			<texture>ui_talk_dialogue_b</texture>	
+-		</auto_static>
+-		<auto_static x="0" y="75" width="500" height="96" stretch="1">
+-			<texture>ui_talk_dialogue_back</texture>	
+-		</auto_static>
+-		<auto_static x="0" y="171" width="500" height="96" stretch="1">
+-			<texture>ui_talk_dialogue_back</texture>	
+-		</auto_static>
+-		<auto_static x="0" y="267" width="500" height="96" stretch="1">
+-			<texture>ui_talk_dialogue_back</texture>	
+-		</auto_static>
+-		<auto_static x="0" y="363" width="500" height="67" stretch="1">
+-			<texture height="67">ui_talk_dialogue_back</texture>	
+-		</auto_static>
+-		<auto_static x="0" y="430" width="500" height="40" stretch="1">
+-			<texture>ui_talk_dialogue_e</texture>	
+-		</auto_static>
+-		<text x="25" y="7" font="graffiti22" r="238" g="153" b="26" complex_mode="0"/>
+-	</frame_top>
+-
+-	<frame_bottom x="258" y="485" width="500" height="250" stretch="1">
+-		<auto_static x="0" y="0" width="500" height="98" stretch="1">
+-			<texture>ui_talk_dialogue2_b</texture>	
+-		</auto_static>
+-		<auto_static x="0" y="98" width="500" height="96" stretch="1">
+-			<texture>ui_talk_dialogue2_back</texture>	
+-		</auto_static>
+-		<auto_static x="0" y="194" width="500" height="16" stretch="1">
+-			<texture height="16">ui_talk_dialogue2_back</texture>	
+-		</auto_static>
+-		<auto_static x="0" y="210" width="500" height="40" stretch="1">
+-			<texture>ui_talk_dialogue2_e</texture>	
+-		</auto_static>
+-		<text x="25" y="60" font="graffiti22" r="238" g="153" b="26" complex_mode="0"/>
+-	</frame_bottom>
+-
+-	<questions_list x="17" y="97" width="467" height="117" right_ident="5" always_show_scroll="0"/>
+-
+-	<answers_list x="17" y="46" width="467" height="377" right_ident="0" always_show_scroll="0"/>
+-
+-
+-	<question_item x="0" y="0" width="467" height="20" min_height="13">
+-	
+-		<num_text x="0" y="0" width="8" height="20">
+-			<text font="letterica18" r="255" g="232" b="208"/>
+-		</num_text>
+-
+-		<content_text x="15" y="0" width="445" height="20">
+-		<text font="letterica18" r="255" g="232" b="208" align="l" complex_mode="1"/>
+-		<text_color>
+-			<t r="231" g="168" b="12"/> 
+-			<e r="255" g="232" b="208"/> 
+-			<h r="238" g="155" b="23"/>
+-		</text_color>
+-		
+-		</content_text>
+-	</question_item>
+-	
+-	<other_answer_item x="0" y="0" width="467" height="0" min_height="13" bottom_footer="5">
+-		<name_caption x="8" y="0" width="452" height="10">
+-			<text font="graffiti22" r="238" g="153" b="26" complex_mode="0"/>
+-		</name_caption>
+-		
+-		<content_text x="17" y="22" width="430" height="10" complex_mode="1">
+-			<text font="letterica18" r="216" g="186" b="140"/>
+-		</content_text>
+-	</other_answer_item>
+-
+-	<actor_answer_item x="0" y="0" width="467" height="0" min_height="13" bottom_footer="10">
+-		<name_caption x="8" y="0" width="452" height="10">
+-			<text font="graffiti22" r="135" g="183" b="116" complex_mode="0"/>
+-		</name_caption>
+-		
+-		<content_text x="17" y="22" width="430" height="10" complex_mode="1">
+-			<text font="letterica18" r="255" g="232" b="208"/>
+-		</content_text>
+-	</actor_answer_item>
+-
+-	<iconed_answer_item x="0" y="0" width="467" height="0" min_height="30" bottom_footer="5">
+-		<name_caption x="0" y="0" width="0" height="0"/>
+-		
+-		<content_text x="60" y="0" width="400" height="29" complex_mode="1">
+-			<text font="letterica16" r="255" g="255" b="255"/>
+-		</content_text>
+-		
+-    <msg_icon x="17" y="3" width="41" height="29" stretch="1"/>
+-	</iconed_answer_item>
+-
+-
+-	<iconed_trade_info x="0" y="0" width="467" height="0" min_height="20" bottom_footer="5">
+-		<name_caption x="0" y="0" width="0" height="0"/>
+-		
+-		<content_text x="54" y="2" width="400" height="20" complex_mode="1">
+-			<text font="letterica18" r="216" g="186" b="140"/>
+-		</content_text>
+-		
+-		<msg_icon x="17" y="0" width="28" height="20" stretch="1"/>
+-	</iconed_trade_info>
+-	
+ </window>
+diff --git a/ui/carbody_new_16.xml b/ui/carbody_new_16.xml
+--- a/ui/carbody_new_16.xml
++++ b/ui/carbody_new_16.xml
+@@ -1,11 +1,94 @@
+ <?xml version='1.0' encoding="UTF-8"?>
++
+ <window>
+-	<item_colors>
+-		<default r="255" g="255" b="255"/>
+-		<slot r="180" g="255" b="180"/>
+-		<unavaliable r="255" g="100" b="100"/>
+-	</item_colors>
+ 
+-	<main x="0" y="0" width="1024" height="768"/>
++	<main op22_character_profile="1" x="0" y="0" width="1024" height="768"/>
++
++	<static_icon x="32" y="10" width="124" height="236" stretch="1">
++		<texture>op22_tb_ui_charinfo_left</texture>
++	</static_icon>
++	
++	<static_icon x="868" y="10" width="124" height="236" stretch="1">
++		<texture>op22_tb_ui_charinfo_right</texture>
++	</static_icon>
++
++	<our_bag_static x="10" y="256" width="346" height="468" stretch="1">
++		<texture>op22_tb_ui_item_bag</texture>
++		<text x="30" y="15" font="graffiti22" r="238" g="153" b="26" complex_mode="1"/>
++	</our_bag_static>
++
++	<dragdrop_list_our x="11" y="42" width="325" height="416"
++			cell_width = "22" cell_height="26" rows_num="16" cols_num="14" 
++			unlimited="1" group_similar="1" show_condition_bar="1" condition_progress_bar="1">
++			<color_focused 	r="255" g="250" b="250" a="255"/>
++			<color_selected 	r="16" g="245" b="54" a="255"/>
++			<color_suitable 	r="16" g="245" b="54" a="255" anim_time="2500"/>
++	</dragdrop_list_our>	
++
++	<others_bag_static x="668" y="256" width="346" height="468" stretch="1">
++		<texture>op22_tb_ui_item_bag</texture>
++		<text x="30" y="15" font="graffiti22" r="238" g="153" b="26">st_items</text>
++	</others_bag_static>
++
++	<dragdrop_list_other x="11" y="42" width="325" height="416"
++			cell_width = "22" cell_height="26" rows_num="16" cols_num="14" 
++			unlimited="1" group_similar="1" show_condition_bar="1" condition_progress_bar="1">
++			<color_focused 	r="255" g="250" b="250" a="255"/>
++			<color_selected 	r="16" g="245" b="54" a="255"/>
++			<color_suitable 	r="16" g="245" b="54" a="255" anim_time="2500"/>			
++	</dragdrop_list_other>
++
++	<frame_window x="382" y="251" width="260" height="480">
++		<texture></texture>		
++	</frame_window>
++
++	<descr_static x="0" y="0" width="260" height="480" stretch="1">
++		<texture>op22_tb_ui_item_trade_info</texture>
++	</descr_static>
++
++	<auto_static x="424" y="269" width="220" height="30">
++		<text font="graffiti22" r="238" g="153" b="26"></text>
++	</auto_static>
++
++	<top_background x="0" y="0" width="1024" height="128">
++		<texture></texture>
++	</top_background>
++
++	<bottom_background x="0" y="736" width="1024" height="32">
++		<texture></texture>
++	</bottom_background>
++
++	<take_all_btn x="780" y="732" width="128" height="28" hR="255" hB="83" hG="179" highlight_text="1">
++        <texture>op22_tb_talk_button</texture>
++        <text align="c" font="graffiti22" r="238" g="153" b="26">ui_st_take_all</text>
++	</take_all_btn>
++
++	<capacity_view x="894" y="274" width="89" height="12" horz="1" min="0" max="100">
++		<background stretch="1">
++			<texture>ui_inv_exo_power</texture>
++		</background>
++		<progress x="2" y="3" width="86" height="8" stretch="1" wnd_autosize="0">
++			<texture>ui_inv_exo_power_progress</texture>
++		</progress>        
++	</capacity_view>
++		
++	<action_sounds>
++        <snd_open>interface\inv_open</snd_open>
++		<snd_open_monster>
++			<snd>detect_monstres\detect_monster_1</snd>
++			<snd>detect_monstres\detect_monster_2</snd>
++			<snd>detect_monstres\detect_monster_3</snd>
++			<snd>detect_monstres\detect_monster_4</snd>
++			<snd>detect_monstres\detect_monster_5</snd>
++		</snd_open_monster>
++        <snd_close>interface\inv_close</snd_close>
++		<snd_close_monster>
++			<snd></snd>
++		</snd_close_monster>
++        <snd_properties>interface\inv_properties</snd_properties>
++        <snd_detach_addon>interface\inv_detach_addon</snd_detach_addon>
++        <snd_item_use>interface\inv_slot</snd_item_use>
++		<snd_item_move></snd_item_move> <!-- РЅРµС‚ РїРѕРєР° Р·РІСѓРєР° РЅРѕСЂРјР°Р»СЊРЅРѕРіРѕ, РјРѕР¶РµС‚ РєС‚Рѕ РїСЂРёРґСѓРјР°РµС‚ -->		
++    </action_sounds>
+ 
+ 	<gamepad_legend x="0" y="730" width="1024" height="30" spacing="5">
+@@ -30,71 +113,17 @@
+ 		</auto_static>
+ 	</gamepad_legend>
+-	
+-	<static_icon x="111" y="32" width="150" height="220"  stretch="1">
+-		<texture>ui_charinfo_left</texture>
+-		<texture_offset x="-4" y="0"/>
+-	</static_icon>
+-	
+-	<static_icon x="777" y="32" width="150" height="220" stretch="1">
+-		<texture>ui_charinfo_right</texture>
+-		<texture_offset x="4" y="0"/>
+-	</static_icon>
+-
+-	<our_bag_static x="100" y="270" width="270" height="450" stretch="1">
+-		<texture width="305" height="455">ui\ui_dg_inventory_exchange_trade</texture>
+-		<text x="25" y="8" font="graffiti22" r="238" g="153" b="26" complex_mode="1"/>
+-	</our_bag_static>
+-
+-	<dragdrop_list_our x="18" y="35" width="248" height="410"
+-			cell_width = "29" cell_height="39" rows_num="10" cols_num="8" 
+-			unlimited="1" group_similar="1" condition_progress_bar="1"/>
+-
+-	<others_bag_static x="645" y="270" width="270" height="455" stretch="1">
+-		<texture mirror="h" width="305" height="455">ui\ui_dg_inventory_exchange_trade</texture>
+-		<text x="25" y="8" font="graffiti22" r="255" g="255" b="255" a="128">st_items</text>
+-	</others_bag_static>
+-
+-	<dragdrop_list_other x="18" y="35" width="248" height="410"
+-			cell_width="29" cell_height="39" rows_num="10" cols_num="8" 
+-			unlimited="1" group_similar="1" condition_progress_bar="1"/>
+-
+-	<frame_window x="375" y="274" width="252" height="460">
+-		<texture>ui_frame</texture>		
+-		<auto_static x="5" y="-10" width="191" height="64" stretch="1">
+-			<texture>ui\ui_inv_info_over_lt</texture>
+-		</auto_static>	
+-	</frame_window>
+-
+-	<descr_static x="5" y="184" width="245" height="270" stretch="1">
+-		<texture width="258" height="271">ui\ui_inv_info_over_b</texture>
+-	</descr_static>
+-
+-	<auto_static x="405" y="461" width="220" height="30">
+-		<text font="graffiti22" r="255" g="255" b="255" a="128">ui_st_description</text>
+-	</auto_static>
+-
+-	<top_background x="85" y="0" width="854" height="32" stretch="1">
+-		<texture>ui\ui_top_background</texture>
+-	</top_background>
+-
+-	<bottom_background x="85" y="736" width="854" height="32" stretch="1">
+-		<texture>ui\ui_bottom_background</texture>
+-	</bottom_background>
+-
+-	<take_all_btn x="790" y="725" width="131" height="48" hR="255" hB="83" hG="179" highlight_text="1" stretch="1">
+-        <texture>ui_button_main01</texture>
+-        <text align="c" font="graffiti22" r="238" g="153" b="26">ui_st_take_all</text>
+-	</take_all_btn>
+-
++	<item_colors>
++		<default r="255" g="255" b="255"/>
++		<slot r="180" g="255" b="180"/>
++		<unavaliable r="255" g="100" b="100"/>
++	</item_colors>
+ 	<put_all_btn x="110" y="725" width="131" height="48" hR="255" hB="83" hG="179" highlight_text="1" stretch="1">
+         <texture>ui_button_main01</texture>
+         <text align="c" font="graffiti22" r="238" g="153" b="26">ui_st_put_all</text>
+ 	</put_all_btn>
+-
+ 	<ui_c_navi_carbody>
+ 		<wnd_selector_info wnd="OurBagList" 			wnd_l=""				wnd_r="OthersBagList"/>
+ 		<wnd_selector_info wnd="OthersBagList" 			wnd_l="OurBagList" 		wnd_r="" 			 />
+ 	</ui_c_navi_carbody>
+-
+ </window>
+ 

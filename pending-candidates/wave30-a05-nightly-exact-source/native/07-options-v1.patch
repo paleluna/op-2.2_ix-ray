@@ -1,0 +1,34 @@
+diff --git a/src/xrGame/ui/UIKeyBinding.cpp b/src/xrGame/ui/UIKeyBinding.cpp
+--- a/src/xrGame/ui/UIKeyBinding.cpp
++++ b/src/xrGame/ui/UIKeyBinding.cpp
+@@ -6,4 +6,5 @@
+ #include "../../xrUI/Widgets/UIScrollView.h"
+ #include "../../xrUI/Widgets/UIStatic.h"
++#include "../../xrUI/Op22UIProfiles.h"
+ 
+ CUIKeyBinding::CUIKeyBinding()
+@@ -27,4 +28,24 @@
+ 	CUIXmlInit::InitFrameLine		(xml_doc, xr_strconcat(buf,path,":header_2"),	0, &m_header[1]);
+ 	CUIXmlInit::InitFrameLine		(xml_doc, xr_strconcat(buf,path,":header_3"),	0, &m_header[2]);
++
++	// OP legacy key-binding headers have direct <text> instead of the native
++	// frame-line <title><text>. Restore only that authored format; initialize
++	// after InitFrameLineWnd, which otherwise resets title height to 50.
++	if (LegacyUIProfilesEnabled())
++	{
++		for (int i = 0; i < 3; ++i)
++		{
++			string256 headerPath, titlePath, textPath;
++			xr_sprintf(headerPath, "%s:header_%d", path, i + 1);
++			if (xml_doc.NavigateToNode(xr_strconcat(titlePath, headerPath, ":title"), 0) ||
++				!xml_doc.NavigateToNode(xr_strconcat(textPath, headerPath, ":text"), 0))
++				continue;
++			auto& title = m_header[i].UITitleText;
++			title.SetWndPos(Fvector2().set(0.0f, 0.0f));
++			title.SetWndSize(m_header[i].GetWndSize());
++			title.TextItemControl()->SetVTextAlignment(valCenter);
++			CUIXmlInit::InitText(xml_doc, textPath, 0, &title);
++		}
++	}
+ 
+ 	FillUpList					(xml_doc, path);

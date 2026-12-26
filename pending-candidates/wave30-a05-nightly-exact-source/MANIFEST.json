@@ -1,0 +1,149 @@
+{
+  "status": "A05_SOURCE_PATCHES_AND_SCOPED_EVIDENCE_ONLY_NOT_RELEASE",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "predecessor_canonical_native_groups": 127,
+  "canonical_count": 207,
+  "native_groups": [
+    {
+      "group": "pda-hotkey-v2",
+      "order": 1,
+      "manifest": "native/01-pda-hotkey-v2.json",
+      "patch": "native/01-pda-hotkey-v2.patch",
+      "manifest_sha256": "b5f077c685f409967436dbaf7f8c55f0773d4c828bc6813c7278b863faba168d",
+      "patch_sha256": "c33ee57ca3de8a739d0b6088d4ddbfbbf2a52d25ce671486f67d7e532d51a99e",
+      "targets": 4
+    },
+    {
+      "group": "pda-badges-v2",
+      "order": 2,
+      "manifest": "native/02-pda-badges-v2.json",
+      "patch": "native/02-pda-badges-v2.patch",
+      "manifest_sha256": "eb8f3bcaf9a033ea6e1dfef90e10ce77991c9956bfaaa4c22331f18639a06100",
+      "patch_sha256": "66ad604c2e2d292c1e3646466389491ccd8a8afc763e66ba910f237d11a3eee8",
+      "targets": 2
+    },
+    {
+      "group": "chimera-v4",
+      "order": 3,
+      "manifest": "native/03-chimera-v4.json",
+      "patch": "native/03-chimera-v4.patch",
+      "manifest_sha256": "1fb52c7580024896b8200d1f9c340278c31c8d533f30957c2335c9dbcc235fba",
+      "patch_sha256": "0f1e05e68d296a8c61e18c794bdc07a6a3a385e2418efb8635470b6461a302d2",
+      "targets": 7
+    },
+    {
+      "group": "instrument-v1",
+      "order": 4,
+      "manifest": "native/04-instrument-v1.json",
+      "patch": "native/04-instrument-v1.patch",
+      "manifest_sha256": "38a6a54055bc0531b59fdeb9b3507019f16cced1669e2102a3a32939c3142e81",
+      "patch_sha256": "0ff853cac16ccda43e0d965aa1c00fd2818e4b23aded297c5af9176429ff387f",
+      "targets": 3
+    },
+    {
+      "group": "stamina-v1",
+      "order": 5,
+      "manifest": "native/05-stamina-v1.json",
+      "patch": "native/05-stamina-v1.patch",
+      "manifest_sha256": "021be1aefffefbcd5ca02b2b92f6a00b6f41e00aa623b139d4f7b07874654783",
+      "patch_sha256": "a56ac1ccc3039c2e89584316e1c50301f857596aa18e010035357fc75ac1f6c8",
+      "targets": 1
+    },
+    {
+      "group": "talk-corpse-v2",
+      "order": 6,
+      "manifest": "native/06-talk-corpse-v2.json",
+      "patch": "native/06-talk-corpse-v2.patch",
+      "manifest_sha256": "ca3088cfcceff421540e873c1cb7300c5ae0bb342a690e3d09edd0ab609a7c4b",
+      "patch_sha256": "33b96a580a88fbaa5d264b1c47cc56de57922badeffc266d17e781c6f32c29d7",
+      "targets": 2
+    },
+    {
+      "group": "options-v1",
+      "order": 7,
+      "manifest": "native/07-options-v1.json",
+      "patch": "native/07-options-v1.patch",
+      "manifest_sha256": "43cba386f6f3a5df774016b5958a943ea34fbf6759b314c61eb5cc4c6d8125da",
+      "patch_sha256": "3abcdf2593a3212bedb83054af47b226817a31ef17dedf942874a7e4c84fcb14",
+      "targets": 1
+    },
+    {
+      "group": "scope-null-v1",
+      "order": 8,
+      "manifest": "native/08-scope-null-v1.json",
+      "patch": "native/08-scope-null-v1.patch",
+      "manifest_sha256": "366957b7305d6dbef0a9b89b7c6b920d3fe12d08b02d7cd45bfd481699c4bb23",
+      "patch_sha256": "6fb2b82e866820221de602a505f7f06e912e509d1907ea69cd82422105394e11",
+      "targets": 1
+    },
+    {
+      "group": "keybind-v1",
+      "order": 9,
+      "manifest": "native/09-keybind-v1.json",
+      "patch": "native/09-keybind-v1.patch",
+      "manifest_sha256": "f4df20e449d0c75032a90e3e141c76907a09dad1a08f283c164e8c176e3bef95",
+      "patch_sha256": "d8a59f5265728f1dbadcd2ed0a14ff5d3b069bdf06ba2956ada7b7a1b0be7db4",
+      "targets": 1
+    },
+    {
+      "group": "scope-detach-content-v1",
+      "order": 10,
+      "manifest": "native/10-scope-detach-content-v1.json",
+      "patch": "native/10-scope-detach-content-v1.patch",
+      "manifest_sha256": "064ffc05b36518987a20cd5914e2ac08b8d6630d0132cf113d78f0fb6b87b180",
+      "patch_sha256": "47e6d26b228ee6ea4cc8e3bc3b30d559a6cedc6f49100a441c70d6ce78c48fea",
+      "targets": 1
+    }
+  ],
+  "native_unique_target_count": 22,
+  "native_sequential_edges": 23,
+  "config_groups": [
+    {
+      "group": "system_chimera_stamina",
+      "order": 1,
+      "manifest": "config/01-system-chimera-stamina.json",
+      "patch": "config/01-system-chimera-stamina.patch",
+      "manifest_sha256": "61b68407503c0639a9ed0d56291eca39112999e445ca9d2ab931fd5e0cb3e42d",
+      "patch_sha256": "0b43c77c62d13eef264158b8197da1c362152d1c7fed20969fce7ba6ba655aad",
+      "targets": 1
+    },
+    {
+      "group": "pda_children_16",
+      "order": 2,
+      "manifest": "config/02-pda-children-16.json",
+      "patch": "config/02-pda-children-16.patch",
+      "manifest_sha256": "fbaae27cdc1c7628bd17ceb15544add53df907abc23a0c7c585c2f6b4eef9b50",
+      "patch_sha256": "1d0099ee1ee0ccd125756633f1063e22bc5fb821eb33e6136f01a5b32b08ec4f",
+      "targets": 6
+    },
+    {
+      "group": "talk_corpse",
+      "order": 3,
+      "manifest": "config/03-talk-corpse.json",
+      "patch": "config/03-talk-corpse.patch",
+      "manifest_sha256": "a51da9482d047dbfd663fbc673e406ef255661f11f562be62e7f281c8e1a279a",
+      "patch_sha256": "1ef29d29c7ff6fd58cd9bd990351a2ae6c34fcf03fcecd96cea04fe1571e085d",
+      "targets": 4
+    },
+    {
+      "group": "options_layout",
+      "order": 4,
+      "manifest": "config/04-options-layout.json",
+      "patch": "config/04-options-layout.patch",
+      "manifest_sha256": "901215581c1141c4afc8fd1eea445e7085555c65fd9fa9436b4d1317229e600e",
+      "patch_sha256": "e9410daa90d7036b4d45dc6d3dcdb7b18878a987f3d4cadbaf0021bfba7e032e",
+      "targets": 2
+    }
+  ],
+  "config_rows": 13,
+  "config_modify_count": 11,
+  "config_create_only_count": 2,
+  "asset_recipe": "config/local_asset_recipe.json",
+  "actual_native_stage_receipt_sha256": "78be2ec8ff0697a6e1ab970faf2fae3c87fd162d8830675807eda022614e0775",
+  "actual_native_final_receipt_sha256": "76a16996794b0489d15242af618034b705a160e2c09eb421e39614457e355e43",
+  "actual_data_stage_receipt_sha256": "db8874fe47d7f64698eafadf071c3efd9cbd63f434efa03808e182d6f738ea7a",
+  "native_bin_canonical_sha256": "f592461f617b09a13b46e130ad76875b7f25d3a69d90c8f71fd2099c59b8204d",
+  "native_binaries_not_in_repo": true,
+  "promoted_to_canonical_chain": false,
+  "release_ready": false
+}

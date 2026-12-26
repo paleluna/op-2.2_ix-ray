@@ -1,0 +1,64 @@
+diff --git a/src/xrGame/ui/UIActorMenuBase.cpp b/src/xrGame/ui/UIActorMenuBase.cpp
+--- a/src/xrGame/ui/UIActorMenuBase.cpp
++++ b/src/xrGame/ui/UIActorMenuBase.cpp
+@@ -33,4 +33,5 @@
+ #include "UIInventoryInvalidation.h"
+ #include "UIInventoryWnd.h"
++#include "../../xrUI/Op22UIProfiles.h"
+ #include "../Actor.h"
+ #include "../../xrUI/UICursor.h"
+@@ -170,4 +171,16 @@
+ 		AttachChild(m_pInvList[i]);
+ 		CUIXmlInitGame::InitDragDropListEx(uiXml, "slot_dragdrop", 0, m_pInvList[i]);
++		// Original Default Light uses adjust_cells on exactly the five small
++		// instrument slots. This is a visual fit only, not a physical grid resize.
++		const auto* op22Profile = Op22InventoryProfiles().Applied();
++		if (LegacyUIProfilesEnabled() && op22Profile && op22Profile->name == "default_light" &&
++			dynamic_cast<CUIInventoryWnd*>(this) &&
++			(i == BINOCULAR_SLOT || i == DEVICE_SLOT || i == HELMET_SLOT || i == BACKPACK_SLOT || i == NVG_SLOT) &&
++			uiXml.ReadAttribInt("slot_dragdrop", 0, "adjust_cells", 0) != 0 &&
++			m_pInvList[i]->CellsCapacity().x == 2 && m_pInvList[i]->CellsCapacity().y == 2 &&
++			m_pInvList[i]->CellSize().x == 18 && m_pInvList[i]->CellSize().y == 24)
++		{
++			m_pInvList[i]->SetOp22FitInstrumentIcon(true);
++		}
+ 		m_pInvList[i]->SetAutoDelete(true);
+ 
+diff --git a/src/xrGame/ui/UIDragDropListEx.h b/src/xrGame/ui/UIDragDropListEx.h
+--- a/src/xrGame/ui/UIDragDropListEx.h
++++ b/src/xrGame/ui/UIDragDropListEx.h
+@@ -55,4 +55,5 @@
+ 	void RepackItems(int ScrollPosition);
+ 	bool IconLayoutDirty = false;
++	bool m_op22FitInstrumentIcon = false;
+ protected:
+ 	CUICellItem*			m_selected_item;
+@@ -134,4 +135,6 @@
+ 
+ 			bool			GetConditionProgBarVisibility() {return m_bConditionProgBarVisible;};
++	void SetOp22FitInstrumentIcon(bool fit) { m_op22FitInstrumentIcon = fit; }
++	bool Op22FitInstrumentIcon() const { return m_op22FitInstrumentIcon; }
+ 			void			SetConditionProgBarVisibility(bool b) {m_bConditionProgBarVisible = b;};
+ public:
+diff --git a/src/xrGame/ui/UIDragDropListEx.cpp b/src/xrGame/ui/UIDragDropListEx.cpp
+--- a/src/xrGame/ui/UIDragDropListEx.cpp
++++ b/src/xrGame/ui/UIDragDropListEx.cpp
+@@ -1121,4 +1121,18 @@
+ {
+ 	Ivector2 Size = Item->GetGridSize();
++	// Preserve the real item's base footprint and full texture rect. The same
++	// native cell is re-used by ToBag/ToSlot, where normal bounds are recomputed.
++	if (m_pParentDragDropList->Op22FitInstrumentIcon() &&
++		Position.x == 0 && Position.y == 0 &&
++		!m_pParentDragDropList->GetVerticalPlacement() &&
++		m_cellsCapacity.x == 2 && m_cellsCapacity.y == 2 &&
++		m_cellSize.x == 18 && m_cellSize.y == 24 &&
++		Size.x > 0 && Size.y > 0 && Size.x <= 2 && Size.y <= 2 &&
++		Item->HasValidInventoryBinding() && Item->ChildsCount() == 0)
++	{
++		Item->SetWndSize(Fvector2().set(36.0f, 48.0f));
++		Item->SetWndPos(Fvector2().set(0.0f, 0.0f));
++		return;
++	}
+ 	if (m_pParentDragDropList->GetVerticalPlacement())
+ 	{

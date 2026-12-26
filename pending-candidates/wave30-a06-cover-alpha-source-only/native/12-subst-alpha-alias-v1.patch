@@ -1,0 +1,9 @@
+diff --git a/src/xrUI/Widgets/UIWindow_script.cpp b/src/xrUI/Widgets/UIWindow_script.cpp
+--- a/src/xrUI/Widgets/UIWindow_script.cpp
++++ b/src/xrUI/Widgets/UIWindow_script.cpp
+@@ -165,4 +165,5 @@
+ 	[
+ 		def("GetARGB",					&GetARGB),
++		def("subst_alpha",				&subst_alpha),
+ 		def("GetFontSmall",				&GetFontSmall),
+ 		def("GetFontMedium",			&GetFontMedium),

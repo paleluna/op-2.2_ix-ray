@@ -1,0 +1,109 @@
+{
+  "status": "A06_ACTUAL_NATIVE_BUILD_DATA_API_FRESH_1200_SCOPE_KEY_RECEIVER_PDA_VISUAL_AND_P_M_SEMANTIC_NPC_CUSTODY_SCOPES_PASS_NOT_RELEASE",
+  "source_commit": "ebfe2458295a73b4e3e1c011576a5f621f629ce4",
+  "previous_A05_source_candidate": "../wave30-a05-nightly-exact-source/MANIFEST.json",
+  "new_native_groups": [
+    {
+      "group": "level-cover-alias-v1",
+      "order": 11,
+      "manifest": "native/11-level-cover-alias-v1.json",
+      "patch": "native/11-level-cover-alias-v1.patch",
+      "manifest_sha256": "01feefcbeaea085d0a12c9392dfa6cafc318533e4ac586a872a3f0467ef6309a",
+      "patch_sha256": "e4e1c828253bc9c5161ff874006b048bcfd101ad177427439b86cae3f66d214d",
+      "targets": 1
+    },
+    {
+      "group": "subst-alpha-alias-v1",
+      "order": 12,
+      "manifest": "native/12-subst-alpha-alias-v1.json",
+      "patch": "native/12-subst-alpha-alias-v1.patch",
+      "manifest_sha256": "80ea7b88532b054adfea9ebaac8a61d754b5016cd685205836cd9cc4b1798586",
+      "patch_sha256": "5ce048c899de52aeba6164e50806cd168a9d102afbbdfa4f0a206697f40e765c",
+      "targets": 1
+    }
+  ],
+  "combined_native_groups": 12,
+  "combined_native_unique_targets": 24,
+  "combined_native_sequential_edges": 25,
+  "new_native_targets": 2,
+  "online_duplicate_rejected": true,
+  "source_composition_sha256": "f13d260bef7b272e8d7bf20151609cb1a872f4a93f447e4c115b6b08be7b69f5",
+  "release_ready": false,
+  "actual_native_stage_current_snapshot": {
+    "native_final_sha256": "a2c000edd673e1dd39b793b25327be8a2bfa2addb14dc83419272e13913a0bc8",
+    "native_stage_sha256": "59ddeb16106c0b471bce08e1a1c38358d2280d582c8b82bf7eb679f88699e90d",
+    "independent_review_sha256": "02956e350f0dac0cccfc050ea69721e5369687406326d965b9b0c6c4426aef36",
+    "files": 58,
+    "PE_PDB_pairs": 9,
+    "unchanged_from_A05": 54,
+    "native_bin_canonical": "0837a3d2b4980b7dd927f4af11957cdd1809a241775fce4046e3330e21b57e04",
+    "source_restored": true
+  },
+  "actual_clean_data_stage_current_snapshot": {
+    "actual_stage_sha256": "da652055a5a952e7488738e37c0e9057aff167f40c6eb63e7b033db209bf35e1",
+    "independent_review_sha256": "69a9cffd6e8b9f6d3519dcfbb343d7bf2a0236bf2dda125d9daa20ebd241a9e8",
+    "scripts": 704,
+    "configs": 5677,
+    "config_delta_count_from_A05": 0
+  },
+  "actual_runtime_current_snapshot": {
+    "status": "PARTIAL_OVERALL_TWO_API_SCOPED_PASS_ONLINE_HOLD",
+    "actual_result_sha256": "3984de1adb63ba401e297d3b28927fe874f1f066042d95bf39681677efacdc77",
+    "independent_reviews_sha256": [
+      "ff2535b99435b263e8a1934fdda5d78c2db3ec42597942ab89176b0b6bd4f905",
+      "672a54e6e249bfd604daee9687c48642bb04570b84e0c90e67fb7824bbaa74bc"
+    ],
+    "cover_native_equal_stock_and_A05_count": 24,
+    "alpha_exact_u32_count": 9,
+    "invalid_vertex_zero": true,
+    "native_frames": 300,
+    "native_errors": 0,
+    "natural_exit_code": 0,
+    "gameover_count": 0,
+    "online_acceptance": false,
+    "fresh_newgame_1200_outcome_pending": false,
+    "runtime_qualified": false,
+    "fresh_1200_engine_only_PASS": true,
+    "fresh_1200_independent_raw_receipt_sha256": "c917573c4204a708799d19603e07bfeed70ad2eaa9e3e43ac6353da345802813",
+    "fresh_1200_actual_verifier_sha256": "08f409bc13c6ec8e082ace8a1d08cfdb485b76b0c5d14d9d21c8f9944344305e",
+    "fresh_1200_native_frames": 300,
+    "fresh_1200_native_errors": 0,
+    "fresh_1200_intro_frames": 4514,
+    "fresh_1200_visual_review_pending": false,
+    "separate_cold_followup_pending": false,
+    "fresh_1200_visual_review_sha256": "92548f7963c06ba39d2b1accb9acadea19f8366a25c0b3e35129f5ae3c89bb40",
+    "native_scope_fresh_attach_cold_detach_PASS": true,
+    "native_scope_actual_attach_sha256": "b3608ff520e11e60418c325be151317edf18508111ce6c5c2de67df56056c5b2",
+    "native_scope_actual_cold_sha256": "f36277c7e00a86de090b79d31e58dfd579bc15d3d5ee5dafc9585fb6bc8c45c6",
+    "native_scope_independent_reviews_sha256": [
+      "ddb7d98042ff51764da9b4f7fce041476b60c9bae221a8eeb08b7e68c6a370d2",
+      "43befd4e3634fda4d42d1e9d701304a87cbc690ac431c6322798486f5414edbb"
+    ],
+    "native_key_receiver_1200_PASS": true,
+    "native_key_receiver_physical_sender_pass": false,
+    "native_key_receiver_independent_raw_sha256": "36a0748a96b5d663cdf5799c0581df9ceb8f84eafc597c4aba5f883fe9ff34c8",
+    "native_key_receiver_independent_visual_sha256": "fbcf8cf3a604b3335a48d2745ff22f66e5a8face872cf1cf2fae2a6ce11d4e95",
+    "fresh_NPC_custody_16_17_scoped_PASS": true,
+    "full_campaign_acceptance": false,
+    "actual_PDA_V3_gate_PARTIAL": true,
+    "native_PDA_V4a_scoped_PASS": true,
+    "native_PDA_V4a_verifier_sha256": "f75c4547f7b76914f213f3c24cf2838ef1f891d0cfec911d497cc93643132d4e",
+    "native_PDA_V4a_independent_reviews_sha256": [
+      "9cec6855e9484bd6a55c445fabd7644f57a7e128469281ef9808acb6d49fcac0",
+      "02525d7021d63d521647c0c1b46f2c01fe7ee7c6b864dc14a325fa1cb57b8328"
+    ],
+    "native_PDA_V4a_hotkey_or_natural_unread_pass": false,
+    "native_PDA_V4b_semantic_hotkey_scope_PASS": true,
+    "native_PDA_V4b_actual_sha256": "a46fa8745f3e37c57d420c3d38452d150f0ebceb0bccd1a653ad7c00e14de694",
+    "native_PDA_V4b_independent_reviews_sha256": [
+      "4046cfaa8acf72bd0c16845213249b0c994a1446a8503e0cc142dc686ed14bef",
+      "ff278cc0357ed84753759488ebbf81bd21b3e02882889c4d6143e63337807ab0"
+    ],
+    "native_PDA_hotkey_physical_SDL_sender_pass": false,
+    "native_PDA_natural_unread_badge_pass": false
+  },
+  "snapshot_cutoff_MSK": "2026-12-26 07:00",
+  "actual_native_stage_verified": true,
+  "actual_scoped_runtime_results_verified": true,
+  "full_runtime_qualified": false
+}

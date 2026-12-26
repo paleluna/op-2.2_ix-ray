@@ -1,0 +1,10 @@
+diff --git a/src/xrGame/Weapon.cpp b/src/xrGame/Weapon.cpp
+--- a/src/xrGame/Weapon.cpp
++++ b/src/xrGame/Weapon.cpp
+@@ -5048,5 +5048,5 @@
+ 	{
+ 		scope_tex_name = pSettings->r_string(section, "scope_texture");
+-		if (xr_strcmp(scope_tex_name, "none") != 0)
++		if (scope_tex_name.size() > 0 && xr_strcmp(scope_tex_name, "none") != 0)
+ 			bScopeIsHasTexture = true;
+ 	}

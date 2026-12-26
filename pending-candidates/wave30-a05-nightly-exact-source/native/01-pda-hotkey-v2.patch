@@ -1,0 +1,62 @@
+diff --git a/src/xrGame/ui/UIGameSP.cpp b/src/xrGame/ui/UIGameSP.cpp
+--- a/src/xrGame/ui/UIGameSP.cpp
++++ b/src/xrGame/ui/UIGameSP.cpp
+@@ -162,4 +162,8 @@
+ 		if (!actor->pda_disabled())
+ 		{
++			// OP-2.2: choose the authored Quests tab only for an accepted open.
++			auto* pdaAnimator = actor->HudAnimator()->PdaAnimator();
++			if (PdaMenu() && (!pdaAnimator || pdaAnimator->CanRequestActivation()))
++				PdaMenu()->PrepareLegacyQuestHotkey();
+ 			if (actor->HudAnimator()->PdaAnimator() != nullptr)
+ 			{
+diff --git a/src/xrGame/ui/UIPdaWnd.cpp b/src/xrGame/ui/UIPdaWnd.cpp
+--- a/src/xrGame/ui/UIPdaWnd.cpp
++++ b/src/xrGame/ui/UIPdaWnd.cpp
+@@ -36,4 +36,5 @@
+ #include "../../xrUI/UICursor.h"
+ #include "../../xrUI/Widgets/UIGamepadLegend.h"
++#include "../../xrUI/Op22UIProfiles.h"
+ #include "../HudPdaAnimator.h"
+ 
+@@ -540,4 +541,21 @@
+ }
+ 
++void CUIPdaWnd::PrepareLegacyQuestHotkey()
++{
++	// Restrict this behavior to the opted-in OP legacy PDA with its authored
++	// seven implicit-id tabs. Do not select or dispatch callbacks before Show.
++	if (!LegacyUIProfilesEnabled() || IsShown() || !pUIEventsWnd || !UITabControl ||
++		UITabControl->GetTabsCount() != 7)
++		return;
++	u32 index = 0;
++	for (const LegacyTabIdEntry& entry : g_legacyTabIds)
++	{
++		auto* tab = UITabControl->GetButtonByIndex(index++);
++		if (!tab || !tab->IsIdDefaultAssigned() || tab->m_btn_id != ResolveTabId(entry.tabId))
++			return;
++	}
++	m_sActiveSection = ResolveTabId(PdaSectionId::Quests);
++}
++
+ bool CUIPdaWnd::RequestLegacyClose()
+ {
+diff --git a/src/xrGame/HudPdaAnimator.h b/src/xrGame/HudPdaAnimator.h
+--- a/src/xrGame/HudPdaAnimator.h
++++ b/src/xrGame/HudPdaAnimator.h
+@@ -25,4 +25,6 @@
+ 	virtual float GetHudFov() const override;
+ 	virtual void SwitchAnimator() override;
++	// Same open-acceptance predicate as SwitchAnimator; reject pending transitions.
++	bool CanRequestActivation() const { return !m_bNeedActivated && GetState() == eHidden; }
+ 	bool SwitchZoom();
+ 	virtual bool CanSprint() const override { return m_bCanSprint && !m_bIsZoomed && (GetState() == eIdle || GetState() == eSprintStart); }
+diff --git a/src/xrGame/ui/UIPdaWnd.h b/src/xrGame/ui/UIPdaWnd.h
+--- a/src/xrGame/ui/UIPdaWnd.h
++++ b/src/xrGame/ui/UIPdaWnd.h
+@@ -118,4 +118,5 @@
+ 	void BeforeMenuStopped() override;
+ 	bool RequestLegacyClose();
++	void PrepareLegacyQuestHotkey();
+ 	bool CoverLegacyOverlay(CUIDialogWnd* overlay);
+ 	virtual bool			OnMouseAction		(float x, float y, EUIMessages mouse_action) override;

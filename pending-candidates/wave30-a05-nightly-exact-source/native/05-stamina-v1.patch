@@ -1,0 +1,36 @@
+diff --git a/src/xrGame/ui/UIMainIngameWnd.cpp b/src/xrGame/ui/UIMainIngameWnd.cpp
+--- a/src/xrGame/ui/UIMainIngameWnd.cpp
++++ b/src/xrGame/ui/UIMainIngameWnd.cpp
+@@ -810,4 +810,17 @@
+ namespace
+ {
++bool Op22DefaultMotionAfterRoot()
++{
++    // The original default HUD draws the independent motion indicator after
++    // its health frame; the frame is fully opaque at the authored stamina bar.
++    if (!pSettings || !LegacyUIProfilesEnabled() || !LegacyUIFullRosterEnabled() ||
++        !pSettings->line_exist("op22_compatibility", "legacy_ui_profile_motion_draw_order")) return false;
++    const char* gate = pSettings->r_string("op22_compatibility", "legacy_ui_profile_motion_draw_order");
++    if (!gate || xr_strcmp(gate, "true") != 0) return false;
++    const auto* profile = Op22HudProfiles().Applied();
++    const char* name = profile ? profile->GetName() : nullptr;
++    return name && xr_strcmp(name, "default_hud") == 0;
++}
++
+ bool Op22OracleNavigationAfterRoot()
+ {
+@@ -856,4 +869,6 @@
+ 
+ 	UIMotionIcon->SetNoise((s16)(0xffff&iFloor(pActor->m_snd_noise*100)));
++    const bool op22MotionAfterRoot = Op22DefaultMotionAfterRoot() && UIMotionIcon->IsIndependent();
++    if (!op22MotionAfterRoot)
+ 	UIMotionIcon->Draw();
+ 
+@@ -867,4 +882,7 @@
+ 	CUIWindow::Draw();
+ 	UIMotionIcon->Show(tmp);
++
++    if (op22MotionAfterRoot)
++        UIMotionIcon->Draw();
+ 
+     if (op22NavigationAfterRoot)

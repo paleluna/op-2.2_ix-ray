@@ -1,0 +1,11 @@
+diff --git a/src/xrGame/WeaponMagazined.cpp b/src/xrGame/WeaponMagazined.cpp
+--- a/src/xrGame/WeaponMagazined.cpp
++++ b/src/xrGame/WeaponMagazined.cpp
+@@ -2796,5 +2796,6 @@
+ 			else
+ 			{
+-				if (pSettings->r_string((*it), "scope_name") == item_section_name)
++				const char* scope_name = pSettings->r_string((*it), "scope_name");
++				if (scope_name && item_section_name && xr_strcmp(scope_name, item_section_name) == 0)
+ 					return true;
+ 			}

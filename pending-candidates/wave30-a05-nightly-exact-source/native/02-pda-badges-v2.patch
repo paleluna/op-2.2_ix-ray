@@ -1,0 +1,69 @@
+diff --git a/src/xrGame/ui/UIPdaWnd.cpp b/src/xrGame/ui/UIPdaWnd.cpp
+--- a/src/xrGame/ui/UIPdaWnd.cpp
++++ b/src/xrGame/ui/UIPdaWnd.cpp
+@@ -193,5 +193,5 @@
+ 
+ void RearrangeTabButtons(CUITabControl* pTab);
+-void RearrangeTabButtonsLegacy(CUITabControl* pTab, xr_vector<Fvector2>& vec_sign_places);
++void RearrangeTabButtonsLegacy(CUITabControl* pTab, xr_vector<Fvector2>& vec_sign_places, CUIStatic* updatedBadge, CUIStatic* oldBadge);
+ 
+ CUIPdaWnd::CUIPdaWnd()
+@@ -427,5 +427,5 @@
+ 		if (m_updatedSectionImage && m_oldSectionImage)
+ 		{
+-			RearrangeTabButtonsLegacy(UITabControl, m_sign_places_main);
++			RearrangeTabButtonsLegacy(UITabControl, m_sign_places_main, m_updatedSectionImage, m_oldSectionImage);
+ 			BuildUpdateBadgeSections();
+ 		}
+@@ -1361,5 +1361,5 @@
+ }
+ 
+-void RearrangeTabButtonsLegacy(CUITabControl* pTab, xr_vector<Fvector2>& vec_sign_places)
++void RearrangeTabButtonsLegacy(CUITabControl* pTab, xr_vector<Fvector2>& vec_sign_places, CUIStatic* updatedBadge, CUIStatic* oldBadge)
+ {
+ 	TABS_VECTOR *	btn_vec		= pTab->GetButtonsVector();
+@@ -1373,4 +1373,20 @@
+ 	Fvector2					sign_sz;
+ 	sign_sz.set					(9.0f+3.0f, 11.0f);
++	float badgeSpacing = sign_sz.x * CHudPdaAnimator::GetPDAScreen_kx();
++	// OP legacy 2D badges are drawn in the same authored UI coordinates as the tabs.
++	// Their actual dimensions, not the scaled stock text metric, reserve the space.
++	if (LegacyUIProfilesEnabled() && !CHudPdaAnimator::Is3DMode() && updatedBadge && oldBadge)
++	{
++		const Fvector2 updatedSize = updatedBadge->GetWndSize();
++		const Fvector2 oldSize = oldBadge->GetWndSize();
++		if (updatedSize.x > 0.0f && updatedSize.x <= UI_BASE_WIDTH &&
++			updatedSize.y > 0.0f && updatedSize.y <= UI_BASE_HEIGHT &&
++			oldSize.x > 0.0f && oldSize.x <= UI_BASE_WIDTH &&
++			oldSize.y > 0.0f && oldSize.y <= UI_BASE_HEIGHT)
++		{
++			badgeSpacing = std::max(updatedSize.x, oldSize.x) + 3.0f;
++			sign_sz.y = std::max(updatedSize.y, oldSize.y);
++		}
++	}
+ 	u32 idx						= 0;
+ 	float	btn_text_len		= 0.0f;
+@@ -1394,5 +1410,5 @@
+ 		vec_sign_places[idx].y	+= iFloor(((*it)->GetWndSize().y - sign_sz.y)/2.0f);
+ 		vec_sign_places[idx].y	= (float)iFloor(vec_sign_places[idx].y);
+-		pos.x					+= sign_sz.x * CHudPdaAnimator::GetPDAScreen_kx();
++		pos.x					+= badgeSpacing;
+ 
+ 		(*it)->SetWndPos		(pos);
+diff --git a/src/xrGame/ui/UIDiaryWnd2.cpp b/src/xrGame/ui/UIDiaryWnd2.cpp
+--- a/src/xrGame/ui/UIDiaryWnd2.cpp
++++ b/src/xrGame/ui/UIDiaryWnd2.cpp
+@@ -50,5 +50,5 @@
+ }
+ 
+-void RearrangeTabButtonsLegacy(CUITabControl* pTab, xr_vector<Fvector2>& vec_sign_places);
++void RearrangeTabButtonsLegacy(CUITabControl* pTab, xr_vector<Fvector2>& vec_sign_places, CUIStatic* updatedBadge, CUIStatic* oldBadge);
+ 
+ void CUIDiaryWnd::Init()
+@@ -120,5 +120,5 @@
+ 	m_gamepad_legend				= UIHelper::CreateGamepadLegend(uiXml, "gamepad_legend", this, false);
+ 
+-	RearrangeTabButtonsLegacy		(m_FilterTab, m_sign_places);
++	RearrangeTabButtonsLegacy		(m_FilterTab, m_sign_places, m_updatedSectionImage, m_oldSectionImage);
+ 
+ 	if (m_pUiSounds)

@@ -1,0 +1,16 @@
+{
+  "status": "LOCAL_CREATE_ONLY_RESOURCE_RECIPE_NO_ASSET_IN_REPOSITORY",
+  "source_relative": "gamedata/textures/ui/ui_inventory2.dds",
+  "target_relative": "gamedata/textures/ui/op22_legacy_inventory2.dds",
+  "sha256": "c624d7d724359cfd78839ce08161f6ae355538b5216568091906d61604fa7fab",
+  "bytes": 2097280,
+  "header": {
+    "width": 2048,
+    "height": 1024,
+    "fourcc": "DXT5"
+  },
+  "create_only": true,
+  "must_not_publish_DDS": true,
+  "procedure": "Use local authorized DEV only, require source exact SHA and target absent or already identical; never overwrite existing stock texture and never copy any original asset into Git. Validate collision-free registry before staging.",
+  "existing_registry_prefix": "op22_tb_"
+}

@@ -1,0 +1,10 @@
+diff --git a/system.ltx b/system.ltx
+--- a/system.ltx
++++ b/system.ltx
+@@ -422,4 +422,6 @@
+ 
+ [op22_compatibility]
++legacy_chimera_animations = true ; OP-2.2 original chimera animation, movement and attack-state contract.
++legacy_ui_profile_motion_draw_order = true ; Original OP default HUD motion indicator above its health frame.
+ legacy_hud_condition = true ; Original OP HUD visibility and condition rules are independent.
+ legacy_food_psy_health = true ; Original OP consumables may restore signed psy-health immediately.

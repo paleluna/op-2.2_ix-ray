@@ -1,0 +1,53 @@
+diff --git a/src/xrGame/ui/UITalkDialogWnd.cpp b/src/xrGame/ui/UITalkDialogWnd.cpp
+--- a/src/xrGame/ui/UITalkDialogWnd.cpp
++++ b/src/xrGame/ui/UITalkDialogWnd.cpp
+@@ -72,6 +72,7 @@
+ 
+ 	CUIXml xml_character;
+-	const char* charInfoProfile = "talk_character.xml";
+-	if (!xml_character.Load(CONFIG_PATH, UI_PATH, "talk_character.xml"))
++	const bool op22CharacterProfile = m_uiXml->ReadAttribInt("left_character_icon", 0, "op22_character_profile", 0) != 0;
++	const char* charInfoProfile = op22CharacterProfile ? "op22_legacy_talk_body_character.xml" : "talk_character.xml";
++	if (!xml_character.Load(CONFIG_PATH, UI_PATH, charInfoProfile))
+ 		charInfoProfile = "trade_character.xml";
+ 
+@@ -110,4 +111,6 @@
+ 		//основной фрейм диалога
+ 		UIDialogFrame = new CUIFrameLineWnd();
++		// Candidate legacy branch owns these heap children; no later manual delete.
++		if (op22CharacterProfile) UIDialogFrame->SetAutoDelete(true);
+ 		AttachChild(UIDialogFrame);
+ 		CUIXmlInit::InitFrameLine(*m_uiXml, "frame_line_window", 0, UIDialogFrame);
+@@ -116,4 +119,6 @@
+ 		// Фрейм с нащими фразами
+ 		UIOurPhrasesFrame = new CUIFrameLineWnd();
++		// Candidate legacy branch owns these heap children; no later manual delete.
++		if (op22CharacterProfile) UIOurPhrasesFrame->SetAutoDelete(true);
+ 		AttachChild(UIOurPhrasesFrame);
+ 		CUIXmlInit::InitFrameLine(*m_uiXml, "frame_line_window", 1, UIOurPhrasesFrame);
+diff --git a/src/xrGame/ui/UICarBodyWnd.cpp b/src/xrGame/ui/UICarBodyWnd.cpp
+--- a/src/xrGame/ui/UICarBodyWnd.cpp
++++ b/src/xrGame/ui/UICarBodyWnd.cpp
+@@ -85,12 +85,20 @@
+ 
+ 
++	const char* charInfoProfile = "trade_character.xml";
++	if (uiXml.ReadAttribInt("main", 0, "op22_character_profile", 0) != 0)
++	{
++		CUIXml characterXml;
++		if (characterXml.Load(CONFIG_PATH, UI_PATH, "op22_legacy_talk_body_character.xml"))
++			charInfoProfile = "op22_legacy_talk_body_character.xml";
++	}
++
+ 	m_pUICharacterInfoLeft		= new CUICharacterInfo(); m_pUICharacterInfoLeft->SetAutoDelete(true);
+ 	m_pUIOurIcon->AttachChild	(m_pUICharacterInfoLeft);
+-	m_pUICharacterInfoLeft->InitCharacterInfo(Fvector2().set(0,0), Fvector2().set(m_pUIOurIcon->GetWidth(), m_pUIOurIcon->GetHeight()), "trade_character.xml");
++	m_pUICharacterInfoLeft->InitCharacterInfo(Fvector2().set(0,0), Fvector2().set(m_pUIOurIcon->GetWidth(), m_pUIOurIcon->GetHeight()), charInfoProfile);
+ 
+ 
+ 	m_pUICharacterInfoRight			= new CUICharacterInfo(); m_pUICharacterInfoRight->SetAutoDelete(true);
+ 	m_pUIOthersIcon->AttachChild	(m_pUICharacterInfoRight);
+-	m_pUICharacterInfoRight->InitCharacterInfo	(Fvector2().set(0,0), Fvector2().set(m_pUIOthersIcon->GetWidth(), m_pUIOthersIcon->GetHeight()), "trade_character.xml");
++	m_pUICharacterInfoRight->InitCharacterInfo	(Fvector2().set(0,0), Fvector2().set(m_pUIOthersIcon->GetWidth(), m_pUIOthersIcon->GetHeight()), charInfoProfile);
+ 
+ 	m_pUIOurBagWnd					= new CUIStatic(); m_pUIOurBagWnd->SetAutoDelete(true);

@@ -1,0 +1,52 @@
+--- a/src/xrGame/ui/UITalkDialogWnd.cpp
++++ b/src/xrGame/ui/UITalkDialogWnd.cpp
+@@ -12,6 +12,7 @@
+ #include "../game_news.h"
+ #include "../Level.h"
+ #include "../Actor.h"
++#include "../InfoPortion.h"
+ #include "../alife_registry_wrappers.h"
+ #include "../../xrUI/UIHelper.h"
+ #include "../../xrEngine/xr_input.h"
+@@ -182,7 +183,40 @@
+ 	
+ void CUITalkDialogWnd::Show()
+ {
+-    SendInfoToActor("ui_talk_show");
++    // Prefer the authored legacy talk pair only when modern actor info is not declared.
++    // The IX-Ray Lua notification below remains the modern mode-10 event in either case.
++    const char* actor_info = "ui_talk_show";
++    if (!g_dedicated_server && g_pGamePersistent && g_pGameLevel && IsGameTypeSingle())
++    {
++        CObject* entity = g_pGameLevel->CurrentEntity();
++        if (entity && entity->cast_actor())
++        {
++            const shared_str legacy_show("ui_talk");
++            const shared_str legacy_hide("ui_talk_hide");
++            const shared_str modern_show("ui_talk_show");
++            bool has_legacy_show = false;
++            bool has_legacy_hide = false;
++            bool has_modern_show = false;
++            for (int index = 0, last = CInfoPortion::GetMaxIndex(); index <= last; ++index)
++            {
++                const ITEM_DATA* entry = CInfoPortion::GetByIndex(index, true);
++                if (!entry)
++                    continue;
++                if (entry->id == modern_show)
++                {
++                    has_modern_show = true;
++                    break;
++                }
++                if (entry->id == legacy_show)
++                    has_legacy_show = true;
++                else if (entry->id == legacy_hide)
++                    has_legacy_hide = true;
++            }
++            if (has_legacy_show && has_legacy_hide && !has_modern_show)
++                actor_info = "ui_talk";
++        }
++    }
++    SendInfoToActor(actor_info);
+     SendInfoToLuaScripts("ui_talk_show");
+     inherited::Show(true);
+     inherited::Enable(true);

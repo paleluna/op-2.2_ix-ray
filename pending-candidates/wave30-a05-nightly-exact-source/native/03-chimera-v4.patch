@@ -1,0 +1,371 @@
+diff --git a/src/xrGame/ai/monsters/chimera/chimera.h b/src/xrGame/ai/monsters/chimera/chimera.h
+--- a/src/xrGame/ai/monsters/chimera/chimera.h
++++ b/src/xrGame/ai/monsters/chimera/chimera.h
+@@ -17,7 +17,17 @@
+ 	virtual void			jump						(Fvector const &position, float factor);
+ 
++	bool uses_legacy_op22_animations() const { return m_legacy_op22_animations; }
++	void set_legacy_upper_state(bool upper) { if (m_legacy_op22_animations) m_legacy_upper_state = upper; }
++
+ private:
+ 	virtual	char*			get_monster_class_name		() { return (char*) "chimera"; }
+ 	virtual EAction			CustomVelocityIndex2Action	(u32 velocity_index);
++
++	void LoadLegacyOp22Animations(const char* section);
++	void SetTurnAnimation(bool turn_left) override;
++	void TranslateActionToPathParams() override;
++	bool m_legacy_op22_animations = false;
++	bool m_legacy_upper_state = false;
++	SVelocityParam m_legacy_velocity_walk_upper;
+ 
+ 	typedef					CBaseMonster				inherited;
+diff --git a/src/xrGame/ai/monsters/chimera/chimera.cpp b/src/xrGame/ai/monsters/chimera/chimera.cpp
+--- a/src/xrGame/ai/monsters/chimera/chimera.cpp
++++ b/src/xrGame/ai/monsters/chimera/chimera.cpp
+@@ -6,4 +6,5 @@
+ #include "../monster_velocity_space.h"
+ #include "../../../Level.h"
++#include "../../../GamePersistent.h"
+ //#include "../../../PhysicsShell.h"
+ #include "../../../sound_player.h"
+@@ -13,6 +14,21 @@
+ 
+ 
++namespace
++{
++bool legacy_op22_chimera_animations()
++{
++    // Start() parses the lower-case game type before object prefetch; the
++    // numeric GameType() is updated only after OnGameStart's inherited prefetch.
++    return pSettings && g_pGamePersistent &&
++        xr_strcmp(g_pGamePersistent->m_game_params.m_game_type, "single") == 0 &&
++        pSettings->section_exist("op22_compatibility") &&
++        pSettings->line_exist("op22_compatibility", "legacy_chimera_animations") &&
++        pSettings->r_bool("op22_compatibility", "legacy_chimera_animations");
++}
++}
++
+ CChimera::CChimera ()
+ {
++    m_legacy_op22_animations = legacy_op22_chimera_animations();
+ 	StateMan							=	new CStateManagerChimera	(this);
+ 	com_man().add_ability					(ControlCom::eControlJump);
+@@ -27,4 +43,10 @@
+ {
+ 	inherited::Load							(section);
++
++    if (m_legacy_op22_animations)
++    {
++        LoadLegacyOp22Animations(section);
++        return;
++    }
+ 
+ 	anim().accel_load						(section);
+@@ -117,6 +139,86 @@
+ }
+ 
++// OP-2.2 uses pre-CoP chimera motions and the original generic attack state.
++// This is an explicit opt-in contract, not a missing-motion fallback.
++void CChimera::LoadLegacyOp22Animations(const char* section)
++{
++    anim().accel_load(section);
++    anim().accel_chain_add(eAnimWalkFwd, eAnimRun);
++    anim().accel_chain_add(eAnimWalkDamaged, eAnimRunDamaged);
++    anim().AddReplacedAnim(&m_bDamaged, eAnimRun, eAnimRunDamaged);
++    anim().AddReplacedAnim(&m_bDamaged, eAnimWalkFwd, eAnimWalkDamaged);
++
++    SVelocityParam& velocity_none = move().get_velocity(MonsterMovement::eVelocityParameterIdle);
++    SVelocityParam& velocity_turn = move().get_velocity(MonsterMovement::eVelocityParameterStand);
++    SVelocityParam& velocity_walk = move().get_velocity(MonsterMovement::eVelocityParameterWalkNormal);
++    SVelocityParam& velocity_run = move().get_velocity(MonsterMovement::eVelocityParameterRunNormal);
++    SVelocityParam& velocity_walk_dmg = move().get_velocity(MonsterMovement::eVelocityParameterWalkDamaged);
++    SVelocityParam& velocity_run_dmg = move().get_velocity(MonsterMovement::eVelocityParameterRunDamaged);
++    SVelocityParam& velocity_steal = move().get_velocity(MonsterMovement::eVelocityParameterSteal);
++    SVelocityParam& velocity_drag = move().get_velocity(MonsterMovement::eVelocityParameterDrag);
++
++    anim().AddAnim(eAnimStandIdle, "stand_idle_", -1, &velocity_none, PS_STAND);
++    anim().AddAnim(eAnimStandTurnLeft, "stand_turn_ls_", -1, &velocity_turn, PS_STAND);
++    anim().AddAnim(eAnimStandTurnRight, "stand_turn_rs_", -1, &velocity_turn, PS_STAND);
++    anim().AddAnim(eAnimLieIdle, "lie_sleep_", -1, &velocity_none, PS_LIE);
++    anim().AddAnim(eAnimSleep, "lie_sleep_", -1, &velocity_none, PS_LIE);
++    anim().AddAnim(eAnimWalkFwd, "stand_walk_fwd_", -1, &velocity_walk, PS_STAND);
++    anim().AddAnim(eAnimWalkDamaged, "stand_walk_fwd_dmg_", -1, &velocity_walk_dmg, PS_STAND);
++    anim().AddAnim(eAnimRun, "stand_run_fwd_", -1, &velocity_run, PS_STAND);
++    anim().AddAnim(eAnimRunDamaged, "stand_run_dmg_", -1, &velocity_run_dmg, PS_STAND);
++    anim().AddAnim(eAnimCheckCorpse, "stand_check_corpse_", -1, &velocity_none, PS_STAND);
++    anim().AddAnim(eAnimEat, "stand_eat_", -1, &velocity_none, PS_STAND);
++    anim().AddAnim(eAnimAttack, "stand_attack_", -1, &velocity_turn, PS_STAND);
++    anim().AddAnim(eAnimDragCorpse, "stand_drag_", -1, &velocity_drag, PS_STAND);
++    anim().AddAnim(eAnimLookAround, "stand_idle_", 2, &velocity_none, PS_STAND);
++    anim().AddAnim(eAnimSteal, "stand_steal_", -1, &velocity_steal, PS_STAND);
++    anim().AddAnim(eAnimDie, "stand_idle_", -1, &velocity_none, PS_STAND);
++    anim().AddAnim(eAnimThreaten, "stand_threaten_", -1, &velocity_none, PS_STAND);
++    anim().AddAnim(eAnimAttackRun, "stand_run_attack_", -1, &velocity_run, PS_STAND);
++    anim().AddAnim(eAnimUpperStandIdle, "stand_up_idle_", -1, &velocity_none, PS_STAND_UPPER);
++    anim().AddAnim(eAnimUpperStandTurnLeft, "stand_up_turn_ls_", -1, &velocity_turn, PS_STAND_UPPER);
++    anim().AddAnim(eAnimUpperStandTurnRight, "stand_up_turn_rs_", -1, &velocity_turn, PS_STAND_UPPER);
++    anim().AddAnim(eAnimStandToUpperStand, "stand_upper_", -1, &velocity_none, PS_STAND);
++    anim().AddAnim(eAnimUppperStandToStand, "stand_up_to_down_", -1, &velocity_none, PS_STAND_UPPER);
++    anim().AddAnim(eAnimUpperWalkFwd, "stand_up_walk_fwd_", -1, &m_legacy_velocity_walk_upper, PS_STAND_UPPER);
++    anim().AddAnim(eAnimUpperThreaten, "stand_up_threaten_", -1, &velocity_none, PS_STAND_UPPER);
++    anim().AddAnim(eAnimUpperAttack, "stand_up_attack_", -1, &velocity_turn, PS_STAND_UPPER);
++
++    anim().AddTransition(PS_STAND, PS_STAND_UPPER, eAnimStandToUpperStand, false, false);
++    anim().AddTransition(PS_STAND_UPPER, PS_STAND, eAnimUppperStandToStand, false, false);
++
++    anim().LinkAction(ACT_STAND_IDLE, eAnimStandIdle);
++    anim().LinkAction(ACT_SIT_IDLE, eAnimLieIdle);
++    anim().LinkAction(ACT_LIE_IDLE, eAnimLieIdle);
++    anim().LinkAction(ACT_WALK_FWD, eAnimWalkFwd);
++    anim().LinkAction(ACT_WALK_BKWD, eAnimDragCorpse);
++    anim().LinkAction(ACT_RUN, eAnimRun);
++    anim().LinkAction(ACT_EAT, eAnimEat);
++    anim().LinkAction(ACT_SLEEP, eAnimSleep);
++    anim().LinkAction(ACT_REST, eAnimLieIdle);
++    anim().LinkAction(ACT_DRAG, eAnimDragCorpse);
++    anim().LinkAction(ACT_ATTACK, eAnimAttack);
++    anim().LinkAction(ACT_STEAL, eAnimSteal);
++    anim().LinkAction(ACT_LOOK_AROUND, eAnimLookAround);
++
++    // The original registers AddAnim first (copies the default SVelocityParam),
++    // then reads the upper-walk velocity for the path manager in reinit().
++    m_legacy_velocity_walk_upper.Load(section, "Velocity_Walk_Upper");
++#ifdef DEBUG
++    anim().accel_chain_test();
++#endif
++    // Initialize the current base class's optional additions; OP-2.2's chimera
++    // section does not enable Attack-on-Move or Anti-Aim.
++    PostLoad(section);
++}
++
+ EAction   CChimera::CustomVelocityIndex2Action (u32 velocity_index) 
+ {
++    if (m_legacy_op22_animations)
++    {
++        // 0x2000 is the OP-2.2 upper-walk velocity (called Prepare by CoP).
++        return velocity_index == MonsterMovement::eChimeraVelocityParameterPrepare ? ACT_WALK_FWD : ACT_STAND_IDLE;
++    }
++
+ 	switch ( velocity_index ) 
+ 	{
+@@ -132,4 +234,10 @@
+ 	inherited::reinit						();
+ 
++    if (m_legacy_op22_animations)
++    {
++        m_legacy_upper_state = false;
++        move().load_velocity(*cNameSect(), "Velocity_Walk_Upper", MonsterMovement::eChimeraVelocityParameterPrepare);
++    }
++
+ 	move().load_velocity					(*cNameSect(), 
+ 											 "Velocity_JumpGround",
+@@ -141,4 +249,11 @@
+ 	const char* s3_anim = READ_IF_EXISTS(pSettings, r_string, get_section(), "jump_data_s3", def_s3);
+ 	const char* s4_anim = READ_IF_EXISTS(pSettings, r_string, get_section(), "jump_data_s4", def_s4);
++
++    if (m_legacy_op22_animations)
++    {
++        com_man().load_jump_data("jump_attack_0", 0, "jump_attack_1", "jump_attack_2",
++            u32(-1), MonsterMovement::eChimeraVelocityParameterJumpGround, 0);
++        return;
++    }
+ 
+ 	com_man().load_jump_data				(0,//"jump_attack_0",
+@@ -151,6 +266,106 @@
+ }
+ 
++void CChimera::SetTurnAnimation(bool turn_left)
++{
++    if (!m_legacy_op22_animations || !m_legacy_upper_state)
++    {
++        inherited::SetTurnAnimation(turn_left);
++        return;
++    }
++    anim().SetCurAnim(turn_left ? eAnimUpperStandTurnLeft : eAnimUpperStandTurnRight);
++}
++
++void CChimera::TranslateActionToPathParams()
++{
++    if (!m_legacy_op22_animations)
++    {
++        inherited::TranslateActionToPathParams();
++        return;
++    }
++
++    using namespace MonsterMovement;
++    bool enable_path = true;
++    u32 velocity_mask = 0;
++    u32 desirable_mask = 0;
++    switch (anim().m_tAction)
++    {
++    case ACT_STAND_IDLE:
++    case ACT_SIT_IDLE:
++    case ACT_LIE_IDLE:
++    case ACT_EAT:
++    case ACT_SLEEP:
++    case ACT_REST:
++    case ACT_ATTACK:
++    case ACT_LOOK_AROUND:
++        enable_path = false;
++        break;
++    case ACT_WALK_FWD:
++    case ACT_RUN:
++        if (m_legacy_upper_state)
++        {
++            desirable_mask = eChimeraVelocityParameterPrepare;
++            velocity_mask = eVelocityParameterStand | desirable_mask;
++        }
++        else if (anim().m_tAction == ACT_WALK_FWD)
++        {
++            velocity_mask = m_bDamaged ? eVelocityParamsWalkDamaged : eVelocityParamsWalk;
++            desirable_mask = m_bDamaged ? eVelocityParameterWalkDamaged : eVelocityParameterWalkNormal;
++        }
++        else
++        {
++            velocity_mask = m_bDamaged ? eVelocityParamsRunDamaged : eVelocityParamsRun;
++            desirable_mask = m_bDamaged ? eVelocityParameterRunDamaged : eVelocityParameterRunNormal;
++        }
++        break;
++    case ACT_DRAG:
++        velocity_mask = eVelocityParamsDrag;
++        desirable_mask = eVelocityParameterDrag;
++        anim().SetSpecParams(ASP_MOVE_BKWD);
++        break;
++    case ACT_STEAL:
++        velocity_mask = eVelocityParamsSteal;
++        desirable_mask = eVelocityParameterSteal;
++        break;
++    default:
++        break;
++    }
++
++    if (m_force_real_speed)
++        velocity_mask = desirable_mask;
++    if (enable_path)
++    {
++        path().set_velocity_mask(velocity_mask);
++        path().set_desirable_mask(desirable_mask);
++        path().enable_path();
++    }
++    else
++        path().disable_path();
++}
++
+ void   CChimera::CheckSpecParams (u32 spec_params)
+ {
++    if (m_legacy_op22_animations)
++    {
++        if ((spec_params & ASP_THREATEN) == ASP_THREATEN)
++            anim().SetCurAnim(m_legacy_upper_state ? eAnimUpperThreaten : eAnimThreaten);
++        if ((spec_params & ASP_ATTACK_RUN) == ASP_ATTACK_RUN)
++            anim().SetCurAnim(eAnimAttackRun);
++        if (m_legacy_upper_state)
++        {
++            switch (anim().GetCurAnim())
++            {
++            case eAnimStandIdle: anim().SetCurAnim(eAnimUpperStandIdle); break;
++            case eAnimStandTurnLeft: anim().SetCurAnim(eAnimUpperStandTurnLeft); break;
++            case eAnimStandTurnRight: anim().SetCurAnim(eAnimUpperStandTurnRight); break;
++            case eAnimWalkFwd:
++            case eAnimRun: anim().SetCurAnim(eAnimUpperWalkFwd); break;
++            case eAnimAttack: anim().SetCurAnim(eAnimUpperAttack); break;
++            case eAnimThreaten: anim().SetCurAnim(eAnimUpperThreaten); break;
++            default: break;
++            }
++        }
++        return;
++    }
++
+ // 	if ( (spec_params & ASP_THREATEN) == ASP_THREATEN )
+ // 	{
+@@ -165,5 +380,6 @@
+ void   CChimera::HitEntityInJump (const CEntity *pEntity)
+ {
+-	auto AttackParamAnim = READ_IF_EXISTS(pSettings, r_string, get_section(), "AttackParamAnim", "jump_attack_1");
++	auto AttackParamAnim = m_legacy_op22_animations ? "jump_attack_1" :
++        READ_IF_EXISTS(pSettings, r_string, get_section(), "AttackParamAnim", "jump_attack_1");
+ 	SAAParam &params = anim().AA_GetParams(AttackParamAnim);
+ 	
+diff --git a/src/xrGame/ai/monsters/chimera/chimera_state_manager.cpp b/src/xrGame/ai/monsters/chimera/chimera_state_manager.cpp
+--- a/src/xrGame/ai/monsters/chimera/chimera_state_manager.cpp
++++ b/src/xrGame/ai/monsters/chimera/chimera_state_manager.cpp
+@@ -24,8 +24,17 @@
+  	add_state(eStateRest,					new CStateMonsterRest<CChimera>					(obj));
+  	add_state(eStatePanic,					new CStateMonsterPanic<CChimera>				(obj));
++    if (obj->uses_legacy_op22_animations())
++        add_state(eStateAttack, new CStateMonsterAttack<CChimera>(obj));
++    else
+ 	add_state(eStateAttack,					new ChimeraAttackState<CChimera>				(obj));
+  	add_state(eStateEat,					new CStateMonsterEat<CChimera>					(obj));
+  	add_state(eStateHearInterestingSound,	new CStateMonsterHearInterestingSound<CChimera>	(obj));
+  	add_state(eStateHearDangerousSound,		new CStateMonsterHearDangerousSound<CChimera> 	(obj));
++    if (obj->uses_legacy_op22_animations())
++    {
++        add_state(eStateHitted, new CStateMonsterHitted<CChimera>(obj));
++        add_state(eStateThreaten, new CStateChimeraThreaten<CChimera>(obj));
++        add_state(eStateCustom, new CStateMonsterTestState<CChimera>(obj));
++    }
+ // 	add_state(eStateHitted,					new CStateMonsterHitted<CChimera>				(obj));
+ // 	add_state(eStateThreaten,				new CStateChimeraThreaten<CChimera>				(obj));
+@@ -49,4 +58,6 @@
+ 			case eWeak:		state_id = eStateAttack; break;
+ 		}
++    } else if (object->uses_legacy_op22_animations() && object->HitMemory.is_hit()) {
++        state_id = eStateHitted;
+ //	} else if (object->HitMemory.is_hit()) {
+ //		state_id = eStateHitted;
+diff --git a/src/xrGame/ai/monsters/chimera/chimera_state_threaten_inline.h b/src/xrGame/ai/monsters/chimera/chimera_state_threaten_inline.h
+--- a/src/xrGame/ai/monsters/chimera/chimera_state_threaten_inline.h
++++ b/src/xrGame/ai/monsters/chimera/chimera_state_threaten_inline.h
+@@ -64,4 +64,5 @@
+ {
+ 	inherited::initialize	();
++    this->object->set_legacy_upper_state(true);
+ }
+ 
+@@ -96,4 +97,5 @@
+ {
+ 	inherited::finalize		();
++    this->object->set_legacy_upper_state(false);
+ 	m_last_time_threaten	 = Device.dwTimeGlobal;
+ }
+@@ -103,4 +105,5 @@
+ {
+ 	inherited::critical_finalize();
++    this->object->set_legacy_upper_state(false);
+ 	m_last_time_threaten	 = Device.dwTimeGlobal;
+ }
+diff --git a/src/xrGame/ai/monsters/chimera/chimera_state_threaten_walk_inline.h b/src/xrGame/ai/monsters/chimera/chimera_state_threaten_walk_inline.h
+--- a/src/xrGame/ai/monsters/chimera/chimera_state_threaten_walk_inline.h
++++ b/src/xrGame/ai/monsters/chimera/chimera_state_threaten_walk_inline.h
+@@ -10,4 +10,5 @@
+ {
+ 	inherited::initialize();
++    this->object->set_legacy_upper_state(true);
+ 
+ 	this->data.point				= this->object->EnemyMan.get_enemy_position	();
+diff --git a/src/xrGame/ai/monsters/chimera/chimera_state_threaten_steal_inline.h b/src/xrGame/ai/monsters/chimera/chimera_state_threaten_steal_inline.h
+--- a/src/xrGame/ai/monsters/chimera/chimera_state_threaten_steal_inline.h
++++ b/src/xrGame/ai/monsters/chimera/chimera_state_threaten_steal_inline.h
+@@ -10,4 +10,5 @@
+ {
+ 	inherited::initialize();
++    this->object->set_legacy_upper_state(false);
+ 	
+ 	this->data.action.action		= ACT_STEAL;
+@@ -26,4 +27,5 @@
+ {
+ 	inherited::finalize();
++    this->object->set_legacy_upper_state(true);
+ }
+ 
+diff --git a/src/xrGame/ai/monsters/states/state_test_state_inline.h b/src/xrGame/ai/monsters/states/state_test_state_inline.h
+--- a/src/xrGame/ai/monsters/states/state_test_state_inline.h
++++ b/src/xrGame/ai/monsters/states/state_test_state_inline.h
+@@ -14,5 +14,5 @@
+ CStateMonsterTestStateAbstract::CStateMonsterTestState(_Object *obj) : inherited(obj) 
+ {
+-	add_state(eStateCustom,new CStateMonsterMoveToPointEx<_Object> (obj));
++	this->add_state(eStateCustom,new CStateMonsterMoveToPointEx<_Object> (obj));
+ }
+ 

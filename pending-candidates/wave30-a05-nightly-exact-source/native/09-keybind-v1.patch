@@ -1,0 +1,111 @@
+diff --git a/src/xrUI/Widgets/UIEditKeyBind.cpp b/src/xrUI/Widgets/UIEditKeyBind.cpp
+--- a/src/xrUI/Widgets/UIEditKeyBind.cpp
++++ b/src/xrUI/Widgets/UIEditKeyBind.cpp
+@@ -7,4 +7,20 @@
+ #include "../UITextureMaster.h"
+ #include "../../xrCore/EngineExternal.h"
++#include "../Op22UIProfiles.h"
++
++namespace
++{
++// The legacy OP key menu distinguishes its primary and secondary controls.
++// Keep the historic command=key format unchanged outside this opt-in UI.
++xr_string KeyBindMenuMessage(const _action* action, const _keyboard* key, bool primary)
++{
++	xr_string message = action->action_name;
++	message += "=";
++	message += key->key_name;
++	if (LegacyUIProfilesEnabled())
++		message += primary ? "|0" : "|1";
++	return message;
++}
++}
+ 
+ CUIEditKeyBind::CUIEditKeyBind(bool bPrim)
+@@ -104,5 +120,4 @@
+ 	if (m_bIsEditMode)
+ 	{		
+-		string64 message;
+ 		
+ 		m_keyboard				= dik_to_ptr(mouse_btn, true);
+@@ -111,8 +126,6 @@
+ 		OnFocusLost				();
+ 
+-		xr_strcpy				(message, m_action->action_name);
+-		xr_strcat					(message, "=");
+-		xr_strcat					(message, m_keyboard->key_name);
+-		SendMessage2Group		("key_binding",message);
++		const xr_string message = KeyBindMenuMessage(m_action, m_keyboard, m_bPrimary);
++		SendMessage2Group		("key_binding",message.c_str());
+ 
+ 		return					true;
+@@ -146,5 +159,4 @@
+ 		return true;
+ 
+-	string64 message;
+ 	if (m_bIsEditMode)
+ 	{		
+@@ -154,9 +166,7 @@
+ 		SetValue			();
+ 
+-		xr_strcpy			(message, m_action->action_name);
+-		xr_strcat				(message, "=");
+-		xr_strcat				(message, m_keyboard->key_name);
++		const xr_string message = KeyBindMenuMessage(m_action, m_keyboard, m_bPrimary);
+ 		OnFocusLost			();
+-		SendMessage2Group	("key_binding",message);
++		SendMessage2Group	("key_binding",message.c_str());
+ 		return				true;
+ 	}
+@@ -271,28 +281,30 @@
+ void CUIEditKeyBind::OnMessage(const char* message)
+ {
+-	if (!m_action || !message) return;
+-	// message = "command=key"
+-	int eq	= (int)strcspn(message,"=");
+-	
+-	if(!m_keyboard)
++	if (!m_action || !message || !m_keyboard) return;
++	// Original command=key remains valid. Opted-in menu messages append |0 or |1.
++	const char* equals = strchr(message, '=');
++	if (!equals || equals == message || !equals[1]) return;
++	const char* key = equals + 1;
++	const char* marker = strrchr(key, '|');
++	const bool hasSlot = LegacyUIProfilesEnabled() && marker &&
++		(marker[1] == '0' || marker[1] == '1') && !marker[2];
++	const size_t keyLength = hasSlot ? static_cast<size_t>(marker - key) : strlen(key);
++	if (strlen(m_keyboard->key_name) != keyLength || memcmp(m_keyboard->key_name, key, keyLength) != 0)
+ 		return;
+-
+-	if( 0 != xr_strcmp(m_keyboard->key_name, message + eq + 1)  )
+-		return;
+-
+-	string64			command;
+-	xr_strcpy			(command, message);
+-	command[eq]			= 0;
+-
+-    if (0 == xr_strcmp(m_action->action_name, command))
+-		return;// fuck
+-
+-	_action* other_action	= action_name_to_ptr(command);
++	if (equals - message >= 64) return;
++	const xr_string command(message, static_cast<u32>(equals - message));
++	_action* other_action = action_name_to_ptr(command.c_str());
+ 	if (!other_action) return;
+-	if (is_group_not_conflicted(m_action->key_group, other_action->key_group) ||
+-		!is_action_group_matching(m_action->action_group, other_action->action_group))	
++	if (other_action == m_action)
++	{
++		// Receiving widget is the sender only for identical action AND binding column.
++		// Do not clear the sender or change legacy messages lacking column identity.
++		if (!hasSlot || m_bPrimary == (marker[1] == '0')) return;
++	}
++	else if (is_group_not_conflicted(m_action->key_group, other_action->key_group) ||
++		!is_action_group_matching(m_action->action_group, other_action->action_group))
+ 		return;
+ 
+ 	m_keyboard = nullptr;
+ 	SetValue();
+-}
+\ No newline at end of file
++}

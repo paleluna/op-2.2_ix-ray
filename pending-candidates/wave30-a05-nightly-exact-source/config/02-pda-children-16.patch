@@ -1,0 +1,903 @@
+diff --git a/ui/pda_map_16.xml b/ui/pda_map_16.xml
+--- a/ui/pda_map_16.xml
++++ b/ui/pda_map_16.xml
+@@ -1,6 +1,5 @@
+ <?xml version='1.0' encoding="UTF-8"?>
+ <window>
+-
+-	<gamepad_legend x="-213" y="614" width="1024" height="30" spacing="5">
++	<gamepad_legend x="-55" y="614" width="1024" height="30" spacing="5">
+ 		<auto_static x="0" y="0" width="22" height="30">
+ 			<text font="graffiti19" vert_align="c">ui_pda_tabs</text>
+@@ -16,38 +15,39 @@
+ 		</auto_static>
+ 	</gamepad_legend>
+-	
++
++
+ 	<map_wnd>
+-		<main_wnd x="82" y="90" width="761" height="475"> 
+-			<text_hint x="680" y="450" width="70" height="22" complex_mode="1">
++		<main_wnd x="55" y="85" width="913" height="592"> 
++			<text_hint x="735" y="450" width="100" height="22" complex_mode="1">
+ 				<text font="graffiti22"/>
+ 			</text_hint>
+ 
+ 
+-			<map_header_frame_line x="6" y="17" width="561" height="17">
++			<map_header_frame_line x="8" y="17" width="747" height="21">
+ 				<title x="10" y="1" width="435" height="18">
+ 					<text font="letterica16" r="255" g="255" b="255"/>
+ 				</title>
+-				<texture>ui_string_03</texture>
++				<texture>amk_blank_01</texture>
+ 
+ 				<tool_bar x="0" y="6" width = "100" height="16">
+-					<global_map_btn x="4" y="1" width="15" height="15" keep_aspect="1" check_mode="0" hint="global_map_btn_hint">
++					<global_map_btn x="5" y="1" width="21" height="15" check_mode="0" hint="global_map_btn_hint">
+ 					<window_name>global_map_btn</window_name>
+ 							<texture>ui_icons_newPDA_compas</texture>
+ 					</global_map_btn>
+-					<actor_btn x="20" y="1" width="15" height="15" keep_aspect="1"  hint="actor_btn_hint">
++					<actor_btn x="27" y="1" width="21" height="15"  hint="actor_btn_hint">
+ 						<window_name>actor_btn</window_name>
+ 						<texture>ui_icons_newPDA_showpers</texture>
+ 					</actor_btn>	
+-					<notused_add_spot_btn x="60" y="1" width="15" height="15" check_mode="1" hint="add_spot_btn_hint">
++					<notused_add_spot_btn x="60" y="1" width="21" height="15" check_mode="1" hint="add_spot_btn_hint">
+ 						<window_name>add_spot_btn</window_name>
+ 						<texture>ui_icons_newPDA_perssign</texture>
+ 					</notused_add_spot_btn>								
+ 
+-					<zoom_in_btn x="90" y="2" width="15" height="15" check_mode="1" hint="zoom_in_btn_hint">
++					<zoom_in_btn x="120" y="2" width="21" height="15" check_mode="1" hint="zoom_in_btn_hint">
+ 						<window_name>zoom_in_btn</window_name>
+ 						<texture>ui_icons_newPDA_zoom</texture>
+ 					</zoom_in_btn>								
+ 
+-					<zoom_out_btn x="106" y="2" width="15" height="15" check_mode="1" hint="zoom_out_btn_hint">
++					<zoom_out_btn x="142" y="2" width="21" height="15" check_mode="1" hint="zoom_out_btn_hint">
+ 						<window_name>zoom_out_btn</window_name>
+ 						<texture>ui_icons_newPDA_ZoomMin</texture>
+@@ -57,7 +57,7 @@
+ 			</map_header_frame_line>
+ 
+-			<main_map_frame x="0" y="0" width="572" height="475" a="90">
++			<main_map_frame x="0" y="0" width="913" height="592" a="90">
+ 				<texture>ui_pda_frame_sub</texture>				
+-				<level_frame x="6" y="41" width="543" height="406"/>
++				<level_frame x="8" y="41" width="868" height="512"/>
+ 			</main_map_frame>
+ 		</main_wnd>
+diff --git a/ui/events_new_16.xml b/ui/events_new_16.xml
+--- a/ui/events_new_16.xml
++++ b/ui/events_new_16.xml
+@@ -1,6 +1,5 @@
+ <?xml version='1.0' encoding="UTF-8"?>
+ <window>
+-
+-	<gamepad_legend x="-213" y="614" width="1024" height="30" spacing="5">
++	<gamepad_legend x="-55" y="614" width="1024" height="30" spacing="5">
+ 		<auto_static x="0" y="0" width="22" height="30">
+ 			<text font="graffiti19" vert_align="c">ui_pda_tabs</text>
+@@ -21,28 +20,29 @@
+ 		</auto_static>
+ 	</gamepad_legend>
+-	
+-	<main_wnd x="82" y="90" width="761" height="475"> 
+-		<left_frame x="0" y="0" width="223" height="475" a="90">
++
++<!-- Журнал -->
++	<main_wnd x="55" y="85" width="913" height="592"> 
++		<left_frame x="-24" y="0" width="336" height="592" a="90">
+ 			<texture>ui_pda_frame_sub</texture>
+ 
+-			<auto_static x="6" y="48" width="4" height="467">
+-				<texture>ui\ui_pda_vertical_line_r_l</texture>
++			<auto_static x="8" y="48" width="4" height="467">
++				<texture>ui\amk_blank</texture>
+ 			</auto_static>
+-			<auto_static x="200" y="48" width="4" height="467">
+-				<texture>ui\ui_pda_vertical_line_r_r</texture>
++			<auto_static x="269" y="48" width="4" height="467">
++				<texture>ui\amk_blank</texture>
+ 			</auto_static>
+-			<auto_static x="6" y="48" width="206" height="2" stretch="1">
+-				<texture>ui\ui_pda_horizontal_line</texture>
++			<auto_static x="14" y="48" width="265" height="2" stretch="1">
++				<texture>ui\amk_blank</texture>
+ 			</auto_static>
+ 
+-			<left_frame_header x="6" y="17" width="212" height="27">
+-				<texture>ui_string_02</texture>
++			<left_frame_header x="8" y="17" width="283" height="27">
++				<texture>amk_blank_01</texture>
+ 				
+-				<anim_static x="187" y="-3" width="25" height="32" frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1" stretch="1">
++				<anim_static x="250" y="-3" width="32" height="32" frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1">
+ 					<texture>ui\ui_pda_anims_01</texture>
+ 				</anim_static>
+ 								
+ 				<filter_tab x="0" y="6" width = "252" height="12">
+-					<button x="8" y="0" width="70" height="12"  hint="pda_btn_journal_hint">
++					<button x="10" y="0" width="70" height="12"  hint="pda_btn_journal_hint">
+ 						<text  align="l" x="0" y="0" font="letterica18" r="255" g="255" b="255" complex_mode="0">pda_btn_journal</text>
+ 						<text_color>
+@@ -51,39 +51,46 @@
+ 					</button>								
+ 
+-					<button x="86" y="0" width="120" height="12" hint="pda_btn_news_hint">
++					<button x="90" y="0" width="120" height="12" hint="pda_btn_news_hint">
+ 						<text  align="l" x="0" y="0" font="letterica18" r="255" g="255" b="255" complex_mode="0">pda_btn_news</text>
+ 						<text_color>
+ 							<t r="231" g="168" b="12"/> <d r="181" g="170" b="148"/> <e r="127" g="127" b="127"/> <h r="255" g="255" b="255"/>
+ 						</text_color>			
+-					</button>															
++					</button>								
++					<_button x="90" y="0" width="40" height="12" hint="pda_btn_info_hint">
++						<text align="l" x="0" y="0" font="letterica18" r="255" g="255" b="255" complex_mode="0">pda_btn_info</text>
++						<text_color>
++							<t r="231" g="168" b="12"/> <d r="181" g="170" b="148"/> <e r="127" g="127" b="127"/> <h r="255" g="255" b="255"/>
++						</text_color>			
++					</_button>								
+ 				</filter_tab>					
+ 			</left_frame_header>
+ 			
+-			<work_area x="8" y="44" width="290" height="475">
+-				<src_list x="14" y="10" width="195" height="414" right_ident="15" item_height="20" scroll_profile="pda">
+-					<font font="letterica18" r="225" g="225" b="250"/>
+-					<tree_root_font font="letterica18" r="225" g="225" b="250">Encyclopedia</tree_root_font>
+-					<tree_item_font font="letterica16" r="255" g="255" b="255">Encyclopedia</tree_item_font>
++			<!-- Поле разделов журнала -->
++			<work_area x="8" y="44" width="315" height="580">
++				<src_list x="0" y="10" width="312" height="524" right_ident="7" item_height="20"  always_show_scroll="1" scroll_profile="pda">
++					<font font="letterica18" r="238" g="153" b="26"/>
++					<tree_root_font font="letterica18" r="120" g="117" b="67">Encyclopedia</tree_root_font>
++					<tree_item_font font="letterica16" r="120" g="117" b="67">Encyclopedia</tree_item_font>
+ 				</src_list>
+ 			</work_area>
+ 		</left_frame>
+ 	
+-		<right_frame x="235" y="0" width="333" height="475">
++		<right_frame x="313" y="0" width="624" height="592">
+ 			<texture>ui_pda_frame_sub</texture>
+ 			
+-			<auto_static x="5" y="45" width="4" height="460">
+-				<texture>ui\ui_pda_vertical_line_r_l</texture>
++			<auto_static x="8" y="45" width="4" height="460">
++				<texture>ui\amk_blank</texture>
+ 			</auto_static>
+-			<auto_static x="310" y="45" width="4" height="460">
+-				<texture>ui\ui_pda_vertical_line_r_r</texture>
++			<auto_static x="416" y="45" width="4" height="460">
++				<texture>ui\amk_blank</texture>
+ 			</auto_static>
+ 
+-			<right_frame_header x="5" y="17" width="320" height="17">
+-				<texture>ui_string_03</texture>
++			<right_frame_header x="8" y="17" width="434" height="21">
++				<texture>amk_blank_01</texture>
+ 				
+ 			</right_frame_header>
+ 			
+-			<work_area x="5" y="33" width="334" height="485">
+-				<scroll_view  x="0" y="10" width="323" height="426" right_ident="10" scroll_profile="pda"/>
++			<work_area x="8" y="33" width="570" height="532">
++				<scroll_view  x="25" y="4" width="565" height="545" always_show_scroll="1" scroll_profile="pda"/>
+ 			</work_area>
+ 		</right_frame>
+@@ -92,9 +99,9 @@
+ 	</main_wnd>
+ 
+-	<updated_section_static x="0" y="0" width="6" height="11" stretch="1">
++	<updated_section_static x="0" y="0" width="9" height="11" stretch="1">
+ 		<texture>ui_pda_m_noupdate</texture>
+ 	</updated_section_static>
+ 	
+-	<old_section_static x="0" y="0" width="6" height="11" stretch="1">
++	<old_section_static x="0" y="0" width="9" height="11" stretch="1">
+ 		<texture>ui_pda_m_update</texture>
+ 	</old_section_static>
+diff --git a/ui/pda_contacts_new_16.xml b/ui/pda_contacts_new_16.xml
+--- a/ui/pda_contacts_new_16.xml
++++ b/ui/pda_contacts_new_16.xml
+@@ -1,6 +1,5 @@
+ <?xml version='1.0' encoding="UTF-8"?>
+ <window>
+-
+-	<gamepad_legend x="-213" y="614" width="1024" height="30" spacing="5">
++	<gamepad_legend x="-55" y="614" width="1024" height="30" spacing="5">
+ 		<auto_static x="0" y="0" width="22" height="30">
+ 			<text font="graffiti19" vert_align="c">ui_pda_tabs</text>
+@@ -10,49 +9,65 @@
+ 		</auto_static>
+ 	</gamepad_legend>
+-	
+- 	<main_wnd x="82" y="90" width="761" height="475"/>
+-    <left_frame_window x="0" y="0" width="336" height="475" a="80">
++
++
++ 	<main_wnd x="55" y="85" width="913" height="592"/>
++    <!-- <left_frame_window x="0" y="0" width="448" height="592" a="80"> -->
++	<left_frame_window x="0" y="0" width="913" height="592" a="80">
+ 		<texture>ui_pda_frame_sub</texture>        
+     </left_frame_window>
+ 
+-    <left_frame_line x="6" y="17" width="323" height="27">
+-        <title x="8" y="1" width="435" height="18">
+-            <text font="letterica25" r="255" g="255" b="250">Contacts</text>
++	<left_frame_line x="8" y="17" width="434" height="27">
++        <title x="10" y="1" width="877" height="18">
++            <text font="letterica25" r="120" g="117" b="67">Contacts</text>
+         </title>
+-        <texture>ui_string_02</texture>        
++        <texture>amk_blank_01</texture>        
+     </left_frame_line>
+ 
+-    <right_frame_window x="348" y="0" width="223" height="475" a="80">
++    <!-- <right_frame_window x="463" y="0" width="450" height="592" a="80"> -->
++	<right_frame_window x="2463" y="0" width="450" height="592" a="80">
+ 		<texture>ui_pda_frame_sub</texture>
+     </right_frame_window>
+ 
+-    <right_frame_line x="6" y="17" width="213" height="21">
+-        <texture>ui_string_03</texture>        
++    <right_frame_line x="8" y="17" width="284" height="21">
++        <texture>amk_blank_01</texture>        
+     </right_frame_line>
+ 
+-	<list x="15" y="53" width="318" height="416" always_show_scroll="1" can_select="1" scroll_profile="pda"/>
+-	<detail_list x="15" y="48" width="206" height="421" always_show_scroll="1" left_ident="5" scroll_profile="pda"/>
++	<!--  <list x="20" y="53" width="877" height="524" always_show_scroll="1" can_select="1" scroll_profile="pda"/> -->
++	<list x="-6" y="41" width="906" height="536" right_ident="10" bottom_indent="42" always_show_scroll="0" scroll_profile="pda"/> 
++	<detail_list x="20" y="48" width="272" height="421" always_show_scroll="1" left_ident="5" scroll_profile="pda"/>
+ 
+-    <a_static x="293" y="-3" width="24" height="32" frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1" stretch="1">
++    <a_static x="395" y="-3" width="32" height="32" frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1">
+         <texture>ui\ui_pda_anims_03</texture>
+     </a_static>
+ 
+-	<left_auto_static x="6" y="53" width="3" height="400">
++	<!-- 
++	<left_auto_static x="8" y="53" width="4" height="400">
+ 		<texture>ui\ui_pda_vertical_line_r_l</texture>
+ 	</left_auto_static>
+-	<left_auto_static x="316" y="53" width="4" height="400">
++	<left_auto_static x="416" y="53" width="4" height="400">
+ 		<texture>ui\ui_pda_vertical_line_r_r</texture>
+ 	</left_auto_static>
+-	<left_auto_static x="6" y="53" width="313" height="2" stretch="1">
++	<left_auto_static x="14" y="53" width="405" height="2" stretch="1">
+ 		<texture>ui\ui_pda_horizontal_line</texture>
+ 	</left_auto_static>
++	-->
++	
++	<left_auto_static x="8" y="53" width="4" height="400">
++		<texture>ui\amk_blank</texture>
++	</left_auto_static>
++	<left_auto_static x="416" y="53" width="4" height="400">
++		<texture>ui\amk_blank</texture>
++	</left_auto_static>
++	<left_auto_static x="14" y="53" width="405" height="2" stretch="1">
++		<texture>ui\amk_blank</texture>
++	</left_auto_static>
+ 
+-	<right_auto_static x="6" y="52" width="4" height="420">
++	<right_auto_static x="8" y="52" width="4" height="420">
+ 		<texture>ui\ui_pda_vertical_line_r_l</texture>
+ 	</right_auto_static>
+-	<right_auto_static x="204" y="52" width="4" height="420">
++	<right_auto_static x="269" y="52" width="4" height="420">
+ 		<texture>ui\ui_pda_vertical_line_r_r</texture>
+ 	</right_auto_static>
+-	<right_auto_static x="6" y="48" width="202" height="2" stretch="1">
++	<right_auto_static x="8" y="48" width="262" height="2" stretch="1">
+ 		<texture>ui\ui_pda_horizontal_line</texture>
+ 	</right_auto_static>
+diff --git a/ui/stalkers_ranking_16.xml b/ui/stalkers_ranking_16.xml
+--- a/ui/stalkers_ranking_16.xml
++++ b/ui/stalkers_ranking_16.xml
+@@ -1,6 +1,5 @@
+ <?xml version='1.0' encoding="UTF-8"?>
+ <window>
+-
+-	<gamepad_legend x="-213" y="614" width="1024" height="30" spacing="5">
++	<gamepad_legend x="-55" y="614" width="1024" height="30" spacing="5">
+ 		<auto_static x="0" y="0" width="22" height="30">
+ 			<text font="graffiti19" vert_align="c">ui_pda_tabs</text>
+@@ -10,48 +9,49 @@
+ 		</auto_static>
+ 	</gamepad_legend>
+-	
+-	<main_wnd x="82" y="90" width="761" height="455"/>
+ 
+-	<character_info x="16" y="58" width="270" height="450"/>
+ 
+-	<list x="15" y="50" width="313" height="419" top_indent="23" always_show_scroll="1" can_select="1" scroll_profile="pda"/>
++	<main_wnd x="55" y="85" width="913" height="592"/> 
+ 
+-	<chicon_frame_window x="347" y="0" width="223" height="475" a="80">
++	<character_info x="20" y="58" width="270" height="450"/>
++
++	<list x="20" y="50" width="422" height="537" top_indent="30" always_show_scroll="0" can_select="1" scroll_profile="pda"/>
++
++	<chicon_frame_window x="463" y="0" width="450" height="592" a="80">
+ 		<texture>ui_pda_frame_sub</texture>		
+ 	</chicon_frame_window>
+ 
+-	<chicon_frame_line x="5" y="17" width="214" height="21">
+-        <texture>ui_string_03</texture>		
++	<chicon_frame_line x="8" y="17" width="284" height="21">
++        <texture>amk_blank_01</texture>		
+ 	</chicon_frame_line>
+ 
+-	<info_frame_window x="0" y="0" width="336" height="475" a="80">
++	<info_frame_window x="0" y="0" width="448" height="592" a="80">
+ 		<texture>ui_pda_frame_sub</texture>		
+ 	</info_frame_window>
+-	<info_frame_line x="8" y="17" width="323" height="27">
+-		<title x="8" y="1" width="435" height="18">
+-			<text font="letterica25" r="255" g="255" b="255">st_pda_top20</text>
++	<info_frame_line x="8" y="17" width="434" height="27">
++		<title x="10" y="1" width="435" height="18">
++			<text font="letterica25" r="120" g="117" b="67">st_pda_top20</text>
+ 		</title>
+-		<texture>ui_string_02</texture>		
++		<texture>amk_blank_01</texture>		
+ 	</info_frame_line>
+     <left_auto>
+-		<auto_static x="6" y="52" width="4" height="388">
+-			<texture>ui\ui_pda_vertical_line_r_l</texture>
++		<auto_static x="8" y="52" width="4" height="388">
++			<texture>ui\amk_blank</texture>
+ 		</auto_static>
+-		<auto_static x="310" y="52" width="4" height="388">
+-			<texture>ui\ui_pda_vertical_line_r_r</texture>
++		<auto_static x="416" y="52" width="4" height="388">
++			<texture>ui\amk_blank</texture>
+ 		</auto_static>
+-		<auto_static x="6" y="50" width="322" height="2" stretch="1">
+-			<texture>ui\ui_pda_horizontal_line</texture>
++		<auto_static x="14" y="50" width="405" height="2" stretch="1">
++			<texture>ui\amk_blank</texture>
+ 		</auto_static>
+-		<auto_static x="6" y="70" width="322" height="2" stretch="1">
+-			<texture>ui\ui_pda_horizontal_line</texture>
++		<auto_static x="14" y="70" width="405" height="2" stretch="1">
++			<texture>ui\amk_blank</texture>
+ 		</auto_static>
+-		<auto_static align="r" x="10" y="50" width="30" height="20" >
++		<auto_static align="r" x="14" y="50" width="30" height="20" >
+ 			<text font="letterica18" r="180" g="180" b="180">##</text>
+ 		</auto_static>
+-		<auto_static align="r" x="75" y="50" width="100" height="20" >
++		<auto_static align="r" x="100" y="50" width="100" height="20" >
+ 			<text font="letterica18" r="180" g="180" b="180">Name</text>
+ 		</auto_static>
+-		<auto_static x="200" y="50" width="100" height="20" >
++		<auto_static x="300" y="50" width="100" height="20" >
+ 			<text align="r" font="letterica18" r="180" g="180" b="180">Rank</text>
+ 		</auto_static>
+@@ -60,21 +60,21 @@
+ 
+ 
+-    <a_static x="295" y="-3" width="24" height="32" frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1" stretch="1">
+-        <texture>ui\ui_pda_anims_03</texture>
+-    </a_static>
++	<a_static x="400" y="-3" width="32" height="32" frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1">
++		<texture>ui\ui_pda_anims_02</texture>
++	</a_static>
+ 
+     
+     <right_auto>
+-		<auto_static x="6" y="52" width="4" height="420">
+-			<texture>ui\ui_pda_vertical_line_r_l</texture>
++		<auto_static x="8" y="52" width="4" height="420">
++			<texture>ui\amk_blank</texture>
+ 		</auto_static>
+-		<auto_static x="202" y="52" width="4" height="420">
+-			<texture>ui\ui_pda_vertical_line_r_r</texture>
++		<auto_static x="269" y="52" width="4" height="420">
++			<texture>ui\amk_blank</texture>
+ 		</auto_static>
+-		<auto_static x="6" y="48" width="202" height="2" stretch="1">
+-			<texture>ui\ui_pda_horizontal_line</texture>
++		<auto_static x="8" y="48" width="262" height="2" stretch="1">
++			<texture>ui\amk_blank</texture>
+ 		</auto_static>
+-		<auto_static x="14" y="189" width="189" height="2" stretch="1">
+-			<texture>ui\ui_pda_horizontal_line</texture>
++		<auto_static x="14" y="189" width="249" height="2" stretch="1">
++			<texture>ui\amk_blank</texture>
+ 		</auto_static>
+     </right_auto>
+@@ -82,36 +82,36 @@
+ 
+ 	<stalkers_list>
+-		<item_human width="320" height="19">
++		<item_human width="400" height="19">
+ 			<text_1 x="0" y="0" width="30" height="19">
+ 				<text align="l" font="letterica18" r="180" g="180" b="180" a="160"/>
+ 			</text_1>
+ 			
+-			<text_2 x="37" y="0" width="280" height="19" highlight_text="1" hA="255" hR="255" hB="255" hG="255">
++			<text_2 x="50" y="0" width="280" height="19" highlight_text="1" hA="255" hR="255" hB="255" hG="255">
+ 				<text align="l" font="letterica18" r="180" g="180" b="180" a="160"/>
+ 			</text_2>
+ 			
+-			<text_3 x="135" y="0" width="150" height="19">
++			<text_3 x="230" y="0" width="150" height="19">
+ 				<text align="r" font="letterica18" r="180" g="180" b="180" a="160"/>
+ 			</text_3>
+ 		</item_human>
+ 
+-		<item_actor width="320" height="19">
++		<item_actor width="400" height="19">
+ 			<text_1 x="0" y="0" width="30" height="19">
+ 				<text align="l" font="letterica18" r="255" g="0" b="0"/>
+ 			</text_1>
+ 			
+-			<text_2 x="37" y="0" width="280" height="19" highlight_text="1" hA="255" hR="255" hB="255" hG="255">
++			<text_2 x="50" y="0" width="280" height="19" highlight_text="1" hA="255" hR="255" hB="255" hG="255">
+ 				<text align="l" font="letterica18" r="200" g="180" b="180" a="160"/>
+ 			</text_2>
+ 			
+-			<text_3 x="135" y="0" width="150" height="19">
++			<text_3 x="230" y="0" width="150" height="19">
+ 				<text align="r" font="letterica18" r="255" g="180" b="180" a="160"/>
+ 			</text_3>
+ 			<auto>
+ 				<auto_static x="0" y="0" width="400" height="2" stretch="1">
+-					<texture>ui\ui_pda_horizontal_line</texture>
++					<texture>ui\amk_blank</texture>
+ 				</auto_static>
+ 				<auto_static x="0" y="19" width="400" height="2" stretch="1">
+-					<texture>ui\ui_pda_horizontal_line</texture>
++					<texture>ui\amk_blank</texture>
+ 				</auto_static>
+ 			</auto>
+diff --git a/ui/actor_statistic_16.xml b/ui/actor_statistic_16.xml
+--- a/ui/actor_statistic_16.xml
++++ b/ui/actor_statistic_16.xml
+@@ -1,6 +1,5 @@
+ <?xml version='1.0' encoding="UTF-8"?>
+ <window>
+-
+-	<gamepad_legend x="-213" y="614" width="1024" height="30" spacing="5">
++	<gamepad_legend x="-55" y="614" width="1024" height="30" spacing="5">
+ 		<auto_static x="0" y="0" width="22" height="30">
+ 			<text font="graffiti19" vert_align="c">ui_pda_tabs</text>
+@@ -10,5 +9,7 @@
+ 		</auto_static>
+ 	</gamepad_legend>
+-	
++
++
++
+ 	<list x="20" y="87" width="420" height="370" item_height = "18">
+ 		<font font="letterica18" r="255" g="255" b="255"></font>
+@@ -20,151 +21,171 @@
+ 		<texture>ui_pda_frame2</texture>		
+ 	</mask_frame_window>
++	
+ 		
+-	<main_wnd x="82" y="90" width="761" height="455"/>
+-
+-	<character_info x="20" y="58" width="236" height="120"/>
+-
+-	<master_list x="12" y="200" width="210" height="262" always_show_scroll="0" can_select="1" scroll_profile="pda"/>
+-
+-	<detail_list x="15" y="80" width="317" height="380" always_show_scroll="1" scroll_profile="pda"/>
+-
+-	<info_frame_window x="235" y="0" width="336" height="475" a="80">
++	<main_wnd x="55" y="85" width="913" height="592"/> 
++
++	<character_info x="16" y="58" width="236" height="120"/>
++
++	<master_list x="15" y="200" width="280" height="387" always_show_scroll="0" can_select="1" scroll_profile="pda"/>
++
++	<detail_list x="40" y="41" width="561" height="546" always_show_scroll="0" scroll_profile="pda"/>
++
++	<info_frame_window x="320" y="0" width="610" height="592" a="80">
+ 		<texture>ui_pda_frame_sub</texture>		
+ 	</info_frame_window>
+ 
+-	<info_frame_line x="5" y="17" width="325" height="21">
+-		<title x="8" y="1" width="435" height="18">
++	<info_frame_line x="8" y="17" width="434" height="21">
++		<title x="10" y="1" width="435" height="18">
+ 			<text font="letterica16">st_pda_detail_info</text>
+ 		</title>
+-		<texture>ui_string_03</texture>		
++		<texture>amk_blank_01</texture>		
+ 	</info_frame_line>
+ 
+-	<chicon_frame_window x="0" y="0" width="223" height="475" a="80">
++	<chicon_frame_window x="-10" y="0" width="320" height="592" a="80">
+ 		<texture>ui_pda_frame_sub</texture>		
+ 	</chicon_frame_window>
+ 
+-	<chicon_frame_line x="5" y="16" width="213" height="27">
+-        <title x="12" y="1" width="250" height="27">
++	<chicon_frame_line x="8" y="16" width="284" height="27">
++        <title x="4" y="1" width="250" height="27">
+             <text font="letterica25" r="225" g="225" b="250"/>
+         </title>
+-		<texture>ui_string_02</texture>		
++		<texture>amk_blank_01</texture>		
+ 	</chicon_frame_line>
+ 	
+-	<a_static x="187" y="-3" width="24" height="32"	frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1" stretch="1">
+-		<texture>ui\ui_pda_anims_03</texture>
++	<a_static x="250" y="-3" width="32" height="32"	frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1">
++		<texture>ui\ui_pda_anims_05</texture>
+ 	</a_static>
+ 
+    
+-	<right_auto_static x="5" y="52" width="4" height="420">
+-		<texture>ui\ui_pda_vertical_line_r_l</texture>
+-	</right_auto_static>
+-	<right_auto_static x="202" y="52" width="4" height="420">
+-		<texture>ui\ui_pda_vertical_line_r_r</texture>
+-	</right_auto_static>
+-	<right_auto_static x="6" y="48" width="200" height="2" stretch="1">
+-		<texture>ui\ui_pda_horizontal_line</texture>
+-	</right_auto_static>
+-	<right_auto_static x="6" y="189" width="196" height="2" stretch="1">
+-		<texture>ui\ui_pda_horizontal_line</texture>
+-	</right_auto_static>
+-
+-	<left_auto_static x="5" y="41" width="4" height="430">
+-		<texture>ui\ui_pda_vertical_line_l_l</texture>
++	<right_auto_static x="8" y="52" width="4" height="420">
++		<texture>ui\amk_blank</texture>
++	</right_auto_static>
++	<right_auto_static x="269" y="52" width="4" height="420">
++		<texture>ui\amk_blank</texture>
++	</right_auto_static>
++	<right_auto_static x="8" y="48" width="262" height="2" stretch="1">
++		<texture>ui\amk_blank</texture>
++	</right_auto_static>
++	<right_auto_static x="14" y="189" width="249" height="2" stretch="1">
++		<texture>ui\amk_blank</texture>
++	</right_auto_static>
++
++	<left_auto_static x="8" y="41" width="4" height="430">
++		<texture>ui\amk_blank</texture>
+ 	</left_auto_static>
+-	<left_auto_static x="315" y="82" width="4" height="388">
+-		<texture>ui\ui_pda_vertical_line_l_r</texture>
++	<left_auto_static x="416" y="82" width="4" height="388">
++		<texture>ui\amk_blank</texture>
+ 	</left_auto_static>
+-	<left_auto_static x="14" y="78" width="307" height="2" stretch="1">
+-		<texture>ui\ui_pda_horizontal_line</texture>
++	<left_auto_static x="14" y="78" width="405" height="2" stretch="1">
++		<texture>ui\amk_blank</texture>
+ 	</left_auto_static>
+ 
+ 	<actor_stats_wnd>
+-<!--	
+-		<master_part x="0" y="0" width="250" height="55" id="reputation">
+-			<text_1 x="0" y="0" width="150" height="20" highlight_text="1" hA="255" hR="255" hB="255" hG="255">
+-				<text align="l" x="0" y="0" font="letterica25" r="180" g="180" b="180" a="160">st_pda_statistic_reputation</text>
+-			</text_1>
+-			<text_2 x="150" y="0" width="100" height="20" >
+-				<text align="r" x="0" y="0" font="letterica25" a="200"/>
+-			</text_2>
+-		</master_part>
+--->
+-		<master_part x="0" y="0" width="250" height="55" id="foo">
+-			<text_1 x="0" y="20" width="200" height="20">
+-				<text align="l" x="0" y="0" font="letterica25" r="230" g="230" b="200" a="230">st_pda_statistic_score</text>
+-			</text_1>
+-			<text_2 x="0" y="0" width="0" height="0"/>
+-		</master_part>
+-
+-		<master_part x="0" y="0" width="190" height="25" id="stalkerkills" selectable="1">
+-			<text_1 x="0" y="0" width="200" height="20" highlight_text="1" hA="255" hR="255" hB="255" hG="255">
++	
++		<master_part x="0" y="0" width="200" height="25" id="reputation" selected="1">
++			<text_1 x="0" y="0" width="150" height="20" highlight_text="1" hA="255" hR="255" hB="255" hG="255">
++				<text align="l" x="0" y="0" font="letterica18" r="170" g="170" b="170" a="160">st_pda_statistic_reputation</text>
++			</text_1>
++			<text_2 x="0" y="0" width="244" height="20" >
++				<text align="r" x="0" y="0" font="letterica18" a="200"/>
++			</text_2>
++			<auto>
++				<auto_static x="0" y="20" width="250" height="3" stretch="1">
++					<texture>ui\amk_blank</texture>
++				</auto_static>
++			</auto>			
++		</master_part>
++
++		<master_part x="0" y="0" width="210" height="25" id="stalkerkills">
++			<text_1 x="0" y="0" width="150" height="20" highlight_text="1" hA="255" hR="255" hB="255" hG="255">
+ 				<text align="l" x="0" y="0" font="letterica18" r="170" g="170" b="170" a="160">st_pda_stalker_kills</text>
+ 			</text_1>
+-			<text_2 x="150" y="0" width="25" height="20">
+-				<text align="r" x="0" y="0" font="letterica18" a="200"/>
+-			</text_2>
+-			<auto>
+-				<auto_static x="0" y="20" width="190" height="3" stretch="1">
+-					<texture>ui\ui_pda_horizontal_line</texture>
+-				</auto_static>
+-			</auto>
+-		</master_part>
+-
+-		<master_part x="0" y="0" width="190" height="25" id="monsterkills" selectable="1">
+-			<text_1 x="0" y="0" width="200" height="20" highlight_text="1" hA="255" hR="255" hB="255" hG="255">
++			<text_2 x="220" y="0" width="25" height="20">
++				<text align="r" x="0" y="0" font="letterica18" a="200"/>
++			</text_2>
++			<auto>
++				<auto_static x="0" y="20" width="250" height="3" stretch="1">
++					<texture>ui\amk_blank</texture>
++				</auto_static>
++			</auto>
++		</master_part>
++
++		<master_part x="0" y="0" width="210" height="25" id="monsterkills">
++			<text_1 x="0" y="0" width="150" height="20" highlight_text="1" hA="255" hR="255" hB="255" hG="255">
+ 				<text align="l" x="0" y="0" font="letterica18" r="170" g="170" b="170" a="160">st_pda_monster_kills</text>
+ 			</text_1>
+-			<text_2 x="150" y="0" width="25" height="20">
+-				<text align="r" x="0" y="0" font="letterica18" a="200"/>
+-			</text_2>
+-			<auto>
+-				<auto_static x="0" y="20" width="190" height="3" stretch="1">
+-					<texture>ui\ui_pda_horizontal_line</texture>
++			<text_2 x="220" y="0" width="25" height="20">
++				<text align="r" x="0" y="0" font="letterica18" a="200"/>
++			</text_2>
++			<auto>
++				<auto_static x="0" y="20" width="250" height="3" stretch="1">
++					<texture>ui\amk_blank</texture>
+ 				</auto_static>
+ 			</auto>
+ 		</master_part>
+ 		
+-		<master_part x="0" y="0" width="190" height="25" id="quests" selectable="1">
+-			<text_1 x="0" y="0" width="200" height="20" highlight_text="1" hA="255" hR="255" hB="255" hG="255">
++		<master_part x="0" y="0" width="210" height="25" id="quests">
++			<text_1 x="0" y="0" width="150" height="20" highlight_text="1" hA="255" hR="255" hB="255" hG="255">
+ 				<text align="l" x="0" y="0" font="letterica18" r="170" g="170" b="170" a="160">st_pda_quest_complete</text>
+ 			</text_1>
+-			<text_2 x="150" y="0" width="25" height="20">
+-				<text align="r" x="0" y="0" font="letterica18" a="200"/>
+-			</text_2>
+-			<auto>
+-				<auto_static x="0" y="20" width="190" height="3" stretch="1">
+-					<texture>ui\ui_pda_horizontal_line</texture>
+-				</auto_static>
+-			</auto>
+-		</master_part>
+-		<master_part x="0" y="0" width="190" height="45" id="total">
+-			<text_1 x="0" y="20" width="200" height="20">
++			<text_2 x="220" y="0" width="25" height="20">
++				<text align="r" x="0" y="0" font="letterica18" a="200"/>
++			</text_2>
++			<auto>
++				<auto_static x="0" y="20" width="250" height="3" stretch="1">
++					<texture>ui\amk_blank</texture>
++				</auto_static>
++			</auto>
++		</master_part>
++
++		<master_part x="0" y="0" width="210" height="45" id="total">
++			<text_1 x="0" y="20" width="150" height="20">
+ 				<text align="l" x="0" y="0" font="letterica18" r="180" g="180" b="180" a="230">st_pda_total</text>
+ 			</text_1>
+-			<text_2 x="150" y="20" width="25" height="20">
+-				<text align="r" x="0" y="0" font="letterica18" a="200"/>
+-			</text_2>
+-		</master_part>
+-
+-		<detail_part_def x="0" y="0" width="317" height="25">
++			<text_2 x="220" y="20" width="25" height="20">
++				<text align="r" x="0" y="0" font="letterica18" a="200"/>
++			</text_2>
++		</master_part>
++
++		<detail_part_def x="0" y="0" width="390" height="25">
+ 			<text_0 x="0" y="0" width="20" height="20">
+ 				<text align="l" x="0" y="0" font="letterica18" a="200"/>
+ 			</text_0>
+-			<text_1 x="22" y="0" width="240" height="20" complex_mode="1">
+-				<text align="l" x="0" y="0" font="letterica18" a="200"/>
+-			</text_1>
+-			<text_2 x="211" y="0" width="30" height="20">
++			<text_1 x="30" y="0" width="270" height="20" complex_mode="1">
++				<text align="l" x="0" y="0" font="letterica18" a="200"/>
++			</text_1>
++			<text_2 x="290" y="0" width="30" height="20">
+ 				<text align="r" x="0" y="0" font="letterica16" a="200"/>
+ 			</text_2>
+-			<text_3 x="230" y="0" width="60" height="20">
++			<text_3 x="330" y="0" width="60" height="20">
+ 				<text align="r" x="0" y="0" font="letterica18" a="200"/>
+ 			</text_3>
+ 			<auto>
+-				<auto_static x="0" y="0" width="300" height="3" stretch="1">
+-					<texture>ui\ui_pda_horizontal_line</texture>
++				<auto_static x="0" y="0" width="390" height="3" stretch="1">
++					<texture>ui\amk_blank</texture>
+ 				</auto_static>
+ 			</auto>
+ 		</detail_part_def>
+ 
++		<detail_part_reputation x="-20" y="0" width="390" height="25">
++			<text_0 x="0" y="0" width="20" height="20"> <!-- no № for reputation -->
++				<text align="l" x="0" y="0" font="letterica18" a="200"/>
++			</text_0>
++			<text_1 x="0" y="0" width="270" height="20" complex_mode="1">
++				<text align="l" x="0" y="0" font="letterica18" a="200"/>
++			</text_1>
++			<text_2 x="290" y="0" width="30" height="20">
++				<text align="r" x="0" y="0" font="letterica16" a="200"/>
++			</text_2>
++			<text_3 x="330" y="0" width="60" height="20">
++				<text align="r" x="0" y="0" font="letterica18" a="200"/>
++			</text_3>
++			<auto>
++				<auto_static x="0" y="0" width="390" height="3" stretch="1">
++					<texture>ui\amk_blank</texture>
++				</auto_static>
++			</auto>
++		</detail_part_reputation>
++		
+ 		<detail_part_5 x="0" y="0" width="390" height="25">
+ 			<text_1 x="0" y="0" width="200" height="20" complex_mode="0">
+@@ -179,10 +200,10 @@
+ 			<auto>
+ 				<auto_static x="0" y="20" width="390" height="3" stretch="1">
+-					<texture>ui\ui_pda_horizontal_line</texture>
++					<texture>ui\amk_blank</texture>
+ 				</auto_static>
+ 			</auto>
+ 		</detail_part_5>
+ 
+-		<_relation_communities_list>
++		<relation_communities_list>
+ 			<r>stalker</r>
+ 			<r>monolith</r>
+@@ -194,8 +215,15 @@
+ 			<r>bandit</r>
+ 			<r>zombied</r>
+-		</_relation_communities_list>
++			<r>trader</r>
++			<r>sniper</r>
++			<r>green</r>
++			<r>nebo</r>
++			<r>lastday</r>
++			<r>vermaht</r>
++			<r>milstalk</r>
++			<r>sin</r>
++			<r>furii</r>
++		</relation_communities_list>
+ 	</actor_stats_wnd>
+ 
+-	
+-</window>
+-
++</window>
+\ No newline at end of file
+diff --git a/ui/encyclopedia_16.xml b/ui/encyclopedia_16.xml
+--- a/ui/encyclopedia_16.xml
++++ b/ui/encyclopedia_16.xml
+@@ -1,6 +1,5 @@
+ <?xml version='1.0' encoding="UTF-8"?>
+ <window>
+-
+-	<gamepad_legend x="-213" y="614" width="1024" height="30" spacing="5">
++	<gamepad_legend x="-55" y="614" width="1024" height="30" spacing="5">
+ 		<auto_static x="0" y="0" width="22" height="30">
+ 			<text font="graffiti19" vert_align="c">ui_pda_tabs</text>
+@@ -10,52 +9,54 @@
+ 		</auto_static>
+ 	</gamepad_legend>
+-	
+-	<main_wnd x="82" y="90" width="761" height="455"/>
++
++	<main_wnd x="55" y="85" width="913" height="592"/>
+     <!-- INFO BACKGROUND -->
+-    <left_frame_window x="235" y="0" width="336" height="475" a="80">
++    <left_frame_window x="313" y="0" width="622" height="592" a="80">
+ 		<texture>ui_pda_frame_sub</texture>        
+     </left_frame_window>
+ 
+     <!-- INFO BACKGROUND HEADER -->
+-    <left_frame_line x="5" y="17" width="325" height="21">
+-        <title x="7" y="1" width="435" height="18">
++    <left_frame_line x="8" y="17" width="434" height="21">
++        <title x="10" y="1" width="435" height="18">
+             <text font="letterica16" r="255" g="255" b="255" complex_mode="0"/>
+         </title>
+-		<texture>ui_string_03</texture>        
++		<texture>amk_blank_01</texture>        
+     </left_frame_line>
+ 
+     <!-- CURRENT ARTICLE HEADER -->
+-	<article_header_static x="16" y="48" width="298" height="22">
++	<article_header_static x="22" y="48" width="298" height="22">
+ 		<text font="letterica25" r="225" g="225" b="250" complex_mode="0"/>
+ 	</article_header_static>
+ 
+     <!-- LIST BACKGROUND -->
+-    <right_frame_window x="0" y="0" width="223" height="475" a="80">
++    <right_frame_window x="-20" y="0" width="332" height="592" a="80">
+ 		<texture>ui_pda_frame_sub</texture>        
+     </right_frame_window>
+ 
+     <!-- LIST HEADER -->
+-    <right_frame_line x="5" y="16" width="213" height="27">
+-        <title x="12" y="1" width="270" height="27">
+-            <text font="letterica25" r="225" g="225" b="250">Encyclopedia</text>
++    <right_frame_line x="8" y="16" width="284" height="27">
++        <title x="15" y="1" width="270" height="27">
++            <text font="letterica25" r="120" g="117" b="67">Encyclopedia</text>
+         </title>
+-        <texture>ui_string_02</texture>        
++        <texture>amk_blank_01</texture>        
+     </right_frame_line>
+ 
+-	<tree_root_font font="letterica18" r="225" g="225" b="250">Encyclopedia</tree_root_font>
+-	<tree_item_font font="letterica16" r="255" g="255" b="255">Encyclopedia</tree_item_font>
++	<tree_root_font font="letterica18" r="120" g="117" b="67">Encyclopedia</tree_root_font>
++	<tree_item_font font="letterica16" r="120" g="117" b="67">Encyclopedia</tree_item_font>
+ 
+ 
+     <!-- ENCYCLOPEDIA INDEX LIST -->
+-    <idx_list x="23" y="55" width="195" height="415" item_height="20" scroll_profile="pda">
+-        <font font="letterica16" r="255" g="255" b="255"/>
++	<!-- текст заголовков разделов -->
++    <idx_list x="8" y="55" width="310" height="522" item_height="20" scroll_profile="pda" always_show_scroll="0">
++        <font font="letterica16" r="120" g="117" b="67"/>
+     </idx_list>
+ 
+-    <a_static x="187" y="-3" width="24" height="32" frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1" stretch="1">
++    <a_static x="250" y="-3" width="32" height="32" frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1">
+         <texture>ui\ui_pda_anims_04</texture>
+     </a_static>
+ 
+-    <info_list x="13" y="41" width="316" height="428" item_height="15" right_ident="5" top_indent="47" scroll_profile="pda">
+-        <font font="letterica18" r="255" g="255" b="255"/>
++	<!-- текст в правом окне -->
++    <info_list x="16" y="32" width="600" height="536" item_height="15" right_ident="5" top_indent="47" scroll_profile="pda" always_show_scroll="0">
++        <font font="letterica18" r="120" g="117" b="67"/>
+     </info_list>
+ 
+@@ -64,22 +65,22 @@
+ 	</mask_frame_window>
+   	
+-	<left_auto_static x="5" y="41" width="4" height="430">
+-		<texture>ui\ui_pda_vertical_line_r_l</texture>
++	<left_auto_static x="8" y="41" width="4" height="430">
++		<texture>ui\amk_blank</texture>
+ 	</left_auto_static>
+-	<left_auto_static x="312" y="41" width="4" height="430">
+-		<texture>ui\ui_pda_vertical_line_r_r</texture>
++	<left_auto_static x="416" y="41" width="4" height="430">
++		<texture>ui\amk_blank</texture>
+ 	</left_auto_static>
+-	<left_auto_static x="5" y="40" width="310" height="2" stretch="1">
+-		<texture>ui\ui_pda_horizontal_line</texture>
++	<left_auto_static x="14" y="40" width="405" height="2" stretch="1">
++		<texture>ui\amk_blank</texture>
+ 	</left_auto_static>
+ 
+ 	<right_auto_static x="8" y="52" width="4" height="420">
+-		<texture>ui\ui_pda_vertical_line_r_l</texture>
++		<texture>ui\amk_blank</texture>
+ 	</right_auto_static>
+-	<right_auto_static x="201" y="52" width="4" height="420">
+-		<texture>ui\ui_pda_vertical_line_r_r</texture>
++	<right_auto_static x="269" y="52" width="4" height="420">
++		<texture>ui\amk_blank</texture>
+ 	</right_auto_static>
+-	<right_auto_static x="8" y="48" width="195" height="2" stretch="1">
+-		<texture>ui\ui_pda_horizontal_line</texture>
++	<right_auto_static x="8" y="48" width="262" height="2" stretch="1">
++		<texture>ui\amk_blank</texture>
+ 	</right_auto_static>
+ 
